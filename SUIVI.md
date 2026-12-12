@@ -1,0 +1,60 @@
+# Suivi du projet (60 lignes au maximum)
+
+## Phases
+- [x] Phase 0 — dépôt git, RECAPITULATIF.md (10/12/2026), révisé et validé le 11/12
+- [x] Phase 1 — moteur, interface, outils, messe basse (11/12) ; validée par le passage en phase 2
+- [x] Phase 2a/2b — chantée sans puis avec évêque (V04) ; aspersion basse et chantée, avec évêque (V03) (12/12)
+- [x] Phase 3a/3b — solennelle sans évêque : clergé et aspersion, puis servants (12/12)
+- [x] Phase 4a — solennelle avec évêque : clergé (évêque, PA, DA1-2, variantes) + aspersion (12/12)
+- [x] Phase 4b — solennelle avec évêque : servants (2e cérémoniaire, porte-livre, bougeoir, caudataire, variantes) (12/12)
+- [ ] Phase 5 — messe pontificale au trône (sans aspersion : omise par le CE)
+- [ ] Phase 6 — relecture, fichier unique, mise en ligne
+
+## Phase en cours
+Phase 4b livrée le 12/12 : 0 erreur ; 8 points ouverts (V81–V88). Pas de commit. Suite : réponses V81–V88, puis phase 5.
+
+## Décisions prises
+- Composition : tableau « nombre → rôles » (RECAPITULATIF, section 3), repris tel quel. Paires (acolytes, porte-flambeaux) : quand une paire entre, le naviculaire disparaît (repris par le thuriféraire) puis revient au cran suivant.
+- Niveaux : « rubrique » = Missel, CE ou norme de Fortescue ; « usage » = coutumier ; « à vérifier ».
+- « Céroféraire » évité (sens opposés chez Le Vavasseur et dans le CE) ; cérémoniaires et serviteurs
+  de l'évêque comptés comme servants, même si les textes les veulent clercs.
+- Node.js v24, git (main). Moteur pur + Rendu + Interface ; cumul « au titre de » ; captures sur dist/.
+- Phase 2 : « redige » accepte { sansEveque, avecEveque } ; conditions unDesRoles/aucunDesRoles ;
+  siège de l’évêque sur le plan (elementsPlan siege-eveque) ; compositions.integres = fonction
+  reprise décrite dans la fiche du titulaire (conditions roleAbsent), sans « au titre de ».
+- Solennelle : integres (navette, flambeaux) à 4-5 servants ; porte-flambeaux par une fonction ; ministres « en ligne ».
+  Phase 4a : posture/position/en-tête { sansEveque, avecEveque } ; attention { si, texte } ; rolesEnPreparation par config.
+  Phase 4b : résumé { sansEveque, avecEveque } ; positions pres-trone, marche-trone, devant-trone-bougeoir.
+- Chantée : encens ⇔ thuriféraire ; chandeliers des acolytes ⇔ cérémoniaire ; sans cérémoniaire,
+  1er acolyte : barrette, banquette, missel, clochette, plateau ; à 3 servants, bénitier au
+  thuriféraire ; voile plié côté Épître comme en basse.
+
+## Corrections demandées par l'utilisateur
+- 11/12, réponses V01–V20 : pontificale sans aspersion, porte-croix sous-diacre, flambeaux 4–8,
+  servants 13–21 ; chantée + évêque en mozette sans trône, un chapelain, servants 1–9 ; chantée :
+  2 flambeaux au plus ; basse + évêque : prie-Dieu côté Épître ; porte-bénitier par type ;
+  cas non décrit → geste retenu si messe basse et solennelle s’accordent.
+- 11/12, relecture de la messe basse : « canons d’autel » ; *in plano* ; plateau de communion ;
+  clochette génuflexion – élévation – génuflexion ; purification au milieu, ablutions au coin de
+  l’Épître ; communion du servant au marchepied ; Confiteor avant la communion en usage courant ;
+  bénédiction des servants à la sacristie (*Jube, domne, benedicere*), formule complète.
+- 11/12, réponses V22–V32 : deux servants selon Fortescue, eau au second ; burettes baisées avant
+  et après, main droite, vin repris de la gauche si seul ; *tibi, pater* ; *Per evangelica dicta*
+  dit par l’évêque ; prières léonines (cas d’omission) ; voile plié en trois côté Épître, puis
+  voile et bourse présentés après les ablutions (usage de l’utilisateur).
+- 11/12, décisions V03, V04, V21, V25, V26, V28, V33 : départ = évêque salué puis autel ; chapelain
+  près du prie-Dieu ; calotte préface → communion ; succession de l’utilisateur après la communion
+  à deux servants ; second *Misereatur* en quart de tour vers l’Épître ; « rail de communion ».
+- 12/12, réponses V34–V46 (sources/) : calice (prêtre en basse, posé d’avance avec aspersion ;
+  cérémoniaire au Credo en chantée, rapporté par le servant le plus digne) ; cérémoniaire à droite
+  aux prières, encense toujours le célébrant, côté Évangile après l’offertoire ; acolytes près de la
+  banquette, face aux canons jusqu’à leur communion ; communion des servants du thuriféraire au
+  cérémoniaire ; cierges dès 5, croix par un acolyte à 4, flambeaux dès 6 (au rail à la communion) ;
+  thuriféraire entre mains vides (bénitier si aspersion) ; coude, chasuble, missel par les acolytes,
+  baisers ; asperges : thuriféraire au bénitier, cérémoniaire à l’autre bord de la chape (V47).
+- 12/12, réponses V51–V57 (Fortescue 2009) : livre de l’aspersion tenu par les ministres ; célébrant
+  assis pendant l’épître, sans Munda cor ; tourné vers le peuple à l’Ite ; diacre : tabernacle et patène.
+  V58–V59 : bénédiction au coin de l’Épître, puis graduel ; paix sans clergé au chœur → cérémoniaire. V60–V65 : missel (MC), encensoir à l’évangile par le MC, flambeaux à genoux jusqu’après la communion, MC dans la nef. V66–V76 (12/12) : évêque en cappa ; clergé arrivé d’abord, banquette ; seul le célébrant répond ; encensé seulement à l’offertoire (PA) ; célébrant 2 coups doubles ×3 ; paix PA → évêque → DA, PA → SD → diacre ; bénédiction chantée, couvert. V77–V80 : encens béni assis, couvert ; évêque encensé après le célébrant ; paix au SD devant le trône ; assistants à genoux derrière lui au prie-Dieu.
+
+## Points ouverts
+V81–V88 (servants du trône, révérence à l’évêque, encens au trône) ; 80 résolus. À appliquer : V21 en phase 5.

@@ -1,0 +1,396 @@
+/* =========================================================================
+   verifier.js — Vérification automatique du site
+   -------------------------------------------------------------------------
+   Lancer depuis le dossier du projet :   node outils/verifier.js
+
+   Le script charge les fichiers de données et le moteur exactement dans
+   l'ordre de index.html, puis contrôle :
+     1. les références : chaque rôle, partie, position, terme du glossaire,
+        niveau, voix et point « à vérifier » cité dans les données existe ;
+     2. toutes les configurations (type × évêque × parties facultatives ×
+        chaque nombre de servants) : au moins un rôle, aucune erreur, et
+        chaque fiche a du contenu ou affiche « Contenu en préparation » ;
+     3. le code du site : aucune adresse Internet, aucun fetch(), aucun
+        import ou export de module ;
+     4. aucune citation de page, de chapitre ou de paragraphe.
+   Il termine avec le code 1 s'il y a au moins une erreur.
+   ========================================================================= */
+
+'use strict';
+
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+
+var RACINE = path.join(__dirname, '..');
+var erreurs = [];
+var avertissements = [];
+
+function erreur(message) { erreurs.push(message); }
+function avertir(message) { avertissements.push(message); }
+function lire(relatif) { return fs.readFileSync(path.join(RACINE, relatif), 'utf8'); }
+
+/* ---------------------------------------------------------------------
+   Chargement des scripts dans l'ordre de index.html
+   --------------------------------------------------------------------- */
+var index = lire('index.html');
+var scripts = [];
+index.replace(/<script\s+src="([^"]+)"\s*><\/script>/g, function (tout, src) { scripts.push(src); return tout; });
+
+var contexte = vm.createContext({ console: console });
+scripts.forEach(function (src) {
+  try {
+    vm.runInContext(lire(src), contexte, { filename: src });
+  } catch (e) {
+    erreur('Chargement de ' + src + ' : ' + e.message);
+  }
+});
+
+if (erreurs.length) { terminer(); }
+
+var C = contexte.DONNEES_COMMUN;
+var TYPES = contexte.DONNEES_TYPES;
+var FACULTATIVES = contexte.PARTIES_FACULTATIVES;
+var Moteur = contexte.Moteur;
+var Rendu = contexte.Rendu;
+
+/* Points présents dans A_VERIFIER.md (ouverts ou résolus). */
+var aVerifier = lire('A_VERIFIER.md');
+var pointsConnus = {};
+aVerifier.replace(/\|\s*(V\d+)\s*\|/g, function (tout, v) { pointsConnus[v] = true; return tout; });
+
+/* ---------------------------------------------------------------------
+   1. Références
+   --------------------------------------------------------------------- */
+var idsParties = {};
+C.parties.forEach(function (p) { idsParties[p.id] = true; });
+Object.keys(FACULTATIVES).forEach(function (f) {
+  FACULTATIVES[f].parties.forEach(function (p) { idsParties[p.id] = true; });
+  if (!idsParties[FACULTATIVES[f].insererAvant]) erreur('Partie facultative ' + f + ' : insererAvant inconnu « ' + FACULTATIVES[f].insererAvant + ' »');
+});
+
+var ELEMENTS_PLAN = ['prie-dieu', 'trone', 'siege-eveque'];
+var CLES_SI = ['eveque', 'servantsMin', 'servantsMax', 'avec', 'sans', 'rolePresent', 'roleAbsent', 'unDesRoles', 'aucunDesRoles'];
+var refsUtilisees = {};
+
+function verifierRole(id, ou) {
+  if (!C.roles[id]) erreur(ou + ' : rôle inconnu « ' + id + ' »');
+}
+function verifierPosition(id, ou) {
+  if (!C.positions[id]) erreur(ou + ' : position inconnue « ' + id + ' »');
+}
+
+/* Parcourt toutes les chaînes d'un objet pour contrôler les termes [[…]]. */
+function verifierTextes(objet, ou) {
+  if (typeof objet === 'string') {
+    objet.replace(/\b(V\d{2,})\b/g, function (tout, v) { refsUtilisees[v] = true; return tout; });
+    objet.replace(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g, function (tout, cle) {
+      if (!C.glossaire[cle]) erreur(ou + ' : terme du glossaire inconnu « ' + cle + ' »');
+      return tout;
+    });
+    if ((objet.match(/\*/g) || []).length % 2 !== 0) erreur(ou + ' : nombre impair d’astérisques (italique mal fermé) dans « ' + objet.slice(0, 60) + '… »');
+    if (/'/.test(objet)) avertir(ou + ' : apostrophe droite dans un texte (utiliser ’) : « ' + objet.slice(0, 50) + '… »');
+    return;
+  }
+  if (Array.isArray(objet)) { objet.forEach(function (x, i) { verifierTextes(x, ou + '[' + i + ']'); }); return; }
+  if (objet && typeof objet === 'object') {
+    Object.keys(objet).forEach(function (k) { verifierTextes(objet[k], ou + '.' + k); });
+  }
+}
+
+function verifierAction(a, ou) {
+  ['signal', 'action', 'niveau'].forEach(function (champ) {
+    if (!a[champ]) erreur(ou + ' : champ « ' + champ + ' » manquant');
+  });
+  if (!a.position) erreur(ou + ' : champ « position » manquant');
+  else verifierPosition(a.position, ou);
+  if (a.niveau && !C.niveaux[a.niveau]) erreur(ou + ' : niveau inconnu « ' + a.niveau + ' »');
+  if (a.voix && !C.voix[a.voix]) erreur(ou + ' : voix inconnue « ' + a.voix + ' »');
+  if (a.texte && !a.voix) erreur(ou + ' : texte sans niveau de voix');
+  if (a.niveau === 'verifier') {
+    if (!a.ref) erreur(ou + ' : action « à vérifier » sans référence (ref)');
+    else if (!pointsConnus[a.ref]) erreur(ou + ' : point ' + a.ref + ' absent de A_VERIFIER.md');
+  }
+  if (a.ref) refsUtilisees[a.ref] = true;
+  if (a.si) {
+    Object.keys(a.si).forEach(function (k) {
+      if (CLES_SI.indexOf(k) === -1) erreur(ou + ' : condition inconnue « ' + k + ' »');
+    });
+    if (a.si.rolePresent) verifierRole(a.si.rolePresent, ou + ' (si.rolePresent)');
+    if (a.si.roleAbsent) verifierRole(a.si.roleAbsent, ou + ' (si.roleAbsent)');
+    (a.si.unDesRoles || []).concat(a.si.aucunDesRoles || []).forEach(function (r) { verifierRole(r, ou + ' (si.unDesRoles / aucunDesRoles)'); });
+    (a.si.avec || []).concat(a.si.sans || []).forEach(function (f) {
+      if (!FACULTATIVES[f]) erreur(ou + ' : partie facultative inconnue « ' + f + ' »');
+    });
+  }
+  Object.keys(a).forEach(function (k) {
+    if (['signal', 'action', 'position', 'voix', 'texte', 'livre', 'niveau', 'ref', 'note', 'si'].indexOf(k) === -1) {
+      erreur(ou + ' : champ inconnu « ' + k + ' »');
+    }
+  });
+}
+
+function verifierDeroule(deroule, ou) {
+  Object.keys(deroule).forEach(function (idPartie) {
+    var bloc = deroule[idPartie];
+    var lieu = ou + ' / ' + idPartie;
+    if (!idsParties[idPartie]) erreur(lieu + ' : partie inconnue');
+    // Posture et position : valeur simple ou { sansEveque, avecEveque }.
+    [bloc.posture, bloc.position].forEach(function (v, i) {
+      if (v && typeof v === 'object' && !(v.sansEveque && v.avecEveque)) erreur(lieu + ' : ' + (i ? 'position' : 'posture') + ' par configuration incomplète (sansEveque et avecEveque requis)');
+    });
+    if (!bloc.posture) erreur(lieu + ' : posture manquante');
+    if (bloc.position) {
+      if (typeof bloc.position === 'object') { verifierPosition(bloc.position.sansEveque, lieu); verifierPosition(bloc.position.avecEveque, lieu); }
+      else verifierPosition(bloc.position, lieu);
+    }
+    if (!Array.isArray(bloc.actions)) erreur(lieu + ' : « actions » doit être une liste (éventuellement vide)');
+    (bloc.actions || []).forEach(function (a, i) { verifierAction(a, lieu + ' action ' + (i + 1)); });
+  });
+}
+
+Object.keys(C.roles).forEach(function (r) {
+  var info = C.roles[r];
+  if (!info.nom || !info.abrev || ['clerge', 'servants'].indexOf(info.groupe) === -1) erreur('Catalogue des rôles : « ' + r + ' » incomplet');
+});
+Object.keys(C.positions).forEach(function (p) {
+  var pos = C.positions[p];
+  if (typeof pos.x !== 'number' || typeof pos.y !== 'number' || pos.x < 0 || pos.x > 400 || pos.y < 0 || pos.y > 520) erreur('Position « ' + p + ' » : coordonnées hors du plan');
+});
+verifierTextes(C.glossaire, 'Glossaire');
+verifierTextes(C.parties, 'Parties');
+Object.keys(C.reponses).forEach(function (cle) {
+  C.reponses[cle].forEach(function (r, i) {
+    var ou = 'Réponses ' + cle + ' ' + (i + 1);
+    if (!idsParties[r.partie]) erreur(ou + ' : partie inconnue « ' + r.partie + ' »');
+    if (!r.reponse || !r.traduction) erreur(ou + ' : réponse ou traduction manquante');
+    if (r.si) Object.keys(r.si).forEach(function (k) { if (CLES_SI.indexOf(k) === -1) erreur(ou + ' : condition inconnue « ' + k + ' »'); });
+    ((r.si && r.si.avec) || []).concat((r.si && r.si.sans) || []).forEach(function (f) { if (!FACULTATIVES[f]) erreur(ou + ' : partie facultative inconnue « ' + f + ' »'); });
+  });
+  verifierTextes(C.reponses[cle], 'Réponses ' + cle);
+});
+
+Object.keys(TYPES).forEach(function (t) {
+  var T = TYPES[t];
+  var ou = 'Type ' + t;
+  if (!T.nom || !Array.isArray(T.parties)) erreur(ou + ' : nom ou parties manquants');
+  T.parties.forEach(function (p) { if (!idsParties[p]) erreur(ou + ' : partie inconnue « ' + p + ' »'); });
+  Object.keys(T.configurations).forEach(function (cle) {
+    var cfg = T.configurations[cle];
+    var lieu = ou + ' / ' + cle;
+    if (['sansEveque', 'avecEveque'].indexOf(cle) === -1) erreur(lieu + ' : nom de configuration inconnu');
+    cfg.clerge.forEach(function (r) { verifierRole(r, lieu + ' (clergé)'); });
+    (cfg.facultatives || []).forEach(function (f) { if (!FACULTATIVES[f]) erreur(lieu + ' : partie facultative inconnue « ' + f + ' »'); });
+    (cfg.elementsPlan || []).forEach(function (e) { if (ELEMENTS_PLAN.indexOf(e) === -1) erreur(lieu + ' : élément de plan inconnu « ' + e + ' »'); });
+    if (!(cfg.servantsMin >= 0 && cfg.servantsMax >= cfg.servantsMin)) erreur(lieu + ' : limites de servants incohérentes');
+    var precedente = null;
+    for (var n = cfg.servantsMin; n <= cfg.servantsMax; n++) {
+      var comp = cfg.compositions.filter(function (c) { return c.n === n; });
+      if (comp.length !== 1) { erreur(lieu + ' : il faut exactement une composition pour ' + n + ' servants (trouvé ' + comp.length + ')'); continue; }
+      comp = comp[0];
+      var ici = lieu + ' n=' + n;
+      if (comp.roles.length !== n) erreur(ici + ' : ' + comp.roles.length + ' rôles de servants pour ' + n + ' servants');
+      var vus = {};
+      comp.roles.forEach(function (r) {
+        verifierRole(r, ici);
+        if (C.roles[r] && C.roles[r].groupe !== 'servants') erreur(ici + ' : « ' + r + ' » n’est pas un rôle de servant');
+        if (vus[r]) erreur(ici + ' : rôle en double « ' + r + ' »');
+        vus[r] = true;
+      });
+      Object.keys(comp.cumuls || {}).forEach(function (titulaire) {
+        if (comp.roles.indexOf(titulaire) === -1) erreur(ici + ' : le titulaire de cumul « ' + titulaire + ' » n’est pas présent');
+        comp.cumuls[titulaire].forEach(function (r) {
+          verifierRole(r, ici + ' (cumul)');
+          if (comp.roles.indexOf(r) !== -1) erreur(ici + ' : « ' + r + ' » est à la fois présent et cumulé');
+        });
+      });
+      Object.keys(comp.integres || {}).forEach(function (titulaire) {
+        if (comp.roles.indexOf(titulaire) === -1) erreur(ici + ' : le titulaire de fonctions intégrées « ' + titulaire + ' » n’est pas présent');
+        comp.integres[titulaire].forEach(function (r) {
+          verifierRole(r, ici + ' (integres)');
+          if (comp.roles.indexOf(r) !== -1) erreur(ici + ' : « ' + r + ' » est à la fois présent et intégré');
+          if ((comp.cumuls || {})[titulaire] && comp.cumuls[titulaire].indexOf(r) !== -1) erreur(ici + ' : « ' + r + ' » est à la fois cumulé et intégré');
+        });
+      });
+      var signature = JSON.stringify(comp.roles.slice().sort()) + JSON.stringify(comp.cumuls || {}) + JSON.stringify(comp.integres || {});
+      if (precedente === signature) erreur(ici + ' : composition identique à celle de ' + (n - 1) + ' servants (le curseur ne changerait rien)');
+      precedente = signature;
+    }
+  });
+  Object.keys(T.remplacements || {}).forEach(function (r) {
+    verifierRole(r, ou + ' (remplacements)');
+    verifierRole(T.remplacements[r], ou + ' (remplacements)');
+  });
+  Object.keys(T.roles).forEach(function (r) {
+    verifierRole(r, ou + ' (fiches)');
+    var d = T.roles[r];
+    var lieu = ou + ' / ' + r;
+    ['resume', 'vetements', 'objets', 'placeDebut'].forEach(function (champ) {
+      if (!d[champ]) erreur(lieu + ' : champ « ' + champ + ' » manquant');
+    });
+    if (d.reponses && !C.reponses[d.reponses]) erreur(lieu + ' : jeu de réponses inconnu « ' + d.reponses + ' »');
+    verifierDeroule(d.deroule || {}, lieu);
+    verifierTextes(d, lieu);
+  });
+});
+
+Object.keys(FACULTATIVES).forEach(function (f) {
+  var F = FACULTATIVES[f];
+  verifierTextes(F.parties, 'Facultative ' + f);
+  Object.keys(F.types || {}).forEach(function (t) {
+    if (!TYPES[t]) erreur('Facultative ' + f + ' : type inconnu « ' + t + ' »');
+    var roles = F.types[t].roles || {};
+    Object.keys(roles).forEach(function (r) {
+      verifierRole(r, 'Facultative ' + f + ' / ' + t);
+      verifierDeroule(roles[r].deroule || {}, 'Facultative ' + f + ' / ' + t + ' / ' + r);
+      verifierTextes(roles[r], 'Facultative ' + f + ' / ' + t + ' / ' + r);
+    });
+  });
+});
+
+/* ---------------------------------------------------------------------
+   2. Toutes les configurations
+   --------------------------------------------------------------------- */
+function sousEnsembles(liste) {
+  var resultat = [[]];
+  liste.forEach(function (x) {
+    resultat = resultat.concat(resultat.map(function (s) { return s.concat([x]); }));
+  });
+  return resultat;
+}
+
+var nbConfigurations = 0;
+var nbFiches = 0;
+
+Moteur.listeTypes().forEach(function (t) {
+  var T = TYPES[t];
+  var choixEveque = Moteur.evequeModifiable(t) ? [false, true] : [Moteur.cleConfiguration(t, false) === 'avecEveque'];
+  choixEveque.forEach(function (eveque) {
+    var base = Moteur.normaliserEtat({ type: t, eveque: eveque });
+    var cfg = Moteur.configuration(base);
+    sousEnsembles(Moteur.facultativesProposees(base)).forEach(function (facs) {
+      for (var n = cfg.servantsMin; n <= cfg.servantsMax; n++) {
+        var lieu = t + (eveque ? ' avec évêque' : ' sans évêque') + (facs.length ? ' + ' + facs.join('+') : '') + ', ' + n + ' servant(s)';
+        nbConfigurations++;
+        try {
+          var etat = Moteur.normaliserEtat({ type: t, eveque: eveque, facultatives: facs, servants: n, role: 'ensemble' });
+          if (etat.servants !== n) erreur(lieu + ' : le nombre de servants a été modifié en ' + etat.servants);
+          if (etat.facultatives.length !== facs.length) erreur(lieu + ' : parties facultatives perdues');
+          var dispo = Moteur.rolesDisponibles(etat);
+          var roles = dispo.clerge.concat(dispo.servants);
+          if (!roles.length) erreur(lieu + ' : aucun rôle proposé');
+
+          // Vue d'ensemble
+          var e = Moteur.ensemble(etat);
+          var htmlEnsemble = Rendu.ensemble(etat, e);
+          controlerHtml(htmlEnsemble, lieu + ' / vue d’ensemble');
+
+          // Chaque rôle
+          roles.forEach(function (r) {
+            nbFiches++;
+            var etatRole = Moteur.normaliserEtat({ type: t, eveque: eveque, facultatives: facs, servants: n, role: r });
+            if (etatRole.role !== r) erreur(lieu + ' : le rôle « ' + r + ' » proposé n’est pas retenu');
+            var f = Moteur.fiche(etatRole, r);
+            var html = Rendu.fiche(etatRole, f);
+            controlerHtml(html, lieu + ' / ' + r);
+            var aContenu = f.parties.some(function (p) { return p.actions.length > 0; });
+            if (!aContenu && html.indexOf(Rendu.EN_PREPARATION) === -1) erreur(lieu + ' / ' + r + ' : fiche vide sans mention « ' + Rendu.EN_PREPARATION + ' »');
+
+            // Type rédigé : chaque partie doit avoir une posture
+            if (Moteur.typeRedige(etatRole)) {
+              // « rolesEnPreparation » : rôles d'un type rédigé dont la fiche reste à écrire
+              // (phase découpée) ; le moteur leur affiche « Contenu en préparation ».
+              var aEcrire = Moteur.selonConfig(T.rolesEnPreparation, etatRole) || [];
+              if (!T.roles[r] && aEcrire.indexOf(r) === -1) erreur(lieu + ' : rôle « ' + r + ' » sans fiche alors que le type est rédigé');
+              f.absorbes.forEach(function (a) {
+                if (!T.roles[a] && aEcrire.indexOf(a) === -1) erreur(lieu + ' : fonction cumulée « ' + a + ' » sans fiche');
+              });
+              f.parties.forEach(function (p) {
+                if (!p.enPreparation && !p.posture) erreur(lieu + ' / ' + r + ' / ' + p.id + ' : posture manquante');
+              });
+            }
+            Moteur.marqueurs(etatRole, f.parties[0].id, r, 0);
+          });
+
+          // Changer de nombre de servants ne doit jamais faire planter
+          roles.forEach(function (r) {
+            [cfg.servantsMin, cfg.servantsMax].forEach(function (m) {
+              Moteur.normaliserEtat({ type: t, eveque: eveque, facultatives: facs, servants: m, role: r });
+            });
+          });
+        } catch (ex) {
+          erreur(lieu + ' : exception « ' + ex.message + ' »');
+        }
+      }
+    });
+  });
+});
+
+function controlerHtml(html, lieu) {
+  if (!html || html.length < 50) erreur(lieu + ' : contenu vide');
+  if (/\[\[|\]\]/.test(html)) erreur(lieu + ' : lien de glossaire non transformé');
+  if (/undefined|\bnull\b|NaN/.test(html)) erreur(lieu + ' : « undefined », « null » ou « NaN » dans la page');
+}
+
+/* Les points ouverts de A_VERIFIER.md devraient être utilisés quelque part. */
+var ouverts = (aVerifier.split(/##\s*Points résolus/i)[0].match(/\|\s*(V\d+)\s*\|/g) || [])
+  .map(function (s) { return s.replace(/[|\s]/g, ''); });
+ouverts.forEach(function (v) {
+  if (!refsUtilisees[v]) avertir('Point ouvert ' + v + ' : aucune action des données n’y renvoie (il peut concerner une phase à venir).');
+});
+
+/* ---------------------------------------------------------------------
+   3 et 4. Code du site : pas d'Internet, pas de module ; pas de citation
+   de page ou de chapitre
+   --------------------------------------------------------------------- */
+function fichiersSite() {
+  var liste = ['index.html', 'css/style.css'];
+  function parcourir(dossier) {
+    fs.readdirSync(path.join(RACINE, dossier)).forEach(function (nom) {
+      var rel = dossier + '/' + nom;
+      if (fs.statSync(path.join(RACINE, rel)).isDirectory()) parcourir(rel);
+      else if (/\.js$/.test(nom)) liste.push(rel);
+    });
+  }
+  parcourir('js');
+  return liste;
+}
+
+var INTERDITS = [
+  { motif: /https?:\/\//i, message: 'adresse Internet' },
+  { motif: /\/\/[a-z0-9-]+\.[a-z]{2,}\//i, message: 'adresse Internet sans protocole' },
+  { motif: /\bfetch\s*\(/, message: 'appel fetch()' },
+  { motif: /^\s*import[\s{*]/m, message: 'import de module' },
+  { motif: /\bimport\s*\(/, message: 'import() dynamique' },
+  { motif: /^\s*export\s/m, message: 'export de module' },
+  { motif: /\brequire\s*\(/, message: 'require()' },
+  { motif: /XMLHttpRequest|WebSocket|sendBeacon/, message: 'requête réseau' },
+  { motif: /type\s*=\s*["']module["']/, message: 'script de type module' }
+];
+var CITATIONS = /\b(?:[Pp]p?\.|[Pp]ages?|[Cc]hap\.|[Cc]hapitres?)(?:\s*\d+|\s+[IVXL]+\b)|§\s*\d|\bn°\s*\d/;
+
+fichiersSite().forEach(function (rel) {
+  var texte = lire(rel);
+  INTERDITS.forEach(function (i) {
+    if (i.motif.test(texte)) erreur(rel + ' : ' + i.message + ' interdit(e)');
+  });
+  var lignes = texte.split('\n');
+  lignes.forEach(function (ligne, i) {
+    if (CITATIONS.test(ligne)) erreur(rel + ' ligne ' + (i + 1) + ' : citation de page, de chapitre ou de paragraphe');
+  });
+});
+
+terminer();
+
+function terminer() {
+  console.log('Vérification du site « Messe tridentine »');
+  console.log('------------------------------------------');
+  if (typeof nbConfigurations !== 'undefined') {
+    console.log('Configurations contrôlées : ' + nbConfigurations + ' ; fiches contrôlées : ' + nbFiches + '.');
+  }
+  avertissements.forEach(function (a) { console.log('Avertissement : ' + a); });
+  erreurs.slice(0, 200).forEach(function (e) { console.log('ERREUR : ' + e); });
+  if (erreurs.length > 200) console.log('… et ' + (erreurs.length - 200) + ' autres erreurs.');
+  console.log(erreurs.length ? erreurs.length + ' erreur(s).' : 'Aucune erreur.');
+  process.exit(erreurs.length ? 1 : 0);
+}

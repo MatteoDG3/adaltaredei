@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messe tridentine — cérémonial par rôle</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- En-tête imprimé seulement -->
+  <p id="entete-impression" class="seulement-impression">Messe tridentine (Missel romain de 1962) — <span id="resume-impression"></span></p>
+
+  <div class="mise-en-page">
+
+    <!-- Colonne de gauche (ordinateur) / panneau repliable en haut (téléphone) -->
+    <aside id="parametres" class="parametres">
+      <button type="button" id="bouton-parametres" class="bouton-parametres" aria-controls="formulaire" aria-expanded="true">
+        <span class="titre-site">Messe tridentine</span>
+        <span id="resume-parametres" class="resume-parametres"></span>
+      </button>
+
+      <form id="formulaire" class="formulaire" onsubmit="return false;">
+        <h1 class="titre-ordinateur">Messe tridentine<br><small>Cérémonial par rôle — Missel de 1962</small></h1>
+
+        <label class="champ-form" for="choix-type">Type de messe</label>
+        <select id="choix-type"></select>
+
+        <label class="case"><input type="checkbox" id="choix-eveque"> Évêque diocésain présent</label>
+        <p id="explication-eveque" class="explication" hidden></p>
+
+        <div id="zone-facultatives"></div>
+
+        <label class="champ-form" for="choix-servants">Nombre de servants : <strong id="valeur-servants"></strong>
+          <span class="discret">(<span id="limites-servants"></span>, cérémoniaire compris, clergé non compté)</span></label>
+        <input type="range" id="choix-servants" step="1">
+        <p id="composition" class="composition"></p>
+
+        <label class="champ-form" for="choix-role">Rôle</label>
+        <select id="choix-role"></select>
+
+        <div class="boutons">
+          <button type="button" id="bouton-glossaire">Glossaire</button>
+          <button type="button" id="bouton-imprimer">Imprimer la fiche</button>
+        </div>
+
+        <p class="avertissement">Sources : rubriques du Missel romain de 1962 ; Fortescue, O’Connell et Reid, <i>The Ceremonies of the Roman Rite Described</i> ; Le Vavasseur, Haegy et Stercky ; <i lang="la">Caeremoniale Episcoporum</i>. Les usages varient selon les lieux : les actions « usage courant » et « à vérifier » sont signalées comme telles.</p>
+      </form>
+    </aside>
+
+    <!-- Colonne centrale : fiche ou vue d'ensemble -->
+    <main class="centre">
+      <nav id="sommaire" class="zone-sommaire" aria-label="Sommaire"></nav>
+      <div id="contenu"></div>
+    </main>
+
+    <!-- Colonne de droite : plan du chœur -->
+    <div id="colonne-plan" class="colonne-plan">
+      <figure id="plan" class="plan">
+        <figcaption>
+          <strong id="titre-plan">Plan du chœur</strong>
+        </figcaption>
+        <svg id="svg-plan" viewBox="0 0 400 520" role="img" aria-label="Plan du chœur vu de dessus, autel en haut"></svg>
+        <ul id="legende-plan" class="legende-plan"></ul>
+        <p class="discret">Schéma indicatif, vu de dessus depuis la nef : la disposition réelle dépend de chaque église.</p>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Fenêtre du glossaire -->
+  <div id="fenetre" class="fenetre" hidden>
+    <div class="cadre-fenetre" role="dialog" aria-modal="true" aria-labelledby="titre-fenetre">
+      <button type="button" id="fermer-fenetre" class="fermer-fenetre" aria-label="Fermer">×</button>
+      <div id="contenu-fenetre"></div>
+    </div>
+  </div>
+
+  <!-- Données (chaque fichier définit une variable globale), puis moteur -->
+  <script src="js/donnees/commun.js"></script>
+  <script src="js/donnees/aspersion.js"></script>
+  <script src="js/donnees/basse.js"></script>
+  <script src="js/donnees/chantee.js"></script>
+  <script src="js/donnees/solennelle.js"></script>
+  <script src="js/donnees/pontificale.js"></script>
+  <script src="js/plan-choeur.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
