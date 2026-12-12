@@ -4,17 +4,11 @@ Chaque point porte un numéro (Vnn) repris dans les fichiers. « Fichier » indi
 
 ## Points ouverts
 
-Phase 4b, réponses V81–V88 (12 décembre 2026) : divergences avec les fiches du clergé (phase 4a) et question dérivée.
-
-| N° | Fichier | Question |
-|---|---|---|
-| V89 | js/donnees/solennelle.js (thuriféraire, diacre) | Évêque au trône, offertoire : après l’encensement de l’évêque (par le prêtre assistant) et des assistants du trône (par le diacre), qui encense le chœur ? La réponse V82 (Stehle) fait accompagner le diacre par le thuriféraire « ensuite au chœur », ce qui suppose que le diacre encense aussi le chœur ; les fiches de la phase 4a font encenser le chœur par le thuriféraire, après l’encensement du diacre. |
-| V90 | js/donnees/solennelle.js (thuriféraire, diacre, sous-diacre) | Évêque au trône, avant l’évangile : le diacre va-t-il au trône avec le thuriféraire pour la bénédiction de l’encens (réponse V88 : le thuriféraire « suit d’abord le diacre au trône »), alors que la fiche du diacre (phase 4a) le fait attendre au milieu du marchepied ? Pendant la bénédiction du diacre, le sous-diacre est-il à genoux avec tous (V88) ou debout à la gauche du diacre (phase 4a) ? |
-| V91 | js/donnees/solennelle.js (prêtre assistant, premier cérémoniaire, servants du trône) | Paix aux servants du trône (choix V87, par extension de la messe pontificale) : est-ce bien le prêtre assistant qui la donne au premier cérémoniaire, après le sous-diacre, et le premier cérémoniaire la porte-t-il au porte-livre, qui la transmet au porte-bougeoir puis au caudataire (ordre retenu), ou la donne-t-il lui-même à chacun ? |
+Aucun point ouvert au 12 décembre 2026 (fin de la phase 4b).
 
 ## Points résolus (réponses du 11 décembre 2026)
 
-Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, `sources/reponses-V22-V29-V32.md` et `sources/decisions-V03-V04-V21-V25-V26-V28-V33.md` , `sources/reponses-V34-V35-V37.md` , `sources/reponses-V36-V43.md` `sources/decisions-V48-V49-V50.md`, `sources/reponses-V51-V57.md` et `sources/reponses-V58-V59.md`, `sources/reponses-V60-V65.md`, `sources/reponses-V66-V76.md`, `sources/reponses-V77-V80.md`, `sources/reponses-V81-V88.md`.
+Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, `sources/reponses-V22-V29-V32.md` et `sources/decisions-V03-V04-V21-V25-V26-V28-V33.md` , `sources/reponses-V34-V35-V37.md` , `sources/reponses-V36-V43.md` `sources/decisions-V48-V49-V50.md`, `sources/reponses-V51-V57.md` et `sources/reponses-V58-V59.md`, `sources/reponses-V60-V65.md`, `sources/reponses-V66-V76.md`, `sources/reponses-V77-V80.md`, `sources/reponses-V81-V88.md`, `sources/reponses-V89-V91.md`.
 
 | N° | Réponse retenue | Appliqué dans |
 |---|---|---|
@@ -107,3 +101,6 @@ Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, 
 | V86 | Prières au bas de l’autel : premier cérémoniaire du côté de l’Épître, second du côté de l’Évangile ; coussin placé par un servant sous la direction du premier cérémoniaire ; le second accompagne le sous-diacre qui porte la paix (Fortescue ; Stehle). | js/donnees/solennelle.js (cérémoniaires), js/donnees/aspersion.js |
 | V87 | Servants du trône : paix reçue des cérémoniaires ; à la communion, juste avant les cérémoniaires (second, puis premier en fin de ligne) (choix de l’utilisateur). Question dérivée : V91. | js/donnees/solennelle.js (servants du trône, cérémoniaires, prêtre assistant) |
 | V88 | Le thuriféraire fait bénir l’encens au trône, puis revient attendre devant l’autel ; cortège au trône : thuriféraire, acolytes, sous-diacre, diacre ; tous à genoux pendant la bénédiction du diacre, les acolytes en ligne derrière les ministres (Fortescue ; Stehle ; choix de l’utilisateur). Question dérivée : V90. | js/donnees/solennelle.js (cérémoniaires, thuriféraire, naviculaire, acolytes) |
+| V89 | À l’offertoire, après le prêtre assistant et les diacres assistants, le diacre encense le chœur, le thuriféraire à sa gauche ; le thuriféraire encense ensuite le diacre, puis le reste comme à l’ordinaire (Stehle ; Fortescue). | js/donnees/solennelle.js (diacre, thuriféraire, cérémoniaires) |
+| V90 | Vers la fin du graduel, le diacre pose le livre sur l’autel, va au trône baiser la main de l’évêque, à genoux ; le thuriféraire l’y suit pour la bénédiction de l’encens ; le diacre revient dire *Munda cor meum* à genoux sur le degré inférieur, au milieu. Pendant la bénédiction du diacre, tous à genoux, sous-diacre compris (sauf chanoine) ; les assistants du trône debout (Fortescue ; Stehle). | js/donnees/solennelle.js (diacre, sous-diacre, thuriféraire, évêque, prêtre assistant, cérémoniaires) |
+| V91 | Le prêtre assistant donne la paix au premier cérémoniaire, qui la porte au porte-livre ; celui-ci la transmet au porte-bougeoir, puis au caudataire. Le second cérémoniaire la reçoit du sous-diacre (extension de la messe pontificale, Fortescue ; Stehle ; choix de l’utilisateur). | js/donnees/solennelle.js (prêtre assistant, cérémoniaires, servants du trône) |
