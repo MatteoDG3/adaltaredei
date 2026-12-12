@@ -438,14 +438,17 @@ PARTIES_FACULTATIVES.aspersion = {
         'ceremoniaire': {
           deroule: {
             'aspersion': {
-              posture: 'À genoux *in plano*, du côté de l’Épître, pendant l’aspersion de l’autel ; puis debout.',
-              position: 'bas-cote-epitre',
+              posture: { sansEveque: 'À genoux *in plano*, du côté de l’Épître, pendant l’aspersion de l’autel ; puis debout.', avecEveque: 'Debout près du trône, de l’intonation de l’antienne à l’oraison.' },
+              position: { sansEveque: 'bas-cote-epitre', avecEveque: 'pres-trone' },
               actions: [
-                { signal: 'Le célébrant asperge les servants.', action: 'Il se signe en recevant l’eau bénite et se lève.', position: 'bas-cote-epitre', niveau: 'rubrique' },
-                { signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Il conduit le célébrant et ses ministres à travers l’église pendant l’aspersion du peuple, puis les ramène au bas des marches.', position: 'nef', niveau: 'rubrique', note: 'Réponse V65 (Fortescue, O’Connell et Reid).' },
-                { signal: 'Le chœur achève l’antienne ; le célébrant est revenu au bas des marches.', action: 'Il prend le livre (ou le carton) des versets et de l’oraison et le passe ouvert au diacre et au sous-diacre, qui le tiennent devant le célébrant pour les versets et l’oraison ; il le reprend ensuite.', position: 'bas-milieu', niveau: 'rubrique', note: 'Réponse de l’utilisateur (V51).' },
-                { signal: 'Le chœur a répondu *Amen* à l’oraison.', action: 'Il remet le livre à sa place et précède le clergé à la banquette par le chemin le plus court ; il aide le célébrant à quitter la chape et à revêtir le manipule et la chasuble, et présente leurs manipules aux ministres.', position: 'pres-banquette', niveau: 'usage' },
-                { signal: 'Le clergé revient au bas des marches par le chemin le plus long.', action: 'Il le précède, fait la génuflexion *in plano* avec lui et s’agenouille du côté de l’Épître pour les prières au bas de l’autel.', position: 'bas-cote-epitre', niveau: 'usage' }
+                { si: { eveque: false }, signal: 'Le célébrant asperge les servants.', action: 'Il se signe en recevant l’eau bénite et se lève.', position: 'bas-cote-epitre', niveau: 'rubrique' },
+                { si: { eveque: false }, signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Il conduit le célébrant et ses ministres à travers l’église pendant l’aspersion du peuple, puis les ramène au bas des marches.', position: 'nef', niveau: 'rubrique', note: 'Réponse V65 (Fortescue, O’Connell et Reid).' },
+                { si: { eveque: false }, signal: 'Le chœur achève l’antienne ; le célébrant est revenu au bas des marches.', action: 'Il prend le livre (ou le carton) des versets et de l’oraison et le passe ouvert au diacre et au sous-diacre, qui le tiennent devant le célébrant pour les versets et l’oraison ; il le reprend ensuite.', position: 'bas-milieu', niveau: 'rubrique', note: 'Réponse de l’utilisateur (V51).' },
+                { si: { eveque: false }, signal: 'Le chœur a répondu *Amen* à l’oraison.', action: 'Il remet le livre à sa place et précède le clergé à la banquette par le chemin le plus court ; il aide le célébrant à quitter la chape et à revêtir le manipule et la chasuble, et présente leurs manipules aux ministres.', position: 'pres-banquette', niveau: 'usage' },
+                { si: { eveque: false }, signal: 'Le clergé revient au bas des marches par le chemin le plus long.', action: 'Il le précède, fait la génuflexion *in plano* avec lui et s’agenouille du côté de l’Épître pour les prières au bas de l’autel.', position: 'bas-cote-epitre', niveau: 'usage' },
+                { si: { eveque: true }, signal: 'Le célébrant entonne *Asperges me* (ou *Vidi aquam*).', action: 'Il avertit l’évêque de se lever ; l’évêque ôte sa barrette et la confie au premier diacre assistant.', position: 'pres-trone', niveau: 'usage' },
+                { si: { eveque: true }, signal: 'Le célébrant arrive devant le trône avec le second cérémoniaire et le thuriféraire.', action: 'Il se tient de côté pendant que le célébrant présente l’aspersoir à l’évêque ; il se signe quand l’évêque asperge les servants du trône.', position: 'pres-trone', niveau: 'rubrique', note: 'RECAPITULATIF 3.6 (Cérémonial des évêques).' },
+                { si: { eveque: true }, signal: 'Après l’oraison, le célébrant va à la banquette changer de vêtements.', action: 'Il avertit l’évêque et ses assistants de s’asseoir.', position: 'pres-trone', niveau: 'usage' }
               ]
             }
           }
@@ -579,13 +582,15 @@ PARTIES_FACULTATIVES.aspersion = {
         'ceremoniaire-2': {
           deroule: {
             'aspersion': {
-              posture: 'Debout près du trône ; il conduit le célébrant au trône et l’en ramène.',
-              position: 'pres-trone',
+              posture: 'À genoux *in plano*, du côté de l’Évangile, pendant l’aspersion de l’autel ; puis debout, avec le célébrant.',
+              position: 'bas-cote-evangile',
               actions: [
-                { signal: 'Le célébrant a aspergé l’autel et se lève.', action: 'Il va le prendre au bas de l’autel et le précède au trône (génuflexion *in plano* au milieu) ; il se tient de côté pendant que le célébrant présente l’aspersoir à l’évêque.', position: 'devant-trone', niveau: 'rubrique', note: 'Le célébrant va au trône avec le second cérémoniaire et le porte-bénitier (Cérémonial des évêques).' },
-                { signal: 'L’évêque, ayant reçu l’aspersoir du célébrant, asperge ses assistants et les servants du trône.', action: 'Incliné, il se signe en recevant l’eau bénite.', position: 'devant-trone', niveau: 'rubrique', note: 'RECAPITULATIF 3.6 (Cérémonial des évêques).' },
-                { signal: 'Le célébrant a repris l’aspersoir et salué l’évêque.', action: 'Il le reconduit au bas de l’autel (génuflexion *in plano* au milieu), puis revient près du trône.', position: 'pres-trone', niveau: 'usage' },
-                { signal: 'Après l’oraison, le célébrant va à la banquette changer de vêtements.', action: 'Il avertit l’évêque et ses assistants de s’asseoir.', position: 'pres-trone', niveau: 'usage' }
+                { signal: 'Le célébrant a aspergé l’autel et se lève.', action: 'Il le précède au trône (génuflexion *in plano* au milieu), fait la génuflexion à l’évêque et se tient de côté pendant que le célébrant présente l’aspersoir à l’évêque ; il se signe quand l’évêque asperge les servants du trône.', position: 'devant-trone', niveau: 'rubrique', note: 'Le célébrant va au trône avec le second cérémoniaire et le porte-bénitier (Cérémonial des évêques).' },
+                { signal: 'Le célébrant a repris l’aspersoir et salué l’évêque.', action: 'Il fait la génuflexion à l’évêque et reconduit le célébrant au bas de l’autel (génuflexion *in plano* au milieu).', position: 'bas-milieu', niveau: 'usage' },
+                { signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Il conduit le célébrant et ses ministres à travers l’église pendant l’aspersion du peuple, puis les ramène au bas des marches.', position: 'nef', niveau: 'rubrique', note: 'Réponse V65 (Fortescue, O’Connell et Reid).' },
+                { signal: 'Le chœur achève l’antienne ; le célébrant est revenu au bas des marches.', action: 'Il prend le livre (ou le carton) des versets et de l’oraison et le passe ouvert au diacre et au sous-diacre, qui le tiennent devant le célébrant pour les versets et l’oraison ; il le reprend ensuite.', position: 'bas-milieu', niveau: 'rubrique', note: 'Réponse de l’utilisateur (V51).' },
+                { signal: 'Le chœur a répondu *Amen* à l’oraison.', action: 'Il remet le livre à sa place et précède le clergé à la banquette par le chemin le plus court ; il aide le célébrant à quitter la chape et à revêtir le manipule et la chasuble, et présente leurs manipules aux ministres.', position: 'pres-banquette', niveau: 'usage' },
+                { signal: 'Le clergé revient au bas des marches par le chemin le plus long.', action: 'Il le précède, fait la génuflexion *in plano* avec lui et s’agenouille du côté de l’Évangile pour les prières au bas de l’autel.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Second cérémoniaire du côté de l’Évangile (Fortescue, O’Connell et Reid, V86).' }
               ]
             }
           }
@@ -593,10 +598,10 @@ PARTIES_FACULTATIVES.aspersion = {
         'porte-livre': {
           deroule: {
             'aspersion': {
-              posture: 'Debout près du trône, de l’intonation de l’antienne à l’oraison.',
-              position: 'pres-trone',
+              posture: 'Debout à la gauche du trône, de l’intonation de l’antienne à l’oraison.',
+              position: 'pres-trone-gauche',
               actions: [
-                { signal: 'L’évêque, ayant reçu l’aspersoir du célébrant, asperge ses assistants et les servants du trône.', action: 'Incliné, il se signe en recevant l’eau bénite.', position: 'pres-trone', niveau: 'rubrique', note: 'RECAPITULATIF 3.6 (Cérémonial des évêques).' }
+                { signal: 'L’évêque, ayant reçu l’aspersoir du célébrant, asperge ses assistants et les servants du trône.', action: 'Incliné, il se signe en recevant l’eau bénite.', position: 'pres-trone-gauche', niveau: 'rubrique', note: 'RECAPITULATIF 3.6 (Cérémonial des évêques).' }
               ]
             }
           }
@@ -604,10 +609,10 @@ PARTIES_FACULTATIVES.aspersion = {
         'porte-bougeoir': {
           deroule: {
             'aspersion': {
-              posture: 'Debout près du trône, de l’intonation de l’antienne à l’oraison.',
-              position: 'pres-trone',
+              posture: 'Debout à la droite du trône, de l’intonation de l’antienne à l’oraison.',
+              position: 'pres-trone-droite',
               actions: [
-                { signal: 'L’évêque, ayant reçu l’aspersoir du célébrant, asperge ses assistants et les servants du trône.', action: 'Incliné, il se signe en recevant l’eau bénite.', position: 'pres-trone', niveau: 'rubrique', note: 'RECAPITULATIF 3.6 (Cérémonial des évêques).' }
+                { signal: 'L’évêque, ayant reçu l’aspersoir du célébrant, asperge ses assistants et les servants du trône.', action: 'Incliné, il se signe en recevant l’eau bénite.', position: 'pres-trone-droite', niveau: 'rubrique', note: 'RECAPITULATIF 3.6 (Cérémonial des évêques).' }
               ]
             }
           }
@@ -615,11 +620,11 @@ PARTIES_FACULTATIVES.aspersion = {
         'caudataire': {
           deroule: {
             'aspersion': {
-              posture: 'Debout à sa place au trône, de l’intonation de l’antienne à l’oraison ; il dispose la traîne quand l’évêque se lève.',
-              position: 'marche-trone',
+              posture: 'Debout à l’écart, près du trône, du côté de l’autel, de l’intonation de l’antienne à l’oraison.',
+              position: 'pres-trone-est',
               actions: [
-                { signal: 'Le célébrant entonne *Asperges me* ; l’évêque se lève.', action: 'Il se lève et dispose la traîne.', position: 'marche-trone', niveau: 'usage' },
-                { signal: 'L’évêque, ayant reçu l’aspersoir du célébrant, asperge ses assistants et les servants du trône.', action: 'Incliné, il se signe en recevant l’eau bénite.', position: 'marche-trone', niveau: 'rubrique', note: 'RECAPITULATIF 3.6 (Cérémonial des évêques).' }
+                { signal: 'Le célébrant entonne *Asperges me* ; l’évêque se lève.', action: 'Il se lève.', position: 'pres-trone-est', niveau: 'usage' },
+                { signal: 'L’évêque, ayant reçu l’aspersoir du célébrant, asperge ses assistants et les servants du trône.', action: 'Incliné, il se signe en recevant l’eau bénite.', position: 'pres-trone-est', niveau: 'rubrique', note: 'RECAPITULATIF 3.6 (Cérémonial des évêques).' }
               ]
             }
           }
