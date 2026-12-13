@@ -204,6 +204,7 @@ Les tableaux « nombre de servants → rôles » donnent la composition exacte p
 - **Lavabo** : quatre lavements (avant l'habillement ; après la lecture de l'offertoire au trône ; au Lavabo, après que le diacre a encensé l'évêque ; après l'ablution, au coin de l'Épître) ; aucun après la messe. Un servant, à genoux, tient le bassin et verse l'eau (Fortescue) ; le prêtre assistant présente la serviette. Sans servant du lavabo, les acolytes s'en chargent (Stehle) : le premier acolyte tient l'aiguière et le bassin, le second porte la serviette, que le prêtre assistant présente (usage attesté par un guide récent ; aucun texte classique ; choix de l'utilisateur, 11/12) **[V21, tranché]**.
 - **Grémial** : un servant l'apporte (le caudataire peut s'en charger) ; le premier diacre assistant l'étend sur les genoux de l'évêque.
 - **Servants** : 13 à 21.
+- Rédigé en phase 5a (12/12) : clergé (évêque célébrant, prêtre assistant en chape, diacres assistants en dalmatique, diacre, sous-diacre, sous-diacre porte-croix), avec une partie propre « Habillement de l’évêque au trône » ; corrigé le 13/12 selon les réponses V92 à V102 (Tierce non décrite, bas et sandales, mitres précieuse et orfrayée, places, paix, dévêtement au trône). Points ouverts V103 à V105. Servants : phase 5b.
 
 | Servants | Rôles | Fonctions cumulées |
 |---|---|---|
