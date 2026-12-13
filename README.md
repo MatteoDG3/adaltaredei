@@ -32,14 +32,14 @@ Chaque action a la forme suivante :
 { signal: 'Le célébrant a lu l’antienne d’offertoire et retire le voile du calice.',
   action: 'Il va à la crédence, prend les burettes de vin et d’eau…',
   position: 'coin-epitre-marches',   // identifiant d’une position de commun.js
-  niveau: 'rubrique',                // 'rubrique', 'usage' ou 'verifier'
-  note: 'Fortescue, O’Connell et Reid.' }
+  niveau: 'rubrique' }               // 'rubrique', 'usage' ou 'verifier'
 ```
 
 Champs facultatifs :
 
 - `voix`, `texte` et `livre` : pour le clergé ;
 - `ref` : obligatoire si le niveau est `'verifier'` ; c’est le numéro du point dans `A_VERIFIER.md` ;
+- `note` : une précision courte, écrite directement (pas de renvoi à une source, à un point Vnn ni à un choix) ;
 - `si` : une condition, par exemple `{ eveque: true }`, `{ avec: ['aspersion'] }` ou `{ roleAbsent: 'naviculaire' }`.
 
 Pour corriger une action, cherchez son texte dans le fichier de la messe concernée, modifiez-le, puis lancez la vérification.

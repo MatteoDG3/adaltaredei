@@ -115,7 +115,7 @@ DONNEES_TYPES.chantee = {
           position: 'sacristie',
           actions: [
             { signal: 'Avant de s’habiller.', action: 'Il prévoit la messe du jour (oraisons, préface, tons de ce qu’il chante) et vérifie avec le cérémoniaire (ou le servant) que le [[missel]] de l’autel est marqué et posé, fermé, au coin de l’Épître.', position: 'sacristie', niveau: 'usage' },
-            { signal: 'Missel vérifié.', action: 'Il prépare le calice (purificatoire, patène avec l’hostie, pale, voile, bourse avec le corporal), ou vérifie que le sacristain l’a fait. Avec un cérémoniaire, le calice reste à la crédence : le cérémoniaire l’apportera à l’autel pendant le chant du Credo (ou, sans Credo, au début du sermon). Sans cérémoniaire, ou s’il n’y a ni Credo ni sermon, le calice est posé d’avance sur l’autel, au milieu, sur le corporal étendu, la bourse dressée du côté de l’Évangile.', position: 'sacristie', niveau: 'usage', note: 'Usage indiqué par l’utilisateur (V34).' },
+            { signal: 'Missel vérifié.', action: 'Il prépare le calice (purificatoire, patène avec l’hostie, pale, voile, bourse avec le corporal), ou vérifie que le sacristain l’a fait. Avec un cérémoniaire, le calice reste à la crédence : le cérémoniaire l’apportera à l’autel pendant le chant du Credo (ou, sans Credo, au début du sermon). Sans cérémoniaire, ou s’il n’y a ni Credo ni sermon, le calice est posé d’avance sur l’autel, au milieu, sur le corporal étendu, la bourse dressée du côté de l’Évangile.', position: 'sacristie', niveau: 'usage' },
             { signal: 'Calice en place.', action: 'Il se lave les mains.', position: 'sacristie', texte: 'Da, Domine, virtutem manibus meis…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique' },
             { signal: 'Mains lavées.', action: 'Il prend l’[[amict]], en baise la croix, le pose d’abord sur la tête puis l’abaisse sur le cou et les épaules, et en noue les cordons.', position: 'sacristie', texte: 'Impone, Domine, capiti meo galeam salutis…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique' },
             { signal: 'Amict mis.', action: 'Il revêt l’[[aube]].', position: 'sacristie', texte: 'Dealba me, Domine…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique' },
@@ -125,7 +125,7 @@ DONNEES_TYPES.chantee = {
             { si: { sans: ['aspersion'] }, signal: 'Étole croisée.', action: 'Il revêt la [[chasuble]].', position: 'sacristie', texte: 'Domine, qui dixisti: Jugum meum suave est…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique' },
             { si: { avec: ['aspersion'] }, signal: 'Cordon noué.', action: 'Sans prendre le manipule, il baise la croix de l’étole, la pose sur le cou et la croise sur la poitrine ; puis il revêt la [[chape]] de la couleur du jour, que le cérémoniaire (ou le servant) agrafe sur la poitrine.', position: 'sacristie', texte: 'Redde mihi, Domine, stolam immortalitatis…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique', note: 'Jamais de manipule avec la chape. Sans chape, il reste en aube et étole. La chasuble et le manipule sont préparés à la banquette.' },
             { signal: 'Il est habillé.', action: 'Il se couvre de la [[barrette]] et attend, mains jointes, le signal du départ.', position: 'sacristie', niveau: 'usage' },
-            { si: { eveque: true, sans: ['aspersion'], rolePresent: 'thuriferaire' }, signal: 'Évêque présent : le thuriféraire lui présente l’encensoir avant le départ.', action: 'Il met l’encens et le bénit, comme à l’autel.', position: 'sacristie', texte: 'Ab illo benedicaris, in cujus honore cremaberis. Amen.', voix: 'basse', livre: 'Missel, Ritus servandus (encensement)', niveau: 'usage', note: 'Encensoir porté allumé, l’encens imposé, en présence de l’évêque (V41) ; imposé par le célébrant, comme à l’autel où l’évêque en mozette ne bénit pas l’encens (Stehle) : choix de l’utilisateur (V50).' },
+            { si: { eveque: true, sans: ['aspersion'], rolePresent: 'thuriferaire' }, signal: 'Évêque présent : le thuriféraire lui présente l’encensoir avant le départ.', action: 'Il met l’encens et le bénit, comme à l’autel.', position: 'sacristie', texte: 'Ab illo benedicaris, in cujus honore cremaberis. Amen.', voix: 'basse', livre: 'Missel, Ritus servandus (encensement)', niveau: 'usage', note: 'Encensoir porté allumé, l’encens imposé par le célébrant ; l’évêque en mozette ne bénit pas l’encens.' },
             { signal: 'Le cérémoniaire (ou le premier des servants) donne le signal.', action: 'Il fait avec les servants une [[inclination-tete|inclination de tête]] à la croix de la sacristie, puis suit les servants.', position: 'sacristie', niveau: 'rubrique' }
           ]
         },
@@ -136,7 +136,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Les servants sortent de la sacristie.', action: 'Il les suit d’un pas grave, mains jointes devant la poitrine, le dernier de la procession.', position: 'bas-milieu', niveau: 'rubrique' },
             { signal: 'Arrivé au bas des marches, au milieu.', action: 'Il se découvre et remet la barrette à celui qui se tient à sa droite (le cérémoniaire, ou à défaut le premier acolyte ou le servant), qui va la poser sur la banquette.', position: 'bas-milieu', niveau: 'rubrique' },
-            { si: { eveque: true }, signal: 'Barrette remise.', action: 'Il se tourne vers l’évêque, à son siège, le salue d’une [[inclination-profonde|inclination profonde]] et attend qu’il lui fasse signe de commencer.', position: 'bas-milieu', niveau: 'rubrique', note: 'Le Missel prescrit cette inclination profonde à l’évêque avant la révérence à l’autel.' },
+            { si: { eveque: true }, signal: 'Barrette remise.', action: 'Il se tourne vers l’évêque, à son siège, le salue d’une [[inclination-profonde|inclination profonde]] et attend qu’il lui fasse signe de commencer.', position: 'bas-milieu', niveau: 'rubrique', note: 'Cette inclination profonde à l’évêque précède la révérence à l’autel.' },
             { si: { sans: ['aspersion'] }, signal: 'Barrette remise (et, si l’évêque est présent, signal de commencer donné).', action: 'Il fait la révérence à l’autel avec les servants : [[genuflexion]] [[in-plano|*in plano*]] si le Saint-Sacrement est au tabernacle ; sinon [[inclination-profonde|inclination profonde]] à la croix.', position: 'bas-milieu', niveau: 'rubrique' },
             { si: { avec: ['aspersion'] }, signal: 'Barrette remise (et, si l’évêque est présent, signal de commencer donné).', action: 'Il fait la révérence à l’autel avec les servants, puis s’agenouille sur la marche inférieure, au milieu, pour l’aspersion (voir « Aspersion de l’eau bénite »).', position: 'bas-milieu', niveau: 'rubrique' }
           ]
@@ -150,10 +150,10 @@ DONNEES_TYPES.chantee = {
             { signal: 'Les servants ont répondu *Ad Deum qui laetificat…*', action: 'Il dit le psaume en alternant avec eux ; il incline la tête vers la croix au *Gloria Patri*.', position: 'bas-milieu', texte: 'Judica me, Deus…', voix: 'moyenne', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Psaume omis aux messes du temps de la Passion.' },
             { signal: 'Psaume achevé.', action: 'Il reprend l’antienne, puis se signe en disant *Adjutorium nostrum*.', position: 'bas-milieu', texte: 'Introibo ad altare Dei. — Adjutorium nostrum in nomine Domini.', voix: 'moyenne', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { signal: 'Les servants ont répondu *Qui fecit caelum et terram*.', action: 'Profondément incliné, mains jointes, il dit le Confiteor ; à *mea culpa, mea culpa, mea maxima culpa*, il se frappe trois fois la poitrine de la main droite. Il reste incliné pendant le *Misereatur* des servants, répond *Amen* et se redresse.', position: 'bas-milieu', texte: 'Confiteor Deo omnipotenti…', voix: 'moyenne', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
-            { si: { eveque: true }, signal: 'Au Confiteor, en présence de l’évêque.', action: 'Il dit « *tibi, pater* » au lieu de « *vobis, fratres* » et « *te, pater* » au lieu de « *vos, fratres* », en se tournant, profondément incliné, vers l’évêque.', position: 'bas-milieu', voix: 'moyenne', texte: 'Confiteor…', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Le Missel prescrit ces mots ; Le Vavasseur et Fortescue précisent que le célébrant se tourne vers l’évêque.' },
+            { si: { eveque: true }, signal: 'Au Confiteor, en présence de l’évêque.', action: 'Il dit « *tibi, pater* » au lieu de « *vobis, fratres* » et « *te, pater* » au lieu de « *vos, fratres* », en se tournant, profondément incliné, vers l’évêque.', position: 'bas-milieu', voix: 'moyenne', texte: 'Confiteor…', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Le célébrant se tourne vers l’évêque pour dire ces mots.' },
             { signal: 'Les servants ont dit leur Confiteor.', action: 'Mains jointes, il dit *Misereatur vestri*, puis se signe en disant *Indulgentiam*.', position: 'bas-milieu', texte: 'Misereatur vestri… — Indulgentiam, absolutionem…', voix: 'moyenne', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { signal: 'Les servants ont répondu *Amen*.', action: '[[inclination-mediocre|Médiocrement incliné]], mains jointes, il dit les versets ; il se redresse pour *Dominus vobiscum*, en étendant et joignant les mains, puis dit *Oremus*.', position: 'bas-milieu', texte: 'Deus, tu conversus… — Ostende nobis… — Domine, exaudi… — Dominus vobiscum. — Oremus.', voix: 'moyenne', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
-            { si: { eveque: true }, signal: 'Il a dit *Oremus*.', action: 'Avant de monter, il s’incline vers l’évêque.', position: 'bas-milieu', niveau: 'usage', note: 'Comme à la messe basse (Fortescue, Stehle).' },
+            { si: { eveque: true }, signal: 'Il a dit *Oremus*.', action: 'Avant de monter, il s’incline vers l’évêque.', position: 'bas-milieu', niveau: 'usage' },
             { signal: 'Il a dit *Oremus* (et, si l’évêque est présent, s’est incliné vers lui).', action: 'Mains jointes, il monte à l’autel en disant la prière.', position: 'milieu-marchepied', texte: 'Aufer a nobis…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { signal: 'Arrivé au milieu de l’autel.', action: 'Incliné, les mains jointes posées sur le bord de l’autel, il dit la prière ; à *quorum reliquiae hic sunt*, il pose les mains étendues sur l’autel de chaque côté et baise l’autel au milieu.', position: 'milieu-marchepied', texte: 'Oramus te, Domine…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' }
           ]
@@ -212,9 +212,9 @@ DONNEES_TYPES.chantee = {
             { si: { rolePresent: 'thuriferaire' }, signal: 'Le chœur a répondu *Gloria tibi, Domine*.', action: 'Il reçoit l’encensoir et encense le livre de trois coups doubles : au milieu, à sa gauche, à sa droite ; puis il rend l’encensoir.', position: 'coin-evangile-marchepied', niveau: 'rubrique' },
             { signal: '*Gloria tibi, Domine* chanté (et livre encensé, s’il y a de l’encens).', action: 'Mains jointes, il chante l’évangile ; au nom de Jésus, il incline la tête vers le livre, et il fait la génuflexion si le texte le marque.', position: 'coin-evangile-marchepied', texte: 'Évangile du jour', voix: 'chante', livre: 'Missel, Propre du jour', niveau: 'rubrique' },
             { si: { eveque: false }, signal: 'Fin de l’évangile.', action: 'Il soulève le missel des deux mains et baise le début du texte en disant la prière.', position: 'coin-evangile-marchepied', texte: 'Per evangelica dicta deleantur nostra delicta.', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
-            { si: { eveque: true }, signal: 'Fin de l’évangile.', action: 'Il ne baise pas le livre et ne dit pas *Per evangelica dicta* : le chapelain (ou celui qui en tient la place) porte le livre à baiser à l’évêque.', position: 'coin-evangile-marchepied', niveau: 'rubrique', note: 'Missel ; choix de l’utilisateur pour la messe chantée (V04).' },
+            { si: { eveque: true }, signal: 'Fin de l’évangile.', action: 'Il ne baise pas le livre et ne dit pas *Per evangelica dicta* : le chapelain (ou celui qui en tient la place) porte le livre à baiser à l’évêque.', position: 'coin-evangile-marchepied', niveau: 'rubrique' },
             { si: { rolePresent: 'thuriferaire' }, signal: 'Livre baisé (ou, si l’évêque est présent, porté à l’évêque).', action: 'Il se tourne vers celui qui l’encense, le cérémoniaire (sans cérémoniaire, le thuriféraire), et reçoit l’encensement de trois coups doubles (deux en présence de l’évêque), mains jointes, en inclinant la tête avant et après.', position: 'coin-evangile-marchepied', niveau: 'rubrique' },
-            { signal: 'Évangile achevé (et, s’il y a de l’encens, célébrant encensé).', action: 'Il revient au milieu de l’autel ; s’il prêche, il va d’abord à la banquette quitter le manipule (et, selon l’usage, la chasuble) ou se rend en chaire.', position: 'milieu-marchepied', niveau: 'usage', note: 'Le sermon ne fait pas partie du rite ; sa place et la tenue du prédicateur suivent l’usage du lieu.' }
+            { signal: 'Évangile achevé (et, s’il y a de l’encens, célébrant encensé).', action: 'Il revient au milieu de l’autel ; s’il prêche, il va d’abord à la banquette quitter le manipule (et, là où c’est l’usage, la chasuble) ou se rend en chaire.', position: 'milieu-marchepied', niveau: 'usage', note: 'Le sermon ne fait pas partie du rite ; sa place et la tenue du prédicateur varient d’une église à l’autre.' }
           ]
         },
 
@@ -234,7 +234,7 @@ DONNEES_TYPES.chantee = {
           position: 'milieu-marchepied',
           actions: [
             { signal: 'Le chœur a achevé le Credo (ou l’évangile est fini, s’il n’y a pas de Credo).', action: 'Il baise l’autel, se tourne vers le peuple et chante *Dominus vobiscum* ; revenu vers l’autel, il chante *Oremus* en inclinant la tête vers la croix, puis lit à voix basse l’antienne d’offertoire.', position: 'milieu-marchepied', texte: 'Dominus vobiscum. — Oremus. — Offertoire du jour.', voix: 'chante', livre: 'Missel, Propre du jour', niveau: 'rubrique', note: 'L’antienne d’offertoire est lue à voix basse.' },
-            { signal: 'Antienne d’offertoire lue.', action: 'Il découvre le calice et remet le voile au cérémoniaire (ou au premier acolyte, ou au servant), qui le plie en trois et le pose sur l’autel du côté de l’Épître ; il place le calice hors du corporal, du côté de l’Épître, prend la patène avec l’hostie, l’élève à la hauteur de la poitrine et dit la prière.', position: 'milieu-marchepied', texte: 'Suscipe, sancte Pater…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Le voile remis au servant et plié en trois : usage courant, comme à la messe basse.' },
+            { signal: 'Antienne d’offertoire lue.', action: 'Il découvre le calice et remet le voile au cérémoniaire (ou au premier acolyte, ou au servant), qui le plie en trois et le pose sur l’autel du côté de l’Épître ; il place le calice hors du corporal, du côté de l’Épître, prend la patène avec l’hostie, l’élève à la hauteur de la poitrine et dit la prière.', position: 'milieu-marchepied', texte: 'Suscipe, sancte Pater…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Le voile est remis au servant et plié en trois.' },
             { signal: 'Prière achevée.', action: 'Il trace avec la patène un signe de croix au-dessus du corporal, y dépose l’hostie, glisse la patène en partie sous le corporal du côté de l’Épître et la couvre du purificatoire.', position: 'milieu-marchepied', niveau: 'rubrique' },
             { signal: 'Hostie déposée.', action: 'Il porte le calice au coin de l’Épître, l’essuie avec le purificatoire, y verse le vin présenté par le premier acolyte (ou le servant) ; il bénit d’un signe de croix la burette d’eau présentée par le second acolyte (ou le servant) et en verse quelques gouttes.', position: 'coin-epitre-marchepied', texte: 'Deus, qui humanae substantiae…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'En présence de l’évêque, c’est toujours le célébrant qui bénit l’eau.' },
             { signal: 'Eau versée.', action: 'Il revient au milieu, élève le calice à la hauteur des yeux en disant la prière, trace avec lui un signe de croix au-dessus du corporal, le pose au milieu derrière l’hostie et le couvre de la pale.', position: 'milieu-marchepied', texte: 'Offerimus tibi, Domine…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
@@ -312,7 +312,7 @@ DONNEES_TYPES.chantee = {
             { signal: 'Le chœur a répondu *Et cum spiritu tuo*.', action: 'Il laisse tomber la parcelle dans le calice en disant la prière, couvre le calice et fait la génuflexion.', position: 'milieu-marchepied', texte: 'Haec commixtio…', voix: 'secret', livre: 'Missel, Canon de la messe', niveau: 'rubrique' },
             { signal: 'Génuflexion faite.', action: 'Médiocrement incliné, mains jointes, il dit l’Agnus Dei à voix basse en se frappant la poitrine à *miserere nobis* (deux fois) et à *dona nobis pacem*.', position: 'milieu-marchepied', texte: 'Agnus Dei…', voix: 'basse', livre: 'Missel, Canon de la messe', niveau: 'rubrique' },
             { signal: 'Agnus Dei dit.', action: 'Incliné, les mains jointes posées sur l’autel, il dit les trois oraisons avant la communion.', position: 'milieu-marchepied', texte: 'Domine Jesu Christe, qui dixisti… — Domine Jesu Christe, Fili Dei vivi… — Perceptio Corporis tui…', voix: 'secret', livre: 'Missel, Canon de la messe', niveau: 'rubrique', note: 'Sans l’évêque, la paix n’est pas donnée à la messe chantée.' },
-            { si: { eveque: true }, signal: 'Première oraison (*Domine Jesu Christe, qui dixisti*) achevée.', action: 'Il baise l’autel, puis l’[[instrument-paix|instrument de paix]] que lui présente le chapelain (ou celui qui en tient la place), en disant *Pax tecum* ; on lui répond *Et cum spiritu tuo*. Il dit ensuite les deux autres oraisons.', position: 'milieu-marchepied', texte: 'Pax tecum.', voix: 'basse', niveau: 'usage', note: 'Paix avec l’instrument à la messe chantée sans ministres sacrés et à l’évêque en habit de chœur (Le Vavasseur).' }
+            { si: { eveque: true }, signal: 'Première oraison (*Domine Jesu Christe, qui dixisti*) achevée.', action: 'Il baise l’autel, puis l’[[instrument-paix|instrument de paix]] que lui présente le chapelain (ou celui qui en tient la place), en disant *Pax tecum* ; on lui répond *Et cum spiritu tuo*. Il dit ensuite les deux autres oraisons.', position: 'milieu-marchepied', texte: 'Pax tecum.', voix: 'basse', niveau: 'usage', note: 'Paix avec l’instrument à la messe chantée sans ministres sacrés et à l’évêque en habit de chœur.' }
           ]
         },
 
@@ -331,9 +331,9 @@ DONNEES_TYPES.chantee = {
           position: 'milieu-marchepied',
           actions: [
             { signal: 'Il a communié au précieux Sang et des fidèles se présentent.', action: 'Il pose le calice sur le corporal, du côté de l’Épître, et le couvre de la pale ; il ouvre le [[tabernacle]], fait la génuflexion, en tire le [[ciboire]], le pose sur le corporal, le découvre et fait la génuflexion.', position: 'milieu-marchepied', niveau: 'rubrique' },
-            { signal: 'Les servants ont achevé le Confiteor.', action: 'Il se tourne d’un quart vers le côté de l’Épître (vers sa droite), pose la main gauche sur l’autel et, la main droite sous la poitrine, dit *Misereatur vestri* ; puis, sans se tourner davantage vers les fidèles, il trace de la main droite un signe de croix en disant *Indulgentiam*. Il se retourne vers l’autel et fait la génuflexion.', position: 'milieu-marchepied', texte: 'Misereatur vestri… — Indulgentiam, absolutionem et remissionem peccatorum vestrorum…', voix: 'haute', niveau: 'usage', note: 'Prières supprimées à cet endroit par le Code des rubriques de 1960, mais maintenues par l’usage, notamment dans la plupart des paroisses de France.' },
+            { signal: 'Les servants ont achevé le Confiteor.', action: 'Il se tourne d’un quart vers le côté de l’Épître (vers sa droite), pose la main gauche sur l’autel et, la main droite sous la poitrine, dit *Misereatur vestri* ; puis, sans se tourner davantage vers les fidèles, il trace de la main droite un signe de croix en disant *Indulgentiam*. Il se retourne vers l’autel et fait la génuflexion.', position: 'milieu-marchepied', texte: 'Misereatur vestri… — Indulgentiam, absolutionem et remissionem peccatorum vestrorum…', voix: 'haute', niveau: 'usage', note: 'Prières supprimées à cet endroit en 1960, mais maintenues par l’usage, notamment dans la plupart des paroisses de France.' },
             { signal: 'Retourné vers l’autel, génuflexion faite.', action: 'Il prend une hostie et la tient au-dessus du ciboire ; tourné vers le peuple, au milieu de l’autel, il dit *Ecce Agnus Dei*, puis trois fois *Domine, non sum dignus*.', position: 'milieu-marchepied', texte: 'Ecce Agnus Dei… — Domine, non sum dignus…', voix: 'haute', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
-            { signal: 'Les servants qui communient sont à genoux sur le bord du marchepied.', action: 'Il leur donne d’abord la communion, en commençant par celui qui est à l’extrémité du côté de l’Épître (le thuriféraire, s’il y en a un) et en finissant par le cérémoniaire ; puis il descend au [[rail-communion|rail de communion]] et la distribue en commençant du côté de l’Épître ; pour chacun, il trace avec l’hostie un signe de croix au-dessus du ciboire en disant la formule.', position: 'rail-communion', texte: 'Corpus Domini nostri Jesu Christi custodiat animam tuam in vitam aeternam. Amen.', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Le chœur chante pendant ce temps l’antienne de communion (avec ses versets) ou un chant permis. Ordre des servants : indiqué par l’utilisateur.' },
+            { signal: 'Les servants qui communient sont à genoux sur le bord du marchepied.', action: 'Il leur donne d’abord la communion, en commençant par celui qui est à l’extrémité du côté de l’Épître (le thuriféraire, s’il y en a un) et en finissant par le cérémoniaire ; puis il descend au [[rail-communion|rail de communion]] et la distribue en commençant du côté de l’Épître ; pour chacun, il trace avec l’hostie un signe de croix au-dessus du ciboire en disant la formule.', position: 'rail-communion', texte: 'Corpus Domini nostri Jesu Christi custodiat animam tuam in vitam aeternam. Amen.', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Le chœur chante pendant ce temps l’antienne de communion (avec ses versets) ou un chant permis.' },
             { signal: 'Communion distribuée.', action: 'Il remonte à l’autel, pose le ciboire sur le corporal, fait tomber dans le calice les parcelles du [[plateau-communion|plateau de communion]] qu’on lui présente, couvre le ciboire, fait la génuflexion, le remet au tabernacle et ferme celui-ci après une nouvelle génuflexion.', position: 'milieu-marchepied', niveau: 'rubrique' }
           ]
         },
@@ -344,7 +344,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Communion achevée.', action: 'Restant au milieu de l’autel, il tend le calice vers le premier acolyte (ou le servant), monté à sa droite, qui y verse un peu de vin ; il dit la prière et prend cette [[purification]].', position: 'milieu-marchepied', texte: 'Quod ore sumpsimus…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { signal: 'Purification prise.', action: 'Il va au coin de l’Épître et tient le pouce et l’index de chaque main au-dessus du calice ; on y verse le vin puis l’eau ; il dit la prière.', position: 'coin-epitre-marchepied', texte: 'Corpus tuum, Domine…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
-            { signal: 'Ablutions versées.', action: 'Il revient au milieu, s’essuie les doigts avec le purificatoire, prend l’[[ablutions|ablution]], essuie la bouche et le calice, puis recouvre le calice : purificatoire, patène, pale, voile, et la bourse avec le corporal plié ; il le laisse au milieu de l’autel.', position: 'milieu-marchepied', niveau: 'rubrique', note: 'Le voile et la bourse lui sont présentés par un servant venu à sa gauche (usage courant, comme à la messe basse).' }
+            { signal: 'Ablutions versées.', action: 'Il revient au milieu, s’essuie les doigts avec le purificatoire, prend l’[[ablutions|ablution]], essuie la bouche et le calice, puis recouvre le calice : purificatoire, patène, pale, voile, et la bourse avec le corporal plié ; il le laisse au milieu de l’autel.', position: 'milieu-marchepied', niveau: 'rubrique', note: 'Le voile et la bourse lui sont présentés par un servant venu à sa gauche.' }
           ]
         },
 
@@ -365,7 +365,7 @@ DONNEES_TYPES.chantee = {
             { signal: 'Revenu au milieu.', action: 'Il baise l’autel, se tourne vers le peuple, chante *Dominus vobiscum* puis, mains jointes, *Ite, missa est*, et se retourne vers l’autel.', position: 'milieu-marchepied', texte: 'Dominus vobiscum. — Ite, missa est.', voix: 'chante', livre: 'Missel, Ordinaire de la messe (tons de l’*Ite* en annexe)', niveau: 'rubrique', note: '*Benedicamus Domino* (tourné vers l’autel) seulement si une autre action liturgique suit immédiatement ; la bénédiction est alors omise.' },
             { signal: 'Le chœur a répondu *Deo gratias*.', action: 'Incliné, les mains jointes posées sur l’autel, il dit la prière, puis baise l’autel.', position: 'milieu-marchepied', texte: 'Placeat tibi, sancta Trinitas…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { si: { eveque: false }, signal: 'Autel baisé, après *Ite, missa est*.', action: 'Il lève les yeux, étend, élève et joint les mains et incline la tête vers la croix en disant *Benedicat vos omnipotens Deus* ; il se tourne vers le peuple par sa droite et le bénit d’un seul signe de croix, la main gauche sous la poitrine, puis achève le tour et va au coin de l’Évangile.', position: 'milieu-marchepied', texte: 'Benedicat vos omnipotens Deus, Pater, et Filius, et Spiritus Sanctus.', voix: 'haute', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'La bénédiction se dit, elle ne se chante pas.' },
-            { si: { eveque: true }, signal: 'Autel baisé, après *Ite, missa est*.', action: 'Il dit *Benedicat vos omnipotens Deus* en inclinant la tête vers la croix ; il se tourne alors vers l’évêque et lui fait une inclination profonde pour lui demander la permission de bénir ; sur un signe de l’évêque, il bénit le peuple du côté où l’évêque n’est pas (ici, du côté de l’Épître), puis va au coin de l’Évangile.', position: 'milieu-marchepied', texte: 'Benedicat vos omnipotens Deus, Pater, et Filius, et Spiritus Sanctus.', voix: 'haute', livre: 'Missel, Ordinaire de la messe', niveau: 'usage', note: 'Règle commune à la messe basse (Cérémonial des évêques) et à la messe solennelle en mozette (Stehle) ; retenue à la messe chantée (V04).' },
+            { si: { eveque: true }, signal: 'Autel baisé, après *Ite, missa est*.', action: 'Il dit *Benedicat vos omnipotens Deus* en inclinant la tête vers la croix ; il se tourne alors vers l’évêque et lui fait une inclination profonde pour lui demander la permission de bénir ; sur un signe de l’évêque, il bénit le peuple du côté où l’évêque n’est pas (ici, du côté de l’Épître), puis va au coin de l’Évangile.', position: 'milieu-marchepied', texte: 'Benedicat vos omnipotens Deus, Pater, et Filius, et Spiritus Sanctus.', voix: 'haute', livre: 'Missel, Ordinaire de la messe', niveau: 'usage' },
           ]
         },
 
@@ -375,7 +375,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Arrivé au coin de l’Évangile.', action: 'Il dit *Dominus vobiscum* ; en annonçant l’évangile, il trace un signe de croix sur le [[canons-autel|canon d’autel]] (ou sur l’autel) puis sur son front, sa bouche et sa poitrine ; il lit le prologue de saint Jean, mains jointes.', position: 'coin-evangile-marchepied', texte: 'Dominus vobiscum. — Initium sancti Evangelii secundum Joannem. — In principio erat Verbum…', voix: 'haute', livre: 'Canon d’autel du côté de l’Évangile (Jn 1, 1-14)', niveau: 'rubrique' },
             { signal: 'Il arrive à *Et Verbum caro factum est*.', action: 'Il fait la génuflexion, les mains posées sur l’autel, puis achève la lecture.', position: 'coin-evangile-marchepied', niveau: 'rubrique' },
-            { signal: 'Les servants ont répondu *Deo gratias*.', action: 'Il revient au milieu, incline la tête vers la croix et descend au bas des marches, au milieu ; il laisse le calice voilé sur l’autel : le servant le plus digne (le cérémoniaire ; à défaut, le thuriféraire, le premier acolyte ou le servant) le rapportera à la sacristie une fois le célébrant rentré.', position: 'bas-milieu', niveau: 'usage', note: 'Le servant le plus digne rapporte les vases sacrés (et les reliques s’il y a lieu) : réponse de l’utilisateur (V34).' }
+            { signal: 'Les servants ont répondu *Deo gratias*.', action: 'Il revient au milieu, incline la tête vers la croix et descend au bas des marches, au milieu ; il laisse le calice voilé sur l’autel : le servant le plus digne (le cérémoniaire ; à défaut, le thuriféraire, le premier acolyte ou le servant) le rapportera à la sacristie une fois le célébrant rentré.', position: 'bas-milieu', niveau: 'usage', note: 'Le servant le plus digne rapporte les vases sacrés (et les reliques s’il y a lieu).' }
           ]
         },
 
@@ -383,7 +383,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout ; tête couverte de la barrette en marchant.',
           position: 'sacristie',
           actions: [
-            { si: { eveque: true }, signal: 'Arrivé au bas des marches, les servants alignés.', action: 'Il se tourne vers l’évêque et lui fait une inclination profonde ; après la révérence à l’autel, le cortège part sans attendre, l’évêque restant à son siège.', position: 'bas-milieu', niveau: 'rubrique', note: 'Révérence à l’évêque avant la révérence à l’autel : Missel. Départ du cortège avant l’évêque : choix de l’utilisateur (V49) ; à la messe basse, Le Vavasseur et Fortescue font au contraire attendre le départ du prélat.' },
+            { si: { eveque: true }, signal: 'Arrivé au bas des marches, les servants alignés.', action: 'Il se tourne vers l’évêque et lui fait une inclination profonde ; après la révérence à l’autel, le cortège part sans attendre, l’évêque restant à son siège.', position: 'bas-milieu', niveau: 'rubrique', note: 'La révérence à l’évêque précède la révérence à l’autel ; le cortège part avant l’évêque.' },
             { signal: 'Arrivé au bas des marches, les servants alignés (et, si l’évêque est présent, celui-ci salué).', action: 'Il fait la révérence à l’autel avec les servants (génuflexion *in plano* si le Saint-Sacrement est présent, sinon inclination profonde), reçoit la barrette, se couvre et suit les servants.', position: 'bas-milieu', niveau: 'rubrique' },
             { signal: 'Arrivé à la sacristie.', action: 'Il incline la tête vers la croix avec les servants et se découvre.', position: 'sacristie', niveau: 'rubrique' },
             { signal: 'Le premier des servants dit *Jube, domne, benedicere*.', action: 'Il les bénit d’un signe de croix en disant la formule.', position: 'sacristie', texte: 'Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.', voix: 'haute', niveau: 'usage' },
@@ -420,7 +420,7 @@ DONNEES_TYPES.chantee = {
             { signal: 'Avant l’arrivée du célébrant.', action: 'Il revêt la soutane et le surplis.', position: 'sacristie', niveau: 'rubrique' },
             { signal: 'Habillé.', action: 'Il vérifie à la crédence les burettes, le bassin et le manuterge, la clochette et le plateau de communion ; il vérifie que le missel est marqué et posé, fermé, au coin de l’Épître.', position: 'credence', niveau: 'usage' },
             { signal: 'Crédence prête.', action: 'Il allume les cierges de l’autel, d’abord du côté de l’Épître, puis du côté de l’Évangile, en faisant la génuflexion *in plano* au milieu en passant.', position: 'marche-inf-epitre', niveau: 'usage' },
-            { si: { avec: ['aspersion'] }, signal: 'Cierges allumés, s’il y a l’aspersion.', action: 'Il pose sur la marche inférieure, au milieu, côté Épître, le [[benitier|bénitier]] rempli d’eau bénite avec l’aspersoir, et dépose à la banquette la chasuble et le manipule du célébrant.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Bénitier posé sur les marches avant la messe, comme à la messe lue (réponse de l’utilisateur, V43), faute de thuriféraire pour le porter.' },
+            { si: { avec: ['aspersion'] }, signal: 'Cierges allumés, s’il y a l’aspersion.', action: 'Il pose sur la marche inférieure, au milieu, côté Épître, le [[benitier|bénitier]] rempli d’eau bénite avec l’aspersoir, et dépose à la banquette la chasuble et le manipule du célébrant.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Bénitier posé sur les marches avant la messe, faute de thuriféraire pour le porter.' },
             { signal: 'Le célébrant a fini de s’habiller.', action: 'Il se tient près de la porte et s’incline vers la croix de la sacristie en même temps que le célébrant.', position: 'sacristie', niveau: 'usage' }
           ]
         },
@@ -430,9 +430,9 @@ DONNEES_TYPES.chantee = {
           actions: [
             { si: { sans: ['aspersion'] }, signal: 'Le célébrant a salué la croix de la sacristie.', action: 'Il marche devant lui jusqu’à l’autel, mains jointes.', position: 'bas-milieu', niveau: 'rubrique' },
             { si: { sans: ['aspersion'] }, signal: 'Arrivés au bas des marches.', action: 'Il se place à la droite du célébrant, reçoit la barrette (en baisant la barrette puis la main du célébrant là où c’est l’usage) et fait la génuflexion *in plano* pendant que le célébrant fait la révérence.', position: 'bas-epitre', niveau: 'usage' },
-            { si: { avec: ['aspersion'] }, signal: 'Le célébrant a salué la croix de la sacristie.', action: 'Il marche devant lui, mains jointes ; au bas des marches, il se place à sa droite, reçoit la barrette, fait la génuflexion *in plano* avec lui et va la poser sur la banquette ; puis il revient prendre le bénitier posé sur la marche et s’agenouille à la droite du célébrant pour l’aspersion.', position: 'bas-epitre', niveau: 'usage', note: 'Réponse de l’utilisateur (V43).' },
+            { si: { avec: ['aspersion'] }, signal: 'Le célébrant a salué la croix de la sacristie.', action: 'Il marche devant lui, mains jointes ; au bas des marches, il se place à sa droite, reçoit la barrette, fait la génuflexion *in plano* avec lui et va la poser sur la banquette ; puis il revient prendre le bénitier posé sur la marche et s’agenouille à la droite du célébrant pour l’aspersion.', position: 'bas-epitre', niveau: 'usage' },
             { si: { sans: ['aspersion'] }, signal: 'Révérence faite.', action: 'Il porte la barrette à la [[banquette]], revient au milieu (génuflexion *in plano*) et s’agenouille *in plano* à gauche du célébrant.', position: 'bas-evangile', niveau: 'usage' },
-            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-epitre', niveau: 'usage', note: 'Comme à la messe basse.' }
+            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-epitre', niveau: 'usage' }
           ]
         },
         'prieres-bas': {
@@ -453,7 +453,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Le célébrant commence l’introït et se signe.', action: 'Il se signe avec lui ; il incline la tête au *Gloria Patri*.', position: 'bas-cote-epitre', niveau: 'usage' },
             { signal: 'Le célébrant, au coin de l’Épître, dit *Kyrie, eleison*.', action: 'Il répond en alternant : *Kyrie, eleison* ; *Christe, eleison* ; *Christe, eleison* ; *Kyrie, eleison*.', position: 'bas-cote-epitre', niveau: 'rubrique' },
-            { signal: 'Le célébrant descend vers la banquette.', action: 'Il le précède à la banquette, lui présente la barrette quand il est assis, puis se tient debout près de la banquette, mains jointes (ou s’assied à sa place, selon l’usage du lieu).', position: 'pres-banquette', niveau: 'usage' },
+            { signal: 'Le célébrant descend vers la banquette.', action: 'Il le précède à la banquette, lui présente la barrette quand il est assis, puis se tient debout près de la banquette, mains jointes (ou s’assied à sa place là où c’est l’usage).', position: 'pres-banquette', niveau: 'usage' },
             { signal: 'Le chœur chante le dernier *Kyrie*.', action: 'Il reprend la barrette, la pose sur la banquette et accompagne le célébrant au bas des marches, à sa droite ; il fait la génuflexion *in plano* avec lui, puis revient se tenir au bas des marches, côté Épître.', position: 'bas-cote-epitre', niveau: 'usage' }
           ]
         },
@@ -566,7 +566,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Le célébrant dit *Domine, non sum dignus* en se frappant la poitrine.', action: 'Il sonne la clochette une fois à chacun des trois.', position: 'marche-inf-epitre', niveau: 'usage' },
             { signal: 'Le célébrant communie à l’hostie, et des fidèles vont communier.', action: 'Il va à la crédence, y pose la clochette, prend le [[plateau-communion|plateau de communion]] et revient s’agenouiller à sa place.', position: 'credence', niveau: 'usage' },
-            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Profondément incliné, il dit le Confiteor (avec *tibi, pater* et *te, pater*), en se frappant trois fois la poitrine.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Supprimé à cet endroit par le Code des rubriques de 1960, mais maintenu par l’usage, notamment dans la plupart des paroisses de France.' },
+            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Profondément incliné, il dit le Confiteor (avec *tibi, pater* et *te, pater*), en se frappant trois fois la poitrine.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Supprimé à cet endroit en 1960, mais maintenu par l’usage, notamment dans la plupart des paroisses de France.' },
             { signal: 'Le célébrant communie au précieux Sang, et personne ne va communier.', action: 'Il va à la crédence prendre les burettes pour la purification.', position: 'credence', niveau: 'rubrique' }
           ]
         },
@@ -622,10 +622,10 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, mains jointes en marchant.',
           position: 'bas-epitre',
           actions: [
-            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-epitre', niveau: 'usage', note: 'Choix de l’utilisateur (V49).' },
+            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-epitre', niveau: 'usage' },
             { signal: 'Le célébrant fait la révérence à l’autel.', action: 'Il fait la génuflexion *in plano* en même temps, lui présente la barrette et le précède à la sacristie.', position: 'bas-epitre', niveau: 'rubrique' },
             { signal: 'Arrivés à la sacristie.', action: 'Il s’incline vers la croix avec le célébrant et dit *Jube, domne, benedicere* ; il se signe à la bénédiction et répond *Amen*.', position: 'sacristie', niveau: 'usage' },
-            { signal: 'Bénédiction reçue.', action: 'Il retourne à l’autel (génuflexion *in plano*) et rapporte le calice à la sacristie, le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre), la main droite posée sur la bourse, croix vers l’avant ; puis il éteint les cierges (d’abord du côté de l’Évangile, puis du côté de l’Épître) et quitte le surplis.', position: 'sacristie', niveau: 'usage', note: 'Le servant le plus digne rapporte les vases sacrés (et les reliques s’il y a lieu) : réponse de l’utilisateur (V34).' }
+            { signal: 'Bénédiction reçue.', action: 'Il retourne à l’autel (génuflexion *in plano*) et rapporte le calice à la sacristie, le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre), la main droite posée sur la bourse, croix vers l’avant ; puis il éteint les cierges (d’abord du côté de l’Évangile, puis du côté de l’Épître) et quitte le surplis.', position: 'sacristie', niveau: 'usage', note: 'Le servant le plus digne rapporte les vases sacrés (et les reliques s’il y a lieu).' }
           ]
         }
       }
@@ -653,7 +653,7 @@ DONNEES_TYPES.chantee = {
         'Burettes : baiser la burette avant de la présenter et quand on la reprend ; toujours de la main droite. Le vin au premier acolyte, l’eau au second.',
         'Sans cérémoniaire (2 ou 3 servants ; 2 à 4 avec l’évêque), c’est lui qui transporte le missel, accompagne le célébrant à la banquette et tient le plateau de communion au rail ; sans cérémoniaire ni thuriféraire (2 servants ; 2 ou 3 avec l’évêque), c’est aussi lui, servant le plus digne, qui rapporte le calice à la sacristie après la messe.',
         'À 4 servants, c’est lui qui porte la croix de procession à l’entrée et à la sortie.',
-        'Pas de flambeaux à la consécration s’il y a moins de 6 servants (7 avec l’évêque) (réponse de l’utilisateur, V39).',
+        'Pas de flambeaux à la consécration s’il y a moins de 6 servants (7 avec l’évêque).',
         'S’il y a de l’encens, il ôte le missel posé du côté de l’Épître pendant que le célébrant encense ce côté de l’autel, puis le replace (le second acolyte fait de même du côté de l’Évangile).'
       ],
       deroule: {
@@ -663,9 +663,9 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Avant l’arrivée du célébrant.', action: 'Il revêt la soutane et le surplis.', position: 'sacristie', niveau: 'rubrique' },
             { signal: 'Habillé.', action: 'Avec le second acolyte, il allume les cierges de l’autel (d’abord du côté de l’Épître, génuflexion *in plano* au milieu en passant) et vérifie la crédence.', position: 'credence', niveau: 'usage' },
-            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Cierges de l’autel allumés.', action: 'Il allume son chandelier d’acolyte.', position: 'sacristie', niveau: 'usage', note: 'Cierges portés par les acolytes à partir de 5 servants (6 avec l’évêque) (réponse de l’utilisateur, V36).' },
-            { si: { rolePresent: 'ceremoniaire', aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Cierges de l’autel allumés (4 servants, 5 avec l’évêque).', action: 'Il prend la croix de procession.', position: 'sacristie', niveau: 'usage', note: 'À 4 servants, un des acolytes porte la croix de procession (réponse de l’utilisateur, V36) : ici, le premier acolyte.' },
-            { si: { avec: ['aspersion'], roleAbsent: 'thuriferaire' }, signal: 'Cierges de l’autel allumés, s’il y a l’aspersion (sans thuriféraire).', action: 'Il pose sur la marche inférieure, au milieu, côté Épître, le [[benitier|bénitier]] rempli d’eau bénite avec l’aspersoir.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Comme à la messe lue (réponse de l’utilisateur, V43), faute de thuriféraire pour le porter.' },
+            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Cierges de l’autel allumés.', action: 'Il allume son chandelier d’acolyte.', position: 'sacristie', niveau: 'usage', note: 'Cierges portés par les acolytes à partir de 5 servants (6 avec l’évêque).' },
+            { si: { rolePresent: 'ceremoniaire', aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Cierges de l’autel allumés (4 servants, 5 avec l’évêque).', action: 'Il prend la croix de procession.', position: 'sacristie', niveau: 'usage', note: 'À 4 servants, le premier acolyte porte la croix de procession.' },
+            { si: { avec: ['aspersion'], roleAbsent: 'thuriferaire' }, signal: 'Cierges de l’autel allumés, s’il y a l’aspersion (sans thuriféraire).', action: 'Il pose sur la marche inférieure, au milieu, côté Épître, le [[benitier|bénitier]] rempli d’eau bénite avec l’aspersoir.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Bénitier posé sur les marches, faute de thuriféraire pour le porter.' },
             { signal: 'Le célébrant a fini de s’habiller.', action: 'Il se place à droite du second acolyte et s’incline vers la croix de la sacristie avec tous, au signal.', position: 'sacristie', niveau: 'usage' }
           ]
         },
@@ -673,15 +673,15 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout ; mains jointes en marchant, ou tenant le chandelier.',
           position: 'bas-cote-epitre',
           actions: [
-            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche à droite du second acolyte (ou du crucifère s’il y en a un), le chandelier tenu de la main droite par le nœud et de la gauche par le pied.', position: 'bas-cote-epitre', niveau: 'usage', note: 'Réponse de l’utilisateur (V36).' },
-            { si: { rolePresent: 'ceremoniaire', aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il porte la croix de procession, le crucifix tourné vers l’avant ; le second acolyte le suit.', position: 'bas-milieu', niveau: 'usage', note: 'Réponse de l’utilisateur (V36).' },
+            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche à droite du second acolyte (ou du crucifère s’il y en a un), le chandelier tenu de la main droite par le nœud et de la gauche par le pied.', position: 'bas-cote-epitre', niveau: 'usage' },
+            { si: { rolePresent: 'ceremoniaire', aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il porte la croix de procession, le crucifix tourné vers l’avant ; le second acolyte le suit.', position: 'bas-milieu', niveau: 'usage' },
             { si: { rolePresent: 'ceremoniaire', aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Arrivé au bas des marches.', action: 'Sans faire de révérence, il va placer la croix dans son support, près de la crédence.', position: 'credence', niveau: 'usage' },
             { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Arrivés au bas des marches.', action: 'Il s’arrête du côté de l’Épître, fait la génuflexion *in plano* avec le célébrant, puis pose son chandelier sur la crédence.', position: 'credence', niveau: 'usage' },
-            { si: { rolePresent: 'ceremoniaire' }, signal: 'Chandelier posé (à 4 servants, 5 avec l’évêque : croix placée).', action: 'Il va à sa place, près de la banquette, du côté de l’autel, et s’y agenouille (pendant l’aspersion, s’il y en a une, puis pour les prières au bas de l’autel).', position: 'banquette-acolyte-1', niveau: 'usage', note: 'Avec cérémoniaire, les acolytes se tiennent près de la banquette du célébrant (réponse de l’utilisateur, V35).' },
+            { si: { rolePresent: 'ceremoniaire' }, signal: 'Chandelier posé (à 4 servants, 5 avec l’évêque : croix placée).', action: 'Il va à sa place, près de la banquette, du côté de l’autel, et s’y agenouille (pendant l’aspersion, s’il y en a une, puis pour les prières au bas de l’autel).', position: 'banquette-acolyte-1', niveau: 'usage', note: 'Avec cérémoniaire, les acolytes se tiennent près de la banquette du célébrant.' },
             { si: { roleAbsent: 'ceremoniaire', rolePresent: 'thuriferaire' }, signal: 'La procession se met en marche.', action: 'Il marche à droite du second acolyte, mains jointes, devant le célébrant.', position: 'bas-cote-epitre', niveau: 'usage' },
             { si: { roleAbsent: 'thuriferaire' }, signal: 'La procession se met en marche.', action: 'Il marche à droite du second acolyte, mains jointes, devant le célébrant.', position: 'bas-cote-epitre', niveau: 'usage' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Arrivés au bas des marches.', action: 'Il se place à la droite du célébrant, reçoit la barrette (baisers d’usage là où on les fait) et fait la génuflexion *in plano* avec lui ; il porte la barrette à la banquette et revient s’agenouiller *in plano* à droite du célébrant ; avec l’aspersion, il prend en revenant le bénitier posé sur la marche inférieure (à 3 servants (4 avec l’évêque), le thuriféraire garde le bénitier : il s’agenouille alors à la gauche du célébrant).', position: 'bas-epitre', niveau: 'usage' },
-            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-cote-epitre', niveau: 'usage', note: 'Comme à la messe basse.' }
+            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-cote-epitre', niveau: 'usage' }
           ]
         },
         'prieres-bas': {
@@ -697,7 +697,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout à sa place, près de la banquette ; assis quand le célébrant est assis, s’il y a un siège.',
           position: 'banquette-acolyte-1',
           actions: [
-            { si: { rolePresent: 'thuriferaire' }, signal: 'Le célébrant, ayant encensé la croix, va encenser le côté de l’Épître.', action: 'Il monte au coin de l’Épître, ôte le missel avec son pupitre et le tient, debout sur la marche, jusqu’à ce que ce côté de l’autel soit encensé ; puis il le replace et revient à sa place.', position: 'coin-epitre-marches', niveau: 'usage', note: 'Réponse de l’utilisateur (V38).' },
+            { si: { rolePresent: 'thuriferaire' }, signal: 'Le célébrant, ayant encensé la croix, va encenser le côté de l’Épître.', action: 'Il monte au coin de l’Épître, ôte le missel avec son pupitre et le tient, debout sur la marche, jusqu’à ce que ce côté de l’autel soit encensé ; puis il le replace et revient à sa place.', position: 'coin-epitre-marches', niveau: 'usage' },
             { signal: 'Le célébrant commence l’introït et se signe.', action: 'Il se signe avec lui.', position: 'banquette-acolyte-1', niveau: 'usage' },
             { signal: 'Le célébrant, au coin de l’Épître, dit *Kyrie, eleison*.', action: 'Il répond en alternant avec les autres servants : *Kyrie, eleison* ; *Christe, eleison* ; *Christe, eleison* ; *Kyrie, eleison*.', position: 'banquette-acolyte-1', niveau: 'rubrique' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant descend vers la banquette.', action: 'Il lui présente la barrette quand il est assis, puis reprend sa place.', position: 'pres-banquette', niveau: 'usage' },
@@ -722,7 +722,7 @@ DONNEES_TYPES.chantee = {
           ]
         },
         'epitre': {
-          posture: 'Debout à sa place, près de la banquette (ou assis, selon l’usage du lieu).',
+          posture: 'Debout à sa place, près de la banquette (ou assis là où c’est l’usage).',
           position: 'banquette-acolyte-1',
           actions: [
             { signal: 'Fin de l’épître chantée.', action: 'Il répond *Deo gratias* avec les autres servants.', position: 'banquette-acolyte-1', niveau: 'usage' },
@@ -734,7 +734,7 @@ DONNEES_TYPES.chantee = {
           position: 'banquette-acolyte-1',
           actions: [
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant quitte le coin de l’Épître pour aller au milieu.', action: 'Il monte au coin de l’Épître, prend le missel avec son pupitre, descend, fait la génuflexion au milieu, *in plano*, monte au coin de l’Évangile et pose le missel de biais, tourné vers le milieu de l’autel ; puis il redescend et revient à sa place (génuflexion au milieu, *in plano*).', position: 'coin-evangile-marches', niveau: 'rubrique' },
-            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Le célébrant va au coin de l’Évangile.', action: 'Il prend son chandelier à la crédence et, avec le second acolyte, va se tenir *in plano* du côté de l’Évangile, au-delà du coin de l’autel, tourné à angle droit par rapport à l’autel, face au célébrant, jusqu’à la fin de l’évangile ; puis il rapporte le chandelier à la crédence et revient à sa place.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Réponse de l’utilisateur (V36).' },
+            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Le célébrant va au coin de l’Évangile.', action: 'Il prend son chandelier à la crédence et, avec le second acolyte, va se tenir *in plano* du côté de l’Évangile, au-delà du coin de l’autel, tourné à angle droit par rapport à l’autel, face au célébrant, jusqu’à la fin de l’évangile ; puis il rapporte le chandelier à la crédence et revient à sa place.', position: 'bas-cote-evangile', niveau: 'usage' },
             { signal: 'Le célébrant chante l’annonce de l’évangile.', action: 'Il fait les trois petits signes de croix (front, bouche, poitrine) et incline la tête au nom de Jésus.', position: 'banquette-acolyte-1', niveau: 'usage' },
             { signal: 'Fin de l’évangile.', action: 'Il répond *Laus tibi, Christe* avec les autres servants.', position: 'banquette-acolyte-1', niveau: 'usage', note: 'Réponse dite, non chantée par le chœur.' }
           ]
@@ -763,9 +763,9 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout au coin de l’Épître, puis près de la crédence ; ensuite à sa place près de la banquette (avec cérémoniaire) ou à genoux sur la marche inférieure, côté Épître (sans cérémoniaire).',
           position: 'coin-epitre-marches',
           actions: [
-            { signal: 'Le célébrant vient au coin de l’Épître pour le lavabo.', action: 'Debout à droite du second acolyte, il présente le manuterge quand le second acolyte a versé l’eau.', position: 'coin-epitre-marches', niveau: 'usage', note: 'Hébert donne ce partage pour la messe chantée.' },
+            { signal: 'Le célébrant vient au coin de l’Épître pour le lavabo.', action: 'Debout à droite du second acolyte, il présente le manuterge quand le second acolyte a versé l’eau.', position: 'coin-epitre-marches', niveau: 'usage' },
             { signal: 'Le célébrant rend le manuterge.', action: 'Il le rapporte à la crédence.', position: 'credence', niveau: 'usage' },
-            { si: { rolePresent: 'thuriferaire' }, signal: 'Manuterge posé ; le thuriféraire vient vers les acolytes.', action: 'Debout près de la crédence, tourné vers le thuriféraire, il le salue d’une inclination de tête, reçoit un coup simple d’encensoir et le salue de nouveau.', position: 'credence', niveau: 'usage', note: 'Un coup simple à chaque acolyte, après qu’ils ont posé le bassin, le manuterge et la burette (réponse de l’utilisateur, V37).' },
+            { si: { rolePresent: 'thuriferaire' }, signal: 'Manuterge posé ; le thuriféraire vient vers les acolytes.', action: 'Debout près de la crédence, tourné vers le thuriféraire, il le salue d’une inclination de tête, reçoit un coup simple d’encensoir et le salue de nouveau.', position: 'credence', niveau: 'usage', note: 'Un coup simple à chaque acolyte, après qu’ils ont posé le bassin, le manuterge et la burette.' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Manuterge posé (et, s’il y a de l’encens, acolytes encensés).', action: 'Il s’agenouille sur la marche inférieure, côté Épître.', position: 'marche-inf-epitre', niveau: 'usage' },
             { si: { rolePresent: 'ceremoniaire' }, signal: 'Acolytes encensés.', action: 'Il retourne à sa place près de la banquette.', position: 'banquette-acolyte-1', niveau: 'usage' },
             { signal: 'Le célébrant s’est retourné vers l’autel après *Orate, fratres*.', action: 'Il répond *Suscipiat Dominus…* avec les autres servants.', position: 'credence', niveau: 'rubrique' }
@@ -775,7 +775,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout à sa place pendant la préface (sans cérémoniaire : à genoux sur la marche inférieure, côté Épître) ; au Sanctus, à genoux sur la marche inférieure, côté Épître, face au canon d’autel.',
           position: 'marche-inf-epitre',
           actions: [
-            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant achève la préface.', action: 'Il quitte sa place, prend la clochette et va s’agenouiller sur la marche inférieure, côté Épître, face au canon d’autel, à la place du servant de messe basse.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Réponse de l’utilisateur (V35) : les acolytes restent près de la banquette, sauf pendant le Canon.' },
+            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant achève la préface.', action: 'Il quitte sa place, prend la clochette et va s’agenouiller sur la marche inférieure, côté Épître, face au canon d’autel, à la place du servant de messe basse.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Les acolytes restent près de la banquette, sauf pendant le Canon.' },
             { signal: 'Le célébrant dit le Sanctus, médiocrement incliné.', action: 'Il agite la [[clochette]], le plus souvent trois fois.', position: 'marche-inf-epitre', niveau: 'rubrique', note: 'Sonnerie au Sanctus : rubrique. Qui sonne et combien de coups : usage.' },
           ]
         },
@@ -804,7 +804,7 @@ DONNEES_TYPES.chantee = {
           ]
         },
         'pater-agnus': {
-          posture: 'À genoux sur la marche inférieure, côté Épître (debout pendant le Pater, selon l’usage du lieu).',
+          posture: 'À genoux sur la marche inférieure, côté Épître (debout pendant le Pater là où c’est l’usage).',
           position: 'marche-inf-epitre',
           actions: [
             { signal: 'Le célébrant dit l’Agnus Dei.', action: 'Il se frappe la poitrine trois fois avec lui.', position: 'marche-inf-epitre', niveau: 'usage' }
@@ -816,7 +816,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Le célébrant dit *Domine, non sum dignus*.', action: 'Il sonne la clochette une fois à chacun des trois.', position: 'marche-inf-epitre', niveau: 'usage' },
             { si: { roleAbsent: 'thuriferaire' }, signal: 'Le célébrant communie à l’hostie, et des fidèles vont communier.', action: 'Il va à la crédence, y pose la clochette, prend le [[plateau-communion|plateau de communion]] et revient s’agenouiller à sa place.', position: 'credence', niveau: 'usage' },
-            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Profondément incliné, il dit le Confiteor avec les autres servants.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Supprimé à cet endroit par le Code des rubriques de 1960, mais maintenu par l’usage, notamment dans la plupart des paroisses de France.' },
+            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Profondément incliné, il dit le Confiteor avec les autres servants.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Supprimé à cet endroit en 1960, mais maintenu par l’usage, notamment dans la plupart des paroisses de France.' },
             { signal: 'Le célébrant communie au précieux Sang, et personne ne va communier.', action: 'Il va à la crédence prendre la burette de vin.', position: 'credence', niveau: 'usage' }
           ]
         },
@@ -826,22 +826,22 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: '*Misereatur vestri*, puis *Indulgentiam*.', action: 'Il répond *Amen* deux fois, en se signant à *Indulgentiam*.', position: 'marche-inf-epitre', niveau: 'usage' },
             { si: { roleAbsent: 'thuriferaire' }, signal: 'Ils ont répondu *Amen* à *Indulgentiam*.', action: 'Le plateau en main, il va au milieu avec le second acolyte (génuflexion *in plano*), monte et s’agenouille sur le bord du marchepied, du côté de l’Épître ; il dit trois fois *Domine, non sum dignus…* et, s’il communie, reçoit la communion en tenant le plateau sous son menton.', position: 'marchepied-droite', niveau: 'usage' },
-            { si: { rolePresent: 'thuriferaire' }, signal: 'Ils ont répondu *Amen* à *Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (extrémité côté Épître) au cérémoniaire (extrémité côté Évangile) ; sans cérémoniaire, c’est lui qui se place à l’extrémité côté Évangile. Il dit trois fois *Domine, non sum dignus…* avec l’assemblée.', position: 'marchepied-droite', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
+            { si: { rolePresent: 'thuriferaire' }, signal: 'Ils ont répondu *Amen* à *Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (extrémité côté Épître) au cérémoniaire (extrémité côté Évangile) ; sans cérémoniaire, c’est lui qui se place à l’extrémité côté Évangile. Il dit trois fois *Domine, non sum dignus…* avec l’assemblée.', position: 'marchepied-droite', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
             { si: { rolePresent: 'thuriferaire' }, signal: 'Son voisin de droite, ayant communié, lui passe le plateau.', action: 'Il communie, le plateau tenu bien droit sous son menton, puis passe le plateau à son voisin de gauche (sans cérémoniaire, il le garde : il communie le dernier, puis se lève, et tous se lèvent avec lui).', position: 'marchepied-droite', niveau: 'usage' },
-            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le cérémoniaire, ayant communié le dernier, se lève.', action: 'Il se lève avec tous les servants, qu’il ait communié ou non, et retourne s’agenouiller à sa place, près de la banquette.', position: 'banquette-acolyte-1', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
-            { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant descend vers le rail de communion.', action: 'Il l’accompagne à sa droite, en tenant le plateau sous le menton de chaque communiant ; quand le célébrant remonte, il lui présente le plateau, puis le rapporte à la crédence.', position: 'rail-communion', niveau: 'usage', note: 'Le dernier servant à communier garde le plateau pour la communion des fidèles (réponse de l’utilisateur, V46).' },
-            { signal: 'Le tabernacle est refermé.', action: 'Il se lève et va prendre la burette de vin à la crédence.', position: 'credence', niveau: 'usage', note: 'On se relève une fois le tabernacle refermé (règle générale indiquée par l’utilisateur).' }
+            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le cérémoniaire, ayant communié le dernier, se lève.', action: 'Il se lève avec tous les servants, qu’il ait communié ou non, et retourne s’agenouiller à sa place, près de la banquette.', position: 'banquette-acolyte-1', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
+            { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant descend vers le rail de communion.', action: 'Il l’accompagne à sa droite, en tenant le plateau sous le menton de chaque communiant ; quand le célébrant remonte, il lui présente le plateau, puis le rapporte à la crédence.', position: 'rail-communion', niveau: 'usage', note: 'Le dernier servant à communier garde le plateau pour la communion des fidèles.' },
+            { signal: 'Le tabernacle est refermé.', action: 'Il se lève et va prendre la burette de vin à la crédence.', position: 'credence', niveau: 'usage', note: 'On se relève une fois le tabernacle refermé.' }
           ]
         },
         'ablutions': {
           posture: 'Debout : au milieu à droite du célébrant, puis au coin de l’Épître ; sans cérémoniaire, pour transporter le missel.',
           position: 'marchepied-droite',
           actions: [
-            { signal: 'Le célébrant a communié (et remis le ciboire au tabernacle).', action: 'Il monte avec la burette de vin et se tient debout à la droite du célébrant, au milieu de l’autel.', position: 'marchepied-droite', niveau: 'usage', note: 'Le vin au premier acolyte, l’eau au second : usage courant.' },
+            { signal: 'Le célébrant a communié (et remis le ciboire au tabernacle).', action: 'Il monte avec la burette de vin et se tient debout à la droite du célébrant, au milieu de l’autel.', position: 'marchepied-droite', niveau: 'usage', note: 'Le vin au premier acolyte, l’eau au second.' },
             { signal: 'Le célébrant lui tend le calice.', action: 'Il verse un peu de vin pour la purification.', position: 'marchepied-droite', niveau: 'rubrique' },
             { signal: 'Le célébrant va au coin de l’Épître et tient ses doigts au-dessus du calice.', action: 'Il s’y rend aussi et, côte à côte avec le second acolyte, verse le vin ; le second verse ensuite l’eau.', position: 'coin-epitre-marches', niveau: 'usage' },
             { signal: 'Ablutions versées.', action: 'Il pose la burette de vin à la crédence, en même temps que le second acolyte pose la sienne.', position: 'credence', niveau: 'usage' },
-            { si: { roleAbsent: 'ceremoniaire' }, signal: 'Burettes posées.', action: 'Il va au milieu avec le second acolyte, à sa droite, et fait la génuflexion *in plano* avec lui ; puis il monte du côté de l’Évangile en passant devant le second acolyte et prend le missel avec son pupitre.', position: 'coin-evangile-marches', niveau: 'usage', note: 'Même succession qu’à la messe basse à deux servants (usage courant).' },
+            { si: { roleAbsent: 'ceremoniaire' }, signal: 'Burettes posées.', action: 'Il va au milieu avec le second acolyte, à sa droite, et fait la génuflexion *in plano* avec lui ; puis il monte du côté de l’Évangile en passant devant le second acolyte et prend le missel avec son pupitre.', position: 'coin-evangile-marches', niveau: 'usage', note: 'Même succession qu’à la messe basse à deux servants.' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Missel en main, le second acolyte ayant pris le voile.', action: 'Il descend en même temps que le second acolyte et, au bas des marches, se retourne vers l’autel.', position: 'bas-cote-evangile', niveau: 'usage' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le second acolyte a décroisé les bras.', action: 'Il passe au milieu en croisant le second acolyte (il passe le premier), fait la génuflexion *in plano*, monte au coin de l’Épître, pose le missel et l’ouvre à l’antienne de communion.', position: 'coin-epitre-marches', niveau: 'usage' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Missel posé.', action: 'Il salue le célébrant d’une inclination de tête, descend et s’agenouille sur la marche inférieure, côté Épître.', position: 'marche-inf-epitre', niveau: 'usage' },
@@ -849,7 +849,7 @@ DONNEES_TYPES.chantee = {
           ]
         },
         'postcommunion': {
-          posture: 'À sa place près de la banquette (avec cérémoniaire) ou à genoux sur la marche inférieure, côté Épître (sans cérémoniaire) ; debout pendant les oraisons, selon l’usage du lieu.',
+          posture: 'À sa place près de la banquette (avec cérémoniaire) ou à genoux sur la marche inférieure, côté Épître (sans cérémoniaire) ; debout pendant les oraisons là où c’est l’usage.',
           position: 'banquette-acolyte-1',
           actions: [
             { signal: 'Le célébrant chante *Oremus*.', action: 'Il incline la tête vers la croix.', position: 'banquette-acolyte-1', niveau: 'usage' }
@@ -875,10 +875,10 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, mains jointes ou tenant le chandelier.',
           position: 'bas-cote-epitre',
           actions: [
-            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-cote-epitre', niveau: 'usage', note: 'Choix de l’utilisateur (V49).' },
+            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-cote-epitre', niveau: 'usage' },
             { signal: 'Le célébrant fait la révérence à l’autel.', action: 'Il fait la génuflexion *in plano* en même temps ; sans cérémoniaire, il présente la barrette au célébrant. Puis il reprend sa place dans la procession et rentre à la sacristie.', position: 'bas-cote-epitre', niveau: 'usage' },
             { signal: 'Arrivés à la sacristie.', action: 'Il s’incline vers la croix avec tous ; le premier des servants dit *Jube, domne, benedicere* ; il se signe à la bénédiction et répond *Amen*.', position: 'sacristie', niveau: 'usage' },
-            { si: { roleAbsent: 'thuriferaire' }, signal: 'Bénédiction reçue (2 servants ; 2 ou 3 avec l’évêque).', action: 'Servant le plus digne, il retourne à l’autel (génuflexion *in plano*) et rapporte le calice à la sacristie, le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre), la main droite posée sur la bourse, croix vers l’avant.', position: 'sacristie', niveau: 'usage', note: 'Le servant le plus digne rapporte les vases sacrés (et les reliques s’il y a lieu) : réponse de l’utilisateur (V34).' },
+            { si: { roleAbsent: 'thuriferaire' }, signal: 'Bénédiction reçue (2 servants ; 2 ou 3 avec l’évêque).', action: 'Servant le plus digne, il retourne à l’autel (génuflexion *in plano*) et rapporte le calice à la sacristie, le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre), la main droite posée sur la bourse, croix vers l’avant.', position: 'sacristie', niveau: 'usage', note: 'Le servant le plus digne rapporte les vases sacrés (et les reliques s’il y a lieu).' },
             { signal: 'Bénédiction reçue (et, s’il y a lieu, calice rapporté).', action: 'Il éteint son chandelier (s’il en porte), retourne éteindre les cierges de l’autel avec le second acolyte et quitte le surplis.', position: 'sacristie', niveau: 'usage' }
           ]
         }
@@ -909,7 +909,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Avant l’arrivée du célébrant.', action: 'Il revêt la soutane et le surplis.', position: 'sacristie', niveau: 'rubrique' },
             { signal: 'Habillé.', action: 'Avec le premier acolyte, il allume les cierges de l’autel (du côté de l’Évangile) et vérifie la crédence.', position: 'credence', niveau: 'usage' },
-            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Cierges de l’autel allumés.', action: 'Il allume son chandelier d’acolyte.', position: 'sacristie', niveau: 'usage', note: 'Cierges portés par les acolytes à partir de 5 servants (6 avec l’évêque) (réponse de l’utilisateur, V36).' },
+            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Cierges de l’autel allumés.', action: 'Il allume son chandelier d’acolyte.', position: 'sacristie', niveau: 'usage', note: 'Cierges portés par les acolytes à partir de 5 servants (6 avec l’évêque).' },
             { signal: 'Le célébrant a fini de s’habiller.', action: 'Il se place à gauche du premier acolyte et s’incline vers la croix de la sacristie avec tous, au signal.', position: 'sacristie', niveau: 'usage' }
           ]
         },
@@ -917,13 +917,13 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout ; mains jointes en marchant, ou tenant le chandelier.',
           position: 'bas-cote-evangile',
           actions: [
-            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche à gauche du premier acolyte (ou du crucifère), le chandelier tenu de la main gauche par le nœud et de la droite par le pied.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Réponse de l’utilisateur (V36).' },
-            { si: { rolePresent: 'ceremoniaire', aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche, mains jointes, derrière le premier acolyte qui porte la croix ; au bas des marches, il fait la génuflexion *in plano* avec le célébrant.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Réponse de l’utilisateur (V36).' },
+            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche à gauche du premier acolyte (ou du crucifère), le chandelier tenu de la main gauche par le nœud et de la droite par le pied.', position: 'bas-cote-evangile', niveau: 'usage' },
+            { si: { rolePresent: 'ceremoniaire', aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche, mains jointes, derrière le premier acolyte qui porte la croix ; au bas des marches, il fait la génuflexion *in plano* avec le célébrant.', position: 'bas-cote-evangile', niveau: 'usage' },
             { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Arrivés au bas des marches.', action: 'Il s’arrête du côté de l’Évangile, fait la génuflexion *in plano* avec le célébrant, puis porte son chandelier à la crédence (génuflexion au milieu en passant).', position: 'credence', niveau: 'usage' },
-            { si: { rolePresent: 'ceremoniaire' }, signal: 'Chandelier posé (à 4 servants, 5 avec l’évêque : génuflexion faite).', action: 'Il va à sa place, près de la banquette, du côté de la nef, et s’y agenouille (pendant l’aspersion, s’il y en a une, puis pour les prières au bas de l’autel).', position: 'banquette-acolyte-2', niveau: 'usage', note: 'Réponse de l’utilisateur (V35).' },
+            { si: { rolePresent: 'ceremoniaire' }, signal: 'Chandelier posé (à 4 servants, 5 avec l’évêque : génuflexion faite).', action: 'Il va à sa place, près de la banquette, du côté de la nef, et s’y agenouille (pendant l’aspersion, s’il y en a une, puis pour les prières au bas de l’autel).', position: 'banquette-acolyte-2', niveau: 'usage' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'La procession se met en marche.', action: 'Il marche à gauche du premier acolyte, mains jointes.', position: 'bas-cote-evangile', niveau: 'usage' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Arrivés au bas des marches.', action: 'Il se place à la gauche du célébrant, fait la génuflexion *in plano* avec lui et s’agenouille *in plano* à sa gauche (à 3 servants (4 avec l’évêque) avec l’aspersion, il attend d’abord à sa place, près de la banquette, et ne vient à la gauche du célébrant que pour les prières au bas de l’autel).', position: 'bas-evangile', niveau: 'usage' },
-            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Comme à la messe basse.' }
+            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-cote-evangile', niveau: 'usage' }
           ]
         },
         'prieres-bas': {
@@ -958,7 +958,7 @@ DONNEES_TYPES.chantee = {
           ]
         },
         'epitre': {
-          posture: 'Debout à sa place (ou assis, selon l’usage du lieu).',
+          posture: 'Debout à sa place (ou assis là où c’est l’usage).',
           position: 'banquette-acolyte-2',
           actions: [
             { signal: 'Fin de l’épître chantée.', action: 'Il répond *Deo gratias* avec les autres servants.', position: 'banquette-acolyte-2', niveau: 'usage' }
@@ -968,7 +968,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, tourné vers le livre.',
           position: 'banquette-acolyte-2',
           actions: [
-            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Le célébrant va au coin de l’Évangile.', action: 'Il prend son chandelier et, avec le premier acolyte, va se tenir *in plano* du côté de l’Évangile, au-delà du coin de l’autel, tourné à angle droit par rapport à l’autel, face au célébrant, jusqu’à la fin de l’évangile ; puis il rapporte le chandelier à la crédence et revient à sa place.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Réponse de l’utilisateur (V36).' },
+            { si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, signal: 'Le célébrant va au coin de l’Évangile.', action: 'Il prend son chandelier et, avec le premier acolyte, va se tenir *in plano* du côté de l’Évangile, au-delà du coin de l’autel, tourné à angle droit par rapport à l’autel, face au célébrant, jusqu’à la fin de l’évangile ; puis il rapporte le chandelier à la crédence et revient à sa place.', position: 'bas-cote-evangile', niveau: 'usage' },
             { signal: 'Le célébrant chante l’annonce de l’évangile.', action: 'Il fait les trois petits signes de croix et incline la tête au nom de Jésus.', position: 'banquette-acolyte-2', niveau: 'usage' },
             { signal: 'Fin de l’évangile.', action: 'Il répond *Laus tibi, Christe* avec les autres servants.', position: 'banquette-acolyte-2', niveau: 'usage' }
           ]
@@ -988,7 +988,7 @@ DONNEES_TYPES.chantee = {
             { signal: 'Le célébrant offre l’hostie.', action: 'Il prend à la crédence la burette d’eau et monte au coin de l’Épître, à côté du premier acolyte.', position: 'coin-epitre-marches', niveau: 'usage' },
             { signal: 'Le premier acolyte a présenté la burette de vin.', action: 'Il baise la burette d’eau et la présente de la main droite ; il incline la tête quand le célébrant bénit l’eau.', position: 'coin-epitre-marches', niveau: 'usage', note: 'Présenter le vin puis l’eau : rubrique. Baiser des burettes et main droite : usage courant.' },
             { signal: 'Le célébrant lui rend la burette d’eau.', action: 'Il la reprend et la baise, et la pose à la crédence.', position: 'credence', niveau: 'usage' },
-            { si: { rolePresent: 'thuriferaire' }, signal: 'Le célébrant, ayant encensé les oblats et la croix, va encenser le côté de l’Évangile.', action: 'Il monte du côté de l’Évangile, ôte le missel avec son pupitre et le tient, debout sur la marche, jusqu’à ce que ce côté de l’autel soit encensé ; puis il le replace et revient à la crédence.', position: 'coin-evangile-marches', niveau: 'usage', note: 'Réponse de l’utilisateur (V38).' },
+            { si: { rolePresent: 'thuriferaire' }, signal: 'Le célébrant, ayant encensé les oblats et la croix, va encenser le côté de l’Évangile.', action: 'Il monte du côté de l’Évangile, ôte le missel avec son pupitre et le tient, debout sur la marche, jusqu’à ce que ce côté de l’autel soit encensé ; puis il le replace et revient à la crédence.', position: 'coin-evangile-marches', niveau: 'usage' },
             { signal: 'Le célébrant se rend au coin de l’Épître pour le lavabo.', action: 'Il prend à la crédence la burette d’eau et le bassin du lavabo.', position: 'credence', niveau: 'usage' },
           ]
         },
@@ -996,9 +996,9 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout au coin de l’Épître, puis près de la crédence ; ensuite à sa place près de la banquette (avec cérémoniaire) ou à genoux sur la marche inférieure, côté Évangile (sans cérémoniaire).',
           position: 'coin-epitre-marches',
           actions: [
-            { signal: 'Le célébrant vient au coin de l’Épître pour le lavabo.', action: 'À la gauche du premier acolyte, il verse l’eau sur les doigts du célébrant en tenant le bassin dessous.', position: 'coin-epitre-marches', niveau: 'usage', note: 'Hébert donne ce partage pour la messe chantée.' },
+            { signal: 'Le célébrant vient au coin de l’Épître pour le lavabo.', action: 'À la gauche du premier acolyte, il verse l’eau sur les doigts du célébrant en tenant le bassin dessous.', position: 'coin-epitre-marches', niveau: 'usage' },
             { signal: 'Le célébrant rend le manuterge au premier acolyte.', action: 'Il rapporte la burette et le bassin à la crédence.', position: 'credence', niveau: 'usage' },
-            { si: { rolePresent: 'thuriferaire' }, signal: 'Bassin posé ; le thuriféraire vient vers les acolytes.', action: 'Debout près de la crédence, tourné vers le thuriféraire, il le salue d’une inclination de tête, reçoit un coup simple d’encensoir et le salue de nouveau.', position: 'credence', niveau: 'usage', note: 'Réponse de l’utilisateur (V37).' },
+            { si: { rolePresent: 'thuriferaire' }, signal: 'Bassin posé ; le thuriféraire vient vers les acolytes.', action: 'Debout près de la crédence, tourné vers le thuriféraire, il le salue d’une inclination de tête, reçoit un coup simple d’encensoir et le salue de nouveau.', position: 'credence', niveau: 'usage' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Bassin posé (et, s’il y a de l’encens, acolytes encensés).', action: 'Il va au milieu (génuflexion *in plano*) et s’agenouille sur la marche inférieure, côté Évangile.', position: 'marche-inf-evangile', niveau: 'usage' },
             { si: { rolePresent: 'ceremoniaire' }, signal: 'Acolytes encensés.', action: 'Il retourne à sa place près de la banquette.', position: 'banquette-acolyte-2', niveau: 'usage' },
             { signal: 'Le célébrant s’est retourné vers l’autel après *Orate, fratres*.', action: 'Il répond *Suscipiat Dominus…* avec les autres servants.', position: 'credence', niveau: 'rubrique' }
@@ -1008,7 +1008,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout à sa place pendant la préface (sans cérémoniaire : à genoux sur la marche inférieure, côté Évangile) ; au Sanctus, à genoux sur la marche inférieure, côté Évangile, face au canon d’autel.',
           position: 'marche-inf-evangile',
           actions: [
-            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant achève la préface.', action: 'Il quitte sa place, va au milieu (génuflexion *in plano*) et s’agenouille sur la marche inférieure, côté Évangile, face au canon d’autel.', position: 'marche-inf-evangile', niveau: 'usage', note: 'Réponse de l’utilisateur (V35).' },
+            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant achève la préface.', action: 'Il quitte sa place, va au milieu (génuflexion *in plano*) et s’agenouille sur la marche inférieure, côté Évangile, face au canon d’autel.', position: 'marche-inf-evangile', niveau: 'usage' },
             { signal: 'Sanctus.', action: 'Il reste à genoux, mains jointes.', position: 'marche-inf-evangile', niveau: 'usage' }
           ]
         },
@@ -1032,7 +1032,7 @@ DONNEES_TYPES.chantee = {
           posture: 'À genoux sur la marche inférieure, côté Évangile.',
           position: 'marche-inf-evangile',
           actions: [
-            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Profondément incliné, il dit le Confiteor avec les autres servants.', position: 'marche-inf-evangile', niveau: 'usage', note: 'Supprimé à cet endroit par le Code des rubriques de 1960, mais maintenu par l’usage.' },
+            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Profondément incliné, il dit le Confiteor avec les autres servants.', position: 'marche-inf-evangile', niveau: 'usage', note: 'Supprimé à cet endroit en 1960, mais maintenu par l’usage.' },
             { signal: 'Le célébrant communie au précieux Sang, et personne ne va communier.', action: 'Il se lève, fait la génuflexion au milieu, *in plano*, et va prendre la burette d’eau à la crédence.', position: 'credence', niveau: 'usage' }
           ]
         },
@@ -1042,9 +1042,9 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: '*Misereatur vestri*, puis *Indulgentiam*.', action: 'Il répond *Amen* deux fois, en se signant à *Indulgentiam*.', position: 'marche-inf-evangile', niveau: 'usage' },
             { si: { roleAbsent: 'thuriferaire' }, signal: 'Ils ont répondu *Amen* à *Indulgentiam*.', action: 'S’il communie, il va au milieu avec le premier acolyte (génuflexion *in plano*), monte et s’agenouille sur le bord du marchepied, du côté de l’Évangile ; il dit trois fois *Domine, non sum dignus…* et reçoit la communion, le premier acolyte tenant le plateau ; puis il retourne s’agenouiller sur la marche inférieure, côté Évangile.', position: 'marchepied-gauche', niveau: 'usage' },
-            { si: { rolePresent: 'thuriferaire' }, signal: 'Ils ont répondu *Amen* à *Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (extrémité côté Épître) au cérémoniaire (extrémité côté Évangile) ; il dit trois fois *Domine, non sum dignus…* avec l’assemblée.', position: 'marchepied-gauche', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
+            { si: { rolePresent: 'thuriferaire' }, signal: 'Ils ont répondu *Amen* à *Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (extrémité côté Épître) au cérémoniaire (extrémité côté Évangile) ; il dit trois fois *Domine, non sum dignus…* avec l’assemblée.', position: 'marchepied-gauche', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
             { si: { rolePresent: 'thuriferaire' }, signal: 'Son voisin de droite, ayant communié, lui passe le plateau.', action: 'Il communie, le plateau tenu bien droit sous son menton, puis passe le plateau à son voisin de gauche.', position: 'marchepied-gauche', niveau: 'usage' },
-            { si: { rolePresent: 'thuriferaire' }, signal: 'Le dernier servant (le cérémoniaire ; sans cérémoniaire, le premier acolyte) a communié et se lève.', action: 'Il se lève avec tous les servants, qu’il ait communié ou non, et retourne s’agenouiller à sa place (près de la banquette avec cérémoniaire ; sur la marche inférieure, côté Évangile, sans cérémoniaire).', position: 'banquette-acolyte-2', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
+            { si: { rolePresent: 'thuriferaire' }, signal: 'Le dernier servant (le cérémoniaire ; sans cérémoniaire, le premier acolyte) a communié et se lève.', action: 'Il se lève avec tous les servants, qu’il ait communié ou non, et retourne s’agenouiller à sa place (près de la banquette avec cérémoniaire ; sur la marche inférieure, côté Évangile, sans cérémoniaire).', position: 'banquette-acolyte-2', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
             { signal: 'Le tabernacle est refermé.', action: 'Il se lève, fait la génuflexion au milieu, *in plano*, et va prendre la burette d’eau à la crédence.', position: 'credence', niveau: 'usage', note: 'On se relève une fois le tabernacle refermé (règle générale).' }
           ]
         },
@@ -1054,7 +1054,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Le célébrant va au coin de l’Épître et tient ses doigts au-dessus du calice.', action: 'Côte à côte avec le premier acolyte, quand celui-ci a versé le vin, il verse l’eau et s’arrête quand le célébrant relève les doigts.', position: 'coin-epitre-marches', niveau: 'usage' },
             { signal: 'Eau versée.', action: 'Il pose la burette d’eau à la crédence, en même temps que le premier acolyte pose la sienne.', position: 'credence', niveau: 'usage' },
-            { si: { roleAbsent: 'ceremoniaire' }, signal: 'Burettes posées.', action: 'Il va au milieu avec le premier acolyte, à sa gauche, et fait la génuflexion *in plano* avec lui ; le premier passe devant lui pour monter du côté de l’Évangile ; il monte ensuite du côté de l’Épître.', position: 'coin-epitre-marches', niveau: 'usage', note: 'Même succession qu’à la messe basse à deux servants (usage courant).' },
+            { si: { roleAbsent: 'ceremoniaire' }, signal: 'Burettes posées.', action: 'Il va au milieu avec le premier acolyte, à sa gauche, et fait la génuflexion *in plano* avec lui ; le premier passe devant lui pour monter du côté de l’Évangile ; il monte ensuite du côté de l’Épître.', position: 'coin-epitre-marches', niveau: 'usage', note: 'Même succession qu’à la messe basse à deux servants.' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Arrivé au voile, posé côté Épître.', action: 'Il prend le [[voile-calice|voile]] par les coins supérieurs et croise les bras, de sorte que la croix du voile reste tournée vers le peuple ; il descend en même temps que le premier acolyte et, au bas des marches, se retourne vers l’autel et décroise les bras.', position: 'bas-cote-epitre', niveau: 'usage' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Bras décroisés.', action: 'Il passe au milieu en croisant le premier acolyte, qui passe le premier, fait la génuflexion *in plano* et monte à la gauche du célébrant.', position: 'marchepied-gauche', niveau: 'usage' },
             { si: { rolePresent: 'ceremoniaire' }, signal: 'Burette posée.', action: 'Il monte au coin de l’Épître prendre le voile plié, descend, fait la génuflexion au milieu, *in plano*, et monte à la gauche du célébrant.', position: 'marchepied-gauche', niveau: 'usage' },
@@ -1063,7 +1063,7 @@ DONNEES_TYPES.chantee = {
             { si: { rolePresent: 'ceremoniaire' }, signal: 'Bourse posée sur le calice.', action: 'Il salue le célébrant d’une inclination de tête, descend, fait la génuflexion au milieu, *in plano*, et retourne à sa place près de la banquette.', position: 'banquette-acolyte-2', niveau: 'usage' }
           ]
         },
-        'postcommunion': { posture: 'À sa place près de la banquette (avec cérémoniaire) ou à genoux sur la marche inférieure, côté Évangile (sans cérémoniaire) ; debout pendant les oraisons, selon l’usage du lieu.', position: 'banquette-acolyte-2', actions: [] },
+        'postcommunion': { posture: 'À sa place près de la banquette (avec cérémoniaire) ou à genoux sur la marche inférieure, côté Évangile (sans cérémoniaire) ; debout pendant les oraisons là où c’est l’usage.', position: 'banquette-acolyte-2', actions: [] },
         'renvoi-benediction': {
           posture: 'À genoux pour la bénédiction, à sa place.',
           position: 'banquette-acolyte-2',
@@ -1084,7 +1084,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, mains jointes ou tenant le chandelier.',
           position: 'bas-cote-evangile',
           actions: [
-            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Choix de l’utilisateur (V49).' },
+            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-cote-evangile', niveau: 'usage' },
             { signal: 'Le célébrant fait la révérence à l’autel.', action: 'Il fait la génuflexion *in plano* en même temps, puis reprend sa place dans la procession et rentre à la sacristie.', position: 'bas-cote-evangile', niveau: 'usage' },
             { signal: 'Arrivés à la sacristie.', action: 'Il s’incline vers la croix avec tous, se signe à la bénédiction et répond *Amen*.', position: 'sacristie', niveau: 'usage' },
             { signal: 'Bénédiction reçue.', action: 'Il éteint son chandelier (s’il en porte), aide à éteindre les cierges de l’autel et quitte le surplis.', position: 'sacristie', niveau: 'usage' }
@@ -1120,7 +1120,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout.',
           position: 'sacristie',
           actions: [
-            { signal: 'Avant l’arrivée du célébrant.', action: 'Il revêt la soutane et le surplis, marque le missel (introït, oraisons, épître, évangile, préface, communion, postcommunion), le pose fermé au coin de l’Épître et vérifie la crédence, les cierges et l’encensoir ; il fait ôter de l’autel tout ce qui gênerait l’encensement et la consécration (missels des fidèles, partitions, papillons adhésifs). Le calice préparé reste à la crédence ; s’il n’y aura ni Credo ni sermon, il le pose dès maintenant sur l’autel, corporal étendu.', position: 'coin-epitre-marches', niveau: 'usage', note: 'Réponse de l’utilisateur (V34).' },
+            { signal: 'Avant l’arrivée du célébrant.', action: 'Il revêt la soutane et le surplis, marque le missel (introït, oraisons, épître, évangile, préface, communion, postcommunion), le pose fermé au coin de l’Épître et vérifie la crédence, les cierges et l’encensoir ; il fait ôter de l’autel tout ce qui gênerait l’encensement et la consécration (missels des fidèles, partitions, papillons adhésifs). Le calice préparé reste à la crédence ; s’il n’y aura ni Credo ni sermon, il le pose dès maintenant sur l’autel, corporal étendu.', position: 'coin-epitre-marches', niveau: 'usage' },
             { si: { avec: ['aspersion'] }, signal: 'Missel préparé.', action: 'Il fait préparer le bénitier rempli d’eau bénite et l’aspersoir, que le thuriféraire portera dans la procession ; il dépose à la banquette la chasuble et le manipule du célébrant et prépare le livre (ou le carton) des versets et de l’oraison.', position: 'banquette', niveau: 'usage' },
             { signal: 'Le célébrant s’habille.', action: 'Il l’aide à revêtir les ornements (et agrafe la chape s’il y a l’aspersion), puis lui présente la barrette.', position: 'sacristie', niveau: 'usage' },
             { signal: 'Tous sont prêts, chacun à sa place dans la procession.', action: 'Il donne le signal par une inclination à la croix de la sacristie, que tous font avec lui ; puis il fait signe au thuriféraire de partir.', position: 'sacristie', niveau: 'usage' }
@@ -1131,9 +1131,9 @@ DONNEES_TYPES.chantee = {
           position: 'bas-epitre',
           actions: [
             { signal: 'La procession part.', action: 'Il marche immédiatement devant le célébrant, mains jointes.', position: 'bas-milieu', niveau: 'usage' },
-            { si: { avec: ['aspersion'] }, signal: 'Arrivés au bas des marches.', action: 'Il se place à la droite du célébrant, reçoit la barrette, fait la génuflexion *in plano* avec lui et va la poser sur la banquette ; il revient s’agenouiller sur la marche inférieure à la gauche du célébrant pour l’aspersion, le thuriféraire (avec le bénitier) étant à sa droite.', position: 'bas-evangile', niveau: 'usage', note: 'Réponse de l’utilisateur (V47).' },
-            { si: { sans: ['aspersion'] }, signal: 'Arrivés au bas des marches.', action: 'Il se place à la droite du célébrant, reçoit la barrette (baisers d’usage là où on les fait) et fait la génuflexion *in plano* avec lui ; il porte la barrette à la banquette et revient s’agenouiller *in plano* à la droite du célébrant.', position: 'bas-epitre', niveau: 'usage', note: 'À droite du célébrant, à la place du premier servant de la messe basse ; les acolytes se tiennent près de la banquette (réponse de l’utilisateur, V35).' },
-            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-epitre', niveau: 'usage', note: 'Comme à la messe basse.' }
+            { si: { avec: ['aspersion'] }, signal: 'Arrivés au bas des marches.', action: 'Il se place à la droite du célébrant, reçoit la barrette, fait la génuflexion *in plano* avec lui et va la poser sur la banquette ; il revient s’agenouiller sur la marche inférieure à la gauche du célébrant pour l’aspersion, le thuriféraire (avec le bénitier) étant à sa droite.', position: 'bas-evangile', niveau: 'usage' },
+            { si: { sans: ['aspersion'] }, signal: 'Arrivés au bas des marches.', action: 'Il se place à la droite du célébrant, reçoit la barrette (baisers d’usage là où on les fait) et fait la génuflexion *in plano* avec lui ; il porte la barrette à la banquette et revient s’agenouiller *in plano* à la droite du célébrant.', position: 'bas-epitre', niveau: 'usage', note: 'À droite du célébrant, à la place du premier servant de la messe basse ; les acolytes se tiennent près de la banquette.' },
+            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-epitre', niveau: 'usage' }
           ]
         },
         'prieres-bas': {
@@ -1149,9 +1149,9 @@ DONNEES_TYPES.chantee = {
           position: 'marchepied-droite',
           actions: [
             { signal: 'Le célébrant a baisé l’autel ; le thuriféraire est arrivé.', action: 'Il prend la navette (du naviculaire ou du thuriféraire), l’ouvre, présente la cuiller au célébrant en disant *Benedicite, pater reverende* et lui tient la navette ouverte ; il reprend la cuiller, ferme la navette et la rend.', position: 'marchepied-droite', niveau: 'usage' },
-            { signal: 'Encens béni.', action: 'Il reçoit l’encensoir du thuriféraire et le remet au célébrant, le haut des chaînes dans sa main gauche, le bas dans sa main droite, avec les baisers d’usage (le haut des chaînes, puis la main du célébrant).', position: 'marchepied-droite', niveau: 'usage', note: 'Baisers faits (réponse de l’utilisateur, V38). En recevant l’encensoir, il baise la main puis l’encensoir.' },
-            { signal: 'Le célébrant encense la croix et l’autel.', action: 'Il l’accompagne à sa droite, le thuriféraire à sa gauche. Aux génuflexions (ou inclinations) du célébrant, il pose la main sous son coude droit. Si la chasuble est de forme « violon », il n’y touche pas ; si elle est ample, il en soulève légèrement le bord. Il fait les révérences avec lui ; le premier acolyte ôte et replace le missel.', position: 'marchepied-droite', niveau: 'usage', note: 'Réponse de l’utilisateur (V38).' },
-            { signal: 'Le célébrant arrive au coin de l’Épître.', action: 'Il reçoit l’encensoir (en baisant la main du célébrant, puis l’encensoir) et, tourné vers le célébrant, l’encense de trois coups doubles (deux en présence de l’évêque), en s’inclinant avant et après ; il rend l’encensoir au thuriféraire, puis se tient à la droite du célébrant au missel et lui indique l’introït.', position: 'coin-epitre-marchepied', niveau: 'usage', note: 'Le cérémoniaire encense toujours le célébrant (réponse de l’utilisateur).' },
+            { signal: 'Encens béni.', action: 'Il reçoit l’encensoir du thuriféraire et le remet au célébrant, le haut des chaînes dans sa main gauche, le bas dans sa main droite, avec les baisers d’usage (le haut des chaînes, puis la main du célébrant).', position: 'marchepied-droite', niveau: 'usage', note: 'En recevant l’encensoir, il baise la main puis l’encensoir.' },
+            { signal: 'Le célébrant encense la croix et l’autel.', action: 'Il l’accompagne à sa droite, le thuriféraire à sa gauche. Aux génuflexions (ou inclinations) du célébrant, il pose la main sous son coude droit. Si la chasuble est de forme « violon », il n’y touche pas ; si elle est ample, il en soulève légèrement le bord. Il fait les révérences avec lui ; le premier acolyte ôte et replace le missel.', position: 'marchepied-droite', niveau: 'usage' },
+            { signal: 'Le célébrant arrive au coin de l’Épître.', action: 'Il reçoit l’encensoir (en baisant la main du célébrant, puis l’encensoir) et, tourné vers le célébrant, l’encense de trois coups doubles (deux en présence de l’évêque), en s’inclinant avant et après ; il rend l’encensoir au thuriféraire, puis se tient à la droite du célébrant au missel et lui indique l’introït.', position: 'coin-epitre-marchepied', niveau: 'usage', note: 'Le cérémoniaire encense toujours le célébrant.' },
             { signal: 'Le célébrant dit *Kyrie, eleison*.', action: 'Il répond en alternant, avec les autres servants.', position: 'coin-epitre-marchepied', niveau: 'rubrique' },
             { signal: 'Le célébrant va s’asseoir.', action: 'Il le précède à la banquette par le chemin le plus court, relève la chasuble sur le dossier pour qu’il ne s’assoie pas dessus, lui présente la barrette quand il est assis, puis se tient debout à sa droite, mains jointes.', position: 'pres-banquette', niveau: 'usage' },
             { signal: 'Le chœur chante le dernier *Kyrie*.', action: 'Il avertit le célébrant d’une inclination, reçoit la barrette, la pose sur la banquette et l’accompagne par le chemin le plus long ; au bas des marches, il fait la génuflexion avec lui et monte à sa droite.', position: 'marchepied-droite', niveau: 'usage' }
@@ -1190,8 +1190,8 @@ DONNEES_TYPES.chantee = {
             { signal: 'Encens béni ; le célébrant dit *Munda cor meum*.', action: 'Il descend, va au coin de l’Épître, prend le missel avec son pupitre, descend, fait la génuflexion au milieu, *in plano*, monte au coin de l’Évangile et pose le missel de biais, tourné vers le milieu de l’autel ; il reste près du livre pour tourner la page.', position: 'coin-evangile-marches', niveau: 'usage' },
             { signal: 'Le chœur a répondu *Gloria tibi, Domine*.', action: 'Il reçoit l’encensoir du thuriféraire et le remet au célébrant pour l’encensement du livre, avec les baisers d’usage ; il le reprend ensuite et le rend au thuriféraire, qui le garde pendant le chant de l’évangile.', position: 'coin-evangile-marches', niveau: 'usage' },
             { signal: 'Le célébrant chante l’évangile.', action: 'Il se tient près du livre, mains jointes ; il incline la tête au nom de Jésus.', position: 'coin-evangile-marches', niveau: 'usage' },
-            { signal: 'Fin de l’évangile.', action: 'Il répond *Laus tibi, Christe* ; quand le célébrant a baisé le livre, il reçoit l’encensoir du thuriféraire et encense le célébrant de trois coups doubles (deux en présence de l’évêque), en s’inclinant avant et après, puis rend l’encensoir. Il place ensuite le missel près du corporal, du côté de l’Évangile, et accompagne le célébrant au milieu, à sa droite.', position: 'marchepied-droite', niveau: 'usage', note: 'Le cérémoniaire encense toujours le célébrant (réponse de l’utilisateur).' },
-            { signal: 'S’il n’y a pas de Credo : le célébrant commence le sermon.', action: 'Il apporte le calice à l’autel comme il le fait d’ordinaire pendant le Credo (voir « Credo »).', position: 'milieu-marchepied', niveau: 'usage', note: 'Réponse de l’utilisateur (V34). Sans Credo ni sermon, le calice est posé sur l’autel avant la messe.' }
+            { signal: 'Fin de l’évangile.', action: 'Il répond *Laus tibi, Christe* ; quand le célébrant a baisé le livre, il reçoit l’encensoir du thuriféraire et encense le célébrant de trois coups doubles (deux en présence de l’évêque), en s’inclinant avant et après, puis rend l’encensoir. Il place ensuite le missel près du corporal, du côté de l’Évangile, et accompagne le célébrant au milieu, à sa droite.', position: 'marchepied-droite', niveau: 'usage', note: 'Le cérémoniaire encense toujours le célébrant.' },
+            { signal: 'S’il n’y a pas de Credo : le célébrant commence le sermon.', action: 'Il apporte le calice à l’autel comme il le fait d’ordinaire pendant le Credo (voir « Credo »).', position: 'milieu-marchepied', niveau: 'usage', note: 'Sans Credo ni sermon, le calice est posé sur l’autel avant la messe.' }
           ]
         },
         'credo': {
@@ -1200,7 +1200,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Le célébrant récite le Credo à voix basse.', action: 'À sa droite, il fait la génuflexion avec lui à *Et incarnatus est*.', position: 'marchepied-droite', niveau: 'usage' },
             { signal: 'Credo achevé à voix basse.', action: 'Il accompagne le célébrant à la banquette, relève la chasuble, présente la barrette et se tient debout à sa droite.', position: 'pres-banquette', niveau: 'usage' },
-            { signal: 'Le célébrant est assis ; le chœur chante le Credo.', action: 'Il va à la crédence et prend le calice préparé (voile et bourse dessus), le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre) pour ne pas le toucher à mains nues, la main droite posée sur la bourse, croix vers l’avant. Il le porte à l’autel en faisant la génuflexion *in plano* au milieu, monte, pose le calice du côté de l’Évangile, tire le corporal de la bourse, l’étend au milieu, y place le calice voilé et dresse la bourse du côté de l’Évangile. Puis il redescend (génuflexion *in plano*) et revient près de la banquette.', position: 'milieu-marchepied', niveau: 'usage', note: 'Réponse de l’utilisateur (V34).' },
+            { signal: 'Le célébrant est assis ; le chœur chante le Credo.', action: 'Il va à la crédence et prend le calice préparé (voile et bourse dessus), le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre) pour ne pas le toucher à mains nues, la main droite posée sur la bourse, croix vers l’avant. Il le porte à l’autel en faisant la génuflexion *in plano* au milieu, monte, pose le calice du côté de l’Évangile, tire le corporal de la bourse, l’étend au milieu, y place le calice voilé et dresse la bourse du côté de l’Évangile. Puis il redescend (génuflexion *in plano*) et revient près de la banquette.', position: 'milieu-marchepied', niveau: 'usage' },
             { signal: 'Le chœur chante *Et incarnatus est… et homo factus est*.', action: 'Il s’agenouille sur place (ou s’incline profondément), et avertit le célébrant de se découvrir.', position: 'pres-banquette', niveau: 'usage' },
             { signal: 'Le chœur commence *Et vitam venturi saeculi*.', action: 'Il avertit le célébrant, reçoit la barrette et l’accompagne par le chemin le plus long au milieu de l’autel, où il se tient à sa droite.', position: 'marchepied-droite', niveau: 'usage' }
           ]
@@ -1211,11 +1211,11 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Le célébrant découvre le calice et lui tend le voile.', action: 'Il reçoit le [[voile-calice|voile]], le plie en trois et le pose sur l’autel, du côté de l’Épître, hors du corporal.', position: 'marchepied-droite', niveau: 'usage' },
             { signal: 'Le célébrant a dit *Veni, sanctificator* ; le thuriféraire est arrivé.', action: 'Il présente la navette pour l’imposition de l’encens, puis remet l’encensoir au célébrant, avec les baisers d’usage.', position: 'marchepied-droite', niveau: 'usage' },
-            { signal: 'Le célébrant encense les oblats, la croix et l’autel.', action: 'Il l’accompagne à sa droite comme à l’introït (main sous le coude aux génuflexions, chasuble selon sa forme), le thuriféraire à sa gauche ; le second acolyte ôte et replace le missel, alors du côté de l’Évangile.', position: 'marchepied-droite', niveau: 'usage', note: 'Réponse de l’utilisateur (V38).' },
-            { signal: 'Le célébrant arrive au coin de l’Épître et lui rend l’encensoir.', action: 'Il reçoit l’encensoir (en baisant la main du célébrant, puis l’encensoir) et, tourné vers le célébrant, l’encense de trois coups doubles (deux en présence de l’évêque), en s’inclinant avant et après.', position: 'coin-epitre-marches', niveau: 'usage', note: 'Le cérémoniaire encense le célébrant à l’offertoire (réponse de l’utilisateur, V37).' },
-            { si: { eveque: true }, signal: 'Célébrant encensé, l’évêque étant présent.', action: 'Il descend, va au milieu (génuflexion *in plano*) et se rend devant l’évêque ; il s’incline profondément, l’encense de trois coups doubles et s’incline de nouveau ; puis il revient au milieu (génuflexion *in plano*).', position: 'siege-eveque', niveau: 'usage', note: 'Évêque encensé une seule fois, après l’oblation, de trois coups (Stehle ; S.R.C.) ; par le cérémoniaire : choix de l’utilisateur (V04).' },
-            { signal: 'Célébrant encensé (et, si l’évêque est présent, évêque encensé).', action: 'Il rend l’encensoir au thuriféraire ; ils vont ensemble au milieu et font la génuflexion *in plano* ; puis il monte à l’autel du côté de l’Évangile, à la gauche de la place du célébrant, qu’il ne quittera plus jusqu’à la communion, et se tourne vers le thuriféraire.', position: 'marchepied-gauche', niveau: 'usage', note: 'Réponse de l’utilisateur (V37).' },
-            { signal: 'Le thuriféraire le salue.', action: 'Il rend le salut d’une inclination de tête, reçoit un coup simple d’encensoir et salue de nouveau.', position: 'marchepied-gauche', niveau: 'usage', note: 'Réponse de l’utilisateur (V37).' }
+            { signal: 'Le célébrant encense les oblats, la croix et l’autel.', action: 'Il l’accompagne à sa droite comme à l’introït (main sous le coude aux génuflexions, chasuble soulevée si sa forme l’exige), le thuriféraire à sa gauche ; le second acolyte ôte et replace le missel, alors du côté de l’Évangile.', position: 'marchepied-droite', niveau: 'usage' },
+            { signal: 'Le célébrant arrive au coin de l’Épître et lui rend l’encensoir.', action: 'Il reçoit l’encensoir (en baisant la main du célébrant, puis l’encensoir) et, tourné vers le célébrant, l’encense de trois coups doubles (deux en présence de l’évêque), en s’inclinant avant et après.', position: 'coin-epitre-marches', niveau: 'usage', note: 'Le cérémoniaire encense le célébrant à l’offertoire.' },
+            { si: { eveque: true }, signal: 'Célébrant encensé, l’évêque étant présent.', action: 'Il descend, va au milieu (génuflexion *in plano*) et se rend devant l’évêque ; il s’incline profondément, l’encense de trois coups doubles et s’incline de nouveau ; puis il revient au milieu (génuflexion *in plano*).', position: 'siege-eveque', niveau: 'usage', note: 'Évêque encensé une seule fois, après l’oblation, de trois coups, par le cérémoniaire.' },
+            { signal: 'Célébrant encensé (et, si l’évêque est présent, évêque encensé).', action: 'Il rend l’encensoir au thuriféraire ; ils vont ensemble au milieu et font la génuflexion *in plano* ; puis il monte à l’autel du côté de l’Évangile, à la gauche de la place du célébrant, qu’il ne quittera plus jusqu’à la communion, et se tourne vers le thuriféraire.', position: 'marchepied-gauche', niveau: 'usage' },
+            { signal: 'Le thuriféraire le salue.', action: 'Il rend le salut d’une inclination de tête, reçoit un coup simple d’encensoir et salue de nouveau.', position: 'marchepied-gauche', niveau: 'usage' }
           ]
         },
         'lavabo': {
@@ -1231,21 +1231,21 @@ DONNEES_TYPES.chantee = {
           position: 'marchepied-gauche',
           actions: [
             { signal: 'Le célébrant dit les secrètes.', action: 'Il lui indique la préface et tourne les pages.', position: 'marchepied-gauche', niveau: 'usage' },
-            { signal: 'Le célébrant dit le Sanctus.', action: 'Il s’incline médiocrement avec lui, puis tourne les pages du Canon.', position: 'marchepied-gauche', niveau: 'usage', note: 'Réponse de l’utilisateur (V35).' }
+            { signal: 'Le célébrant dit le Sanctus.', action: 'Il s’incline médiocrement avec lui, puis tourne les pages du Canon.', position: 'marchepied-gauche', niveau: 'usage' }
           ]
         },
         'canon-avant': {
           posture: 'Debout à la gauche du célébrant, un peu en arrière.',
           position: 'marchepied-gauche',
           actions: [
-            { signal: 'Le célébrant arrive à *Quam oblationem*.', action: 'Il tourne la page qui donne les paroles de la consécration, puis s’agenouille sur le marchepied, à la gauche du célébrant, un peu en arrière.', position: 'marchepied-gauche', niveau: 'usage', note: 'Réponse de l’utilisateur (V35).' }
+            { signal: 'Le célébrant arrive à *Quam oblationem*.', action: 'Il tourne la page qui donne les paroles de la consécration, puis s’agenouille sur le marchepied, à la gauche du célébrant, un peu en arrière.', position: 'marchepied-gauche', niveau: 'usage' }
           ]
         },
         'consecration': {
           posture: 'À genoux sur le marchepied, à gauche du célébrant, un peu en arrière.',
           position: 'marchepied-gauche',
           actions: [
-            { signal: 'Le célébrant élève l’hostie.', action: 'De la main droite, il soulève légèrement le bas de la chasuble ; il regarde l’hostie.', position: 'marchepied-gauche', niveau: 'rubrique', note: 'La rubrique fait soulever la chasuble par le ministre ; le côté découle de la place du cérémoniaire.' },
+            { signal: 'Le célébrant élève l’hostie.', action: 'De la main droite, il soulève légèrement le bas de la chasuble ; il regarde l’hostie.', position: 'marchepied-gauche', niveau: 'rubrique', note: 'Le ministre soulève la chasuble ; le côté découle de la place du cérémoniaire.' },
             { signal: 'Le célébrant élève le calice.', action: 'Il soulève de nouveau la chasuble.', position: 'marchepied-gauche', niveau: 'rubrique' },
             { signal: 'Le célébrant a fait la génuflexion après l’élévation du calice.', action: 'Il se lève, fait la génuflexion avec lui et reprend sa place debout à sa gauche pour tourner les pages.', position: 'marchepied-gauche', niveau: 'usage' }
           ]
@@ -1269,17 +1269,17 @@ DONNEES_TYPES.chantee = {
           posture: 'À genoux sur la marche inférieure, côté Épître.',
           position: 'marche-inf-epitre',
           actions: [
-            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Profondément incliné, il dit le Confiteor avec les autres servants.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Supprimé à cet endroit par le Code des rubriques de 1960, mais maintenu par l’usage.' }
+            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Profondément incliné, il dit le Confiteor avec les autres servants.', position: 'marche-inf-epitre', niveau: 'usage', note: 'Supprimé à cet endroit en 1960, mais maintenu par l’usage.' }
           ]
         },
         'communion-fideles': {
           posture: 'À genoux sur le bord du marchepied ; debout au rail de communion.',
           position: 'marchepied-droite',
           actions: [
-            { signal: '*Indulgentiam*.', action: 'Il se signe et répond *Amen* ; il monte avec les servants qui communient et s’agenouille sur le bord du marchepied, à l’extrémité du côté de l’Évangile.', position: 'marchepied-gauche', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
+            { signal: '*Indulgentiam*.', action: 'Il se signe et répond *Amen* ; il monte avec les servants qui communient et s’agenouille sur le bord du marchepied, à l’extrémité du côté de l’Évangile.', position: 'marchepied-gauche', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
             { signal: '*Ecce Agnus Dei*.', action: 'Il dit trois fois *Domine, non sum dignus…* avec l’assemblée et les servants, en se frappant la poitrine.', position: 'marchepied-gauche', niveau: 'usage' },
-            { signal: 'Le servant à sa droite, ayant communié, lui passe le plateau.', action: 'Il communie le dernier, le plateau tenu bien droit sous son menton ; puis il se lève : à ce signal, tous les servants se lèvent et regagnent leur place.', position: 'marchepied-gauche', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
-            { signal: 'Le célébrant descend vers le rail de communion.', action: 'Gardant le plateau, il l’accompagne à sa droite et le tient sous le menton de chaque communiant ; quand le célébrant remonte, il lui présente le plateau, puis le rapporte à la crédence.', position: 'rail-communion', niveau: 'usage', note: 'Réponse de l’utilisateur (V46).' }
+            { signal: 'Le servant à sa droite, ayant communié, lui passe le plateau.', action: 'Il communie le dernier, le plateau tenu bien droit sous son menton ; puis il se lève : à ce signal, tous les servants se lèvent et regagnent leur place.', position: 'marchepied-gauche', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
+            { signal: 'Le célébrant descend vers le rail de communion.', action: 'Gardant le plateau, il l’accompagne à sa droite et le tient sous le menton de chaque communiant ; quand le célébrant remonte, il lui présente le plateau, puis le rapporte à la crédence.', position: 'rail-communion', niveau: 'usage' }
           ]
         },
         'ablutions': {
@@ -1319,10 +1319,10 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, mains jointes en marchant.',
           position: 'bas-epitre',
           actions: [
-            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-epitre', niveau: 'usage', note: 'Choix de l’utilisateur (V49).' },
+            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-epitre', niveau: 'usage' },
             { signal: 'Le célébrant arrive au bas des marches.', action: 'Il fait la génuflexion *in plano* avec lui, lui présente la barrette, puis donne le signal du départ et marche devant le célébrant.', position: 'bas-epitre', niveau: 'usage' },
             { signal: 'Arrivés à la sacristie.', action: 'Il fait incliner tous les servants vers la croix avec le célébrant et dit *Jube, domne, benedicere* ; il se signe à la bénédiction et répond *Amen*.', position: 'sacristie', niveau: 'usage' },
-            { signal: 'Bénédiction reçue.', action: 'Il aide le célébrant à quitter les ornements ; puis il retourne à l’autel (génuflexion *in plano*), y reprend le calice (et, s’il y a lieu, les reliques), le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre) pour ne pas le toucher à mains nues, la main droite posée sur la bourse, croix vers l’avant, et le rapporte à la sacristie ; il fait éteindre les cierges et ranger le missel.', position: 'sacristie', niveau: 'usage', note: 'Le calice reste sur l’autel jusqu’au retour du célébrant à la sacristie ; le servant le plus digne rapporte les vases sacrés (réponse de l’utilisateur, V34).' }
+            { signal: 'Bénédiction reçue.', action: 'Il aide le célébrant à quitter les ornements ; puis il retourne à l’autel (génuflexion *in plano*), y reprend le calice (et, s’il y a lieu, les reliques), le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre) pour ne pas le toucher à mains nues, la main droite posée sur la bourse, croix vers l’avant, et le rapporte à la sacristie ; il fait éteindre les cierges et ranger le missel.', position: 'sacristie', niveau: 'usage', note: 'Le calice reste sur l’autel jusqu’au retour du célébrant à la sacristie ; le servant le plus digne rapporte les vases sacrés.' }
           ]
         }
       }
@@ -1351,8 +1351,8 @@ DONNEES_TYPES.chantee = {
           position: 'sacristie',
           actions: [
             { signal: 'Avant la messe.', action: 'Il revêt la soutane et le surplis, allume les charbons assez tôt pour qu’ils soient bien ardents, et vérifie que la navette contient de l’encens.', position: 'sacristie', niveau: 'usage' },
-            { si: { avec: ['aspersion'] }, signal: 'Charbons allumés.', action: 'Il prend le bénitier rempli d’eau bénite et l’aspersoir pour la procession d’entrée ; l’encensoir reste prêt à la sacristie.', position: 'sacristie', niveau: 'usage', note: 'Réponse de l’utilisateur (V41).' },
-            { si: { eveque: true, sans: ['aspersion'] }, signal: 'Évêque présent, sans aspersion : le célébrant est habillé.', action: 'Il lui présente l’encensoir ouvert pour qu’il y mette l’encens et le bénisse.', position: 'sacristie', niveau: 'usage', note: 'Choix de l’utilisateur (V50).' },
+            { si: { avec: ['aspersion'] }, signal: 'Charbons allumés.', action: 'Il prend le bénitier rempli d’eau bénite et l’aspersoir pour la procession d’entrée ; l’encensoir reste prêt à la sacristie.', position: 'sacristie', niveau: 'usage' },
+            { si: { eveque: true, sans: ['aspersion'] }, signal: 'Évêque présent, sans aspersion : le célébrant est habillé.', action: 'Il lui présente l’encensoir ouvert pour qu’il y mette l’encens et le bénisse.', position: 'sacristie', niveau: 'usage' },
             { signal: 'Le cérémoniaire (ou, à défaut, le thuriféraire lui-même) donne le signal.', action: 'Il s’incline vers la croix de la sacristie avec tous.', position: 'sacristie', niveau: 'usage' }
           ]
         },
@@ -1360,20 +1360,20 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout ; mains jointes (avec l’aspersion, tenant le bénitier).',
           position: 'bas-cote-epitre',
           actions: [
-            { si: { eveque: false, sans: ['aspersion'] }, signal: 'Signal du départ.', action: 'Il marche en tête de la procession, mains jointes, le naviculaire à sa gauche ; l’encensoir reste prêt à la sacristie.', position: 'bas-milieu', niveau: 'usage', note: 'Sans aspersion, pas d’encensoir à l’entrée : il ne le porte, allumé et l’encens imposé, qu’en présence de l’évêque (réponse de l’utilisateur, V41).' },
-            { si: { eveque: true, sans: ['aspersion'] }, signal: 'Signal du départ.', action: 'Il marche en tête de la procession, l’encensoir allumé à la main droite, l’encens imposé (le naviculaire à sa gauche, avec la navette) ; au bas des marches, il fait la génuflexion *in plano* et va s’agenouiller près de la crédence avec l’encensoir.', position: 'credence', niveau: 'usage', note: 'En présence de l’évêque, l’encensoir est porté allumé, l’encens imposé (réponse de l’utilisateur, V41).' },
+            { si: { eveque: false, sans: ['aspersion'] }, signal: 'Signal du départ.', action: 'Il marche en tête de la procession, mains jointes, le naviculaire à sa gauche ; l’encensoir reste prêt à la sacristie.', position: 'bas-milieu', niveau: 'usage', note: 'Sans aspersion, pas d’encensoir à l’entrée : il ne le porte, allumé et l’encens imposé, qu’en présence de l’évêque.' },
+            { si: { eveque: true, sans: ['aspersion'] }, signal: 'Signal du départ.', action: 'Il marche en tête de la procession, l’encensoir allumé à la main droite, l’encens imposé (le naviculaire à sa gauche, avec la navette) ; au bas des marches, il fait la génuflexion *in plano* et va s’agenouiller près de la crédence avec l’encensoir.', position: 'credence', niveau: 'usage', note: 'En présence de l’évêque, l’encensoir est porté allumé, l’encens imposé.' },
             { si: { eveque: false, sans: ['aspersion'] }, signal: 'Arrivé au bas des marches.', action: 'Il se range du côté de l’Épître, fait la génuflexion *in plano* avec le célébrant, puis va à la crédence et s’agenouille près d’elle, *in plano*, pendant les prières au bas de l’autel.', position: 'credence', niveau: 'usage' },
-            { si: { avec: ['aspersion'] }, signal: 'Signal du départ.', action: 'Il marche en tête de la procession en portant le bénitier et l’aspersoir ; au bas des marches, il fait la génuflexion *in plano* avec le célébrant et s’agenouille à sa droite, le bénitier à la main, pour l’aspersion.', position: 'bas-epitre', niveau: 'usage', note: 'Il porte le bénitier dans la procession (V41) et le tient pour l’aspersion (réponse de l’utilisateur).' },,
-            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-cote-epitre', niveau: 'usage', note: 'Comme à la messe basse.' }
+            { si: { avec: ['aspersion'] }, signal: 'Signal du départ.', action: 'Il marche en tête de la procession en portant le bénitier et l’aspersoir ; au bas des marches, il fait la génuflexion *in plano* avec le célébrant et s’agenouille à sa droite, le bénitier à la main, pour l’aspersion.', position: 'bas-epitre', niveau: 'usage', note: 'Il porte le bénitier dans la procession et le tient pour l’aspersion.' },,
+            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-cote-epitre', niveau: 'usage' }
           ]
         },
         'prieres-bas': {
           posture: 'À genoux *in plano*, près de la crédence.',
           position: 'credence',
           actions: [
-            { si: { eveque: false }, signal: 'Les prières au bas de l’autel sont terminées ; le célébrant monte à l’autel.', action: 'Il se lève, va à la sacristie prendre l’encensoir allumé (le naviculaire prend la navette), revient et monte à la droite du célébrant, au milieu de l’autel, l’encensoir ouvert.', position: 'marchepied-droite', niveau: 'usage', note: 'Réponse de l’utilisateur (V41).' },
-            { si: { eveque: true, avec: ['aspersion'] }, signal: 'Les prières au bas de l’autel sont terminées ; le célébrant monte à l’autel.', action: 'Il se lève, va à la sacristie prendre l’encensoir allumé (le naviculaire prend la navette), revient et monte à la droite du célébrant, au milieu de l’autel, l’encensoir ouvert.', position: 'marchepied-droite', niveau: 'usage', note: 'Réponse de l’utilisateur (V41).' },
-            { si: { eveque: true, sans: ['aspersion'] }, signal: 'Les prières au bas de l’autel sont terminées ; le célébrant monte à l’autel.', action: 'Il se lève et monte, l’encensoir à la main, à la droite du célébrant, au milieu de l’autel, avec le naviculaire.', position: 'marchepied-droite', niveau: 'usage', note: 'Encensoir déjà apporté à l’entrée, en présence de l’évêque (V41).' }
+            { si: { eveque: false }, signal: 'Les prières au bas de l’autel sont terminées ; le célébrant monte à l’autel.', action: 'Il se lève, va à la sacristie prendre l’encensoir allumé (le naviculaire prend la navette), revient et monte à la droite du célébrant, au milieu de l’autel, l’encensoir ouvert.', position: 'marchepied-droite', niveau: 'usage' },
+            { si: { eveque: true, avec: ['aspersion'] }, signal: 'Les prières au bas de l’autel sont terminées ; le célébrant monte à l’autel.', action: 'Il se lève, va à la sacristie prendre l’encensoir allumé (le naviculaire prend la navette), revient et monte à la droite du célébrant, au milieu de l’autel, l’encensoir ouvert.', position: 'marchepied-droite', niveau: 'usage' },
+            { si: { eveque: true, sans: ['aspersion'] }, signal: 'Les prières au bas de l’autel sont terminées ; le célébrant monte à l’autel.', action: 'Il se lève et monte, l’encensoir à la main, à la droite du célébrant, au milieu de l’autel, avec le naviculaire.', position: 'marchepied-droite', niveau: 'usage', note: 'Encensoir déjà apporté à l’entrée, en présence de l’évêque.' }
           ]
         },
         'introit-kyrie': {
@@ -1382,9 +1382,9 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Le célébrant a baisé l’autel.', action: 'Il présente l’encensoir ouvert à la hauteur des mains du célébrant, le couvercle relevé, tenant de la main gauche le haut des chaînes et de la droite les chaînes près du couvercle.', position: 'marchepied-droite', niveau: 'rubrique' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Encensoir présenté (sans cérémoniaire).', action: 'Il présente lui-même la navette ouverte au célébrant en disant *Benedicite, pater reverende* (ou la fait présenter par le naviculaire).', position: 'marchepied-droite', niveau: 'usage' },
-            { signal: 'Encens béni.', action: 'Il ferme l’encensoir et le remet au cérémoniaire (sans cérémoniaire, directement au célébrant) ; puis il passe à la gauche du célébrant et l’accompagne pendant l’encensement de la croix et de l’autel : il pose la main sous son coude gauche aux génuflexions ; si la chasuble est ample, il en soulève légèrement le bord gauche (il ne touche pas une chasuble « violon »).', position: 'marchepied-gauche', niveau: 'usage', note: 'Réponse de l’utilisateur (V38).' },
+            { signal: 'Encens béni.', action: 'Il ferme l’encensoir et le remet au cérémoniaire (sans cérémoniaire, directement au célébrant) ; puis il passe à la gauche du célébrant et l’accompagne pendant l’encensement de la croix et de l’autel : il pose la main sous son coude gauche aux génuflexions ; si la chasuble est ample, il en soulève légèrement le bord gauche (il ne touche pas une chasuble « violon »).', position: 'marchepied-gauche', niveau: 'usage' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant arrive au coin de l’Épître après l’encensement de l’autel.', action: 'Il reçoit l’encensoir du célébrant au coin de l’Épître (baisers d’usage : la main, puis l’encensoir), descend *in plano* et encense le célébrant de trois coups doubles (deux en présence de l’évêque), en s’inclinant avant et après.', position: 'bas-cote-epitre', niveau: 'rubrique' },
-            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le cérémoniaire a encensé le célébrant au coin de l’Épître.', action: 'Il reçoit de lui l’encensoir, *in plano*.', position: 'bas-cote-epitre', niveau: 'usage', note: 'Le cérémoniaire encense toujours le célébrant (réponse de l’utilisateur).' },
+            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le cérémoniaire a encensé le célébrant au coin de l’Épître.', action: 'Il reçoit de lui l’encensoir, *in plano*.', position: 'bas-cote-epitre', niveau: 'usage', note: 'Le cérémoniaire encense toujours le célébrant.' },
             { signal: 'Célébrant encensé.', action: 'Il reporte l’encensoir à la sacristie (ou le dépose à l’endroit prévu) et revient à sa place, près de la crédence.', position: 'credence', niveau: 'usage' },
             { signal: 'Le célébrant s’assied.', action: 'Il s’assied au banc des servants ; il se lève quand le célébrant se lève.', position: 'banc-servants', niveau: 'usage' }
           ]
@@ -1398,7 +1398,7 @@ DONNEES_TYPES.chantee = {
         },
         'collecte': { posture: 'Debout près de la crédence, tourné vers l’autel ; inclination de tête à *Oremus*.', position: 'credence', actions: [] },
         'epitre': {
-          posture: 'Debout près de la crédence (ou assis au banc des servants, selon l’usage du lieu).',
+          posture: 'Debout près de la crédence (ou assis au banc des servants là où c’est l’usage).',
           position: 'credence',
           actions: [
             { signal: 'Le célébrant chante l’épître.', action: 'Il va à la sacristie prendre l’encensoir (génuflexion au milieu s’il passe devant) et revient se tenir près de la crédence.', position: 'credence', niveau: 'usage' },
@@ -1414,7 +1414,7 @@ DONNEES_TYPES.chantee = {
             { signal: 'Le chœur a répondu *Gloria tibi, Domine*.', action: 'Il remet l’encensoir au cérémoniaire (sans cérémoniaire, au célébrant) pour l’encensement du livre, puis le reprend.', position: 'bas-cote-evangile', niveau: 'usage' },
             { signal: 'Le célébrant chante l’évangile.', action: 'Il se tient debout, tourné vers le livre, l’encensoir à la main ; il incline la tête au nom de Jésus.', position: 'bas-cote-evangile', niveau: 'usage' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant a baisé le livre.', action: 'Il encense le célébrant de trois coups doubles (deux en présence de l’évêque), en s’inclinant avant et après.', position: 'bas-cote-evangile', niveau: 'rubrique' },
-            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant a baisé le livre.', action: 'Il remet l’encensoir au cérémoniaire, qui encense le célébrant, puis le reprend.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Le cérémoniaire encense toujours le célébrant (réponse de l’utilisateur).' },
+            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant a baisé le livre.', action: 'Il remet l’encensoir au cérémoniaire, qui encense le célébrant, puis le reprend.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Le cérémoniaire encense toujours le célébrant.' },
             { signal: 'Célébrant encensé.', action: 'Il fait la génuflexion au milieu, *in plano*, reporte l’encensoir à la sacristie et revient à sa place.', position: 'credence', niveau: 'usage' }
           ]
         },
@@ -1432,17 +1432,17 @@ DONNEES_TYPES.chantee = {
             { signal: 'Le célébrant offre le calice.', action: 'Il monte au coin de l’Épître, puis à la droite du célébrant, avec le naviculaire.', position: 'marchepied-droite', niveau: 'usage' },
             { signal: 'Le célébrant a dit *Veni, sanctificator*.', action: 'Il présente l’encensoir pour l’imposition de l’encens (sans cérémoniaire, il présente aussi la navette), le ferme et le remet au cérémoniaire ou au célébrant ; puis il accompagne le célébrant à sa gauche pendant l’encensement des oblats, de la croix et de l’autel, comme à l’introït.', position: 'bas-cote-epitre', niveau: 'rubrique' },
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant arrive au coin de l’Épître et rend l’encensoir (sans cérémoniaire).', action: 'Il reçoit l’encensoir et encense le célébrant de trois coups doubles (deux en présence de l’évêque).', position: 'bas-cote-epitre', niveau: 'rubrique' },
-            { si: { roleAbsent: 'ceremoniaire', eveque: true }, signal: 'Célébrant encensé, l’évêque étant présent (sans cérémoniaire).', action: 'Il va au milieu (génuflexion *in plano*) et se rend devant l’évêque ; il s’incline profondément, l’encense de trois coups doubles et s’incline de nouveau ; puis il revient au milieu (génuflexion *in plano*).', position: 'siege-eveque', niveau: 'usage', note: 'Évêque encensé une seule fois, après l’oblation, de trois coups (Stehle ; S.R.C.) ; par celui qui tient la place du cérémoniaire (V04).' },
-            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le cérémoniaire a encensé le célébrant.', action: 'Il reçoit l’encensoir du cérémoniaire ; ils vont ensemble au milieu et font la génuflexion *in plano* ; le cérémoniaire monte à l’autel du côté de l’Évangile ; il le salue d’une inclination de tête, l’encense d’un coup simple et le salue de nouveau.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Réponse de l’utilisateur (V37).' },
-            { signal: 'Cérémoniaire encensé (sans cérémoniaire : célébrant encensé).', action: 'S’il y a un clergé au chœur, il encense chaque clerc d’un coup simple, en le saluant avant et après ; puis il va près de la crédence et attend que les acolytes aient posé le bassin, le manuterge et la burette du lavabo.', position: 'credence', niveau: 'usage', note: 'Réponse de l’utilisateur (V37).' }
+            { si: { roleAbsent: 'ceremoniaire', eveque: true }, signal: 'Célébrant encensé, l’évêque étant présent (sans cérémoniaire).', action: 'Il va au milieu (génuflexion *in plano*) et se rend devant l’évêque ; il s’incline profondément, l’encense de trois coups doubles et s’incline de nouveau ; puis il revient au milieu (génuflexion *in plano*).', position: 'siege-eveque', niveau: 'usage', note: 'Évêque encensé une seule fois, après l’oblation, de trois coups, par celui qui tient la place du cérémoniaire.' },
+            { si: { rolePresent: 'ceremoniaire' }, signal: 'Le cérémoniaire a encensé le célébrant.', action: 'Il reçoit l’encensoir du cérémoniaire ; ils vont ensemble au milieu et font la génuflexion *in plano* ; le cérémoniaire monte à l’autel du côté de l’Évangile ; il le salue d’une inclination de tête, l’encense d’un coup simple et le salue de nouveau.', position: 'bas-cote-evangile', niveau: 'usage' },
+            { signal: 'Cérémoniaire encensé (sans cérémoniaire : célébrant encensé).', action: 'S’il y a un clergé au chœur, il encense chaque clerc d’un coup simple, en le saluant avant et après ; puis il va près de la crédence et attend que les acolytes aient posé le bassin, le manuterge et la burette du lavabo.', position: 'credence', niveau: 'usage' }
           ]
         },
         'lavabo': {
           posture: 'Debout ; encensement des acolytes et du peuple, puis à la sacristie.',
           position: 'credence',
           actions: [
-            { signal: 'Les acolytes ont posé à la crédence le bassin, le manuterge et la burette.', action: 'Il encense chaque acolyte d’un coup simple, en le saluant avant et après.', position: 'credence', niveau: 'usage', note: 'Réponse de l’utilisateur (V37).' },
-            { signal: 'Acolytes encensés.', action: 'Il va au milieu et fait la génuflexion *in plano* ; il se retourne vers le peuple, le salue, l’encense de trois coups simples (en face, à sa gauche, à sa droite), le salue de nouveau, se retourne vers l’autel et fait la génuflexion.', position: 'bas-milieu', niveau: 'usage', note: 'Réponse de l’utilisateur (V37).' },
+            { signal: 'Les acolytes ont posé à la crédence le bassin, le manuterge et la burette.', action: 'Il encense chaque acolyte d’un coup simple, en le saluant avant et après.', position: 'credence', niveau: 'usage' },
+            { signal: 'Acolytes encensés.', action: 'Il va au milieu et fait la génuflexion *in plano* ; il se retourne vers le peuple, le salue, l’encense de trois coups simples (en face, à sa gauche, à sa droite), le salue de nouveau, se retourne vers l’autel et fait la génuflexion.', position: 'bas-milieu', niveau: 'usage' },
             { signal: 'Peuple encensé.', action: 'Il reporte l’encensoir à la sacristie et y ravive les charbons pour l’élévation.', position: 'sacristie', niveau: 'usage' }
           ]
         },
@@ -1470,26 +1470,26 @@ DONNEES_TYPES.chantee = {
           ]
         },
         'canon-fin': { posture: 'À genoux près de la crédence.', position: 'credence', actions: [] },
-        'pater-agnus': { posture: 'Debout près de la crédence pendant le Pater, selon l’usage du lieu ; à genoux à l’Agnus Dei.', position: 'credence', actions: [] },
+        'pater-agnus': { posture: 'Debout près de la crédence pendant le Pater là où c’est l’usage ; à genoux à l’Agnus Dei.', position: 'credence', actions: [] },
         'communion-pretre': {
           posture: 'À genoux près de la crédence.',
           position: 'credence',
           actions: [
-            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Il prend à la crédence le [[plateau-communion|plateau de communion]] ; puis, profondément incliné, il dit le Confiteor avec les autres servants.', position: 'credence', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' }
+            { signal: 'Le célébrant communie au précieux Sang, et des fidèles vont communier.', action: 'Il prend à la crédence le [[plateau-communion|plateau de communion]] ; puis, profondément incliné, il dit le Confiteor avec les autres servants.', position: 'credence', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' }
           ]
         },
         'communion-fideles': {
           posture: 'À genoux sur le bord du marchepied, à l’extrémité côté Épître, avec le plateau ; puis à genoux à sa place.',
           position: 'marchepied-droite',
           actions: [
-            { signal: '*Indulgentiam*.', action: 'Il se signe et répond *Amen* ; il monte, le plateau en main (génuflexion *in plano* au milieu), et s’agenouille sur le bord du marchepied, à l’extrémité du côté de l’Épître.', position: 'marchepied-droite', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
+            { signal: '*Indulgentiam*.', action: 'Il se signe et répond *Amen* ; il monte, le plateau en main (génuflexion *in plano* au milieu), et s’agenouille sur le bord du marchepied, à l’extrémité du côté de l’Épître.', position: 'marchepied-droite', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' },
             { signal: '*Ecce Agnus Dei*.', action: 'Il dit trois fois *Domine, non sum dignus…* avec l’assemblée et les servants.', position: 'marchepied-droite', niveau: 'usage' },
             { signal: 'Le célébrant vient à lui avec l’hostie.', action: 'Il communie le premier, le plateau tenu bien droit sous son menton, puis passe le plateau à son voisin de gauche.', position: 'marchepied-droite', niveau: 'usage' },
             { signal: 'Le dernier servant (le cérémoniaire ; sans cérémoniaire, le premier acolyte) a communié et se lève.', action: 'Il se lève avec tous et retourne s’agenouiller à sa place, près de la crédence ; il se relèvera une fois le tabernacle refermé.', position: 'credence', niveau: 'usage' }
           ]
         },
         'ablutions': { posture: 'À genoux près de la crédence ; il se relève une fois le tabernacle refermé.', position: 'credence', actions: [] },
-        'postcommunion': { posture: 'Debout près de la crédence pendant les oraisons, selon l’usage du lieu.', position: 'credence', actions: [] },
+        'postcommunion': { posture: 'Debout près de la crédence pendant les oraisons là où c’est l’usage.', position: 'credence', actions: [] },
         'renvoi-benediction': {
           posture: 'À genoux près de la crédence pour la bénédiction.',
           position: 'credence',
@@ -1508,10 +1508,10 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, mains jointes en marchant.',
           position: 'bas-milieu',
           actions: [
-            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-milieu', niveau: 'usage', note: 'Choix de l’utilisateur (V49).' },
-            { signal: 'Le célébrant fait la révérence à l’autel.', action: 'Il fait la génuflexion *in plano* avec tous et marche en tête jusqu’à la sacristie, mains jointes.', position: 'bas-milieu', niveau: 'usage', note: 'Il rentre mains vides (réponse de l’utilisateur, V41).' },
+            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-milieu', niveau: 'usage' },
+            { signal: 'Le célébrant fait la révérence à l’autel.', action: 'Il fait la génuflexion *in plano* avec tous et marche en tête jusqu’à la sacristie, mains jointes.', position: 'bas-milieu', niveau: 'usage', note: 'Il rentre les mains vides.' },
             { signal: 'Arrivés à la sacristie.', action: 'Il s’incline vers la croix avec tous, se signe à la bénédiction et répond *Amen* ; puis il vide et range l’encensoir.', position: 'sacristie', niveau: 'usage' },
-            { si: { roleAbsent: 'ceremoniaire' }, signal: 'Bénédiction reçue (sans cérémoniaire).', action: 'Servant le plus digne, il retourne à l’autel (génuflexion *in plano*) et rapporte le calice à la sacristie, le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre), la main droite posée sur la bourse, croix vers l’avant.', position: 'sacristie', niveau: 'usage', note: 'Le servant le plus digne rapporte les vases sacrés (et les reliques s’il y a lieu) : réponse de l’utilisateur (V34).' }
+            { si: { roleAbsent: 'ceremoniaire' }, signal: 'Bénédiction reçue (sans cérémoniaire).', action: 'Servant le plus digne, il retourne à l’autel (génuflexion *in plano*) et rapporte le calice à la sacristie, le calice tenu de la main gauche par le nœud, avec des gants blancs ou, à défaut, un linge (manuterge ou autre), la main droite posée sur la bourse, croix vers l’avant.', position: 'sacristie', niveau: 'usage', note: 'Le servant le plus digne rapporte les vases sacrés (et les reliques s’il y a lieu).' }
           ]
         }
       }
@@ -1544,7 +1544,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Signal du départ.', action: 'Il marche à la gauche du thuriféraire, mains jointes ; la navette reste à la sacristie avec l’encensoir.', position: 'bas-milieu', niveau: 'usage' },
             { signal: 'Arrivé au bas des marches.', action: 'Il fait la génuflexion *in plano* avec le thuriféraire, puis s’agenouille près de lui, près de la crédence.', position: 'credence', niveau: 'usage' },
-            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-cote-epitre', niveau: 'usage', note: 'Comme à la messe basse.' }
+            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'bas-cote-epitre', niveau: 'usage' }
           ]
         },
         'prieres-bas': {
@@ -1564,7 +1564,7 @@ DONNEES_TYPES.chantee = {
         },
         'gloria': { posture: 'Debout près de la crédence ; assis au banc des servants pendant que le célébrant est assis ; inclinations avec le célébrant.', position: 'banc-servants', actions: [] },
         'collecte': { posture: 'Debout près de la crédence ; inclination de tête à *Oremus*.', position: 'credence', actions: [] },
-        'epitre': { posture: 'Debout près de la crédence (ou assis, selon l’usage du lieu) ; il rejoint le thuriféraire quand celui-ci monte au graduel.', position: 'credence', actions: [] },
+        'epitre': { posture: 'Debout près de la crédence (ou assis là où c’est l’usage) ; il rejoint le thuriféraire quand celui-ci monte au graduel.', position: 'credence', actions: [] },
         'evangile': {
           posture: 'Debout.',
           position: 'marchepied-droite',
@@ -1598,17 +1598,17 @@ DONNEES_TYPES.chantee = {
           ]
         },
         'canon-fin': { posture: 'À genoux près de la crédence.', position: 'credence', actions: [] },
-        'pater-agnus': { posture: 'Debout près de la crédence pendant le Pater, selon l’usage du lieu ; à genoux à l’Agnus Dei.', position: 'credence', actions: [] },
+        'pater-agnus': { posture: 'Debout près de la crédence pendant le Pater là où c’est l’usage ; à genoux à l’Agnus Dei.', position: 'credence', actions: [] },
         'communion-pretre': { posture: 'À genoux près de la crédence ; Confiteor avec les servants s’il y a communion des fidèles.', position: 'credence', actions: [] },
         'communion-fideles': {
           posture: 'À genoux ; sur le bord du marchepied s’il communie.',
           position: 'credence',
           actions: [
-            { signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (côté Épître) au cérémoniaire (côté Évangile) ; il communie le plateau sous le menton quand son voisin de droite le lui passe, puis le passe à son voisin de gauche. Quand le cérémoniaire se lève, il se lève avec tous et retourne à sa place.', position: 'marchepied-gauche', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' }
+            { signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (côté Épître) au cérémoniaire (côté Évangile) ; il communie le plateau sous le menton quand son voisin de droite le lui passe, puis le passe à son voisin de gauche. Quand le cérémoniaire se lève, il se lève avec tous et retourne à sa place.', position: 'marchepied-gauche', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' }
           ]
         },
         'ablutions': { posture: 'À genoux près de la crédence ; il se relève une fois le tabernacle refermé.', position: 'credence', actions: [] },
-        'postcommunion': { posture: 'Debout près de la crédence pendant les oraisons, selon l’usage du lieu.', position: 'credence', actions: [] },
+        'postcommunion': { posture: 'Debout près de la crédence pendant les oraisons là où c’est l’usage.', position: 'credence', actions: [] },
         'renvoi-benediction': {
           posture: 'À genoux près de la crédence pour la bénédiction.',
           position: 'credence',
@@ -1621,7 +1621,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, mains jointes en marchant.',
           position: 'bas-milieu',
           actions: [
-            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-milieu', niveau: 'usage', note: 'Choix de l’utilisateur (V49).' },
+            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-milieu', niveau: 'usage' },
             { signal: 'Le célébrant fait la révérence à l’autel.', action: 'Il fait la génuflexion avec tous et marche à la gauche du thuriféraire jusqu’à la sacristie ; il s’y incline vers la croix et reçoit la bénédiction.', position: 'bas-milieu', niveau: 'usage' }
           ]
         }
@@ -1657,7 +1657,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Signal du départ.', action: 'Il marche dans la procession, à droite de l’autre porte-flambeau, derrière les acolytes, mains jointes.', position: 'bas-cote-epitre', niveau: 'usage' },
             { signal: 'Arrivé au bas des marches.', action: 'Il fait la génuflexion *in plano* avec tous, puis va à sa place au banc des servants.', position: 'banc-servants', niveau: 'usage' },
-            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'banc-servants', niveau: 'usage', note: 'Comme à la messe basse.' }
+            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'banc-servants', niveau: 'usage' }
           ]
         },
         'prieres-bas': { posture: 'À genoux au banc des servants.', position: 'banc-servants', actions: [] },
@@ -1674,7 +1674,7 @@ DONNEES_TYPES.chantee = {
           position: 'flambeaux-epitre',
           actions: [
             { signal: 'Le célébrant commence la préface.', action: 'Avec l’autre porte-flambeau, il va au milieu, fait la génuflexion *in plano* et se rend à la sacristie, où il allume son flambeau.', position: 'sacristie', niveau: 'usage' },
-            { signal: 'Le chœur commence le Sanctus.', action: 'Ils reviennent ensemble, le flambeau tenu de la main extérieure ; arrivés au milieu, ils font ensemble la génuflexion *in plano*, se séparent et s’agenouillent sur le pavement devant l’autel, lui du côté de l’Épître.', position: 'flambeaux-epitre', niveau: 'usage', note: 'Flambeaux facultatifs à la messe chantée, « normalement deux » (Fortescue).' }
+            { signal: 'Le chœur commence le Sanctus.', action: 'Ils reviennent ensemble, le flambeau tenu de la main extérieure ; arrivés au milieu, ils font ensemble la génuflexion *in plano*, se séparent et s’agenouillent sur le pavement devant l’autel, lui du côté de l’Épître.', position: 'flambeaux-epitre', niveau: 'usage', note: 'Flambeaux facultatifs à la messe chantée, normalement deux.' }
           ]
         },
         'canon-avant': { posture: 'À genoux *in plano*, devant l’autel côté Épître, tenant le flambeau droit.', position: 'flambeaux-epitre', actions: [] },
@@ -1693,8 +1693,8 @@ DONNEES_TYPES.chantee = {
           posture: 'À genoux devant l’autel avec le flambeau ; puis debout à l’extrémité du rail de communion pendant la distribution.',
           position: 'flambeaux-epitre',
           actions: [
-            { signal: 'Après la communion des servants, le célébrant descend vers le rail de communion.', action: 'Avec l’autre porte-flambeau, il se lève, fait la génuflexion au milieu, *in plano*, et va se placer debout, le flambeau à la main, à l’extrémité droite (côté Épître) du rail de communion.', position: 'rail-extremite-epitre', niveau: 'usage', note: 'Réponse de l’utilisateur (V40). Les autres servants restent à genoux.' },
-            { signal: 'Le tabernacle est refermé.', action: 'Ils reviennent au milieu, font ensemble la génuflexion *in plano*, rapportent les flambeaux à la sacristie et reviennent au banc des servants.', position: 'banc-servants', niveau: 'usage', note: 'Réponse de l’utilisateur (V40).' }
+            { signal: 'Après la communion des servants, le célébrant descend vers le rail de communion.', action: 'Avec l’autre porte-flambeau, il se lève, fait la génuflexion au milieu, *in plano*, et va se placer debout, le flambeau à la main, à l’extrémité droite (côté Épître) du rail de communion.', position: 'rail-extremite-epitre', niveau: 'usage', note: 'Les autres servants restent à genoux.' },
+            { signal: 'Le tabernacle est refermé.', action: 'Ils reviennent au milieu, font ensemble la génuflexion *in plano*, rapportent les flambeaux à la sacristie et reviennent au banc des servants.', position: 'banc-servants', niveau: 'usage' }
           ]
         },
         'ablutions': { posture: 'À genoux au banc des servants ; il se relève une fois le tabernacle refermé.', position: 'banc-servants', actions: [] },
@@ -1711,7 +1711,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, mains jointes en marchant.',
           position: 'bas-cote-epitre',
           actions: [
-            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-cote-epitre', niveau: 'usage', note: 'Choix de l’utilisateur (V49).' },
+            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-cote-epitre', niveau: 'usage' },
             { signal: 'Le célébrant fait la révérence à l’autel.', action: 'Il fait la génuflexion *in plano* avec tous et rentre à la sacristie à sa place dans la procession ; il s’y incline vers la croix et reçoit la bénédiction.', position: 'bas-cote-epitre', niveau: 'usage' }
           ]
         }
@@ -1743,7 +1743,7 @@ DONNEES_TYPES.chantee = {
           actions: [
             { signal: 'Signal du départ.', action: 'Il marche dans la procession, à gauche de l’autre porte-flambeau, derrière les acolytes, mains jointes.', position: 'bas-cote-evangile', niveau: 'usage' },
             { signal: 'Arrivé au bas des marches.', action: 'Il fait la génuflexion *in plano* avec tous, puis va à sa place au banc des servants.', position: 'banc-servants', niveau: 'usage' },
-            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'banc-servants', niveau: 'usage', note: 'Comme à la messe basse.' }
+            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'banc-servants', niveau: 'usage' }
           ]
         },
         'prieres-bas': { posture: 'À genoux au banc des servants.', position: 'banc-servants', actions: [] },
@@ -1760,7 +1760,7 @@ DONNEES_TYPES.chantee = {
           position: 'flambeaux-evangile',
           actions: [
             { signal: 'Le célébrant commence la préface.', action: 'Avec l’autre porte-flambeau, il va au milieu, fait la génuflexion *in plano* et se rend à la sacristie, où il allume son flambeau.', position: 'sacristie', niveau: 'usage' },
-            { signal: 'Le chœur commence le Sanctus.', action: 'Ils reviennent ensemble ; arrivés au milieu, ils font ensemble la génuflexion *in plano*, se séparent et s’agenouillent sur le pavement devant l’autel, lui du côté de l’Évangile.', position: 'flambeaux-evangile', niveau: 'usage', note: 'Flambeaux facultatifs à la messe chantée, « normalement deux » (Fortescue).' }
+            { signal: 'Le chœur commence le Sanctus.', action: 'Ils reviennent ensemble ; arrivés au milieu, ils font ensemble la génuflexion *in plano*, se séparent et s’agenouillent sur le pavement devant l’autel, lui du côté de l’Évangile.', position: 'flambeaux-evangile', niveau: 'usage', note: 'Flambeaux facultatifs à la messe chantée, normalement deux.' }
           ]
         },
         'canon-avant': { posture: 'À genoux *in plano*, devant l’autel côté Évangile, tenant le flambeau droit.', position: 'flambeaux-evangile', actions: [] },
@@ -1779,8 +1779,8 @@ DONNEES_TYPES.chantee = {
           posture: 'À genoux devant l’autel avec le flambeau ; puis debout à l’extrémité du rail de communion pendant la distribution.',
           position: 'flambeaux-evangile',
           actions: [
-            { signal: 'Après la communion des servants, le célébrant descend vers le rail de communion.', action: 'Avec l’autre porte-flambeau, il se lève, fait la génuflexion au milieu, *in plano*, et va se placer debout, le flambeau à la main, à l’extrémité gauche (côté Évangile) du rail de communion.', position: 'rail-extremite-evangile', niveau: 'usage', note: 'Réponse de l’utilisateur (V40). Les autres servants restent à genoux.' },
-            { signal: 'Le tabernacle est refermé.', action: 'Ils reviennent au milieu, font ensemble la génuflexion *in plano*, rapportent les flambeaux à la sacristie et reviennent au banc des servants.', position: 'banc-servants', niveau: 'usage', note: 'Réponse de l’utilisateur (V40).' }
+            { signal: 'Après la communion des servants, le célébrant descend vers le rail de communion.', action: 'Avec l’autre porte-flambeau, il se lève, fait la génuflexion au milieu, *in plano*, et va se placer debout, le flambeau à la main, à l’extrémité gauche (côté Évangile) du rail de communion.', position: 'rail-extremite-evangile', niveau: 'usage', note: 'Les autres servants restent à genoux.' },
+            { signal: 'Le tabernacle est refermé.', action: 'Ils reviennent au milieu, font ensemble la génuflexion *in plano*, rapportent les flambeaux à la sacristie et reviennent au banc des servants.', position: 'banc-servants', niveau: 'usage' }
           ]
         },
         'ablutions': { posture: 'À genoux au banc des servants ; il se relève une fois le tabernacle refermé.', position: 'banc-servants', actions: [] },
@@ -1797,7 +1797,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, mains jointes en marchant.',
           position: 'bas-cote-evangile',
           actions: [
-            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-cote-evangile', niveau: 'usage', note: 'Choix de l’utilisateur (V49).' },
+            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-cote-evangile', niveau: 'usage' },
             { signal: 'Le célébrant fait la révérence à l’autel.', action: 'Il fait la génuflexion *in plano* avec tous et rentre à la sacristie à sa place dans la procession ; il s’y incline vers la croix et reçoit la bénédiction.', position: 'bas-cote-evangile', niveau: 'usage' }
           ]
         }
@@ -1829,10 +1829,10 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, portant la croix.',
           position: 'credence',
           actions: [
-            { signal: 'Signal du départ.', action: 'Il marche derrière le thuriféraire, entre les acolytes, la croix bien droite.', position: 'bas-milieu', niveau: 'usage', note: 'Croix portée à la messe d’un prêtre : usage courant (Fortescue ; le Cérémonial des évêques ne la décrit qu’à la messe pontificale).' },
+            { signal: 'Signal du départ.', action: 'Il marche derrière le thuriféraire, entre les acolytes, la croix bien droite.', position: 'bas-milieu', niveau: 'usage' },
             { signal: 'Arrivé au bas des marches.', action: 'Il s’arrête au milieu, sans faire de révérence, pendant que les autres font la génuflexion ; puis il va placer la croix dans son support, près de la crédence (côté Épître).', position: 'credence', niveau: 'usage' },
             { signal: 'Croix placée.', action: 'Il fait la génuflexion *in plano* au milieu (s’il y passe) et va à sa place au banc des servants.', position: 'banc-servants', niveau: 'usage' },
-            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'credence', niveau: 'usage', note: 'Comme à la messe basse.' }
+            { si: { eveque: true }, signal: 'Génuflexion faite au bas des marches, l’évêque étant présent.', action: 'Il salue l’évêque d’une inclination de tête.', position: 'credence', niveau: 'usage' }
           ]
         },
         'prieres-bas': { posture: 'À genoux au banc des servants.', position: 'banc-servants', actions: [] },
@@ -1848,13 +1848,13 @@ DONNEES_TYPES.chantee = {
         'canon-avant': { posture: 'À genoux au banc des servants.', position: 'banc-servants', actions: [] },
         'consecration': { posture: 'À genoux ; inclination profonde aux génuflexions du célébrant.', position: 'banc-servants', actions: [] },
         'canon-fin': { posture: 'À genoux au banc des servants.', position: 'banc-servants', actions: [] },
-        'pater-agnus': { posture: 'À genoux (debout pendant le Pater, selon l’usage du lieu).', position: 'banc-servants', actions: [] },
+        'pater-agnus': { posture: 'À genoux (debout pendant le Pater là où c’est l’usage).', position: 'banc-servants', actions: [] },
         'communion-pretre': { posture: 'À genoux ; Confiteor avec les servants s’il y a communion des fidèles.', position: 'banc-servants', actions: [] },
         'communion-fideles': {
           posture: 'À genoux ; sur le bord du marchepied s’il communie.',
           position: 'banc-servants',
           actions: [
-            { signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (côté Épître) au cérémoniaire (côté Évangile) ; il communie le plateau sous le menton quand son voisin de droite le lui passe, puis le passe à son voisin de gauche. Quand le cérémoniaire se lève, il se lève avec tous et retourne à sa place.', position: 'marchepied-gauche', niveau: 'usage', note: 'Ordre indiqué par l’utilisateur : le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' }
+            { signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (côté Épître) au cérémoniaire (côté Évangile) ; il communie le plateau sous le menton quand son voisin de droite le lui passe, puis le passe à son voisin de gauche. Quand le cérémoniaire se lève, il se lève avec tous et retourne à sa place.', position: 'marchepied-gauche', niveau: 'usage', note: 'Le thuriféraire, qui a pris le plateau, est à l’extrémité côté Épître et communie le premier ; le plateau passe de l’un à l’autre jusqu’au cérémoniaire, qui communie le dernier ; quand il se lève, tous se lèvent et regagnent leur place.' }
           ]
         },
         'ablutions': { posture: 'À genoux au banc des servants ; il se relève une fois le tabernacle refermé.', position: 'banc-servants', actions: [] },
@@ -1871,7 +1871,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, portant la croix.',
           position: 'bas-milieu',
           actions: [
-            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-milieu', niveau: 'usage', note: 'Choix de l’utilisateur (V49).' },
+            { si: { eveque: true }, signal: 'Le célébrant, au bas des marches, salue l’évêque.', action: 'Il reste à sa place pendant ce salut, puis part avec le cortège, avant l’évêque.', position: 'bas-milieu', niveau: 'usage' },
             { signal: 'Les servants et le célébrant font la révérence à l’autel.', action: 'Sans faire de révérence, il se met en marche derrière le thuriféraire, entre les acolytes, et précède la procession jusqu’à la sacristie.', position: 'bas-milieu', niveau: 'usage' },
             { signal: 'Arrivé à la sacristie.', action: 'Il se range de côté, la croix tournée vers le célébrant ; il reçoit la bénédiction, puis replace la croix.', position: 'sacristie', niveau: 'usage' }
           ]
@@ -1887,13 +1887,13 @@ DONNEES_TYPES.chantee = {
        pour ne pas passer au servant qui cumule sa fonction.
        ===================================================================== */
     'chapelain': {
-      resume: 'Il assiste l’évêque diocésain présent à la messe chantée : il lui porte le livre de l’évangile à baiser et lui présente l’instrument de paix. Le Cérémonial des évêques confie ces gestes au chapelain à la messe basse ; ils sont retenus à la messe chantée. À défaut de chapelain, le premier acolyte (ou le servant) les fait.',
+      resume: 'Il assiste l’évêque diocésain présent à la messe chantée : il lui porte le livre de l’évangile à baiser et lui présente l’instrument de paix. À défaut de chapelain, le premier acolyte (ou le servant) les fait.',
       vetements: 'Soutane et [[surplis]] (cotta).',
       objets: 'L’[[instrument-paix|instrument de paix]], son voile et un [[purificatoire]], préparés à la crédence.',
       placeDebut: 'Auprès de l’évêque, qu’il accompagne à son siège.',
       attention: [
-        'Il se tient près du siège de l’évêque, un peu en arrière, et en suit les postures ; place retenue par choix de l’utilisateur (V48).',
-        'Il ne fait aucune révérence avant d’avoir présenté le livre ou la paix au baiser (Cérémonial des évêques) ; après le baiser, il fait la génuflexion à l’évêque (Le Vavasseur, Fortescue).',
+        'Il se tient près du siège de l’évêque, un peu en arrière, et en suit les postures.',
+        'Il ne fait aucune révérence avant d’avoir présenté le livre ou la paix au baiser ; après le baiser, il fait la génuflexion à l’évêque.',
         'En passant devant le milieu de l’autel, génuflexion *in plano*.',
         'La formule de la paix : il dit *Pax tecum* en présentant l’instrument ; on lui répond *Et cum spiritu tuo*.'
       ],
@@ -1902,7 +1902,7 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout.', position: 'pres-siege-eveque',
           actions: [
             { signal: 'Avant la messe.', action: 'Il s’assure que l’instrument de paix, son voile et un purificatoire sont à la crédence.', position: 'credence', niveau: 'usage' },
-            { si: { rolePresent: 'chapelain' }, signal: 'L’évêque se rend à son siège, avant l’entrée du clergé.', action: 'Il l’accompagne et se place près de son siège, un peu en arrière.', position: 'pres-siege-eveque', niveau: 'usage', note: 'Choix de l’utilisateur (V48).' }
+            { si: { rolePresent: 'chapelain' }, signal: 'L’évêque se rend à son siège, avant l’entrée du clergé.', action: 'Il l’accompagne et se place près de son siège, un peu en arrière.', position: 'pres-siege-eveque', niveau: 'usage' }
           ]
         },
         'entree': { posture: 'Debout près du siège de l’évêque, un peu en arrière.', position: 'pres-siege-eveque', actions: [] },
@@ -1915,8 +1915,8 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout pendant l’évangile.', position: 'pres-siege-eveque',
           actions: [
             { si: { rolePresent: 'chapelain' }, signal: 'Le célébrant annonce l’évangile.', action: 'Il fait les trois petits signes de croix avec l’évêque.', position: 'pres-siege-eveque', niveau: 'rubrique' },
-            { signal: 'Fin de l’évangile (*Laus tibi, Christe*).', action: 'Il prend le missel au coin de l’Évangile et le porte ouvert à l’évêque, sans aucune révérence, en lui montrant le début de l’évangile ; l’évêque le baise.', position: 'siege-eveque', niveau: 'usage', note: 'Livre porté à l’évêque, que le célébrant ne baise pas : Missel. Porté par le chapelain : Cérémonial des évêques (messe basse), retenu ici (V04).' },
-            { signal: 'L’évêque a baisé le livre en disant *Per evangelica dicta*.', action: 'Il ferme le livre, fait la génuflexion à l’évêque et rapporte le missel sur l’autel, du côté de l’Évangile, près du corporal (génuflexion *in plano* au milieu en passant).', position: 'coin-evangile-marches', niveau: 'usage', note: 'Génuflexion à l’évêque : Le Vavasseur et Fortescue.' }
+            { signal: 'Fin de l’évangile (*Laus tibi, Christe*).', action: 'Il prend le missel au coin de l’Évangile et le porte ouvert à l’évêque, sans aucune révérence, en lui montrant le début de l’évangile ; l’évêque le baise.', position: 'siege-eveque', niveau: 'usage', note: 'Le livre est porté à l’évêque, par le chapelain ; le célébrant ne le baise pas.' },
+            { signal: 'L’évêque a baisé le livre en disant *Per evangelica dicta*.', action: 'Il ferme le livre, fait la génuflexion à l’évêque et rapporte le missel sur l’autel, du côté de l’Évangile, près du corporal (génuflexion *in plano* au milieu en passant).', position: 'coin-evangile-marches', niveau: 'usage', note: 'Génuflexion à l’évêque.' }
           ]
         },
         'credo': { posture: 'Comme l’évêque : debout, assis quand il s’assied ; à genoux (ou incliné s’il est assis) à *Et incarnatus est*.', position: 'pres-siege-eveque', actions: [] },
@@ -1929,10 +1929,10 @@ DONNEES_TYPES.chantee = {
         'pater-agnus': {
           posture: 'Debout ou à genoux comme l’évêque ; puis debout pour porter la paix.', position: 'pres-siege-eveque',
           actions: [
-            { signal: 'Le célébrant dit l’Agnus Dei.', action: 'Il prend à la crédence l’instrument de paix, couvert de son voile, avec un purificatoire, monte et s’agenouille sur le bord du marchepied, à droite du célébrant ; il découvre l’instrument.', position: 'marchepied-droite', niveau: 'usage', note: 'Comme à la messe basse (Le Vavasseur) ; à la messe chantée sans ministres sacrés, la paix se donne avec l’instrument (Le Vavasseur).' },
+            { signal: 'Le célébrant dit l’Agnus Dei.', action: 'Il prend à la crédence l’instrument de paix, couvert de son voile, avec un purificatoire, monte et s’agenouille sur le bord du marchepied, à droite du célébrant ; il découvre l’instrument.', position: 'marchepied-droite', niveau: 'usage', note: 'À la messe chantée sans ministres sacrés, la paix se donne avec l’instrument de paix.' },
             { signal: 'Le célébrant a dit la première oraison et baisé l’autel.', action: 'Il lui présente l’instrument de paix à baiser ; le célébrant dit *Pax tecum* ; il répond *Et cum spiritu tuo*.', position: 'marchepied-droite', niveau: 'usage' },
-            { signal: 'Le célébrant a baisé l’instrument.', action: 'Il l’essuie avec le purificatoire, descend (génuflexion *in plano* au milieu) et le porte à l’évêque sans aucune révérence ; il le lui présente en disant *Pax tecum* ; l’évêque répond *Et cum spiritu tuo* et le baise.', position: 'siege-eveque', niveau: 'usage', note: 'Absence de révérence avant le baiser : Cérémonial des évêques.' },
-            { signal: 'L’évêque a baisé l’instrument.', action: 'Il fait la génuflexion à l’évêque, rapporte l’instrument à la crédence et revient à sa place (génuflexion *in plano* au milieu en passant).', position: 'credence', niveau: 'usage', note: 'Génuflexion à l’évêque : Fortescue ; Stehle le fait s’incliner.' }
+            { signal: 'Le célébrant a baisé l’instrument.', action: 'Il l’essuie avec le purificatoire, descend (génuflexion *in plano* au milieu) et le porte à l’évêque sans aucune révérence ; il le lui présente en disant *Pax tecum* ; l’évêque répond *Et cum spiritu tuo* et le baise.', position: 'siege-eveque', niveau: 'usage' },
+            { signal: 'L’évêque a baisé l’instrument.', action: 'Il fait la génuflexion à l’évêque, rapporte l’instrument à la crédence et revient à sa place (génuflexion *in plano* au milieu en passant).', position: 'credence', niveau: 'usage', note: 'Génuflexion à l’évêque.' }
           ]
         },
         'communion-pretre': { posture: 'À genoux près du siège de l’évêque.', position: 'pres-siege-eveque', actions: [] },
@@ -1954,7 +1954,7 @@ DONNEES_TYPES.chantee = {
         'retour-sacristie': {
           posture: 'Debout.', position: 'pres-siege-eveque',
           actions: [
-            { si: { rolePresent: 'chapelain' }, signal: 'Le célébrant, au bas de l’autel, salue l’évêque.', action: 'Il reste près de l’évêque pendant le départ du cortège, puis l’accompagne quand il se retire.', position: 'pres-siege-eveque', niveau: 'usage', note: 'Le cortège part avant l’évêque : choix de l’utilisateur (V49).' }
+            { si: { rolePresent: 'chapelain' }, signal: 'Le célébrant, au bas de l’autel, salue l’évêque.', action: 'Il reste près de l’évêque pendant le départ du cortège, puis l’accompagne quand il se retire.', position: 'pres-siege-eveque', niveau: 'usage', note: 'Le cortège part avant l’évêque.' }
           ]
         }
       }
@@ -1971,10 +1971,10 @@ DONNEES_TYPES.chantee = {
       objets: 'Aucun.',
       placeDebut: 'Siège préparé à la première place du chœur (le plan le place du côté de l’Évangile).',
       attention: [
-        'Postures : celles du chœur (debout, assis quand le célébrant est assis, à genoux de la fin du Sanctus jusqu’après l’élévation et pendant la communion) ; choix de l’utilisateur (V48) ; Stehle ne les précise pas.',
-        'Il n’est encensé qu’une fois, après l’oblation, de trois coups doubles ; le célébrant ne reçoit alors que deux coups (Stehle, S.R.C.).',
+        'Postures : celles du chœur (debout, assis quand le célébrant est assis, à genoux de la fin du Sanctus jusqu’après l’élévation et pendant la communion).',
+        'Il n’est encensé qu’une fois, après l’oblation, de trois coups doubles ; le célébrant ne reçoit alors que deux coups.',
         'Il n’est pas béni : le célébrant s’incline profondément vers lui avant de bénir le peuple, du côté où il n’est pas.',
-        'Calotte : ôtée à la préface et reprise après la communion, par analogie avec la règle du chœur (choix de l’utilisateur pour la messe basse, V28).'
+        'Calotte : ôtée à la préface et reprise après la communion, comme au chœur.'
       ],
       deroule: {
         'sacristie-avant': {
@@ -1986,13 +1986,13 @@ DONNEES_TYPES.chantee = {
         'entree': {
           posture: 'Debout à son siège pendant l’entrée du clergé.', position: 'siege-eveque',
           actions: [
-            { signal: 'Le célébrant, arrivé au bas de l’autel, le salue par une inclination profonde et attend, tourné vers lui.', action: 'Il lui fait signe de commencer la messe.', position: 'siege-eveque', niveau: 'rubrique', note: 'Aucune rubrique ne dit que l’évêque rend le salut.' }
+            { signal: 'Le célébrant, arrivé au bas de l’autel, le salue par une inclination profonde et attend, tourné vers lui.', action: 'Il lui fait signe de commencer la messe.', position: 'siege-eveque', niveau: 'rubrique' }
           ]
         },
         'prieres-bas': {
           posture: 'À genoux à son siège ; il s’incline au Confiteor.', position: 'siege-eveque',
           actions: [
-            { signal: 'Le célébrant commence les prières au bas de l’autel.', action: 'Il s’agenouille à son siège pendant ces prières, comme le chœur.', position: 'siege-eveque', niveau: 'usage', note: 'Postures du chœur : choix de l’utilisateur (V48) ; Stehle place l’évêque à la première place du chœur, sans trône, sans préciser ses postures.' }
+            { signal: 'Le célébrant commence les prières au bas de l’autel.', action: 'Il s’agenouille à son siège pendant ces prières, comme le chœur.', position: 'siege-eveque', niveau: 'usage' }
           ]
         },
         'introit-kyrie': { posture: 'Debout ; assis quand le célébrant s’assied.', position: 'siege-eveque', actions: [] },
@@ -2003,21 +2003,21 @@ DONNEES_TYPES.chantee = {
           posture: 'Debout, tourné vers le livre ; debout pour baiser le livre.', position: 'siege-eveque',
           actions: [
             { signal: 'Le célébrant annonce l’évangile.', action: 'Il fait du pouce les trois petits signes de croix sur le front, la bouche et la poitrine.', position: 'siege-eveque', niveau: 'rubrique' },
-            { signal: 'Le chapelain (ou celui qui en tient la place) lui présente le missel ouvert.', action: 'Il baise le début du texte de l’évangile en disant la formule.', position: 'siege-eveque', texte: 'Per evangelica dicta deleantur nostra delicta.', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'usage', note: 'Livre porté à l’évêque : Missel (V04). La formule dite par l’évêque : Le Vavasseur, Fortescue, Stehle, comme à la messe basse.' }
+            { signal: 'Le chapelain (ou celui qui en tient la place) lui présente le missel ouvert.', action: 'Il baise le début du texte de l’évangile en disant la formule.', position: 'siege-eveque', texte: 'Per evangelica dicta deleantur nostra delicta.', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'usage', note: 'Le livre est porté à l’évêque, qui dit la formule.' }
           ]
         },
         'credo': { posture: 'Debout ; assis quand le célébrant s’assied ; à *Et incarnatus est*, à genoux s’il est debout, incliné s’il est assis.', position: 'siege-eveque', actions: [] },
         'offertoire': {
           posture: 'Assis ; debout pour être encensé.', position: 'siege-eveque',
           actions: [
-            { si: { rolePresent: 'thuriferaire' }, signal: 'Après avoir encensé le célébrant, le cérémoniaire (ou le thuriféraire) vient devant lui et s’incline.', action: 'Debout, il reçoit l’encensement de trois coups doubles ; puis il se rassied.', position: 'siege-eveque', niveau: 'usage', note: 'Encensé une seule fois, après l’oblation, de trois coups (Stehle ; S.R.C.) ; par le cérémoniaire : choix de l’utilisateur (V04).' }
+            { si: { rolePresent: 'thuriferaire' }, signal: 'Après avoir encensé le célébrant, le cérémoniaire (ou le thuriféraire) vient devant lui et s’incline.', action: 'Debout, il reçoit l’encensement de trois coups doubles ; puis il se rassied.', position: 'siege-eveque', niveau: 'usage', note: 'Encensé une seule fois, après l’oblation, de trois coups, par le cérémoniaire.' }
           ]
         },
         'lavabo': { posture: 'Assis.', position: 'siege-eveque', actions: [] },
         'preface-sanctus': {
           posture: 'Debout, tête découverte ; à genoux au Sanctus.', position: 'siege-eveque',
           actions: [
-            { signal: 'Le célébrant chante *Per omnia saecula saeculorum* avant la préface.', action: 'Il ôte la [[calotte]].', position: 'siege-eveque', niveau: 'usage', note: 'Analogie avec la règle du chœur (V28).' }
+            { signal: 'Le célébrant chante *Per omnia saecula saeculorum* avant la préface.', action: 'Il ôte la [[calotte]].', position: 'siege-eveque', niveau: 'usage' }
           ]
         },
         'canon-avant': { posture: 'À genoux, tête découverte.', position: 'siege-eveque', actions: [] },
@@ -2026,7 +2026,7 @@ DONNEES_TYPES.chantee = {
         'pater-agnus': {
           posture: 'Debout, tête découverte.', position: 'siege-eveque',
           actions: [
-            { signal: 'Le chapelain (ou celui qui en tient la place) lui présente l’instrument de paix en disant *Pax tecum*.', action: 'Il répond *Et cum spiritu tuo* et baise l’instrument.', position: 'siege-eveque', niveau: 'usage', note: 'Paix avec l’instrument à l’évêque qui assiste en habit de chœur (Le Vavasseur).' }
+            { signal: 'Le chapelain (ou celui qui en tient la place) lui présente l’instrument de paix en disant *Pax tecum*.', action: 'Il répond *Et cum spiritu tuo* et baise l’instrument.', position: 'siege-eveque', niveau: 'usage', note: 'Paix avec l’instrument à l’évêque qui assiste en habit de chœur.' }
           ]
         },
         'communion-pretre': { posture: 'À genoux, tête découverte.', position: 'siege-eveque', actions: [] },
@@ -2034,14 +2034,14 @@ DONNEES_TYPES.chantee = {
         'ablutions': {
           posture: 'Assis.', position: 'siege-eveque',
           actions: [
-            { signal: 'La communion est achevée : le célébrant prend la purification.', action: 'Il reprend la calotte.', position: 'siege-eveque', niveau: 'usage', note: 'Analogie avec la règle du chœur (V28).' }
+            { signal: 'La communion est achevée : le célébrant prend la purification.', action: 'Il reprend la calotte.', position: 'siege-eveque', niveau: 'usage' }
           ]
         },
         'postcommunion': { posture: 'Debout.', position: 'siege-eveque', actions: [] },
         'renvoi-benediction': {
           posture: 'Debout.', position: 'siege-eveque',
           actions: [
-            { signal: 'Le célébrant se tourne vers lui et s’incline profondément avant de bénir.', action: 'Il lui fait un signe de tête pour l’autoriser à bénir ; il n’est pas béni lui-même.', position: 'siege-eveque', niveau: 'usage', note: 'Règle commune à la messe basse (Cérémonial des évêques) et à la messe solennelle en mozette (Stehle).' }
+            { signal: 'Le célébrant se tourne vers lui et s’incline profondément avant de bénir.', action: 'Il lui fait un signe de tête pour l’autoriser à bénir ; il n’est pas béni lui-même.', position: 'siege-eveque', niveau: 'usage' }
           ]
         },
         'dernier-evangile': {
@@ -2053,7 +2053,7 @@ DONNEES_TYPES.chantee = {
         'retour-sacristie': {
           posture: 'Debout à son siège.', position: 'siege-eveque',
           actions: [
-            { signal: 'Le célébrant, au bas de l’autel, se tourne vers lui et le salue d’une inclination profonde.', action: 'Il reste à son siège pendant le départ du cortège, puis se retire avec le chapelain.', position: 'siege-eveque', niveau: 'usage', note: 'Choix de l’utilisateur (V49) ; à la messe basse, Le Vavasseur et Fortescue font partir le prélat le premier.' }
+            { signal: 'Le célébrant, au bas de l’autel, se tourne vers lui et le salue d’une inclination profonde.', action: 'Il reste à son siège pendant le départ du cortège, puis se retire avec le chapelain.', position: 'siege-eveque', niveau: 'usage' }
           ]
         }
       }

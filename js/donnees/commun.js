@@ -24,8 +24,8 @@ var DONNEES_COMMUN = {
      Niveaux de fiabilité d'une action (petite étiquette de couleur)
      --------------------------------------------------------------------- */
   niveaux: {
-    rubrique: { libelle: 'rubrique', explication: 'Prescrit par le Missel ou le Cérémonial des évêques, ou décrit comme la règle par le cérémonial suivi.' },
-    usage: { libelle: 'usage courant', explication: 'Pratique répandue, facultative ou coutumière : elle peut varier selon les lieux.' },
+    rubrique: { libelle: 'rubrique', explication: 'Prescrit par les rubriques ou décrit comme la règle par les cérémoniaux.' },
+    usage: { libelle: 'usage courant', explication: 'Pratique répandue, facultative ou coutumière : elle varie d’un lieu à l’autre.' },
     verifier: { libelle: 'à vérifier', explication: 'Aucun texte trouvé, ou textes en désaccord : à faire confirmer par un cérémoniaire (voir A_VERIFIER.md).' }
   },
 
@@ -91,7 +91,7 @@ var DONNEES_COMMUN = {
   parties: [
     { id: 'sacristie-avant', titre: 'À la sacristie, avant la messe' },
     { id: 'entree', titre: 'Entrée et arrivée à l’autel' },
-    { id: 'habillement-trone', titre: 'Habillement de l’évêque au trône', note: 'Messe pontificale seulement : l’évêque se revêt au trône des ornements pontificaux ; Tierce n’est pas décrite.' },
+    { id: 'habillement-trone', titre: 'Habillement de l’évêque au trône', note: 'Messe pontificale seulement : l’évêque se revêt au trône des ornements pontificaux.' },
     { id: 'prieres-bas', titre: 'Prières au bas de l’autel' },
     { id: 'introit-kyrie', titre: 'Introït et Kyrie' },
     { id: 'gloria', titre: 'Gloria', note: 'Seulement si la messe du jour comporte le Gloria.' },
@@ -107,12 +107,12 @@ var DONNEES_COMMUN = {
     { id: 'canon-fin', titre: 'Canon, après la consécration' },
     { id: 'pater-agnus', titre: 'Pater, fraction et Agnus Dei' },
     { id: 'communion-pretre', titre: 'Communion du célébrant' },
-    { id: 'communion-fideles', titre: 'Communion des fidèles', note: 'Seulement s’il y a des communiants. Le Confiteor, le *Misereatur* et l’*Indulgentiam* qui la précèdent ont été supprimés par le Code des rubriques de 1960 ; ils restent d’usage courant, notamment dans la plupart des paroisses de France.' },
+    { id: 'communion-fideles', titre: 'Communion des fidèles', note: 'Seulement s’il y a des communiants. Le Confiteor, le *Misereatur* et l’*Indulgentiam* qui la précèdent, supprimés en 1960, restent d’usage courant, notamment dans la plupart des paroisses de France.' },
     { id: 'ablutions', titre: 'Purification et ablutions' },
     { id: 'postcommunion', titre: 'Communion (antienne) et postcommunion' },
     { id: 'renvoi-benediction', titre: 'Ite, missa est et bénédiction' },
     { id: 'dernier-evangile', titre: 'Dernier évangile', note: 'Omis certains jours prévus par les rubriques (par exemple à la troisième messe de Noël, dont l’évangile est déjà ce prologue).' },
-    { id: 'prieres-apres', titre: 'Prières après la messe basse', note: 'Prières prescrites par le Saint-Siège après la messe basse (dites « prières léonines »), en vigueur en 1962 (dernier décret de la Congrégation des Rites : 9 mars 1960), supprimées en 1965. D’après Fortescue, on peut les omettre après : une messe basse qui tient lieu de messe solennelle (conventuelle, capitulaire) ; une messe basse célébrée avec une certaine solennité (première communion, communion générale, mariage, confirmation, ordination, profession religieuse) ; une messe suivie immédiatement d’une fonction sacrée ou d’un exercice pieux (salut du Saint-Sacrement, absoute) ; une messe où une homélie a été prononcée ; une messe dialoguée, mais seulement les dimanches et les grandes fêtes.' },
+    { id: 'prieres-apres', titre: 'Prières après la messe basse', note: 'Prières prescrites par le Saint-Siège après la messe basse (dites « prières léonines »), en vigueur en 1962, supprimées en 1965. On peut les omettre après : une messe basse qui tient lieu de messe solennelle (conventuelle, capitulaire) ; une messe basse célébrée avec une certaine solennité (première communion, communion générale, mariage, confirmation, ordination, profession religieuse) ; une messe suivie immédiatement d’une fonction sacrée ou d’un exercice pieux (salut du Saint-Sacrement, absoute) ; une messe où une homélie a été prononcée ; une messe dialoguée, mais seulement les dimanches et les grandes fêtes.' },
     { id: 'retour-sacristie', titre: 'Retour à la sacristie' }
   ],
 
@@ -261,10 +261,10 @@ var DONNEES_COMMUN = {
     'purificatoire': { terme: 'Purificatoire', definition: 'Linge étroit qui sert à essuyer le calice et les doigts du célébrant.' },
     'purification': { terme: 'Purification', definition: 'Vin que le servant verse dans le calice après la communion du célébrant ; celui-ci le consomme pour purifier le calice.' },
     'rochet': { terme: 'Rochet', definition: 'Vêtement de lin blanc, à manches étroites, propre aux prélats ; l’évêque le porte sous la mozette.' },
-    'surplis': { terme: 'Surplis', definition: 'Vêtement de lin blanc porté sur la soutane par les clercs et les servants (le Cérémonial des évêques dit *cotta*).' },
+    'surplis': { terme: 'Surplis', definition: 'Vêtement de lin blanc porté sur la soutane par les clercs et les servants (on dit aussi *cotta*).' },
     'trone': { terme: 'Trône', definition: 'Siège élevé de l’évêque diocésain, sous un baldaquin, monté sur des marches, du côté de l’Évangile ; il y préside les fonctions de son diocèse (en latin *thronus* ou *cathedra*). Le prêtre assistant s’assied à sa droite, les deux diacres assistants se tiennent de part et d’autre.' },
     'cappa-magna': { terme: 'Cappa magna', definition: 'Grand manteau à longue traîne et à capuchon doublé d’hermine ou de soie, que l’évêque porte dans son diocèse pour se rendre aux fonctions solennelles et y assister au trône ; le caudataire en porte la traîne.' },
-    'mitre': { terme: 'Mitre', definition: 'Coiffure liturgique de l’évêque, formée de deux pièces pointues réunies par le bas, avec deux fanons pendant par derrière. Le Cérémonial des évêques distingue la mitre précieuse, ornée de pierreries, la mitre orfrayée, de drap d’or, et la mitre simple, de lin blanc.' },
+    'mitre': { terme: 'Mitre', definition: 'Coiffure liturgique de l’évêque, formée de deux pièces pointues réunies par le bas, avec deux fanons pendant par derrière. On distingue la mitre précieuse, ornée de pierreries, la mitre orfrayée, de drap d’or, et la mitre simple, de lin blanc.' },
     'crosse': { terme: 'Crosse', definition: 'Bâton pastoral de l’évêque, recourbé en volute à son sommet ; il le tient de la main gauche, la volute tournée vers le peuple, dans son diocèse.' },
     'gremial': { terme: 'Grémial', definition: 'Pièce d’étoffe de la couleur du jour, étendue sur les genoux de l’évêque quand il est assis en chasuble, pour protéger les ornements.' },
     'vimpe': { terme: 'Vimpe', definition: 'Écharpe de soie que les porteurs de la mitre et de la crosse mettent sur leurs épaules et à travers laquelle ils tiennent ces insignes, sans les toucher des mains nues.' },
@@ -322,10 +322,10 @@ var DONNEES_COMMUN = {
       { partie: 'pater-agnus', pretre: '*… Et ne nos inducas in tentationem.*', reponse: 'Sed libera nos a malo.', traduction: 'Mais délivre-nous du mal.' },
       { partie: 'pater-agnus', pretre: '*Per omnia saecula saeculorum.*', reponse: 'Amen.', traduction: 'Amen.' },
       { partie: 'pater-agnus', pretre: '*Pax Domini sit semper vobiscum.*', reponse: 'Et cum spiritu tuo.', traduction: 'Et avec votre esprit.' },
-      { partie: 'communion-pretre', pretre: '(le célébrant communie au précieux Sang ; le servant dit le Confiteor, profondément incliné)', reponse: 'Confiteor Deo omnipotenti… (même texte qu’aux prières au bas de l’autel)', traduction: 'Je confesse à Dieu tout-puissant…', note: 'Usage courant : supprimé à cet endroit par le Code des rubriques de 1960, mais maintenu dans la plupart des paroisses de France.' },
+      { partie: 'communion-pretre', pretre: '(le célébrant communie au précieux Sang ; le servant dit le Confiteor, profondément incliné)', reponse: 'Confiteor Deo omnipotenti… (même texte qu’aux prières au bas de l’autel)', traduction: 'Je confesse à Dieu tout-puissant…', note: 'Supprimé à cet endroit en 1960, mais maintenu dans la plupart des paroisses de France.' },
       { partie: 'communion-fideles', pretre: '*Misereatur vestri…*', reponse: 'Amen.', traduction: 'Amen.' },
       { partie: 'communion-fideles', pretre: '*Indulgentiam, absolutionem…*', reponse: 'Amen.', traduction: 'Amen.' },
-      { partie: 'communion-fideles', pretre: '*Ecce Agnus Dei… Domine, non sum dignus…* (dit trois fois par le célébrant)', reponse: 'Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea.', traduction: 'Seigneur, je ne suis pas digne que vous entriez sous mon toit, mais dites seulement une parole et mon âme sera guérie.', note: 'Dit trois fois à voix basse par celui qui va communier, en se frappant la poitrine (usage courant).' },
+      { partie: 'communion-fideles', pretre: '*Ecce Agnus Dei… Domine, non sum dignus…* (dit trois fois par le célébrant)', reponse: 'Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea.', traduction: 'Seigneur, je ne suis pas digne que vous entriez sous mon toit, mais dites seulement une parole et mon âme sera guérie.', note: 'Dit trois fois à voix basse par celui qui va communier, en se frappant la poitrine.' },
       { partie: 'postcommunion', pretre: '*Dominus vobiscum.*', reponse: 'Et cum spiritu tuo.', traduction: 'Et avec votre esprit.' },
       { partie: 'postcommunion', pretre: '(fin de chaque postcommunion)', reponse: 'Amen.', traduction: 'Amen.' },
       { partie: 'renvoi-benediction', pretre: '*Dominus vobiscum.*', reponse: 'Et cum spiritu tuo.', traduction: 'Et avec votre esprit.' },
@@ -340,7 +340,7 @@ var DONNEES_COMMUN = {
       { partie: 'prieres-apres', pretre: '*Oremus. Deus, refugium nostrum et virtus…*', reponse: 'Amen.', traduction: 'Amen.' },
       { partie: 'prieres-apres', pretre: '(dit par tous ensemble)', ensemble: true, reponse: 'Sancte Michael Archangele, defende nos in proelio; contra nequitiam et insidias diaboli esto praesidium. Imperet illi Deus, supplices deprecamur: tuque, Princeps militiae caelestis, Satanam aliosque spiritus malignos, qui ad perditionem animarum pervagantur in mundo, divina virtute in infernum detrude. Amen.', traduction: 'Saint Michel archange, défendez-nous dans le combat ; soyez notre secours contre la malice et les embûches du démon. Que Dieu lui commande, nous vous en supplions ; et vous, prince de la milice céleste, par la puissance divine, repoussez en enfer Satan et les autres esprits mauvais qui rôdent dans le monde pour la perte des âmes. Amen.' },
       { partie: 'prieres-apres', pretre: '*Cor Jesu sacratissimum.* (trois fois ; usage courant)', reponse: 'Miserere nobis.', traduction: 'Ayez pitié de nous.' },
-      { partie: 'retour-sacristie', pretre: '(arrivés à la sacristie, après l’inclination à la croix ; le servant le plus digne demande)', reponse: 'Jube, domne, benedicere.', traduction: 'Daignez, mon père, nous bénir.', note: 'Usage courant. Le célébrant répond : *Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.* (Que la bénédiction de Dieu tout-puissant, Père, Fils et Saint-Esprit, descende sur vous et y demeure toujours.)' },
+      { partie: 'retour-sacristie', pretre: '(arrivés à la sacristie, après l’inclination à la croix ; le servant le plus digne demande)', reponse: 'Jube, domne, benedicere.', traduction: 'Daignez, mon père, nous bénir.', note: 'Le célébrant répond : *Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.* (Que la bénédiction de Dieu tout-puissant, Père, Fils et Saint-Esprit, descende sur vous et y demeure toujours.)' },
       { partie: 'retour-sacristie', pretre: '*Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.*', reponse: 'Amen.', traduction: 'Amen.' }
     ],
     'messe-chantee': [
@@ -360,18 +360,18 @@ var DONNEES_COMMUN = {
       { partie: 'prieres-bas', pretre: '*Domine, exaudi orationem meam.*', reponse: 'Et clamor meus ad te veniat.', traduction: 'Et que mon cri parvienne jusqu’à toi.' },
       { partie: 'prieres-bas', pretre: '*Dominus vobiscum.*', reponse: 'Et cum spiritu tuo.', traduction: 'Et avec votre esprit.' },
       { partie: 'introit-kyrie', pretre: '*Kyrie, eleison.* (dit par le célébrant au coin de l’Épître : 1re, 3e, 5e, 7e et 9e invocations)', reponse: '2e : Kyrie, eleison. — 4e : Christe, eleison. — 6e : Christe, eleison. — 8e : Kyrie, eleison.', traduction: 'Seigneur, prends pitié. — Ô Christ, prends pitié.', note: 'Dit à voix basse, en alternance avec le célébrant, pendant que le chœur chante.' },
-      { partie: 'epitre', pretre: '(fin de l’épître chantée)', reponse: 'Deo gratias.', traduction: 'Rendons grâces à Dieu.', note: 'Dit par les servants (usage).' },
+      { partie: 'epitre', pretre: '(fin de l’épître chantée)', reponse: 'Deo gratias.', traduction: 'Rendons grâces à Dieu.', note: 'Dit par les servants.' },
       { partie: 'evangile', pretre: '(fin de l’évangile chanté)', reponse: 'Laus tibi, Christe.', traduction: 'Louange à toi, ô Christ.', note: 'Dit par les servants ; le chœur ne le chante pas.' },
       { partie: 'lavabo', pretre: '*Orate, fratres…*', reponse: 'Suscipiat Dominus sacrificium de manibus tuis, ad laudem et gloriam nominis sui, ad utilitatem quoque nostram, totiusque Ecclesiae suae sanctae.', traduction: 'Que le Seigneur reçoive de vos mains ce sacrifice, à la louange et à la gloire de son nom, pour notre bien aussi et pour celui de toute sa sainte Église.' },
-      { partie: 'communion-pretre', pretre: '(le célébrant communie au précieux Sang ; le servant dit le Confiteor, profondément incliné)', reponse: 'Confiteor Deo omnipotenti… (même texte qu’aux prières au bas de l’autel)', traduction: 'Je confesse à Dieu tout-puissant…', note: 'Usage courant : supprimé à cet endroit par le Code des rubriques de 1960, mais maintenu dans la plupart des paroisses de France.' },
+      { partie: 'communion-pretre', pretre: '(le célébrant communie au précieux Sang ; le servant dit le Confiteor, profondément incliné)', reponse: 'Confiteor Deo omnipotenti… (même texte qu’aux prières au bas de l’autel)', traduction: 'Je confesse à Dieu tout-puissant…', note: 'Supprimé à cet endroit en 1960, mais maintenu dans la plupart des paroisses de France.' },
       { partie: 'communion-fideles', pretre: '*Misereatur vestri…*', reponse: 'Amen.', traduction: 'Amen.' },
       { partie: 'communion-fideles', pretre: '*Indulgentiam, absolutionem…*', reponse: 'Amen.', traduction: 'Amen.' },
-      { partie: 'communion-fideles', pretre: '*Ecce Agnus Dei… Domine, non sum dignus…* (dit trois fois par le célébrant)', reponse: 'Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea.', traduction: 'Seigneur, je ne suis pas digne que vous entriez sous mon toit, mais dites seulement une parole et mon âme sera guérie.', note: 'Dit trois fois à voix basse par celui qui va communier, en se frappant la poitrine (usage courant).' },
+      { partie: 'communion-fideles', pretre: '*Ecce Agnus Dei… Domine, non sum dignus…* (dit trois fois par le célébrant)', reponse: 'Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea.', traduction: 'Seigneur, je ne suis pas digne que vous entriez sous mon toit, mais dites seulement une parole et mon âme sera guérie.', note: 'Dit trois fois à voix basse par celui qui va communier, en se frappant la poitrine.' },
       { partie: 'renvoi-benediction', pretre: '*Benedicat vos omnipotens Deus, Pater, et Filius, et Spiritus Sanctus.*', reponse: 'Amen.', traduction: 'Amen.', note: 'Le chœur chante les réponses à *Dominus vobiscum* et à *Ite, missa est* ; la bénédiction est dite.' },
       { partie: 'dernier-evangile', pretre: '*Dominus vobiscum.*', reponse: 'Et cum spiritu tuo.', traduction: 'Et avec votre esprit.' },
       { partie: 'dernier-evangile', pretre: '*Initium sancti Evangelii secundum Joannem.*', reponse: 'Gloria tibi, Domine.', traduction: 'Gloire à toi, Seigneur.' },
       { partie: 'dernier-evangile', pretre: '(fin du dernier évangile)', reponse: 'Deo gratias.', traduction: 'Rendons grâces à Dieu.' },
-      { partie: 'retour-sacristie', pretre: '(arrivés à la sacristie, après l’inclination à la croix ; le servant le plus digne demande)', reponse: 'Jube, domne, benedicere.', traduction: 'Daignez, mon père, nous bénir.', note: 'Usage courant. Le célébrant répond : *Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.* (Que la bénédiction de Dieu tout-puissant, Père, Fils et Saint-Esprit, descende sur vous et y demeure toujours.)' },
+      { partie: 'retour-sacristie', pretre: '(arrivés à la sacristie, après l’inclination à la croix ; le servant le plus digne demande)', reponse: 'Jube, domne, benedicere.', traduction: 'Daignez, mon père, nous bénir.', note: 'Le célébrant répond : *Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.* (Que la bénédiction de Dieu tout-puissant, Père, Fils et Saint-Esprit, descende sur vous et y demeure toujours.)' },
       { partie: 'retour-sacristie', pretre: '*Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.*', reponse: 'Amen.', traduction: 'Amen.' },
       { partie: 'aspersion', pretre: '(pendant l’aspersion du peuple, le porte-bénitier dit avec le célébrant)', ensemble: true, reponse: 'Psaume *Miserere mei, Deus* (Ps 50), en alternant les versets avec le célébrant ; au temps pascal, psaume *Confitemini Domino* (Ps 117).', traduction: 'Texte au Missel, en tête de l’Ordinaire, ou sur un carton.' }
     ]
