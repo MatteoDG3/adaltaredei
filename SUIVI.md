@@ -7,11 +7,11 @@
 - [x] Phase 3a/3b — solennelle sans évêque : clergé et aspersion, puis servants (12/12)
 - [x] Phase 4a — solennelle avec évêque : clergé (évêque, PA, DA1-2, variantes) + aspersion (12/12)
 - [x] Phase 4b — solennelle avec évêque : servants (2e cérémoniaire, porte-livre, bougeoir, caudataire, variantes) (12/12)
-- [ ] Phase 5 — pontificale au trône (sans aspersion) : 5a clergé livrée (12/12), corrigée V92–V102 (13/12) ; 5b servants à faire
+- [ ] Phase 5 — pontificale au trône (sans aspersion) : 5a clergé (12/12, corrigée V92–V102 le 13/12) ; 5b1 servants du trône (13/12, corrigée V103–V110) ; 5b2 autres servants à faire
 - [ ] Phase 6 — relecture, fichier unique, mise en ligne
 
 ## Phase en cours
-Phase 5a livrée le 12/12 et corrigée le 13/12 (réponses V92–V102) : 0 erreur ; 3 points ouverts (V103–V105). Pas de commit. Suite : 5b (servants).
+Phase 5b1 livrée le 13/12 (porte-mitre, porte-crosse, porte-livre, porte-bougeoir, caudataire, porte-grémial, lavabo), corrigée selon V103–V110 (V94 rectifié : diacres assistants vêtus avant le lavement, prêtre assistant après) : 0 erreur. Commit à proposer. Suite : 5b2 (cérémoniaires, thuriféraire, naviculaire, acolytes, porte-flambeaux ; V21 : serviette par le 2e acolyte).
 
 ## Décisions prises
 - Composition : tableau « nombre → rôles » (RECAPITULATIF, section 3), repris tel quel. Paires (acolytes, porte-flambeaux) : quand une paire entre, le naviculaire disparaît (repris par le thuriféraire) puis revient au cran suivant.
@@ -57,4 +57,4 @@ Phase 5a livrée le 12/12 et corrigée le 13/12 (réponses V92–V102) : 0 erreu
   V58–V59 : bénédiction au coin de l’Épître, puis graduel ; paix sans clergé au chœur → cérémoniaire. V60–V65 : missel (MC), encensoir à l’évangile par le MC, flambeaux à genoux jusqu’après la communion, MC dans la nef. V66–V76 (12/12) : évêque en cappa ; clergé arrivé d’abord, banquette ; seul le célébrant répond ; encensé seulement à l’offertoire (PA) ; célébrant 2 coups doubles ×3 ; paix PA → évêque → DA, PA → SD → diacre ; bénédiction chantée, couvert. V77–V80 : encens béni assis, couvert ; évêque encensé après le célébrant ; paix au SD devant le trône ; assistants à genoux derrière lui au prie-Dieu. V92–V102 (13/12) : pas de Tierce ; bas et sandales par le SD ; PA et DA revêtus au 1er lavabo ; mitre : DA1 met, DA2 ôte au trône, diacre à l’autel ; PA à gauche aux prières ; paix de l’évêque à tous ; dévêtement au trône, croix en tête.
 
 ## Points ouverts
-V103–V105 (pontificale : serviette au 1er lavabo, places au prie-Dieu et aux prières, PA à l’élévation) ; 102 résolus. À appliquer : V21 en phase 5b.
+Aucun ; 110 résolus. À appliquer : V21 en phase 5b.

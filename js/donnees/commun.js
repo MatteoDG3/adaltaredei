@@ -189,6 +189,14 @@ var DONNEES_COMMUN = {
     'bas-sous-diacre-pontificale': { nom: 'Au bas des marches, côté Évangile, à la gauche du prêtre assistant (sous-diacre, messe pontificale)', x: 140, y: 146 },
     'trone-marche-droite':     { nom: 'Sur la marche du trône, à la droite de l’évêque (diacre qui le revêt)', x: 64, y: 214 },
     'trone-marche-gauche':     { nom: 'Sur la marche du trône, à la gauche de l’évêque (sous-diacre qui le revêt)', x: 64, y: 186 },
+    'mitre-trone':             { nom: 'Près du trône, derrière le premier diacre assistant (porte-mitre)', x: 12, y: 240 },
+    'crosse-trone':            { nom: 'Près du trône, derrière le premier diacre assistant (porte-crosse)', x: 12, y: 268 },
+    'mitre-bas':               { nom: '*In plano*, derrière les diacres assistants (porte-mitre)', x: 188, y: 198 },
+    'crosse-bas':              { nom: '*In plano*, derrière les diacres assistants (porte-crosse)', x: 212, y: 198 },
+    'mitre-autel':             { nom: 'Côté Épître, derrière les diacres assistants (porte-mitre, quand l’évêque est à l’autel)', x: 326, y: 152 },
+    'crosse-autel':            { nom: 'Côté Épître, derrière les diacres assistants (porte-crosse, quand l’évêque est à l’autel)', x: 342, y: 126 },
+    'gremial-trone':           { nom: 'Près du trône, derrière les diacres assistants (porte-grémial)', x: 12, y: 200 },
+    'bougeoir-autel':          { nom: 'Marchepied, au missel, à la gauche du prêtre assistant (porte-bougeoir)', x: 124, y: 90 },
     'nef':                     { nom: 'Nef', x: 200, y: 492 }
   },
 
@@ -256,6 +264,7 @@ var DONNEES_COMMUN = {
     'mitre': { terme: 'Mitre', definition: 'Coiffure liturgique de l’évêque, formée de deux pièces pointues réunies par le bas, avec deux fanons pendant par derrière. Le Cérémonial des évêques distingue la mitre précieuse, ornée de pierreries, la mitre orfrayée, de drap d’or, et la mitre simple, de lin blanc.' },
     'crosse': { terme: 'Crosse', definition: 'Bâton pastoral de l’évêque, recourbé en volute à son sommet ; il le tient de la main gauche, la volute tournée vers le peuple, dans son diocèse.' },
     'gremial': { terme: 'Grémial', definition: 'Pièce d’étoffe de la couleur du jour, étendue sur les genoux de l’évêque quand il est assis en chasuble, pour protéger les ornements.' },
+    'vimpe': { terme: 'Vimpe', definition: 'Écharpe de soie que les porteurs de la mitre et de la crosse mettent sur leurs épaules et à travers laquelle ils tiennent ces insignes, sans les toucher des mains nues.' },
     'bougeoir': { terme: 'Bougeoir', definition: 'Petit chandelier à manche (en latin *candela* ; aussi appelé bugia ou palmatoria), portant un cierge allumé, que l’on tient près du livre quand l’évêque lit ; marque d’honneur réservée aux prélats.' },
     'tunique': { terme: 'Tunique (tunicelle)', definition: 'Vêtement extérieur du sous-diacre, de la couleur du jour, semblable à la dalmatique ; il se porte sur l’aube, sans étole.' },
     'tabernacle': { terme: 'Tabernacle', definition: 'Petite armoire fermée au milieu de l’autel, où l’on conserve le Saint-Sacrement.' },

@@ -202,14 +202,14 @@ Les tableaux « nombre de servants → rôles » donnent la composition exacte p
 - **Cérémoniaires** : comptés parmi les servants pour le curseur, mais Fortescue les veut tous deux dans les ordres sacrés, non laïcs ; la fiche le signale. Le second cérémoniaire est celui de la messe, le premier se tient au trône.
 - **Flambeaux** : 4 au moins, 8 au plus (CE). Les servants qui apportent les ornements pour l'habillement de l'évêque peuvent ensuite être porte-flambeaux (Fortescue).
 - **Lavabo** : quatre lavements (avant l'habillement ; après la lecture de l'offertoire au trône ; au Lavabo, après que le diacre a encensé l'évêque ; après l'ablution, au coin de l'Épître) ; aucun après la messe. Un servant, à genoux, tient le bassin et verse l'eau (Fortescue) ; le prêtre assistant présente la serviette. Sans servant du lavabo, les acolytes s'en chargent (Stehle) : le premier acolyte tient l'aiguière et le bassin, le second porte la serviette, que le prêtre assistant présente (usage attesté par un guide récent ; aucun texte classique ; choix de l'utilisateur, 11/12) **[V21, tranché]**.
-- **Grémial** : un servant l'apporte (le caudataire peut s'en charger) ; le premier diacre assistant l'étend sur les genoux de l'évêque.
+- **Grémial** : un servant le garde près du trône (le caudataire peut s'en charger) ; le second diacre assistant le lui remet, le premier le reprend et l'étend sur les genoux de l'évêque.
 - **Servants** : 13 à 21.
-- Rédigé en phase 5a (12/12) : clergé (évêque célébrant, prêtre assistant en chape, diacres assistants en dalmatique, diacre, sous-diacre, sous-diacre porte-croix), avec une partie propre « Habillement de l’évêque au trône » ; corrigé le 13/12 selon les réponses V92 à V102 (Tierce non décrite, bas et sandales, mitres précieuse et orfrayée, places, paix, dévêtement au trône). Points ouverts V103 à V105. Servants : phase 5b.
+- Rédigé en phase 5a (12/12) : clergé (évêque célébrant, prêtre assistant en chape, diacres assistants en dalmatique, diacre, sous-diacre, sous-diacre porte-croix), avec une partie propre « Habillement de l’évêque au trône » ; corrigé le 13/12 selon les réponses V92 à V102 (Tierce non décrite, bas et sandales, mitres précieuse et orfrayée, places, paix, dévêtement au trône). Servants du trône rédigés en phase 5b1 (13/12) ; le tout corrigé selon V103 à V110 (cappa ôtée par un serviteur de l’évêque, diacres assistants vêtus avant le premier lavement et prêtre assistant après, insignes derrière les diacres assistants, porte-livre à genoux, bougeoir à *Qui pridie*, grémial) ; à 13 et 14 servants, le lavabo est cumulé par le seul premier acolyte, le second apportant la serviette (V21). Autres servants : phase 5b2.
 
 | Servants | Rôles | Fonctions cumulées |
 |---|---|---|
-| 13 | ceremoniaire, thuriferaire, acolyte-1, acolyte-2, porte-mitre, porte-crosse, porte-livre, porte-bougeoir, caudataire, 4 porte-flambeaux | cérémoniaire : second cérémoniaire ; thuriféraire : naviculaire ; caudataire : grémial ; acolytes : lavabo **[V21]** |
-| 14 | + ceremoniaire-2 | thuriféraire : naviculaire ; caudataire : grémial ; acolytes : lavabo **[V21]** |
+| 13 | ceremoniaire, thuriferaire, acolyte-1, acolyte-2, porte-mitre, porte-crosse, porte-livre, porte-bougeoir, caudataire, 4 porte-flambeaux | cérémoniaire : second cérémoniaire ; thuriféraire : naviculaire ; caudataire : grémial ; 1er acolyte : lavabo (2e : serviette) **[V21]** |
+| 14 | + ceremoniaire-2 | thuriféraire : naviculaire ; caudataire : grémial ; 1er acolyte : lavabo (2e : serviette) **[V21]** |
 | 15 | + lavabo | thuriféraire : naviculaire ; caudataire : grémial |
 | 16 | + naviculaire | caudataire : grémial |
 | 17 | + porte-gremial | — |
