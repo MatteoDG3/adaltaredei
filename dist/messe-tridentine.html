@@ -2164,7 +2164,7 @@ DONNEES_TYPES.basse = {
        le second transporte le missel) ; clochette au premier (Le Vavasseur).
        ===================================================================== */
     'servant-1': {
-      resume: 'À la messe basse servie par deux servants, le premier se tient du côté de l’Épître. Il fait presque tout : il reçoit la barrette, présente la burette de vin à l’offertoire, tient le manuterge au lavabo, sonne la clochette, tient le plateau de communion, verse le vin aux ablutions et transporte ensuite le missel. Les deux servants répondent ensemble.',
+      resume: 'À la messe basse servie par deux servants, le premier se tient du [[cote-epitre|côté de l’Épître]]. Il fait presque tout : il reçoit la barrette, présente la burette de vin à l’offertoire, tient le manuterge au lavabo, sonne la clochette, tient le plateau de communion, verse le vin aux ablutions et transporte ensuite le missel. Les deux servants répondent ensemble.',
       vetements: 'Soutane et [[surplis]].',
       objets: 'Aucun en entrant ; burettes, bassin, manuterge, clochette et plateau de communion à la [[credence|crédence]].',
       placeDebut: 'Sacristie, à droite du second servant, devant le célébrant.',
@@ -2366,7 +2366,7 @@ DONNEES_TYPES.basse = {
        SECOND SERVANT (messe basse à deux servants)
        ===================================================================== */
     'servant-2': {
-      resume: 'À la messe basse servie par deux servants, le second se tient du côté de l’Évangile. Il répond, s’incline et fait la génuflexion avec le premier ; il présente la burette d’eau à l’offertoire, verse l’eau du lavabo et celle des ablutions ; il transporte le missel avant l’évangile et, après les ablutions, rapporte le voile et présente la bourse. Les deux servants répondent ensemble.',
+      resume: 'À la messe basse servie par deux servants, le second se tient du [[cote-evangile|côté de l’Évangile]]. Il répond, s’incline et fait la génuflexion avec le premier ; il présente la burette d’eau à l’offertoire, verse l’eau du lavabo et celle des ablutions ; il transporte le missel avant l’évangile et, après les ablutions, rapporte le voile et présente la bourse. Les deux servants répondent ensemble.',
       vetements: 'Soutane et [[surplis]].',
       objets: 'Aucun.',
       placeDebut: 'Sacristie, à gauche du premier servant, devant le célébrant.',
@@ -7981,7 +7981,7 @@ DONNEES_TYPES.pontificale = {
             { signal: 'Arrivé au bas des marches.', action: 'Il rend la crosse au porte-crosse ; le diacre lui ôte la mitre ; il fait à l’autel l’inclination profonde (la génuflexion *in plano* si le Saint-Sacrement est au tabernacle).', position: 'bas-milieu', niveau: 'rubrique', note: 'Fortescue, O’Connell et Reid.' },
             { signal: 'Le prêtre assistant est passé à sa gauche, le diacre est à sa droite.', action: 'Il se signe et dit les prières au bas de l’autel ; ses ministres lui répondent.', position: 'bas-milieu', texte: 'In nomine Patris… Introibo ad altare Dei.', voix: 'haute', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { signal: 'Il a dit *Indulgentiam*.', action: 'Le sous-diacre baise le [[manipule]], le lui présente à baiser, le lui met au bras gauche et lui baise la main ; il poursuit les versets.', position: 'bas-milieu', niveau: 'rubrique', note: 'Missel, Ritus servandus ; Cérémonial des évêques ; Fortescue, O’Connell et Reid.' },
-            { signal: 'Versets achevés (*Oremus*).', action: 'Il monte à l’autel en disant *Aufer a nobis*, baise l’autel (*Oramus te*), puis baise le livre des évangiles que lui présente ouvert le sous-diacre.', position: 'milieu-marchepied', texte: 'Aufer a nobis… Oramus te, Domine…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Baiser de l’évangéliaire : Missel, Ritus servandus ; Cérémonial des évêques.' }
+            { signal: 'Versets achevés (*Oremus*).', action: 'Il monte à l’autel en disant *Aufer a nobis*, baise l’autel (*Oramus te*), puis baise l’évangéliaire que lui présente ouvert le sous-diacre.', position: 'milieu-marchepied', texte: 'Aufer a nobis… Oramus te, Domine…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Baiser de l’évangéliaire : Missel, Ritus servandus ; Cérémonial des évêques.' }
           ]
         },
         'introit-kyrie': {
@@ -9422,7 +9422,7 @@ DONNEES_TYPES.pontificale = {
         'consecration': { posture: 'À genoux ; inclination profonde aux élévations.', position: 'gremial-trone', actions: [] },
         'canon-fin': { posture: 'À genoux jusqu’après l’élévation, puis debout.', position: 'gremial-trone', actions: [] },
         'pater-agnus': { posture: 'Debout près du trône.', position: 'gremial-trone', actions: [
-  { signal: 'La paix est portée aux servants.', action: 'Il la reçoit du premier cérémoniaire, s’il la lui porte, les mains sous ses coudes, et s’incline.', position: 'gremial-trone', niveau: 'verifier', ref: 'V117', note: 'Le porte-grémial reçoit-il la paix avec les servants du trône : à vérifier.' }
+  { si: { rolePresent: 'porte-gremial' }, signal: 'Le premier cérémoniaire, qui vient de donner la paix au caudataire, vient à lui.', action: 'Il la reçoit (*Pax tecum* — *Et cum spiritu tuo*), les mains sous les coudes du cérémoniaire, et s’incline.', position: 'gremial-trone', niveau: 'usage', note: 'Choix de l’utilisateur (V117) : Fortescue, O’Connell et Reid font donner la paix « aux servants » sans les nommer.' }
 ] },
         'communion-pretre': { posture: 'À genoux.', position: 'gremial-trone', actions: [] },
         'communion-fideles': { posture: 'À genoux.', position: 'gremial-trone', actions: [] },
@@ -9725,7 +9725,7 @@ DONNEES_TYPES.pontificale = {
   /* ---------------- PREMIER CÉRÉMONIAIRE ---------------- */
   roles['ceremoniaire'] = {
     resume: 'Le premier cérémoniaire dirige la cérémonie et se tient auprès de l’évêque : à la porte de l’église, au trône jusqu’à l’offertoire, puis à l’autel. Il donne les signaux aux assistants et aux porteurs d’insignes, fait présenter le livre et le bougeoir, ôte la calotte à l’évêque avant la préface et veille à l’ordre des processions.',
-    vetements: 'Soutane et [[surplis]].',
+    vetements: 'Soutane et [[surplis]]. Le Cérémonial des évêques veut les cérémoniaires dans les ordres sacrés ; à la messe pontificale, Fortescue, O’Connell et Reid les veulent tous deux dans les ordres sacrés.',
     objets: 'Aucun objet propre ; il remet l’aspersoir au prêtre assistant à la porte.',
     placeDebut: 'Sacristie ; puis à la porte de l’église avec le clergé qui reçoit l’évêque ; au trône, à la gauche de l’évêque (Fortescue, O’Connell et Reid).',
     attention: [
@@ -9742,7 +9742,7 @@ DONNEES_TYPES.pontificale = {
       ] },
       'entree': { posture: 'Debout ; à genoux pendant la prière de l’évêque au prie-Dieu.', position: 'nef', actions: [
         { signal: 'Le clergé part recevoir l’évêque.', action: 'Il précède le clergé à la porte de l’église et s’y tient près du bénitier.', position: 'nef', niveau: 'usage' },
-        { signal: 'L’évêque arrive à la porte.', action: 'Il remet l’aspersoir au prêtre assistant, qui le présente à l’évêque ; il le reprend ensuite du prêtre assistant.', position: 'nef', niveau: 'rubrique', note: FOR + '.' },
+        { signal: 'L’évêque arrive à la porte.', action: 'Il remet l’aspersoir au prêtre assistant, qui le présente à l’évêque, puis s’agenouille pendant que l’évêque asperge le clergé et les fidèles ; il reprend l’aspersoir du prêtre assistant.', position: 'nef', niveau: 'rubrique', note: 'Stehle ; ' + FOR + '.' },
         { signal: 'L’évêque s’avance vers le chœur.', action: 'Il marche devant l’évêque, derrière le diacre et le prêtre assistant ; arrivé au chœur, il s’agenouille un peu en arrière du prie-Dieu pendant la prière de l’évêque.', position: 'pres-prie-dieu', niveau: 'usage' },
         { signal: 'L’évêque se relève et va au trône.', action: 'Il se rend au trône avec lui et se tient à sa place, du côté de la nef.', position: 'ceremoniaire-trone', niveau: 'usage' }
       ] },
@@ -9800,7 +9800,7 @@ DONNEES_TYPES.pontificale = {
       'canon-fin': { posture: 'Debout *in plano*, du côté de l’Épître.', position: 'bas-cote-epitre', actions: [] },
       'pater-agnus': { posture: 'Debout *in plano*, du côté de l’Épître.', position: 'bas-cote-epitre', actions: [
         { si: { rolePresent: 'ceremoniaire-2' }, signal: 'Le second cérémoniaire vient à lui avec la paix.', action: 'Il la reçoit (*Pax tecum* — *Et cum spiritu tuo*), les mains sous les coudes de celui qui la donne, et s’incline.', position: 'bas-cote-epitre', niveau: 'rubrique', note: FOR + ' (V115).' },
-        { signal: 'Paix reçue.', action: 'Il la porte aux servants du trône (porte-livre, porte-bougeoir, caudataire), puis aux porteurs d’insignes (porte-mitre, porte-crosse) et au servant du lavabo, en disant à chacun *Pax tecum*.', position: 'credence', niveau: 'usage', note: 'Choix de l’utilisateur (V115). Comme V91 pour les servants du trône.' }
+        { signal: 'Paix reçue.', action: 'Il la porte aux servants du trône (porte-livre, porte-bougeoir, caudataire, puis porte-grémial s’il est distinct du caudataire), puis aux porteurs d’insignes (porte-mitre, porte-crosse) et au servant du lavabo, en disant à chacun *Pax tecum*.', position: 'credence', niveau: 'usage', note: 'Choix de l’utilisateur (V115, V117). Comme V91 pour les servants du trône.' }
       ] },
       'communion-pretre': { posture: 'À genoux *in plano*, du côté de l’Épître.', position: 'bas-cote-epitre', actions: [] },
       'communion-fideles': { posture: 'À genoux ; sur le bord du marchepied s’il communie.', position: 'bas-cote-epitre', actions: [
@@ -9828,7 +9828,7 @@ DONNEES_TYPES.pontificale = {
   /* ---------------- SECOND CÉRÉMONIAIRE ---------------- */
   roles['ceremoniaire-2'] = {
     resume: 'Le second cérémoniaire assiste les ministres de l’autel (diacre et sous-diacre) : il aide le sous-diacre à chausser l’évêque, lui donne le manipule de l’évêque, l’épistolier et l’évangéliaire, conduit le diacre et le sous-diacre au trône et au lieu de l’évangile, et porte la paix aux servants.',
-    vetements: 'Soutane et [[surplis]].',
+    vetements: 'Soutane et [[surplis]]. Le Cérémonial des évêques veut les cérémoniaires dans les ordres sacrés ; à la messe pontificale, Fortescue, O’Connell et Reid les veulent tous deux dans les ordres sacrés.',
     objets: 'Le [[manipule]] de l’évêque (jusqu’à *Indulgentiam*) ; l’épistolier et l’évangéliaire.',
     placeDebut: 'Sacristie ; puis avec le clergé qui reçoit l’évêque.',
     attention: [

@@ -689,7 +689,7 @@ DONNEES_TYPES.basse = {
        le second transporte le missel) ; clochette au premier (Le Vavasseur).
        ===================================================================== */
     'servant-1': {
-      resume: 'À la messe basse servie par deux servants, le premier se tient du côté de l’Épître. Il fait presque tout : il reçoit la barrette, présente la burette de vin à l’offertoire, tient le manuterge au lavabo, sonne la clochette, tient le plateau de communion, verse le vin aux ablutions et transporte ensuite le missel. Les deux servants répondent ensemble.',
+      resume: 'À la messe basse servie par deux servants, le premier se tient du [[cote-epitre|côté de l’Épître]]. Il fait presque tout : il reçoit la barrette, présente la burette de vin à l’offertoire, tient le manuterge au lavabo, sonne la clochette, tient le plateau de communion, verse le vin aux ablutions et transporte ensuite le missel. Les deux servants répondent ensemble.',
       vetements: 'Soutane et [[surplis]].',
       objets: 'Aucun en entrant ; burettes, bassin, manuterge, clochette et plateau de communion à la [[credence|crédence]].',
       placeDebut: 'Sacristie, à droite du second servant, devant le célébrant.',
@@ -891,7 +891,7 @@ DONNEES_TYPES.basse = {
        SECOND SERVANT (messe basse à deux servants)
        ===================================================================== */
     'servant-2': {
-      resume: 'À la messe basse servie par deux servants, le second se tient du côté de l’Évangile. Il répond, s’incline et fait la génuflexion avec le premier ; il présente la burette d’eau à l’offertoire, verse l’eau du lavabo et celle des ablutions ; il transporte le missel avant l’évangile et, après les ablutions, rapporte le voile et présente la bourse. Les deux servants répondent ensemble.',
+      resume: 'À la messe basse servie par deux servants, le second se tient du [[cote-evangile|côté de l’Évangile]]. Il répond, s’incline et fait la génuflexion avec le premier ; il présente la burette d’eau à l’offertoire, verse l’eau du lavabo et celle des ablutions ; il transporte le missel avant l’évangile et, après les ablutions, rapporte le voile et présente la bourse. Les deux servants répondent ensemble.',
       vetements: 'Soutane et [[surplis]].',
       objets: 'Aucun.',
       placeDebut: 'Sacristie, à gauche du premier servant, devant le célébrant.',

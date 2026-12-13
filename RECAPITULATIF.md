@@ -1,14 +1,14 @@
-# Récapitulatif des configurations (phase 0, révisé)
+# Récapitulatif des configurations (état à la fin de la phase 6)
 
 Ce document fixe, pour chaque configuration (type de messe × évêque diocésain présent ou non), le clergé, la place de l'évêque, les rôles de servants, le nombre de servants, l'ordre d'apparition des rôles, les fonctions cumulées et l'aspersion. Il sert de cahier des charges aux fichiers de données (`js/donnees/*.js`).
 
-Révisions du 11 décembre 2026 : intégration des réponses du cérémoniaire aux points V01 à V19, puis V03, V04, V14 et V20 (textes complets dans `sources/`).
+Révisions du 11 décembre 2026 : intégration des réponses du cérémoniaire aux points V01 à V19, puis V03, V04, V14 et V20 ; révisions suivantes jusqu’aux réponses V111 à V116, puis V117 (13 décembre 2026). Textes complets dans `sources/`.
 
 **Références** : rubriques du Missel romain de 1962 (avec le Code des rubriques de 1960) ; Fortescue, O'Connell et Reid, *The Ceremonies of the Roman Rite Described* (source principale) ; Le Vavasseur, Haegy et Stercky (vocabulaire français) ; *Caeremoniale Episcoporum* (CE) pour l'évêque. Ouvrages cités en complément par les réponses : Stehle, *Manual of Episcopal Ceremonies* ; décrets de la S.R.C. En cas de désaccord, 1962 l'emporte sur les ouvrages antérieurs.
 
 **Conventions**
 - *Servants* : laïcs en surplis, cérémoniaire compris. Le clergé n'est jamais compté dans le nombre de servants.
-- Chaque point marqué **[Vnn]** reste douteux : la question figure dans `A_VERIFIER.md`, section « Points ouverts ».
+- Un point marqué **[Vnn]** renvoie à `A_VERIFIER.md` : « tranché » quand la question a reçu une réponse (section « Points résolus ») ; sinon il reste ouvert.
 - Niveaux des actions : « rubrique » = prescrit par le Missel ou le CE, ou décrit comme norme par Fortescue (à défaut, par Le Vavasseur ou Stehle quand ils ne se contredisent pas) ; « usage courant » = présenté comme facultatif ou coutumier (naviculaire, crucifère à l'entrée, flambeaux à la messe chantée, clochette…) ; « à vérifier » = aucun texte trouvé, ou textes en désaccord (la fiche donne alors les deux versions).
 - Cas non décrits par les textes (messe chantée en présence de l'évêque) : un geste est retenu quand la messe basse et la messe solennelle s'accordent sur lui ; sinon il est « à vérifier ».
 - Vocabulaire : le site n'emploie pas le mot « céroféraire », qui désigne les acolytes dans le CE et les porte-flambeaux chez Le Vavasseur. Il dit « acolytes » et « porte-flambeaux » ; le glossaire explique les deux sens.
@@ -22,9 +22,9 @@ Révisions du 11 décembre 2026 : intégration des réponses du cérémoniaire a
 | Configuration | Clergé | Place de l'évêque | Rôles de servants possibles | Servants min–max | Aspersion | Source suivie |
 |---|---|---|---|---|---|---|
 | **Basse** | Célébrant | — | Servant seul ; ou 1er et 2e servant | 1–2 | Oui | Rubriques 1962 ; Fortescue ; Le Vavasseur |
-| **Basse + évêque** | Célébrant ; évêque diocésain assistant | Prie-Dieu devant l'autel, légèrement du côté de l'Épître ; rochet et mozette | Servant(s) ; chapelain | 1–3 | Oui ; part de l'évêque **[V03]** | Rubriques 1962 ; CE ; Fortescue |
+| **Basse + évêque** | Célébrant ; évêque diocésain assistant | Prie-Dieu devant l'autel, légèrement du côté de l'Épître ; rochet et mozette | Servant(s) ; chapelain | 1–3 | Oui ; part de l'évêque **[V03, tranché]** | Rubriques 1962 ; CE ; Fortescue |
 | **Chantée** | Célébrant | — | Servant seul ; 1er et 2e acolyte ; cérémoniaire ; thuriféraire ; naviculaire ; 2 porte-flambeaux ; crucifère | 1–8 | Oui | Rubriques 1962 ; Fortescue |
-| **Chantée + évêque** | Célébrant ; évêque diocésain assistant | Première place au chœur (siège préparé), rochet et mozette, sans trône **[V04]** | Ceux de la chantée + chapelain | 1–9 | Oui ; part de l'évêque **[V03]** | Rubriques 1962 ; CE ; Fortescue |
+| **Chantée + évêque** | Célébrant ; évêque diocésain assistant | Première place au chœur (siège préparé), rochet et mozette, sans trône **[V04, tranché]** | Ceux de la chantée + chapelain | 1–9 | Oui ; part de l'évêque **[V03, tranché]** | Rubriques 1962 ; CE ; Fortescue |
 | **Solennelle** | Célébrant ; diacre ; sous-diacre | — | Cérémoniaire ; thuriféraire ; naviculaire ; 1er et 2e acolyte ; porte-flambeaux (2, 4 ou 6) ; crucifère | 4–12 | Oui | Rubriques 1962 ; Fortescue |
 | **Solennelle + évêque** | Célébrant ; diacre ; sous-diacre ; évêque diocésain assistant ; prêtre assistant ; 1er et 2e diacre assistant (habit de chœur) | Trône côté Évangile, en cappa magna | Ceux de la solennelle + second cérémoniaire, porte-livre, porte-bougeoir, caudataire | 7–16 | Oui, avec le rite propre au trône | Rubriques 1962 ; CE ; Fortescue |
 | **Pontificale au trône** | Évêque diocésain célébrant ; prêtre assistant (chape) ; 1er et 2e diacre assistant (dalmatique) ; diacre ; sous-diacre ; sous-diacre porte-croix (tunique) | Trône côté Évangile (il célèbre) | 1er et 2e cérémoniaire ; thuriféraire ; naviculaire ; 1er et 2e acolyte ; porte-mitre ; porte-crosse ; porte-livre ; porte-bougeoir ; caudataire ; porte-grémial ; servant du lavabo ; porte-flambeaux (4, 6 ou 8) | 13–21 | Non : omise quand l'évêque célèbre solennellement (CE). L'évêque reçoit l'aspersoir à son arrivée, présenté par le prêtre assistant | CE ; Fortescue ; rubriques 1962 |
@@ -84,7 +84,7 @@ Les tableaux « nombre de servants → rôles » donnent la composition exacte p
 | Servants | Rôles | Fonctions cumulées |
 |---|---|---|
 | 1 | servant | toutes : réponses, transport du missel, burettes, lavabo, clochette (usage courant), plateau de communion |
-| 2 | servant-1, servant-2 | répartition des tâches à fixer en phase 1 selon Fortescue |
+| 2 | servant-1, servant-2 | 1er servant (côté Épître) : barrette, burette de vin, manuterge, clochette, plateau de communion, vin des ablutions, missel après les ablutions ; 2e servant (côté Évangile) : burette d’eau, eau du lavabo et des ablutions, missel avant l’évangile, voile et bourse ; réponses ensemble |
 
 - **Aspersion** (rubrique pour le vêtement, auteurs pour la messe basse) : admise avant la messe principale du dimanche même basse, une seule fois par dimanche dans la même église. Le célébrant prend la chape ; à défaut, il reste en aube et étole, sans chasuble ni manipule. Il lit ce qui serait chanté. Le bénitier est posé sur les marches avant la messe ; le servant à la droite du célébrant le porte et soulève le bord droit de la chape, le second servant le bord gauche ; le calice est posé d’avance sur l’autel (réponses V34, V42, V43, 12/12).
 
@@ -124,7 +124,7 @@ Les tableaux « nombre de servants → rôles » donnent la composition exacte p
 
 ### 3.4 Messe chantée, évêque diocésain présent
 
-- **Clergé** : le célébrant ; l'évêque assiste de façon non solennelle, en rochet et mozette, à la première place du chœur, au siège préparé pour lui. Pas de trône : le CE lie le trône à la messe solennelle, l'assistance en cappa exige le prêtre assistant et les deux diacres assistants, et un décret de la S.R.C. interdit le trône en rochet et mozette **[V04]**.
+- **Clergé** : le célébrant ; l'évêque assiste de façon non solennelle, en rochet et mozette, à la première place du chœur, au siège préparé pour lui. Pas de trône : le CE lie le trône à la messe solennelle, l'assistance en cappa exige le prêtre assistant et les deux diacres assistants, et un décret de la S.R.C. interdit le trône en rochet et mozette **[V04, tranché]**.
 - **Ce que la présence de l'évêque ajoute**. Aucun texte ne traite ce cas ; on retient ce que disent les textes voisins (messe basse : CE ; messe solennelle en mozette : Stehle ; Le Vavasseur) :
   - paix : donnée à l'évêque avec l'instrument de paix, que porte le chapelain (Le Vavasseur le prévoit à la messe chantée sans ministres sacrés) ;
   - bénédiction de l'eau à l'offertoire : par le célébrant (règle commune à la messe basse et à la solennelle) ;
@@ -146,7 +146,7 @@ Les tableaux « nombre de servants → rôles » donnent la composition exacte p
 | 9 | + crucifere | oui | — |
 
 - Flambeaux : porte-flambeaux à partir de 7 servants seulement (V39) ; cierges des acolytes en procession dès 6 servants (naviculaire ou porte-flambeaux présents) ; à 5 servants, un acolyte porte la croix de procession (V36, décalés d’un cran par le chapelain).
-- Rédigé en phase 2b (12/12) : évêque à son siège (côté Évangile sur le plan), livre porté par le chapelain, encensement unique de l’évêque par le cérémoniaire (célébrant : deux coups), paix avec l’instrument, inclination avant la bénédiction donnée côté Épître ; points à vérifier V48 à V50.
+- Rédigé en phase 2b (12/12) : évêque à son siège (côté Évangile sur le plan), livre porté par le chapelain, encensement unique de l’évêque par le cérémoniaire (célébrant : deux coups), paix avec l’instrument, inclination avant la bénédiction donnée côté Épître ; points V48 à V50 tranchés.
 - **Aspersion** : comme 3.3. Le célébrant va d'abord devant l'évêque, lui fait la révérence et lui présente l'aspersoir avec les baisers ; l'évêque se signe, puis asperge le célébrant et ses ministres (Stehle, retenu par choix de l'utilisateur ; Le Vavasseur ne prévoit qu'un contact de l'aspersoir, sans aspersion) ; le célébrant asperge ensuite le chœur et les fidèles **[V03, tranché]**.
 
 ### 3.5 Messe solennelle, sans évêque
@@ -208,8 +208,8 @@ Les tableaux « nombre de servants → rôles » donnent la composition exacte p
 
 | Servants | Rôles | Fonctions cumulées |
 |---|---|---|
-| 13 | ceremoniaire, thuriferaire, acolyte-1, acolyte-2, porte-mitre, porte-crosse, porte-livre, porte-bougeoir, caudataire, 4 porte-flambeaux | cérémoniaire : second cérémoniaire ; thuriféraire : naviculaire ; caudataire : grémial ; 1er acolyte : lavabo (2e : serviette) **[V21]** |
-| 14 | + ceremoniaire-2 | thuriféraire : naviculaire ; caudataire : grémial ; 1er acolyte : lavabo (2e : serviette) **[V21]** |
+| 13 | ceremoniaire, thuriferaire, acolyte-1, acolyte-2, porte-mitre, porte-crosse, porte-livre, porte-bougeoir, caudataire, 4 porte-flambeaux | cérémoniaire : second cérémoniaire ; thuriféraire : naviculaire ; caudataire : grémial ; 1er acolyte : lavabo (2e : serviette) **[V21, tranché]** |
+| 14 | + ceremoniaire-2 | thuriféraire : naviculaire ; caudataire : grémial ; 1er acolyte : lavabo (2e : serviette) **[V21, tranché]** |
 | 15 | + lavabo | thuriféraire : naviculaire ; caudataire : grémial |
 | 16 | + naviculaire | caudataire : grémial |
 | 17 | + porte-gremial | — |
