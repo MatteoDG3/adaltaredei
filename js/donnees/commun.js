@@ -200,7 +200,11 @@ var DONNEES_COMMUN = {
     'crosse-autel':            { nom: 'Côté Épître, derrière les diacres assistants (porte-crosse, quand l’évêque est à l’autel)', x: 342, y: 126 },
     'gremial-trone':           { nom: 'Près du trône, derrière les diacres assistants (porte-grémial)', x: 12, y: 200 },
     'bougeoir-autel':          { nom: 'Marchepied, au missel, à la gauche du prêtre assistant (porte-bougeoir)', x: 124, y: 90 },
-    'nef':                     { nom: 'Nef', x: 200, y: 492 }
+    'nef':                     { nom: 'Nef', x: 200, y: 492 },
+    // Aspersion : le célébrant descend l'allée tourné vers le fond de l'église ;
+    // sa droite est donc du côté Évangile du plan, sa gauche du côté Épître.
+    'nef-droite-celebrant':    { nom: 'Nef, à la droite du célébrant (aspersion des fidèles)', x: 176, y: 492 },
+    'nef-gauche-celebrant':    { nom: 'Nef, à la gauche du célébrant (aspersion des fidèles)', x: 224, y: 492 }
   },
 
   /* ---------------------------------------------------------------------

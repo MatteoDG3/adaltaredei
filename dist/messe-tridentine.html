@@ -172,7 +172,28 @@ details.partie > summary {
   list-style-position: inside;
 }
 details.partie[open] > summary { border-bottom: 1px solid var(--bordure); }
-.corps-partie { padding: 6px 12px 10px; }
+.corps-partie { padding: 6px 12px 0; }
+/* Ligne de fermeture : trait fin, zone cliquable de 44 px de haut */
+.fermer-partie {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+.fermer-partie::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid var(--bordure);
+}
+.fermer-partie:hover::before, .fermer-partie:focus-visible::before { border-top-color: var(--discret); }
 .note-partie { font-size: 0.9em; color: var(--discret); font-style: italic; }
 .posture { margin: 0.4em 0; }
 .position-partie { margin: 0.2em 0 0.4em; font-size: 0.9em; color: var(--discret); }
@@ -311,6 +332,7 @@ ol.actions { padding-left: 1.4em; margin: 0.4em 0; }
 
 /* ---------- Ordinateur : trois colonnes ---------- */
 @media (min-width: 768px) {
+  .fermer-partie { height: 28px; }
   body { font-size: 16px; }
   .mise-en-page {
     display: grid;
@@ -368,6 +390,7 @@ ol.actions { padding-left: 1.4em; margin: 0.4em 0; }
   details.partie > summary { background: none; min-height: 0; padding: 4pt 0; list-style: none; break-after: avoid; }
   details.partie > summary::-webkit-details-marker { display: none; }
   .corps-partie { padding: 0 0 4pt; }
+  .fermer-partie { display: none; }
   .action { break-inside: avoid; padding: 2pt 0; cursor: default; }
   .action.choisi { background: none; border-left-color: transparent; }
   a.terme { text-decoration: none; color: inherit; }
@@ -414,7 +437,6 @@ ol.actions { padding-left: 1.4em; margin: 0.4em 0; }
 
         <div class="boutons">
           <button type="button" id="bouton-glossaire">Glossaire</button>
-          <button type="button" id="bouton-imprimer">Imprimer la fiche</button>
         </div>
 
         <p class="avertissement">Sources : rubriques du Missel romain de 1962 ; Fortescue, O’Connell et Reid, <i>The Ceremonies of the Roman Rite Described</i> ; Le Vavasseur, Haegy et Stercky ; <i lang="la">Caeremoniale Episcoporum</i>. Les usages varient selon les lieux : les actions « usage courant » et « à vérifier » sont signalées comme telles.</p>
@@ -653,7 +675,11 @@ var DONNEES_COMMUN = {
     'crosse-autel':            { nom: 'Côté Épître, derrière les diacres assistants (porte-crosse, quand l’évêque est à l’autel)', x: 342, y: 126 },
     'gremial-trone':           { nom: 'Près du trône, derrière les diacres assistants (porte-grémial)', x: 12, y: 200 },
     'bougeoir-autel':          { nom: 'Marchepied, au missel, à la gauche du prêtre assistant (porte-bougeoir)', x: 124, y: 90 },
-    'nef':                     { nom: 'Nef', x: 200, y: 492 }
+    'nef':                     { nom: 'Nef', x: 200, y: 492 },
+    // Aspersion : le célébrant descend l'allée tourné vers le fond de l'église ;
+    // sa droite est donc du côté Évangile du plan, sa gauche du côté Épître.
+    'nef-droite-celebrant':    { nom: 'Nef, à la droite du célébrant (aspersion des fidèles)', x: 176, y: 492 },
+    'nef-gauche-celebrant':    { nom: 'Nef, à la gauche du célébrant (aspersion des fidèles)', x: 224, y: 492 }
   },
 
   /* ---------------------------------------------------------------------
@@ -1012,16 +1038,17 @@ PARTIES_FACULTATIVES.aspersion = {
                 { si: { eveque: false }, signal: 'Autel aspergé.', action: 'Il s’asperge lui-même en se touchant le front avec l’aspersoir, se lève et asperge les servants agenouillés près de lui.', position: 'bas-milieu', niveau: 'rubrique' },
                 { si: { eveque: true }, signal: 'Autel aspergé.', action: 'Sans s’asperger lui-même, il se lève et, accompagné du porte-bénitier et de celui qui tient l’autre bord de la chape, va devant l’évêque, à son siège ; il lui fait une inclination profonde et lui présente l’aspersoir (baisers d’usage : l’aspersoir, puis la main de l’évêque).', position: 'siege-eveque', niveau: 'usage' },
                 { si: { eveque: true }, signal: 'L’évêque s’est signé et l’a aspergé, ainsi que ceux qui l’accompagnent.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir) et s’incline profondément devant l’évêque.', position: 'siege-eveque', niveau: 'usage' },
-                { si: { eveque: false, rolePresent: 'ceremoniaire' }, signal: 'Servants aspergés.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le thuriféraire à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le cérémoniaire, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.' },
-                { si: { eveque: false, rolePresent: 'thuriferaire', roleAbsent: 'ceremoniaire' }, signal: 'Servants aspergés.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le thuriféraire à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le premier acolyte, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.' },
-                { si: { eveque: false, roleAbsent: 'thuriferaire', rolePresent: 'acolyte-1' }, signal: 'Servants aspergés.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le premier acolyte à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le second acolyte, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.' },
-                { si: { eveque: false, roleAbsent: 'acolyte-1' }, signal: 'Servants aspergés.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le servant à sa droite avec le bénitier, soulevant le bord droit de la chape ; il dit avec lui à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.' },
-                { si: { eveque: true, rolePresent: 'ceremoniaire' }, signal: 'Aspersoir rendu par l’évêque.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le thuriféraire à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le cérémoniaire, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.' },
-                { si: { eveque: true, rolePresent: 'thuriferaire', roleAbsent: 'ceremoniaire' }, signal: 'Aspersoir rendu par l’évêque.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le thuriféraire à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le premier acolyte, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.' },
-                { si: { eveque: true, roleAbsent: 'thuriferaire', rolePresent: 'acolyte-1' }, signal: 'Aspersoir rendu par l’évêque.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le premier acolyte à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le second acolyte, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.' },
-                { si: { eveque: true, roleAbsent: 'acolyte-1' }, signal: 'Aspersoir rendu par l’évêque.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le servant à sa droite avec le bénitier, soulevant le bord droit de la chape ; il dit avec lui à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.' },
-                { signal: 'Revenu au bas des marches, au milieu.', action: 'Il rend l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la révérence à l’autel et attend debout, mains jointes, que le chœur ait achevé l’antienne.', position: 'bas-milieu', niveau: 'rubrique' },
-                { si: { rolePresent: 'ceremoniaire' }, signal: 'Le chœur a achevé l’antienne.', action: 'Mains jointes, il chante les versets, puis *Dominus vobiscum*, *Oremus* et l’oraison, sur le livre que lui présente celui qui se tient à sa gauche (le cérémoniaire).', position: 'bas-milieu', texte: 'Ostende nobis, Domine, misericordiam tuam. — Domine, exaudi orationem meam. — Dominus vobiscum. — Oremus. Exaudi nos, Domine sancte…', voix: 'chante', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'Au temps pascal, *Alleluia* s’ajoute au premier verset et à sa réponse.' },
+                { si: { eveque: false, rolePresent: 'ceremoniaire' }, signal: 'Servants aspergés.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le thuriféraire à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le cérémoniaire, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.', moment: 'nef' },
+                { si: { eveque: false, rolePresent: 'thuriferaire', roleAbsent: 'ceremoniaire' }, signal: 'Servants aspergés.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le thuriféraire à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le premier acolyte, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.', moment: 'nef' },
+                { si: { eveque: false, roleAbsent: 'thuriferaire', rolePresent: 'acolyte-1' }, signal: 'Servants aspergés.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le premier acolyte à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le second acolyte, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.', moment: 'nef' },
+                { si: { eveque: false, roleAbsent: 'acolyte-1' }, signal: 'Servants aspergés.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le servant à sa droite avec le bénitier, soulevant le bord droit de la chape ; il dit avec lui à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.', moment: 'nef' },
+                { si: { eveque: true, rolePresent: 'ceremoniaire' }, signal: 'Aspersoir rendu par l’évêque.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le thuriféraire à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le cérémoniaire, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.', moment: 'nef' },
+                { si: { eveque: true, rolePresent: 'thuriferaire', roleAbsent: 'ceremoniaire' }, signal: 'Aspersoir rendu par l’évêque.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le thuriféraire à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le premier acolyte, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.', moment: 'nef' },
+                { si: { eveque: true, roleAbsent: 'thuriferaire', rolePresent: 'acolyte-1' }, signal: 'Aspersoir rendu par l’évêque.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le premier acolyte à sa droite avec le bénitier, soulevant le bord droit de la chape, et à sa gauche le second acolyte, soulevant l’autre bord ; il dit avec eux à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.', moment: 'nef' },
+                { si: { eveque: true, roleAbsent: 'acolyte-1' }, signal: 'Aspersoir rendu par l’évêque.', action: 'Il asperge le clergé du chœur s’il y en a, puis va asperger les fidèles en parcourant l’allée de la nef, le servant à sa droite avec le bénitier, soulevant le bord droit de la chape ; il dit avec lui à voix basse, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', texte: 'Miserere mei, Deus… (au temps pascal : Confitemini Domino…)', voix: 'basse', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'La manière de parcourir la nef varie d’une église à l’autre.', moment: 'nef' },
+                { signal: 'Le chœur chante le *Gloria Patri*.', action: 'Il se retourne vers l’autel et s’incline avec ceux qui l’accompagnent, puis poursuit l’aspersion.', position: 'nef', niveau: 'usage', moment: 'gloria-patri' },
+                { signal: 'Revenu au bas des marches, au milieu.', action: 'Il rend l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la révérence à l’autel et attend debout, mains jointes, que le chœur ait achevé l’antienne.', position: 'bas-milieu', niveau: 'rubrique', moment: 'retour' },
+                { si: { rolePresent: 'ceremoniaire' }, signal: 'Le chœur a achevé l’antienne.', action: 'Mains jointes, il chante les versets, puis *Dominus vobiscum*, *Oremus* et l’oraison, sur le livre que lui présente le cérémoniaire, passé à sa droite.', position: 'bas-milieu', texte: 'Ostende nobis, Domine, misericordiam tuam. — Domine, exaudi orationem meam. — Dominus vobiscum. — Oremus. Exaudi nos, Domine sancte…', voix: 'chante', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'Au temps pascal, *Alleluia* s’ajoute au premier verset et à sa réponse.' },
                 { si: { roleAbsent: 'ceremoniaire', rolePresent: 'acolyte-1' }, signal: 'Le chœur a achevé l’antienne.', action: 'Mains jointes, il chante les versets, puis *Dominus vobiscum*, *Oremus* et l’oraison, sur le livre que lui présente celui qui se tient à sa gauche (un acolyte).', position: 'bas-milieu', texte: 'Ostende nobis, Domine, misericordiam tuam. — Domine, exaudi orationem meam. — Dominus vobiscum. — Oremus. Exaudi nos, Domine sancte…', voix: 'chante', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'Au temps pascal, *Alleluia* s’ajoute au premier verset et à sa réponse.' },
                 { si: { roleAbsent: 'acolyte-1' }, signal: 'Le chœur a achevé l’antienne.', action: 'Mains jointes, il chante les versets, puis *Dominus vobiscum*, *Oremus* et l’oraison, sur le livre que lui présente celui qui se tient à sa gauche (le servant).', position: 'bas-milieu', texte: 'Ostende nobis, Domine, misericordiam tuam. — Domine, exaudi orationem meam. — Dominus vobiscum. — Oremus. Exaudi nos, Domine sancte…', voix: 'chante', livre: 'Missel, en tête de l’Ordinaire', niveau: 'rubrique', note: 'Au temps pascal, *Alleluia* s’ajoute au premier verset et à sa réponse.' },
                 { si: { rolePresent: 'ceremoniaire' }, signal: 'Le chœur a répondu *Amen*.', action: 'Il fait la révérence à l’autel et va à la banquette ; il y quitte la chape, prend le manipule et la chasuble, avec l’aide du cérémoniaire.', position: 'banquette', niveau: 'rubrique' },
@@ -1041,8 +1068,9 @@ PARTIES_FACULTATIVES.aspersion = {
                 { signal: 'Le célébrant s’est agenouillé.', action: 'Il lui présente l’aspersoir en baisant d’abord l’aspersoir, puis la main du célébrant ; il tient le bénitier à sa portée.', position: 'bas-epitre', niveau: 'rubrique' },
                 { si: { eveque: false }, signal: 'Le célébrant se lève et l’asperge.', action: 'Il se signe, puis se lève.', position: 'bas-epitre', niveau: 'rubrique' },
                 { si: { eveque: true }, signal: 'Le célébrant se lève pour aller présenter l’aspersoir à l’évêque.', action: 'Il se lève et l’accompagne devant l’évêque, à son siège, à sa droite, avec le bénitier ; quand l’évêque les asperge, il se signe ; puis il suit le célébrant vers le chœur et les fidèles.', position: 'siege-eveque', niveau: 'usage' },
-                { signal: 'Le célébrant va asperger les fidèles.', action: 'Il l’accompagne à sa droite, le bénitier dans la main droite, en soulevant de la main gauche le bord droit de la chape, et dit avec lui, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', niveau: 'usage' },
-                { signal: 'Revenus au bas des marches.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la génuflexion *in plano*, pose le bénitier sur la crédence et présente au célébrant le livre (ou le carton) des versets et de l’oraison.', position: 'bas-epitre', niveau: 'usage' },
+                { signal: 'Le célébrant va asperger les fidèles.', action: 'Il l’accompagne à sa droite, le bénitier dans la main droite, en soulevant de la main gauche le bord droit de la chape, et dit avec lui, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef-droite-celebrant', niveau: 'usage', moment: 'nef' },
+                { signal: 'Le chœur chante le *Gloria Patri*.', action: 'Il se retourne vers l’autel avec le célébrant et s’incline.', position: 'nef-droite-celebrant', niveau: 'usage', moment: 'gloria-patri' },
+                { signal: 'Revenus au bas des marches.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la génuflexion *in plano*, pose le bénitier sur la crédence et présente au célébrant le livre (ou le carton) des versets et de l’oraison.', position: 'bas-epitre', niveau: 'usage', moment: 'retour' },
                 { signal: 'Le chœur a répondu *Amen* à l’oraison.', action: 'Il remet le livre à sa place, accompagne le célébrant à la banquette, l’aide à quitter la chape et à revêtir le manipule et la chasuble ; puis il revient s’agenouiller à gauche de la place du célébrant, au bas des marches.', position: 'bas-evangile', niveau: 'usage' }
               ]
             }
@@ -1052,12 +1080,15 @@ PARTIES_FACULTATIVES.aspersion = {
           deroule: {
             'aspersion': {
               posture: [{ si: { roleAbsent: 'thuriferaire' }, texte: 'À droite du célébrant, avec le bénitier.' }, { si: { rolePresent: 'thuriferaire', roleAbsent: 'ceremoniaire' }, texte: 'À gauche du célébrant.' }, { si: { rolePresent: 'ceremoniaire' }, texte: 'À genoux à sa place, près de la banquette.' }],
+              position: [{ si: { roleAbsent: 'thuriferaire' }, texte: 'bas-epitre' }, { si: { rolePresent: 'thuriferaire', roleAbsent: 'ceremoniaire' }, texte: 'bas-evangile' }, { si: { rolePresent: 'ceremoniaire' }, texte: 'banquette-acolyte-1' }],
               actions: [
                 { si: { eveque: true, roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant, ayant aspergé l’autel, va présenter l’aspersoir à l’évêque.', action: 'Il l’accompagne devant l’évêque, à son siège, à la place qu’il occupe auprès de lui (à droite avec le bénitier, ou à gauche) ; quand l’évêque les asperge, il se signe ; puis il suit le célébrant vers le chœur et les fidèles.', position: 'siege-eveque', niveau: 'usage' },
                 { si: { roleAbsent: 'thuriferaire' }, signal: 'Le célébrant s’est agenouillé.', action: 'À genoux à sa droite, le bénitier à la main, il lui présente l’aspersoir (baisers d’usage : l’aspersoir, puis la main).', position: 'bas-epitre', niveau: 'usage' },
-                { si: { roleAbsent: 'thuriferaire' }, signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Après avoir reçu l’eau bénite (il se signe), il se lève et l’accompagne à sa droite, le bénitier dans la main droite, en soulevant de la main gauche le bord droit de la chape, et dit avec lui, en alternant, le psaume *Miserere*.', position: 'nef', niveau: 'usage' },
-                { si: { roleAbsent: 'thuriferaire' }, signal: 'Revenus au bas des marches.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la génuflexion *in plano* avec le célébrant et pose le bénitier sur la crédence.', position: 'credence', niveau: 'usage' },
+                { si: { roleAbsent: 'thuriferaire' }, signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Après avoir reçu l’eau bénite (il se signe), il se lève et l’accompagne à sa droite, le bénitier dans la main droite, en soulevant de la main gauche le bord droit de la chape, et dit avec lui, en alternant, le psaume *Miserere*.', position: 'nef-droite-celebrant', niveau: 'usage', moment: 'nef' },
+                { si: { roleAbsent: 'thuriferaire' }, signal: 'Le chœur chante le *Gloria Patri*.', action: 'Il se retourne vers l’autel avec le célébrant et s’incline.', position: 'nef-droite-celebrant', niveau: 'usage', moment: 'gloria-patri' },
+                { si: { roleAbsent: 'thuriferaire' }, signal: 'Revenus au bas des marches.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la génuflexion *in plano* avec le célébrant et pose le bénitier sur la crédence.', position: 'credence', niveau: 'usage', moment: 'retour' },
                 { si: { rolePresent: 'thuriferaire', roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant s’est agenouillé.', action: 'À genoux à sa gauche, il se signe quand le célébrant l’asperge ; puis il l’accompagne à sa gauche dans le chœur et la nef, en soulevant le bord gauche de la chape, et dit avec lui le psaume *Miserere* ; au retour, il fait la génuflexion *in plano* et présente au célébrant le livre (ou le carton) des versets et de l’oraison.', position: 'bas-evangile', niveau: 'usage' },
+                { si: { rolePresent: 'thuriferaire', roleAbsent: 'ceremoniaire' }, signal: 'Le chœur chante le *Gloria Patri*.', action: 'Dans la nef, il se retourne vers l’autel avec le célébrant et s’incline.', position: 'nef-gauche-celebrant', niveau: 'usage', moment: 'gloria-patri' },
                 { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant s’agenouille pour l’aspersion.', action: 'Il attend à genoux à sa place, près de la banquette, et se signe quand l’eau bénite l’atteint.', position: 'banquette-acolyte-1', niveau: 'usage', note: 'Les acolytes attendent à leur place.' },
                 { si: { roleAbsent: 'thuriferaire' }, signal: 'Le chœur a répondu *Amen* à l’oraison.', action: 'Il remet le bénitier à sa place, accompagne le célébrant à la banquette et l’aide à changer de vêtements.', position: 'banquette-acolyte-1', niveau: 'usage' },
                 { si: { rolePresent: 'thuriferaire', roleAbsent: 'ceremoniaire' }, signal: 'Le chœur a répondu *Amen* à l’oraison.', action: 'Il remet le livre à sa place, accompagne le célébrant à la banquette et l’aide à changer de vêtements.', position: 'banquette-acolyte-1', niveau: 'usage' },
@@ -1072,10 +1103,12 @@ PARTIES_FACULTATIVES.aspersion = {
           deroule: {
             'aspersion': {
               posture: [{ si: { roleAbsent: 'thuriferaire' }, texte: 'À gauche du célébrant.' }, { si: { rolePresent: 'thuriferaire' }, texte: 'À genoux à sa place, près de la banquette.' }],
+              position: [{ si: { roleAbsent: 'thuriferaire' }, texte: 'bas-evangile' }, { si: { rolePresent: 'thuriferaire' }, texte: 'banquette-acolyte-2' }],
               actions: [
                 { si: { eveque: true, roleAbsent: 'thuriferaire' }, signal: 'Le célébrant, ayant aspergé l’autel, va présenter l’aspersoir à l’évêque.', action: 'Il l’accompagne devant l’évêque, à son siège, à sa gauche ; quand l’évêque les asperge, il se signe ; puis il suit le célébrant vers le chœur et les fidèles.', position: 'siege-eveque', niveau: 'usage' },
                 { si: { roleAbsent: 'thuriferaire' }, signal: 'Le célébrant se lève et asperge les servants.', action: 'À genoux à sa gauche, il se signe, puis se lève ; il l’accompagne à sa gauche dans le chœur et la nef, en soulevant le bord gauche de la chape, et dit avec lui le psaume *Miserere*.', position: 'bas-evangile', niveau: 'usage' },
-                { si: { roleAbsent: 'thuriferaire' }, signal: 'Revenus au bas des marches.', action: 'Il fait la génuflexion *in plano* avec le célébrant, prend le livre (ou le carton) des versets et le présente au célébrant pour les versets et l’oraison.', position: 'bas-evangile', niveau: 'usage', note: 'Carton tenu par le second acolyte.' },
+                { si: { roleAbsent: 'thuriferaire' }, signal: 'Le chœur chante le *Gloria Patri*.', action: 'Il se retourne vers l’autel avec le célébrant et s’incline.', position: 'nef-gauche-celebrant', niveau: 'usage', moment: 'gloria-patri' },
+                { si: { roleAbsent: 'thuriferaire' }, signal: 'Revenus au bas des marches.', action: 'Il fait la génuflexion *in plano* avec le célébrant, prend le livre (ou le carton) des versets et le présente au célébrant pour les versets et l’oraison.', position: 'bas-evangile', niveau: 'usage', note: 'Carton tenu par le second acolyte.', moment: 'retour' },
                 { si: { rolePresent: 'thuriferaire' }, signal: 'Le célébrant s’agenouille pour l’aspersion.', action: 'Il attend à genoux à sa place, près de la banquette, et se signe quand l’eau bénite l’atteint.', position: 'banquette-acolyte-2', niveau: 'usage', note: 'Les acolytes attendent à leur place.' },
                 { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant revient au bas des marches pour les prières.', action: 'Il prend sa place pour les prières au bas de l’autel, à genoux à gauche du célébrant.', position: 'banquette-acolyte-2', niveau: 'usage' },
                 { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant revient au bas des marches pour les prières.', action: 'Il prend sa place pour les prières au bas de l’autel, à genoux près de la banquette.', position: 'banquette-acolyte-2', niveau: 'usage' }
@@ -1086,13 +1119,14 @@ PARTIES_FACULTATIVES.aspersion = {
         'ceremoniaire': {
           deroule: {
             'aspersion': {
-              posture: 'À genoux sur la marche inférieure, à gauche du célébrant ; puis debout à sa gauche, tenant le bord gauche de la chape.',
+              posture: 'À genoux sur la marche inférieure, à gauche du célébrant ; puis debout à sa gauche, tenant le bord gauche de la chape ; au retour, à sa droite.',
               position: 'bas-evangile',
               actions: [
                 { si: { eveque: false }, signal: 'Le célébrant asperge les servants.', action: 'Il se signe en recevant l’eau bénite, puis se lève.', position: 'bas-evangile', niveau: 'rubrique' },
                 { si: { eveque: true }, signal: 'Le célébrant se lève pour aller présenter l’aspersoir à l’évêque.', action: 'Il se lève et l’accompagne devant l’évêque, à son siège, à sa gauche ; quand l’évêque les asperge, il se signe ; puis il suit le célébrant vers le chœur et les fidèles.', position: 'siege-eveque', niveau: 'usage' },
-                { signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Il l’accompagne à sa gauche en soulevant le bord gauche de la chape, le thuriféraire étant à sa droite avec le bénitier, et dit avec lui, à voix basse et en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', niveau: 'usage' },
-                { signal: 'Revenus au bas des marches.', action: 'Il fait la génuflexion *in plano* avec le célébrant, prend le livre (ou le carton) et le présente ouvert au célébrant pour les versets et l’oraison.', position: 'bas-evangile', niveau: 'usage' },
+                { signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Il l’accompagne à sa gauche en soulevant le bord gauche de la chape, le thuriféraire étant à sa droite avec le bénitier, et dit avec lui, à voix basse et en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef-gauche-celebrant', niveau: 'usage', moment: 'nef' },
+                { signal: 'Le chœur chante le *Gloria Patri*.', action: 'Il se retourne vers l’autel avec le célébrant et s’incline.', position: 'nef-gauche-celebrant', niveau: 'usage', moment: 'gloria-patri' },
+                { signal: 'Revenus au bas des marches.', action: 'Il fait la génuflexion *in plano* avec le célébrant et passe à sa droite pendant que le thuriféraire va poser le bénitier sur la crédence ; il prend le livre (ou le carton) et le présente ouvert au célébrant pour les versets et l’oraison.', position: 'bas-epitre', niveau: 'usage', moment: 'retour' },
                 { signal: 'Le chœur a répondu *Amen* à l’oraison.', action: 'Il remet le livre à sa place, accompagne le célébrant à la banquette et l’aide à quitter la chape et à revêtir le manipule et la chasuble.', position: 'pres-banquette', niveau: 'usage' },
                 { signal: 'Le célébrant revient au bas des marches.', action: 'Il l’accompagne par le chemin le plus long et s’agenouille *in plano* à sa droite pour les prières au bas de l’autel.', position: 'bas-epitre', niveau: 'usage' }
               ]
@@ -1108,8 +1142,9 @@ PARTIES_FACULTATIVES.aspersion = {
                 { signal: 'Le célébrant s’est agenouillé.', action: 'À genoux à sa droite, le bénitier à la main, il lui présente l’aspersoir (baisers d’usage : l’aspersoir, puis la main).', position: 'bas-epitre', niveau: 'usage', note: 'Le thuriféraire, qui a porté le bénitier dans la procession, le tient pour l’aspersion.' },
                 { si: { eveque: false }, signal: 'Le célébrant se lève et asperge les servants.', action: 'Il se signe, puis se lève.', position: 'bas-epitre', niveau: 'rubrique' },
                 { si: { eveque: true }, signal: 'Le célébrant se lève pour aller présenter l’aspersoir à l’évêque.', action: 'Il se lève et l’accompagne devant l’évêque, à son siège, à sa droite, avec le bénitier ; quand l’évêque les asperge, il se signe ; puis il suit le célébrant vers le chœur et les fidèles.', position: 'siege-eveque', niveau: 'usage' },
-                { signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Il l’accompagne à sa droite, le bénitier dans la main droite, en soulevant de la main gauche le bord droit de la chape, et dit avec lui, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef', niveau: 'usage' },
-                { signal: 'Revenus au bas des marches.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la génuflexion *in plano* avec le célébrant, pose le bénitier sur la crédence et s’agenouille près d’elle ; il ira chercher l’encensoir une fois les prières au bas de l’autel terminées.', position: 'credence', niveau: 'usage' }
+                { signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Il l’accompagne à sa droite, le bénitier dans la main droite, en soulevant de la main gauche le bord droit de la chape, et dit avec lui, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef-droite-celebrant', niveau: 'usage', moment: 'nef' },
+                { signal: 'Le chœur chante le *Gloria Patri*.', action: 'Il se retourne vers l’autel avec le célébrant et s’incline.', position: 'nef-droite-celebrant', niveau: 'usage', moment: 'gloria-patri' },
+                { signal: 'Revenus au bas des marches.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la génuflexion *in plano* avec le célébrant, pose le bénitier sur la crédence et s’agenouille près d’elle ; il ira chercher l’encensoir une fois les prières au bas de l’autel terminées.', position: 'credence', niveau: 'usage', moment: 'retour' }
               ]
             }
           }
@@ -2892,7 +2927,8 @@ DONNEES_TYPES.chantee = {
             { si: { sans: ['aspersion'] }, signal: 'Cordon noué.', action: 'Il baise la croix du [[manipule]] et le place sur l’avant-bras gauche.', position: 'sacristie', texte: 'Merear, Domine, portare manipulum…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique' },
             { si: { sans: ['aspersion'] }, signal: 'Manipule placé.', action: 'Il baise la croix de l’[[etole|étole]], la pose sur le cou, la croise sur la poitrine et en fixe les extrémités avec le cordon.', position: 'sacristie', texte: 'Redde mihi, Domine, stolam immortalitatis…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique' },
             { si: { sans: ['aspersion'] }, signal: 'Étole croisée.', action: 'Il revêt la [[chasuble]].', position: 'sacristie', texte: 'Domine, qui dixisti: Jugum meum suave est…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique' },
-            { si: { avec: ['aspersion'] }, signal: 'Cordon noué.', action: 'Sans prendre le manipule, il baise la croix de l’étole, la pose sur le cou et la croise sur la poitrine ; puis il revêt la [[chape]] de la couleur du jour, agrafée sur la poitrine.', position: 'sacristie', texte: 'Redde mihi, Domine, stolam immortalitatis…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique', note: 'Jamais de manipule avec la chape. Sans chape, il reste en aube et étole. La chasuble et le manipule sont préparés à la banquette.' },
+            { si: { avec: ['aspersion'], rolePresent: 'ceremoniaire' }, signal: 'Cordon noué.', action: 'Sans prendre le manipule, il baise la croix de l’étole, la pose sur le cou et la croise sur la poitrine ; puis il revêt la [[chape]] de la couleur du jour, que le cérémoniaire agrafe sur la poitrine.', position: 'sacristie', texte: 'Redde mihi, Domine, stolam immortalitatis…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique', note: 'Jamais de manipule avec la chape. Sans chape, il reste en aube et étole. La chasuble et le manipule sont préparés à la banquette.' },
+            { si: { avec: ['aspersion'], roleAbsent: 'ceremoniaire' }, signal: 'Cordon noué.', action: 'Sans prendre le manipule, il baise la croix de l’étole, la pose sur le cou et la croise sur la poitrine ; puis il revêt la [[chape]] de la couleur du jour, agrafée sur la poitrine.', position: 'sacristie', texte: 'Redde mihi, Domine, stolam immortalitatis…', voix: 'basse', livre: 'Missel, prières de la préparation à la messe', niveau: 'rubrique', note: 'Jamais de manipule avec la chape. Sans chape, il reste en aube et étole. La chasuble et le manipule sont préparés à la banquette.' },
             { signal: 'Il est habillé.', action: 'Il se couvre de la [[barrette]] et attend, mains jointes, le signal du départ.', position: 'sacristie', niveau: 'usage' },
             { si: { eveque: true, sans: ['aspersion'], rolePresent: 'thuriferaire' }, signal: 'Le thuriféraire lui présente l’encensoir avant le départ.', action: 'Il met l’encens et le bénit, comme à l’autel.', position: 'sacristie', texte: 'Ab illo benedicaris, in cujus honore cremaberis. Amen.', voix: 'basse', livre: 'Missel, Ritus servandus (encensement)', niveau: 'usage', note: 'Encensoir porté allumé, l’encens imposé par le célébrant ; l’évêque en mozette ne bénit pas l’encens.' },
             { si: { rolePresent: 'ceremoniaire' }, signal: 'Le cérémoniaire donne le signal.', action: 'Il fait avec les servants une [[inclination-tete|inclination de tête]] à la croix de la sacristie, puis suit les servants.', position: 'sacristie', niveau: 'rubrique' },
@@ -3497,7 +3533,7 @@ DONNEES_TYPES.chantee = {
         },
         'prieres-bas': {
           posture: [{ si: { roleAbsent: 'ceremoniaire' }, texte: 'À genoux *in plano* à droite du célébrant.' }, { si: { rolePresent: 'ceremoniaire' }, texte: 'À genoux à sa place, près de la banquette.' }],
-          position: 'bas-epitre',
+          position: [{ si: { roleAbsent: 'ceremoniaire' }, texte: 'bas-epitre' }, { si: { rolePresent: 'ceremoniaire' }, texte: 'banquette-acolyte-1' }],
           actions: [
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe avec lui et répond avec le second acolyte à l’antienne, au psaume et aux versets ; il dit le Confiteor profondément incliné, en se frappant trois fois la poitrine.', position: 'bas-epitre', niveau: 'rubrique' },
             { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'À genoux à sa place, il se signe avec lui et répond avec les autres servants ; il dit le Confiteor profondément incliné, en se frappant trois fois la poitrine.', position: 'banquette-acolyte-1', niveau: 'rubrique' },
@@ -3756,7 +3792,7 @@ DONNEES_TYPES.chantee = {
         },
         'prieres-bas': {
           posture: [{ si: { roleAbsent: 'ceremoniaire' }, texte: 'À genoux *in plano* à gauche du célébrant.' }, { si: { rolePresent: 'ceremoniaire' }, texte: 'À genoux à sa place, près de la banquette.' }],
-          position: 'bas-evangile',
+          position: [{ si: { roleAbsent: 'ceremoniaire' }, texte: 'bas-evangile' }, { si: { rolePresent: 'ceremoniaire' }, texte: 'banquette-acolyte-2' }],
           actions: [
             { si: { roleAbsent: 'ceremoniaire' }, signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe avec lui et répond avec le premier acolyte ; il dit le Confiteor profondément incliné.', position: 'bas-evangile', niveau: 'rubrique' },
             { si: { rolePresent: 'ceremoniaire' }, signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'À genoux à sa place, il se signe avec lui et répond avec les autres servants ; il dit le Confiteor profondément incliné.', position: 'banquette-acolyte-2', niveau: 'rubrique' },
@@ -10847,6 +10883,14 @@ var PlanChoeur = (function () {
        si une action précise est sélectionnée, on prend sa position. */
     marqueurs: function (etat, partieId, roleChoisi, indexAction) {
       var liste = [];
+      // Action choisie : les autres rôles sont placés à l'action qui lui correspond
+      // (même « moment », à défaut même signal), sinon à la place de la partie.
+      var choisie = null;
+      if (indexAction != null) {
+        Moteur.fiche(etat, roleChoisi).parties.forEach(function (p) {
+          if (p.id === partieId && p.actions[indexAction]) choisie = p.actions[indexAction];
+        });
+      }
       Moteur.rolesPresents(etat).forEach(function (r) {
         var f = Moteur.fiche(etat, r);
         var partie = null;
@@ -10855,6 +10899,10 @@ var PlanChoeur = (function () {
         var position = partie.position;
         if (r === roleChoisi && indexAction != null && partie.actions[indexAction]) {
           position = partie.actions[indexAction].position || position;
+        } else if (choisie) {
+          var pareille = partie.actions.filter(function (a) { return choisie.moment && a.moment === choisie.moment; })[0] ||
+            partie.actions.filter(function (a) { return a.signal === choisie.signal; })[0];
+          if (pareille && pareille.position) position = pareille.position;
         }
         if (!position || !DONNEES_COMMUN.positions[position]) return;
         var info = DONNEES_COMMUN.roles[r];
@@ -10940,6 +10988,11 @@ var PlanChoeur = (function () {
       return h;
     },
 
+    /* Fine ligne en bas d'une partie : un clic la referme. */
+    fermeturePartie: function (titre) {
+      return '<button type="button" class="fermer-partie" title="Refermer" aria-label="Refermer « ' + echapper(titre) + ' »"></button>';
+    },
+
     /* Une partie du déroulé (section dépliable). */
     partie: function (p) {
       var h = '<details class="partie" id="partie-' + echapper(p.id) + '" data-partie="' + echapper(p.id) + '">';
@@ -10959,7 +11012,7 @@ var PlanChoeur = (function () {
           h += '<p class="aucune-action">Rien d’autre à faire : garder la posture indiquée et suivre la cérémonie.</p>';
         }
       }
-      h += '<div class="emplacement-plan"></div></div></details>';
+      h += '<div class="emplacement-plan"></div>' + Rendu.fermeturePartie(p.titre) + '</div></details>';
       return h;
     },
 
@@ -11128,7 +11181,7 @@ var PlanChoeur = (function () {
             '<h4><span class="abrev">' + echapper(DONNEES_COMMUN.roles[r].abrev) + '</span> ' + echapper(nomRole(r)) + '</h4>' +
             Rendu.cellule(p.cellules[r]) + '</section>';
         });
-        h += '<div class="emplacement-plan"></div></div></details>';
+        h += '<div class="emplacement-plan"></div>' + Rendu.fermeturePartie(p.titre) + '</div></details>';
       });
       h += '</div></article>';
       return h;
@@ -11431,11 +11484,6 @@ var PlanChoeur = (function () {
       Interface.$('fenetre').hidden = true;
     },
 
-    imprimer: function () {
-      Array.prototype.forEach.call(document.querySelectorAll('#contenu details'), function (d) { d.open = true; });
-      window.print();
-    },
-
     brancherEvenements: function () {
       ['choix-type', 'choix-eveque', 'choix-servants', 'choix-role'].forEach(function (id) {
         Interface.$(id).addEventListener('change', Interface.surChangement);
@@ -11449,7 +11497,6 @@ var PlanChoeur = (function () {
       Interface.$('bouton-parametres').addEventListener('click', function () {
         Interface.panneauReplie(!Interface.$('parametres').classList.contains('replie'));
       });
-      Interface.$('bouton-imprimer').addEventListener('click', Interface.imprimer);
       Interface.$('bouton-glossaire').addEventListener('click', function () {
         Interface.ouvrirFenetre(Rendu.glossaire());
       });
@@ -11480,6 +11527,14 @@ var PlanChoeur = (function () {
       });
       contenu.addEventListener('click', function (ev) {
         if (ev.target.closest('a.terme')) return;
+        // Ligne de fermeture : referme la partie et ramène son titre à l'écran
+        var fermer = ev.target.closest('.fermer-partie');
+        if (fermer) {
+          var d = fermer.closest('details.partie');
+          d.open = false;
+          if (d.getBoundingClientRect().top < 0) d.scrollIntoView({ block: 'start' });
+          return;
+        }
         var el = ev.target.closest('.action, .cellule');
         if (el) Interface.montrerEtape(el, true);
       });

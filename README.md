@@ -40,7 +40,8 @@ Champs facultatifs :
 - `voix`, `texte` et `livre` : pour le clergé ;
 - `ref` : obligatoire si le niveau est `'verifier'` ; c’est le numéro du point dans `A_VERIFIER.md` ;
 - `note` : une précision courte, écrite directement (pas de renvoi à une source, à un point Vnn ni à un choix) ;
-- `si` : une condition, par exemple `{ eveque: true }`, `{ avec: ['aspersion'] }` ou `{ roleAbsent: 'naviculaire' }`.
+- `si` : une condition, par exemple `{ eveque: true }`, `{ avec: ['aspersion'] }` ou `{ roleAbsent: 'naviculaire' }` ;
+- `moment` (facultatif) : un mot commun aux actions de plusieurs rôles qui se font au même instant (par exemple `'gloria-patri'`) ; quand on choisit l'une d'elles, le plan place les autres rôles à la position de leur action correspondante. Sans `moment`, le plan les aligne sur les actions qui ont le même signal.
 
 Une action ne contient jamais de tournure conditionnelle (« en présence de l’évêque », « avec l’aspersion », « sans cérémoniaire », « à 4 servants ») : on écrit une action par cas, chacune avec sa condition `si` (`rolePresent`, `roleAbsent`, `unDesRoles`, `aucunDesRoles` pour les rôles). Pour une posture ou un champ d’en-tête (vêtements, objets, résumé) qui change selon le cas, on donne une liste de variantes ; la première dont la condition est remplie s’affiche :
 

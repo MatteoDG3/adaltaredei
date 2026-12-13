@@ -359,6 +359,14 @@
        si une action précise est sélectionnée, on prend sa position. */
     marqueurs: function (etat, partieId, roleChoisi, indexAction) {
       var liste = [];
+      // Action choisie : les autres rôles sont placés à l'action qui lui correspond
+      // (même « moment », à défaut même signal), sinon à la place de la partie.
+      var choisie = null;
+      if (indexAction != null) {
+        Moteur.fiche(etat, roleChoisi).parties.forEach(function (p) {
+          if (p.id === partieId && p.actions[indexAction]) choisie = p.actions[indexAction];
+        });
+      }
       Moteur.rolesPresents(etat).forEach(function (r) {
         var f = Moteur.fiche(etat, r);
         var partie = null;
@@ -367,6 +375,10 @@
         var position = partie.position;
         if (r === roleChoisi && indexAction != null && partie.actions[indexAction]) {
           position = partie.actions[indexAction].position || position;
+        } else if (choisie) {
+          var pareille = partie.actions.filter(function (a) { return choisie.moment && a.moment === choisie.moment; })[0] ||
+            partie.actions.filter(function (a) { return a.signal === choisie.signal; })[0];
+          if (pareille && pareille.position) position = pareille.position;
         }
         if (!position || !DONNEES_COMMUN.positions[position]) return;
         var info = DONNEES_COMMUN.roles[r];
@@ -452,6 +464,11 @@
       return h;
     },
 
+    /* Fine ligne en bas d'une partie : un clic la referme. */
+    fermeturePartie: function (titre) {
+      return '<button type="button" class="fermer-partie" title="Refermer" aria-label="Refermer « ' + echapper(titre) + ' »"></button>';
+    },
+
     /* Une partie du déroulé (section dépliable). */
     partie: function (p) {
       var h = '<details class="partie" id="partie-' + echapper(p.id) + '" data-partie="' + echapper(p.id) + '">';
@@ -471,7 +488,7 @@
           h += '<p class="aucune-action">Rien d’autre à faire : garder la posture indiquée et suivre la cérémonie.</p>';
         }
       }
-      h += '<div class="emplacement-plan"></div></div></details>';
+      h += '<div class="emplacement-plan"></div>' + Rendu.fermeturePartie(p.titre) + '</div></details>';
       return h;
     },
 
@@ -640,7 +657,7 @@
             '<h4><span class="abrev">' + echapper(DONNEES_COMMUN.roles[r].abrev) + '</span> ' + echapper(nomRole(r)) + '</h4>' +
             Rendu.cellule(p.cellules[r]) + '</section>';
         });
-        h += '<div class="emplacement-plan"></div></div></details>';
+        h += '<div class="emplacement-plan"></div>' + Rendu.fermeturePartie(p.titre) + '</div></details>';
       });
       h += '</div></article>';
       return h;
@@ -943,11 +960,6 @@
       Interface.$('fenetre').hidden = true;
     },
 
-    imprimer: function () {
-      Array.prototype.forEach.call(document.querySelectorAll('#contenu details'), function (d) { d.open = true; });
-      window.print();
-    },
-
     brancherEvenements: function () {
       ['choix-type', 'choix-eveque', 'choix-servants', 'choix-role'].forEach(function (id) {
         Interface.$(id).addEventListener('change', Interface.surChangement);
@@ -961,7 +973,6 @@
       Interface.$('bouton-parametres').addEventListener('click', function () {
         Interface.panneauReplie(!Interface.$('parametres').classList.contains('replie'));
       });
-      Interface.$('bouton-imprimer').addEventListener('click', Interface.imprimer);
       Interface.$('bouton-glossaire').addEventListener('click', function () {
         Interface.ouvrirFenetre(Rendu.glossaire());
       });
@@ -992,6 +1003,14 @@
       });
       contenu.addEventListener('click', function (ev) {
         if (ev.target.closest('a.terme')) return;
+        // Ligne de fermeture : referme la partie et ramène son titre à l'écran
+        var fermer = ev.target.closest('.fermer-partie');
+        if (fermer) {
+          var d = fermer.closest('details.partie');
+          d.open = false;
+          if (d.getBoundingClientRect().top < 0) d.scrollIntoView({ block: 'start' });
+          return;
+        }
         var el = ev.target.closest('.action, .cellule');
         if (el) Interface.montrerEtape(el, true);
       });

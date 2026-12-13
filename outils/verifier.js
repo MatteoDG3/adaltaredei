@@ -129,7 +129,7 @@ function verifierAction(a, ou) {
     });
   }
   Object.keys(a).forEach(function (k) {
-    if (['signal', 'action', 'position', 'voix', 'texte', 'livre', 'niveau', 'ref', 'note', 'si'].indexOf(k) === -1) {
+    if (['signal', 'action', 'position', 'voix', 'texte', 'livre', 'niveau', 'ref', 'note', 'si', 'moment'].indexOf(k) === -1) {
       erreur(ou + ' : champ inconnu « ' + k + ' »');
     }
   });
@@ -146,7 +146,8 @@ function verifierDeroule(deroule, ou) {
     });
     if (!bloc.posture) erreur(lieu + ' : posture manquante');
     if (bloc.position) {
-      if (typeof bloc.position === 'object') { verifierPosition(bloc.position.sansEveque, lieu); verifierPosition(bloc.position.avecEveque, lieu); }
+      if (Moteur.estVariantes(bloc.position)) bloc.position.forEach(function (v) { verifierPosition(v.texte, lieu); });
+      else if (typeof bloc.position === 'object') { verifierPosition(bloc.position.sansEveque, lieu); verifierPosition(bloc.position.avecEveque, lieu); }
       else verifierPosition(bloc.position, lieu);
     }
     if (!Array.isArray(bloc.actions)) erreur(lieu + ' : « actions » doit être une liste (éventuellement vide)');
