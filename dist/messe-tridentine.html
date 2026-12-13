@@ -11024,9 +11024,25 @@ var PlanChoeur = (function () {
 
     construireTypes: function () {
       var select = Interface.$('choix-type');
-      select.innerHTML = Moteur.listeTypes().map(function (t) {
+      // Types proposés dans le menu déroulant « Type de messe ».
+      // La messe pontificale est désactivée : ses données restent dans
+      // js/donnees/pontificale.js et sont toujours contrôlées par outils/verifier.js.
+      // Pour la remettre dans le menu, supprimer les deux marques de commentaire
+      // « /* » et « */ » de la ligne 'pontificale' ci-dessous.
+      var typesAuMenu = [
+        'basse',
+        'chantee',
+        'solennelle'
+        /* , 'pontificale' */
+      ];
+      var types = Moteur.listeTypes().filter(function (t) { return typesAuMenu.indexOf(t) !== -1; });
+      select.innerHTML = types.map(function (t) {
         return '<option value="' + t + '">' + echapper(DONNEES_TYPES[t].nom) + '</option>';
       }).join('');
+      // Dernière sélection mémorisée sur un type retiré du menu : on revient au premier type.
+      if (types.indexOf(Interface.etat.type) === -1) {
+        Interface.etat = Moteur.normaliserEtat({ type: types[0] });
+      }
       // Cases des parties facultatives (une par partie facultative connue)
       var zone = Interface.$('zone-facultatives');
       zone.innerHTML = Object.keys(PARTIES_FACULTATIVES).map(function (f) {
