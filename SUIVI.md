@@ -11,7 +11,7 @@
 - [x] Phase 6 — relecture, fichier unique, README (mode d’emploi, GitHub Pages) (13/12)
 
 ## Phase en cours
-Phase 6 livrée le 13/12 : audit automatique (vocabulaire, renvois Vnn, rôles cités, positions, postures) sans défaut ; « évangéliaire » unifié ; cérémoniaires pontificaux dans les ordres sacrés (vêtements) ; 1er cérémoniaire à genoux pendant l’aspersion à la porte ; RECAPITULATIF mis à jour ([Vnn] tranchés, messe basse à 2 servants) ; README.md créé. Reste : activer GitHub Pages (accord de l’utilisateur).
+Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvois aux sources ; plus aucune tournure conditionnelle dans les fiches (évêque, aspersion, nombre de servants, rôle présent) : une action ou une variante { si, texte } par cas, contrôlé par verifier.js.
 
 ## Décisions prises
 - Composition : tableau « nombre → rôles » (RECAPITULATIF, section 3), repris tel quel. Paires (acolytes, porte-flambeaux) : quand une paire entre, le naviculaire disparaît (repris par le thuriféraire) puis revient au cran suivant.

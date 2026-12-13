@@ -11,7 +11,7 @@ Sources : rubriques du Missel de 1962 ; Fortescue, O’Connell et Reid, *The Cer
 ## Ouvrir le site
 
 - **Sur ordinateur** : double-cliquer sur `index.html`. Aucun serveur ni connexion n’est nécessaire.
-- **Sur téléphone, en ligne** : ouvrir l’adresse GitHub Pages (voir « Mise en ligne » ci-dessous).
+- **Sur téléphone, en ligne** : ouvrir https://matteodg3.github.io/adaltaredei/
 - **Sur téléphone, hors ligne** : copier le fichier `dist/messe-tridentine.html` sur le téléphone, puis l’ouvrir avec un navigateur.
   - Sur Android, utiliser Chrome ou Firefox.
   - Sur iPhone, l’aperçu de l’app Fichiers peut ne pas exécuter le JavaScript. Dans ce cas, utilisez le lien en ligne.
@@ -42,6 +42,15 @@ Champs facultatifs :
 - `note` : une précision courte, écrite directement (pas de renvoi à une source, à un point Vnn ni à un choix) ;
 - `si` : une condition, par exemple `{ eveque: true }`, `{ avec: ['aspersion'] }` ou `{ roleAbsent: 'naviculaire' }`.
 
+Une action ne contient jamais de tournure conditionnelle (« en présence de l’évêque », « avec l’aspersion », « sans cérémoniaire », « à 4 servants ») : on écrit une action par cas, chacune avec sa condition `si` (`rolePresent`, `roleAbsent`, `unDesRoles`, `aucunDesRoles` pour les rôles). Pour une posture ou un champ d’en-tête (vêtements, objets, résumé) qui change selon le cas, on donne une liste de variantes ; la première dont la condition est remplie s’affiche :
+
+```js
+posture: [{ si: { sans: ['aspersion'] }, texte: 'Debout ; mains jointes.' },
+          { si: { avec: ['aspersion'] }, texte: 'Debout ; il tient le bénitier.' }]
+```
+
+La vérification signale toute mention de l’évêque ou de l’aspersion dans une fiche où la case n’est pas cochée, et toute tournure conditionnelle, y compris celles qui dépendent du nombre de servants.
+
 Pour corriger une action, cherchez son texte dans le fichier de la messe concernée, modifiez-le, puis lancez la vérification.
 
 Quelques fiches sont produites par une petite fonction en fin de fichier, parce que plusieurs rôles ont le même déroulé : les porte-flambeaux, les diacres assistants et les acolytes de la messe pontificale. Une correction faite dans cette fonction vaut pour tous les rôles concernés.
@@ -59,18 +68,6 @@ node outils/assembler.js
 ```
 
 Ce script produit `dist/messe-tridentine.html`, un fichier unique qui contient tout le site. Relancez-le après chaque correction.
-
-## Mise en ligne (GitHub Pages)
-
-Le dépôt contient `index.html` à la racine ; GitHub Pages le sert sans réglage particulier.
-
-1. Sur GitHub, ouvrir le dépôt, puis **Settings → Pages**.
-2. Sous **Build and deployment**, choisir **Source : Deploy from a branch**, **Branch : `main`**, dossier **`/ (root)`**, puis **Save**.
-3. Après une ou deux minutes, le site est publié à l’adresse `https://<compte>.github.io/<dépôt>/`, par exemple `https://matteodg3.github.io/adaltaredei/`.
-4. Le fichier unique est aussi en ligne, à la même adresse suivie de `dist/messe-tridentine.html` : on peut l’enregistrer depuis le téléphone pour l’emporter hors ligne.
-5. Chaque `git push` sur `main` met le site à jour, une à deux minutes plus tard. Lancez d’abord `node outils/verifier.js` et `node outils/assembler.js`.
-
-Le dépôt doit être public pour utiliser GitHub Pages avec un compte gratuit.
 
 ## Suivi du projet
 

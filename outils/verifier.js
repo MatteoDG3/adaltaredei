@@ -12,7 +12,12 @@
         chaque fiche a du contenu ou affiche « Contenu en préparation » ;
      3. le code du site : aucune adresse Internet, aucun fetch(), aucun
         import ou export de module ;
-     4. aucune citation de page, de chapitre ou de paragraphe.
+     4. aucune citation de page, de chapitre ou de paragraphe ;
+     5. chaque fiche correspond aux cases cochées : sans évêque, aucune
+        mention de l'évêque ; sans aspersion, aucune mention de l'aspersion ;
+        jamais de tournure conditionnelle (« en présence de l'évêque »,
+        « avec l'aspersion », « sans cérémoniaire », « à 4 servants »…) :
+        chaque cas a ses propres actions.
    Il termine avec le code 1 s'il y a au moins une erreur.
    ========================================================================= */
 
@@ -137,7 +142,7 @@ function verifierDeroule(deroule, ou) {
     if (!idsParties[idPartie]) erreur(lieu + ' : partie inconnue');
     // Posture et position : valeur simple ou { sansEveque, avecEveque }.
     [bloc.posture, bloc.position].forEach(function (v, i) {
-      if (v && typeof v === 'object' && !(v.sansEveque && v.avecEveque)) erreur(lieu + ' : ' + (i ? 'position' : 'posture') + ' par configuration incomplète (sansEveque et avecEveque requis)');
+      if (v && typeof v === 'object' && !Moteur.estVariantes(v) && !(v.sansEveque && v.avecEveque)) erreur(lieu + ' : ' + (i ? 'position' : 'posture') + ' par configuration incomplète (sansEveque et avecEveque requis)');
     });
     if (!bloc.posture) erreur(lieu + ' : posture manquante');
     if (bloc.position) {
@@ -309,6 +314,7 @@ Moteur.listeTypes().forEach(function (t) {
                 if (!p.enPreparation && !p.posture) erreur(lieu + ' / ' + r + ' / ' + p.id + ' : posture manquante');
               });
             }
+            controlerConditions(f, etatRole, lieu + ' / ' + r);
             Moteur.marqueurs(etatRole, f.parties[0].id, r, 0);
           });
 
@@ -325,6 +331,35 @@ Moteur.listeTypes().forEach(function (t) {
     });
   });
 });
+
+/* Textes d'une fiche qui doivent correspondre aux cases cochées. */
+function controlerConditions(f, etat, lieu) {
+  var RX_EVEQUE = /évêque|prélat|trône|cappa/i;
+  var RX_ASPERSION = /aspersion|Asperges|Vidi aquam/i;
+  var RX_CONDITIONNEL = /en présence de l’évêque|évêque étant présent|l’évêque est présent|évêque présent\b|sans l’évêque|sans évêque|en l’absence de l’évêque|si l’évêque|avec l’aspersion|avec aspersion|sans aspersion|sans l’aspersion|s’il y a (eu )?(l’)?aspersion|si aspersion/i;
+  // Tournures qui dépendent du nombre de servants ou d'un rôle présent
+  var RX_SERVANTS = /\(\d+( et \d+| ou \d+)? servants\)|\bà \d+ servants|\bsans (le |un |de )?(cérémoniaire|second cérémoniaire|thuriféraire|naviculaire|crucifère|chapelain|porte-flambeaux|servant du lavabo|acolytes?)\b|\bavec (un )?cérémoniaire\b|s’il y a (un |une |des )?(cérémoniaire|second cérémoniaire|thuriféraire|naviculaire|crucifère|chapelain|porte-flambeaux|servant du lavabo|acolytes?)\b|s’il n’y a pas de (cérémoniaire|second cérémoniaire|thuriféraire|naviculaire|crucifère|chapelain|porte-flambeaux|servant du lavabo|acolytes?)\b|à défaut d(e |u |’)(cérémoniaire|second cérémoniaire|thuriféraire|naviculaire|crucifère|chapelain|porte-flambeaux|servant du lavabo|acolytes?)|à défaut, (le|un|l’) ?(premier|second|cérémoniaire|thuriféraire|servant|acolyte)|\(ou (le|les|des|du|au) servants?\)|s’ils sont deux|\(ou du crucifère\)|porte-flambeaux, s’il y en a/i;
+  var aspersionPossible = Moteur.facultativesProposees(etat).indexOf('aspersion') !== -1;
+  var sansAspersion = aspersionPossible && etat.facultatives.indexOf('aspersion') === -1;
+  var vus = {};
+  function tester(champ, texte) {
+    if (!texte || typeof texte !== 'string' || vus[texte]) return;
+    var probleme = null;
+    if (RX_CONDITIONNEL.test(texte)) probleme = 'tournure conditionnelle';
+    else if (RX_SERVANTS.test(texte)) probleme = 'tournure qui dépend du nombre de servants';
+    else if (!etat.eveque && RX_EVEQUE.test(texte)) probleme = 'mention de l’évêque sans évêque';
+    else if (sansAspersion && RX_ASPERSION.test(texte)) probleme = 'mention de l’aspersion sans aspersion';
+    if (probleme) { vus[texte] = true; erreur(lieu + ' / ' + champ + ' : ' + probleme + ' : « ' + texte.slice(0, 90) + '… »'); }
+  }
+  Object.keys(f.entete || {}).forEach(function (k) { tester('en-tête ' + k, f.entete[k]); });
+  f.parties.forEach(function (p) {
+    tester(p.id + ' (note)', p.note);
+    tester(p.id + ' (posture)', p.posture);
+    p.actions.forEach(function (a) { ['signal', 'action', 'note', 'texte'].forEach(function (c) { tester(p.id + ' (' + c + ')', a[c]); }); });
+  });
+  (f.attention || []).forEach(function (a) { tester('attention', a.texte); });
+  (f.reponses || []).forEach(function (x) { tester('réponses', x.note); tester('réponses', x.pretre); });
+}
 
 function controlerHtml(html, lieu) {
   if (!html || html.length < 50) erreur(lieu + ' : contenu vide');

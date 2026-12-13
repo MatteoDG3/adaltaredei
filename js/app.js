@@ -114,15 +114,33 @@
       return !!valeur;
     },
 
-    /* Valeur qui peut dépendre de la configuration : soit une valeur simple,
-       soit un objet { sansEveque: …, avecEveque: … } (posture, position,
-       en-tête de fiche, liste des rôles en préparation). */
-    selonConfig: function (valeur, etat) {
+    /* Valeur qui peut dépendre de la configuration (posture, position,
+       en-tête de fiche, liste des rôles en préparation) :
+       - une valeur simple ;
+       - un objet { sansEveque: …, avecEveque: … } ;
+       - une liste de variantes [{ si: {…}, texte: … }, …] : la première
+         dont la condition est remplie est retenue (même forme de condition
+         que pour une action, par exemple { avec: ['aspersion'] }). */
+    selonConfig: function (valeur, etat, presents) {
+      if (Moteur.estVariantes(valeur)) {
+        var p = presents || Moteur.rolesPresents(etat);
+        for (var i = 0; i < valeur.length; i++) {
+          if (Moteur.conditionVraie(valeur[i].si, etat, p)) return Moteur.selonConfig(valeur[i].texte, etat, p);
+        }
+        return '';
+      }
       if (valeur && typeof valeur === 'object' && !Array.isArray(valeur) &&
           (valeur.hasOwnProperty('sansEveque') || valeur.hasOwnProperty('avecEveque'))) {
-        return valeur[Moteur.cleConfiguration(etat.type, etat.eveque)];
+        return Moteur.selonConfig(valeur[Moteur.cleConfiguration(etat.type, etat.eveque)], etat, presents);
       }
       return valeur;
+    },
+
+    /* Une valeur est-elle une liste de variantes conditionnelles ? */
+    estVariantes: function (valeur) {
+      return Array.isArray(valeur) && valeur.length > 0 && valeur.every(function (v) {
+        return v && typeof v === 'object' && v.hasOwnProperty('texte');
+      });
     },
 
     /* Rôle d'un type rédigé dont la fiche reste à écrire (phase découpée). */
@@ -266,8 +284,8 @@
         [roleId].concat(absorbes).forEach(function (r) {
           var bloc = Moteur.blocBrut(etat, r, p);
           if (!bloc) return;
-          if (!resultat.posture) resultat.posture = Moteur.selonConfig(bloc.posture, etat) || '';
-          if (!resultat.position) resultat.position = Moteur.selonConfig(bloc.position, etat) || '';
+          if (!resultat.posture) resultat.posture = Moteur.selonConfig(bloc.posture, etat, presents) || '';
+          if (!resultat.position) resultat.position = Moteur.selonConfig(bloc.position, etat, presents) || '';
           (bloc.actions || []).forEach(function (a) {
             if (!Moteur.conditionVraie(a.si, etat, presents)) return;
             var copie = {};
@@ -307,7 +325,7 @@
       // En-tête : chaque champ peut dépendre de la configuration.
       var entete = {};
       ['resume', 'vetements', 'objets', 'placeDebut'].forEach(function (k) {
-        entete[k] = donnees ? (Moteur.selonConfig(donnees[k], etat) || '') : '';
+        entete[k] = donnees ? (Moteur.selonConfig(donnees[k], etat, presents) || '') : '';
       });
 
       return {

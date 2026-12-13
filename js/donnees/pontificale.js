@@ -297,7 +297,8 @@ DONNEES_TYPES.pontificale = {
       placeDebut: 'Porte de l’église, en habit de chœur, pour recevoir l’évêque ; puis au trône, sur un tabouret à la droite de l’évêque.',
       attention: [
         'Il baise l’objet puis la main de l’évêque en le présentant (aspersoir, cuiller), la main puis l’objet en le reprenant.',
-        'Il présente la serviette aux quatre lavements des mains ; le servant du lavabo (à défaut, le premier acolyte) verse l’eau.',
+        { si: { rolePresent: 'lavabo' }, texte: 'Il présente la serviette aux quatre lavements des mains ; le servant du lavabo verse l’eau.' },
+        { si: { roleAbsent: 'lavabo' }, texte: 'Il présente la serviette aux quatre lavements des mains ; le premier acolyte verse l’eau.' },
         'De l’offertoire à l’*Agnus Dei*, il se tient au missel, à la gauche de l’évêque, lui indique le texte et tourne les pages ; pendant l’encensement, il ôte le missel avec le porte-bougeoir.',
         'Aux prières au bas de l’autel, il passe derrière l’évêque pour se placer à sa gauche, le diacre étant à sa droite.',
         'Il s’assied et se couvre quand l’évêque est assis et couvert ; il se lève et se découvre avec lui.',
@@ -1017,7 +1018,7 @@ DONNEES_TYPES.pontificale = {
           posture: 'Debout derrière les diacres assistants, côté Épître ; à genoux après le Sanctus.',
           position: 'mitre-autel',
           actions: [
-            { signal: 'Le premier cérémoniaire ôte la calotte à l’évêque, juste avant la préface.', action: 'Il reçoit la calotte et la garde (à défaut, le cérémoniaire la pose sur la crédence).', position: 'mitre-autel', niveau: 'rubrique' }
+            { signal: 'Le premier cérémoniaire ôte la calotte à l’évêque, juste avant la préface.', action: 'Il reçoit la calotte et la garde.', position: 'mitre-autel', niveau: 'rubrique' }
           ]
         },
         'canon-avant': { posture: 'À genoux derrière les diacres assistants, côté Épître.', position: 'mitre-autel', actions: [] },
@@ -1583,7 +1584,7 @@ DONNEES_TYPES.pontificale = {
         'Quatre lavements, et aucun après la messe.',
         'Il s’agenouille pour verser l’eau : au trône, devant l’évêque ; à l’autel, au bord du marchepied, au coin de l’Épître.',
         'Le prêtre assistant présente la serviette ; au premier lavement, au trône, il étend aussi une serviette sur les genoux de l’évêque, puis va prendre la chape.',
-        'Sans servant du lavabo (13 et 14 servants), le premier acolyte tient l’aiguière et le bassin, et le second apporte la serviette.',
+        { si: { roleAbsent: 'lavabo' }, texte: 'Le premier acolyte tient l’aiguière et le bassin, et le second apporte la serviette.' },
         'Il fait la génuflexion à l’évêque avant et après son service.'
       ],
       deroule: {
@@ -1860,7 +1861,8 @@ DONNEES_TYPES.pontificale = {
       'Il fait la génuflexion simple à l’évêque chaque fois qu’il passe devant lui.',
       'Il règle les mouvements de la mitre, de la crosse et du grémial : chaque fois que l’évêque s’assied ou se lève, il avertit les diacres assistants et les porteurs d’insignes d’un signe discret.',
       'Il marque à l’avance le canon pontifical et le missel de l’évêque, et vérifie que les ornements de l’évêque sont posés sur l’autel dans l’ordre où on les met.',
-      'Le second cérémoniaire dirige les ministres à l’autel ; à 13 servants, le premier cérémoniaire fait aussi ses fonctions (voir « Fonctions cumulées »).',
+      { si: { rolePresent: 'ceremoniaire-2' }, texte: 'Le second cérémoniaire dirige les ministres à l’autel.' },
+      { si: { roleAbsent: 'ceremoniaire-2' }, texte: 'Il dirige aussi les ministres à l’autel, à la place du second cérémoniaire (voir « Fonctions cumulées »).' },
       'Après la messe, il veille à ce que le serviteur de l’évêque rende la cappa et à ce que la procession de sortie se forme dans l’ordre de l’entrée, la croix en tête.'
     ],
     deroule: {
@@ -1876,7 +1878,8 @@ DONNEES_TYPES.pontificale = {
       ] },
       'habillement-trone': { posture: 'Debout près du trône.', position: 'ceremoniaire-trone', actions: [
         { signal: 'L’évêque s’est assis au trône.', action: 'Il fait venir le porte-livre et le porte-bougeoir pour les prières de la préparation ; il fait signe au sous-diacre et au second cérémoniaire de mettre les bas et les sandales.', position: 'ceremoniaire-trone', niveau: 'usage' },
-        { signal: 'Bas et sandales mis.', action: 'Il fait signe à l’évêque de se lever : le serviteur de l’évêque lui ôte la cappa ; il envoie les diacres assistants prendre la dalmatique, puis fait venir le servant du lavabo (à défaut, le premier acolyte) quand ils sont revenus.', position: 'ceremoniaire-trone', niveau: 'rubrique' },
+        { si: { rolePresent: 'lavabo' }, signal: 'Bas et sandales mis.', action: 'Il fait signe à l’évêque de se lever : le serviteur de l’évêque lui ôte la cappa ; il envoie les diacres assistants prendre la dalmatique, puis fait venir le servant du lavabo quand ils sont revenus.', position: 'ceremoniaire-trone', niveau: 'rubrique' },
+        { si: { roleAbsent: 'lavabo' }, signal: 'Bas et sandales mis.', action: 'Il fait signe à l’évêque de se lever : le serviteur de l’évêque lui ôte la cappa ; il envoie les diacres assistants prendre la dalmatique, puis fait venir le premier acolyte quand ils sont revenus.', position: 'ceremoniaire-trone', niveau: 'rubrique' },
         { signal: 'Mains lavées.', action: 'Il veille à ce que les servants apportent au trône, un à un et dans l’ordre où on les met, les ornements que le second cérémoniaire leur remet à l’autel, et à ce que le porte-livre présente le canon pontifical pour les prières des ornements.', position: 'ceremoniaire-trone', niveau: 'rubrique' },
         { signal: 'L’évêque a reçu la mitre précieuse.', action: 'Il fait signe au diacre et au sous-diacre d’aller prendre leur manipule, puis, quand ils sont revenus, à l’évêque de descendre au bas de l’autel ; le porte-crosse présente la crosse.', position: 'ceremoniaire-trone', niveau: 'rubrique' }
       ] },
@@ -2042,7 +2045,7 @@ DONNEES_TYPES.pontificale = {
   roles['thuriferaire'] = {
     resume: 'Le thuriféraire porte l’[[encensoir]] : à l’autel après les prières au bas de l’autel, au trône pour la bénédiction de l’encens avant l’évangile, à l’offertoire et à l’élévation. Après l’offertoire, il encense le diacre, puis les autres servants et le peuple.',
     vetements: 'Soutane et [[surplis]].',
-    objets: 'L’[[encensoir]] ; la [[navette]] s’il n’y a pas de naviculaire.',
+    objets: [{ si: { unDesRoles: ['naviculaire'] }, texte: 'L’[[encensoir]].' }, { si: { aucunDesRoles: ['naviculaire'] }, texte: 'L’[[encensoir]] et la [[navette]].' }],
     placeDebut: 'Sacristie, où il prépare les charbons ; puis en tête de la procession qui va recevoir l’évêque à la porte.',
     attention: [
       'Devant l’évêque assis au trône, il s’agenouille pour la bénédiction de l’encens, l’encensoir ouvert à hauteur convenable.',
@@ -2063,7 +2066,8 @@ DONNEES_TYPES.pontificale = {
         { signal: 'L’évêque dit *Indulgentiam*.', action: 'Il va à la sacristie prendre l’encensoir (génuflexion au milieu en passant, s’il passe devant l’autel) et revient près de la crédence, le naviculaire à sa gauche.', position: 'credence', niveau: 'usage' }
       ] },
       'introit-kyrie': { posture: 'Debout ; à la droite du diacre pour l’encens, puis près de la crédence.', position: 'marchepied-droite', actions: [
-        { signal: 'L’évêque a baisé l’évangéliaire.', action: 'Il monte à la droite du diacre, lui remet la navette (sans naviculaire) et présente l’encensoir ouvert ; après l’imposition, il ferme l’encensoir et le remet au diacre.', position: 'marchepied-droite', niveau: 'rubrique' },
+        { si: { unDesRoles: ['naviculaire'] }, signal: 'L’évêque a baisé l’évangéliaire.', action: 'Il monte à la droite du diacre et présente l’encensoir ouvert ; après l’imposition, il ferme l’encensoir et le remet au diacre.', position: 'marchepied-droite', niveau: 'rubrique' },
+        { si: { aucunDesRoles: ['naviculaire'] }, signal: 'L’évêque a baisé l’évangéliaire.', action: 'Il monte à la droite du diacre, lui remet la navette et présente l’encensoir ouvert ; après l’imposition, il ferme l’encensoir et le remet au diacre.', position: 'marchepied-droite', niveau: 'rubrique' },
         { signal: 'Le diacre a encensé l’évêque au coin de l’Épître.', action: 'Il reçoit l’encensoir, le reporte à la sacristie et revient près de la crédence.', position: 'credence', niveau: 'usage' }
       ] },
       'gloria': { posture: 'Debout près de la crédence ; assis au banc des servants pendant que le clergé est assis.', position: 'credence', actions: [] },
@@ -2082,7 +2086,8 @@ DONNEES_TYPES.pontificale = {
         { signal: 'Le chœur chante les derniers articles du Credo.', action: 'Il va préparer l’encensoir à la sacristie et revient près de la crédence.', position: 'credence', niveau: 'usage' }
       ] },
       'offertoire': { posture: 'Debout.', position: 'marchepied-droite', actions: [
-        { signal: 'Le calice est offert et couvert.', action: 'Il monte à la droite du diacre, remet la navette (sans naviculaire) et présente l’encensoir ouvert pour l’imposition de l’encens par l’évêque.', position: 'marchepied-droite', niveau: 'rubrique' },
+        { si: { unDesRoles: ['naviculaire'] }, signal: 'Le calice est offert et couvert.', action: 'Il monte à la droite du diacre et présente l’encensoir ouvert pour l’imposition de l’encens par l’évêque.', position: 'marchepied-droite', niveau: 'rubrique' },
+        { si: { aucunDesRoles: ['naviculaire'] }, signal: 'Le calice est offert et couvert.', action: 'Il monte à la droite du diacre, remet la navette et présente l’encensoir ouvert pour l’imposition de l’encens par l’évêque.', position: 'marchepied-droite', niveau: 'rubrique' },
         { signal: 'Le diacre a encensé l’évêque, le prêtre assistant, les diacres assistants, les prélats et chanoines s’il y en a, et le sous-diacre.', action: 'Il reçoit l’encensoir ; le diacre s’étant placé derrière l’évêque, il l’encense de deux coups doubles, en le saluant avant et après.', position: 'bas-milieu', niveau: 'rubrique' },
         { signal: 'Diacre encensé.', action: 'Il encense ensuite le reste du clergé, s’il y en a, puis les cérémoniaires, les porteurs d’insignes, le caudataire et les acolytes, chacun d’un coup simple, puis le peuple, du milieu, de trois coups simples ; il reporte l’encensoir à la sacristie.', position: 'bas-milieu', niveau: 'rubrique' }
       ] },
@@ -2189,7 +2194,7 @@ DONNEES_TYPES.pontificale = {
         { signal: 'Le clergé part recevoir l’évêque.', action: 'Il marche, derrière le thuriféraire, ' + cote + ' du sous-diacre porte-croix jusqu’à la porte de l’église.', position: 'nef', niveau: 'rubrique' },
         { signal: 'L’évêque a reçu l’eau bénite.', action: 'Il revient, derrière le thuriféraire, ' + cote + ' de la croix ; arrivé au chœur, il pose son chandelier sur la crédence et s’agenouille pendant la prière de l’évêque.', position: 'credence', niveau: 'rubrique', note: 'La croix va dans son support, du côté de l’Évangile.' }
       ] },
-      'habillement-trone': { posture: p ? 'Debout près de la crédence ; à genoux devant l’évêque s’il tient le bassin (sans servant du lavabo).' : 'Debout près de la crédence ; près du trône s’il apporte la serviette.', position: 'credence', actions: [
+      'habillement-trone': { posture: p ? [{ si: { rolePresent: 'lavabo' }, texte: 'Debout près de la crédence.' }, { si: { roleAbsent: 'lavabo' }, texte: 'Debout près de la crédence ; à genoux devant l’évêque quand il tient le bassin.' }] : [{ si: { rolePresent: 'lavabo' }, texte: 'Debout près de la crédence.' }, { si: { roleAbsent: 'lavabo' }, texte: 'Debout près de la crédence ; près du trône quand il apporte la serviette.' }], position: 'credence', actions: [
       ] },
       'prieres-bas': { posture: 'À genoux près de la crédence ; il se signe avec l’évêque et s’incline pendant les Confiteor.', position: 'credence', actions: [] },
       'introit-kyrie': { posture: 'Debout près de la crédence ; assis au banc des servants pendant que le clergé est assis.', position: 'credence', actions: [] },
@@ -2255,10 +2260,10 @@ DONNEES_TYPES.pontificale = {
     }
     return {
       resume: p
-        ? 'Le premier acolyte porte son chandelier à droite de la croix à la réception et à la sortie de l’évêque, et à l’évangile. À l’offertoire, il pose le voile huméral sur les épaules du sous-diacre et apporte les burettes ; il le lui retire au Pater. Il sonne la clochette. Sans servant du lavabo, il tient l’aiguière et le bassin aux quatre lavements des mains.'
-        : 'Le second acolyte porte son chandelier à gauche de la croix à la réception et à la sortie de l’évêque, et à l’évangile. Sans servant du lavabo, il apporte la serviette aux lavements des mains de l’évêque.',
+        ? [{ si: { rolePresent: 'lavabo' }, texte: 'Le premier acolyte porte son chandelier à droite de la croix à la réception et à la sortie de l’évêque, et à l’évangile. À l’offertoire, il pose le voile huméral sur les épaules du sous-diacre et apporte les burettes ; il le lui retire au Pater. Il sonne la clochette.' }, { si: { roleAbsent: 'lavabo' }, texte: 'Le premier acolyte porte son chandelier à droite de la croix à la réception et à la sortie de l’évêque, et à l’évangile. À l’offertoire, il pose le voile huméral sur les épaules du sous-diacre et apporte les burettes ; il le lui retire au Pater. Il sonne la clochette. Il tient l’aiguière et le bassin aux quatre lavements des mains.' }]
+        : [{ si: { rolePresent: 'lavabo' }, texte: 'Le second acolyte porte son chandelier à gauche de la croix à la réception et à la sortie de l’évêque, et à l’évangile.' }, { si: { roleAbsent: 'lavabo' }, texte: 'Le second acolyte porte son chandelier à gauche de la croix à la réception et à la sortie de l’évêque, et à l’évangile. Il apporte la serviette aux lavements des mains de l’évêque.' }],
       vetements: 'Soutane et [[surplis]].',
-      objets: 'Son [[chandeliers-acolytes|chandelier d’acolyte]]' + (p ? ' ; à la crédence : voile huméral, burettes, clochette.' : ' ; sans servant du lavabo, la serviette.'),
+      objets: p ? 'Son [[chandeliers-acolytes|chandelier d’acolyte]] ; à la crédence : voile huméral, burettes, clochette.' : [{ si: { rolePresent: 'lavabo' }, texte: 'Son [[chandeliers-acolytes|chandelier d’acolyte]].' }, { si: { roleAbsent: 'lavabo' }, texte: 'Son [[chandeliers-acolytes|chandelier d’acolyte]] ; la serviette.' }],
       placeDebut: 'Sacristie, ' + cote + ' du sous-diacre porte-croix.',
       attention: [
         'Les deux acolytes marchent, s’arrêtent et font la génuflexion ensemble ; on ne fait pas la génuflexion en tenant le chandelier (on s’incline).',
