@@ -4,11 +4,15 @@ Chaque point porte un numéro (Vnn) repris dans les fichiers. « Fichier » indi
 
 ## Points ouverts
 
-Aucun point ouvert (réponses V103 à V110 appliquées le 13/12).
+Après les réponses V111 à V116 (13/12).
+
+| N° | Fichier | Question |
+|---|---|---|
+| V117 | js/donnees/pontificale.js (porte-grémial) | Paix : le premier cérémoniaire la porte-t-il aussi au porte-grémial, avec les servants du trône (porte-livre, porte-bougeoir, caudataire) et les porteurs d’insignes ? |
 
 ## Points résolus (réponses du 11 décembre 2026)
 
-Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, `sources/reponses-V22-V29-V32.md` et `sources/decisions-V03-V04-V21-V25-V26-V28-V33.md` , `sources/reponses-V34-V35-V37.md` , `sources/reponses-V36-V43.md` `sources/decisions-V48-V49-V50.md`, `sources/reponses-V51-V57.md` et `sources/reponses-V58-V59.md`, `sources/reponses-V60-V65.md`, `sources/reponses-V66-V76.md`, `sources/reponses-V77-V80.md`, `sources/reponses-V81-V88.md`, `sources/reponses-V89-V91.md`, `sources/reponses-V92-V102.md`, `sources/reponses-V103-V110.md`.
+Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, `sources/reponses-V22-V29-V32.md` et `sources/decisions-V03-V04-V21-V25-V26-V28-V33.md` , `sources/reponses-V34-V35-V37.md` , `sources/reponses-V36-V43.md` `sources/decisions-V48-V49-V50.md`, `sources/reponses-V51-V57.md` et `sources/reponses-V58-V59.md`, `sources/reponses-V60-V65.md`, `sources/reponses-V66-V76.md`, `sources/reponses-V77-V80.md`, `sources/reponses-V81-V88.md`, `sources/reponses-V89-V91.md`, `sources/reponses-V92-V102.md`, `sources/reponses-V103-V110.md`, `sources/reponses-V111-V116.md`.
 
 | N° | Réponse retenue | Appliqué dans |
 |---|---|---|
@@ -123,3 +127,9 @@ Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, 
 | V108 | Un serviteur de l’évêque ôte et rend la cappa (Fortescue) ; le caudataire la garde pliée à la crédence (choix de l’utilisateur). | js/donnees/pontificale.js |
 | V109 | Le second diacre assistant remet le grémial à un servant, de qui le premier le reprend (Fortescue) ; entre deux usages, le porte-grémial le garde en main près du trône, derrière les diacres assistants (choix de l’utilisateur). | js/donnees/pontificale.js |
 | V110 | Le prêtre assistant présente la serviette, les servants à genoux (Fortescue) ; la serviette est apportée sur le bassin par le servant du lavabo, à genoux au bord du marchepied, au coin de l’Épître (choix de l’utilisateur). Sans servant du lavabo : V21. | js/donnees/pontificale.js |
+| V111 | Le second cérémoniaire, à l’autel, remet chaque ornement à un servant ; les servants (ce peuvent être les porte-flambeaux, V07) les portent un à un au trône, dans l’ordre où on les met ; le diacre les met à l’évêque (Fortescue). | js/donnees/pontificale.js |
+| V112 | Le diacre encense l’évêque, le prêtre assistant, les diacres assistants, les prélats et chanoines, puis le sous-diacre ; placé derrière l’évêque, il est encensé par le thuriféraire, qui encense ensuite le reste du clergé, les cérémoniaires, les servants et le peuple (Fortescue). Servants : cérémoniaires, porteurs d’insignes, caudataire, acolytes, un coup simple ; peuple, trois coups simples (choix de l’utilisateur, comme V37). | js/donnees/pontificale.js |
+| V113 | Les acolytes déposent leurs chandeliers à la crédence ; la croix va dans son support, côté Évangile (Fortescue). | js/donnees/pontificale.js |
+| V114 | Au trône, le premier cérémoniaire est à la gauche de l’évêque ; à l’arrivée au sanctuaire, côté Épître (Fortescue) ; de l’offertoire à la fin, *in plano* côté Épître (choix de l’utilisateur). | js/donnees/pontificale.js |
+| V115 | Le prêtre assistant donne la paix au second cérémoniaire, qui la donne au clergé non chanoine, au premier cérémoniaire et aux servants (Fortescue) : au thuriféraire, qui la transmet aux acolytes (comme V59) ; le premier cérémoniaire la porte aux servants du trône (comme V91), aux porteurs d’insignes et au servant du lavabo (choix de l’utilisateur). Porte-flambeaux exclus (V59). Question dérivée : V117. | js/donnees/pontificale.js |
+| V116 | Le thuriféraire et le naviculaire vont à la porte et marchent en tête de la procession d’entrée (choix de l’utilisateur ; Fortescue met le thuriféraire en tête de la procession). | js/donnees/pontificale.js |
