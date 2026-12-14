@@ -408,7 +408,7 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
 .legende-plan { list-style: none; padding: 0; margin: var(--espace-2) 0; font-size: var(--taille-petite); }
 .legende-plan li { margin: 0.1em 0; }
 .legende-plan li.principal { font-weight: 600; }
-.legende-plan li.principal::after { content: " — rôle choisi"; font-weight: 400; font-style: italic; color: var(--encre-douce); }
+.legende-plan li.principal::after { content: " — fonction choisie"; font-weight: 400; font-style: italic; color: var(--encre-douce); }
 .legende-plan .abrev { min-width: 2.2em; }
 .plan .discret { font-size: var(--taille-petite); font-style: italic; }
 

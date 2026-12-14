@@ -870,7 +870,7 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
 .legende-plan { list-style: none; padding: 0; margin: var(--espace-2) 0; font-size: var(--taille-petite); }
 .legende-plan li { margin: 0.1em 0; }
 .legende-plan li.principal { font-weight: 600; }
-.legende-plan li.principal::after { content: " — rôle choisi"; font-weight: 400; font-style: italic; color: var(--encre-douce); }
+.legende-plan li.principal::after { content: " — fonction choisie"; font-weight: 400; font-style: italic; color: var(--encre-douce); }
 .legende-plan .abrev { min-width: 2.2em; }
 .plan .discret { font-size: var(--taille-petite); font-style: italic; }
 
@@ -1046,7 +1046,6 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
       <ul>
         <li><a href="#" aria-current="page">Cérémonial</a></li>
         <li><span class="a-venir" aria-disabled="true">Missel<small>à venir</small></span></li>
-        <li><span >Ordo</span></li>
       </ul>
     </nav>
     <button type="button" class="bouton-theme">Thème sombre</button>
@@ -1080,7 +1079,7 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
         <input type="range" id="choix-servants" step="1">
         <p id="composition" class="composition"></p>
 
-        <label class="champ-form" for="choix-role">Rôle</label>
+        <label class="champ-form" for="choix-role">Fonction</label>
         <select id="choix-role"></select>
 
         <div class="boutons">
@@ -5225,7 +5224,7 @@ DONNEES_TYPES.chantee = {
        NAVICULAIRE (messe chantée, 5, 7 ou 8 servants)
        ===================================================================== */
     'naviculaire': {
-      resume: [{ si: { roleAbsent: 'crucifere' }, texte: 'Le naviculaire porte la croix de procession à l’entrée et à la sortie, puis la navette d’encens. Il présente la navette au cérémoniaire pour l’imposition de l’encens et retourne à la crédence pendant les encensements ; à *Hanc igitur*, il met l’encens dans l’encensoir pour l’élévation. Son rôle est d’usage courant.' }, { si: { rolePresent: 'crucifere' }, texte: 'Le naviculaire porte la navette d’encens. Il présente la navette au cérémoniaire pour l’imposition de l’encens et retourne à la crédence pendant les encensements ; à *Hanc igitur*, il met l’encens dans l’encensoir pour l’élévation. Son rôle est d’usage courant.' }],
+      resume: [{ si: { roleAbsent: 'crucifere' }, texte: 'Le naviculaire porte la croix de procession à l’entrée et à la sortie, puis la navette d’encens. Il présente la navette au cérémoniaire pour l’imposition de l’encens et retourne à la crédence pendant les encensements ; à *Hanc igitur*, il met l’encens dans l’encensoir pour l’élévation. Sa fonction est d’usage courant.' }, { si: { rolePresent: 'crucifere' }, texte: 'Le naviculaire porte la navette d’encens. Il présente la navette au cérémoniaire pour l’imposition de l’encens et retourne à la crédence pendant les encensements ; à *Hanc igitur*, il met l’encens dans l’encensoir pour l’élévation. Sa fonction est d’usage courant.' }],
       vetements: 'Soutane et [[surplis]].',
       objets: [{ si: { roleAbsent: 'crucifere' }, texte: 'La [[croix-procession|croix de procession]] (entrée et sortie) ; la [[navette]] contenant l’encens, avec sa cuiller.' }, { si: { rolePresent: 'crucifere' }, texte: '[[navette]] contenant l’encens, avec sa cuiller.' }],
       placeDebut: [{ si: { roleAbsent: 'crucifere' }, texte: 'Sacristie, avec la croix, derrière le thuriféraire, entre les deux acolytes.' }, { si: { rolePresent: 'crucifere' }, texte: 'Sacristie, à gauche du thuriféraire.' }],
@@ -7632,8 +7631,8 @@ DONNEES_TYPES.solennelle = {
        ===================================================================== */
     'naviculaire': {
       resume: {
-        sansEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Son rôle est d’usage courant ; sans lui, le thuriféraire porte la navette.',
-        avecEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Son rôle est d’usage courant ; sans lui, le thuriféraire porte la navette. Il accompagne le thuriféraire au trône et remet la navette au prêtre assistant.'
+        sansEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Sa fonction est d’usage courant ; sans lui, le thuriféraire porte la navette.',
+        avecEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Sa fonction est d’usage courant ; sans lui, le thuriféraire porte la navette. Il accompagne le thuriféraire au trône et remet la navette au prêtre assistant.'
       },
       vetements: 'Soutane et [[surplis]].',
       objets: [{ si: { roleAbsent: 'crucifere' }, texte: 'La [[croix-procession|croix de procession]] (entrée et sortie) ; la [[navette]] contenant l’encens, avec sa cuiller.' }, { si: { rolePresent: 'crucifere' }, texte: '[[navette]] contenant l’encens, avec sa cuiller.' }],
@@ -9623,7 +9622,7 @@ DONNEES_TYPES.pontificale = {
       objets: 'Les bas et les sandales de l’évêque ; son [[manipule]] ; l’[[evangeliaire|évangéliaire]] ; l’[[epistolier]] ; le calice et la [[patene]].',
       placeDebut: 'Sacristie, puis porte de l’église avec le clergé qui reçoit l’évêque.',
       attention: [
-        'Il ne doit pas confondre son rôle avec celui du sous-diacre porte-croix, qui ne sert pas à l’autel.',
+        'Il ne doit pas confondre sa fonction avec celle du sous-diacre porte-croix, qui ne sert pas à l’autel.',
         'Après l’*Indulgentiam*, il baise le manipule, le présente à baiser à l’évêque, le lui met au bras gauche et lui baise la main ; il lui présente l’évangéliaire ouvert à baiser après le baiser de l’autel.',
         'À genoux, il met à l’évêque les bas, puis les sandales, pied droit d’abord, aidé du second cérémoniaire ; il les lui ôte de même à la fin.',
         'Pendant que l’évêque est au trône, il se tient avec le diacre à la banquette, côté Épître.'
@@ -12017,7 +12016,7 @@ var PlanChoeur = (function () {
       h += '<h2>' + echapper(info.nom) + (info.latin ? ' <i lang="la" class="latin-role">' + echapper(info.latin) + '</i>' : '') + '</h2>';
       h += '<p class="config-rappel">' + echapper(Moteur.resume(etat)) + '</p>';
       if (f.enPreparation) {
-        h += '<p class="preparation">' + EN_PREPARATION + ' : la fiche de ce rôle sera rédigée dans une prochaine phase.</p>';
+        h += '<p class="preparation">' + EN_PREPARATION + ' : la fiche de cette fonction sera rédigée dans une prochaine phase.</p>';
       } else {
         h += '<p class="resume-role">' + formater(d.resume) + '</p>';
         h += '<dl class="caracteristiques">';
@@ -12033,7 +12032,7 @@ var PlanChoeur = (function () {
       var effectif = etat.servants + (etat.servants > 1 ? ' servants' : ' servant');
       if (f.absorbes.length) {
         h += '<p>Avec ' + effectif +
-          ', ce rôle remplit aussi les fonctions suivantes. Les actions correspondantes sont intégrées au déroulé et marquées « au titre de… ».</p><ul>';
+          ', cette fonction comprend aussi les suivantes. Les actions correspondantes sont intégrées au déroulé et marquées « au titre de… ».</p><ul>';
         f.absorbes.forEach(function (r) {
           var dr = DONNEES_TYPES[etat.type].roles[r];
           h += '<li><strong>' + echapper(nomRole(r)) + '</strong>' + (dr && dr.resume ? ' — ' + formater(Moteur.selonConfig(dr.resume, etat)) : '') + '</li>';
@@ -12041,13 +12040,13 @@ var PlanChoeur = (function () {
         h += '</ul>';
       }
       if (f.integres && f.integres.length) {
-        h += '<p>Avec ' + effectif + ', ce rôle reprend ' + (f.absorbes.length ? 'encore ' : '') +
-          'les fonctions suivantes ; les actions correspondantes sont déjà décrites dans le déroulé ci-dessous.</p><ul>';
+        h += '<p>Avec ' + effectif + ', cette fonction reprend ' + (f.absorbes.length ? 'encore ' : '') +
+          'les suivantes ; les actions correspondantes sont déjà décrites dans le déroulé ci-dessous.</p><ul>';
         f.integres.forEach(function (r) { h += '<li><strong>' + echapper(nomRole(r)) + '</strong></li>'; });
         h += '</ul>';
       }
       if (!f.absorbes.length && !(f.integres && f.integres.length)) {
-        h += '<p>Aucune : dans cette configuration, ce rôle ne reprend la fonction d’aucun autre.</p>';
+        h += '<p>Aucune : dans cette configuration, cette fonction n’en reprend aucune autre.</p>';
       }
       h += '</section>';
 
@@ -12134,7 +12133,7 @@ var PlanChoeur = (function () {
       var h = '<article class="vue-ensemble">';
       h += '<header id="section-entete" class="entete-fiche"><h2>Vue d’ensemble</h2>';
       h += '<p class="config-rappel">' + echapper(Moteur.resume(etat)) + '</p>';
-      h += '<p>Pour chaque moment de la cérémonie, ce que fait chaque rôle au même instant. Cliquer sur une case montre le plan du chœur pour ce moment.</p>';
+      h += '<p>Pour chaque moment de la cérémonie, ce que fait chaque fonction au même instant. Cliquer sur une case montre le plan du chœur pour ce moment.</p>';
       h += '<p class="legende-niveaux">Niveaux : ' + etiquetteNiveau('rubrique') + ' ' + etiquetteNiveau('usage') + '</p>';
       // Rôles et cumuls
       h += '<ul class="liste-roles">';
@@ -12357,7 +12356,7 @@ var PlanChoeur = (function () {
           (abs.length ? ' (+ ' + abs.map(nomRole).map(echapper).join(', ') + ')' : '') + '</option>';
       };
       Interface.$('choix-role').innerHTML =
-        '<option value="ensemble">Vue d’ensemble (tous les rôles)</option>' +
+        '<option value="ensemble">Vue d’ensemble (toutes les fonctions)</option>' +
         '<optgroup label="Clergé">' + dispo.clerge.map(option).join('') + '</optgroup>' +
         '<optgroup label="Servants">' + dispo.servants.map(option).join('') + '</optgroup>';
       Interface.$('choix-role').value = etat.role;

@@ -682,7 +682,7 @@ DONNEES_TYPES.pontificale = {
       objets: 'Les bas et les sandales de l’évêque ; son [[manipule]] ; l’[[evangeliaire|évangéliaire]] ; l’[[epistolier]] ; le calice et la [[patene]].',
       placeDebut: 'Sacristie, puis porte de l’église avec le clergé qui reçoit l’évêque.',
       attention: [
-        'Il ne doit pas confondre son rôle avec celui du sous-diacre porte-croix, qui ne sert pas à l’autel.',
+        'Il ne doit pas confondre sa fonction avec celle du sous-diacre porte-croix, qui ne sert pas à l’autel.',
         'Après l’*Indulgentiam*, il baise le manipule, le présente à baiser à l’évêque, le lui met au bras gauche et lui baise la main ; il lui présente l’évangéliaire ouvert à baiser après le baiser de l’autel.',
         'À genoux, il met à l’évêque les bas, puis les sandales, pied droit d’abord, aidé du second cérémoniaire ; il les lui ôte de même à la fin.',
         'Pendant que l’évêque est au trône, il se tient avec le diacre à la banquette, côté Épître.'

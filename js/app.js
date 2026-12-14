@@ -610,7 +610,7 @@
       h += '<h2>' + echapper(info.nom) + (info.latin ? ' <i lang="la" class="latin-role">' + echapper(info.latin) + '</i>' : '') + '</h2>';
       h += '<p class="config-rappel">' + echapper(Moteur.resume(etat)) + '</p>';
       if (f.enPreparation) {
-        h += '<p class="preparation">' + EN_PREPARATION + ' : la fiche de ce rôle sera rédigée dans une prochaine phase.</p>';
+        h += '<p class="preparation">' + EN_PREPARATION + ' : la fiche de cette fonction sera rédigée dans une prochaine phase.</p>';
       } else {
         h += '<p class="resume-role">' + formater(d.resume) + '</p>';
         h += '<dl class="caracteristiques">';
@@ -626,7 +626,7 @@
       var effectif = etat.servants + (etat.servants > 1 ? ' servants' : ' servant');
       if (f.absorbes.length) {
         h += '<p>Avec ' + effectif +
-          ', ce rôle remplit aussi les fonctions suivantes. Les actions correspondantes sont intégrées au déroulé et marquées « au titre de… ».</p><ul>';
+          ', cette fonction comprend aussi les suivantes. Les actions correspondantes sont intégrées au déroulé et marquées « au titre de… ».</p><ul>';
         f.absorbes.forEach(function (r) {
           var dr = DONNEES_TYPES[etat.type].roles[r];
           h += '<li><strong>' + echapper(nomRole(r)) + '</strong>' + (dr && dr.resume ? ' — ' + formater(Moteur.selonConfig(dr.resume, etat)) : '') + '</li>';
@@ -634,13 +634,13 @@
         h += '</ul>';
       }
       if (f.integres && f.integres.length) {
-        h += '<p>Avec ' + effectif + ', ce rôle reprend ' + (f.absorbes.length ? 'encore ' : '') +
-          'les fonctions suivantes ; les actions correspondantes sont déjà décrites dans le déroulé ci-dessous.</p><ul>';
+        h += '<p>Avec ' + effectif + ', cette fonction reprend ' + (f.absorbes.length ? 'encore ' : '') +
+          'les suivantes ; les actions correspondantes sont déjà décrites dans le déroulé ci-dessous.</p><ul>';
         f.integres.forEach(function (r) { h += '<li><strong>' + echapper(nomRole(r)) + '</strong></li>'; });
         h += '</ul>';
       }
       if (!f.absorbes.length && !(f.integres && f.integres.length)) {
-        h += '<p>Aucune : dans cette configuration, ce rôle ne reprend la fonction d’aucun autre.</p>';
+        h += '<p>Aucune : dans cette configuration, cette fonction n’en reprend aucune autre.</p>';
       }
       h += '</section>';
 
@@ -727,7 +727,7 @@
       var h = '<article class="vue-ensemble">';
       h += '<header id="section-entete" class="entete-fiche"><h2>Vue d’ensemble</h2>';
       h += '<p class="config-rappel">' + echapper(Moteur.resume(etat)) + '</p>';
-      h += '<p>Pour chaque moment de la cérémonie, ce que fait chaque rôle au même instant. Cliquer sur une case montre le plan du chœur pour ce moment.</p>';
+      h += '<p>Pour chaque moment de la cérémonie, ce que fait chaque fonction au même instant. Cliquer sur une case montre le plan du chœur pour ce moment.</p>';
       h += '<p class="legende-niveaux">Niveaux : ' + etiquetteNiveau('rubrique') + ' ' + etiquetteNiveau('usage') + '</p>';
       // Rôles et cumuls
       h += '<ul class="liste-roles">';
@@ -950,7 +950,7 @@
           (abs.length ? ' (+ ' + abs.map(nomRole).map(echapper).join(', ') + ')' : '') + '</option>';
       };
       Interface.$('choix-role').innerHTML =
-        '<option value="ensemble">Vue d’ensemble (tous les rôles)</option>' +
+        '<option value="ensemble">Vue d’ensemble (toutes les fonctions)</option>' +
         '<optgroup label="Clergé">' + dispo.clerge.map(option).join('') + '</optgroup>' +
         '<optgroup label="Servants">' + dispo.servants.map(option).join('') + '</optgroup>';
       Interface.$('choix-role').value = etat.role;

@@ -43,7 +43,7 @@ La forme des actions et des champs facultatifs (`si`, `moment`, `moments`, `posi
    - Hors périmètre : autre évêque (faldistoire, évêque hors de son diocèse).
 3. Aspersion : case « Aspersion avant la messe (*Asperges me*, ou *Vidi aquam* au temps pascal) », affichée seulement là où les rubriques la prévoient (pas à la pontificale).
 4. Nombre de servants (laïcs en surplis, cérémoniaire compris ; clergé non compté) : curseur borné par un minimum et un maximum propres à chaque configuration ; quand les autres paramètres changent, les bornes se recalculent et la valeur se réajuste.
-5. Rôle : les rôles de la configuration, en deux groupes, « Clergé » et « Servants », plus « Vue d'ensemble (tous les rôles) ».
+5. Fonction : les fonctions de la configuration, en deux groupes, « Clergé » et « Servants », plus « Vue d'ensemble (toutes les fonctions) ». Dans les textes affichés, on dit « fonction », jamais « rôle » (demande de l'utilisateur, 14/12) ; les identifiants du code gardent `role`.
 
 La dernière sélection est mémorisée (`localStorage`, dans un `try/catch`).
 

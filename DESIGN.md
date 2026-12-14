@@ -51,7 +51,7 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 - **Italique** : il a toujours un sens.
   - Latin : en italique dans le Cérémonial (règle de CLAUDE.md). Dans un texte suivi du Missel (`.bilingue`), le latin est en romain, comme au missel.
   - Rubriques dans le texte (`.rubrique`, rouge et italique), postures, niveau « usage courant », mentions « à venir ».
-- **Demi-gras** : exceptionnel (rôle choisi dans la légende du plan, termes d'une liste).
+- **Demi-gras** : exceptionnel (fonction choisie dans la légende du plan, termes d'une liste).
 - **Espaces** : espace fine insécable (U+202F) avant `; : ! ?` et à l'intérieur des guillemets. Dans le Cérémonial, `formater()` (`js/app.js`) l'ajoute à l'affichage ; les données gardent des espaces ordinaires.
 - **Latin et police** : la fonction OpenType `locl` a été retirée des fichiers de police, car pour `lang="la"` elle remplaçait *u* par *v*. Pour régénérer les fichiers, utilisez `fontTools` (instanciation des graisses 400 et 600, sous-ensemble latin, toutes les fonctions sauf `locl`, sortie woff2).
 
@@ -79,7 +79,7 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 | `select`, `.bouton`, cases, curseurs | Filet `--filet-fort`, coins de 2 px, hauteur d'au moins 44 px ; cases et curseurs en rouge (`accent-color`). |
 | `.petites-capitales`, `.discret`, `.note-commune`, `.visuellement-cache` | Utilitaires. |
 
-**Propres au Cérémonial (ceremonial.css)** : niveaux d'action (`.niveau-rubrique` en petites capitales rouges, `.niveau-usage` en italique, `.niveau-verifier` précédé de ‡), actions avec numéro et niveau dans une marge à gauche quand la colonne dépasse 32 rem (requête de conteneur), étape choisie marquée d'un filet rouge vertical, plan du chœur dessiné en traits fins (rôle choisi : disque rouge plus grand et cerclé d'encre, et « — rôle choisi » dans la légende).
+**Propres au Cérémonial (ceremonial.css)** : niveaux d'action (`.niveau-rubrique` en petites capitales rouges, `.niveau-usage` en italique, `.niveau-verifier` précédé de ‡), actions avec numéro et niveau dans une marge à gauche quand la colonne dépasse 32 rem (requête de conteneur), étape choisie marquée d'un filet rouge vertical, plan du chœur dessiné en traits fins (fonction choisie : disque rouge plus grand et cerclé d'encre, et « — fonction choisie » dans la légende).
 
 ## 6. Accessibilité
 
@@ -102,7 +102,7 @@ A4, marges de 15 à 16 mm, 10,5 pt, papier blanc pur. Sont masqués : l'en-tête
 
 ## 9. Ajouter une section (Missel)
 
-L'Ordo n'a pas de page propre : il est sur l'accueil (bloc `#ordo`, `css/ordo.css`, `js/ordo/`), et l'entrée « Ordo » de la navigation mène à `index.html#ordo`.
+L'Ordo n'a pas de page propre : il est sur l'accueil (bloc `#ordo`, `css/ordo.css`, `js/ordo/`), sans entrée dans la navigation ni dans le sommaire des sections (demande de l'utilisateur, 14/12).
 
 1. Créer `missel.html` en copiant l'en-tête et le pied de page de `ceremonial.html`, avec `aria-current="page"` sur la nouvelle entrée.
 2. Créer `css/missel.css` pour ce qui est propre à la section. **Ne pas modifier `css/commun.css`** : les composants prévus (`.bilingue`, `.rubrique`, `.titre-partie-messe`, `.bandeau-liturgique`, signes ℣ ℟) y sont déjà.

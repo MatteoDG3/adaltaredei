@@ -1846,8 +1846,8 @@ DONNEES_TYPES.solennelle = {
        ===================================================================== */
     'naviculaire': {
       resume: {
-        sansEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Son rôle est d’usage courant ; sans lui, le thuriféraire porte la navette.',
-        avecEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Son rôle est d’usage courant ; sans lui, le thuriféraire porte la navette. Il accompagne le thuriféraire au trône et remet la navette au prêtre assistant.'
+        sansEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Sa fonction est d’usage courant ; sans lui, le thuriféraire porte la navette.',
+        avecEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Sa fonction est d’usage courant ; sans lui, le thuriféraire porte la navette. Il accompagne le thuriféraire au trône et remet la navette au prêtre assistant.'
       },
       vetements: 'Soutane et [[surplis]].',
       objets: [{ si: { roleAbsent: 'crucifere' }, texte: 'La [[croix-procession|croix de procession]] (entrée et sortie) ; la [[navette]] contenant l’encens, avec sa cuiller.' }, { si: { rolePresent: 'crucifere' }, texte: '[[navette]] contenant l’encens, avec sa cuiller.' }],

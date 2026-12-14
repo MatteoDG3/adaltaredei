@@ -1,8 +1,7 @@
 # Suivi du projet (60 lignes au maximum)
 
 ## Historique du Cérémonial (terminé)
-- Phases 0 à 6 (10–13/12/2026) : RECAPITULATIF.md ; moteur, interface, outils et messe basse ; chantée ; solennelle sans
-  puis avec évêque ; pontificale au trône sans aspersion ; relecture, fichier unique, README. 119 points « à vérifier » posés et résolus.
+- Phases 0 à 6 (10–13/12/2026) : RECAPITULATIF.md ; moteur, interface, outils et messe basse ; chantée ; solennelle sans puis avec évêque ; pontificale au trône sans aspersion ; relecture, fichier unique, README. 119 points « à vérifier » posés et résolus.
 - Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvoi aux sources ; aucune tournure conditionnelle ni renvoi « comme à la messe… » (contrôlé par verifier.js) ; sommaire à une seule partie ouverte.
 - Refonte graphique (14/12) : accueil index.html, Cérémonial dans ceremonial.html, DESIGN.md, EB Garamond, thèmes clair/sombre. Site public sur GitHub Pages.
 - 14/12 : instructions réorganisées (CLAUDE.md commun, .claude/rules/ceremonial.md). Ordo du jour sur l’accueil (demande de l’utilisateur) : js/ordo/, css/ordo.css, .claude/rules/ordo.md ; Communicantes et Hanc igitur propres ; V120–V132 résolus le 14/12 (sources/reponses-V120-V132.md).
@@ -27,6 +26,7 @@ Ordo livré (calendrier général de 1962) ; à décider : propre de France ou d
 - Chantée : encens ⇔ thuriféraire ; chandeliers des acolytes ⇔ cérémoniaire ; sans cérémoniaire, 1er acolyte : barrette, banquette, missel, clochette, plateau ; à 3 servants, bénitier au thuriféraire ; voile plié côté Épître comme en basse.
 
 ## Corrections demandées par l'utilisateur
+- 14/12 : nouvelle devise de l'accueil (le Cérémonial n'est plus le seul but) ; Ordo retiré de la navigation et du sommaire ; « fonction » au lieu de « rôle » dans les textes affichés du Cérémonial.
 - 14/12, Ordo, réponses V120–V132 : préface commune (Fête-Dieu, Transfiguration, anges) ; Léon II retiré, Irénée au 3/7 ; vigile de l'Ascension IIe cl. avec Gloria ; Annonciation transférée avant saint Joseph ; Communicantes propre le 6/1 et à l'Ascension seulement.
 - 11/12, réponses V01–V20 : pontificale sans aspersion, porte-croix sous-diacre, flambeaux 4–8,
   servants 13–21 ; chantée + évêque en mozette sans trône, un chapelain, servants 1–9 ; chantée :
@@ -47,8 +47,7 @@ Ordo livré (calendrier général de 1962) ; à décider : propre de France ou d
   baisers ; asperges : thuriféraire au bénitier, cérémoniaire à l’autre bord de la chape (V47).
 - 12/12, réponses V51–V57 (Fortescue 2009) : livre de l’aspersion tenu par les ministres ; célébrant assis pendant l’épître, sans Munda cor ; tourné vers le peuple à l’Ite ; diacre : tabernacle et patène.
   V58–V59 : bénédiction au coin de l’Épître, puis graduel ; paix sans clergé au chœur → cérémoniaire. V60–V65 : missel (MC), encensoir à l’évangile par le MC, flambeaux à genoux jusqu’après la communion, MC dans la nef. V66–V76 (12/12) : évêque en cappa ; clergé arrivé d’abord, banquette ; seul le célébrant répond ; encensé seulement à l’offertoire (PA) ; célébrant 2 coups doubles ×3 ; paix PA → évêque → DA, PA → SD → diacre ; bénédiction chantée, couvert. V77–V80 : encens béni assis, couvert ; évêque encensé après le célébrant ; paix au SD devant le trône ; assistants à genoux derrière lui au prie-Dieu. V92–V102 (13/12) : pas de Tierce ; bas et sandales par le SD ; PA et DA revêtus au 1er lavabo ; mitre : DA1 met, DA2 ôte au trône, diacre à l’autel ; PA à gauche aux prières ; paix de l’évêque à tous ; dévêtement au trône, croix en tête.
-- 13/12 (soir), chantée : cérémoniaire *in plano* côté Épître aux Kyrie, Gloria, Credo récités ; option « épître chantée par
-  le cérémoniaire » ; évangile (imposition côte à côte, Munda cor au milieu) ; sermon : manipule, chasuble, barrette.
+- 13/12 (soir), chantée : cérémoniaire *in plano* côté Épître aux Kyrie, Gloria, Credo récités ; option « épître chantée par le cérémoniaire » ; évangile (imposition côte à côte, Munda cor au milieu) ; sermon : manipule, chasuble, barrette.
 - 13-14/12 : plan repliable ; Credo (manipule, chasuble, « de … à ») ; fiches sans détails des autres rôles ; V118–V119 ;
   plan suivant l’ordre des moments (`moments`, `parcours`, `horsPlan`) en basse, chantée et solennelle (trône sans moments).
   14/12 : génuflexion après la pose du ciboire ; chape reprise par le thuriféraire ; *tibi, pater* tourné vers le célébrant ;

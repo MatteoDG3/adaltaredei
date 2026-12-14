@@ -11,7 +11,7 @@ Le site est statique et fonctionne hors ligne : aucun serveur, aucune connexion,
 | Section | Page | État | Contenu |
 |---|---|---|---|
 | Accueil | `index.html` | en ligne | présentation du site et des sections, ordo du jour |
-| Cérémonial | `ceremonial.html` | en ligne | pour chaque rôle de la messe, du servant au célébrant : quoi faire, à quel moment, où et comment |
+| Cérémonial | `ceremonial.html` | en ligne | pour chaque fonction de la messe, du servant au célébrant : quoi faire, à quel moment, où et comment |
 | Missel | — | à venir | les textes de la messe en latin et en français, avec leurs rubriques |
 | Ordo | `index.html` (bloc « Ordo du jour ») | en ligne | pour chaque jour : fête, classe, couleur, Gloria, Credo et préface, calculés dans le navigateur |
 

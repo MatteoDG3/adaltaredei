@@ -8,7 +8,7 @@ paths:
 
 # Règles propres à l'Ordo
 
-L'Ordo donne, pour un jour donné, la messe du jour selon le Missel romain de 1962. Il n'a pas de page propre : il figure sur la page d'accueil (bloc `#ordo`), à la demande de l'utilisateur (14/12/2026). Ces règles complètent `CLAUDE.md`, qui reste valable.
+L'Ordo donne, pour un jour donné, la messe du jour selon le Missel romain de 1962. Il n'a pas de page propre : il figure sur la page d'accueil (bloc `#ordo`), à la demande de l'utilisateur (14/12/2026), sans entrée dans la navigation ni dans le sommaire des sections. Ces règles complètent `CLAUDE.md`, qui reste valable.
 
 ## Ce qui est affiché
 
