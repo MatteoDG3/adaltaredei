@@ -11,11 +11,12 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
 | Section | Page | État | Règles propres |
 |---|---|---|---|
 | Accueil | `index.html` | terminé | ce fichier |
+| Ordo du jour, sur l'accueil | `index.html` | à venir | `.claude/rules/ordo.md`, à venir |
 | Cérémonial (chaque rôle de la messe, geste par geste) | `ceremonial.html` | terminé | `.claude/rules/ceremonial.md` |
 | Missel (textes de la messe, latin et français) | `missel.html` | à venir | `.claude/rules/missel.md`, à venir |
-| Ordo (calendrier liturgique) | `ordo.html` | à venir | `.claude/rules/ordo.md`, à venir |
 
-Le Missel et l'Ordo auront chacun leur propre prompt, qui fixera leurs sources, leurs données et leur interface dans leur fichier de règles.
+- L'Ordo n'a pas de page propre : il s'affiche sur l'accueil. Pour la date du jour, il présente la date, la fête, la couleur liturgique, la présence ou l'absence du *Gloria* et du *Credo*, et la préface.
+- Trois travaux à venir, chacun avec son propre prompt : le design de l'accueil avec l'Ordo, le calcul de l'Ordo, le Missel. Chaque prompt fixe ses sources, ses données et son interface dans le fichier de règles de sa section. N'anticipe pas l'un dans l'autre.
 
 ## 2. Public et ton
 
@@ -33,12 +34,13 @@ Le Missel et l'Ordo auront chacun leur propre prompt, qui fixera leurs sources, 
   - vocabulaire français : Le Vavasseur, Haegy et Stercky, *Manuel de liturgie et cérémonial selon le rit romain* ;
   - fonctions pontificales et présence de l'évêque : *Caeremoniale Episcoporum*.
 - Le Vavasseur est antérieur aux réformes de 1955-1962 : en cas de désaccord, les rubriques de 1962 l'emportent.
-- Les sources propres au Missel et à l'Ordo seront fixées dans leurs fichiers de règles.
+- Préfaces : l'Ordo indique celles en usage en France, en particulier la préface de l'Avent pendant l'Avent et la préface des Saints aux fêtes des saints. Elles ne font pas partie des préfaces du Missel de 1962 pour l'Église universelle : elles sont présentées comme propres à la France, jamais comme une règle universelle.
+- Les sources propres au Missel et à l'Ordo (dont le calendrier suivi et le texte des préfaces de France) seront fixées dans leurs fichiers de règles.
 
 ## 4. Règles techniques communes
 
 - Site statique en HTML, CSS et JavaScript natifs. Aucun framework, aucune bibliothèque, aucune étape de construction : les pages servies sont les fichiers du dépôt (seul `dist/messe-tridentine.html` est produit par un outil, pour l'usage hors ligne).
-- Aucune requête réseau : ni police, ni image, ni statistique, ni API, ni appel d'IA. Toutes les ressources sont dans le dépôt (`fonts/`, `css/`, `js/`). Ce qui se calcule (par exemple le calendrier de l'Ordo) se calcule localement en JavaScript.
+- Aucune requête réseau : ni police, ni image, ni statistique, ni API, ni appel d'IA. Toutes les ressources sont dans le dépôt (`fonts/`, `css/`, `js/`). Ce qui se calcule (par exemple le calendrier de l'Ordo) se calcule localement en JavaScript ; la date du jour vient de l'horloge de l'appareil.
 - Chaque page s'ouvre par double-clic depuis le disque (adresse `file://`) comme en ligne : données chargées par des balises `<script src>` classiques, chaque fichier de données définissant une variable globale. Ni `fetch()`, ni modules ES (`import`, `export`, `type="module"`).
 - `localStorage` (thème, dernière sélection) : toujours dans un `try/catch`.
 - Code lisible par un bon programmeur qui débute en développement web, commenté en français. Noms de champs de données en français, sans accents.
@@ -49,7 +51,7 @@ Fichiers communs :
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` + `css/accueil.css` | accueil : présentation du site et des sections |
+| `index.html` + `css/accueil.css` | accueil : présentation du site et des sections ; Ordo du jour (à venir) |
 | `css/commun.css` | variables des deux thèmes, typographie, en-tête, navigation, pied de page, composants communs, impression de base |
 | `js/theme.js` | thème clair ou sombre, chargé dans `<head>` avant les styles |
 | `fonts/` | EB Garamond en woff2 (romain, italique, demi-gras) et `OFL.txt` |
@@ -60,11 +62,13 @@ Fichiers communs :
 | `README.md` | mode d'emploi public du dépôt |
 | `SUIVI.md`, `A_VERIFIER.md` | suivi du travail (voir § 7) |
 
-Ajouter une section (Missel, Ordo) :
-1. Suivre `DESIGN.md` § 9 : page `missel.html` (ou `ordo.html`), feuille `css/missel.css` (ou `css/ordo.css`), lien dans la navigation de `index.html`, `ceremonial.html` et `maquettes/composants.html` à la place du `<span class="a-venir">`.
+Ajouter une section qui a sa propre page (le Missel) :
+1. Suivre `DESIGN.md` § 9 : page `missel.html`, feuille `css/missel.css`, lien dans la navigation de `index.html`, `ceremonial.html` et `maquettes/composants.html` à la place du `<span class="a-venir">`.
 2. Ne pas modifier `css/commun.css` pour ajouter une section (seule une évolution de la charte le justifie).
-3. Créer `.claude/rules/missel.md` (ou `ordo.md`) avec un en-tête `paths` qui liste les fichiers de la section ; y écrire ses sources, ses données et son interface. Ce fichier-ci ne change pas.
+3. Créer `.claude/rules/missel.md` avec un en-tête `paths` qui liste les fichiers de la section ; y écrire ses sources, ses données et son interface. Ce fichier-ci ne change pas.
 4. Relancer `node outils/verifier.js` (il contrôle déjà les chemins et l'absence de ressource Internet dans toutes les pages).
+
+L'Ordo fait exception : il n'a ni `ordo.html` ni entrée de navigation vers une page propre, et `DESIGN.md` § 9 ne s'applique pas tel quel. Ses fichiers (scripts, données, styles) et le sort de l'entrée « Ordo » de la navigation seront fixés par les prompts du design et de l'Ordo, puis notés dans `.claude/rules/ordo.md`, dont l'en-tête `paths` inclura `index.html`.
 
 ## 5. Design
 
@@ -72,6 +76,8 @@ Toute modification visuelle suit `DESIGN.md`. En bref :
 - modèle : la page d'un missel d'autel imprimé ; papier et encre noire, un seul accent, le rouge des rubriques ; hiérarchie par la typographie, jamais par des aplats ou des effets ;
 - thèmes clair et sombre : le site suit le réglage de l'appareil, le bouton mémorise le choix, sans clignotement au chargement ;
 - police EB Garamond intégrée (`fonts/`), contraste WCAG AA dans les deux thèmes (`node outils/contrastes.js` après tout changement de couleur), jamais d'information par la couleur seule.
+
+La présentation de l'Ordo sur l'accueil fera l'objet d'un travail de design à part, qui mettra `DESIGN.md` à jour. D'ici là, `DESIGN.md` reste la référence : les couleurs liturgiques sont réservées à l'Ordo et toujours nommées en toutes lettres.
 
 ## 6. Exactitude et droits sur les contenus
 
