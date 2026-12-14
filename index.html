@@ -3,89 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Messe tridentine — cérémonial par rôle</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Ad altare Dei — la messe tridentine, rôle par rôle</title>
+  <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/accueil.css">
 </head>
 <body>
-  <!-- En-tête imprimé seulement -->
-  <p id="entete-impression" class="seulement-impression">Messe tridentine (Missel romain de 1962) — <span id="resume-impression"></span></p>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="entete-site">
+    <a class="nom-site" href="index.html" aria-current="page">Ad altare Dei</a>
+    <nav class="nav-site" aria-label="Sections du site">
+      <ul>
+        <li><a href="ceremonial.html">Cérémonial</a></li>
+        <li><span class="a-venir" aria-disabled="true">Missel<small>à venir</small></span></li>
+        <li><span class="a-venir" aria-disabled="true">Ordo<small>à venir</small></span></li>
+      </ul>
+    </nav>
+    <button type="button" class="bouton-theme">Thème sombre</button>
+  </header>
 
-  <div class="mise-en-page" id="mise-en-page">
+  <!-- Page de titre -->
+  <main class="page-titre">
+    <h1 class="titre-livre" lang="la">Ad altare Dei</h1>
+    <hr class="filet-titre">
+    <p class="epigraphe" lang="la"><span class="signe-versicule">℣.</span> Introíbo ad altáre Dei.<br><span class="signe-repons">℟.</span> Ad Deum qui lætíficat juventútem meam.</p>
+    <p class="presentation">La messe tridentine, rôle par rôle : pour apprendre à la servir et pour former ceux qui la servent.</p>
 
-    <!-- Colonne de gauche (ordinateur) / panneau repliable en haut (téléphone) -->
-    <aside id="parametres" class="parametres">
-      <button type="button" id="bouton-parametres" class="bouton-parametres" aria-controls="formulaire" aria-expanded="true">
-        <span class="titre-site">Messe tridentine</span>
-        <span id="resume-parametres" class="resume-parametres"></span>
-      </button>
-
-      <form id="formulaire" class="formulaire" onsubmit="return false;">
-        <h1 class="titre-ordinateur">Messe tridentine<br><small>Cérémonial par rôle — Missel de 1962</small></h1>
-
-        <label class="champ-form" for="choix-type">Type de messe</label>
-        <select id="choix-type"></select>
-
-        <label class="case"><input type="checkbox" id="choix-eveque"> Évêque diocésain présent</label>
-        <p id="explication-eveque" class="explication" hidden></p>
-
-        <div id="zone-facultatives"></div>
-
-        <label class="champ-form" for="choix-servants">Nombre de servants : <strong id="valeur-servants"></strong>
-          <span class="discret">(<span id="limites-servants"></span>, cérémoniaire compris, clergé non compté)</span></label>
-        <input type="range" id="choix-servants" step="1">
-        <p id="composition" class="composition"></p>
-
-        <label class="champ-form" for="choix-role">Rôle</label>
-        <select id="choix-role"></select>
-
-        <div class="boutons">
-          <button type="button" id="bouton-glossaire">Glossaire</button>
+    <!-- Les trois sections du site -->
+    <ol class="sections" aria-label="Sections">
+      <li class="section-site">
+        <span class="numero-section" aria-hidden="true">i</span>
+        <div>
+          <h2 class="nom-section"><a href="ceremonial.html">Cérémonial</a></h2>
+          <p class="description-section">Pour chaque rôle, du servant au célébrant : quoi faire, à quel moment, où et comment, pour la messe basse, chantée ou solennelle.</p>
         </div>
-
-        <p class="avertissement">Sources : rubriques du Missel romain de 1962 ; Fortescue, O’Connell et Reid, <i>The Ceremonies of the Roman Rite Described</i> ; Le Vavasseur, Haegy et Stercky ; <i lang="la">Caeremoniale Episcoporum</i>. Les usages varient selon les lieux : les actions « usage courant » sont signalées comme telles.</p>
-      </form>
-    </aside>
-
-    <!-- Colonne centrale : fiche ou vue d'ensemble -->
-    <main class="centre">
-      <nav id="sommaire" class="zone-sommaire" aria-label="Sommaire"></nav>
-      <div id="contenu"></div>
-    </main>
-
-    <!-- Colonne de droite : plan du chœur -->
-    <div id="colonne-plan" class="colonne-plan">
-      <figure id="plan" class="plan">
-        <!-- Onglet visible quand le plan est replié : un clic le rouvre -->
-        <button type="button" id="onglet-plan" class="onglet-plan" aria-controls="corps-plan" aria-expanded="false">Positions</button>
-        <div id="corps-plan" class="corps-plan">
-          <figcaption>
-            <strong id="titre-plan">Plan du chœur</strong>
-            <button type="button" id="replier-plan" class="replier-plan" aria-controls="corps-plan" aria-expanded="true" title="Replier le plan" aria-label="Replier le plan">×</button>
-          </figcaption>
-          <svg id="svg-plan" viewBox="0 0 400 520" role="img" aria-label="Plan du chœur vu de dessus, autel en haut"></svg>
-          <ul id="legende-plan" class="legende-plan"></ul>
-          <p class="discret">Schéma indicatif, vu de dessus depuis la nef : la disposition réelle dépend de chaque église.</p>
+      </li>
+      <li class="section-site">
+        <span class="numero-section" aria-hidden="true">ii</span>
+        <div>
+          <h2 class="nom-section">Missel <span class="etat-section">à venir</span></h2>
+          <p class="description-section">Les textes de la messe en latin et en français, avec leurs rubriques.</p>
         </div>
-      </figure>
-    </div>
-  </div>
+      </li>
+      <li class="section-site">
+        <span class="numero-section" aria-hidden="true">iii</span>
+        <div>
+          <h2 class="nom-section">Ordo <span class="etat-section">à venir</span></h2>
+          <p class="description-section">Le calendrier liturgique : la fête de chaque jour, son rang et la couleur des ornements.</p>
+        </div>
+      </li>
+    </ol>
 
-  <!-- Fenêtre du glossaire -->
-  <div id="fenetre" class="fenetre" hidden>
-    <div class="cadre-fenetre" role="dialog" aria-modal="true" aria-labelledby="titre-fenetre">
-      <button type="button" id="fermer-fenetre" class="fermer-fenetre" aria-label="Fermer">×</button>
-      <div id="contenu-fenetre"></div>
-    </div>
-  </div>
+    <section class="a-propos" aria-labelledby="titre-a-propos">
+      <h2 id="titre-a-propos">À propos</h2>
+      <p><i lang="la">Ad altare Dei</i> aide à apprendre et à enseigner les cérémonies de la messe tridentine : chaque rôle y est décrit geste par geste, du servant au célébrant. Il s’adresse aussi bien aux servants qui se forment qu’aux prêtres, séminaristes et cérémoniaires qui les forment. Le site suit le Missel romain de 1962. Les cérémonies sont décrites d’après Fortescue, O’Connell et Reid, <i>The Ceremonies of the Roman Rite Described</i>, le vocabulaire français d’après Le Vavasseur, Haegy et Stercky, <i>Manuel de liturgie et cérémonial selon le rit romain</i>, et les fonctions de l’évêque d’après le <i lang="la">Caeremoniale Episcoporum</i>.</p>
+    </section>
+  </main>
 
-  <!-- Données (chaque fichier définit une variable globale), puis moteur -->
-  <script src="js/donnees/commun.js"></script>
-  <script src="js/donnees/aspersion.js"></script>
-  <script src="js/donnees/basse.js"></script>
-  <script src="js/donnees/chantee.js"></script>
-  <script src="js/donnees/solennelle.js"></script>
-  <script src="js/donnees/pontificale.js"></script>
-  <script src="js/plan-choeur.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Pied de page commun -->
+  <footer class="pied-site">
+    <p><i lang="la">Ad altare Dei</i> · Missel romain de 1962</p>
+    <p>Site statique, utilisable sans connexion. Police : EB Garamond, sous licence libre (SIL Open Font License).</p>
+  </footer>
 </body>
 </html>

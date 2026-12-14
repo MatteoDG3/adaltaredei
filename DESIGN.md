@@ -1,0 +1,108 @@
+# Charte graphique — Ad altare Dei
+
+Modèle : **la page d'un missel d'autel imprimé**. Papier, encre noire, un seul rouge, celui des rubriques. La hiérarchie passe par la typographie (corps, petites capitales, italique), les filets fins et l'espace blanc, jamais par des aplats, des pastilles ou des effets.
+
+Cette charte s'applique à toutes les sections : accueil, Cérémonial, et plus tard Missel et Ordo. Les composants sont visibles sur `maquettes/composants.html`.
+
+---
+
+## 1. Fichiers
+
+| Fichier | Rôle | Qui le modifie |
+|---|---|---|
+| `css/commun.css` | variables des deux thèmes, typographie, en-tête, navigation, pied de page, composants communs, impression de base | une évolution de la charte seulement |
+| `css/accueil.css`, `css/ceremonial.css` | ce qui est propre à chaque page | la page concernée |
+| `css/missel.css`, `css/ordo.css` (à créer) | les futurs modules | leur propre prompt |
+| `js/theme.js` | thème clair ou sombre | — |
+| `fonts/` | EB Garamond (woff2) et `OFL.txt` | — |
+| `outils/contrastes.js` | calcul des contrastes des deux thèmes | à relancer après tout changement de couleur |
+
+Chaque page charge, dans cet ordre : `js/theme.js` (dans `<head>`, **avant** les styles), `css/commun.css`, puis sa propre feuille.
+
+## 2. Couleurs
+
+Une seule couleur d'accent : le **rouge des rubriques**. Tout le reste est papier et encre.
+
+| Variable | Clair | Sombre | Emploi | Contraste (clair / sombre) |
+|---|---|---|---|---|
+| `--papier` | `#fbfbfa` | `#1c1b1a` | fond de page (blanc neutre, gris très foncé ; jamais de crème ni de noir pur) | — |
+| `--papier-retrait` | `#f3f3f1` | `#252422` | survol, zones en retrait | — |
+| `--encre` | `#161514` | `#ecebe7` | texte principal | 17,6 / 14,4 |
+| `--encre-douce` | `#4a4845` | `#b4b1ab` | signaux, notes, légendes, intitulés, traits du plan | 8,8 / 8,0 |
+| `--rouge` | `#c2361b` | `#f0735a` | rubriques, niveau « rubrique », filets sous les titres de section, page courante | 5,3 / 6,0 |
+| `--sur-rouge` | `#ffffff` | `#1c1b1a` | texte posé sur un disque rouge (plan du chœur) | 5,5 / 6,0 |
+| `--filet` | `#d4d2cd` | `#3d3b38` | filets décoratifs (aucune information) | décor |
+| `--filet-fort` | `#8a8782` | `#8a8782` | bords des champs et boutons, pourtour des pastilles liturgiques | 3,5 / 4,8 |
+| `--or-plan` (ceremonial.css) | `#9a7b2c` | `#c9a94d` | **plan du chœur uniquement**, en filet (tabernacle) | 3,9 / 7,6 |
+
+Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments graphiques. Vérification : `node outils/contrastes.js`.
+
+**Couleurs liturgiques** (réservées à l'Ordo) : blanc `#ffffff`, rouge `#b3241b`, vert `#2f6b3a`, violet `#5b2a6e`, rose `#d98aa6`, noir `#111111`. Elles ne servent qu'au bandeau `.bandeau-liturgique` : une pastille carrée cerclée de `--filet-fort`, **et le nom de la couleur écrit en toutes lettres**. Elles ne colorent jamais du texte.
+
+**Interdits** : crème jaunâtre, bordeaux, couleurs d'interface « tech » (violet, indigo, bleu électrique, turquoise), or en aplat ou en dégradé, dégradés, verre dépoli, ombres portées diffuses, coins arrondis au-delà de 2 px, émojis, icônes décoratives.
+
+## 3. Typographie
+
+- **Police** : EB Garamond (licence SIL OFL), en trois fichiers seulement : romain 400, italique 400, demi-gras 600. Pile de secours : Garamond, Iowan Old Style, Palatino, Georgia. `font-synthesis: none` : jamais de faux gras ni de fausses petites capitales.
+- **Corps** : 19 px sur téléphone, 18 px à partir de 768 px ; interligne 1,5 ; impression en 10,5 pt.
+- **Chiffres** : elzéviriens (`oldstyle-nums`) dans le texte.
+- **Petites capitales** (`font-variant-caps: all-small-caps`, interlettrage 0,08 em) : nom du site, navigation, intitulés de champs (*Signal*, *Position*, *Voix*…), titres de parties dépliables, niveau « rubrique ».
+- **Capitales espacées** (interlettrage 0,12 em) avec un **filet rouge fin dessous** : titres de grandes sections (`.section-fiche h3`, `.titre-partie-messe`).
+- **Italique** : il a toujours un sens.
+  - Latin : en italique dans le Cérémonial (règle de CLAUDE.md). Dans un texte suivi du Missel (`.bilingue`), le latin est en romain, comme au missel.
+  - Rubriques dans le texte (`.rubrique`, rouge et italique), postures, niveau « usage courant », mentions « à venir ».
+- **Demi-gras** : exceptionnel (rôle choisi dans la légende du plan, termes d'une liste).
+- **Espaces** : espace fine insécable (U+202F) avant `; : ! ?` et à l'intérieur des guillemets. Dans le Cérémonial, `formater()` (`js/app.js`) l'ajoute à l'affichage ; les données gardent des espaces ordinaires.
+- **Latin et police** : la fonction OpenType `locl` a été retirée des fichiers de police, car pour `lang="la"` elle remplaçait *u* par *v*. Pour régénérer les fichiers, utilisez `fontTools` (instanciation des graisses 400 et 600, sous-ensemble latin, toutes les fonctions sauf `locl`, sortie woff2).
+
+## 4. Hiérarchie d'une page
+
+1. En-tête du site : nom en petites capitales espacées, navigation, bouton de thème. Un filet fin dessous.
+2. Titre de page ou de fiche : grand corps (2 rem), romain, sans gras ; nom latin en italique et en encre douce dessous.
+3. Ligne de rappel de configuration : petites capitales, encre douce.
+4. Titres de section : capitales espacées et filet rouge.
+5. Parties dépliables : titre en petites capitales et signe « + » ou « − » à droite, séparées par des filets fins. Aucune carte, aucun cadre.
+6. Texte courant, puis texte secondaire en encre douce et petit corps.
+
+## 5. Composants communs (commun.css)
+
+| Classe | Description |
+|---|---|
+| `.entete-site`, `.nom-site`, `.nav-site`, `.bouton-theme` | En-tête. Page courante : `aria-current="page"` et filet rouge sous le mot. Section à venir : `<span class="a-venir" aria-disabled="true">Nom<small>à venir</small></span>`, en italique, sans lien. Sous 480 px, « à venir » n'est lu que par les lecteurs d'écran. Le nom du site mène à l'accueil (pas d'entrée « Accueil »). |
+| `.pied-site` | Pied de page : filet fin, petit corps, centré. |
+| `.rubrique` | Consigne en rouge et en italique, dans le texte. |
+| `.rubrique-marque` | Mot « Rubrique » en petites capitales rouges devant une consigne. |
+| `.titre-partie-messe` (+ `.reference`) | Titre de partie de la messe : capitales espacées, filet rouge, référence en italique. |
+| `.bilingue` | Un enfant `lang="la"` puis un enfant `lang="fr"` : en regard dès 768 px, à la suite sur téléphone. |
+| `.signe-versicule`, `.signe-repons`, `.signe-croix` | ℣, ℟ et croix en rouge. |
+| `.bandeau-liturgique` + `.liturgie-blanc` (`-rouge`, `-vert`, `-violet`, `-rose`, `-noir`) | Bandeau de couleur liturgique de l'Ordo. |
+| `select`, `.bouton`, cases, curseurs | Filet `--filet-fort`, coins de 2 px, hauteur d'au moins 44 px ; cases et curseurs en rouge (`accent-color`). |
+| `.petites-capitales`, `.discret`, `.note-commune`, `.visuellement-cache` | Utilitaires. |
+
+**Propres au Cérémonial (ceremonial.css)** : niveaux d'action (`.niveau-rubrique` en petites capitales rouges, `.niveau-usage` en italique, `.niveau-verifier` précédé de ‡), actions avec numéro et niveau dans une marge à gauche quand la colonne dépasse 32 rem (requête de conteneur), étape choisie marquée d'un filet rouge vertical, plan du chœur dessiné en traits fins (rôle choisi : disque rouge plus grand et cerclé d'encre, et « — rôle choisi » dans la légende).
+
+## 6. Accessibilité
+
+- Contraste AA dans les deux thèmes, contrôlé par `outils/contrastes.js`.
+- **Jamais d'information par la couleur seule** : le rouge s'accompagne toujours de petites capitales, d'italique, d'un signe ou d'un mot ; les couleurs liturgiques sont nommées.
+- Zones cliquables d'au moins 44 px ; focus clavier visible (trait d'encre de 2 px) ; boutons libellés par des mots (« Replier », « Fermer », « Thème sombre »).
+- Aucun défilement horizontal sur téléphone.
+
+## 7. Thèmes
+
+- Par défaut, le site suit le réglage de l'appareil (`prefers-color-scheme`).
+- Le bouton `.bouton-theme` enregistre un choix explicite (`localStorage`, clé `ad-altare-dei-theme`, dans un try/catch) et pose `data-theme="clair"` ou `"sombre"` sur `<html>`.
+- `js/theme.js` est chargé dans `<head>` avant les feuilles de style : aucun clignotement.
+- Les valeurs sombres sont écrites deux fois dans `commun.css` (choix explicite et réglage de l'appareil), seulement pour l'écran ; l'impression est toujours en thème clair.
+- Une page qui dessine elle-même peut écouter l'événement `changement-theme` ; le plan du chœur n'en a pas besoin, car il utilise les variables CSS.
+
+## 8. Impression
+
+A4, marges de 15 à 16 mm, 10,5 pt, papier blanc pur. Sont masqués : l'en-tête et le pied du site, le panneau des paramètres, le plan, le sommaire. Toutes les parties sont dépliées et une ligne d'en-tête rappelle la configuration. Le niveau des actions reste dans la marge.
+
+## 9. Ajouter une section (Missel, Ordo)
+
+1. Créer `missel.html` (ou `ordo.html`) en copiant l'en-tête et le pied de page de `ceremonial.html`, avec `aria-current="page"` sur la nouvelle entrée.
+2. Créer `css/missel.css` pour ce qui est propre à la section. **Ne pas modifier `css/commun.css`** : les composants prévus (`.bilingue`, `.rubrique`, `.titre-partie-messe`, `.bandeau-liturgique`, signes ℣ ℟) y sont déjà.
+3. Dans la navigation de toutes les pages (`index.html`, `ceremonial.html`, `maquettes/composants.html`), remplacer le `<span class="a-venir">` par un lien. Sur l'accueil, ajouter le lien dans la liste des sections et retirer « à venir ».
+4. Relancer `node outils/verifier.js` (chemins, absence de ressource Internet) et `node outils/contrastes.js` si une couleur a été ajoutée.

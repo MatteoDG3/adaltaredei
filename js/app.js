@@ -518,7 +518,14 @@
       return '<a href="#glossaire-' + cle + '" class="terme" data-terme="' + cle + '">' + mot + '</a>';
     });
     s = s.replace(/\*([^*]+)\*/g, '<i lang="la">$1</i>');
-    return s;
+    return typographie(s);
+  }
+
+  /* Typographie française (affichage seulement) : espace fine insécable
+     (U+202F) avant ; : ! ? » et après «, pour qu'un signe ne commence
+     jamais une ligne. Les données gardent des espaces ordinaires. */
+  function typographie(s) {
+    return s.replace(/ ([;:!?»])/g, ' $1').replace(/« /g, '« ');
   }
 
   function etiquetteNiveau(niveau, ref) {
@@ -546,6 +553,11 @@
     /* Une action, avec son signal, son geste et ses précisions. */
     action: function (a, partieId, index) {
       var h = '<li class="action" tabindex="0" data-partie="' + echapper(partieId) + '" data-index="' + index + '">';
+      // Niveau (et fonction reprise) d'abord : la feuille de style les place
+      // dans la marge, comme les notes marginales d'un missel.
+      h += '<p class="etiquettes">' + etiquetteNiveau(a.niveau, a.ref);
+      if (a.fonction) h += ' <span class="fonction">au titre de : ' + echapper(nomRole(a.fonction)) + '</span>';
+      h += '</p>';
       h += '<p class="signal"><span class="champ">Signal</span> ' + formater(a.signal) + '</p>';
       h += '<p class="geste">' + formater(a.action) + '</p>';
       var meta = [];
@@ -555,9 +567,7 @@
       if (a.livre) meta.push('<span class="champ">Livre</span> ' + formater(a.livre));
       if (meta.length) h += '<p class="meta">' + meta.join('<span class="sep"> · </span>') + '</p>';
       if (a.note) h += '<p class="note">' + formater(a.note) + '</p>';
-      h += '<p class="etiquettes">' + etiquetteNiveau(a.niveau, a.ref);
-      if (a.fonction) h += ' <span class="fonction">au titre de : ' + echapper(nomRole(a.fonction)) + '</span>';
-      h += '</p></li>';
+      h += '</li>';
       return h;
     },
 
@@ -678,7 +688,7 @@
       h += '</section>';
 
       h += '</article>';
-      return h;
+      return typographie(h);
     },
 
     /* Sommaire des sections et des parties (colonne centrale). */
@@ -757,7 +767,7 @@
         h += '<div class="emplacement-plan"></div>' + Rendu.fermeturePartie(p.titre) + '</div></details>';
       });
       h += '</div></article>';
-      return h;
+      return typographie(h);
     },
 
     /* Glossaire complet. */
@@ -890,6 +900,9 @@
       Interface.ecrire();
       Interface.remplirFormulaire(etat);
       Interface.$('resume-parametres').textContent = Moteur.resume(etat);
+      // Ligne d'en-tête de la version imprimée
+      var resumeImpression = Interface.$('resume-impression');
+      if (resumeImpression) resumeImpression.textContent = Moteur.resume(etat);
       Interface.afficherContenu(etat);
       Interface.placerPlan();
       Interface.dessinerPlan();
@@ -1032,7 +1045,7 @@
       }
       legende.innerHTML = marqueurs.map(function (m) {
         return '<li' + (m.principal ? ' class="principal"' : '') + '><span class="abrev">' + echapper(m.abrev) + '</span> ' +
-          echapper(m.nom) + ' : ' + formater(nomPosition(m.position)) + '</li>';
+          echapper(m.nom) + ' : ' + formater(nomPosition(m.position)) + '</li>';
       }).join('');
     },
 

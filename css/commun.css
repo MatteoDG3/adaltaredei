@@ -1,0 +1,369 @@
+/* =========================================================================
+   commun.css — Styles communs à toutes les pages d'« Ad altare Dei »
+   -------------------------------------------------------------------------
+   Modèle : la page d'un missel d'autel imprimé. Papier, encre noire, un seul
+   rouge (celui des rubriques). La hiérarchie passe par la typographie :
+   taille, petites capitales, italique, filets fins, espace blanc.
+
+   Ordre du fichier :
+     1. Polices intégrées (dossier fonts/, licence OFL)
+     2. Variables : thème clair, puis thème sombre
+     3. Base typographique
+     4. En-tête du site, navigation, bouton de thème
+     5. Pied de page
+     6. Composants communs (rubrique, titre de partie, bloc bilingue,
+        bandeau liturgique, formulaires, notes)
+     7. Impression
+
+   Chaque page ajoute sa propre feuille (accueil.css, ceremonial.css ;
+   plus tard missel.css, ordo.css) sans modifier celle-ci.
+   ========================================================================= */
+
+
+/* ---------- 1. Polices intégrées ----------
+   EB Garamond (© 2017 The EB Garamond Project Authors), licence SIL Open Font
+   License : voir fonts/OFL.txt. Seules les graisses employées sont
+   fournies : romain, italique, demi-gras. Fichiers réduits aux caractères
+   latins (avec ℟ ℣ † ‡). La fonction OpenType « locl » a été retirée :
+   pour lang="la", elle remplaçait u par v (« Devm qvi »). Si un fichier manque, la pile de secours prend
+   le relais (Garamond, Palatino, Georgia). */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-romain.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-italique.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-demi-gras.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+
+
+/* ---------- 2. Variables ---------- */
+
+:root {
+  /* Couleurs — thème clair : papier neutre, encre profonde, rouge vermillon */
+  --papier: #fbfbfa;          /* fond de page, blanc à peine cassé, sans jaune */
+  --papier-retrait: #f3f3f1;  /* zones en retrait (panneau, survol), très légères */
+  --encre: #161514;           /* texte principal */
+  --encre-douce: #4a4845;     /* texte secondaire : signaux, notes, légendes */
+  --filet: #d4d2cd;           /* filets fins et bordures décoratives */
+  --filet-fort: #8a8782;      /* bordures de champs de formulaire (3:1 au moins) */
+  --rouge: #c2361b;           /* rouge des rubriques (vermillon) */
+  --sur-rouge: #ffffff;       /* texte posé sur un aplat rouge (marqueur du plan) */
+  --voile: rgba(22, 21, 20, 0.55); /* fond derrière une fenêtre */
+
+  /* Couleurs liturgiques — réservées à l'Ordo (bandeau .bandeau-liturgique).
+     Les mêmes teintes servent dans les deux thèmes ; chaque pastille est
+     cerclée d'un filet --filet-fort (3:1 au moins sur le papier), ce qui la
+     garde visible même quand sa teinte est proche du fond (blanc en clair,
+     noir ou violet en sombre). */
+  --liturgie-blanc: #ffffff;
+  --liturgie-rouge: #b3241b;
+  --liturgie-vert: #2f6b3a;
+  --liturgie-violet: #5b2a6e;
+  --liturgie-rose: #d98aa6;
+  --liturgie-noir: #111111;
+
+  /* Typographie */
+  --police-texte: "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --taille-texte: 1.1875rem;  /* 19 px : la Garamond a un petit œil, il lui faut du corps */
+  --interligne: 1.5;
+  --taille-petite: 0.875em;   /* notes, légendes */
+  --espacement-capitales: 0.08em; /* lettrage des capitales et petites capitales */
+
+  /* Espacements et mesures */
+  --marge-page: 1.25rem;      /* marge latérale sur téléphone */
+  --mesure: 38rem;            /* largeur de lecture d'un texte courant (~70 signes) */
+  --espace-1: 0.25rem;
+  --espace-2: 0.5rem;
+  --espace-3: 1rem;
+  --espace-4: 1.5rem;
+  --espace-5: 2.5rem;
+  --cible-tactile: 44px;      /* hauteur minimale d'une zone cliquable */
+  --arrondi: 2px;             /* coins presque droits, comme un livre */
+
+  color-scheme: light;
+}
+
+/* Thème sombre : gris très foncé (pas de noir pur), texte blanc cassé,
+   rouge éclairci. Les mêmes valeurs servent au réglage de l'appareil et
+   au choix explicite par le bouton ; elles sont donc écrites deux fois.
+   Limité à l'écran : l'impression se fait toujours en thème clair. */
+@media screen {
+  :root[data-theme="sombre"] {
+    --papier: #1c1b1a;
+    --papier-retrait: #252422;
+    --encre: #ecebe7;
+    --encre-douce: #b4b1ab;
+    --filet: #3d3b38;
+    --filet-fort: #8a8782;
+    --rouge: #f0735a;
+    --sur-rouge: #1c1b1a;
+    --voile: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --papier: #1c1b1a;
+    --papier-retrait: #252422;
+    --encre: #ecebe7;
+    --encre-douce: #b4b1ab;
+    --filet: #3d3b38;
+    --filet-fort: #8a8782;
+    --rouge: #f0735a;
+    --sur-rouge: #1c1b1a;
+    --voile: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+
+
+/* ---------- 3. Base typographique ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: var(--interligne);
+  color: var(--encre);
+  background: var(--papier);
+  font-variant-numeric: oldstyle-nums;  /* chiffres elzéviriens, comme dans un livre */
+  font-kerning: normal;
+  font-synthesis: none;   /* pas de faux gras ni de fausses petites capitales */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 400;       /* les titres se distinguent par la taille et les capitales, pas par le gras */
+  line-height: 1.2;
+  margin: 0;
+}
+
+p { margin: 0 0 var(--espace-2); }
+
+strong, b { font-weight: 600; }
+
+/* Le latin est toujours en italique */
+i[lang="la"], em[lang="la"], [lang="la"] { font-style: italic; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--rouge);
+}
+a:hover { color: var(--rouge); }
+
+/* Focus clavier : un trait d'encre net, jamais supprimé */
+:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 2px;
+}
+
+/* Utilitaires typographiques */
+.petites-capitales { font-variant-caps: all-small-caps; letter-spacing: var(--espacement-capitales); }
+.discret { color: var(--encre-douce); }
+.visuellement-cache {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.seulement-impression { display: none; }
+
+
+/* ---------- 4. En-tête du site et navigation ---------- */
+
+.entete-site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--espace-3);
+  padding: var(--espace-2) var(--marge-page) 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+/* Nom du site : petites capitales espacées, comme une ligne de titre courant */
+.nom-site {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-tactile);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  font-size: 1.15em;
+  text-decoration: none;
+  color: var(--encre);
+}
+.nom-site:hover { color: var(--encre); }
+.nom-site .croix { color: var(--rouge); margin-right: 0.35em; letter-spacing: 0; }
+
+/* Navigation : une ligne sous le nom sur téléphone, à droite sur ordinateur */
+.nav-site { order: 3; flex: 1 0 100%; }
+.nav-site ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-site a, .nav-site .a-venir {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-tactile);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+/* Page courante : filet rouge sous le mot (et aria-current pour les lecteurs d'écran) */
+.nav-site a[aria-current="page"] { border-bottom-color: var(--rouge); }
+/* Section à venir : pas de lien, nom en italique, mention « à venir » en toutes lettres.
+   Sur un téléphone étroit, la mention n'est lue que par les lecteurs d'écran
+   (l'italique suffit à distinguer l'entrée inactive ; l'accueil la décrit). */
+.nav-site .a-venir { color: var(--encre-douce); cursor: default; font-style: italic; }
+.nav-site .a-venir small { font-variant-caps: normal; letter-spacing: 0; font-size: 0.8em; margin-left: 0.3em; }
+@media (max-width: 479px) {
+  .nav-site .a-venir small {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+/* Bouton de thème : un mot, pas d'icône */
+.bouton-theme {
+  order: 2;
+  min-height: var(--cible-tactile);
+  padding: 0 var(--espace-2);
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  font: inherit;
+  font-size: var(--taille-petite);
+  font-style: italic;
+  cursor: pointer;
+}
+.bouton-theme:hover { color: var(--encre); text-decoration: underline; text-decoration-color: var(--rouge); }
+
+@media (min-width: 768px) {
+  .entete-site { padding: var(--espace-2) var(--espace-4) 0; flex-wrap: nowrap; }
+  .nav-site { order: 2; flex: 0 1 auto; }
+  .bouton-theme { order: 3; }
+}
+
+
+/* ---------- 5. Pied de page ---------- */
+
+.pied-site {
+  margin-top: var(--espace-5);
+  padding: var(--espace-3) var(--marge-page) var(--espace-4);
+  border-top: 1px solid var(--filet);
+  color: var(--encre-douce);
+  font-size: var(--taille-petite);
+  text-align: center;
+}
+.pied-site p { margin: 0 0 var(--espace-1); }
+
+
+/* ---------- 6. Composants communs ---------- */
+
+/* Rubrique dans le texte : en rouge, comme dans le missel. Le rouge n'est
+   jamais seul : la rubrique est aussi en italique (et .rubrique-signe ajoute
+   un signe en tête). */
+.rubrique { color: var(--rouge); font-style: italic; }
+.rubrique-marque {
+  color: var(--rouge);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+
+/* Titre d'une partie de la messe : capitales espacées, filet rouge fin dessous */
+.titre-partie-messe {
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding-bottom: var(--espace-1);
+  border-bottom: 1px solid var(--rouge);
+  margin: var(--espace-5) 0 var(--espace-3);
+}
+.titre-partie-messe .reference { text-transform: none; letter-spacing: 0; font-style: italic; color: var(--encre-douce); margin-left: 0.4em; }
+
+/* Bloc bilingue : latin et français en regard sur ordinateur,
+   à la suite l'un de l'autre sur téléphone. */
+.bilingue { margin: 0 0 var(--espace-3); }
+.bilingue > [lang="la"] { font-style: normal; }   /* le latin d'un texte suivi reste en romain, comme au missel */
+.bilingue > [lang="fr"] { margin-top: var(--espace-1); color: var(--encre-douce); }
+@media (min-width: 768px) {
+  .bilingue { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--espace-4); }
+  .bilingue > [lang="fr"] { margin-top: 0; }
+}
+/* Signes ℣ et ℟ en rouge, comme dans les livres liturgiques */
+.signe-versicule, .signe-repons, .signe-croix { color: var(--rouge); font-style: normal; }
+
+/* Bandeau de couleur liturgique (Ordo) : une pastille carrée cerclée d'un
+   filet, plus le nom de la couleur en toutes lettres. */
+.bandeau-liturgique {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  padding: var(--espace-2) 0;
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+.bandeau-liturgique::before {
+  content: "";
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  border: 1px solid var(--filet-fort);
+  background: var(--couleur-liturgique, transparent);
+}
+.liturgie-blanc { --couleur-liturgique: var(--liturgie-blanc); }
+.liturgie-rouge { --couleur-liturgique: var(--liturgie-rouge); }
+.liturgie-vert { --couleur-liturgique: var(--liturgie-vert); }
+.liturgie-violet { --couleur-liturgique: var(--liturgie-violet); }
+.liturgie-rose { --couleur-liturgique: var(--liturgie-rose); }
+.liturgie-noir { --couleur-liturgique: var(--liturgie-noir); }
+
+/* Champs de formulaire : filet fin, coins presque droits */
+button, select, input { font: inherit; color: inherit; }
+select, .bouton {
+  min-height: var(--cible-tactile);
+  padding: var(--espace-1) var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+}
+.bouton { cursor: pointer; }
+.bouton:hover { border-color: var(--encre); }
+input[type="checkbox"], input[type="range"] { accent-color: var(--rouge); }
+
+/* Note de bas de bloc, en petit corps */
+.note-commune { font-size: var(--taille-petite); color: var(--encre-douce); }
+
+
+/* ---------- 7. Impression ---------- */
+@media print {
+  /* Les variables sombres ne s'appliquent qu'à l'écran : ici, papier blanc pur */
+  :root { --papier: #ffffff; --encre: #000000; --encre-douce: #333333; --filet: #999999; }
+  .entete-site, .pied-site, .bouton-theme { display: none !important; }
+  .seulement-impression { display: block; }
+  body { background: #fff; color: #000; }
+}

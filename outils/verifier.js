@@ -4,7 +4,8 @@
    Lancer depuis le dossier du projet :   node outils/verifier.js
 
    Le script charge les fichiers de données et le moteur exactement dans
-   l'ordre de index.html, puis contrôle :
+   l'ordre de ceremonial.html (sauf js/theme.js, propre au navigateur),
+   puis contrôle :
      1. les références : chaque rôle, partie, position, terme du glossaire,
         niveau, voix et point « à vérifier » cité dans les données existe ;
      2. toutes les configurations (type × évêque × parties facultatives ×
@@ -17,7 +18,9 @@
         mention de l'évêque ; sans aspersion, aucune mention de l'aspersion ;
         jamais de tournure conditionnelle (« en présence de l'évêque »,
         « avec l'aspersion », « sans cérémoniaire », « à 4 servants »…) :
-        chaque cas a ses propres actions.
+        chaque cas a ses propres actions ;
+     6. les chemins : chaque fichier appelé par une page (href, src) ou
+        par une feuille de style (url()) existe dans le dossier.
    Il termine avec le code 1 s'il y a au moins une erreur.
    ========================================================================= */
 
@@ -36,11 +39,16 @@ function avertir(message) { avertissements.push(message); }
 function lire(relatif) { return fs.readFileSync(path.join(RACINE, relatif), 'utf8'); }
 
 /* ---------------------------------------------------------------------
-   Chargement des scripts dans l'ordre de index.html
+   Chargement des scripts dans l'ordre de ceremonial.html
+   (js/theme.js est écarté : il agit sur la page affichée, pas sur les données)
    --------------------------------------------------------------------- */
-var index = lire('index.html');
+var PAGE_CEREMONIAL = 'ceremonial.html';
+var index = lire(PAGE_CEREMONIAL);
 var scripts = [];
-index.replace(/<script\s+src="([^"]+)"\s*><\/script>/g, function (tout, src) { scripts.push(src); return tout; });
+index.replace(/<script\s+src="([^"]+)"\s*><\/script>/g, function (tout, src) {
+  if (src !== 'js/theme.js') scripts.push(src);
+  return tout;
+});
 
 var contexte = vm.createContext({ console: console });
 scripts.forEach(function (src) {
@@ -427,18 +435,43 @@ ouverts.forEach(function (v) {
    3 et 4. Code du site : pas d'Internet, pas de module ; pas de citation
    de page ou de chapitre
    --------------------------------------------------------------------- */
+/* Pages HTML (racine et maquettes/), feuilles de style et scripts du site. */
 function fichiersSite() {
-  var liste = ['index.html', 'css/style.css'];
-  function parcourir(dossier) {
-    fs.readdirSync(path.join(RACINE, dossier)).forEach(function (nom) {
-      var rel = dossier + '/' + nom;
-      if (fs.statSync(path.join(RACINE, rel)).isDirectory()) parcourir(rel);
-      else if (/\.js$/.test(nom)) liste.push(rel);
+  var liste = [];
+  function parcourir(dossier, motif, recursif) {
+    var chemin = path.join(RACINE, dossier);
+    if (!fs.existsSync(chemin)) return;
+    fs.readdirSync(chemin).forEach(function (nom) {
+      var rel = (dossier === '.' ? '' : dossier + '/') + nom;
+      if (fs.statSync(path.join(RACINE, rel)).isDirectory()) { if (recursif) parcourir(rel, motif, true); }
+      else if (motif.test(nom)) liste.push(rel);
     });
   }
-  parcourir('js');
+  parcourir('.', /\.html$/, false);
+  parcourir('maquettes', /\.html$/, false);
+  parcourir('css', /\.css$/, true);
+  parcourir('js', /\.js$/, true);
   return liste;
 }
+
+/* 6. Chemins : href et src des pages, url() des feuilles de style.
+   Les ancres (#…), les adresses de données et les liens vides sont ignorés. */
+fichiersSite().forEach(function (rel) {
+  var texte = lire(rel);
+  var dossier = path.dirname(rel);
+  var cibles = [];
+  if (/\.html$/.test(rel)) {
+    texte.replace(/\s(?:href|src)="([^"]+)"/g, function (t, c) { cibles.push(c); return t; });
+  } else if (/\.css$/.test(rel)) {
+    texte.replace(/url\(\s*["']?([^"')]+)["']?\s*\)/g, function (t, c) { cibles.push(c); return t; });
+  }
+  cibles.forEach(function (c) {
+    if (/^(#|data:|mailto:)/.test(c)) return;
+    var fichier = c.split('#')[0].split('?')[0];
+    if (!fichier) return;
+    if (!fs.existsSync(path.join(RACINE, dossier, fichier))) erreur(rel + ' : fichier introuvable « ' + c + ' »');
+  });
+});
 
 var INTERDITS = [
   { motif: /https?:\/\//i, message: 'adresse Internet' },

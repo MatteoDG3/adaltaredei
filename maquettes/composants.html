@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Composants — Ad altare Dei</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/commun.css">
+  <!-- ceremonial.css seulement pour la section « Propres au Cérémonial » -->
+  <link rel="stylesheet" href="../css/ceremonial.css">
+  <style>
+    /* Mise en page de cette page de démonstration uniquement */
+    .demo { max-width: 52rem; margin: 0 auto; padding: var(--espace-4) var(--marge-page) var(--espace-5); }
+    .demo > h1 { font-size: 1.6em; font-variant-caps: all-small-caps; letter-spacing: 0.12em; margin: var(--espace-3) 0 var(--espace-2); }
+    .demo-section { margin-top: var(--espace-5); }
+    .demo-section > h2 { font-size: 0.95em; font-variant-caps: all-small-caps; letter-spacing: 0.12em; color: var(--encre-douce); margin-bottom: var(--espace-3); }
+    .demo-classe { font-size: var(--taille-petite); color: var(--encre-douce); font-style: italic; margin: var(--espace-1) 0 var(--espace-3); }
+    .demo-classe code { font-style: normal; font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; }
+    .nuancier { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--espace-2); }
+    @media (min-width: 768px) { .nuancier { grid-template-columns: 1fr 1fr; } }
+    .nuancier li { display: flex; align-items: center; gap: var(--espace-2); }
+    .pastille-demo { flex: none; width: 2.2rem; height: 2.2rem; border: 1px solid var(--filet-fort); }
+    .bandeaux { display: grid; gap: var(--espace-2); }
+    .demo .action { max-width: 40rem; }
+    .demo-formulaire { display: grid; gap: var(--espace-2); max-width: 22rem; }
+  </style>
+</head>
+<body>
+  <header class="entete-site">
+    <a class="nom-site" href="../index.html">Ad altare Dei</a>
+    <nav class="nav-site" aria-label="Sections du site">
+      <ul>
+        <li><a href="../ceremonial.html">Cérémonial</a></li>
+        <li><span class="a-venir" aria-disabled="true">Missel<small>à venir</small></span></li>
+        <li><span class="a-venir" aria-disabled="true">Ordo<small>à venir</small></span></li>
+      </ul>
+    </nav>
+    <button type="button" class="bouton-theme">Thème sombre</button>
+  </header>
+
+  <main class="demo">
+    <h1>Composants communs</h1>
+    <p>Chaque composant de <code>css/commun.css</code>, dans le thème choisi (bouton en haut à droite). Les règles d’emploi sont dans <code>DESIGN.md</code>.</p>
+
+    <!-- 1. Couleurs -->
+    <section class="demo-section">
+      <h2>Couleurs</h2>
+      <ul class="nuancier">
+        <li><span class="pastille-demo" style="background: var(--papier)"></span><span><strong>Papier</strong> <code>--papier</code> · clair #fbfbfa, sombre #1c1b1a</span></li>
+        <li><span class="pastille-demo" style="background: var(--encre)"></span><span><strong>Encre</strong> <code>--encre</code> · clair #161514, sombre #ecebe7</span></li>
+        <li><span class="pastille-demo" style="background: var(--encre-douce)"></span><span><strong>Encre douce</strong> <code>--encre-douce</code> · clair #4a4845, sombre #b4b1ab</span></li>
+        <li><span class="pastille-demo" style="background: var(--rouge)"></span><span><strong>Rouge des rubriques</strong> <code>--rouge</code> · clair #c2361b, sombre #f0735a</span></li>
+        <li><span class="pastille-demo" style="background: var(--filet)"></span><span><strong>Filet</strong> <code>--filet</code> · décor seulement</span></li>
+        <li><span class="pastille-demo" style="background: var(--filet-fort)"></span><span><strong>Filet fort</strong> <code>--filet-fort</code> · bords des champs</span></li>
+      </ul>
+    </section>
+
+    <!-- 2. Typographie -->
+    <section class="demo-section">
+      <h2>Typographie</h2>
+      <p>Texte courant en EB Garamond, avec chiffres elzéviriens (1962, 23 parties). Le <i lang="la">latin</i> est en italique, les <span class="petites-capitales">petites capitales</span> servent aux intitulés, le <strong>demi-gras</strong> reste exceptionnel.</p>
+      <p class="discret">Texte secondaire en encre douce : signaux, notes, légendes.</p>
+      <p class="note-commune">Note en petit corps (<code>.note-commune</code>).</p>
+      <p class="demo-classe">Classes : <code>.petites-capitales</code>, <code>.discret</code>, <code>.note-commune</code></p>
+    </section>
+
+    <!-- 3. Titre de partie de la messe -->
+    <section class="demo-section">
+      <h2>Titre de partie de la messe</h2>
+      <h3 class="titre-partie-messe">Prières au bas de l’autel <span class="reference">Psaume 42</span></h3>
+      <p class="demo-classe">Classe : <code>.titre-partie-messe</code> (et <code>.reference</code>) : capitales espacées, filet rouge fin dessous.</p>
+    </section>
+
+    <!-- 4. Rubrique dans le texte -->
+    <section class="demo-section">
+      <h2>Rubrique dans le texte</h2>
+      <p class="rubrique">Le prêtre, debout au bas de l’autel, fait le signe de la croix et commence à voix intelligible :</p>
+      <p lang="la" style="font-style: normal"><span class="signe-croix">+</span> In nómine Patris, et Fílii, et Spíritus Sancti. Amen.</p>
+      <p><span class="rubrique-marque">Rubrique</span> — marque en petites capitales, pour introduire une consigne dans un texte noir.</p>
+      <p class="demo-classe">Classes : <code>.rubrique</code> (rouge et italique), <code>.rubrique-marque</code>, <code>.signe-croix</code>. Le rouge n’est jamais seul : italique, petites capitales ou signe.</p>
+    </section>
+
+    <!-- 5. Bloc bilingue -->
+    <section class="demo-section">
+      <h2>Bloc bilingue (Missel)</h2>
+      <div class="bilingue">
+        <p lang="la"><span class="signe-versicule">℣.</span> Introíbo ad altáre Dei.<br><span class="signe-repons">℟.</span> Ad Deum qui lætíficat juventútem meam.</p>
+        <p lang="fr"><span class="signe-versicule">℣.</span> Je monterai à l’autel de Dieu.<br><span class="signe-repons">℟.</span> Vers Dieu qui réjouit ma jeunesse.</p>
+      </div>
+      <div class="bilingue">
+        <p lang="la"><span class="signe-versicule">℣.</span> Iúdica me, Deus, et discérne causam meam de gente non sancta : ab hómine iníquo et dolóso érue me.</p>
+        <p lang="fr"><span class="signe-versicule">℣.</span> Jugez-moi, ô Dieu, et distinguez ma cause de celle d’une nation impie : délivrez-moi de l’homme injuste et trompeur.</p>
+      </div>
+      <p class="demo-classe">Classe : <code>.bilingue</code> avec un enfant <code>lang="la"</code> puis un enfant <code>lang="fr"</code>. En regard dès 768 px, à la suite sur téléphone. Signes : <code>.signe-versicule</code>, <code>.signe-repons</code>.</p>
+    </section>
+
+    <!-- 6. Bandeau de couleur liturgique -->
+    <section class="demo-section">
+      <h2>Bandeau de couleur liturgique (Ordo)</h2>
+      <div class="bandeaux">
+        <p class="bandeau-liturgique liturgie-blanc">Ornements blancs</p>
+        <p class="bandeau-liturgique liturgie-rouge">Ornements rouges</p>
+        <p class="bandeau-liturgique liturgie-vert">Ornements verts</p>
+        <p class="bandeau-liturgique liturgie-violet">Ornements violets</p>
+        <p class="bandeau-liturgique liturgie-rose">Ornements roses</p>
+        <p class="bandeau-liturgique liturgie-noir">Ornements noirs</p>
+      </div>
+      <p class="demo-classe">Classes : <code>.bandeau-liturgique</code> + <code>.liturgie-blanc</code>, <code>-rouge</code>, <code>-vert</code>, <code>-violet</code>, <code>-rose</code>, <code>-noir</code>. La couleur est toujours nommée en toutes lettres ; ces couleurs sont réservées à l’Ordo.</p>
+    </section>
+
+    <!-- 7. Formulaires -->
+    <section class="demo-section">
+      <h2>Champs de formulaire</h2>
+      <form class="demo-formulaire" onsubmit="return false;">
+        <label for="demo-select" class="petites-capitales">Type de messe</label>
+        <select id="demo-select"><option>Messe basse</option><option>Messe chantée</option><option>Messe solennelle</option></select>
+        <label><input type="checkbox" checked> Case à cocher</label>
+        <label for="demo-curseur" class="petites-capitales">Curseur</label>
+        <input type="range" id="demo-curseur" min="1" max="9" value="4">
+        <button type="button" class="bouton">Bouton</button>
+      </form>
+      <p class="demo-classe">Classes : <code>select</code>, <code>.bouton</code> ; cases et curseurs prennent le rouge (<code>accent-color</code>). Zones cliquables d’au moins 44 px.</p>
+    </section>
+
+    <!-- 8. Propres au Cérémonial -->
+    <section class="demo-section">
+      <h2>Propres au Cérémonial (ceremonial.css)</h2>
+      <p class="legende-niveaux">Niveaux : <span class="niveau niveau-rubrique">rubrique</span> <span class="niveau niveau-usage">usage courant</span> <span class="niveau niveau-verifier">à vérifier</span></p>
+      <ol class="actions">
+        <li class="action">
+          <p class="etiquettes"><span class="niveau niveau-rubrique">rubrique</span></p>
+          <p class="signal"><span class="champ">Signal</span> Le célébrant a dit <i lang="la">Veni, sanctificator</i>.</p>
+          <p class="geste">Il présente l’encensoir ouvert pour l’imposition de l’encens.</p>
+          <p class="meta"><span class="champ">Position</span> Marchepied, à la droite du diacre</p>
+        </li>
+        <li class="action choisi">
+          <p class="etiquettes"><span class="niveau niveau-usage">usage courant</span> <span class="fonction">au titre de&#8239;: Naviculaire</span></p>
+          <p class="signal"><span class="champ">Signal</span> Exemple d’action montrée sur le plan (filet rouge vertical).</p>
+          <p class="geste">Une fonction reprise d’un autre rôle est indiquée sous le niveau.</p>
+        </li>
+        <li class="action">
+          <p class="etiquettes"><span class="niveau niveau-verifier">à vérifier</span></p>
+          <p class="signal"><span class="champ">Signal</span> Niveau encore géré par le moteur, sans emploi aujourd’hui.</p>
+          <p class="geste">Signe ‡ puis mention en toutes lettres, sans mise en avant.</p>
+        </li>
+      </ol>
+      <p class="preparation">Contenu en préparation.</p>
+    </section>
+  </main>
+
+  <footer class="pied-site">
+    <p><i lang="la">Ad altare Dei</i> · page de démonstration des composants</p>
+  </footer>
+</body>
+</html>

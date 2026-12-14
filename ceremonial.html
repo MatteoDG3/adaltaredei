@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cérémonial — Ad altare Dei</title>
+  <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/ceremonial.css">
+</head>
+<body>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="entete-site">
+    <a class="nom-site" href="index.html">Ad altare Dei</a>
+    <nav class="nav-site" aria-label="Sections du site">
+      <ul>
+        <li><a href="ceremonial.html" aria-current="page">Cérémonial</a></li>
+        <li><span class="a-venir" aria-disabled="true">Missel<small>à venir</small></span></li>
+        <li><span class="a-venir" aria-disabled="true">Ordo<small>à venir</small></span></li>
+      </ul>
+    </nav>
+    <button type="button" class="bouton-theme">Thème sombre</button>
+  </header>
+
+  <!-- En-tête imprimé seulement -->
+  <p id="entete-impression" class="seulement-impression">Ad altare Dei · Cérémonial selon le Missel romain de 1962 — <span id="resume-impression"></span></p>
+
+  <div class="mise-en-page" id="mise-en-page">
+
+    <!-- Colonne de gauche (ordinateur) / panneau repliable en haut (téléphone) -->
+    <aside id="parametres" class="parametres">
+      <button type="button" id="bouton-parametres" class="bouton-parametres" aria-controls="formulaire" aria-expanded="true">
+        <span class="titre-site">Paramètres</span>
+        <span id="resume-parametres" class="resume-parametres"></span>
+      </button>
+
+      <form id="formulaire" class="formulaire" onsubmit="return false;">
+        <h1 class="titre-ordinateur">Cérémonial<small>Missel romain de 1962</small></h1>
+
+        <label class="champ-form" for="choix-type">Type de messe</label>
+        <select id="choix-type"></select>
+
+        <label class="case"><input type="checkbox" id="choix-eveque"> Évêque diocésain présent</label>
+        <p id="explication-eveque" class="explication" hidden></p>
+
+        <div id="zone-facultatives"></div>
+
+        <label class="champ-form" for="choix-servants">Servants : <strong id="valeur-servants"></strong>
+          <span class="discret">(<span id="limites-servants"></span>, cérémoniaire compris, clergé non compté)</span></label>
+        <input type="range" id="choix-servants" step="1">
+        <p id="composition" class="composition"></p>
+
+        <label class="champ-form" for="choix-role">Rôle</label>
+        <select id="choix-role"></select>
+
+        <div class="boutons">
+          <button type="button" id="bouton-glossaire">Glossaire</button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- Colonne centrale : fiche ou vue d'ensemble -->
+    <main class="centre">
+      <nav id="sommaire" class="zone-sommaire" aria-label="Sommaire"></nav>
+      <div id="contenu"></div>
+    </main>
+
+    <!-- Colonne de droite : plan du chœur -->
+    <div id="colonne-plan" class="colonne-plan">
+      <figure id="plan" class="plan">
+        <!-- Visible quand le plan est replié : un clic le rouvre -->
+        <button type="button" id="onglet-plan" class="onglet-plan" aria-controls="corps-plan" aria-expanded="false">Plan du chœur</button>
+        <div id="corps-plan" class="corps-plan">
+          <figcaption>
+            <strong id="titre-plan">Plan du chœur</strong>
+            <button type="button" id="replier-plan" class="replier-plan" aria-controls="corps-plan" aria-expanded="true">Replier</button>
+          </figcaption>
+          <svg id="svg-plan" viewBox="0 0 400 520" role="img" aria-label="Plan du chœur vu de dessus, autel en haut"></svg>
+          <ul id="legende-plan" class="legende-plan"></ul>
+          <p class="discret">Schéma indicatif, vu de dessus depuis la nef : la disposition réelle dépend de chaque église.</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Pied de page commun -->
+  <footer class="pied-site">
+    <p>Sources : rubriques du Missel romain de 1962 ; Fortescue, O’Connell et Reid, <i>The Ceremonies of the Roman Rite Described</i> ; Le Vavasseur, Haegy et Stercky, <i>Manuel de liturgie et cérémonial selon le rit romain</i> ; <i lang="la">Caeremoniale Episcoporum</i>.</p>
+    <p>Les usages varient selon les lieux : les actions d’<i>usage courant</i> sont signalées comme telles.</p>
+  </footer>
+
+  <!-- Fenêtre du glossaire -->
+  <div id="fenetre" class="fenetre" hidden>
+    <div class="cadre-fenetre" role="dialog" aria-modal="true" aria-labelledby="titre-fenetre">
+      <button type="button" id="fermer-fenetre" class="fermer-fenetre">Fermer</button>
+      <div id="contenu-fenetre"></div>
+    </div>
+  </div>
+
+  <!-- Données (chaque fichier définit une variable globale), puis moteur -->
+  <script src="js/donnees/commun.js"></script>
+  <script src="js/donnees/aspersion.js"></script>
+  <script src="js/donnees/basse.js"></script>
+  <script src="js/donnees/chantee.js"></script>
+  <script src="js/donnees/solennelle.js"></script>
+  <script src="js/donnees/pontificale.js"></script>
+  <script src="js/plan-choeur.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ Sources : rubriques du Missel de 1962 ; Fortescue, O’Connell et Reid, *The Cer
 
 ## Ouvrir le site
 
-- **Sur ordinateur** : double-cliquer sur `index.html`. Aucun serveur ni connexion n’est nécessaire.
+- **Sur ordinateur** : double-cliquer sur `index.html` (accueil) ou directement sur `ceremonial.html` (le Cérémonial). Aucun serveur ni connexion n’est nécessaire.
 - **Sur téléphone, en ligne** : ouvrir https://matteodg3.github.io/adaltaredei/
 - **Sur téléphone, hors ligne** : copier le fichier `dist/messe-tridentine.html` sur le téléphone, puis l’ouvrir avec un navigateur.
   - Sur Android, utiliser Chrome ou Firefox.
@@ -44,7 +44,7 @@ Champs facultatifs :
 - `moment` (facultatif) : un mot commun aux actions de plusieurs rôles qui se font au même instant (par exemple `'gloria-patri'`) ; quand on choisit l'une d'elles, le plan place les autres rôles à la position de leur action correspondante. Sans `moment`, le plan les aligne sur les actions qui ont le même signal.
 - `moments` (dans `DONNEES_TYPES.<type>`) : pour chaque partie, la liste ordonnée de ses moments. Quand elle existe, le plan suit le déroulement : un rôle sans action au moment choisi reste là où l’a laissé sa dernière action (ou la partie précédente).
 - `positionApres` (facultatif) : l’endroit où l’action laisse le rôle ; `parcours` (facultatif) : liste `[{ moment, position }]` des endroits où il passe à des moments plus tardifs, pendant la même action ; `horsPlan: true` : action d’exception (par exemple quand personne ne communie), décrite dans la fiche mais ignorée par le plan.
-- Le plan du chœur se replie avec le bouton × ; un onglet « Positions » le rouvre (le choix est mémorisé).
+- Le plan du chœur se replie avec le bouton « Replier » ; le bouton « Plan du chœur » le rouvre (le choix est mémorisé).
 
 Options facultatives (`PARTIES_FACULTATIVES`) : chacune donne un `libelle` (la case à cocher), un `libelleCourt` (le résumé d’une ligne), `insererAvant` et la liste `parties` qu’elle ajoute (vide si l’option ne fait que changer des actions existantes, comme l’épître chantée par le cérémoniaire, définie en tête de `chantee.js`). Un champ `si` facultatif limite la case aux états où sa condition est remplie (par exemple `si: { rolePresent: 'ceremoniaire' }`). Pour qu’une configuration la propose, on ajoute son identifiant à la liste `facultatives` de la configuration ; les actions concernées portent `si: { avec: [...] }` ou `si: { sans: [...] }`.
 
@@ -73,7 +73,25 @@ Le script vérifie que les rôles, les positions, les termes du glossaire et les
 node outils/assembler.js
 ```
 
-Ce script produit `dist/messe-tridentine.html`, un fichier unique qui contient tout le site. Relancez-le après chaque correction.
+Ce script produit `dist/messe-tridentine.html`, un fichier unique qui contient tout le Cérémonial (styles, scripts et police compris). Relancez-le après chaque correction.
+
+```
+node outils/contrastes.js
+```
+
+Ce script calcule les contrastes des couleurs des deux thèmes (norme WCAG AA). Relancez-le après tout changement de couleur.
+
+## Présentation
+
+La charte graphique est dans `DESIGN.md`.
+
+| Fichier | Contenu |
+|---|---|
+| `css/commun.css` | variables des thèmes clair et sombre, typographie, en-tête, pied de page, composants communs |
+| `css/accueil.css`, `css/ceremonial.css` | styles propres à chaque page (impression comprise) |
+| `js/theme.js` | thème clair ou sombre, choix mémorisé |
+| `fonts/` | police EB Garamond (licence SIL Open Font License, `fonts/OFL.txt`) |
+| `maquettes/composants.html` | tous les composants communs, y compris ceux préparés pour le Missel et l’Ordo |
 
 ## Suivi du projet
 

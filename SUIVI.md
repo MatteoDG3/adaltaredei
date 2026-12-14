@@ -9,6 +9,7 @@
 - [x] Phase 4b — solennelle avec évêque : servants (2e cérémoniaire, porte-livre, bougeoir, caudataire, variantes) (12/12)
 - [x] Phase 5 — pontificale au trône (sans aspersion) : 5a clergé (12/12, corrigée V92–V102 le 13/12) ; 5b1 servants du trône (13/12, corrigée V103–V110) ; 5b2 autres servants (13/12)
 - [x] Phase 6 — relecture, fichier unique, README (mode d’emploi, GitHub Pages) (13/12)
+- [x] Refonte graphique A–C (14/12) : accueil index.html, Cérémonial dans ceremonial.html, charte DESIGN.md, EB Garamond intégrée, thèmes clair/sombre ; CLAUDE.md mis à jour à la demande de l’utilisateur
 
 ## Phase en cours
 Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvois aux sources ; plus aucune tournure conditionnelle dans les fiches (évêque, aspersion, nombre de servants, rôle présent) : une action ou une variante { si, texte } par cas, contrôlé par verifier.js. 13/12 (soir) : aucun renvoi « comme à la messe… » ; sommaire = une seule partie ouverte ; chantée : cérémoniaire *in plano* côté Épître aux Kyrie, Gloria, Credo récités ; option « épître chantée par le cérémoniaire » (facultative sans partie, avec `si`) ; évangile refait (imposition côte à côte, Munda cor au milieu, acolytes à l’extrémité côté Évangile) ; sermon : manipule sur le missel, chasuble pliée sur l’autel, barrette pour la chaire.
@@ -16,9 +17,9 @@ Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sa
 ## Décisions prises
 - Composition : tableau « nombre → rôles » (RECAPITULATIF, section 3), repris tel quel. Paires (acolytes, porte-flambeaux) : quand une paire entre, le naviculaire disparaît (repris par le thuriféraire) puis revient au cran suivant.
 - Niveaux : « rubrique » = Missel, CE ou norme de Fortescue ; « usage » = coutumier ; « à vérifier ».
-- « Céroféraire » évité (sens opposés chez Le Vavasseur et dans le CE) ; cérémoniaires et serviteurs
-  de l'évêque comptés comme servants, même si les textes les veulent clercs.
+- « Céroféraire » évité (sens opposés chez Le Vavasseur et dans le CE) ; cérémoniaires et serviteurs de l'évêque comptés comme servants, même si les textes les veulent clercs.
 - Node.js v24, git (main). Moteur pur + Rendu + Interface ; cumul « au titre de » ; captures sur dist/.
+- Présentation (14/12) : EB Garamond 19 px, vermillon #c2361b / #f0735a, niveau en marge ; pas d’entrée « Accueil » ; police sans « locl » (u→v) ; contrastes : outils/contrastes.js.
 - Phase 2 : « redige » accepte { sansEveque, avecEveque } ; conditions unDesRoles/aucunDesRoles ;
   siège de l’évêque sur le plan (elementsPlan siege-eveque) ; compositions.integres = fonction
   reprise décrite dans la fiche du titulaire (conditions roleAbsent), sans « au titre de ».
@@ -26,8 +27,7 @@ Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sa
   Phase 4a : posture/position/en-tête { sansEveque, avecEveque } ; attention { si, texte } ; rolesEnPreparation par config.
   Phase 4b : avec l’évêque, 1er cérémoniaire au trône, 2e à l’autel (fiche copiée de « ceremoniaire » par une fonction en fin de solennelle.js) ; positions pres-trone(-gauche, -droite, -est), bas-ecart-evangile.
   Phase 5a : partie « habillement-trone » ; diacres assistants par une fonction (fin de pontificale.js, {P}/{SIDE} = place au pied des degrés) ; V21 appliqué en 5b2.
-- Chantée : encens ⇔ thuriféraire ; chandeliers des acolytes ⇔ cérémoniaire ; sans cérémoniaire, 1er acolyte : barrette, banquette, missel, clochette, plateau ; à 3 servants, bénitier au
-  thuriféraire ; voile plié côté Épître comme en basse.
+- Chantée : encens ⇔ thuriféraire ; chandeliers des acolytes ⇔ cérémoniaire ; sans cérémoniaire, 1er acolyte : barrette, banquette, missel, clochette, plateau ; à 3 servants, bénitier au thuriféraire ; voile plié côté Épître comme en basse.
 
 ## Corrections demandées par l'utilisateur
 - 11/12, réponses V01–V20 : pontificale sans aspersion, porte-croix sous-diacre, flambeaux 4–8,

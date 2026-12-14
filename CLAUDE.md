@@ -29,7 +29,7 @@ Critères de réussite :
 - Chaque configuration qu'on peut sélectionner affiche un contenu cohérent : jamais de page vide, jamais d'erreur JavaScript.
 - Changer le nombre de servants change vraiment le résultat : des rôles apparaissent ou disparaissent, et les fonctions qu'un servant cumule sont clairement indiquées.
 - Cocher l'aspersion ajoute la partie correspondante dans toutes les fiches concernées, y compris les changements de vêtements du célébrant.
-- Le site s'ouvre par double-clic sur index.html, sans serveur ni connexion.
+- Le site s'ouvre par double-clic sur index.html (accueil) ou ceremonial.html (Cérémonial), sans serveur ni connexion.
 - Aucune rubrique n'est inventée. Tout point incertain, ou qui varie selon les cérémoniaux, est signalé comme tel.
 - Pour corriger une action, il suffit de modifier un fichier de données, jamais le moteur.
 - Le script de vérification passe sans erreur à la fin de chaque phase.
@@ -66,18 +66,25 @@ Contenu d'une fiche de rôle, dans cet ordre :
 5. Points d'attention : erreurs fréquentes, moments délicats, coordination avec les autres rôles.
 
 Architecture technique :
-- HTML, CSS et JavaScript natifs. Aucun framework, aucune bibliothèque, aucune ressource venant d'Internet.
+- HTML, CSS et JavaScript natifs. Aucun framework, aucune bibliothèque, aucune ressource venant d'Internet. La police (EB Garamond, licence OFL) est intégrée au site, dans fonts/, en woff2.
+- Site à plusieurs sections : accueil (index.html), Cérémonial (ceremonial.html), puis Missel et Ordo (à venir, chacun avec son propre prompt). Chaque section a sa page HTML et sa feuille de style propre (css/missel.css, css/ordo.css…) ; css/commun.css ne se modifie pas pour ajouter une section. La charte graphique est dans DESIGN.md.
 - Ouverture directe depuis le disque (adresse file://) : les données sont chargées par des balises script classiques, et chaque fichier de données définit une variable globale. Ni fetch(), ni modules ES : les navigateurs les bloquent dans ce mode.
 - Organisation des fichiers :
-  index.html
-  css/style.css (avec les styles d'impression)
+  index.html (accueil : présentation du site et des sections)
+  ceremonial.html (le Cérémonial)
+  css/commun.css (variables des thèmes clair et sombre, typographie, en-tête, pied de page, composants communs, impression)
+  css/accueil.css, css/ceremonial.css (styles propres à chaque page, dont l'impression A4 des fiches)
+  fonts/ (EB Garamond en woff2 et sa licence OFL.txt)
+  js/theme.js (thème clair ou sombre : chargé dans <head> avant les styles, choix mémorisé)
+  maquettes/composants.html (tous les composants communs, y compris ceux préparés pour le Missel et l'Ordo)
+  DESIGN.md (charte graphique)
   js/app.js (moteur : lit les paramètres, calcule les rôles et les cumuls, affiche les fiches et la vue d'ensemble)
   js/plan-choeur.js (dessin du plan du chœur en SVG)
   js/donnees/commun.js (parties de la cérémonie, positions du plan avec leurs coordonnées, glossaire, réponses latines)
   js/donnees/aspersion.js
   js/donnees/basse.js, chantee.js, solennelle.js, pontificale.js
   outils/verifier.js (vérification automatique, voir <verification_avant_livraison>)
-  outils/assembler.js (produit dist/messe-tridentine.html, un fichier unique qui contient tout le site, pour l'utiliser hors ligne sur téléphone)
+  outils/assembler.js (produit dist/messe-tridentine.html, un fichier unique qui contient tout le Cérémonial, styles, scripts et police compris, pour l'utiliser hors ligne sur téléphone)
 - Tous les fichiers de données existent dès la phase 1. Ceux qui ne sont pas encore rédigés contiennent une structure vide, et le site affiche « Contenu en préparation » pour la partie concernée.
 - Organisation des données : pour chaque configuration (type × évêque présent ou non), indiquer :
   - le clergé présent et la place de l'évêque ;
@@ -94,7 +101,8 @@ Interface :
 - Téléphone (moins de 768 px de large) : les paramètres sont dans un panneau repliable en haut. Une fois replié, il affiche un résumé d'une ligne (ex. « Solennelle · évêque présent · aspersion · 6 servants · Thuriféraire »). Le déroulé se présente en sections qui s'ouvrent et se ferment, et le plan du chœur s'affiche sous l'étape ouverte. Zones cliquables d'au moins 44 px, aucun défilement horizontal.
 - Ordinateur (768 px et plus) : les paramètres restent dans une colonne fixe à gauche ; la fiche est au centre, avec un sommaire des parties ; le plan du chœur est à droite et suit l'étape survolée ou sélectionnée.
 - Même contenu sur les deux appareils ; seule la présentation change.
-- Présentation sobre : police à empattements déjà installée sur l'appareil, contraste élevé, latin en italique, petite étiquette de couleur discrète pour le niveau de chaque action.
+- Présentation sobre, selon DESIGN.md (modèle : la page d'un missel imprimé) : police EB Garamond intégrée, papier et encre noire, une seule couleur d'accent (le rouge des rubriques), contraste conforme à WCAG AA dans les deux thèmes, latin en italique. Niveau de chaque action lisible sans la couleur : « rubrique » en petites capitales rouges, « usage courant » en italique, « à vérifier » précédé du signe ‡.
+- Thème clair et thème sombre : le site suit le réglage de l'appareil ; un bouton permet de le changer et ce choix est mémorisé (localStorage dans un try/catch), sans clignotement au chargement.
 
 Mise en ligne prévue : un dépôt GitHub publié avec GitHub Pages, pour ouvrir le site sur téléphone par un simple lien.
 </situation>
