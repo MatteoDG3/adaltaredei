@@ -1,22 +1,51 @@
-# Ad altare Dei — cérémonial de la messe tridentine, rôle par rôle
+# Ad altare Dei
 
-Site statique, utilisable hors ligne. Il enseigne à chaque rôle de la messe selon le Missel romain de 1962 (clergé et servants) quoi faire, à quel moment, où et comment. Il couvre :
+Site public pour apprendre et enseigner la messe tridentine selon le Missel romain de 1962. Il s’adresse aux fidèles, aux servants, aux cérémoniaires, aux séminaristes et aux prêtres.
 
-- les messes basse, chantée, solennelle et pontificale au trône ;
+En ligne : https://matteodg3.github.io/adaltaredei/
+
+Le site est statique et fonctionne hors ligne : aucun serveur, aucune connexion, aucune ressource venue d’Internet (la police EB Garamond est intégrée).
+
+## Sections
+
+| Section | Page | État | Contenu |
+|---|---|---|---|
+| Accueil | `index.html` | en ligne | présentation du site et des sections |
+| Cérémonial | `ceremonial.html` | en ligne | pour chaque rôle de la messe, du servant au célébrant : quoi faire, à quel moment, où et comment |
+| Missel | — | à venir | les textes de la messe en latin et en français, avec leurs rubriques |
+| Ordo | — | à venir | le calendrier liturgique, calculé dans le navigateur |
+
+### Le Cérémonial
+
+Il couvre :
+
+- les messes basse, chantée et solennelle ;
 - la présence de l’évêque diocésain ;
-- l’aspersion du dimanche.
+- l’aspersion du dimanche (*Asperges me*, ou *Vidi aquam* au temps pascal).
 
-Sources : rubriques du Missel de 1962 ; Fortescue, O’Connell et Reid, *The Ceremonies of the Roman Rite Described* (source principale) ; Le Vavasseur, Haegy et Stercky (vocabulaire français) ; *Caeremoniale Episcoporum*. Le plan du chœur est indicatif : la disposition réelle dépend de chaque église.
+La messe pontificale au trône est rédigée (`js/donnees/pontificale.js`) mais retirée du menu. Pour la remettre, suivre le commentaire de la fonction `construireTypes` dans `js/app.js`.
+
+Le plan du chœur est indicatif : la disposition réelle dépend de chaque église.
+
+Hors périmètre : messes de Requiem, Semaine sainte, ordinations, exposition du Saint-Sacrement, présence ou célébration d’un évêque autre que l’évêque diocésain.
+
+## Sources et droits
+
+- Rubriques du Missel romain de 1962, qui priment sur toute autre source.
+- Fortescue, O’Connell et Reid, *The Ceremonies of the Roman Rite Described* (source principale) ; Le Vavasseur, Haegy et Stercky, *Manuel de liturgie et cérémonial selon le rit romain* (vocabulaire français) ; *Caeremoniale Episcoporum* (fonctions de l’évêque).
+- Chaque action porte un niveau : « rubrique », « usage courant » ou « à vérifier ».
+- Le texte latin des livres liturgiques est libre. Une traduction française n’est publiée que si elle est dans le domaine public ou rédigée pour le site, et sa source est notée.
+- Police : EB Garamond, sous licence SIL Open Font License (`fonts/OFL.txt`).
 
 ## Ouvrir le site
 
-- **Sur ordinateur** : double-cliquer sur `index.html` (accueil) ou directement sur `ceremonial.html` (le Cérémonial). Aucun serveur ni connexion n’est nécessaire.
-- **Sur téléphone, en ligne** : ouvrir https://matteodg3.github.io/adaltaredei/
-- **Sur téléphone, hors ligne** : copier le fichier `dist/messe-tridentine.html` sur le téléphone, puis l’ouvrir avec un navigateur.
+- **En ligne** : https://matteodg3.github.io/adaltaredei/
+- **Sur ordinateur, depuis le dépôt** : double-cliquer sur `index.html` (accueil) ou sur `ceremonial.html` (le Cérémonial).
+- **Sur téléphone, hors ligne** : copier `dist/messe-tridentine.html`, qui contient tout le Cérémonial, sur le téléphone et l’ouvrir avec un navigateur.
   - Sur Android, utiliser Chrome ou Firefox.
-  - Sur iPhone, l’aperçu de l’app Fichiers peut ne pas exécuter le JavaScript. Dans ce cas, utilisez le lien en ligne.
+  - Sur iPhone, l’aperçu de l’app Fichiers peut ne pas exécuter le JavaScript. Dans ce cas, utiliser le lien en ligne.
 
-## Corriger une action
+## Cérémonial : corriger une action
 
 Le contenu se trouve dans les fichiers de données. Le moteur (`js/app.js`) ne contient aucun texte liturgique.
 
@@ -67,7 +96,7 @@ Quelques fiches sont produites par une petite fonction en fin de fichier, parce 
 node outils/verifier.js
 ```
 
-Le script vérifie que les rôles, les positions, les termes du glossaire et les renvois « à vérifier » cités existent. Il calcule chaque configuration possible (type × évêque × aspersion × nombre de servants) et contrôle chaque fiche. Il vérifie aussi que le code ne contient ni adresse Internet, ni `fetch()`, ni `import`.
+Le script vérifie que les rôles, les positions, les termes du glossaire et les renvois « à vérifier » cités existent. Il calcule chaque configuration possible (type × évêque × aspersion × nombre de servants) et contrôle chaque fiche. Dans toutes les pages, les feuilles de style et les scripts du site, il vérifie aussi qu’il n’y a ni adresse Internet, ni `fetch()`, ni module, ni citation de page ou de chapitre, et que chaque fichier appelé existe.
 
 ```
 node outils/assembler.js
@@ -93,13 +122,21 @@ La charte graphique est dans `DESIGN.md`.
 | `fonts/` | police EB Garamond (licence SIL Open Font License, `fonts/OFL.txt`) |
 | `maquettes/composants.html` | tous les composants communs, y compris ceux préparés pour le Missel et l’Ordo |
 
+## Ajouter une section (Missel, Ordo)
+
+La marche à suivre est dans `DESIGN.md` (section « Ajouter une section ») : une page, une feuille de style propre, et un lien dans la navigation de toutes les pages. `css/commun.css` ne se modifie pas pour ajouter une section.
+
+## Publication
+
+Le site est publié par GitHub Pages à partir de la branche `main` de ce dépôt : tout ce qui est poussé sur `main` est mis en ligne. Avant de pousser, lancer `node outils/verifier.js` et, après une correction du Cérémonial, `node outils/assembler.js`.
+
 ## Suivi du projet
 
 | Fichier | Contenu |
 |---|---|
-| `RECAPITULATIF.md` | pour chaque configuration : clergé, servants, cumuls, aspersion, sources |
+| `CLAUDE.md` | instructions communes à tout le site, pour Claude Code |
+| `.claude/rules/ceremonial.md` | instructions propres au Cérémonial |
+| `RECAPITULATIF.md` | Cérémonial, pour chaque configuration : clergé, servants, cumuls, aspersion, sources |
 | `A_VERIFIER.md` | points douteux, avec la question à poser à un cérémoniaire, et réponses obtenues |
 | `sources/` | réponses complètes du cérémoniaire, avec leurs références |
 | `SUIVI.md` | état du projet d’une session à l’autre |
-
-Exclus : messes de Requiem, Semaine sainte, ordinations, exposition du Saint-Sacrement, présence ou célébration d’un évêque autre que l’évêque diocésain.
