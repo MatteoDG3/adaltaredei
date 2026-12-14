@@ -119,7 +119,7 @@ DONNEES_TYPES.pontificale = {
           position: 'trone',
           actions: [
             { signal: 'Le diacre lui présente la cuiller (*Benedicite, pater reverendissime*).', action: 'Il impose l’encens et le bénit.', position: 'milieu-marchepied', texte: 'Ab illo benedicaris, in cujus honore cremaberis. Amen.', voix: 'basse', livre: 'Missel, Ritus servandus (encensement)', niveau: 'rubrique' },
-            { signal: 'Le diacre lui présente l’encensoir.', action: 'Il encense la croix, puis l’autel, comme à la messe solennelle, le diacre et le sous-diacre soulevant la chasuble ; au coin de l’Épître, il rend l’encensoir au diacre.', position: 'coin-epitre-marchepied', niveau: 'rubrique' },
+            { signal: 'Le diacre lui présente l’encensoir.', action: 'Il encense la croix, puis l’autel, le diacre et le sous-diacre soulevant la chasuble ; au coin de l’Épître, il rend l’encensoir au diacre.', position: 'coin-epitre-marchepied', niveau: 'rubrique' },
             { signal: 'Encensement de l’autel achevé.', action: 'Le diacre lui met la mitre ; tourné vers le peuple au coin de l’Épître, il est encensé par le diacre de trois coups doubles.', position: 'coin-epitre-marchepied', niveau: 'rubrique' },
             { signal: 'Encensé.', action: 'Mitre en tête, il va au trône entre les diacres assistants ; le diacre et le sous-diacre le saluent et vont à la banquette ; au trône, le second diacre assistant lui ôte la mitre précieuse.', position: 'trone', niveau: 'usage', note: 'Mitre ôtée par le second diacre assistant.' },
             { signal: 'Au trône, debout, découvert.', action: 'Il lit l’introït au missel que tient le porte-livre, en se signant au début, puis dit le Kyrie alternativement avec ses assistants.', position: 'trone', texte: 'Introït du jour. — Kyrie, eleison…', voix: 'basse', livre: 'Missel, propre du jour ; Ordinaire de la messe', niveau: 'rubrique' },
@@ -181,7 +181,7 @@ DONNEES_TYPES.pontificale = {
             { signal: 'Mains lavées.', action: 'Mitre en tête, la crosse dans la main gauche, il va à l’autel en bénissant le chœur, le prêtre assistant à sa gauche, le diacre à sa droite, les diacres assistants de part et d’autre ; au bas des marches, il rend la crosse au porte-crosse, le diacre lui ôte la mitre ; il fait la révérence à l’autel et monte au milieu, où le sous-diacre apporte le calice.', position: 'milieu-marchepied', niveau: 'rubrique' },
             { signal: 'Le diacre lui présente la patène avec l’hostie.', action: 'Il l’offre, puis trace avec elle un signe de croix et dépose l’hostie sur le corporal.', position: 'milieu-marchepied', texte: 'Suscipe, sancte Pater…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { signal: 'Le sous-diacre, ayant versé l’eau dans le calice, lui demande la bénédiction (*Benedicite, pater reverendissime*).', action: 'Il bénit l’eau et dit la prière ; puis il offre le calice avec le diacre.', position: 'milieu-marchepied', texte: 'Deus, qui humanae substantiae… — Offerimus tibi, Domine…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
-            { signal: 'Le diacre lui présente la cuiller.', action: 'Il bénit l’encens, puis encense les oblats, la croix et l’autel, comme à la messe solennelle, et rend l’encensoir au diacre au coin de l’Épître.', position: 'coin-epitre-marchepied', texte: 'Per intercessionem beati Michaelis Archangeli… — Incensum istud… — Dirigatur, Domine, oratio mea…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
+            { signal: 'Le diacre lui présente la cuiller.', action: 'Il bénit l’encens, puis encense les oblats, la croix et l’autel, et rend l’encensoir au diacre au coin de l’Épître.', position: 'coin-epitre-marchepied', texte: 'Per intercessionem beati Michaelis Archangeli… — Incensum istud… — Dirigatur, Domine, oratio mea…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { signal: 'Encensement de l’autel achevé.', action: 'Le diacre lui met la mitre ; au coin de l’Épître, tourné vers le peuple, il est encensé par le diacre de trois coups doubles.', position: 'coin-epitre-marchepied', niveau: 'rubrique' }
           ]
         },
@@ -236,7 +236,7 @@ DONNEES_TYPES.pontificale = {
           posture: 'Debout au milieu de l’autel, incliné pendant les oraisons.',
           position: 'milieu-marchepied',
           actions: [
-            { signal: 'Paix donnée.', action: 'Il dit les deux autres oraisons, fait la génuflexion, communie à l’hostie, recueille les fragments et communie au précieux Sang, comme à la messe solennelle.', position: 'milieu-marchepied', texte: 'Domine Jesu Christe, Fili Dei vivi… — Domine, non sum dignus… — Quid retribuam Domino…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: '*Domine, non sum dignus* (trois fois) à voix légèrement élevée.' }
+            { signal: 'Paix donnée.', action: 'Il dit les deux autres oraisons, fait la génuflexion, communie à l’hostie, recueille les fragments et communie au précieux Sang.', position: 'milieu-marchepied', texte: 'Domine Jesu Christe, Fili Dei vivi… — Domine, non sum dignus… — Quid retribuam Domino…', voix: 'secret', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: '*Domine, non sum dignus* (trois fois) à voix légèrement élevée.' }
           ]
         },
         'communion-fideles': {
@@ -371,10 +371,10 @@ DONNEES_TYPES.pontificale = {
           ]
         },
         'credo': {
-          posture: 'Debout pendant la récitation ; assis et couvert pendant le chant ; génuflexion à *Et incarnatus est* avec l’évêque.',
+          posture: 'Debout pendant la récitation ; assis et couvert pendant le chant ; génuflexion de *Et incarnatus est* à *homo factus est* avec l’évêque.',
           position: 'trone-pretre-assistant',
           actions: [
-            { signal: 'L’évêque a entonné le Credo.', action: 'Il le continue avec lui à voix basse et fait la génuflexion avec lui à *Et incarnatus est* ; il s’assied et se couvre quand l’évêque s’assied ; pendant le chant de *Et incarnatus est*, il incline la tête, découvert ; il se lève à *Et vitam venturi saeculi*.', position: 'trone-pretre-assistant', texte: 'Patrem omnipotentem…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'usage' }
+            { signal: 'L’évêque a entonné le Credo.', action: 'Il le continue avec lui à voix basse et fait la génuflexion avec lui de *Et incarnatus est* à *homo factus est* ; il s’assied et se couvre quand l’évêque s’assied ; pendant le chant de *Et incarnatus est*, il incline la tête, découvert ; il se lève à *Et vitam venturi saeculi*.', position: 'trone-pretre-assistant', texte: 'Patrem omnipotentem…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'usage' }
           ]
         },
         'offertoire': {
@@ -558,10 +558,10 @@ DONNEES_TYPES.pontificale = {
           ]
         },
         'credo': {
-          posture: 'Debout à sa place pendant la récitation ; génuflexion à *Et incarnatus est* ; assis pendant le chant.',
+          posture: 'Debout à sa place pendant la récitation ; génuflexion de *Et incarnatus est* à *homo factus est* ; assis pendant le chant.',
           position: 'banquette-droite',
           actions: [
-            { signal: 'L’évêque entonne le Credo.', action: 'Il le récite à sa place avec le sous-diacre et fait la génuflexion à *Et incarnatus est* ; il s’assied quand l’évêque s’assied.', position: 'banquette-droite', texte: 'Credo in unum Deum…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
+            { signal: 'L’évêque entonne le Credo.', action: 'Il le récite à sa place avec le sous-diacre et fait la génuflexion de *Et incarnatus est* à *homo factus est* ; il s’assied quand l’évêque s’assied.', position: 'banquette-droite', texte: 'Credo in unum Deum…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { signal: 'Le chœur a chanté *Et homo factus est*.', action: 'Il se lève, salue l’évêque, va prendre la bourse à la crédence, la porte à l’autel, étend le corporal, puis revient à sa place par le même chemin.', position: 'milieu-marchepied', niveau: 'rubrique' }
           ]
         },
@@ -636,7 +636,7 @@ DONNEES_TYPES.pontificale = {
           posture: 'Debout ; à la gauche de l’évêque pendant les ablutions, puis au coin de l’Évangile.',
           position: 'marchepied-gauche',
           actions: [
-            { signal: 'L’évêque prend la purification.', action: 'Il change de place avec le sous-diacre, comme à la messe solennelle.', position: 'marchepied-gauche', niveau: 'usage' },
+            { signal: 'L’évêque prend la purification.', action: 'Il passe à la gauche de l’évêque et le sous-diacre à sa droite, pour verser le vin et l’eau.', position: 'marchepied-gauche', niveau: 'usage' },
             { signal: 'L’évêque a pris l’ablution.', action: 'Il lui met la mitre précieuse, que présente le porte-mitre, puis se tient derrière lui pendant le lavement des mains.', position: 'derriere-epitre-marche', niveau: 'rubrique' }
           ]
         },
@@ -765,10 +765,10 @@ DONNEES_TYPES.pontificale = {
           ]
         },
         'credo': {
-          posture: 'Debout à sa place pendant la récitation ; génuflexion à *Et incarnatus est* ; assis pendant le chant.',
+          posture: 'Debout à sa place pendant la récitation ; génuflexion de *Et incarnatus est* à *homo factus est* ; assis pendant le chant.',
           position: 'banquette-gauche',
           actions: [
-            { signal: 'L’évêque entonne le Credo.', action: 'Il le récite à sa place avec le diacre et fait la génuflexion à *Et incarnatus est* ; il s’assied quand l’évêque s’assied et se lève quand il se lève.', position: 'banquette-gauche', texte: 'Credo in unum Deum…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' }
+            { signal: 'L’évêque entonne le Credo.', action: 'Il le récite à sa place avec le diacre et fait la génuflexion de *Et incarnatus est* à *homo factus est* ; il s’assied quand l’évêque s’assied et se lève quand il se lève.', position: 'banquette-gauche', texte: 'Credo in unum Deum…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' }
           ]
         },
         'offertoire': {
@@ -878,7 +878,7 @@ DONNEES_TYPES.pontificale = {
             { signal: 'Le diacre annonce *Sequentia sancti Evangelii*.', action: 'Il fait les trois petits signes de croix et incline la tête au saint Nom.', position: 'croix-sous-diacre', niveau: 'rubrique' }
           ]
         },
-        'credo': { posture: 'Debout pendant l’intonation ; génuflexion à *Et incarnatus est* ; assis pendant le chant ; inclination profonde pendant le chant de *Et incarnatus est*.', position: 'croix-sous-diacre', actions: [] },
+        'credo': { posture: 'Debout pendant l’intonation ; génuflexion de *Et incarnatus est* à *homo factus est* ; assis pendant le chant ; inclination profonde pendant le chant de *Et incarnatus est*.', position: 'croix-sous-diacre', actions: [] },
         'offertoire': { posture: 'Assis ; debout pour être encensé avec le chœur.', position: 'croix-sous-diacre', actions: [] },
         'lavabo': { posture: 'Debout.', position: 'croix-sous-diacre', actions: [] },
         'preface-sanctus': { posture: 'Debout ; à genoux après le Sanctus.', position: 'croix-sous-diacre', actions: [] },
@@ -992,7 +992,7 @@ DONNEES_TYPES.pontificale = {
           ]
         },
         'credo': {
-          posture: 'Debout près du trône ; génuflexion à *Et incarnatus est* avec l’évêque.',
+          posture: 'Debout près du trône ; génuflexion de *Et incarnatus est* à *homo factus est* avec l’évêque.',
           position: 'mitre-trone',
           actions: [
             { signal: 'Credo dit ; l’évêque s’assied.', action: 'Il présente la mitre orfrayée au premier diacre assistant ; à *Et vitam venturi saeculi*, il la reçoit du second et prend la mitre précieuse.', position: 'mitre-trone', niveau: 'rubrique' }
@@ -1121,7 +1121,7 @@ DONNEES_TYPES.pontificale = {
             { signal: 'Évangile achevé ; le sous-diacre apporte le livre à l’évêque.', action: 'Il reprend la crosse.', position: 'crosse-trone', niveau: 'rubrique' }
           ]
         },
-        'credo': { posture: 'Debout près du trône ; génuflexion à *Et incarnatus est* avec l’évêque.', position: 'crosse-trone', actions: [] },
+        'credo': { posture: 'Debout près du trône ; génuflexion de *Et incarnatus est* à *homo factus est* avec l’évêque.', position: 'crosse-trone', actions: [] },
         'offertoire': {
           posture: 'Debout ; près du trône, puis derrière l’évêque, puis derrière les diacres assistants, côté Épître.',
           position: 'crosse-autel',
@@ -1236,7 +1236,7 @@ DONNEES_TYPES.pontificale = {
         },
         'evangile': { posture: 'Debout à sa place, tourné vers le diacre ; trois petits signes de croix à l’annonce.', position: 'pres-trone-gauche', actions: [] },
         'credo': {
-          posture: 'À genoux devant l’évêque pour l’intonation ; puis debout ; génuflexion à *Et incarnatus est* avec l’évêque.',
+          posture: 'À genoux devant l’évêque pour l’intonation ; puis debout ; génuflexion de *Et incarnatus est* à *homo factus est* avec l’évêque.',
           position: 'pres-trone-gauche',
           actions: [
             { signal: 'L’évêque a été encensé (ou le sermon est achevé).', action: 'Il vient devant le trône avec le porte-bougeoir et, à genoux, tient le livre ouvert pendant l’intonation du Credo ; puis il retourne à sa place.', position: 'devant-trone', niveau: 'rubrique' }
@@ -1341,7 +1341,7 @@ DONNEES_TYPES.pontificale = {
         },
         'evangile': { posture: 'Debout à sa place, tourné vers le diacre ; trois petits signes de croix à l’annonce.', position: 'pres-trone-droite', actions: [] },
         'credo': {
-          posture: 'À genoux devant l’évêque pour l’intonation ; puis debout ; génuflexion à *Et incarnatus est* avec l’évêque.',
+          posture: 'À genoux devant l’évêque pour l’intonation ; puis debout ; génuflexion de *Et incarnatus est* à *homo factus est* avec l’évêque.',
           position: 'pres-trone-droite',
           actions: [
             { signal: 'Le porte-livre présente le livre pour l’intonation du Credo.', action: 'Il l’accompagne et tient le bougeoir près du livre, à genoux ; puis il retourne à sa place avec lui.', position: 'devant-trone-bougeoir', niveau: 'usage' }
@@ -1447,7 +1447,7 @@ DONNEES_TYPES.pontificale = {
         'collecte': { posture: 'Debout ; inclination de tête à *Oremus*.', position: 'credence', actions: [] },
         'epitre': { posture: 'Debout à sa place.', position: 'credence', actions: [] },
         'evangile': { posture: 'Debout, tourné vers le diacre ; trois petits signes de croix à l’annonce.', position: 'credence', actions: [] },
-        'credo': { posture: 'Debout ; génuflexion à *Et incarnatus est* avec l’évêque.', position: 'credence', actions: [] },
+        'credo': { posture: 'Debout ; génuflexion de *Et incarnatus est* à *homo factus est* avec l’évêque.', position: 'credence', actions: [] },
         'offertoire': { posture: 'Debout à sa place.', position: 'credence', actions: [] },
         'lavabo': { posture: 'Debout.', position: 'credence', actions: [] },
         'preface-sanctus': { posture: 'Debout ; à genoux après le Sanctus.', position: 'credence', actions: [] },
@@ -1540,7 +1540,7 @@ DONNEES_TYPES.pontificale = {
           ]
         },
         'credo': {
-          posture: 'Debout ; génuflexion à *Et incarnatus est* avec l’évêque.',
+          posture: 'Debout ; génuflexion de *Et incarnatus est* à *homo factus est* avec l’évêque.',
           position: 'gremial-trone',
           actions: [
             { signal: 'Credo dit ; l’évêque s’assied.', action: 'Il présente le grémial au premier diacre assistant ; à *Et vitam venturi saeculi*, il le reçoit du second, le plie et le dépose à la crédence (usage).', position: 'trone-diacre-1', niveau: 'rubrique' }
@@ -1609,7 +1609,7 @@ DONNEES_TYPES.pontificale = {
         'collecte': { posture: 'Debout ; inclination de tête à *Oremus*.', position: 'credence', actions: [] },
         'epitre': { posture: 'Assis ou debout près de la crédence, comme les autres servants.', position: 'credence', actions: [] },
         'evangile': { posture: 'Debout, tourné vers le diacre ; trois petits signes de croix à l’annonce.', position: 'credence', actions: [] },
-        'credo': { posture: 'Debout ; génuflexion à *Et incarnatus est*.', position: 'credence', actions: [] },
+        'credo': { posture: 'Debout ; génuflexion de *Et incarnatus est* à *homo factus est*.', position: 'credence', actions: [] },
         'offertoire': {
           posture: 'À genoux devant l’évêque pour le lavement des mains.',
           position: 'devant-trone',
@@ -1738,9 +1738,9 @@ DONNEES_TYPES.pontificale = {
       ]
     },
     'credo': {
-      posture: 'Debout pendant la récitation ; génuflexion à *Et incarnatus est* ; assis et couvert pendant le chant.', position: '{T}',
+      posture: 'Debout pendant la récitation ; génuflexion de *Et incarnatus est* à *homo factus est* ; assis et couvert pendant le chant.', position: '{T}',
       actions: [
-        { signal: 'L’évêque a entonné le Credo.', action: 'Il le continue avec lui et fait la génuflexion à *Et incarnatus est*.', position: '{T}', texte: 'Patrem omnipotentem…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'usage' },
+        { signal: 'L’évêque a entonné le Credo.', action: 'Il le continue avec lui et fait la génuflexion de *Et incarnatus est* à *homo factus est*.', position: '{T}', texte: 'Patrem omnipotentem…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'usage' },
         { seul: 1, signal: 'Credo dit ; l’évêque s’assied.', action: 'Il lui met la mitre orfrayée et étend le grémial, qu’il reçoit du porte-grémial.', position: '{T}', niveau: 'rubrique' },
         { seul: 2, signal: 'Le chœur chante *Et vitam venturi saeculi*.', action: 'Il retire le grémial, qu’il remet au porte-grémial, et ôte la mitre à l’évêque.', position: '{T}', niveau: 'rubrique' }
       ]
@@ -1909,7 +1909,7 @@ DONNEES_TYPES.pontificale = {
         { signal: 'Le diacre annonce *Sequentia sancti Evangelii*.', action: 'Tourné vers le diacre, il fait les trois petits signes de croix et incline la tête au saint Nom.', position: 'ceremoniaire-trone', niveau: 'rubrique' },
         { signal: 'S’il y a un sermon.', action: 'Il fait asseoir l’évêque et mettre la mitre orfrayée.', position: 'ceremoniaire-trone', niveau: 'usage' }
       ] },
-      'credo': { posture: 'Debout près du trône ; génuflexion à *Et incarnatus est* avec l’évêque.', position: 'ceremoniaire-trone', actions: [
+      'credo': { posture: 'Debout près du trône ; génuflexion de *Et incarnatus est* à *homo factus est* avec l’évêque.', position: 'ceremoniaire-trone', actions: [
         { signal: 'L’évêque a été encensé (ou le sermon est achevé).', action: 'Il fait venir le porte-livre pour l’intonation du Credo.', position: 'ceremoniaire-trone', niveau: 'rubrique' },
         { signal: 'Credo dit.', action: 'Il fait asseoir l’évêque, mettre la mitre et le grémial ; au chant d’*Et incarnatus est*, il fait découvrir l’évêque ; à *Et vitam venturi saeculi*, il fait ôter mitre et grémial.', position: 'ceremoniaire-trone', niveau: 'usage' }
       ] },
@@ -1964,7 +1964,7 @@ DONNEES_TYPES.pontificale = {
     placeDebut: 'Sacristie ; puis avec le clergé qui reçoit l’évêque.',
     attention: [
       'Il fait la génuflexion simple à l’évêque en passant devant lui.',
-      'Il dirige le diacre et le sous-diacre à l’autel, comme le cérémoniaire de la messe solennelle, pendant que le premier cérémoniaire s’occupe de l’évêque.',
+      'Il dirige le diacre et le sous-diacre à l’autel (places, révérences, livres), pendant que le premier cérémoniaire s’occupe de l’évêque.',
       'Il garde le manipule de l’évêque jusqu’à *Indulgentiam*, puis le remet au sous-diacre.'
     ],
     deroule: {
@@ -2002,7 +2002,7 @@ DONNEES_TYPES.pontificale = {
         { signal: 'Le chœur a répondu *Gloria tibi, Domine*.', action: 'Il reçoit du thuriféraire l’encensoir fermé et le présente au diacre ; il le reprend après l’encensement du livre et le rend au thuriféraire.', position: 'lieu-evangile', niveau: 'usage' },
         { signal: 'Fin de l’évangile.', action: 'Il ramène les servants au milieu (génuflexion *in plano*) et conduit le diacre au trône pour l’encensement de l’évêque.', position: 'bas-milieu', niveau: 'usage' }
       ] },
-      'credo': { posture: 'Debout près de la banquette ; génuflexion à *Et incarnatus est*.', position: 'banquette', actions: [
+      'credo': { posture: 'Debout près de la banquette ; génuflexion de *Et incarnatus est* à *homo factus est*.', position: 'banquette', actions: [
         { signal: 'Le diacre se lève pour aller étendre le corporal.', action: 'Il l’accompagne à la crédence et lui présente la bourse.', position: 'credence', niveau: 'usage' }
       ] },
       'offertoire': { posture: 'Debout, du côté de l’Épître.', position: 'bas-cote-epitre', actions: [
@@ -2082,7 +2082,7 @@ DONNEES_TYPES.pontificale = {
         { signal: 'Le chœur a répondu *Gloria tibi, Domine*.', action: 'Il remet l’encensoir fermé au second cérémoniaire, qui le présente au diacre ; il le reprend ensuite.', position: 'lieu-evangile', niveau: 'usage' },
         { signal: 'Fin de l’évangile ; le sous-diacre porte le livre à l’évêque.', action: 'Il donne l’encensoir au diacre, l’accompagne devant le trône pendant que celui-ci encense l’évêque, puis reprend l’encensoir et le reporte à la sacristie.', position: 'devant-trone', niveau: 'rubrique' }
       ] },
-      'credo': { posture: 'Debout ; assis au banc des servants pendant que le clergé est assis ; génuflexion à *Et incarnatus est* s’il est debout.', position: 'credence', actions: [
+      'credo': { posture: 'Debout ; assis au banc des servants pendant que le clergé est assis ; génuflexion de *Et incarnatus est* à *homo factus est* s’il est debout.', position: 'credence', actions: [
         { signal: 'Le chœur chante les derniers articles du Credo.', action: 'Il va préparer l’encensoir à la sacristie et revient près de la crédence.', position: 'credence', niveau: 'usage' }
       ] },
       'offertoire': { posture: 'Debout.', position: 'marchepied-droite', actions: [
@@ -2206,7 +2206,7 @@ DONNEES_TYPES.pontificale = {
         { signal: 'Le diacre est descendu au milieu avec le livre.', action: 'Il fait la génuflexion avec tous, se rend au trône derrière le thuriféraire, fait la génuflexion simple à l’évêque, puis va au lieu de l’évangile, ' + cote + ' du sous-diacre.', position: 'lieu-evangile', niveau: 'rubrique' },
         { signal: 'Fin de l’évangile.', action: 'Il revient au milieu avec ' + autre + ', fait la génuflexion *in plano*, repose son chandelier sur la crédence.', position: 'credence', niveau: 'usage' }
       ] },
-      'credo': { posture: 'Debout ; assis au banc des servants pendant que le clergé est assis ; génuflexion à *Et incarnatus est* s’il est debout.', position: 'credence', actions: [] },
+      'credo': { posture: 'Debout ; assis au banc des servants pendant que le clergé est assis ; génuflexion de *Et incarnatus est* à *homo factus est* s’il est debout.', position: 'credence', actions: [] },
       'offertoire': { posture: 'Debout près de la crédence.', position: 'credence', actions: [] },
       'lavabo': { posture: 'Debout près de la crédence.', position: 'credence', actions: [] },
       'preface-sanctus': { posture: 'Debout près de la crédence ; à genoux au Sanctus.', position: 'credence', actions: [] },
@@ -2310,7 +2310,7 @@ DONNEES_TYPES.pontificale = {
         'collecte': { posture: 'Debout ; inclination de tête à *Oremus*.', position: 'banc-servants', actions: [] },
         'epitre': { posture: 'Assis au banc des servants (usage).', position: 'banc-servants', actions: [] },
         'evangile': { posture: 'Debout, tourné vers le livre ; trois petits signes de croix à l’annonce.', position: 'banc-servants', actions: [] },
-        'credo': { posture: 'Debout ; assis pendant que le clergé est assis ; génuflexion à *Et incarnatus est* s’il est debout.', position: 'banc-servants', actions: [] },
+        'credo': { posture: 'Debout ; assis pendant que le clergé est assis ; génuflexion de *Et incarnatus est* à *homo factus est* s’il est debout.', position: 'banc-servants', actions: [] },
         'offertoire': { posture: 'Assis au banc des servants ; debout pendant l’encensement du peuple.', position: 'banc-servants', actions: [] },
         'lavabo': { posture: 'Assis au banc des servants.', position: 'banc-servants', actions: [] },
         'preface-sanctus': { posture: 'Debout ; puis ' + sur.charAt(0).toLowerCase() + sur.slice(1) + '.', position: place, actions: [
@@ -2319,7 +2319,7 @@ DONNEES_TYPES.pontificale = {
         ] },
         'canon-avant': { posture: sur + ' droit.', position: place, actions: [] },
         'consecration': { posture: sur + ' ; inclination profonde aux génuflexions de l’évêque.', position: place, actions: [
-          { signal: 'Calice reposé et génuflexion de l’évêque faite, s’il n’y a pas de communion des fidèles.', action: 'Il se lève avec les autres porte-flambeaux ; ils font ensemble la génuflexion au milieu, rapportent les flambeaux à la sacristie et reviennent au banc des servants.', position: 'banc-servants', niveau: 'usage' }
+          { signal: 'Calice reposé et génuflexion de l’évêque faite, s’il n’y a pas de communion des fidèles.', action: 'Il se lève avec les autres porte-flambeaux ; ils font ensemble la génuflexion au milieu, rapportent les flambeaux à la sacristie et reviennent au banc des servants.', position: 'banc-servants', niveau: 'usage', horsPlan: true }
         ] },
         'canon-fin': { posture: 'À genoux, au banc des servants ou devant l’autel avec le flambeau (s’il y a communion des fidèles).', position: place, actions: [] },
         'pater-agnus': { posture: 'À genoux, au banc des servants ou devant l’autel avec le flambeau ; il ne reçoit pas la paix.', position: place, actions: [] },

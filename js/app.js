@@ -54,11 +54,23 @@
       return !T.evequeObligatoire && !!T.configurations.sansEveque && !!T.configurations.avecEveque;
     },
 
-    /* Parties facultatives proposées par la configuration (ex. aspersion). */
-    facultativesProposees: function (etat) {
+    /* Options facultatives prévues par la configuration (ex. aspersion),
+       quel que soit le nombre de servants. */
+    facultativesDeConfiguration: function (etat) {
       var cfg = Moteur.configuration(etat);
       return (cfg.facultatives || []).filter(function (f) {
         return typeof PARTIES_FACULTATIVES !== 'undefined' && PARTIES_FACULTATIVES[f];
+      });
+    },
+
+    /* Options facultatives proposées pour cet état : celles de la
+       configuration dont la condition « si » éventuelle est remplie
+       (ex. épître chantée par le cérémoniaire : seulement s'il y a un
+       cérémoniaire, donc à partir d'un certain nombre de servants). */
+    facultativesProposees: function (etat) {
+      var presents = Moteur.rolesPresents(etat);
+      return Moteur.facultativesDeConfiguration(etat).filter(function (f) {
+        return Moteur.conditionVraie(PARTIES_FACULTATIVES[f].si, etat, presents);
       });
     },
 
@@ -178,12 +190,13 @@
       var etat = { type: type, eveque: eveque, facultatives: [], servants: 0, role: 'ensemble' };
       var cfg = Moteur.configuration(etat);
 
-      var proposees = Moteur.facultativesProposees(etat);
-      etat.facultatives = (e.facultatives || []).filter(function (f) { return proposees.indexOf(f) !== -1; });
-
+      // Nombre de servants d'abord : certaines options en dépendent.
       var n = parseInt(e.servants, 10);
       if (isNaN(n)) n = cfg.servantsMin;
       etat.servants = Math.min(cfg.servantsMax, Math.max(cfg.servantsMin, n));
+
+      var proposees = Moteur.facultativesProposees(etat);
+      etat.facultatives = (e.facultatives || []).filter(function (f) { return proposees.indexOf(f) !== -1; });
 
       etat.role = Moteur.resoudreRole(etat, e.role, T);
       return etat;
@@ -214,6 +227,7 @@
       });
       etat.facultatives.forEach(function (f) {
         var F = PARTIES_FACULTATIVES[f];
+        if (!F.parties || !F.parties.length) return; // option sans partie propre
         var position = -1;
         liste.forEach(function (p, i) { if (position === -1 && p.id === F.insererAvant) position = i; });
         if (position === -1) position = 0;
@@ -357,25 +371,108 @@
 
     /* Marqueurs du plan pour une partie. Le rôle choisi est mis en évidence ;
        si une action précise est sélectionnée, on prend sa position. */
+    /* Ordre chronologique des « moments » d'une partie : liste donnée par le
+       type de messe (champ « moments »), ou par la partie facultative. */
+    ordreMoments: function (etat, partieId) {
+      var T = DONNEES_TYPES[etat.type];
+      var ordre = (T.moments && T.moments[partieId]) || null;
+      etat.facultatives.forEach(function (f) {
+        var D = PARTIES_FACULTATIVES[f].types && PARTIES_FACULTATIVES[f].types[etat.type];
+        if (!ordre && D && D.moments && D.moments[partieId]) ordre = D.moments[partieId];
+      });
+      return ordre;
+    },
+
+    /* Rang de chaque action d'une liste dans l'ordre des moments : une action
+       sans « moment » se place juste après la dernière action datée qui la
+       précède dans la fiche (rang + 0,5), ou au début (-0,5). */
+    rangs: function (actions, ordre) {
+      var dernier = -1;
+      return actions.map(function (a) {
+        var i = a.moment ? ordre.indexOf(a.moment) : -1;
+        if (i !== -1) { dernier = i; return i; }
+        return dernier + 0.5;
+      });
+    },
+
+    /* Étapes de position d'un rôle dans une partie, datées par leur rang :
+       chaque action donne sa « position » à son rang ; « parcours » (liste de
+       { moment, position }) la fait passer ailleurs à des moments plus
+       tardifs ; « positionApres » donne l'endroit où elle le laisse, juste
+       après son rang. Une action marquée « horsPlan » (cas d'exception, par
+       exemple quand personne ne communie) n'entre pas dans le plan. */
+    etapesPosition: function (partie, ordre) {
+      var rangs = Moteur.rangs(partie.actions, ordre);
+      var etapes = [];
+      partie.actions.forEach(function (a, i) {
+        if (a.horsPlan) return;
+        var r = rangs[i];
+        if (a.position) etapes.push({ rang: r, position: a.position, action: a });
+        (a.parcours || []).forEach(function (p) {
+          var j = ordre.indexOf(p.moment);
+          if (j !== -1) etapes.push({ rang: j, position: p.position });
+        });
+        if (a.positionApres) etapes.push({ rang: r + 0.25, position: a.positionApres });
+      });
+      return etapes;
+    },
+
+    /* Position d'un rôle à un instant donné (rang t) : la dernière étape de
+       rang inférieur ou égal à t (une action non datée de même rang ne compte
+       que si elle a le même signal) ; sinon l'endroit où l'a laissé la partie
+       précédente (« depart ») ; sinon la place de la partie. */
+    positionAuRang: function (partie, ordre, t, signal, depart) {
+      var choix = null;
+      Moteur.etapesPosition(partie, ordre).forEach(function (e) {
+        if (e.rang > t) return;
+        if (e.rang === t && e.action && !e.action.moment && e.action.signal !== signal) return;
+        if (!choix || e.rang >= choix.rang) choix = e;
+      });
+      if (choix) return choix.position;
+      return depart || partie.position;
+    },
+
+    /* Endroit où un rôle se trouve à la fin d'une partie. */
+    positionFinale: function (partie, ordre) {
+      if (!partie || partie.enPreparation) return '';
+      if (ordre) return Moteur.positionAuRang(partie, ordre, Infinity, null, '');
+      var der = partie.actions.filter(function (a) { return !a.horsPlan; }).pop();
+      if (der) {
+        var p = der.parcours && der.parcours.length ? der.parcours[der.parcours.length - 1].position : '';
+        return der.positionApres || p || der.position || partie.position;
+      }
+      return partie.position;
+    },
+
     marqueurs: function (etat, partieId, roleChoisi, indexAction) {
       var liste = [];
       // Action choisie : les autres rôles sont placés à l'action qui lui correspond
-      // (même « moment », à défaut même signal), sinon à la place de la partie.
-      var choisie = null;
+      // dans le temps (voir positionAuRang) ; sans ordre des moments pour la
+      // partie : même « moment », à défaut même signal, sinon place de la partie.
+      var choisie = null, rangChoisi = null;
+      var ordre = Moteur.ordreMoments(etat, partieId);
       if (indexAction != null) {
         Moteur.fiche(etat, roleChoisi).parties.forEach(function (p) {
-          if (p.id === partieId && p.actions[indexAction]) choisie = p.actions[indexAction];
+          if (p.id === partieId && p.actions[indexAction]) {
+            choisie = p.actions[indexAction];
+            if (ordre) rangChoisi = Moteur.rangs(p.actions, ordre)[indexAction];
+          }
         });
       }
       Moteur.rolesPresents(etat).forEach(function (r) {
         var f = Moteur.fiche(etat, r);
-        var partie = null;
-        f.parties.forEach(function (p) { if (p.id === partieId) partie = p; });
+        var partie = null, precedente = null;
+        f.parties.forEach(function (p, i) { if (p.id === partieId) { partie = p; precedente = f.parties[i - 1] || null; } });
         if (!partie || partie.enPreparation) return;
         var position = partie.position;
         if (r === roleChoisi && indexAction != null && partie.actions[indexAction]) {
           position = partie.actions[indexAction].position || position;
+        } else if (choisie && ordre && partie.actions.some(function (a) { return a.moment || a.parcours; })) {
+          // Rôle dont les actions de la partie sont datées : on suit le déroulement.
+          var depart = precedente ? Moteur.positionFinale(precedente, Moteur.ordreMoments(etat, precedente.id)) : '';
+          position = Moteur.positionAuRang(partie, ordre, rangChoisi, choisie.signal, depart);
         } else if (choisie) {
+          // Sinon : même « moment », à défaut même signal, sinon place de la partie.
           var pareille = partie.actions.filter(function (a) { return choisie.moment && a.moment === choisie.moment; })[0] ||
             partie.actions.filter(function (a) { return a.signal === choisie.signal; })[0];
           if (pareille && pareille.position) position = pareille.position;
@@ -691,6 +788,7 @@
      ======================================================================= */
 
   var CLE_MEMOIRE = 'messe-tridentine-selection';
+  var CLE_PLAN = 'messe-tridentine-plan-replie';
   var LARGEUR_ORDINATEUR = 768;
 
   var Interface = {
@@ -713,6 +811,19 @@
     },
     ecrire: function () {
       try { window.localStorage.setItem(CLE_MEMOIRE, JSON.stringify(Interface.etat)); } catch (err) { /* ignoré */ }
+    },
+
+    /* Plan rétractable : replié, il ne montre plus que l'onglet « Positions ».
+       L'état est gardé en mémoire comme la sélection. */
+    replierPlan: function (replie) {
+      Interface.$('plan').classList.toggle('replie', replie);
+      Interface.$('mise-en-page').classList.toggle('plan-replie', replie);
+      Interface.$('onglet-plan').setAttribute('aria-expanded', replie ? 'false' : 'true');
+      Interface.$('replier-plan').setAttribute('aria-expanded', replie ? 'false' : 'true');
+      try { window.localStorage.setItem(CLE_PLAN, replie ? '1' : '0'); } catch (err) { /* ignoré */ }
+    },
+    planRepliePrecedemment: function () {
+      try { return window.localStorage.getItem(CLE_PLAN) === '1'; } catch (err) { return false; }
     },
 
     demarrer: function () {
@@ -1028,12 +1139,22 @@
         Interface.placerPlan();
         Interface.dessinerPlan();
       }, true);
-      // Liens du sommaire : ouvrent la partie visée
+      // Plan rétractable
+      Interface.replierPlan(Interface.planRepliePrecedemment());
+      Interface.$('replier-plan').addEventListener('click', function () { Interface.replierPlan(true); });
+      Interface.$('onglet-plan').addEventListener('click', function () { Interface.replierPlan(false); });
+      // Liens du sommaire : ouvrent la partie visée et referment toutes les
+      // autres. Le lien (ancre) fait ensuite défiler jusqu'à elle : comme les
+      // autres parties sont déjà refermées, la position atteinte est la bonne.
       Interface.$('sommaire').addEventListener('click', function (ev) {
         var lien = ev.target.closest('[data-ouvrir]');
         if (!lien) return;
         var d = document.getElementById('partie-' + lien.getAttribute('data-ouvrir'));
-        if (d) d.open = true;
+        if (!d) return;
+        Array.prototype.forEach.call(document.querySelectorAll('#contenu details.partie'), function (autre) {
+          if (autre !== d) autre.open = false;
+        });
+        d.open = true;
       });
       // Passage téléphone ↔ ordinateur
       window.matchMedia('(min-width: ' + LARGEUR_ORDINATEUR + 'px)').addEventListener('change', function () {

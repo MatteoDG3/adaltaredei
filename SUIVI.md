@@ -11,7 +11,7 @@
 - [x] Phase 6 — relecture, fichier unique, README (mode d’emploi, GitHub Pages) (13/12)
 
 ## Phase en cours
-Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvois aux sources ; plus aucune tournure conditionnelle dans les fiches (évêque, aspersion, nombre de servants, rôle présent) : une action ou une variante { si, texte } par cas, contrôlé par verifier.js.
+Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvois aux sources ; plus aucune tournure conditionnelle dans les fiches (évêque, aspersion, nombre de servants, rôle présent) : une action ou une variante { si, texte } par cas, contrôlé par verifier.js. 13/12 (soir) : aucun renvoi « comme à la messe… » ; sommaire = une seule partie ouverte ; chantée : cérémoniaire *in plano* côté Épître aux Kyrie, Gloria, Credo récités ; option « épître chantée par le cérémoniaire » (facultative sans partie, avec `si`) ; évangile refait (imposition côte à côte, Munda cor au milieu, acolytes à l’extrémité côté Évangile) ; sermon : manipule sur le missel, chasuble pliée sur l’autel, barrette pour la chaire.
 
 ## Décisions prises
 - Composition : tableau « nombre → rôles » (RECAPITULATIF, section 3), repris tel quel. Paires (acolytes, porte-flambeaux) : quand une paire entre, le naviculaire disparaît (repris par le thuriféraire) puis revient au cran suivant.
@@ -34,11 +34,6 @@ Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sa
   servants 13–21 ; chantée + évêque en mozette sans trône, un chapelain, servants 1–9 ; chantée :
   2 flambeaux au plus ; basse + évêque : prie-Dieu côté Épître ; porte-bénitier par type ;
   cas non décrit → geste retenu si messe basse et solennelle s’accordent.
-- 11/12, relecture de la messe basse : « canons d’autel » ; *in plano* ; plateau de communion ;
-  clochette génuflexion – élévation – génuflexion ; purification au milieu, ablutions au coin de
-  l’Épître ; communion du servant au marchepied ; Confiteor avant la communion en usage courant ;
-  bénédiction des servants à la sacristie (*Jube, domne, benedicere*), formule complète.
-- 11/12, réponses V22–V32 : deux servants selon Fortescue, eau au second ; burettes baisées avant
   et après, main droite, vin repris de la gauche si seul ; *tibi, pater* ; *Per evangelica dicta*
   dit par l’évêque ; prières léonines (cas d’omission) ; voile plié en trois côté Épître, puis
   voile et bourse présentés après les ablutions (usage de l’utilisateur).
@@ -56,5 +51,10 @@ Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sa
   assis pendant l’épître, sans Munda cor ; tourné vers le peuple à l’Ite ; diacre : tabernacle et patène.
   V58–V59 : bénédiction au coin de l’Épître, puis graduel ; paix sans clergé au chœur → cérémoniaire. V60–V65 : missel (MC), encensoir à l’évangile par le MC, flambeaux à genoux jusqu’après la communion, MC dans la nef. V66–V76 (12/12) : évêque en cappa ; clergé arrivé d’abord, banquette ; seul le célébrant répond ; encensé seulement à l’offertoire (PA) ; célébrant 2 coups doubles ×3 ; paix PA → évêque → DA, PA → SD → diacre ; bénédiction chantée, couvert. V77–V80 : encens béni assis, couvert ; évêque encensé après le célébrant ; paix au SD devant le trône ; assistants à genoux derrière lui au prie-Dieu. V92–V102 (13/12) : pas de Tierce ; bas et sandales par le SD ; PA et DA revêtus au 1er lavabo ; mitre : DA1 met, DA2 ôte au trône, diacre à l’autel ; PA à gauche aux prières ; paix de l’évêque à tous ; dévêtement au trône, croix en tête.
 
+- 13-14/12 : plan repliable (onglet « Positions ») ; manipule et chasuble repris au Credo ; « de … à » au Credo ;
+  fiches sans détails des autres rôles ; V118–V119 appliquées ; plan suivant l’ordre des moments
+  (`moments`, `parcours`, `horsPlan`) en messe basse (parties mobiles), chantée et solennelle (toutes ;
+  rôles du trône sans moments). Places ajoutées : imposition de l’encens, lieu de l’évangile.
+
 ## Points ouverts
-Aucun ; 117 résolus (V117 : paix au porte-grémial après le caudataire, 13/12).
+Aucun ; 119 résolus.

@@ -273,7 +273,19 @@ ol.actions { padding-left: 1.4em; margin: 0.4em 0; }
 
 /* Plan du chœur */
 .plan { margin: 10px 0; }
-.plan figcaption { margin-bottom: 4px; }
+.plan figcaption { margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+/* Plan rétractable : bouton « × » pour le replier, onglet « Positions » pour le rouvrir */
+.replier-plan {
+  min-width: 44px; min-height: 44px; border: 1px solid var(--bordure); background: #fff;
+  font-size: 1.3em; line-height: 1; cursor: pointer; color: var(--texte, #222);
+}
+.onglet-plan {
+  display: none; width: 100%; min-height: 44px; cursor: pointer;
+  border: 1px solid var(--bordure); background: var(--fond-doux); color: var(--accent);
+  font: inherit; font-weight: bold; letter-spacing: 0.04em;
+}
+.plan.replie .onglet-plan { display: block; }
+.plan.replie .corps-plan { display: none; }
 #svg-plan { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
 .legende-plan { list-style: none; padding: 0; margin: 6px 0; font-size: 0.85em; }
 .legende-plan li { margin: 2px 0; }
@@ -357,6 +369,10 @@ ol.actions { padding-left: 1.4em; margin: 0.4em 0; }
     border-left: 1px solid var(--bordure);
     background: var(--fond-doux);
   }
+  /* Plan replié : la colonne de droite se réduit à un onglet vertical */
+  .mise-en-page.plan-replie { grid-template-columns: 260px minmax(0, 1fr) 52px; }
+  .mise-en-page.plan-replie .colonne-plan { padding: 10px 4px; }
+  .plan.replie .onglet-plan { writing-mode: vertical-rl; min-height: 140px; padding: 12px 0; }
   .ensemble-tableau { display: block; overflow-x: auto; }
   .ensemble-liste { display: none; }
   .ensemble-tableau table { border-collapse: collapse; font-size: 0.85em; width: 100%; }
@@ -369,6 +385,7 @@ ol.actions { padding-left: 1.4em; margin: 0.4em 0; }
 
 @media (min-width: 1280px) {
   .mise-en-page { grid-template-columns: 290px minmax(0, 1fr) 380px; }
+  .mise-en-page.plan-replie { grid-template-columns: 290px minmax(0, 1fr) 52px; }
 }
 
 /* ---------- Impression A4 ---------- */

@@ -109,6 +109,15 @@ function verifierAction(a, ou) {
   });
   if (!a.position) erreur(ou + ' : champ « position » manquant');
   else verifierPosition(a.position, ou);
+  if (a.positionApres) verifierPosition(a.positionApres, ou + ' (positionApres)');
+  if (a.horsPlan !== undefined && a.horsPlan !== true) erreur(ou + ' : « horsPlan » vaut true ou est absent');
+  if (a.parcours) {
+    if (!Array.isArray(a.parcours)) erreur(ou + ' : « parcours » doit être une liste de { moment, position }');
+    else a.parcours.forEach(function (p) {
+      if (!p.moment) erreur(ou + ' : étape de parcours sans moment');
+      verifierPosition(p.position, ou + ' (parcours)');
+    });
+  }
   if (a.niveau && !C.niveaux[a.niveau]) erreur(ou + ' : niveau inconnu « ' + a.niveau + ' »');
   if (a.voix && !C.voix[a.voix]) erreur(ou + ' : voix inconnue « ' + a.voix + ' »');
   if (a.texte && !a.voix) erreur(ou + ' : texte sans niveau de voix');
@@ -129,7 +138,7 @@ function verifierAction(a, ou) {
     });
   }
   Object.keys(a).forEach(function (k) {
-    if (['signal', 'action', 'position', 'voix', 'texte', 'livre', 'niveau', 'ref', 'note', 'si', 'moment'].indexOf(k) === -1) {
+    if (['signal', 'action', 'position', 'voix', 'texte', 'livre', 'niveau', 'ref', 'note', 'si', 'moment', 'positionApres', 'parcours', 'horsPlan'].indexOf(k) === -1) {
       erreur(ou + ' : champ inconnu « ' + k + ' »');
     }
   });
@@ -254,6 +263,42 @@ Object.keys(FACULTATIVES).forEach(function (f) {
   });
 });
 
+/* Ordre des moments : chaque « moment » d'une action doit figurer dans la
+   liste « moments » de sa partie quand le type (ou la partie facultative)
+   en donne une, et chaque moment de la liste doit servir. */
+function verifierMoments(moments, roles, ou) {
+  if (!moments) return;
+  var utilises = {};
+  Object.keys(roles).forEach(function (r) {
+    var der = roles[r].deroule || {};
+    Object.keys(der).forEach(function (p) {
+      (der[p].actions || []).forEach(function (a, i) {
+        if (!moments[p]) {
+          if (a.parcours) erreur(ou + ' / ' + r + ' / ' + p + ' / action ' + i + ' : « parcours » sans liste « moments » pour la partie');
+          return;
+        }
+        (a.parcours || []).forEach(function (e) {
+          if (moments[p].indexOf(e.moment) === -1) erreur(ou + ' / ' + r + ' / ' + p + ' / action ' + i + ' : moment de parcours « ' + e.moment + ' » absent de la liste « moments »');
+        });
+        if (!a.moment) return;
+        if (moments[p].indexOf(a.moment) === -1) erreur(ou + ' / ' + r + ' / ' + p + ' / action ' + i + ' : moment « ' + a.moment + ' » absent de la liste « moments »');
+        utilises[p + '/' + a.moment] = true;
+      });
+    });
+  });
+  Object.keys(moments).forEach(function (p) {
+    if (!idsParties[p]) erreur(ou + ' : moments donnés pour une partie inconnue « ' + p + ' »');
+    moments[p].forEach(function (m) { if (!utilises[p + '/' + m]) erreur(ou + ' : moment « ' + m + ' » (' + p + ') jamais utilisé'); });
+  });
+}
+Object.keys(TYPES).forEach(function (t) { verifierMoments(TYPES[t].moments, TYPES[t].roles || {}, 'Type ' + t); });
+Object.keys(FACULTATIVES).forEach(function (f) {
+  Object.keys(FACULTATIVES[f].types || {}).forEach(function (t) {
+    var D = FACULTATIVES[f].types[t];
+    verifierMoments(D.moments, D.roles || {}, 'Facultative ' + f + ' / ' + t);
+  });
+});
+
 /* ---------------------------------------------------------------------
    2. Toutes les configurations
    --------------------------------------------------------------------- */
@@ -274,8 +319,11 @@ Moteur.listeTypes().forEach(function (t) {
   choixEveque.forEach(function (eveque) {
     var base = Moteur.normaliserEtat({ type: t, eveque: eveque });
     var cfg = Moteur.configuration(base);
-    sousEnsembles(Moteur.facultativesProposees(base)).forEach(function (facs) {
+    sousEnsembles(Moteur.facultativesDeConfiguration(base)).forEach(function (facs) {
       for (var n = cfg.servantsMin; n <= cfg.servantsMax; n++) {
+        // Option non proposée pour ce nombre de servants (ex. pas de cérémoniaire) : combinaison impossible.
+        var proposeesN = Moteur.facultativesProposees(Moteur.normaliserEtat({ type: t, eveque: eveque, servants: n }));
+        if (facs.some(function (f) { return proposeesN.indexOf(f) === -1; })) continue;
         var lieu = t + (eveque ? ' avec évêque' : ' sans évêque') + (facs.length ? ' + ' + facs.join('+') : '') + ', ' + n + ' servant(s)';
         nbConfigurations++;
         try {

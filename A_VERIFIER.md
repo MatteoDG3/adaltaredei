@@ -4,11 +4,11 @@ Chaque point porte un numéro (Vnn) repris dans les fichiers. « Fichier » indi
 
 ## Points ouverts
 
-Aucun point ouvert après la réponse V117 (13/12).
+Aucun point ouvert après les réponses V118 et V119 (13/12).
 
 ## Points résolus (réponses du 11 décembre 2026)
 
-Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, `sources/reponses-V22-V29-V32.md` et `sources/decisions-V03-V04-V21-V25-V26-V28-V33.md` , `sources/reponses-V34-V35-V37.md` , `sources/reponses-V36-V43.md` `sources/decisions-V48-V49-V50.md`, `sources/reponses-V51-V57.md` et `sources/reponses-V58-V59.md`, `sources/reponses-V60-V65.md`, `sources/reponses-V66-V76.md`, `sources/reponses-V77-V80.md`, `sources/reponses-V81-V88.md`, `sources/reponses-V89-V91.md`, `sources/reponses-V92-V102.md`, `sources/reponses-V103-V110.md`, `sources/reponses-V111-V116.md`, `sources/reponses-V117.md`.
+Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, `sources/reponses-V22-V29-V32.md` et `sources/decisions-V03-V04-V21-V25-V26-V28-V33.md` , `sources/reponses-V34-V35-V37.md` , `sources/reponses-V36-V43.md` `sources/decisions-V48-V49-V50.md`, `sources/reponses-V51-V57.md` et `sources/reponses-V58-V59.md`, `sources/reponses-V60-V65.md`, `sources/reponses-V66-V76.md`, `sources/reponses-V77-V80.md`, `sources/reponses-V81-V88.md`, `sources/reponses-V89-V91.md`, `sources/reponses-V92-V102.md`, `sources/reponses-V103-V110.md`, `sources/reponses-V111-V116.md`, `sources/reponses-V117.md`, `sources/reponses-V118-V119.md`.
 
 | N° | Réponse retenue | Appliqué dans |
 |---|---|---|
@@ -130,3 +130,5 @@ Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, 
 | V115 | Le prêtre assistant donne la paix au second cérémoniaire, qui la donne au clergé non chanoine, au premier cérémoniaire et aux servants (Fortescue) : au thuriféraire, qui la transmet aux acolytes (comme V59) ; le premier cérémoniaire la porte aux servants du trône (comme V91), aux porteurs d’insignes et au servant du lavabo (choix de l’utilisateur). Porte-flambeaux exclus (V59). Question dérivée : V117. | js/donnees/pontificale.js |
 | V116 | Le thuriféraire et le naviculaire vont à la porte et marchent en tête de la procession d’entrée (choix de l’utilisateur ; Fortescue met le thuriféraire en tête de la procession). | js/donnees/pontificale.js |
 | V117 | Le porte-grémial reçoit la paix du premier cérémoniaire juste après le caudataire, avant les porteurs d’insignes et le servant du lavabo (choix de l’utilisateur ; Fortescue fait donner la paix « aux servants » sans les nommer). | js/donnees/pontificale.js |
+| V118 | Le célébrant n’écoute que l’épître chantée par le cérémoniaire : il va s’asseoir, revient par le plus court chemin quand elle est chantée et lit le graduel au coin de l’Épître (lecture du graduel : choix de l’utilisateur). | js/donnees/chantee.js |
+| V119 | Épistolier, à défaut second missel ou missel des fidèles ; génuflexion au milieu, place de l’épître *in plano* côté Épître, attente du célébrant assis ; retour, génuflexion, livre à la crédence ; pas de bénédiction ni de *Deo gratias* ; inclination au célébrant après chaque génuflexion (choix de l’utilisateur). | js/donnees/chantee.js |

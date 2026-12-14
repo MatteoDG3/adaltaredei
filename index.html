@@ -10,7 +10,7 @@
   <!-- En-tête imprimé seulement -->
   <p id="entete-impression" class="seulement-impression">Messe tridentine (Missel romain de 1962) — <span id="resume-impression"></span></p>
 
-  <div class="mise-en-page">
+  <div class="mise-en-page" id="mise-en-page">
 
     <!-- Colonne de gauche (ordinateur) / panneau repliable en haut (téléphone) -->
     <aside id="parametres" class="parametres">
@@ -55,12 +55,17 @@
     <!-- Colonne de droite : plan du chœur -->
     <div id="colonne-plan" class="colonne-plan">
       <figure id="plan" class="plan">
-        <figcaption>
-          <strong id="titre-plan">Plan du chœur</strong>
-        </figcaption>
-        <svg id="svg-plan" viewBox="0 0 400 520" role="img" aria-label="Plan du chœur vu de dessus, autel en haut"></svg>
-        <ul id="legende-plan" class="legende-plan"></ul>
-        <p class="discret">Schéma indicatif, vu de dessus depuis la nef : la disposition réelle dépend de chaque église.</p>
+        <!-- Onglet visible quand le plan est replié : un clic le rouvre -->
+        <button type="button" id="onglet-plan" class="onglet-plan" aria-controls="corps-plan" aria-expanded="false">Positions</button>
+        <div id="corps-plan" class="corps-plan">
+          <figcaption>
+            <strong id="titre-plan">Plan du chœur</strong>
+            <button type="button" id="replier-plan" class="replier-plan" aria-controls="corps-plan" aria-expanded="true" title="Replier le plan" aria-label="Replier le plan">×</button>
+          </figcaption>
+          <svg id="svg-plan" viewBox="0 0 400 520" role="img" aria-label="Plan du chœur vu de dessus, autel en haut"></svg>
+          <ul id="legende-plan" class="legende-plan"></ul>
+          <p class="discret">Schéma indicatif, vu de dessus depuis la nef : la disposition réelle dépend de chaque église.</p>
+        </div>
       </figure>
     </div>
   </div>
