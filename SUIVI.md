@@ -1,18 +1,16 @@
 # Suivi du projet (60 lignes au maximum)
 
-## Phases
-- [x] Phase 0 — dépôt git, RECAPITULATIF.md (10/12/2026), révisé et validé le 11/12
-- [x] Phase 1 — moteur, interface, outils, messe basse (11/12) ; validée par le passage en phase 2
-- [x] Phase 2a/2b — chantée sans puis avec évêque (V04) ; aspersion basse et chantée, avec évêque (V03) (12/12)
-- [x] Phase 3a/3b — solennelle sans évêque : clergé et aspersion, puis servants (12/12)
-- [x] Phase 4a — solennelle avec évêque : clergé (évêque, PA, DA1-2, variantes) + aspersion (12/12)
-- [x] Phase 4b — solennelle avec évêque : servants (2e cérémoniaire, porte-livre, bougeoir, caudataire, variantes) (12/12)
-- [x] Phase 5 — pontificale au trône (sans aspersion) : 5a clergé (12/12, corrigée V92–V102 le 13/12) ; 5b1 servants du trône (13/12, corrigée V103–V110) ; 5b2 autres servants (13/12)
-- [x] Phase 6 — relecture, fichier unique, README (mode d’emploi, GitHub Pages) (13/12)
-- [x] Refonte graphique A–C (14/12) : accueil index.html, Cérémonial dans ceremonial.html, charte DESIGN.md, EB Garamond intégrée, thèmes clair/sombre ; CLAUDE.md mis à jour à la demande de l’utilisateur
+## Historique du Cérémonial (terminé)
+- Phases 0 à 6 (10–13/12/2026) : RECAPITULATIF.md ; moteur, interface, outils et messe basse ; chantée ; solennelle sans
+  puis avec évêque ; pontificale au trône sans aspersion ; relecture, fichier unique, README. 119 points « à vérifier » posés et résolus.
+- Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvoi aux sources ; aucune tournure
+  conditionnelle ni renvoi « comme à la messe… » (contrôlé par verifier.js) ; sommaire à une seule partie ouverte.
+- Refonte graphique (14/12) : accueil index.html, Cérémonial dans ceremonial.html, DESIGN.md, EB Garamond, thèmes clair/sombre.
+- Site public sur GitHub Pages (https://matteodg3.github.io/adaltaredei/).
+- 14/12 : instructions réorganisées à la demande de l’utilisateur : CLAUDE.md commun au site, .claude/rules/ceremonial.md.
 
-## Phase en cours
-Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvois aux sources ; plus aucune tournure conditionnelle dans les fiches (évêque, aspersion, nombre de servants, rôle présent) : une action ou une variante { si, texte } par cas, contrôlé par verifier.js. 13/12 (soir) : aucun renvoi « comme à la messe… » ; sommaire = une seule partie ouverte ; chantée : cérémoniaire *in plano* côté Épître aux Kyrie, Gloria, Credo récités ; option « épître chantée par le cérémoniaire » (facultative sans partie, avec `si`) ; évangile refait (imposition côte à côte, Munda cor au milieu, acolytes à l’extrémité côté Évangile) ; sermon : manipule sur le missel, chasuble pliée sur l’autel, barrette pour la chaire.
+## Tâche en cours
+Aucune. Sections à venir : Missel et Ordo, chacune avec son prompt et son fichier .claude/rules/.
 
 ## Décisions prises
 - Composition : tableau « nombre → rôles » (RECAPITULATIF, section 3), repris tel quel. Paires (acolytes, porte-flambeaux) : quand une paire entre, le naviculaire disparaît (repris par le thuriféraire) puis revient au cran suivant.
@@ -49,6 +47,8 @@ Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sa
   baisers ; asperges : thuriféraire au bénitier, cérémoniaire à l’autre bord de la chape (V47).
 - 12/12, réponses V51–V57 (Fortescue 2009) : livre de l’aspersion tenu par les ministres ; célébrant assis pendant l’épître, sans Munda cor ; tourné vers le peuple à l’Ite ; diacre : tabernacle et patène.
   V58–V59 : bénédiction au coin de l’Épître, puis graduel ; paix sans clergé au chœur → cérémoniaire. V60–V65 : missel (MC), encensoir à l’évangile par le MC, flambeaux à genoux jusqu’après la communion, MC dans la nef. V66–V76 (12/12) : évêque en cappa ; clergé arrivé d’abord, banquette ; seul le célébrant répond ; encensé seulement à l’offertoire (PA) ; célébrant 2 coups doubles ×3 ; paix PA → évêque → DA, PA → SD → diacre ; bénédiction chantée, couvert. V77–V80 : encens béni assis, couvert ; évêque encensé après le célébrant ; paix au SD devant le trône ; assistants à genoux derrière lui au prie-Dieu. V92–V102 (13/12) : pas de Tierce ; bas et sandales par le SD ; PA et DA revêtus au 1er lavabo ; mitre : DA1 met, DA2 ôte au trône, diacre à l’autel ; PA à gauche aux prières ; paix de l’évêque à tous ; dévêtement au trône, croix en tête.
+- 13/12 (soir), chantée : cérémoniaire *in plano* côté Épître aux Kyrie, Gloria, Credo récités ; option « épître chantée par
+  le cérémoniaire » ; évangile (imposition côte à côte, Munda cor au milieu) ; sermon : manipule, chasuble, barrette.
 - 13-14/12 : plan repliable ; Credo (manipule, chasuble, « de … à ») ; fiches sans détails des autres rôles ; V118–V119 ;
   plan suivant l’ordre des moments (`moments`, `parcours`, `horsPlan`) en basse, chantée et solennelle (trône sans moments).
   14/12 : génuflexion après la pose du ciboire ; chape reprise par le thuriféraire ; *tibi, pater* tourné vers le célébrant ;
