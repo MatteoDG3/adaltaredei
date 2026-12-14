@@ -4,7 +4,29 @@ Chaque point porte un numéro (Vnn) repris dans les fichiers. « Fichier » indi
 
 ## Points ouverts
 
-Aucun point ouvert après les réponses V118 et V119 (13/12).
+Cérémonial : aucun point ouvert après les réponses V118 et V119 (13/12).
+
+Ordo : aucun point ouvert après les réponses V120 à V132 (14/12).
+
+## Points résolus de l'Ordo (réponses du 14 décembre 2026)
+
+Détail et sources : `sources/reponses-V120-V132.md`.
+
+| N° | Réponse retenue | Appliqué dans |
+|---|---|---|
+| V120 | Fête-Dieu et Transfiguration : préface commune. | `js/ordo/ordo.js`, `js/ordo/sanctoral.js` |
+| V121 | Chaire de saint Pierre (22 février) : Credo dit. | `js/ordo/sanctoral.js` |
+| V122 | Saint Barnabé (11 juin) : Credo dit ; Commémoraison de saint Paul (30 juin) : Credo omis, préface des Apôtres. | `js/ordo/sanctoral.js` |
+| V123 | Saint Léon II retiré du calendrier de 1960 ; saint Irénée, évêque et martyr, IIIe classe, le 3 juillet (le 28 juin reste la vigile des saints Pierre et Paul). | `js/ordo/sanctoral.js` |
+| V124 | Fêtes des anges en France : préface commune (la préface des Saints exclut les anges). | `js/ordo/ordo.js` |
+| V125 | Féries du temps de Noël (2–5 janvier), de l'Épiphanie (7–12 janvier), du temps pascal et de l'Ascension : IVe classe, Gloria, sans Credo, préface du temps, sans Communicantes propre. | `js/ordo/ordo.js` |
+| V126 | Fête de Ire classe empêchée : premier jour libre ; l'Annonciation, si elle est aussi transférée, passe la première (2035 : Annonciation le 2 avril, saint Joseph le 3). | `js/ordo/ordo.js`, `js/ordo/sanctoral.js` |
+| V127 | Vigile de l'Ascension : IIe classe, blanc, Gloria, sans Credo, préface de Pâques. | `js/ordo/ordo.js` |
+| V128 | Dédicace des basiliques Saint-Pierre et Saint-Paul (18 novembre) : préface commune. | `js/ordo/sanctoral.js` |
+| V129 | 13 janvier un dimanche : Sainte Famille célébrée, Baptême de Notre-Seigneur omis. | `js/ordo/ordo.js` |
+| V130 | Communicantes propre de l'Épiphanie : le 6 janvier seulement. | `js/ordo/ordo.js` |
+| V131 | Communicantes propre de l'Ascension : le jour de la fête seulement ; la préface de l'Ascension reste dite jusqu'au vendredi avant la vigile de la Pentecôte. | `js/ordo/ordo.js` |
+| V132 | Vigile de la Pentecôte : Gloria, sans Credo, préface de la Pentecôte, Communicantes et *Hanc igitur* propres. | `js/ordo/ordo.js` |
 
 ## Points résolus (réponses du 11 décembre 2026)
 

@@ -10,10 +10,10 @@ Le site est statique et fonctionne hors ligne : aucun serveur, aucune connexion,
 
 | Section | Page | État | Contenu |
 |---|---|---|---|
-| Accueil | `index.html` | en ligne | présentation du site et des sections |
+| Accueil | `index.html` | en ligne | présentation du site et des sections, ordo du jour |
 | Cérémonial | `ceremonial.html` | en ligne | pour chaque rôle de la messe, du servant au célébrant : quoi faire, à quel moment, où et comment |
 | Missel | — | à venir | les textes de la messe en latin et en français, avec leurs rubriques |
-| Ordo | — | à venir | le calendrier liturgique, calculé dans le navigateur |
+| Ordo | `index.html` (bloc « Ordo du jour ») | en ligne | pour chaque jour : fête, classe, couleur, Gloria, Credo et préface, calculés dans le navigateur |
 
 ### Le Cérémonial
 
@@ -28,6 +28,10 @@ La messe pontificale au trône est rédigée (`js/donnees/pontificale.js`) mais 
 Le plan du chœur est indicatif : la disposition réelle dépend de chaque église.
 
 Hors périmètre : messes de Requiem, Semaine sainte, ordinations, exposition du Saint-Sacrement, présence ou célébration d’un évêque autre que l’évêque diocésain.
+
+### L’Ordo
+
+Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défaut, avec veille, lendemain ou toute autre date), il donne la fête ou la férie, sa classe, la couleur des ornements, le Gloria, le Credo, la préface et le *Communicantes* (commun ou propre, avec le *Hanc igitur* propre le cas échéant). Il suit le calendrier général du Missel romain de 1962 et le code des rubriques de 1960 ; les préfaces de l’Avent et des Saints suivent l’usage de France. Tout est calculé dans le navigateur (`js/ordo/ordo.js`), à partir des fêtes fixes de `js/ordo/sanctoral.js`.
 
 ## Sources et droits
 
@@ -117,7 +121,7 @@ La charte graphique est dans `DESIGN.md`.
 | Fichier | Contenu |
 |---|---|
 | `css/commun.css` | variables des thèmes clair et sombre, typographie, en-tête, pied de page, composants communs |
-| `css/accueil.css`, `css/ceremonial.css` | styles propres à chaque page (impression comprise) |
+| `css/accueil.css`, `css/ordo.css`, `css/ceremonial.css` | styles propres à chaque page ou bloc (impression comprise) |
 | `js/theme.js` | thème clair ou sombre, choix mémorisé |
 | `fonts/` | police EB Garamond (licence SIL Open Font License, `fonts/OFL.txt`) |
 | `maquettes/composants.html` | tous les composants communs, y compris ceux préparés pour le Missel et l’Ordo |
@@ -135,7 +139,7 @@ Le site est publié par GitHub Pages à partir de la branche `main` de ce dépô
 | Fichier | Contenu |
 |---|---|
 | `CLAUDE.md` | instructions communes à tout le site, pour Claude Code |
-| `.claude/rules/ceremonial.md` | instructions propres au Cérémonial |
+| `.claude/rules/ceremonial.md`, `.claude/rules/ordo.md` | instructions propres au Cérémonial et à l’Ordo |
 | `RECAPITULATIF.md` | Cérémonial, pour chaque configuration : clergé, servants, cumuls, aspersion, sources |
 | `A_VERIFIER.md` | points douteux, avec la question à poser à un cérémoniaire, et réponses obtenues |
 | `sources/` | réponses complètes du cérémoniaire, avec leurs références |

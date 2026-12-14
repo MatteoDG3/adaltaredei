@@ -3,20 +3,19 @@
 ## Historique du Cérémonial (terminé)
 - Phases 0 à 6 (10–13/12/2026) : RECAPITULATIF.md ; moteur, interface, outils et messe basse ; chantée ; solennelle sans
   puis avec évêque ; pontificale au trône sans aspersion ; relecture, fichier unique, README. 119 points « à vérifier » posés et résolus.
-- Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvoi aux sources ; aucune tournure
-  conditionnelle ni renvoi « comme à la messe… » (contrôlé par verifier.js) ; sommaire à une seule partie ouverte.
-- Refonte graphique (14/12) : accueil index.html, Cérémonial dans ceremonial.html, DESIGN.md, EB Garamond, thèmes clair/sombre.
-- Site public sur GitHub Pages (https://matteodg3.github.io/adaltaredei/).
-- 14/12 : instructions réorganisées à la demande de l’utilisateur : CLAUDE.md commun au site, .claude/rules/ceremonial.md.
+- Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvoi aux sources ; aucune tournure conditionnelle ni renvoi « comme à la messe… » (contrôlé par verifier.js) ; sommaire à une seule partie ouverte.
+- Refonte graphique (14/12) : accueil index.html, Cérémonial dans ceremonial.html, DESIGN.md, EB Garamond, thèmes clair/sombre. Site public sur GitHub Pages.
+- 14/12 : instructions réorganisées (CLAUDE.md commun, .claude/rules/ceremonial.md). Ordo du jour sur l’accueil (demande de l’utilisateur) : js/ordo/, css/ordo.css, .claude/rules/ordo.md ; Communicantes et Hanc igitur propres ; V120–V132 résolus le 14/12 (sources/reponses-V120-V132.md).
 
 ## Tâche en cours
-Aucune. Sections à venir : Missel et Ordo, chacune avec son prompt et son fichier .claude/rules/.
+Ordo livré (calendrier général de 1962) ; à décider : propre de France ou diocésain. Missel à venir.
 
 ## Décisions prises
 - Composition : tableau « nombre → rôles » (RECAPITULATIF, section 3), repris tel quel. Paires (acolytes, porte-flambeaux) : quand une paire entre, le naviculaire disparaît (repris par le thuriféraire) puis revient au cran suivant.
 - Niveaux : « rubrique » = Missel, CE ou norme de Fortescue ; « usage » = coutumier ; « à vérifier ».
 - « Céroféraire » évité (sens opposés chez Le Vavasseur et dans le CE) ; cérémoniaires et serviteurs de l'évêque comptés comme servants, même si les textes les veulent clercs.
 - Node.js v24, git (main). Moteur pur + Rendu + Interface ; cumul « au titre de » ; captures sur dist/.
+- Ordo (14/12) : préface de l’Avent au temps de l’Avent, préface des Saints aux fêtes de saints sans préface propre (usage de France) ; pas de commémoraisons affichées ; fête de Ire classe empêchée → 1er jour ni Ire ni IIe classe.
 - Présentation (14/12) : EB Garamond 19 px, vermillon #c2361b / #f0735a, niveau en marge ; pas d’entrée « Accueil » ; police sans « locl » (u→v) ; contrastes : outils/contrastes.js.
 - Phase 2 : « redige » accepte { sansEveque, avecEveque } ; conditions unDesRoles/aucunDesRoles ;
   siège de l’évêque sur le plan (elementsPlan siege-eveque) ; compositions.integres = fonction
@@ -28,6 +27,7 @@ Aucune. Sections à venir : Missel et Ordo, chacune avec son prompt et son fichi
 - Chantée : encens ⇔ thuriféraire ; chandeliers des acolytes ⇔ cérémoniaire ; sans cérémoniaire, 1er acolyte : barrette, banquette, missel, clochette, plateau ; à 3 servants, bénitier au thuriféraire ; voile plié côté Épître comme en basse.
 
 ## Corrections demandées par l'utilisateur
+- 14/12, Ordo, réponses V120–V132 : préface commune (Fête-Dieu, Transfiguration, anges) ; Léon II retiré, Irénée au 3/7 ; vigile de l'Ascension IIe cl. avec Gloria ; Annonciation transférée avant saint Joseph ; Communicantes propre le 6/1 et à l'Ascension seulement.
 - 11/12, réponses V01–V20 : pontificale sans aspersion, porte-croix sous-diacre, flambeaux 4–8,
   servants 13–21 ; chantée + évêque en mozette sans trône, un chapelain, servants 1–9 ; chantée :
   2 flambeaux au plus ; basse + évêque : prie-Dieu côté Épître ; porte-bénitier par type ;
@@ -57,4 +57,4 @@ Aucune. Sections à venir : Missel et Ordo, chacune avec son prompt et son fichi
   thuriféraire sur le côté des marches ; communion des servants Th-N-A1-A2-Cér ; naviculaire porte-croix sans crucifère.
 
 ## Points ouverts
-Aucun ; 119 résolus.
+Cérémonial : aucun (119 résolus). Ordo : aucun (V120–V132 résolus).

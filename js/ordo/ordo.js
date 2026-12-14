@@ -1,0 +1,536 @@
+/* =========================================================================
+   ordo.js — Ordo du jour selon le Missel romain de 1962
+   -------------------------------------------------------------------------
+   Calcule, pour une date, la messe du jour : sa fête (ou sa férie), sa
+   classe, sa couleur, le Gloria, le Credo et la préface. Tout est calculé
+   ici, sans connexion. Deux parties :
+
+     1. Ordo (moteur, sans affichage) : Ordo.jour(annee, mois, jour)
+        renvoie un objet ; il sert aussi à outils/verifier.js.
+     2. L'affichage sur la page d'accueil (bloc #ordo), lancé seulement
+        si ce bloc existe.
+
+   Règles suivies (code des rubriques de 1960, Missel de 1962) :
+   - temps liturgique calculé à partir de Pâques et du premier dimanche
+     de l'Avent ; fêtes fixes dans js/ordo/sanctoral.js ;
+   - préséance entre le temps et les fêtes selon la classe des jours ;
+   - une fête de Ire classe empêchée est transférée au premier jour libre
+     (jour qui n'est ni de Ire ni de IIe classe) ;
+   - préfaces : celles du Missel, plus l'usage de France voulu par
+     l'utilisateur : préface de l'Avent aux messes du temps de l'Avent,
+     préface des saints aux fêtes des saints qui n'ont pas de préface
+     propre (pas aux fêtes des anges, qui ont la préface commune).
+   Les points douteux portent un numéro « à vérifier » (A_VERIFIER.md).
+   ========================================================================= */
+
+var Ordo = (function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------------
+     Dates : un jour = un nombre entier (jours depuis le 1er janvier 1970,
+     en temps universel, pour éviter les changements d'heure).
+     --------------------------------------------------------------------- */
+  var MS_JOUR = 86400000;
+  function num(a, m, j) { return Math.round(Date.UTC(a, m - 1, j) / MS_JOUR); }
+  function decomposer(n) {
+    var d = new Date(n * MS_JOUR);
+    return { a: d.getUTCFullYear(), m: d.getUTCMonth() + 1, j: d.getUTCDate(), sem: d.getUTCDay() };
+  }
+  /* Premier dimanche à partir du jour n (n compris) */
+  function dimancheDes(n) { return n + (7 - decomposer(n).sem) % 7; }
+  /* Dernier dimanche avant le jour n (n compris) */
+  function dimancheAvant(n) { return n - decomposer(n).sem; }
+  function bissextile(a) { return (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0; }
+
+  /* Date de Pâques (calendrier grégorien, algorithme anonyme dit « de Meeus ») */
+  function paques(a) {
+    var b = a % 19, c = Math.floor(a / 100), d = a % 100;
+    var e = Math.floor(c / 4), f = c % 4, g = Math.floor((c + 8) / 25);
+    var h = Math.floor((c - g + 1) / 3);
+    var i = (19 * b + c - e - h + 15) % 30;
+    var k = Math.floor(d / 4), l = d % 4;
+    var m2 = (32 + 2 * f + 2 * k - i - l) % 7;
+    var n2 = Math.floor((b + 11 * i + 22 * m2) / 451);
+    var mois = Math.floor((i + m2 - 7 * n2 + 114) / 31);
+    var jour = ((i + m2 - 7 * n2 + 114) % 31) + 1;
+    return num(a, mois, jour);
+  }
+
+  /* Repères de l'année, calculés une fois par année */
+  var cacheReperes = {};
+  function reperes(a) {
+    if (cacheReperes[a]) return cacheReperes[a];
+    var P = paques(a);
+    var noel = num(a, 12, 25);
+    var avent4 = noel - (decomposer(noel).sem || 7);   // dimanche avant Noël
+    var r = {
+      paques: P,
+      septuagesime: P - 63,
+      cendres: P - 46,
+      careme1: P - 42,
+      passion: P - 14,
+      rameaux: P - 7,
+      ascension: P + 39,
+      pentecote: P + 49,
+      trinite: P + 56,
+      feteDieu: P + 60,
+      sacreCoeur: P + 68,
+      avent1: avent4 - 21,
+      christRoi: dimancheAvant(num(a, 10, 31)),          // dernier dimanche d'octobre
+      dimanche3Septembre: dimancheDes(num(a, 9, 15)),    // 3e dimanche de septembre (15 au 21)
+      sainteFamille: dimancheDes(num(a, 1, 7)),          // dimanche du 7 au 13 janvier
+      nomDeJesus: (function () {                          // dimanche du 2 au 5 janvier, sinon le 2
+        var d = dimancheDes(num(a, 1, 2));
+        return d <= num(a, 1, 5) ? d : num(a, 1, 2);
+      })(),
+      dimancheOctaveNoel: (function () {                  // dimanche du 29 au 31 décembre, sinon le 30
+        var d = dimancheDes(num(a, 12, 29));
+        return d <= num(a, 12, 31) ? d : num(a, 12, 30);
+      })()
+    };
+    cacheReperes[a] = r;
+    return r;
+  }
+
+  /* ---------------------------------------------------------------------
+     Libellés
+     --------------------------------------------------------------------- */
+  var JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
+              'septembre', 'octobre', 'novembre', 'décembre'];
+  function ordinalM(n) { return n === 1 ? '1er' : n + 'e'; }   // dimanche
+  function ordinalF(n) { return n === 1 ? '1re' : n + 'e'; }   // semaine
+  var ROMAINS = ['', 'I', 'II', 'III', 'IV'];
+
+  var PREFACES = {
+    avent: 'de l’Avent',
+    nativite: 'de la Nativité',
+    epiphanie: 'de l’Épiphanie',
+    careme: 'du Carême',
+    croix: 'de la Sainte Croix',
+    paques: 'de Pâques',
+    ascension: 'de l’Ascension',
+    pentecote: 'de la Pentecôte',
+    trinite: 'de la Très Sainte Trinité',
+    'sacre-coeur': 'du Sacré-Cœur',
+    'christ-roi': 'du Christ-Roi',
+    vierge: 'de la Sainte Vierge',
+    joseph: 'de saint Joseph',
+    apotres: 'des Apôtres',
+    saints: 'des Saints',
+    commune: 'commune',
+    defunts: 'des Défunts'
+  };
+  /* Préface par défaut d'une fête, selon son genre (sanctoral.js) */
+  var PREFACE_DU_GENRE = {
+    vierge: 'vierge', joseph: 'joseph', apotre: 'apotres', evangeliste: 'saints',
+    saint: 'saints', ange: 'commune', dedicace: 'commune', defunts: 'defunts', vigile: 'commune'
+  };
+
+  /* ---------------------------------------------------------------------
+     1. Le temps : la célébration que donne le cycle temporel ce jour-là
+     --------------------------------------------------------------------- */
+  /* Fabrique une célébration du temps avec les valeurs par défaut */
+  function du_temps(o) {
+    o.temps = true;
+    if (o.gloria === undefined) o.gloria = false;
+    if (o.credo === undefined) o.credo = o.type === 'dimanche';
+    return o;
+  }
+
+  function temporal(n) {
+    var d = decomposer(n), a = d.a, R = reperes(a), P = R.paques;
+    var dim = d.sem === 0, jour = JOURS[d.sem];
+    var semaine;
+
+    /* ---- Temps de Noël, du 1er au 13 janvier ---- */
+    if (d.m === 1 && d.j <= 13) {
+      if (d.j === 1) return du_temps({ nom: 'Octave de la Nativité de Notre-Seigneur', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel' });
+      if (n === R.nomDeJesus) return du_temps({ nom: 'Très Saint Nom de Jésus', type: 'fete', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel', seigneur: true });
+      if (d.j <= 5) return du_temps({ nom: jour + ' du temps de Noël', type: 'ferie', classe: 4, couleur: 'blanc', gloria: true, credo: false, preface: 'nativite', saison: 'noel' });
+      if (d.j === 6) return du_temps({ nom: 'Épiphanie de Notre-Seigneur', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'epiphanie', saison: 'epiphanie' });
+      if (n === R.sainteFamille) return du_temps({ nom: 'La Sainte Famille', type: 'fete', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'epiphanie', saison: 'epiphanie', seigneur: true });
+      if (d.j === 13) return du_temps({ nom: 'Commémoraison du Baptême de Notre-Seigneur', type: 'fete', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'epiphanie', saison: 'epiphanie', seigneur: true });
+      return du_temps({ nom: jour + ' du temps de l’Épiphanie', type: 'ferie', classe: 4, couleur: 'blanc', gloria: true, credo: false, preface: 'epiphanie', saison: 'epiphanie' });
+    }
+
+    /* ---- Temps après l'Épiphanie (14 janvier – samedi avant la Septuagésime) ---- */
+    if (n < R.septuagesime) {
+      semaine = 1 + Math.floor((n - R.sainteFamille) / 7);   // la Sainte Famille est le 1er dimanche
+      if (dim) return du_temps({ nom: ordinalM(semaine) + ' dimanche après l’Épiphanie', type: 'dimanche', classe: 2, couleur: 'vert', gloria: true, preface: 'trinite', saison: 'apres-epiphanie' });
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine après l’Épiphanie', type: 'ferie', classe: 4, couleur: 'vert', preface: 'commune', saison: 'apres-epiphanie' });
+    }
+
+    /* ---- Temps de la Septuagésime ---- */
+    if (n < R.cendres) {
+      var nomsDim = ['la Septuagésime', 'la Sexagésime', 'la Quinquagésime'];
+      semaine = Math.floor((n - R.septuagesime) / 7);
+      if (dim) return du_temps({ nom: 'Dimanche de ' + nomsDim[semaine], type: 'dimanche', classe: 2, couleur: 'violet', preface: 'trinite', saison: 'septuagesime' });
+      return du_temps({ nom: jour + ' après ' + nomsDim[semaine], type: 'ferie', classe: 4, couleur: 'violet', preface: 'commune', saison: 'septuagesime' });
+    }
+
+    /* ---- Carême ---- */
+    if (n < R.passion) {
+      if (n === R.cendres) return du_temps({ nom: 'Mercredi des Cendres', type: 'ferie', classe: 1, couleur: 'violet', preface: 'careme', saison: 'careme' });
+      if (n < R.careme1) return du_temps({ nom: jour + ' après les Cendres', type: 'ferie', classe: 3, couleur: 'violet', preface: 'careme', saison: 'careme' });
+      semaine = 1 + Math.floor((n - R.careme1) / 7);
+      if (dim) return du_temps({ nom: ordinalM(semaine) + ' dimanche de Carême' + (semaine === 4 ? ' (Lætare)' : ''), type: 'dimanche', classe: 1, couleur: semaine === 4 ? 'rose' : 'violet', preface: 'careme', saison: 'careme' });
+      if (semaine === 1 && (d.sem === 3 || d.sem === 5 || d.sem === 6)) return du_temps({ nom: jour + ' des Quatre-Temps de Carême', type: 'ferie', classe: 2, couleur: 'violet', preface: 'careme', saison: 'careme' });
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine de Carême', type: 'ferie', classe: 3, couleur: 'violet', preface: 'careme', saison: 'careme' });
+    }
+
+    /* ---- Temps de la Passion ---- */
+    if (n < R.rameaux) {
+      if (dim) return du_temps({ nom: 'Dimanche de la Passion', type: 'dimanche', classe: 1, couleur: 'violet', preface: 'croix', saison: 'passion' });
+      return du_temps({ nom: jour + ' de la semaine de la Passion', type: 'ferie', classe: 3, couleur: 'violet', preface: 'croix', saison: 'passion' });
+    }
+
+    /* ---- Semaine sainte ---- */
+    if (n < P) {
+      var k = n - R.rameaux;
+      if (k === 0) return du_temps({ nom: 'Dimanche des Rameaux', type: 'dimanche', classe: 1, couleur: 'violet', preface: 'croix', saison: 'passion', note: 'Bénédiction et procession des rameaux en rouge.' });
+      if (k <= 3) return du_temps({ nom: jour + ' saint', type: 'ferie', classe: 1, couleur: 'violet', preface: 'croix', saison: 'passion' });
+      if (k === 4) return du_temps({ nom: 'Jeudi saint', type: 'ferie', classe: 1, couleur: 'blanc', gloria: true, preface: 'croix', saison: 'passion', note: 'Messe du soir, en mémoire de la Cène du Seigneur.' });
+      if (k === 5) return du_temps({ nom: 'Vendredi saint', type: 'ferie', classe: 1, couleur: 'noir', sansMesse: true, saison: 'passion', note: 'Pas de messe : action liturgique de la Passion et de la mort du Seigneur (noir, puis violet pour la communion).' });
+      return du_temps({ nom: 'Samedi saint', type: 'ferie', classe: 1, couleur: 'violet', sansMesse: true, saison: 'passion', note: 'Pas de messe le jour. La vigile pascale, célébrée la nuit, est en blanc.' });
+    }
+
+    /* ---- Octave de Pâques ---- */
+    if (n <= P + 7) {
+      if (n === P) return du_temps({ nom: 'Dimanche de Pâques', type: 'dimanche', classe: 1, couleur: 'blanc', gloria: true, preface: 'paques', saison: 'paques' });
+      if (n === P + 7) return du_temps({ nom: 'Dimanche in albis', type: 'dimanche', classe: 1, couleur: 'blanc', gloria: true, preface: 'paques', saison: 'paques' });
+      return du_temps({ nom: (n === P + 6 ? 'Samedi in albis' : jour + ' de Pâques'), type: 'octave', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'paques', saison: 'paques' });
+    }
+
+    /* ---- Temps pascal jusqu'à l'Ascension ---- */
+    if (n < R.ascension) {
+      semaine = Math.floor((n - P) / 7);          // dimanche in albis = 1er dimanche après Pâques
+      if (dim) return du_temps({ nom: ordinalM(semaine) + ' dimanche après Pâques', type: 'dimanche', classe: 2, couleur: 'blanc', gloria: true, preface: 'paques', saison: 'paques' });
+      if (n === R.ascension - 1) return du_temps({ nom: 'Vigile de l’Ascension', type: 'vigile', classe: 2, couleur: 'blanc', gloria: true, credo: false, preface: 'paques', saison: 'paques' });
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine après Pâques', type: 'ferie', classe: 4, couleur: 'blanc', gloria: true, preface: 'paques', saison: 'paques' });
+    }
+
+    /* ---- Ascension et ses jours ---- */
+    if (n < R.pentecote - 1) {
+      if (n === R.ascension) return du_temps({ nom: 'Ascension de Notre-Seigneur', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'ascension', saison: 'paques' });
+      if (dim) return du_temps({ nom: 'Dimanche après l’Ascension', type: 'dimanche', classe: 2, couleur: 'blanc', gloria: true, preface: 'ascension', saison: 'paques' });
+      return du_temps({ nom: jour + ' du temps de l’Ascension', type: 'ferie', classe: 4, couleur: 'blanc', gloria: true, preface: 'ascension', saison: 'paques' });
+    }
+
+    /* ---- Pentecôte et son octave ---- */
+    if (n < R.trinite) {
+      if (n === R.pentecote - 1) return du_temps({ nom: 'Vigile de la Pentecôte', type: 'vigile', classe: 1, couleur: 'rouge', gloria: true, credo: false, preface: 'pentecote', saison: 'paques' });
+      if (n === R.pentecote) return du_temps({ nom: 'Dimanche de la Pentecôte', type: 'dimanche', classe: 1, couleur: 'rouge', gloria: true, preface: 'pentecote', saison: 'paques' });
+      var qt = d.sem === 3 || d.sem === 5 || d.sem === 6;
+      return du_temps({ nom: qt ? jour + ' des Quatre-Temps de la Pentecôte' : jour + ' de la Pentecôte', type: 'octave', classe: 1, couleur: 'rouge', gloria: true, credo: true, preface: 'pentecote', saison: 'paques' });
+    }
+    if (n === R.trinite) return du_temps({ nom: 'Fête de la Très Sainte Trinité', type: 'dimanche', classe: 1, couleur: 'blanc', gloria: true, preface: 'trinite', saison: 'apres-pentecote' });
+
+    /* ---- Temps après la Pentecôte ---- */
+    if (n < R.avent1) {
+      if (n === R.feteDieu) return du_temps({ nom: 'Fête du Très Saint Sacrement (Fête-Dieu)', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'commune', saison: 'apres-pentecote', seigneur: true });
+      if (n === R.sacreCoeur) return du_temps({ nom: 'Sacré-Cœur de Jésus', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'sacre-coeur', saison: 'apres-pentecote', seigneur: true });
+      if (n === R.christRoi) return du_temps({ nom: 'Notre-Seigneur Jésus-Christ Roi', type: 'dimanche', classe: 1, couleur: 'blanc', gloria: true, preface: 'christ-roi', saison: 'apres-pentecote', seigneur: true });
+      semaine = Math.floor((dimancheAvant(n) - R.pentecote) / 7);   // la Trinité est le 1er dimanche
+      if (dim) {
+        var nomDim = n === R.avent1 - 7 ? 'Dernier dimanche après la Pentecôte' : ordinalM(semaine) + ' dimanche après la Pentecôte';
+        return du_temps({ nom: nomDim, type: 'dimanche', classe: 2, couleur: 'vert', gloria: true, preface: 'trinite', saison: 'apres-pentecote' });
+      }
+      if ((d.sem === 3 || d.sem === 5 || d.sem === 6) && dimancheAvant(n) === R.dimanche3Septembre) {
+        return du_temps({ nom: jour + ' des Quatre-Temps de septembre', type: 'ferie', classe: 2, couleur: 'violet', preface: 'commune', saison: 'apres-pentecote' });
+      }
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine après la Pentecôte', type: 'ferie', classe: 4, couleur: 'vert', preface: 'commune', saison: 'apres-pentecote' });
+    }
+
+    /* ---- Avent ---- */
+    if (d.m < 12 || d.j <= 23) {
+      semaine = 1 + Math.floor((n - R.avent1) / 7);
+      if (dim) return du_temps({ nom: ordinalM(semaine) + ' dimanche de l’Avent' + (semaine === 3 ? ' (Gaudete)' : ''), type: 'dimanche', classe: 1, couleur: semaine === 3 ? 'rose' : 'violet', preface: 'avent', saison: 'avent' });
+      if (semaine === 3 && (d.sem === 3 || d.sem === 5 || d.sem === 6)) return du_temps({ nom: jour + ' des Quatre-Temps de l’Avent', type: 'ferie', classe: 2, couleur: 'violet', preface: 'avent', saison: 'avent' });
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine de l’Avent', type: 'ferie', classe: d.j >= 17 && d.m === 12 ? 2 : 3, couleur: 'violet', preface: 'avent', saison: 'avent' });
+    }
+
+    /* ---- Vigile de Noël, Noël et son octave ---- */
+    if (d.j === 24) return du_temps({ nom: 'Vigile de la Nativité de Notre-Seigneur', type: 'vigile', classe: 1, couleur: 'violet', credo: dim, preface: 'avent', saison: 'avent' });
+    if (d.j === 25) return du_temps({ nom: 'Nativité de Notre-Seigneur', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel', note: 'Trois messes : de la nuit, de l’aurore et du jour.' });
+    if (n === R.dimancheOctaveNoel) return du_temps({ nom: 'Dimanche dans l’octave de la Nativité', type: 'dimanche', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel' });
+    var rangOctave = ['', '', 'IIe', 'IIIe', 'IVe', 'Ve', 'VIe', 'VIIe'][d.j - 24];
+    return du_temps({ nom: rangOctave + ' jour dans l’octave de la Nativité', type: 'octave', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel' });
+  }
+
+  /* ---------------------------------------------------------------------
+     2. Le sanctoral : la meilleure fête fixe de ce jour, sans transfert
+     --------------------------------------------------------------------- */
+  function cleSanctoral(n) {
+    var d = decomposer(n), j = d.j;
+    if (d.m === 2 && bissextile(d.a)) {
+      if (j === 24) return null;          // jour bissextile : rien
+      if (j > 24) j -= 1;                  // 25 → 24 (saint Matthias), 28 → 27 (saint Gabriel)
+    }
+    return (d.m < 10 ? '0' : '') + d.m + '-' + (j < 10 ? '0' : '') + j;
+  }
+
+  /* Complète une fête avec les valeurs déduites de son genre */
+  function completer(f) {
+    var o = {};
+    Object.keys(f).forEach(function (k) { o[k] = f[k]; });
+    o.temps = false;
+    o.type = f.genre === 'vigile' ? 'vigile' : 'fete';
+    if (o.preface === undefined) o.preface = PREFACE_DU_GENRE[f.genre];
+    if (o.gloria === undefined) o.gloria = f.genre !== 'vigile' && f.genre !== 'defunts';
+    if (o.credo === undefined) {
+      o.credo = (f.classe === 1 && f.genre !== 'defunts') ||
+        (f.classe === 2 && ['seigneur', 'vierge', 'apotre', 'evangeliste', 'dedicace'].indexOf(f.genre) !== -1);
+    }
+    return o;
+  }
+
+  function sanctoralBrut(n) {
+    var d = decomposer(n);
+    /* Les Défunts tombant un dimanche passent au lundi 3 novembre */
+    if (d.m === 11 && d.j === 2 && d.sem === 0) return null;
+    if (d.m === 11 && d.j === 3 && d.sem === 1) return completer(DONNEES_SANCTORAL['11-02']);
+    var cle = cleSanctoral(n);
+    var e = cle && DONNEES_SANCTORAL[cle];
+    if (!e) return null;
+    var liste = Array.isArray(e) ? e : [e];
+    /* Plusieurs entrées (fête et vigile) : la plus haute classe, la fête avant la vigile */
+    liste = liste.map(completer).sort(function (x, y) {
+      return x.classe - y.classe || (x.type === 'vigile') - (y.type === 'vigile');
+    });
+    return liste[0];
+  }
+
+  /* ---------------------------------------------------------------------
+     3. Préséance : la fête S l'emporte-t-elle sur la célébration du temps T ?
+     --------------------------------------------------------------------- */
+  function feteLEmporte(T, S) {
+    if (!S) return false;
+    if (T.classe === 1) {
+      /* Seule l'Immaculée Conception passe avant un dimanche de l'Avent */
+      return !!S.passeAvantAvent && T.type === 'dimanche' && T.saison === 'avent';
+    }
+    if (T.classe === 2) {
+      /* Dimanche de IIe classe : seules les fêtes de Ire classe et les fêtes
+         du Seigneur de IIe classe passent avant lui */
+      if (T.type === 'dimanche') return S.classe === 1 || (S.classe === 2 && !!S.seigneur);
+      /* Férie ou jour d'octave de IIe classe : les fêtes de IIe classe passent */
+      return S.classe <= 2 && S.type !== 'vigile';
+    }
+    if (T.classe === 3) {
+      /* Carême et Passion : la férie passe avant les fêtes de IIIe classe */
+      if (T.saison === 'careme' || T.saison === 'passion') return S.classe <= 2;
+      return S.classe <= 3 && !(T.type === 'vigile' && S.type === 'vigile');
+    }
+    return S.classe <= 3;
+  }
+
+  /* ---------------------------------------------------------------------
+     4. Transferts des fêtes de Ire classe empêchées (calculés par année)
+     --------------------------------------------------------------------- */
+  var cacheTransferts = {};
+  function transferts(a) {
+    if (cacheTransferts[a]) return cacheTransferts[a];
+    var cibles = {}, empechees = [];
+    /* 1. Les fêtes de Ire classe empêchées dans l'année */
+    for (var n = num(a, 1, 1), fin = num(a, 12, 31); n <= fin; n++) {
+      var S = sanctoralBrut(n);
+      if (!S || S.classe !== 1 || S.type === 'vigile') continue;
+      if (feteLEmporte(temporal(n), S)) continue;
+      empechees.push({ jour: n, fete: S });
+    }
+    /* 2. L'Annonciation passe la première (2035 : Annonciation le 2 avril,
+       saint Joseph le 3), puis les autres dans l'ordre des dates */
+    empechees.sort(function (x, y) {
+      return (y.fete.transfertPrioritaire ? 1 : 0) - (x.fete.transfertPrioritaire ? 1 : 0) || x.jour - y.jour;
+    });
+    /* 3. Chacune au premier jour libre : ni Ire ni IIe classe, pas déjà pris */
+    empechees.forEach(function (e) {
+      var k = e.jour + 1;
+      while (true) {
+        var T2 = temporal(k), S2 = sanctoralBrut(k);
+        if (T2.classe >= 3 && (!S2 || S2.classe >= 3) && !cibles[k]) break;
+        k++;
+      }
+      var copie = {};
+      Object.keys(e.fete).forEach(function (c) { copie[c] = e.fete[c]; });
+      copie.transfereDu = e.jour;
+      cibles[k] = copie;
+    });
+    cacheTransferts[a] = cibles;
+    return cibles;
+  }
+
+  /* ---------------------------------------------------------------------
+     5. Communicantes (et Hanc igitur) propres du Canon
+     Ils dépendent de la période, non de la fête : dans l'octave de Noël,
+     par exemple, saint Étienne garde le Communicantes de Noël.
+     Renvoie { code, verifier } ou null (Communicantes commun).
+     --------------------------------------------------------------------- */
+  var COMMUNICANTES = {
+    nativite: 'Propre de Noël',
+    epiphanie: 'Propre de l’Épiphanie',
+    'jeudi-saint': 'Propre du Jeudi saint',
+    paques: 'Propre de Pâques',
+    ascension: 'Propre de l’Ascension',
+    pentecote: 'Propre de la Pentecôte'
+  };
+  /* Hanc igitur propre : Jeudi saint, octaves de Pâques et de la Pentecôte */
+  var HANC_IGITUR = { 'jeudi-saint': true, paques: true, pentecote: true };
+
+  function communicantes(n) {
+    var d = decomposer(n), R = reperes(d.a), P = R.paques;
+    /* Octave de Noël : du 25 décembre au 1er janvier */
+    if ((d.m === 12 && d.j >= 25) || (d.m === 1 && d.j === 1)) return { code: 'nativite' };
+    /* Épiphanie : le 6 janvier seulement */
+    if (d.m === 1 && d.j === 6) return { code: 'epiphanie' };
+    if (n === P - 3) return { code: 'jeudi-saint' };
+    /* Octave de Pâques : du dimanche de Pâques au samedi in albis */
+    if (n >= P && n <= P + 6) return { code: 'paques' };
+    /* Ascension : le jour de la fête seulement (la préface, elle, reste jusqu'à la vigile de la Pentecôte) */
+    if (n === R.ascension) return { code: 'ascension' };
+    /* Vigile de la Pentecôte et octave de la Pentecôte */
+    if (n >= R.pentecote - 1 && n <= R.pentecote + 6) return { code: 'pentecote' };
+    return null;
+  }
+
+  /* ---------------------------------------------------------------------
+     6. Le jour : choix de la célébration et calcul de la messe
+     --------------------------------------------------------------------- */
+  function jour(a, m, j) {
+    var n = num(a, m, j), d = decomposer(n);
+    var T = temporal(n);
+    var S = transferts(a)[n] || sanctoralBrut(n);
+    var C = feteLEmporte(T, S) ? S : T;
+
+    /* Sainte Marie au samedi : samedi de IVe classe du temps « per annum » */
+    if (C === T && T.classe === 4 && d.sem === 6 &&
+        (T.saison === 'apres-epiphanie' || T.saison === 'apres-pentecote')) {
+      C = { nom: 'Sainte Marie au samedi', type: 'samedi', classe: 4, couleur: 'blanc', gloria: true, credo: false, preface: 'vierge', temps: false };
+    }
+
+    var r = {
+      date: { annee: d.a, mois: d.m, jour: d.j, semaine: d.sem },
+      dateTexte: JOURS[d.sem] + ' ' + (d.j === 1 ? '1er' : d.j) + ' ' + MOIS[d.m - 1] + ' ' + d.a,
+      nom: C.nom,
+      qualite: C.qualite || '',
+      classe: C.classe,
+      type: C.type,
+      couleur: C.couleur,
+      note: C.note || '',
+      verifier: C.verifier || '',
+      transfereDu: ''
+    };
+    if (C.transfereDu !== undefined) {
+      var t = decomposer(C.transfereDu);
+      r.transfereDu = (t.j === 1 ? '1er' : t.j) + ' ' + MOIS[t.m - 1];
+    }
+    if (C.sansMesse) {
+      r.messe = false; r.gloria = null; r.credo = null; r.preface = null; r.prefaceNom = '';
+    } else {
+      r.messe = true;
+      r.gloria = !!C.gloria;
+      /* Un dimanche, le Credo est toujours dit, même si une fête l'emporte */
+      r.credo = !!C.credo || d.sem === 0;
+      r.preface = C.preface;
+      r.prefaceNom = PREFACES[C.preface];
+      var com = communicantes(n);
+      r.communicantes = com ? com.code : '';
+      r.communicantesNom = com ? COMMUNICANTES[com.code] : 'Commun';
+      r.hancIgitur = !!(com && HANC_IGITUR[com.code]);
+      /* Plusieurs points douteux possibles, séparés par une espace */
+      if (com && com.verifier) r.verifier = (r.verifier ? r.verifier + ' ' : '') + com.verifier;
+    }
+    return r;
+  }
+
+  /* Libellé du rang : « Fête de IIIe classe », « Dimanche de Ire classe »… */
+  function rang(r) {
+    var classe = r.classe === 1 ? 'Ire' : ROMAINS[r.classe] + 'e';
+    var debut = { fete: 'Fête', dimanche: 'Dimanche', ferie: 'Férie', vigile: 'Vigile', octave: 'Jour d’octave' }[r.type];
+    return debut ? debut + ' de ' + classe + ' classe' : classe + ' classe';
+  }
+
+  return {
+    jour: jour,
+    rang: rang,
+    paques: function (a) { var d = decomposer(paques(a)); return d; },
+    PREFACES: PREFACES,
+    MOIS: MOIS
+  };
+})();
+
+/* =========================================================================
+   Affichage sur la page d'accueil (bloc #ordo)
+   ========================================================================= */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var bloc = document.getElementById('ordo');
+  if (!bloc) return;
+
+  var NOMS_COULEURS = { blanc: 'Blanc', rouge: 'Rouge', vert: 'Vert', violet: 'Violet', rose: 'Rose', noir: 'Noir' };
+  function $(id) { return document.getElementById(id); }
+  /* Exposants typographiques : 1er, 2e, IIIe… */
+  function exposants(texte) {
+    return texte
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/\b(\d+|[IVX]+)(er|re|e)\b/g, '$1<sup>$2</sup>')
+      .replace(/ ([;:!?])/g, ' $1');
+  }
+
+  var aujourdhui = new Date();
+  var courant = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
+
+  function afficher() {
+    var r = Ordo.jour(courant.getFullYear(), courant.getMonth() + 1, courant.getDate());
+    var estAujourdhui = courant.getTime() === new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate()).getTime();
+    $('ordo-quand').textContent = estAujourdhui ? 'Ordo du jour' : 'Ordo';
+    $('ordo-date').innerHTML = exposants(r.dateTexte);
+    $('ordo-nom').innerHTML = exposants(r.nom);
+    $('ordo-qualite').innerHTML = exposants(r.qualite);
+    $('ordo-qualite').hidden = !r.qualite;
+    $('ordo-rang').innerHTML = exposants(Ordo.rang(r) + (r.transfereDu ? ' · transférée du ' + r.transfereDu : ''));
+
+    var couleur = $('ordo-couleur');
+    couleur.className = 'bandeau-liturgique liturgie-' + r.couleur;
+    couleur.textContent = NOMS_COULEURS[r.couleur];
+
+    /* Vendredi et Samedi saints : pas de messe, donc ni Gloria, ni Credo, ni préface */
+    ['ordo-messe', 'ordo-messe-credo', 'ordo-messe-preface', 'ordo-messe-communicantes'].forEach(function (id) { $(id).hidden = !r.messe; });
+    if (r.messe) {
+      $('ordo-gloria').textContent = r.gloria ? 'Oui' : 'Non';
+      $('ordo-credo').textContent = r.credo ? 'Oui' : 'Non';
+      $('ordo-preface').textContent = r.prefaceNom.charAt(0).toUpperCase() + r.prefaceNom.slice(1);
+      $('ordo-communicantes').innerHTML = r.communicantesNom +
+        (r.hancIgitur ? ', avec <i lang="la">Hanc igitur</i> propre' : '');
+    }
+    $('ordo-note').textContent = r.note;
+    $('ordo-note').hidden = !r.note;
+    $('ordo-verifier').hidden = !r.verifier;
+
+    var iso = courant.getFullYear() + '-' + ('0' + (courant.getMonth() + 1)).slice(-2) + '-' + ('0' + courant.getDate()).slice(-2);
+    $('ordo-choix-date').value = iso;
+    $('ordo-aujourdhui').disabled = estAujourdhui;
+  }
+
+  function decaler(jours) {
+    courant = new Date(courant.getFullYear(), courant.getMonth(), courant.getDate() + jours);
+    afficher();
+  }
+  $('ordo-veille').addEventListener('click', function () { decaler(-1); });
+  $('ordo-lendemain').addEventListener('click', function () { decaler(1); });
+  $('ordo-aujourdhui').addEventListener('click', function () {
+    courant = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
+    afficher();
+  });
+  $('ordo-choix-date').addEventListener('change', function () {
+    var v = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.value);
+    if (!v) return;
+    courant = new Date(+v[1], +v[2] - 1, +v[3]);
+    afficher();
+  });
+
+  bloc.classList.add('ordo-pret');
+  afficher();
+})();

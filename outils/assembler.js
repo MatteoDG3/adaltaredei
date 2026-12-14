@@ -42,7 +42,8 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, function (tout, src) {
 // 3. Liens vers les autres pages du site : ils n'existent pas dans le fichier
 //    unique. Le lien vers la page elle-même devient « # » ; les autres liens
 //    deviennent du texte simple (même classe, même apparence).
-html = html.replace(/<a ([^>]*?)href="([^"#:]+\.html)"([^>]*)>([\s\S]*?)<\/a>/g, function (tout, avant, cible, apres, texte) {
+/* (une ancre éventuelle, comme index.html#ordo, est ignorée) */
+html = html.replace(/<a ([^>]*?)href="([^"#:]+\.html)(?:#[^"]*)?"([^>]*)>([\s\S]*?)<\/a>/g, function (tout, avant, cible, apres, texte) {
   if (cible === PAGE) return '<a ' + avant + 'href="#"' + apres + '>' + texte + '</a>';
   return '<span ' + (avant + apres).trim() + '>' + texte + '</span>';
 });

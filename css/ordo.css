@@ -1,0 +1,154 @@
+/* =========================================================================
+   ordo.css — Ordo du jour, sur la page d'accueil
+   -------------------------------------------------------------------------
+   Composé comme une entrée d'ordo imprimé : date en petites capitales,
+   nom de la fête en grand corps, rang en italique, puis quatre lignes
+   (couleur, Gloria, Credo, préface) entre deux filets fins. Aucune
+   pastille de texte, aucune icône : tout est écrit en toutes lettres.
+   ========================================================================= */
+
+.ordo {
+  margin: 0 0 var(--espace-5);
+  text-align: center;
+}
+
+/* Titre du bloc : petites capitales espacées, comme « À propos » */
+.ordo h2 {
+  font-size: 1em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  margin: 0;
+}
+.ordo-date {
+  margin: var(--espace-1) 0 var(--espace-3);
+  color: var(--encre-douce);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+
+/* Nom de la fête, qualité du saint, rang */
+.ordo-nom {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin: 0;
+  font-weight: normal;
+}
+.ordo-qualite {
+  margin: var(--espace-1) 0 0;
+  font-style: italic;
+}
+.ordo-rang {
+  margin: var(--espace-1) 0 0;
+  font-size: var(--taille-petite);
+  color: var(--encre-douce);
+  font-style: italic;
+}
+.ordo sup { font-size: 0.7em; line-height: 0; }
+/* Les lignes masquées par le script restent masquées malgré la grille */
+.ordo [hidden] { display: none; }
+
+/* Les quatre lignes de la messe : intitulé à gauche, valeur à droite */
+.ordo-messe {
+  margin: var(--espace-3) auto 0;
+  max-width: 24rem;
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
+  padding: var(--espace-2) 0;
+  text-align: left;
+  /* une seule grille : la colonne des intitulés prend la largeur du plus long */
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--espace-3);
+  row-gap: 0.3rem;
+}
+.ordo-messe div { display: contents; }
+.ordo-messe dt {
+  color: var(--encre-douce);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+.ordo-messe dd { margin: 0; }
+/* Intitulé latin en romain : les petites capitales suffisent à le distinguer */
+.ordo-messe dt[lang="la"] { font-style: normal; }
+.ordo-messe .bandeau-liturgique {
+  /* dans la liste, le bandeau devient une simple ligne : ni filets ni marges */
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+}
+
+/* Remarque du jour (Vendredi saint, Noël…) et point à vérifier */
+.ordo-note {
+  margin: var(--espace-2) auto 0;
+  max-width: 26rem;
+  font-style: italic;
+  font-size: var(--taille-petite);
+}
+.ordo-verifier {
+  margin: var(--espace-1) 0 0;
+  font-size: var(--taille-petite);
+  color: var(--encre-douce);
+}
+
+/* Navigation entre les jours : des mots, comme le bouton de thème */
+.ordo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--espace-1);
+  margin-top: var(--espace-2);
+}
+.ordo-navigation button {
+  min-height: var(--cible-tactile);
+  padding: 0 var(--espace-2);
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  font-size: var(--taille-petite);
+  font-style: italic;
+  cursor: pointer;
+}
+.ordo-navigation button:hover:not(:disabled) {
+  color: var(--encre);
+  text-decoration: underline;
+  text-decoration-color: var(--rouge);
+}
+.ordo-navigation button:disabled { cursor: default; opacity: 0.6; }
+.ordo-choix {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-2);
+  width: 100%;
+  margin-top: var(--espace-1);
+  font-size: var(--taille-petite);
+  color: var(--encre-douce);
+}
+.ordo-choix input {
+  min-height: var(--cible-tactile);
+  padding: 0 var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+  color-scheme: light;
+}
+:root[data-theme="sombre"] .ordo-choix input { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) .ordo-choix input { color-scheme: dark; }
+}
+
+/* Avant le calcul (ou sans JavaScript) : seul le message est visible */
+.ordo:not(.ordo-pret) .ordo-contenu { display: none; }
+.ordo-sans-script { font-style: italic; color: var(--encre-douce); }
+
+@media (min-width: 768px) {
+  .ordo-nom { font-size: 2rem; }
+}
+
+@media print {
+  .ordo-navigation { display: none; }
+}

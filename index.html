@@ -8,6 +8,7 @@
   <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/commun.css">
   <link rel="stylesheet" href="css/accueil.css">
+  <link rel="stylesheet" href="css/ordo.css">
 </head>
 <body>
   <!-- En-tête commun à toutes les pages -->
@@ -17,7 +18,7 @@
       <ul>
         <li><a href="ceremonial.html">Cérémonial</a></li>
         <li><span class="a-venir" aria-disabled="true">Missel<small>à venir</small></span></li>
-        <li><span class="a-venir" aria-disabled="true">Ordo<small>à venir</small></span></li>
+        <li><a href="#ordo">Ordo</a></li>
       </ul>
     </nav>
     <button type="button" class="bouton-theme">Thème sombre</button>
@@ -29,6 +30,33 @@
     <hr class="filet-titre">
     <p class="epigraphe" lang="la"><span class="signe-versicule">℣.</span> Introíbo ad altáre Dei.<br><span class="signe-repons">℟.</span> Ad Deum qui lætíficat juventútem meam.</p>
     <p class="presentation">La messe tridentine, rôle par rôle : pour apprendre à la servir et pour former ceux qui la servent.</p>
+
+    <!-- Ordo du jour : calculé par js/ordo/ordo.js -->
+    <section class="ordo" id="ordo" aria-labelledby="ordo-quand" aria-live="polite">
+      <h2 id="ordo-quand">Ordo du jour</h2>
+      <noscript><p class="ordo-sans-script">L’ordo est calculé dans le navigateur : activez JavaScript pour l’afficher.</p></noscript>
+      <div class="ordo-contenu">
+        <p class="ordo-date" id="ordo-date"></p>
+        <p class="ordo-nom" id="ordo-nom"></p>
+        <p class="ordo-qualite" id="ordo-qualite"></p>
+        <p class="ordo-rang" id="ordo-rang"></p>
+        <dl class="ordo-messe">
+          <div><dt>Couleur</dt><dd><span id="ordo-couleur" class="bandeau-liturgique"></span></dd></div>
+          <div id="ordo-messe"><dt>Gloria</dt><dd id="ordo-gloria"></dd></div>
+          <div id="ordo-messe-credo"><dt>Credo</dt><dd id="ordo-credo"></dd></div>
+          <div id="ordo-messe-preface"><dt>Préface</dt><dd id="ordo-preface"></dd></div>
+          <div id="ordo-messe-communicantes"><dt lang="la">Communicantes</dt><dd id="ordo-communicantes"></dd></div>
+        </dl>
+        <p class="ordo-note" id="ordo-note" hidden></p>
+        <p class="ordo-verifier" id="ordo-verifier" hidden>‡ à vérifier</p>
+        <div class="ordo-navigation">
+          <button type="button" id="ordo-veille">← Veille</button>
+          <button type="button" id="ordo-aujourdhui">Aujourd’hui</button>
+          <button type="button" id="ordo-lendemain">Lendemain →</button>
+          <label class="ordo-choix">Autre date <input type="date" id="ordo-choix-date"></label>
+        </div>
+      </div>
+    </section>
 
     <!-- Les trois sections du site -->
     <ol class="sections" aria-label="Sections">
@@ -49,15 +77,15 @@
       <li class="section-site">
         <span class="numero-section" aria-hidden="true">iii</span>
         <div>
-          <h2 class="nom-section">Ordo <span class="etat-section">à venir</span></h2>
-          <p class="description-section">Le calendrier liturgique : la fête de chaque jour, son rang et la couleur des ornements.</p>
+          <h2 class="nom-section"><a href="#ordo">Ordo</a></h2>
+          <p class="description-section">Le calendrier liturgique : la fête de chaque jour, sa classe, la couleur des ornements, le Gloria, le Credo, la préface et le <i lang="la">Communicantes</i>.</p>
         </div>
       </li>
     </ol>
 
     <section class="a-propos" aria-labelledby="titre-a-propos">
       <h2 id="titre-a-propos">À propos</h2>
-      <p><i lang="la">Ad altare Dei</i> aide à apprendre et à enseigner les cérémonies de la messe tridentine : chaque rôle y est décrit geste par geste, du servant au célébrant. Il s’adresse aussi bien aux servants qui se forment qu’aux prêtres, séminaristes et cérémoniaires qui les forment. Le site suit le Missel romain de 1962. Les cérémonies sont décrites d’après Fortescue, O’Connell et Reid, <i>The Ceremonies of the Roman Rite Described</i>, le vocabulaire français d’après Le Vavasseur, Haegy et Stercky, <i>Manuel de liturgie et cérémonial selon le rit romain</i>, et les fonctions de l’évêque d’après le <i lang="la">Caeremoniale Episcoporum</i>.</p>
+      <p><i lang="la">Ad altare Dei</i> aide à apprendre et à enseigner les cérémonies de la messe tridentine : chaque rôle y est décrit geste par geste, du servant au célébrant. Il s’adresse aussi bien aux servants qui se forment qu’aux prêtres, séminaristes et cérémoniaires qui les forment. Le site suit le Missel romain de 1962. Les cérémonies sont décrites d’après Fortescue, O’Connell et Reid, <i>The Ceremonies of the Roman Rite Described</i>, le vocabulaire français d’après Le Vavasseur, Haegy et Stercky, <i>Manuel de liturgie et cérémonial selon le rit romain</i>, et les fonctions de l’évêque d’après le <i lang="la">Caeremoniale Episcoporum</i>. L’ordo suit le calendrier général du Missel de 1962, avec les préfaces de l’Avent et des Saints en usage en France.</p>
     </section>
   </main>
 
@@ -66,5 +94,8 @@
     <p><i lang="la">Ad altare Dei</i> · Missel romain de 1962</p>
     <p>Site statique, utilisable sans connexion. Police : EB Garamond, sous licence libre (SIL Open Font License).</p>
   </footer>
+
+  <script src="js/ordo/sanctoral.js"></script>
+  <script src="js/ordo/ordo.js"></script>
 </body>
 </html>

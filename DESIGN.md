@@ -2,7 +2,7 @@
 
 Modèle : **la page d'un missel d'autel imprimé**. Papier, encre noire, un seul rouge, celui des rubriques. La hiérarchie passe par la typographie (corps, petites capitales, italique), les filets fins et l'espace blanc, jamais par des aplats, des pastilles ou des effets.
 
-Cette charte s'applique à toutes les sections : accueil, Cérémonial, et plus tard Missel et Ordo. Les composants sont visibles sur `maquettes/composants.html`.
+Cette charte s'applique à toutes les sections : accueil (avec l'Ordo du jour), Cérémonial, et plus tard Missel. Les composants sont visibles sur `maquettes/composants.html`.
 
 ---
 
@@ -75,7 +75,7 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 | `.titre-partie-messe` (+ `.reference`) | Titre de partie de la messe : capitales espacées, filet rouge, référence en italique. |
 | `.bilingue` | Un enfant `lang="la"` puis un enfant `lang="fr"` : en regard dès 768 px, à la suite sur téléphone. |
 | `.signe-versicule`, `.signe-repons`, `.signe-croix` | ℣, ℟ et croix en rouge. |
-| `.bandeau-liturgique` + `.liturgie-blanc` (`-rouge`, `-vert`, `-violet`, `-rose`, `-noir`) | Bandeau de couleur liturgique de l'Ordo. |
+| `.bandeau-liturgique` + `.liturgie-blanc` (`-rouge`, `-vert`, `-violet`, `-rose`, `-noir`) | Bandeau de couleur liturgique de l'Ordo. Dans la liste de l'Ordo du jour (`css/ordo.css`), il perd ses filets et devient une simple ligne : pastille puis nom de la couleur. |
 | `select`, `.bouton`, cases, curseurs | Filet `--filet-fort`, coins de 2 px, hauteur d'au moins 44 px ; cases et curseurs en rouge (`accent-color`). |
 | `.petites-capitales`, `.discret`, `.note-commune`, `.visuellement-cache` | Utilitaires. |
 
@@ -100,9 +100,11 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 
 A4, marges de 15 à 16 mm, 10,5 pt, papier blanc pur. Sont masqués : l'en-tête et le pied du site, le panneau des paramètres, le plan, le sommaire. Toutes les parties sont dépliées et une ligne d'en-tête rappelle la configuration. Le niveau des actions reste dans la marge.
 
-## 9. Ajouter une section (Missel, Ordo)
+## 9. Ajouter une section (Missel)
 
-1. Créer `missel.html` (ou `ordo.html`) en copiant l'en-tête et le pied de page de `ceremonial.html`, avec `aria-current="page"` sur la nouvelle entrée.
+L'Ordo n'a pas de page propre : il est sur l'accueil (bloc `#ordo`, `css/ordo.css`, `js/ordo/`), et l'entrée « Ordo » de la navigation mène à `index.html#ordo`.
+
+1. Créer `missel.html` en copiant l'en-tête et le pied de page de `ceremonial.html`, avec `aria-current="page"` sur la nouvelle entrée.
 2. Créer `css/missel.css` pour ce qui est propre à la section. **Ne pas modifier `css/commun.css`** : les composants prévus (`.bilingue`, `.rubrique`, `.titre-partie-messe`, `.bandeau-liturgique`, signes ℣ ℟) y sont déjà.
 3. Dans la navigation de toutes les pages (`index.html`, `ceremonial.html`, `maquettes/composants.html`), remplacer le `<span class="a-venir">` par un lien. Sur l'accueil, ajouter le lien dans la liste des sections et retirer « à venir ».
 4. Relancer `node outils/verifier.js` (chemins, absence de ressource Internet) et `node outils/contrastes.js` si une couleur a été ajoutée.

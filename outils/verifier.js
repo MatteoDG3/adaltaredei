@@ -21,6 +21,7 @@
         chaque cas a ses propres actions ;
      6. les chemins : chaque fichier appelé par une page (href, src) ou
         par une feuille de style (url()) existe dans le dossier.
+     7. l'Ordo (js/ordo/) : voir outils/verifier-ordo.js.
    Il termine avec le code 1 s'il y a au moins une erreur.
    ========================================================================= */
 
@@ -424,7 +425,11 @@ function controlerHtml(html, lieu) {
   if (/undefined|\bnull\b|NaN/.test(html)) erreur(lieu + ' : « undefined », « null » ou « NaN » dans la page');
 }
 
-/* Les points ouverts de A_VERIFIER.md devraient être utilisés quelque part. */
+/* Les points ouverts de A_VERIFIER.md devraient être utilisés quelque part :
+   dans les données du Cérémonial ou dans celles de l'Ordo (js/ordo/). */
+['js/ordo/sanctoral.js', 'js/ordo/ordo.js'].forEach(function (f) {
+  lire(f).replace(/'(V\d{2,})'/g, function (tout, v) { refsUtilisees[v] = true; return tout; });
+});
 var ouverts = (aVerifier.split(/##\s*Points résolus/i)[0].match(/\|\s*(V\d+)\s*\|/g) || [])
   .map(function (s) { return s.replace(/[|\s]/g, ''); });
 ouverts.forEach(function (v) {
@@ -497,13 +502,19 @@ fichiersSite().forEach(function (rel) {
   });
 });
 
+/* 7. Ordo (js/ordo/) : contrôles détaillés dans outils/verifier-ordo.js */
+var resultatOrdo = require('./verifier-ordo.js')(erreur);
+
 terminer();
 
 function terminer() {
-  console.log('Vérification du site « Messe tridentine »');
+  console.log('Vérification du site « Ad altare Dei »');
   console.log('------------------------------------------');
   if (typeof nbConfigurations !== 'undefined') {
     console.log('Configurations contrôlées : ' + nbConfigurations + ' ; fiches contrôlées : ' + nbFiches + '.');
+  }
+  if (typeof resultatOrdo !== 'undefined') {
+    console.log('Ordo : ' + resultatOrdo.jours + ' jours calculés (1990–2100) ; ' + resultatOrdo.references + ' jours de référence.');
   }
   avertissements.forEach(function (a) { console.log('Avertissement : ' + a); });
   erreurs.slice(0, 200).forEach(function (e) { console.log('ERREUR : ' + e); });
