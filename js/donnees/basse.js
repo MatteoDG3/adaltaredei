@@ -352,7 +352,7 @@ DONNEES_TYPES.basse = {
             { moment: 'misereatur', signal: 'Le servant a achevé le Confiteor.', action: 'Ayant tiré le ciboire du tabernacle, il fait la génuflexion, se tourne d’un quart vers le côté de l’Épître (vers sa droite), pose la main gauche sur l’autel et, la main droite sous la poitrine, dit *Misereatur vestri* ; puis, sans se tourner davantage vers les fidèles, il trace de la main droite un signe de croix en disant *Indulgentiam*. Il se retourne vers l’autel et fait la génuflexion.', position: 'milieu-marchepied', texte: 'Misereatur vestri… — Indulgentiam, absolutionem et remissionem peccatorum vestrorum…', voix: 'haute', niveau: 'usage', note: 'Prières supprimées à cet endroit en 1960, mais maintenues par l’usage, notamment dans la plupart des paroisses de France.' },
             { moment: 'ecce', signal: 'Il a dit *Indulgentiam* et s’est retourné vers l’autel.', action: 'Il prend une hostie et la tient au-dessus du ciboire ; tourné vers le peuple, au milieu de l’autel, il dit *Ecce Agnus Dei*, puis trois fois *Domine, non sum dignus*.', position: 'milieu-marchepied', texte: 'Ecce Agnus Dei… — Domine, non sum dignus…', voix: 'haute', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
             { moment: 'communion-servants', signal: 'Le servant est à genoux sur le bord du marchepied.', action: 'Il lui donne d’abord la communion, s’il communie, puis descend au [[rail-communion|rail de communion]] et la distribue en commençant du côté de l’Épître ; pour chacun, il trace avec l’hostie un signe de croix au-dessus du ciboire en disant la formule.', position: 'milieu-marchepied', texte: 'Corpus Domini nostri Jesu Christi custodiat animam tuam in vitam aeternam. Amen.', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique', note: 'Le prêtre dit lui-même l’*Amen* final ; le communiant ne répond rien.', parcours: [{ moment: 'communion-fideles', position: 'rail-communion' }] },
-            { moment: 'fin', signal: 'Communion distribuée.', action: 'Il remonte à l’autel, pose le ciboire sur le corporal, fait tomber dans le calice les parcelles du [[plateau-communion|plateau de communion]] que lui présente le servant, couvre le ciboire, fait la génuflexion, le remet au tabernacle et ferme celui-ci après une nouvelle génuflexion.', position: 'milieu-marchepied', niveau: 'rubrique' }
+            { moment: 'fin', signal: 'Communion distribuée.', action: 'Il remonte à l’autel, pose le ciboire sur le corporal et fait la génuflexion ; puis il fait tomber dans le calice les parcelles du [[plateau-communion|plateau de communion]] que lui présente le servant, couvre le ciboire, le remet au tabernacle, fait la génuflexion et ferme le tabernacle.', position: 'milieu-marchepied', niveau: 'rubrique' }
           ]
         },
 
@@ -496,7 +496,7 @@ DONNEES_TYPES.basse = {
           posture: 'À genoux sur la marche inférieure, côté Évangile.',
           position: 'marche-inf-evangile',
           actions: [
-            { signal: 'Le célébrant récite le Gloria.', action: 'Il incline la tête quand le célébrant l’incline (*Deo*, *Adoramus te*, *Gratias agimus tibi*, *Jesu Christe*, *Suscipe deprecationem nostram*) et se signe à la fin.', position: 'marche-inf-evangile', niveau: 'usage' }
+            { signal: 'Le célébrant récite le Gloria.', action: 'Il incline la tête quand le célébrant l’incline (*Deo*, *Adoramus te*, *Gratias agimus tibi*, *Jesu Christe*, *Suscipe deprecationem nostram*) et se signe à *Cum Sancto Spiritu*.', position: 'marche-inf-evangile', niveau: 'usage' }
           ]
         },
 
@@ -744,7 +744,7 @@ DONNEES_TYPES.basse = {
         'prieres-bas': {
           posture: 'À genoux *in plano*, à droite du célébrant et un peu en arrière, mains jointes.', position: 'bas-epitre',
           actions: [
-            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe et répond avec le second servant à l’antienne, au psaume, au Confiteor et aux versets (voir « Réponses latines »), en s’inclinant et en se frappant la poitrine comme un servant seul.', position: 'bas-epitre', niveau: 'rubrique' },
+            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe et répond avec le second servant à l’antienne, au psaume, au Confiteor et aux versets (voir « Réponses latines »), en s’inclinant et en se frappant la poitrine comme un servant seul ; au Confiteor, il se tourne un peu vers le célébrant à *tibi, pater* et à *te, pater*.', position: 'bas-epitre', niveau: 'rubrique' },
             { signal: 'Le célébrant dit *Oremus* et monte à l’autel.', action: 'Il s’agenouille sur la marche inférieure, côté Épître.', position: 'marche-inf-epitre', niveau: 'usage' }
           ]
         },
@@ -758,7 +758,7 @@ DONNEES_TYPES.basse = {
         'gloria': {
           posture: 'À genoux sur la marche inférieure, côté Épître.', position: 'marche-inf-epitre',
           actions: [
-            { signal: 'Le célébrant récite le Gloria.', action: 'Il incline la tête aux mêmes endroits que le célébrant et se signe à la fin.', position: 'marche-inf-epitre', niveau: 'usage' }
+            { signal: 'Le célébrant récite le Gloria.', action: 'Il incline la tête aux mêmes endroits que le célébrant et se signe à *Cum Sancto Spiritu*.', position: 'marche-inf-epitre', niveau: 'usage' }
           ]
         },
         'collecte': {
@@ -944,7 +944,7 @@ DONNEES_TYPES.basse = {
         'prieres-bas': {
           posture: 'À genoux *in plano*, à gauche du célébrant et un peu en arrière, mains jointes.', position: 'bas-evangile',
           actions: [
-            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe et répond avec le premier servant à l’antienne, au psaume, au Confiteor et aux versets (voir « Réponses latines »).', position: 'bas-evangile', niveau: 'rubrique' },
+            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe et répond avec le premier servant à l’antienne, au psaume, au Confiteor et aux versets (voir « Réponses latines ») ; au Confiteor, profondément incliné, il se tourne un peu vers le célébrant à *tibi, pater* et à *te, pater*.', position: 'bas-evangile', niveau: 'rubrique' },
             { signal: 'Le célébrant dit *Oremus* et monte à l’autel.', action: 'Il s’agenouille sur la marche inférieure, côté Évangile.', position: 'marche-inf-evangile', niveau: 'usage' }
           ]
         },
@@ -958,7 +958,7 @@ DONNEES_TYPES.basse = {
         'gloria': {
           posture: 'À genoux sur la marche inférieure, côté Évangile.', position: 'marche-inf-evangile',
           actions: [
-            { signal: 'Le célébrant récite le Gloria.', action: 'Il incline la tête aux mêmes endroits que le célébrant et se signe à la fin.', position: 'marche-inf-evangile', niveau: 'usage' }
+            { signal: 'Le célébrant récite le Gloria.', action: 'Il incline la tête aux mêmes endroits que le célébrant et se signe à *Cum Sancto Spiritu*.', position: 'marche-inf-evangile', niveau: 'usage' }
           ]
         },
         'collecte': {
@@ -1130,7 +1130,7 @@ DONNEES_TYPES.basse = {
         'entree': { posture: 'À genoux près du prie-Dieu, un peu en arrière.', position: 'pres-prie-dieu', actions: [] },
         'prieres-bas': { posture: 'À genoux près du prie-Dieu ; il s’incline et se frappe la poitrine au Confiteor comme les fidèles.', position: 'pres-prie-dieu', actions: [] },
         'introit-kyrie': { posture: 'À genoux près du prie-Dieu.', position: 'pres-prie-dieu', actions: [] },
-        'gloria': { posture: 'À genoux près du prie-Dieu.', position: 'pres-prie-dieu', actions: [] },
+        'gloria': { posture: 'À genoux près du prie-Dieu ; signe de croix à *Cum Sancto Spiritu*.', position: 'pres-prie-dieu', actions: [] },
         'collecte': { posture: 'À genoux près du prie-Dieu.', position: 'pres-prie-dieu', actions: [] },
         'epitre': { posture: 'À genoux près du prie-Dieu.', position: 'pres-prie-dieu', actions: [] },
         'evangile': {
@@ -1212,7 +1212,7 @@ DONNEES_TYPES.basse = {
         },
         'prieres-bas': { posture: 'À genoux au prie-Dieu ; il s’incline et se frappe la poitrine au Confiteor comme les assistants.', position: 'prie-dieu', actions: [] },
         'introit-kyrie': { posture: 'À genoux au prie-Dieu.', position: 'prie-dieu', actions: [] },
-        'gloria': { posture: 'À genoux au prie-Dieu.', position: 'prie-dieu', actions: [] },
+        'gloria': { posture: 'À genoux au prie-Dieu ; signe de croix à *Cum Sancto Spiritu*.', position: 'prie-dieu', actions: [] },
         'collecte': { posture: 'À genoux au prie-Dieu.', position: 'prie-dieu', actions: [] },
         'epitre': { posture: 'À genoux au prie-Dieu.', position: 'prie-dieu', actions: [] },
         'evangile': {

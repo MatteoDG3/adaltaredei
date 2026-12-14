@@ -91,9 +91,9 @@ DONNEES_TYPES.solennelle = {
       // (navette chez le thuriféraire, flambeaux chez les acolytes).
       compositions: [
         { n: 4, roles: ['ceremoniaire', 'thuriferaire', 'acolyte-1', 'acolyte-2'], cumuls: {}, integres: { 'thuriferaire': ['naviculaire'], 'acolyte-1': ['porte-flambeau-1'], 'acolyte-2': ['porte-flambeau-2'] } },
-        { n: 5, roles: ['ceremoniaire', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2'], cumuls: {}, integres: { 'acolyte-1': ['porte-flambeau-1'], 'acolyte-2': ['porte-flambeau-2'] } },
+        { n: 5, roles: ['ceremoniaire', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2'], cumuls: {}, integres: { 'naviculaire': ['crucifere'], 'acolyte-1': ['porte-flambeau-1'], 'acolyte-2': ['porte-flambeau-2'] } },
         { n: 6, roles: ['ceremoniaire', 'thuriferaire', 'acolyte-1', 'acolyte-2', 'porte-flambeau-1', 'porte-flambeau-2'], cumuls: {}, integres: { 'thuriferaire': ['naviculaire'] } },
-        { n: 7, roles: ['ceremoniaire', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-flambeau-1', 'porte-flambeau-2'], cumuls: {} },
+        { n: 7, roles: ['ceremoniaire', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-flambeau-1', 'porte-flambeau-2'], cumuls: {}, integres: { 'naviculaire': ['crucifere'] } },
         { n: 8, roles: ['ceremoniaire', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-flambeau-1', 'porte-flambeau-2', 'crucifere'], cumuls: {} },
         { n: 9, roles: ['ceremoniaire', 'thuriferaire', 'acolyte-1', 'acolyte-2', 'porte-flambeau-1', 'porte-flambeau-2', 'porte-flambeau-3', 'porte-flambeau-4', 'crucifere'], cumuls: {}, integres: { 'thuriferaire': ['naviculaire'] } },
         { n: 10, roles: ['ceremoniaire', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-flambeau-1', 'porte-flambeau-2', 'porte-flambeau-3', 'porte-flambeau-4', 'crucifere'], cumuls: {} },
@@ -111,9 +111,9 @@ DONNEES_TYPES.solennelle = {
       compositions: [
         { n: 7, roles: ['ceremoniaire', 'thuriferaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire'], cumuls: { 'ceremoniaire': ['ceremoniaire-2'], 'thuriferaire': ['naviculaire'], 'acolyte-1': ['porte-flambeau-1'], 'acolyte-2': ['porte-flambeau-2'] } },
         { n: 8, roles: ['ceremoniaire', 'ceremoniaire-2', 'thuriferaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire'], cumuls: { 'thuriferaire': ['naviculaire'], 'acolyte-1': ['porte-flambeau-1'], 'acolyte-2': ['porte-flambeau-2'] } },
-        { n: 9, roles: ['ceremoniaire', 'ceremoniaire-2', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire'], cumuls: { 'acolyte-1': ['porte-flambeau-1'], 'acolyte-2': ['porte-flambeau-2'] } },
+        { n: 9, roles: ['ceremoniaire', 'ceremoniaire-2', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire'], cumuls: { 'acolyte-1': ['porte-flambeau-1'], 'acolyte-2': ['porte-flambeau-2'] }, integres: { 'naviculaire': ['crucifere'] } },
         { n: 10, roles: ['ceremoniaire', 'ceremoniaire-2', 'thuriferaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire', 'porte-flambeau-1', 'porte-flambeau-2'], cumuls: { 'thuriferaire': ['naviculaire'] } },
-        { n: 11, roles: ['ceremoniaire', 'ceremoniaire-2', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire', 'porte-flambeau-1', 'porte-flambeau-2'], cumuls: {} },
+        { n: 11, roles: ['ceremoniaire', 'ceremoniaire-2', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire', 'porte-flambeau-1', 'porte-flambeau-2'], cumuls: {}, integres: { 'naviculaire': ['crucifere'] } },
         { n: 12, roles: ['ceremoniaire', 'ceremoniaire-2', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire', 'porte-flambeau-1', 'porte-flambeau-2', 'crucifere'], cumuls: {} },
         { n: 13, roles: ['ceremoniaire', 'ceremoniaire-2', 'thuriferaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire', 'porte-flambeau-1', 'porte-flambeau-2', 'porte-flambeau-3', 'porte-flambeau-4', 'crucifere'], cumuls: { 'thuriferaire': ['naviculaire'] } },
         { n: 14, roles: ['ceremoniaire', 'ceremoniaire-2', 'thuriferaire', 'naviculaire', 'acolyte-1', 'acolyte-2', 'porte-livre', 'porte-bougeoir', 'caudataire', 'porte-flambeau-1', 'porte-flambeau-2', 'porte-flambeau-3', 'porte-flambeau-4', 'crucifere'], cumuls: {} },
@@ -374,7 +374,7 @@ DONNEES_TYPES.solennelle = {
           actions: [
             { moment: 'indulgentiam', signal: 'Le diacre a ouvert le tabernacle et sorti le ciboire.', action: 'Il fait la génuflexion, se tourne vers le peuple, dit *Misereatur* et *Indulgentiam*, puis montre une hostie : *Ecce Agnus Dei* et trois fois *Domine, non sum dignus*.', position: 'milieu-marchepied', texte: 'Misereatur vestri… — Indulgentiam… — Ecce Agnus Dei… — Domine, non sum dignus…', voix: 'haute', livre: 'Missel, Ordinaire de la messe (Ritus servandus)', niveau: 'usage', note: 'Le Confiteor et l’absolution qui précèdent la communion des fidèles, supprimés en 1960, restent d’usage courant.' },
             { moment: 'communion', signal: '*Domine, non sum dignus* dit.', action: 'Il descend au rail de communion avec ses ministres, le diacre à sa droite tenant la patène sous le menton de chaque communiant, le sous-diacre à sa gauche, mains jointes ; il distribue la communion : *Corpus Domini nostri Jesu Christi custodiat animam tuam in vitam aeternam. Amen.*', position: 'rail-communion', texte: 'Corpus Domini nostri Jesu Christi…', voix: 'moyenne', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' },
-            { moment: 'retour', signal: 'Communion distribuée, revenu à l’autel.', action: 'Il pose le ciboire sur le corporal ; le diacre le replace au tabernacle et le referme ; il fait la génuflexion avec lui.', position: 'milieu-marchepied', niveau: 'rubrique' }
+            { moment: 'retour', signal: 'Communion distribuée, revenu à l’autel.', action: 'Il pose le ciboire sur le corporal et fait la génuflexion ; le diacre le replace au tabernacle ; il fait la génuflexion avec lui avant que le diacre ne referme le tabernacle.', position: 'milieu-marchepied', niveau: 'rubrique' }
           ]
         },
 
@@ -683,7 +683,7 @@ DONNEES_TYPES.solennelle = {
             { moment: 'tabernacle', signal: 'Le célébrant a communié au précieux Sang et il y a des communiants.', action: 'Il ouvre le tabernacle, en retire le ciboire, le pose sur le corporal, le découvre et fait la génuflexion avec le célébrant.', position: 'milieu-marchepied', niveau: 'rubrique' },
             { moment: 'confiteor', signal: 'Le ciboire est sur le corporal ; le célébrant attend, tourné vers l’autel.', action: 'Il chante (ou dit) le Confiteor, profondément incliné, du côté de l’Épître, tourné vers l’autel.', position: 'marchepied-droite', texte: 'Confiteor Deo omnipotenti…', voix: 'chante', livre: 'Missel, Ordinaire de la messe', niveau: 'usage', note: 'Supprimé en 1960, maintenu en usage courant.' },
             { moment: 'communion', signal: '*Domine, non sum dignus* dit par le célébrant.', action: 'Il accompagne le célébrant au rail de communion, à sa droite, et tient la patène sous le menton de chaque communiant.', position: 'rail-communion', niveau: 'rubrique' },
-            { moment: 'retour', signal: 'Communion distribuée, revenus à l’autel.', action: 'Il remet le ciboire au tabernacle, fait la génuflexion avec le célébrant et ferme le tabernacle.', position: 'milieu-marchepied', niveau: 'rubrique' }
+            { moment: 'retour', signal: 'Communion distribuée, revenus à l’autel.', action: 'Il fait la génuflexion avec le célébrant quand celui-ci a posé le ciboire sur le corporal ; puis il remet le ciboire au tabernacle, fait la génuflexion avec le célébrant et ferme le tabernacle.', position: 'milieu-marchepied', niveau: 'rubrique' }
           ]
         },
 
@@ -1268,7 +1268,7 @@ DONNEES_TYPES.solennelle = {
           posture: 'Debout près du trône pendant la récitation ; assis et couvert pendant le chant.',
           position: 'trone-pretre-assistant',
           actions: [
-            { moment: 'montee', signal: 'Le célébrant entonne le Gloria.', action: 'Il le dit avec l’évêque, à voix basse, et s’assied, couvert, quand l’évêque s’assied.', position: 'trone-pretre-assistant', texte: 'Gloria in excelsis Deo…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' }
+            { moment: 'montee', signal: 'Le célébrant entonne le Gloria.', action: 'Il le dit avec l’évêque, à voix basse, en se signant à *Cum Sancto Spiritu*, et s’assied, couvert, quand l’évêque s’assied.', position: 'trone-pretre-assistant', texte: 'Gloria in excelsis Deo…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' }
           ]
         },
         'collecte': {
@@ -1457,7 +1457,7 @@ DONNEES_TYPES.solennelle = {
             { moment: 'montee', signal: 'Le célébrant entonne le Gloria.', action: 'Il fait signe aux ministres de monter à ses côtés à *Deo* ; il s’incline aux mêmes mots que le clergé.', position: 'bas-cote-epitre', niveau: 'usage' },
             { moment: 'assis', signal: 'Gloria achevé à voix basse.', action: 'Il précède le clergé à la banquette par le chemin le plus court et présente les barrettes comme au Kyrie.', position: 'pres-banquette', niveau: 'usage' },
             { moment: 'inclinations', signal: 'Le chœur chante *Adoramus te*, *Gratias agimus tibi*, *Jesu Christe*, *Suscipe deprecationem nostram*.', action: 'Il incline la tête vers l’autel et avertit au besoin le clergé de se découvrir.', position: 'pres-banquette', niveau: 'usage' },
-            { moment: 'retour', signal: 'Le chœur commence *Cum Sancto Spiritu*.', action: 'Il avertit le clergé, reçoit les barrettes et le précède par le chemin le plus long.', position: 'bas-cote-epitre', niveau: 'usage' }
+            { moment: 'retour', signal: 'Le chœur commence *Cum Sancto Spiritu*.', action: 'Il se signe ; il avertit le clergé, reçoit les barrettes et le précède par le chemin le plus long.', position: 'bas-cote-epitre', niveau: 'usage' }
           ]
         },
         'collecte': {
@@ -1538,8 +1538,9 @@ DONNEES_TYPES.solennelle = {
           posture: 'À genoux *in plano*, du côté de l’Épître.',
           position: 'bas-cote-epitre',
           actions: [
-            { si: { unDesRoles: ['naviculaire'] }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il met de l’encens dans l’encensoir que lui présente le thuriféraire, sans bénédiction (le naviculaire présente la navette), et s’agenouille à la gauche du thuriféraire.', position: 'bas-cote-epitre', niveau: 'usage' },
-            { si: { aucunDesRoles: ['naviculaire'] }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il met de l’encens dans l’encensoir que lui présente le thuriféraire, sans bénédiction (le thuriféraire lui tient la navette), et s’agenouille à la gauche du thuriféraire.', position: 'bas-cote-epitre', niveau: 'usage' }
+            { si: { unDesRoles: ['naviculaire'] }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il s’agenouille *in plano*, du côté de l’Épître ; c’est le naviculaire qui met l’encens dans l’encensoir pour l’élévation.', position: 'bas-cote-epitre', niveau: 'usage' },
+            { si: { aucunDesRoles: ['naviculaire'], rolePresent: 'porte-flambeau-1' }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il s’agenouille *in plano*, du côté de l’Épître ; c’est le premier acolyte qui met l’encens dans l’encensoir pour l’élévation.', position: 'bas-cote-epitre', niveau: 'usage' },
+            { si: { aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il met de l’encens dans l’encensoir que lui présente le thuriféraire, sans bénédiction (le thuriféraire lui tient la navette), et s’agenouille *in plano*, du côté de l’Épître ; faute de naviculaire, et le premier acolyte tenant un flambeau, c’est lui qui met l’encens.', position: 'bas-cote-epitre', niveau: 'usage' }
           ]
         },
         'consecration': {
@@ -1578,8 +1579,8 @@ DONNEES_TYPES.solennelle = {
           posture: 'À genoux sur le bord du marchepied pour communier ; puis à genoux à sa place.',
           position: 'marchepied-gauche',
           actions: [
-            { si: { eveque: false }, moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'Il se signe et répond *Amen* ; il monte avec les servants qui communient et s’agenouille sur le bord du marchepied, à l’extrémité du côté de l’Évangile.', position: 'marchepied-gauche', niveau: 'usage', note: 'Du thuriféraire (côté Épître) au cérémoniaire (côté Évangile) ; à la messe solennelle, c’est le diacre qui tient la patène.' },
-            { si: { eveque: false }, moment: 'communion-servants', signal: 'Le célébrant vient à lui avec l’hostie.', action: 'Il communie le dernier ; puis il se lève : à ce signal, tous les servants se lèvent, font la génuflexion et regagnent leur place.', position: 'marchepied-gauche', niveau: 'usage', parcours: [{ moment: 'communion', position: 'bas-cote-epitre' }] },
+            { si: { eveque: false }, moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'Il se signe et répond *Amen* ; il monte avec les servants qui communient et s’agenouille sur le bord du marchepied, à l’extrémité du côté de l’Évangile.', position: 'communion-servant-6', niveau: 'usage', note: 'Du thuriféraire (côté Épître) au cérémoniaire (côté Évangile) ; à la messe solennelle, c’est le diacre qui tient la patène.' },
+            { si: { eveque: false }, moment: 'communion-servants', signal: 'Le célébrant vient à lui avec l’hostie.', action: 'Il communie le dernier ; puis il se lève : à ce signal, tous les servants se lèvent, font la génuflexion et regagnent leur place.', position: 'communion-servant-6', niveau: 'usage', parcours: [{ moment: 'communion', position: 'bas-cote-epitre' }] },
             { si: { eveque: true, rolePresent: 'ceremoniaire-2' }, moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'Il se signe et répond *Amen* ; il monte avec les servants qui communient et s’agenouille sur le bord du marchepied, du côté de l’Évangile, à la droite du premier cérémoniaire, qui occupe l’extrémité ; les servants du trône sont juste à sa droite.', position: 'marchepied-gauche', niveau: 'usage', note: 'Second puis premier cérémoniaire en fin de ligne.' },
             { si: { eveque: true, rolePresent: 'ceremoniaire-2' }, moment: 'communion-servants', signal: 'Le célébrant vient à lui avec l’hostie.', action: 'Il communie avant le premier cérémoniaire ; il se lève avec tous quand celui-ci se lève, fait la génuflexion et regagne sa place.', position: 'marchepied-gauche', niveau: 'usage', parcours: [{ moment: 'communion', position: 'bas-cote-epitre' }] },
             { moment: 'fin', signal: 'Le tabernacle est refermé.', action: 'Il se relève à sa place.', position: 'bas-cote-epitre', niveau: 'usage' }
@@ -1666,7 +1667,8 @@ DONNEES_TYPES.solennelle = {
           posture: [{ si: { sans: ['aspersion'] }, texte: 'Debout ; mains jointes.' }, { si: { avec: ['aspersion'] }, texte: 'Debout ; il tient le bénitier.' }],
           position: 'credence',
           actions: [
-            { si: { sans: ['aspersion'] }, moment: 'depart', signal: 'Signal du départ.', action: 'Il marche en tête de la procession, mains jointes (le naviculaire à sa gauche).', position: 'bas-milieu', niveau: 'usage' },
+            { si: { sans: ['aspersion'], unDesRoles: ['crucifere'] }, moment: 'depart', signal: 'Signal du départ.', action: 'Il marche en tête de la procession, mains jointes (le naviculaire à sa gauche).', position: 'bas-milieu', niveau: 'usage' },
+            { si: { sans: ['aspersion'], aucunDesRoles: ['crucifere'] }, moment: 'depart', signal: 'Signal du départ.', action: 'Il marche en tête de la procession, mains jointes.', position: 'bas-milieu', niveau: 'usage' },
             { si: { sans: ['aspersion'] }, moment: 'arrivee', signal: 'Arrivé au bas des marches.', action: 'Il se range du côté de l’Épître, fait la génuflexion *in plano* avec le clergé, puis va s’agenouiller près de la crédence.', position: 'bas-cote-epitre', niveau: 'usage', parcours: [{ moment: 'places', position: 'credence' }] },
             { si: { avec: ['aspersion'] }, moment: 'depart', signal: 'Signal du départ.', action: 'Il marche en tête de la procession en portant le bénitier et l’aspersoir ; au bas des marches, il fait la génuflexion *in plano* et s’agenouille à la droite du diacre pour l’aspersion.', position: 'bas-cote-epitre', niveau: 'rubrique' }
           ]
@@ -1696,7 +1698,7 @@ DONNEES_TYPES.solennelle = {
             { moment: 'assis', signal: 'Le clergé s’assied.', action: 'Il s’assied au banc des servants et se lève quand le clergé se lève.', position: 'banc-servants', niveau: 'usage' }
           ]
         },
-        'gloria': { posture: 'Debout près de la crédence ; assis au banc des servants pendant que le clergé est assis ; inclinations avec le clergé.', position: 'banc-servants', actions: [] },
+        'gloria': { posture: 'Debout près de la crédence ; assis au banc des servants pendant que le clergé est assis ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.', position: 'banc-servants', actions: [] },
         'collecte': { posture: 'Debout près de la crédence, tourné vers l’autel ; inclination de tête à *Oremus*.', position: 'credence', actions: [] },
         'epitre': {
           posture: 'Debout près de la crédence (ou assis au banc des servants là où c’est l’usage).',
@@ -1719,7 +1721,7 @@ DONNEES_TYPES.solennelle = {
             { moment: 'encensement-livre', signal: 'Le chœur a répondu *Gloria tibi, Domine*.', action: 'Il ferme l’encensoir et le donne au cérémoniaire, qui le présente au diacre ; après l’encensement du livre, il le reprend des mains du cérémoniaire.', position: 'lieu-evangile-thuriferaire', niveau: 'rubrique' },
             { moment: 'chant', signal: 'Le diacre chante l’évangile.', action: 'Il se tient debout, tourné vers le livre, en balançant doucement l’encensoir ; il incline la tête au nom de Jésus.', position: 'lieu-evangile-thuriferaire', niveau: 'usage' },
             { moment: 'baiser-livre', signal: 'Fin de l’évangile.', action: 'Il va *in plano* du côté de l’Épître, remet l’encensoir au diacre, qui encense le célébrant, puis le reprend.', position: 'bas-cote-epitre', niveau: 'rubrique' },
-            { moment: 'retour', signal: 'Célébrant encensé.', action: 'Il fait la génuflexion au milieu, *in plano*, reporte l’encensoir à la sacristie et revient à sa place.', position: 'credence', niveau: 'usage' }
+            { moment: 'retour', signal: 'Célébrant encensé.', action: 'Il reporte l’encensoir à la sacristie et revient à sa place ; il ne fait la génuflexion au milieu, *in plano*, que s’il passe devant la croix.', position: 'credence', niveau: 'usage' }
           ]
         },
         'credo': {
@@ -1758,25 +1760,26 @@ DONNEES_TYPES.solennelle = {
           posture: 'Debout près de la crédence ; à genoux au Sanctus.',
           position: 'credence',
           actions: [
-            { si: { rolePresent: 'porte-flambeau-1' }, moment: 'sanctus', signal: 'Le chœur commence le Sanctus.', action: 'Il revient de la sacristie avec l’encensoir (avec les porte-flambeaux), fait la génuflexion au milieu, *in plano*, et se tient près de la crédence.', position: 'credence', niveau: 'usage' },
-            { si: { roleAbsent: 'porte-flambeau-1' }, moment: 'sanctus', signal: 'Le chœur commence le Sanctus.', action: 'Il revient de la sacristie avec l’encensoir, fait la génuflexion au milieu, *in plano*, et se tient près de la crédence.', position: 'credence', niveau: 'usage' }
+            { si: { rolePresent: 'porte-flambeau-1' }, moment: 'sanctus', signal: 'Le chœur commence le Sanctus.', action: 'Il revient de la sacristie avec l’encensoir (avec les porte-flambeaux), et se tient près de la crédence ; il ne fait la génuflexion au milieu, *in plano*, que s’il passe devant la croix.', position: 'credence', niveau: 'usage' },
+            { si: { roleAbsent: 'porte-flambeau-1' }, moment: 'sanctus', signal: 'Le chœur commence le Sanctus.', action: 'Il revient de la sacristie avec l’encensoir, et se tient près de la crédence ; il ne fait la génuflexion au milieu, *in plano*, que s’il passe devant la croix.', position: 'credence', niveau: 'usage' }
           ]
         },
         'canon-avant': {
-          posture: 'À genoux *in plano*, du côté de l’Épître.',
-          position: 'bas-cote-epitre',
+          posture: 'À genoux sur la première marche, sur le côté des marches de l’autel, côté Épître.',
+          position: 'elevation-thuriferaire',
           actions: [
-            { si: { unDesRoles: ['naviculaire'] }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il va au bas des marches du côté de l’Épître ; le cérémoniaire met de l’encens dans l’encensoir, sans bénédiction ; il s’agenouille *in plano*.', position: 'bas-cote-epitre', niveau: 'usage' },
-            { si: { aucunDesRoles: ['naviculaire'] }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il va au bas des marches du côté de l’Épître ; le cérémoniaire met de l’encens dans l’encensoir, sans bénédiction (il lui tient la navette) ; il s’agenouille *in plano*.', position: 'bas-cote-epitre', niveau: 'usage' }
+            { si: { unDesRoles: ['naviculaire'] }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il va sur le côté des marches de l’autel, côté Épître, et s’agenouille sur la première marche, tourné vers l’autel ; le naviculaire, à sa gauche, met de l’encens dans l’encensoir, sans bénédiction.', position: 'elevation-thuriferaire', niveau: 'rubrique', note: 'Encens imposé sans bénédiction pour l’élévation.' },
+            { si: { aucunDesRoles: ['naviculaire'], rolePresent: 'porte-flambeau-1' }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il va sur le côté des marches de l’autel, côté Épître, et s’agenouille sur la première marche, tourné vers l’autel ; le premier acolyte vient mettre de l’encens dans l’encensoir, sans bénédiction.', position: 'elevation-thuriferaire', niveau: 'rubrique', note: 'Encens imposé sans bénédiction pour l’élévation.' },
+            { si: { aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il va sur le côté des marches de l’autel, côté Épître, et s’agenouille sur la première marche, tourné vers l’autel ; le cérémoniaire met de l’encens dans l’encensoir, sans bénédiction (il lui tient la navette).', position: 'elevation-thuriferaire', niveau: 'rubrique', note: 'Encens imposé sans bénédiction pour l’élévation.' }
           ]
         },
         'consecration': {
-          posture: 'À genoux *in plano*, du côté de l’Épître.',
-          position: 'bas-cote-epitre',
+          posture: 'À genoux sur la première marche, sur le côté des marches de l’autel, côté Épître.',
+          position: 'elevation-thuriferaire',
           actions: [
-            { moment: 'elevation-hostie', signal: 'Le célébrant élève l’hostie.', action: 'Il encense l’hostie de trois coups doubles, en s’inclinant profondément avant et après.', position: 'bas-cote-epitre', niveau: 'rubrique' },
-            { moment: 'elevation-calice', signal: 'Le célébrant élève le calice.', action: 'Il encense le calice de trois coups doubles, en s’inclinant profondément avant et après.', position: 'bas-cote-epitre', niveau: 'rubrique' },
-            { moment: 'fin', signal: 'Calice reposé, génuflexion du célébrant faite.', action: 'Il se lève, fait la génuflexion au milieu, *in plano*, reporte l’encensoir à la sacristie et revient à sa place, près de la crédence.', position: 'credence', niveau: 'usage' }
+            { moment: 'elevation-hostie', signal: 'Le célébrant élève l’hostie.', action: 'Il encense l’hostie de trois coups doubles, en s’inclinant profondément avant et après.', position: 'elevation-thuriferaire', niveau: 'rubrique' },
+            { moment: 'elevation-calice', signal: 'Le célébrant élève le calice.', action: 'Il encense le calice de trois coups doubles, en s’inclinant profondément avant et après.', position: 'elevation-thuriferaire', niveau: 'rubrique' },
+            { moment: 'fin', signal: 'Calice reposé, génuflexion du célébrant faite.', action: 'Il se lève, reporte l’encensoir à la sacristie et revient à sa place, près de la crédence ; il ne fait la génuflexion au milieu, *in plano*, que s’il passe devant la croix.', position: 'credence', niveau: 'usage' }
           ]
         },
         'canon-fin': { posture: 'À genoux près de la crédence.', position: 'credence', actions: [] },
@@ -1797,10 +1800,10 @@ DONNEES_TYPES.solennelle = {
         },
         'communion-fideles': {
           posture: 'À genoux sur le bord du marchepied, à l’extrémité côté Épître, pour communier ; puis à genoux à sa place.',
-          position: 'marchepied-droite',
+          position: 'communion-servant-1',
           actions: [
-            { moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'Il se signe et répond *Amen* ; il monte (génuflexion *in plano* au milieu) et s’agenouille sur le bord du marchepied, à l’extrémité du côté de l’Épître ; les autres servants qui communient se rangent à sa gauche jusqu’au cérémoniaire.', position: 'marchepied-droite', niveau: 'usage', note: 'À la messe solennelle, le diacre tient la patène.' },
-            { moment: 'communion-servants', signal: 'Le célébrant vient à lui avec l’hostie.', action: 'Il communie le premier.', position: 'marchepied-droite', niveau: 'usage' },
+            { moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'Il se signe et répond *Amen* ; il monte (génuflexion *in plano* au milieu) et s’agenouille sur le bord du marchepied, à l’extrémité du côté de l’Épître ; les autres servants qui communient se rangent à sa gauche jusqu’au cérémoniaire.', position: 'communion-servant-1', niveau: 'usage', note: 'À la messe solennelle, le diacre tient la patène.' },
+            { moment: 'communion-servants', signal: 'Le célébrant vient à lui avec l’hostie.', action: 'Il communie le premier.', position: 'communion-servant-1', niveau: 'usage' },
             { moment: 'communion', signal: 'Le cérémoniaire, ayant communié le dernier, se lève.', action: 'Il se lève avec tous et retourne s’agenouiller à sa place, près de la crédence ; il se relèvera une fois le tabernacle refermé.', position: 'credence', niveau: 'usage' }
           ]
         },
@@ -1843,14 +1846,16 @@ DONNEES_TYPES.solennelle = {
        ===================================================================== */
     'naviculaire': {
       resume: {
-        sansEveque: 'Le naviculaire porte la navette d’encens et accompagne partout le thuriféraire, à sa gauche. Il remet la navette au diacre pour l’imposition de l’encens. Son rôle est d’usage courant ; sans lui, le thuriféraire porte la navette.',
-        avecEveque: 'Le naviculaire porte la navette d’encens et accompagne partout le thuriféraire, à sa gauche. Il remet la navette au diacre pour l’imposition de l’encens. Son rôle est d’usage courant ; sans lui, le thuriféraire porte la navette. Il accompagne le thuriféraire au trône et remet la navette au prêtre assistant.'
+        sansEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Son rôle est d’usage courant ; sans lui, le thuriféraire porte la navette.',
+        avecEveque: 'Le naviculaire porte la navette d’encens. Il remet la navette au diacre pour l’imposition de l’encens, retourne à la crédence pendant les encensements et met l’encens dans l’encensoir à *Hanc igitur*. Son rôle est d’usage courant ; sans lui, le thuriféraire porte la navette. Il accompagne le thuriféraire au trône et remet la navette au prêtre assistant.'
       },
       vetements: 'Soutane et [[surplis]].',
-      objets: '[[navette]] contenant l’encens, avec sa cuiller.',
-      placeDebut: 'Sacristie, à gauche du thuriféraire.',
+      objets: [{ si: { roleAbsent: 'crucifere' }, texte: 'La [[croix-procession|croix de procession]] (entrée et sortie) ; la [[navette]] contenant l’encens, avec sa cuiller.' }, { si: { rolePresent: 'crucifere' }, texte: '[[navette]] contenant l’encens, avec sa cuiller.' }],
+      placeDebut: [{ si: { roleAbsent: 'crucifere' }, texte: 'Sacristie, avec la croix, derrière le thuriféraire, entre les deux acolytes.' }, { si: { rolePresent: 'crucifere' }, texte: 'Sacristie, à gauche du thuriféraire.' }],
       attention: [
-        'Il suit tous les mouvements du thuriféraire, à sa gauche ; il fait les génuflexions et les inclinations avec lui.',
+        { si: { roleAbsent: 'crucifere' }, texte: 'Faute de crucifère, c’est lui qui porte la croix de procession à l’entrée et à la sortie.' },
+        'Il ne suit pas le thuriféraire pendant les encensements : après avoir remis la navette, il retourne à sa place près de la crédence.',
+        'À *Hanc igitur*, il accompagne le thuriféraire sur le côté des marches, côté Épître, met l’encens dans l’encensoir sans bénédiction et s’agenouille à sa gauche, sur la première marche.',
         'Il tient la navette fermée de la main droite, la main gauche sur la poitrine ; il la remet au diacre fermée, ou ouverte si le diacre le demande.',
         'Quand il n’accompagne pas le thuriféraire, il se tient près de la crédence.',
         { si: { eveque: true }, texte: 'Il accompagne le thuriféraire au trône pour chaque imposition de l’encens, remet la navette au prêtre assistant, qui présente la cuiller à l’évêque, et s’agenouille avec le thuriféraire pendant l’imposition. Il fait la génuflexion simple à l’évêque en arrivant au trône et en le quittant.' }
@@ -1860,16 +1865,19 @@ DONNEES_TYPES.solennelle = {
           posture: 'Debout.',
           position: 'sacristie',
           actions: [
-            { signal: 'Avant la messe.', action: 'Il revêt la soutane et le surplis et vérifie que la navette contient assez d’encens.', position: 'sacristie', niveau: 'usage' }
+            { signal: 'Avant la messe.', action: 'Il revêt la soutane et le surplis et vérifie que la navette contient assez d’encens.', position: 'sacristie', niveau: 'usage' },
+            { si: { roleAbsent: 'crucifere' }, signal: 'Habillé.', action: 'Il prend la croix de procession et se place derrière le thuriféraire, entre les deux acolytes.', position: 'sacristie', niveau: 'usage' }
           ]
         },
         'entree': {
           posture: 'Debout, mains jointes.',
           position: 'credence',
           actions: [
-            { moment: 'depart', signal: 'Signal du départ.', action: 'Il marche à la gauche du thuriféraire, mains jointes ; la navette reste à la sacristie avec l’encensoir.', position: 'bas-milieu', niveau: 'usage' },
-            { si: { sans: ['aspersion'] }, moment: 'arrivee', signal: 'Arrivé au bas des marches.', action: 'Il fait la génuflexion *in plano* avec le thuriféraire, puis s’agenouille près de la crédence.', position: 'bas-cote-epitre', niveau: 'usage', parcours: [{ moment: 'places', position: 'credence' }] },
-            { si: { avec: ['aspersion'] }, moment: 'arrivee', signal: 'Arrivé au bas des marches.', action: 'Il fait la génuflexion *in plano* avec le thuriféraire, puis s’agenouille près de la crédence, où il attend le retour du thuriféraire.', position: 'bas-cote-epitre', niveau: 'usage', parcours: [{ moment: 'places', position: 'credence' }] }
+            { si: { rolePresent: 'crucifere' }, moment: 'depart', signal: 'Signal du départ.', action: 'Il marche à la gauche du thuriféraire, mains jointes ; la navette reste à la sacristie avec l’encensoir.', position: 'bas-milieu', niveau: 'usage' },
+            { si: { roleAbsent: 'crucifere' }, moment: 'depart', signal: 'Signal du départ.', action: 'Il porte la croix de procession, le crucifix tourné vers l’avant, derrière le thuriféraire, entre les acolytes.', position: 'bas-milieu', niveau: 'usage' },
+            { si: { roleAbsent: 'crucifere' }, moment: 'arrivee', signal: 'Arrivé au bas des marches.', action: 'Il s’arrête au milieu, sans révérence, pendant que les autres font la génuflexion ; puis il va placer la croix dans son support, près de la crédence, et s’y agenouille.', position: 'bas-milieu', niveau: 'usage', parcours: [{ moment: 'places', position: 'credence' }] },
+            { si: { sans: ['aspersion'], rolePresent: 'crucifere' }, moment: 'arrivee', signal: 'Arrivé au bas des marches.', action: 'Il fait la génuflexion *in plano* avec le thuriféraire, puis s’agenouille près de la crédence.', position: 'bas-cote-epitre', niveau: 'usage', parcours: [{ moment: 'places', position: 'credence' }] },
+            { si: { avec: ['aspersion'], rolePresent: 'crucifere' }, moment: 'arrivee', signal: 'Arrivé au bas des marches.', action: 'Il fait la génuflexion *in plano* avec le thuriféraire, puis s’agenouille près de la crédence, où il attend le retour du thuriféraire.', position: 'bas-cote-epitre', niveau: 'usage', parcours: [{ moment: 'places', position: 'credence' }] }
           ]
         },
         'prieres-bas': {
@@ -1885,12 +1893,12 @@ DONNEES_TYPES.solennelle = {
           position: 'marchepied-droite',
           actions: [
             { si: { eveque: false }, moment: 'imposition', signal: 'Le célébrant a baisé l’autel.', action: 'Il remet la navette au diacre et la reprend après l’imposition de l’encens.', position: 'naviculaire-droite-diacre', niveau: 'usage' },
-            { si: { eveque: false }, moment: 'encensement-autel', signal: 'Encens bénit.', action: 'Il descend avec le thuriféraire *in plano* du côté de l’Épître, puis retourne avec lui à la sacristie et revient près de la crédence.', position: 'bas-cote-epitre', niveau: 'usage', parcours: [{ moment: 'introit', position: 'credence' }] },
+            { si: { eveque: false }, moment: 'encensement-autel', signal: 'Encens bénit.', action: 'Il ne suit pas le thuriféraire pendant l’encensement : il descend et retourne à sa place près de la crédence.', position: 'credence', niveau: 'usage', parcours: [{ moment: 'introit', position: 'credence' }] },
             { si: { eveque: true }, moment: 'imposition', signal: 'Le célébrant a baisé l’autel ; il est devant le trône avec le thuriféraire.', action: 'Il fait la génuflexion à l’évêque avec le thuriféraire, remet la navette au prêtre assistant et s’agenouille près du thuriféraire ; il reprend la navette après la bénédiction de l’encens.', position: 'devant-trone', niveau: 'rubrique' },
-            { si: { eveque: true }, moment: 'encensement-autel', signal: 'Encens bénit.', action: 'Il se relève, fait la génuflexion à l’évêque et revient avec le thuriféraire à l’autel (génuflexion *in plano* au milieu) ; il descend avec lui *in plano* du côté de l’Épître, retourne avec lui à la sacristie et revient près de la crédence.', position: 'bas-cote-epitre', niveau: 'usage', parcours: [{ moment: 'introit', position: 'credence' }] }
+            { si: { eveque: true }, moment: 'encensement-autel', signal: 'Encens bénit.', action: 'Il se relève, fait la génuflexion à l’évêque et retourne à sa place près de la crédence (génuflexion *in plano* au milieu en passant) ; il ne suit pas le thuriféraire pendant l’encensement.', position: 'devant-trone', niveau: 'usage', parcours: [{ moment: 'introit', position: 'credence' }] }
           ]
         },
-        'gloria': { posture: 'Debout près de la crédence ; assis pendant que le clergé est assis ; inclinations avec le clergé.', position: 'banc-servants', actions: [] },
+        'gloria': { posture: 'Debout près de la crédence ; assis pendant que le clergé est assis ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.', position: 'banc-servants', actions: [] },
         'collecte': { posture: 'Debout ; inclination de tête à *Oremus*.', position: 'credence', actions: [] },
         'epitre': {
           posture: 'Debout près de la crédence.',
@@ -1912,22 +1920,28 @@ DONNEES_TYPES.solennelle = {
         'credo': { posture: 'Debout ; assis pendant que le clergé est assis ; inclination profonde de *Et incarnatus est* à *homo factus est* (génuflexion s’il est debout).', position: 'banc-servants', actions: [] },
         'offertoire': {
           posture: 'Debout.',
-          position: 'marchepied-droite',
+          position: 'credence',
           actions: [
-            { si: { eveque: false }, moment: 'imposition', signal: 'Le thuriféraire monte pour l’encensement des oblats.', action: 'Il monte avec lui et remet la navette au diacre ; il la reprend ensuite et accompagne le thuriféraire pendant les encensements.', position: 'naviculaire-droite-diacre', niveau: 'usage', parcours: [{ moment: 'encensement-oblats', position: 'bas-cote-epitre' }] },
-            { si: { eveque: true }, signal: 'Le thuriféraire va au trône pour l’imposition de l’encens.', action: 'Il l’accompagne, fait la génuflexion à l’évêque, remet la navette au prêtre assistant, s’agenouille près du thuriféraire et reprend la navette après la bénédiction ; il revient avec le thuriféraire et l’accompagne pendant les encensements.', position: 'devant-trone', niveau: 'rubrique' }
+            { si: { eveque: false }, moment: 'imposition', signal: 'Le thuriféraire monte pour l’encensement des oblats.', action: 'Il monte avec lui et remet la navette au diacre ; il la reprend ensuite et retourne à sa place près de la crédence, où il reste pendant les encensements.', position: 'naviculaire-droite-diacre', niveau: 'usage', parcours: [{ moment: 'encensement-oblats', position: 'credence' }] },
+            { si: { eveque: true }, signal: 'Le thuriféraire va au trône pour l’imposition de l’encens.', action: 'Il l’accompagne, fait la génuflexion à l’évêque, remet la navette au prêtre assistant, s’agenouille près du thuriféraire et reprend la navette après la bénédiction ; il retourne ensuite à sa place près de la crédence (génuflexion *in plano* au milieu en passant), où il reste pendant les encensements.', position: 'devant-trone', niveau: 'rubrique' }
           ]
         },
         'lavabo': { posture: 'Debout, à la gauche du thuriféraire.', position: 'credence', actions: [] },
         'preface-sanctus': { posture: 'Debout près de la crédence ; à genoux au Sanctus.', position: 'credence', actions: [] },
         'canon-avant': {
-          posture: 'À genoux *in plano*, du côté de l’Épître.',
-          position: 'bas-cote-epitre',
+          posture: 'À genoux sur la première marche, sur le côté des marches de l’autel, côté Épître, à la gauche du thuriféraire.',
+          position: 'elevation-naviculaire',
           actions: [
-            { moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il va avec le thuriféraire au bas des marches du côté de l’Épître et présente la navette ouverte au cérémoniaire, qui met l’encens ; il s’agenouille à la gauche du thuriféraire.', position: 'bas-cote-epitre', niveau: 'usage' }
+            { moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur*.', action: 'Il accompagne le thuriféraire sur le côté des marches, côté Épître, met de l’encens dans l’encensoir, sans bénédiction, et s’agenouille à sa gauche, sur la première marche.', position: 'elevation-naviculaire', niveau: 'usage' }
           ]
         },
-        'consecration': { posture: 'À genoux *in plano*, à la gauche du thuriféraire ; inclination profonde aux génuflexions du célébrant.', position: 'bas-cote-epitre', actions: [] },
+        'consecration': {
+          posture: 'À genoux sur la première marche, sur le côté des marches de l’autel, côté Épître, à la gauche du thuriféraire ; inclination profonde aux génuflexions du célébrant.',
+          position: 'elevation-naviculaire',
+          actions: [
+            { moment: 'fin', signal: 'Calice reposé ; le thuriféraire se lève.', action: 'Il se lève avec le thuriféraire et revient à sa place près de la crédence ; il ne fait la génuflexion au milieu, *in plano*, que s’il passe devant la croix.', position: 'elevation-naviculaire', niveau: 'usage', parcours: [{ moment: 'fin', position: 'credence' }] }
+          ]
+        },
         'canon-fin': { posture: 'À genoux près de la crédence.', position: 'credence', actions: [] },
         'pater-agnus': { posture: 'À genoux près de la crédence (debout pendant le Pater là où c’est l’usage).', position: 'credence', actions: [] },
         'communion-pretre': { posture: 'À genoux ; incliné pendant le Confiteor, s’il est chanté.', position: 'credence', actions: [] },
@@ -1935,7 +1949,7 @@ DONNEES_TYPES.solennelle = {
           posture: 'À genoux ; sur le bord du marchepied s’il communie.',
           position: 'credence',
           actions: [
-            { moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, à la gauche du thuriféraire ; il se lève avec tous quand le cérémoniaire se lève.', position: 'marchepied-droite', niveau: 'usage', parcours: [{ moment: 'communion', position: 'credence' }] }
+            { moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, à la gauche du thuriféraire ; il se lève avec tous quand le cérémoniaire se lève.', position: 'communion-servant-2', niveau: 'usage', parcours: [{ moment: 'communion', position: 'credence' }] }
           ]
         },
         'ablutions': { posture: 'À genoux près de la crédence ; il se relève une fois le tabernacle refermé.', position: 'credence', actions: [] },
@@ -1945,14 +1959,17 @@ DONNEES_TYPES.solennelle = {
           posture: 'Debout ; génuflexion à *Et Verbum caro factum est*.',
           position: 'credence',
           actions: [
-            { moment: 'fin', signal: 'Fin du dernier évangile.', action: 'Il se place à la gauche du thuriféraire, en tête de la procession.', position: 'bas-cote-epitre', niveau: 'usage' }
+            { si: { rolePresent: 'crucifere' }, moment: 'fin', signal: 'Fin du dernier évangile.', action: 'Il se place à la gauche du thuriféraire, en tête de la procession.', position: 'bas-cote-epitre', niveau: 'usage' },
+            { si: { roleAbsent: 'crucifere' }, moment: 'verbum-caro', signal: 'Le célébrant fait la génuflexion à *Et Verbum caro factum est*.', action: 'Il la fait avec lui, puis va prendre la croix dans son support et se place au bas des marches, au milieu, entre les acolytes, derrière le thuriféraire.', position: 'credence', niveau: 'usage', parcours: [{ moment: 'fin', position: 'bas-milieu' }] }
           ]
         },
         'retour-sacristie': {
           posture: 'Debout, mains jointes en marchant.',
           position: 'bas-milieu',
           actions: [
-            { moment: 'reverence', signal: 'Le clergé fait la révérence à l’autel.', action: 'Il fait la génuflexion *in plano* avec tous et rentre à la sacristie à la gauche du thuriféraire ; il s’y incline vers la croix.', position: 'bas-milieu', niveau: 'usage', parcours: [{ moment: 'sacristie', position: 'sacristie' }] }
+            { si: { rolePresent: 'crucifere' }, moment: 'reverence', signal: 'Le clergé fait la révérence à l’autel.', action: 'Il fait la génuflexion *in plano* avec tous et rentre à la sacristie à la gauche du thuriféraire ; il s’y incline vers la croix.', position: 'bas-milieu', niveau: 'usage', parcours: [{ moment: 'sacristie', position: 'sacristie' }] },
+            { si: { roleAbsent: 'crucifere' }, moment: 'reverence', signal: 'Le clergé fait la révérence à l’autel.', action: 'Sans faire de révérence, il se met en marche derrière le thuriféraire, entre les acolytes, et précède la procession jusqu’à la sacristie.', position: 'bas-milieu', niveau: 'usage' },
+            { si: { roleAbsent: 'crucifere' }, moment: 'sacristie', signal: 'Arrivé à la sacristie.', action: 'Il se range de côté, la croix tournée vers le clergé, puis replace la croix.', position: 'sacristie', niveau: 'usage' }
           ]
         }
       }
@@ -1983,7 +2000,8 @@ DONNEES_TYPES.solennelle = {
           actions: [
             { signal: 'Avant l’arrivée du clergé.', action: 'Il revêt la soutane et le surplis ; avec le second acolyte, il allume les cierges de l’autel (d’abord du côté de l’Épître, génuflexion *in plano* au milieu en passant) et vérifie la crédence.', position: 'credence', niveau: 'usage' },
             { si: { rolePresent: 'crucifere' }, signal: 'Cierges de l’autel allumés.', action: 'Il allume son chandelier et se place à droite du crucifère, derrière le thuriféraire ; il s’incline vers la croix de la sacristie avec tous, au signal.', position: 'sacristie', niveau: 'usage' },
-            { si: { roleAbsent: 'crucifere' }, signal: 'Cierges de l’autel allumés.', action: 'Il allume son chandelier et se place à droite du second acolyte, derrière le thuriféraire ; il s’incline vers la croix de la sacristie avec tous, au signal.', position: 'sacristie', niveau: 'usage' }
+            { si: { aucunDesRoles: ['crucifere', 'naviculaire'] }, signal: 'Cierges de l’autel allumés.', action: 'Il allume son chandelier et se place à droite du second acolyte, derrière le thuriféraire ; il s’incline vers la croix de la sacristie avec tous, au signal.', position: 'sacristie', niveau: 'usage' },
+            { si: { rolePresent: 'naviculaire', roleAbsent: 'crucifere' }, signal: 'Cierges de l’autel allumés.', action: 'Il allume son chandelier et se place à droite du naviculaire, qui porte la croix, derrière le thuriféraire ; il s’incline vers la croix de la sacristie avec tous, au signal.', position: 'sacristie', niveau: 'usage' }
           ]
         },
         'entree': {
@@ -1991,7 +2009,8 @@ DONNEES_TYPES.solennelle = {
           position: 'credence',
           actions: [
             { si: { rolePresent: 'crucifere' }, moment: 'depart', signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche à droite du crucifère, le chandelier tenu droit.', position: 'bas-milieu', niveau: 'rubrique' },
-            { si: { roleAbsent: 'crucifere' }, moment: 'depart', signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche à droite du second acolyte, le chandelier tenu droit.', position: 'bas-milieu', niveau: 'rubrique' },
+            { si: { aucunDesRoles: ['crucifere', 'naviculaire'] }, moment: 'depart', signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche à droite du second acolyte, le chandelier tenu droit.', position: 'bas-milieu', niveau: 'rubrique' },
+            { si: { rolePresent: 'naviculaire', roleAbsent: 'crucifere' }, moment: 'depart', signal: 'La procession se met en marche, derrière le thuriféraire.', action: 'Il marche à droite du naviculaire, qui porte la croix, le chandelier tenu droit.', position: 'bas-milieu', niveau: 'rubrique' },
             { si: { sans: ['aspersion'] }, moment: 'arrivee', signal: 'Arrivés au bas des marches.', action: 'Il s’arrête du côté de l’Épître, fait la génuflexion *in plano* avec le clergé (sans le chandelier incliné), puis pose son chandelier sur la crédence et y reste debout (à genoux pendant les prières au bas de l’autel).', position: 'bas-cote-epitre', niveau: 'rubrique', parcours: [{ moment: 'places', position: 'credence' }] },
             { si: { avec: ['aspersion'] }, moment: 'arrivee', signal: 'Arrivés au bas des marches.', action: 'Il s’arrête du côté de l’Épître, fait la génuflexion *in plano* avec le clergé (sans le chandelier incliné), puis pose son chandelier sur la crédence et y reste debout (à genoux pendant l’aspersion et les prières au bas de l’autel).', position: 'bas-cote-epitre', niveau: 'rubrique', parcours: [{ moment: 'places', position: 'credence' }] }
           ]
@@ -2011,7 +2030,7 @@ DONNEES_TYPES.solennelle = {
             { moment: 'assis', signal: 'Le clergé s’assied.', action: 'Il s’assied au banc des servants et se lève quand le clergé se lève.', position: 'banc-servants', niveau: 'usage' }
           ]
         },
-        'gloria': { posture: 'Debout à la crédence ; assis au banc des servants pendant que le clergé est assis ; inclinations avec le clergé.', position: 'credence', actions: [] },
+        'gloria': { posture: 'Debout à la crédence ; assis au banc des servants pendant que le clergé est assis ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.', position: 'credence', actions: [] },
         'collecte': { posture: 'Debout à la crédence ; inclination de tête à *Oremus*.', position: 'credence', actions: [] },
         'epitre': { posture: 'Debout à la crédence (ou assis au banc des servants là où c’est l’usage).', position: 'credence', actions: [] },
         'evangile': {
@@ -2052,7 +2071,10 @@ DONNEES_TYPES.solennelle = {
             { si: { roleAbsent: 'porte-flambeau-1' }, moment: 'preface', signal: 'Le célébrant commence la préface ; le cérémoniaire fait signe.', action: 'Avec le second acolyte, il va au milieu, fait la génuflexion *in plano*, va à la sacristie allumer un flambeau et revient au Sanctus ; ils font ensemble la génuflexion au milieu, se séparent et s’agenouillent *in plano* devant l’autel, lui du côté de l’Épître, le flambeau tenu de la main droite.', position: 'flambeaux-epitre', niveau: 'rubrique', note: 'Deux flambeaux au moins à l’élévation.' }
           ]
         },
-        'canon-avant': { posture: [{ si: { rolePresent: 'porte-flambeau-1' }, texte: 'À genoux à la crédence.' }, { si: { roleAbsent: 'porte-flambeau-1' }, texte: 'À genoux devant l’autel, côté Épître, tenant le flambeau.' }], position: 'credence', actions: [] },
+        'canon-avant': { posture: [{ si: { rolePresent: 'porte-flambeau-1' }, texte: 'À genoux à la crédence.' }, { si: { roleAbsent: 'porte-flambeau-1' }, texte: 'À genoux devant l’autel, côté Épître, tenant le flambeau.' }], position: 'credence', actions: [
+            { si: { roleAbsent: 'porte-flambeau-1' }, moment: 'te-igitur', signal: 'Sanctus achevé.', action: 'Il reste à genoux devant l’autel, côté Épître, tenant le flambeau droit.', position: 'flambeaux-epitre', niveau: 'usage' },
+            { si: { aucunDesRoles: ['naviculaire'], rolePresent: 'porte-flambeau-1' }, moment: 'hanc-igitur', signal: 'Le célébrant arrive à *Hanc igitur* ; le thuriféraire s’agenouille sur le côté des marches, côté Épître.', action: 'Il va à sa gauche, met de l’encens dans l’encensoir, sans bénédiction, puis revient à sa place.', position: 'elevation-naviculaire', niveau: 'usage' }
+          ] },
         'consecration': {
           posture: [{ si: { rolePresent: 'porte-flambeau-1' }, texte: 'À genoux à la crédence.' }, { si: { roleAbsent: 'porte-flambeau-1' }, texte: 'À genoux devant l’autel, côté Épître, avec le flambeau.' }],
           position: 'credence',
@@ -2082,7 +2104,7 @@ DONNEES_TYPES.solennelle = {
           posture: [{ si: { rolePresent: 'porte-flambeau-1' }, texte: 'À genoux ; sur le bord du marchepied s’il communie.' }, { si: { roleAbsent: 'porte-flambeau-1' }, texte: 'À genoux devant l’autel avec le flambeau jusqu’à la fermeture du tabernacle ; sur le bord du marchepied s’il communie.' }],
           position: 'credence',
           actions: [
-            { si: { rolePresent: 'porte-flambeau-1' }, moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (côté Épître) au cérémoniaire (côté Évangile) ; il se lève avec tous quand le cérémoniaire se lève.', position: 'marchepied-droite', niveau: 'usage', parcours: [{ moment: 'communion', position: 'credence' }] },
+            { si: { rolePresent: 'porte-flambeau-1' }, moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne qui va du thuriféraire (côté Épître) au cérémoniaire (côté Évangile) ; il se lève avec tous quand le cérémoniaire se lève.', position: 'communion-servant-3', niveau: 'usage', parcours: [{ moment: 'communion', position: 'credence' }] },
             { si: { roleAbsent: 'porte-flambeau-1' }, moment: 'communion', signal: 'Le célébrant distribue la communion aux fidèles.', action: 'Il reste à genoux devant l’autel, côté Épître, tenant le flambeau.', position: 'flambeaux-epitre', niveau: 'rubrique' },
             { si: { roleAbsent: 'porte-flambeau-1' }, moment: 'fin', signal: 'Le tabernacle est refermé.', action: 'Il se lève avec le second acolyte ; ils font ensemble la génuflexion *in plano* au milieu, rapportent les flambeaux à la sacristie et reviennent à la crédence.', position: 'credence', niveau: 'usage', note: 'On se relève une fois le tabernacle refermé.' }
           ]
@@ -2145,7 +2167,8 @@ DONNEES_TYPES.solennelle = {
           position: 'sacristie',
           actions: [
             { si: { rolePresent: 'crucifere' }, signal: 'Avant l’arrivée du clergé.', action: 'Il revêt la soutane et le surplis, allume avec le premier acolyte les cierges de l’autel, puis son chandelier ; il se place à gauche du crucifère.', position: 'sacristie', niveau: 'usage' },
-            { si: { roleAbsent: 'crucifere' }, signal: 'Avant l’arrivée du clergé.', action: 'Il revêt la soutane et le surplis, allume avec le premier acolyte les cierges de l’autel, puis son chandelier ; il se place à gauche du premier acolyte.', position: 'sacristie', niveau: 'usage' }
+            { si: { aucunDesRoles: ['crucifere', 'naviculaire'] }, signal: 'Avant l’arrivée du clergé.', action: 'Il revêt la soutane et le surplis, allume avec le premier acolyte les cierges de l’autel, puis son chandelier ; il se place à gauche du premier acolyte.', position: 'sacristie', niveau: 'usage' },
+            { si: { rolePresent: 'naviculaire', roleAbsent: 'crucifere' }, signal: 'Avant l’arrivée du clergé.', action: 'Il revêt la soutane et le surplis, allume avec le premier acolyte les cierges de l’autel, puis son chandelier ; il se place à gauche du naviculaire, qui porte la croix.', position: 'sacristie', niveau: 'usage' }
           ]
         },
         'entree': {
@@ -2153,7 +2176,8 @@ DONNEES_TYPES.solennelle = {
           position: 'credence',
           actions: [
             { si: { rolePresent: 'crucifere' }, moment: 'depart', signal: 'La procession se met en marche.', action: 'Il marche à gauche du crucifère, le chandelier tenu droit.', position: 'bas-milieu', niveau: 'rubrique' },
-            { si: { roleAbsent: 'crucifere' }, moment: 'depart', signal: 'La procession se met en marche.', action: 'Il marche à gauche du premier acolyte, le chandelier tenu droit.', position: 'bas-milieu', niveau: 'rubrique' },
+            { si: { aucunDesRoles: ['crucifere', 'naviculaire'] }, moment: 'depart', signal: 'La procession se met en marche.', action: 'Il marche à gauche du premier acolyte, le chandelier tenu droit.', position: 'bas-milieu', niveau: 'rubrique' },
+            { si: { rolePresent: 'naviculaire', roleAbsent: 'crucifere' }, moment: 'depart', signal: 'La procession se met en marche.', action: 'Il marche à gauche du naviculaire, qui porte la croix, le chandelier tenu droit.', position: 'bas-milieu', niveau: 'rubrique' },
             { si: { sans: ['aspersion'] }, moment: 'arrivee', signal: 'Arrivés au bas des marches.', action: 'Il s’arrête du côté de l’Évangile, fait la génuflexion *in plano* avec le clergé, puis va poser son chandelier sur la crédence, à côté de celui du premier acolyte, et y reste (à genoux pendant les prières au bas de l’autel).', position: 'bas-cote-evangile', niveau: 'rubrique', parcours: [{ moment: 'places', position: 'credence' }] },
             { si: { avec: ['aspersion'] }, moment: 'arrivee', signal: 'Arrivés au bas des marches.', action: 'Il s’arrête du côté de l’Évangile, fait la génuflexion *in plano* avec le clergé, puis va poser son chandelier sur la crédence, à côté de celui du premier acolyte, et y reste (à genoux pendant l’aspersion et les prières au bas de l’autel).', position: 'bas-cote-evangile', niveau: 'rubrique', parcours: [{ moment: 'places', position: 'credence' }] }
           ]
@@ -2166,7 +2190,7 @@ DONNEES_TYPES.solennelle = {
           ]
         },
         'introit-kyrie': { posture: 'Debout à la crédence ; assis au banc des servants pendant que le clergé est assis.', position: 'credence', actions: [] },
-        'gloria': { posture: 'Debout à la crédence ; assis au banc des servants pendant que le clergé est assis ; inclinations avec le clergé.', position: 'credence', actions: [] },
+        'gloria': { posture: 'Debout à la crédence ; assis au banc des servants pendant que le clergé est assis ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.', position: 'credence', actions: [] },
         'collecte': { posture: 'Debout à la crédence ; inclination de tête à *Oremus*.', position: 'credence', actions: [] },
         'epitre': { posture: 'Debout à la crédence (ou assis au banc des servants là où c’est l’usage).', position: 'credence', actions: [] },
         'evangile': {
@@ -2225,7 +2249,7 @@ DONNEES_TYPES.solennelle = {
           posture: [{ si: { rolePresent: 'porte-flambeau-2' }, texte: 'À genoux ; sur le bord du marchepied s’il communie.' }, { si: { roleAbsent: 'porte-flambeau-2' }, texte: 'À genoux devant l’autel avec le flambeau jusqu’à la fermeture du tabernacle ; sur le bord du marchepied s’il communie.' }],
           position: 'credence',
           actions: [
-            { si: { rolePresent: 'porte-flambeau-2' }, moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne du thuriféraire au cérémoniaire ; il se lève avec tous quand le cérémoniaire se lève.', position: 'marchepied-droite', niveau: 'usage', parcours: [{ moment: 'communion', position: 'credence' }] },
+            { si: { rolePresent: 'porte-flambeau-2' }, moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne du thuriféraire au cérémoniaire ; il se lève avec tous quand le cérémoniaire se lève.', position: 'communion-servant-4', niveau: 'usage', parcours: [{ moment: 'communion', position: 'credence' }] },
             { si: { roleAbsent: 'porte-flambeau-2' }, moment: 'communion', signal: 'Le célébrant distribue la communion aux fidèles.', action: 'Il reste à genoux devant l’autel, côté Évangile, tenant le flambeau ; une fois le tabernacle refermé, il rapporte le flambeau à la sacristie avec le premier acolyte (génuflexion au milieu).', position: 'flambeaux-evangile', niveau: 'rubrique', parcours: [{ moment: 'fin', position: 'credence' }] }
           ]
         },
@@ -2288,7 +2312,7 @@ DONNEES_TYPES.solennelle = {
         },
         'prieres-bas': { posture: 'À genoux au banc des servants.', position: 'banc-servants', actions: [] },
         'introit-kyrie': { posture: 'Debout au banc des servants ; assis si le clergé s’assied.', position: 'banc-servants', actions: [] },
-        'gloria': { posture: 'Debout ; assis pendant que le clergé est assis ; inclinations avec le clergé.', position: 'banc-servants', actions: [] },
+        'gloria': { posture: 'Debout ; assis pendant que le clergé est assis ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.', position: 'banc-servants', actions: [] },
         'collecte': { posture: 'Debout ; inclination de tête à *Oremus*.', position: 'banc-servants', actions: [] },
         'epitre': { posture: 'Assis au banc des servants (usage).', position: 'banc-servants', actions: [] },
         'evangile': { posture: 'Debout, tourné vers le livre ; trois petits signes de croix à l’annonce.', position: 'banc-servants', actions: [] },
@@ -2305,7 +2329,7 @@ DONNEES_TYPES.solennelle = {
           posture: 'À genoux ; sur le bord du marchepied s’il communie.',
           position: 'banc-servants',
           actions: [
-            { moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne du thuriféraire au cérémoniaire ; il se lève avec tous quand le cérémoniaire se lève.', position: 'marchepied-droite', niveau: 'usage', parcours: [{ moment: 'communion', position: 'banc-servants' }] }
+            { moment: 'indulgentiam', signal: '*Indulgentiam*.', action: 'S’il communie, il monte avec les autres servants et s’agenouille sur le bord du marchepied, dans la ligne du thuriféraire au cérémoniaire ; il se lève avec tous quand le cérémoniaire se lève.', position: 'communion-servant-5', niveau: 'usage', parcours: [{ moment: 'communion', position: 'banc-servants' }] }
           ]
         },
         'ablutions': { posture: 'À genoux au banc des servants ; il se relève une fois le tabernacle refermé.', position: 'banc-servants', actions: [] },
@@ -2380,7 +2404,7 @@ DONNEES_TYPES.solennelle = {
             { signal: 'L’évêque a lu l’introït et commence le Kyrie.', action: 'Il ferme le livre, retourne à sa place, l’y pose et fait la génuflexion à l’évêque avec le porte-bougeoir.', position: 'pres-trone-gauche', niveau: 'rubrique' }
           ]
         },
-        'gloria': { posture: 'Debout à la gauche du trône ; inclinations avec le clergé.', position: 'pres-trone-gauche', actions: [] },
+        'gloria': { posture: 'Debout à la gauche du trône ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.', position: 'pres-trone-gauche', actions: [] },
         'collecte': { posture: 'Debout à la gauche du trône ; inclination de tête à *Oremus*.', position: 'pres-trone-gauche', actions: [] },
         'epitre': {
           posture: 'À genoux devant l’évêque, assis, pour l’épître et le graduel ; à sa place pendant la bénédiction du sous-diacre.',
@@ -2495,7 +2519,7 @@ DONNEES_TYPES.solennelle = {
             { signal: 'Le porte-livre fait la génuflexion pour venir devant l’évêque, pour l’introït.', action: 'Il la fait avec lui, prend le bougeoir et se tient debout à sa droite, la flamme à côté du livre ; lecture faite, il retourne à sa place, pose le bougeoir et fait la génuflexion avec lui.', position: 'devant-trone-bougeoir', niveau: 'rubrique' }
           ]
         },
-        'gloria': { posture: 'Debout à la droite du trône ; inclinations avec le clergé.', position: 'pres-trone-droite', actions: [] },
+        'gloria': { posture: 'Debout à la droite du trône ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.', position: 'pres-trone-droite', actions: [] },
         'collecte': { posture: 'Debout à la droite du trône ; inclination de tête à *Oremus*.', position: 'pres-trone-droite', actions: [] },
         'epitre': {
           posture: 'À genoux à la droite du porte-livre pour l’épître et le graduel ; à sa place pendant la bénédiction du sous-diacre.',
@@ -2607,7 +2631,7 @@ DONNEES_TYPES.solennelle = {
           ]
         },
         'introit-kyrie': { posture: 'Debout à l’écart, près du trône, du côté de l’autel ; il étend la traîne quand l’évêque s’assied.', position: 'pres-trone-est', actions: [] },
-        'gloria': { posture: 'Debout à l’écart, près du trône ; inclinations avec le clergé.', position: 'pres-trone-est', actions: [] },
+        'gloria': { posture: 'Debout à l’écart, près du trône ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.', position: 'pres-trone-est', actions: [] },
         'collecte': { posture: 'Debout à l’écart, près du trône ; inclination de tête à *Oremus*.', position: 'pres-trone-est', actions: [] },
         'epitre': { posture: 'Debout à l’écart, près du trône.', position: 'pres-trone-est', actions: [] },
         'evangile': {
@@ -2745,7 +2769,7 @@ DONNEES_TYPES.solennelle = {
         ] },
         'prieres-bas': { posture: 'À genoux au banc des servants.', position: 'banc-servants', actions: [] },
         'introit-kyrie': { posture: 'Debout au banc des servants ; assis si le clergé s’assied.', position: 'banc-servants', actions: [] },
-        'gloria': { posture: 'Debout ; assis pendant que le clergé est assis ; inclinations avec le clergé.', position: 'banc-servants', actions: [] },
+        'gloria': { posture: 'Debout ; assis pendant que le clergé est assis ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.', position: 'banc-servants', actions: [] },
         'collecte': { posture: 'Debout ; inclination de tête à *Oremus*.', position: 'banc-servants', actions: [] },
         'epitre': { posture: 'Assis au banc des servants (usage).', position: 'banc-servants', actions: [] },
         'evangile': { posture: 'Debout, tourné vers le livre ; trois petits signes de croix à l’annonce.', position: 'banc-servants', actions: [] },
@@ -2835,7 +2859,7 @@ DONNEES_TYPES.solennelle = {
           { moment: 'assis', signal: 'L’évêque s’assied pendant le Kyrie.', action: 'Il lui rend la barrette, que l’évêque met lui-même ; il la reçoit de nouveau quand l’évêque l’ôte pour se lever.', position: place, niveau: 'rubrique' }
         ] : []) },
         'gloria': { posture: postureTrone + ' pendant la récitation ; assis et couvert pendant le chant.', position: place, actions: [
-          { moment: 'montee', signal: 'Le célébrant entonne le Gloria.', action: 'Il le dit avec l’évêque, à voix basse.', position: place, texte: 'Gloria in excelsis Deo…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' }
+          { moment: 'montee', signal: 'Le célébrant entonne le Gloria.', action: 'Il le dit avec l’évêque, à voix basse, et se signe à *Cum Sancto Spiritu*.', position: place, texte: 'Gloria in excelsis Deo…', voix: 'basse', livre: 'Missel, Ordinaire de la messe', niveau: 'rubrique' }
         ] },
         'collecte': { posture: postureTrone + ', découvert.', position: place, actions: [] },
         'epitre': { posture: 'Assis et couvert pendant l’épître ; debout quand le sous-diacre vient au trône.', position: place, actions: [] },
@@ -2943,7 +2967,7 @@ DONNEES_TYPES.solennelle = {
       ]
     },
     'gloria': {
-      posture: 'Debout près du trône ; inclinations avec le clergé.',
+      posture: 'Debout près du trône ; inclinations avec le clergé ; signe de croix à *Cum Sancto Spiritu*.',
       position: 'pres-trone',
       actions: [
         { signal: 'Le célébrant s’assied à la banquette pendant le chant du Gloria.', action: 'Il avertit l’évêque et ses assistants de s’asseoir ; il les avertit de se découvrir à *Adoramus te*, *Gratias agimus tibi*, *Jesu Christe* et *Suscipe deprecationem nostram*, et de se lever quand le célébrant se lève à *Cum Sancto Spiritu*.', position: 'pres-trone', niveau: 'usage' }

@@ -636,7 +636,7 @@
 
       // 3. Déroulé
       h += '<section id="section-deroule" class="section-fiche"><h3>Déroulé</h3>';
-      h += '<p class="legende-niveaux">Niveaux : ' + etiquetteNiveau('rubrique') + ' ' + etiquetteNiveau('usage') + ' ' + etiquetteNiveau('verifier') + '</p>';
+      h += '<p class="legende-niveaux">Niveaux : ' + etiquetteNiveau('rubrique') + ' ' + etiquetteNiveau('usage') + '</p>';
       f.parties.forEach(function (p) { h += Rendu.partie(p); });
       h += '</section>';
 
@@ -718,7 +718,7 @@
       h += '<header id="section-entete" class="entete-fiche"><h2>Vue d’ensemble</h2>';
       h += '<p class="config-rappel">' + echapper(Moteur.resume(etat)) + '</p>';
       h += '<p>Pour chaque moment de la cérémonie, ce que fait chaque rôle au même instant. Cliquer sur une case montre le plan du chœur pour ce moment.</p>';
-      h += '<p class="legende-niveaux">Niveaux : ' + etiquetteNiveau('rubrique') + ' ' + etiquetteNiveau('usage') + ' ' + etiquetteNiveau('verifier') + '</p>';
+      h += '<p class="legende-niveaux">Niveaux : ' + etiquetteNiveau('rubrique') + ' ' + etiquetteNiveau('usage') + '</p>';
       // Rôles et cumuls
       h += '<ul class="liste-roles">';
       e.roles.forEach(function (r) {

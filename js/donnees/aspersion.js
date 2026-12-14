@@ -274,7 +274,7 @@ PARTIES_FACULTATIVES.aspersion = {
         'thuriferaire': {
           deroule: {
             'aspersion': {
-              posture: 'À genoux sur la marche inférieure, à droite du célébrant, le bénitier à la main ; puis debout à sa droite.',
+              posture: 'À genoux sur la marche inférieure, à droite du célébrant, le bénitier à la main ; puis debout à sa droite. Après l’oraison, il reprend la chape du célébrant et la porte à la sacristie.',
               position: 'bas-epitre',
               actions: [
                 { signal: 'Le célébrant s’est agenouillé.', action: 'À genoux à sa droite, le bénitier à la main, il lui présente l’aspersoir (baisers d’usage : l’aspersoir, puis la main).', position: 'bas-epitre', niveau: 'usage', note: 'Le thuriféraire, qui a porté le bénitier dans la procession, le tient pour l’aspersion.' },
@@ -282,7 +282,8 @@ PARTIES_FACULTATIVES.aspersion = {
                 { si: { eveque: true }, signal: 'Le célébrant se lève pour aller présenter l’aspersoir à l’évêque.', action: 'Il se lève et l’accompagne devant l’évêque, à son siège, à sa droite, avec le bénitier ; quand l’évêque les asperge, il se signe ; puis il suit le célébrant vers le chœur et les fidèles.', position: 'siege-eveque', niveau: 'usage' },
                 { signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Il l’accompagne à sa droite, le bénitier dans la main droite, en soulevant de la main gauche le bord droit de la chape, et dit avec lui, en alternant, le psaume *Miserere* (au temps pascal, *Confitemini*).', position: 'nef-droite-celebrant', niveau: 'usage', moment: 'nef' },
                 { signal: 'Le chœur chante le *Gloria Patri*.', action: 'Il se retourne vers l’autel avec le célébrant et s’incline.', position: 'nef-droite-celebrant', niveau: 'usage', moment: 'gloria-patri' },
-                { signal: 'Revenus au bas des marches.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la génuflexion *in plano* avec le célébrant, pose le bénitier sur la crédence et s’agenouille près d’elle ; il ira chercher l’encensoir une fois les prières au bas de l’autel terminées.', position: 'credence', niveau: 'usage', moment: 'retour' }
+                { signal: 'Revenus au bas des marches.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la génuflexion *in plano* avec le célébrant, pose le bénitier sur la crédence et s’agenouille près d’elle.', position: 'credence', niveau: 'usage', moment: 'retour' },
+                { signal: 'Le chœur a répondu *Amen* à l’oraison.', action: 'Il va à la banquette, reçoit la chape que le célébrant vient de quitter et la porte à la sacristie ; il revient ensuite s’agenouiller près de la crédence, et ira chercher l’encensoir une fois les prières au bas de l’autel terminées.', position: 'pres-banquette', niveau: 'usage' }
               ]
             }
           }
@@ -488,7 +489,7 @@ PARTIES_FACULTATIVES.aspersion = {
         'thuriferaire': {
           deroule: {
             'aspersion': {
-              posture: 'À genoux sur la marche inférieure, à la droite du diacre, le bénitier à la main ; puis debout.',
+              posture: 'À genoux sur la marche inférieure, à la droite du diacre, le bénitier à la main ; puis debout. Après l’oraison, il reprend la chape du célébrant et la porte à la sacristie.',
               position: 'bas-cote-epitre',
               actions: [
                 { si: { eveque: false }, signal: 'Le clergé s’est agenouillé sur la marche inférieure.', action: 'À genoux à la droite du diacre, il tend l’[[goupillon|aspersoir]] au diacre, qui le présente au célébrant, et tient le bénitier pendant que le célébrant asperge l’autel, lui-même et ses ministres.', position: 'bas-cote-epitre', niveau: 'rubrique', note: 'Le thuriféraire porte le bénitier.' },
@@ -496,7 +497,8 @@ PARTIES_FACULTATIVES.aspersion = {
                 { si: { eveque: true }, signal: 'Le célébrant, ayant aspergé l’autel, se lève pour aller au trône.', action: 'Il se lève et l’accompagne au trône avec le bénitier, derrière le second cérémoniaire (génuflexion *in plano* au milieu en passant) ; il tient le bénitier pendant que l’évêque s’asperge et asperge le célébrant, ses assistants et les servants du trône ; puis il revient avec le célébrant au bas de l’autel.', position: 'devant-trone', niveau: 'rubrique', note: 'Le célébrant va au trône avec le second cérémoniaire et le porte-bénitier.' },
                 { signal: 'Le célébrant asperge les servants.', action: 'Il se signe en recevant l’eau bénite et se lève.', position: 'bas-cote-epitre', niveau: 'rubrique' },
                 { signal: 'Le célébrant va asperger le chœur et les fidèles.', action: 'Il accompagne le diacre à sa droite (ou marche devant lui) dans l’église, en portant le bénitier, pour que le célébrant puisse y tremper l’aspersoir.', position: 'nef', niveau: 'rubrique' },
-                { signal: 'Revenus au bas des marches.', action: 'Il reçoit du diacre l’aspersoir, fait la génuflexion *in plano* avec le clergé, pose le bénitier sur la crédence et s’agenouille près d’elle ; il ira chercher l’encensoir une fois les prières au bas de l’autel terminées.', position: 'credence', niveau: 'usage' }
+                { signal: 'Revenus au bas des marches.', action: 'Il reçoit du diacre l’aspersoir, fait la génuflexion *in plano* avec le clergé, pose le bénitier sur la crédence et s’agenouille près d’elle.', position: 'credence', niveau: 'usage' },
+                { signal: 'Le chœur a répondu *Amen* à l’oraison.', action: 'Il va à la banquette, reçoit la chape que le célébrant vient de quitter et la porte à la sacristie ; il revient ensuite s’agenouiller près de la crédence, et ira chercher l’encensoir une fois les prières au bas de l’autel terminées.', position: 'pres-banquette', niveau: 'usage' }
               ]
             }
           }

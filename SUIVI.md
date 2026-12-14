@@ -47,14 +47,14 @@ Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sa
   cérémoniaire ; cierges dès 5, croix par un acolyte à 4, flambeaux dès 6 (au rail à la communion) ;
   thuriféraire entre mains vides (bénitier si aspersion) ; coude, chasuble, missel par les acolytes,
   baisers ; asperges : thuriféraire au bénitier, cérémoniaire à l’autre bord de la chape (V47).
-- 12/12, réponses V51–V57 (Fortescue 2009) : livre de l’aspersion tenu par les ministres ; célébrant
-  assis pendant l’épître, sans Munda cor ; tourné vers le peuple à l’Ite ; diacre : tabernacle et patène.
+- 12/12, réponses V51–V57 (Fortescue 2009) : livre de l’aspersion tenu par les ministres ; célébrant assis pendant l’épître, sans Munda cor ; tourné vers le peuple à l’Ite ; diacre : tabernacle et patène.
   V58–V59 : bénédiction au coin de l’Épître, puis graduel ; paix sans clergé au chœur → cérémoniaire. V60–V65 : missel (MC), encensoir à l’évangile par le MC, flambeaux à genoux jusqu’après la communion, MC dans la nef. V66–V76 (12/12) : évêque en cappa ; clergé arrivé d’abord, banquette ; seul le célébrant répond ; encensé seulement à l’offertoire (PA) ; célébrant 2 coups doubles ×3 ; paix PA → évêque → DA, PA → SD → diacre ; bénédiction chantée, couvert. V77–V80 : encens béni assis, couvert ; évêque encensé après le célébrant ; paix au SD devant le trône ; assistants à genoux derrière lui au prie-Dieu. V92–V102 (13/12) : pas de Tierce ; bas et sandales par le SD ; PA et DA revêtus au 1er lavabo ; mitre : DA1 met, DA2 ôte au trône, diacre à l’autel ; PA à gauche aux prières ; paix de l’évêque à tous ; dévêtement au trône, croix en tête.
-
-- 13-14/12 : plan repliable (onglet « Positions ») ; manipule et chasuble repris au Credo ; « de … à » au Credo ;
-  fiches sans détails des autres rôles ; V118–V119 appliquées ; plan suivant l’ordre des moments
-  (`moments`, `parcours`, `horsPlan`) en messe basse (parties mobiles), chantée et solennelle (toutes ;
-  rôles du trône sans moments). Places ajoutées : imposition de l’encens, lieu de l’évangile.
+- 13-14/12 : plan repliable ; Credo (manipule, chasuble, « de … à ») ; fiches sans détails des autres rôles ; V118–V119 ;
+  plan suivant l’ordre des moments (`moments`, `parcours`, `horsPlan`) en basse, chantée et solennelle (trône sans moments).
+  14/12 : génuflexion après la pose du ciboire ; chape reprise par le thuriféraire ; *tibi, pater* tourné vers le célébrant ;
+  signe de croix à *Cum Sancto Spiritu* ; encensement au milieu (missel ôté plus tard) ; sermon au pupitre.
+  Chantée (et solennelle pour encens, communion, naviculaire) : plateau laissé au célébrant ; missel des ablutions par A1 ; encens de l’élévation par le naviculaire (sinon A1),
+  thuriféraire sur le côté des marches ; communion des servants Th-N-A1-A2-Cér ; naviculaire porte-croix sans crucifère.
 
 ## Points ouverts
 Aucun ; 119 résolus.
