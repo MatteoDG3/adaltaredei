@@ -18,6 +18,7 @@
       admises : apostrophe typographique, signes ℣ ℟, espaces). Pour chaque
       révision du tableau (partie 9), le texte « avant » doit se trouver dans
       la source et le texte « après » dans l'élément.
+   6. Le propre : voir collationnerPropre(), en fin de fichier.
    Sans fichier source (dépôt public), il le dit et s'arrête sans erreur.
    Il termine avec le code 1 s'il trouve au moins un écart.
    ========================================================================= */
@@ -33,8 +34,8 @@ var SOURCE = 'sources/ordinaire-messe-source.txt';
 function lire(rel) { return fs.readFileSync(path.join(RACINE, rel), 'utf8').replace(/\r\n/g, '\n'); }
 
 if (!fs.existsSync(path.join(RACINE, SOURCE))) {
-  console.log('Fichier source absent (' + SOURCE + ') : il n’est pas publié avec le site. Collationnement impossible ici.');
-  process.exit(0);
+  console.log('Fichier source absent (' + SOURCE + ') : il n’est pas publié avec le site. Collationnement de l’Ordinaire impossible ici.');
+  process.exit(collationnerPropre() ? 1 : 0);
 }
 
 /* ---- Données ---- */
@@ -173,4 +174,126 @@ console.log('Révisions du tableau contrôlées : ' + nbRevisions + '.');
 revisionsFausses.forEach(function (e) { console.log('RÉVISION À REVOIR : ' + e); });
 var total = ecarts.length + problemes.length + ecartsFr.length + revisionsFausses.length;
 console.log(total ? total + ' écart(s).' : 'Aucun écart : le latin est celui de la source corrigée ; le français est celui de la source, sauf les révisions du tableau.');
+total += collationnerPropre();
 process.exit(total ? 1 : 0);
+
+/* =========================================================================
+   Propre de la messe
+   1. Latin : la base d'import (sources/propre/base.json, produite par
+      outils/importer-propre.js) corrigée par le tableau de SOURCES-MISSEL.md
+      (partie 12) doit donner exactement le latin des données ; chaque
+      correction doit trouver son texte « avant » dans la base.
+   2. Lectures de Fillion non révisées (origine_fr « fillion », sans
+      revise) : une fois ôtée la formule d'ouverture, le texte doit se lire
+      tel quel dans la suite des versets de sources/fillion/fillion.json.
+   Sans ces fichiers (dépôt public), il le dit et ne compte aucun écart.
+   Renvoie le nombre d'écarts.
+   ========================================================================= */
+function collationnerPropre() {
+  var BASE = 'sources/propre/base.json', FILLION = 'sources/fillion/fillion.json';
+  console.log('');
+  console.log('Collationnement du propre');
+  console.log('------------------------------------------');
+  if (!fs.existsSync(path.join(RACINE, BASE))) {
+    console.log('Base d’import absente (' + BASE + ') : elle n’est pas publiée avec le site. Collationnement du propre impossible ici.');
+    return 0;
+  }
+  var base = JSON.parse(lire(BASE));
+  var d = require('./generer-index-missel.js').chargerDonnees();
+  var ecartsPropre = [];
+
+  /* Pièce par son chemin (« lectures.0.lecon ») */
+  function piece(racine, chemin) {
+    return chemin.split('.').reduce(function (o, k) { return o && o[k]; }, racine);
+  }
+
+  /* 1. Tableau de corrections : | `code` | `chemin` | `avant` → `après` ; … | */
+  var partie12 = (lire('SOURCES-MISSEL.md').split(/^## 12\./m)[1] || '').split(/^## /m)[0];
+  var nbCorr = 0;
+  partie12.replace(/^\| `([a-z0-9-]+)` \| `([a-z0-9_.]+)` \| (.+) \|$/gm, function (t, code, chemin, cellule) {
+    var p = piece(base[code], chemin);
+    if (!p || p.la === undefined) { ecartsPropre.push('correction ' + code + ' / ' + chemin + ' : pièce absente de la base'); return t; }
+    var re = /`([^`]+)` → `([^`]+)`/g, m;
+    while ((m = re.exec(cellule))) {
+      nbCorr++;
+      if (p.la.indexOf(m[1]) === -1) ecartsPropre.push('correction ' + code + ' / ' + chemin + ' : « ' + m[1] + ' » introuvable dans la base');
+      p.la = p.la.split(m[1]).join(m[2]);
+    }
+    return t;
+  });
+
+  /* Toutes les pièces d'une messe qui ont un texte, avec leur chemin */
+  function pieces(o, chemin, liste) {
+    if (!o || typeof o !== 'object') return liste;
+    if (!Array.isArray(o) && o.la !== undefined) liste.push({ chemin: chemin, p: o });
+    Object.keys(o).forEach(function (k) {
+      if (k !== 'la' && k !== 'fr' && o[k] && typeof o[k] === 'object') pieces(o[k], chemin ? chemin + '.' + k : k, liste);
+    });
+    return liste;
+  }
+  var nbLatin = 0, lectures = [];
+  (d.MISSEL_PROPRE || []).forEach(function (g) {
+    g.messes.forEach(function (messe) {
+      pieces(messe, '', []).forEach(function (x) {
+        if (x.p.origine_fr === 'fillion' && !x.p.revise) lectures.push({ code: messe.code, chemin: x.chemin, p: x.p });
+        if (x.p.origine_texte !== 'source') return;
+        nbLatin++;
+        var b = piece(base[messe.code], x.chemin);
+        if (!b) ecartsPropre.push('latin ' + messe.code + ' / ' + x.chemin + ' : pièce absente de la base');
+        else if (b.la !== x.p.la) ecartsPropre.push('latin ' + messe.code + ' / ' + x.chemin + ' : diffère de la base corrigée (correction à porter au tableau, partie 12)');
+      });
+    });
+  });
+  console.log('Corrections du tableau (partie 12) : ' + nbCorr + ' ; pièces latines comparées : ' + nbLatin + '.');
+
+  /* 2. Lectures de Fillion non révisées */
+  var LIVRES = {
+    'Genèse': 'Gn', 'Exode': 'Ex', 'Lévitique': 'Lv', 'Nombres': 'Nb', 'Deutéronome': 'Dt', 'Josué': 'Jos', 'Juges': 'Jg', 'Ruth': 'Rt',
+    '1 Rois': 'I S', '2 Rois': 'II S', '3 Rois': 'I R', '4 Rois': 'II R', 'Tobie': 'Tb', 'Judith': 'Jdt', 'Esther': 'Est', 'Job': 'Jb',
+    'Proverbes': 'Pr', 'Ecclésiaste': 'Qo', 'Cantique des cantiques': 'Ct', 'Sagesse': 'Sg', 'Ecclésiastique': 'Si',
+    'Isaïe': 'Is', 'Jérémie': 'Jr', 'Lamentations': 'Lm', 'Baruch': 'Ba', 'Ézéchiel': 'Ez', 'Daniel': 'Dn', 'Osée': 'Os', 'Joël': 'Jl',
+    'Amos': 'Am', 'Jonas': 'Jon', 'Michée': 'Mi', 'Habacuc': 'Ha', 'Sophonie': 'So', 'Aggée': 'Ag', 'Zacharie': 'Za', 'Malachie': 'Ml',
+    '1 Machabées': 'I M', '2 Machabées': 'II M',
+    'Matthieu': 'Mt', 'Marc': 'Mc', 'Luc': 'Lc', 'Jean': 'Jn', 'Actes des Apôtres': 'Act', 'Romains': 'Rom',
+    '1 Corinthiens': 'I Cor', '2 Corinthiens': 'II Cor', 'Galates': 'Gal', 'Éphésiens': 'Eph', 'Philippiens': 'Phil', 'Colossiens': 'Col',
+    '1 Thessaloniciens': 'I Thes', '2 Thessaloniciens': 'II Thes', '1 Timothée': 'I Tim', '2 Timothée': 'II Tim', 'Tite': 'Tite',
+    'Hébreux': 'Hébr', 'Jacques': 'Jac', '1 Pierre': 'I Pier', '2 Pierre': 'II Pierre', '1 Jean': 'I Jn', 'Apocalypse': 'Apoc'
+  };
+  if (!fs.existsSync(path.join(RACINE, FILLION))) {
+    console.log('Fillion absent (' + FILLION + ') : lectures non comparées.');
+  } else {
+    var bible = JSON.parse(lire(FILLION));
+    /* Forme commune : rubriques { } ôtées ; apostrophes, œ, espaces,
+       ponctuation française, casse (les majuscules de révérence de la
+       version numérique sont absentes de l'imprimé), accents sur à et é */
+    function norme(s) {
+      return s.replace(/\(?\{[^}]*\}\)?/g, ' ').replace(/œ/g, 'oe').replace(/[àÀ]/g, 'a').replace(/['ʼ]/g, '’').replace(/\s+/g, ' ').replace(/\s*([:;!?»,.])/g, '$1').replace(/«\s*/g, '«').trim().toLowerCase()
+        .replace(/é/g, 'e');   // capitales sans accent de la version numérique (« Epouse »)
+    }
+    var FORMULE = /^(En ce temps-là|En ces jours-là|Mes frères|Mon bien-aimé|Mes bien-aimés|Voici ce que dit le Seigneur)\s*[,:]\s*(Jésus dit à ses disciples\s*:\s*)?/;
+    var nbFr = 0;
+    lectures.forEach(function (x) {
+      var m = /^(.+?) (\d+), (\d+)-(\d+)$/.exec(x.p.reference || '');
+      var livre = m && bible[LIVRES[m[1]]];
+      if (!livre || !livre[m[2]]) { console.log('LECTURE NON COMPARÉE (référence à étendre dans l’outil) : ' + x.code + ' / ' + x.chemin + ' (' + x.p.reference + ')'); return; }
+      var versets = [];
+      for (var v = +m[3]; v <= +m[4]; v++) if (livre[m[2]][v]) versets.push(livre[m[2]][v]);
+      var texteFillion = norme(versets.join(' '));
+      /* Formule d'ouverture ôtée ; première lettre laissée de côté (majuscule
+         ou minuscule selon la formule) */
+      var t = norme(x.p.fr.replace(FORMULE, '')).slice(1);
+      nbFr++;
+      if (texteFillion.indexOf(t) === -1) {
+        /* Premier mot qui diffère, pour aider à trouver l'écart */
+        var a = t.split(' '), i = 0;
+        while (i < a.length && texteFillion.indexOf(a.slice(0, i + 1).join(' ')) !== -1) i++;
+        ecartsPropre.push('Fillion ' + x.code + ' / ' + x.chemin + ' (' + x.p.reference + ') : non révisée, mais diffère de Fillion à partir de « ' + a.slice(Math.max(0, i - 3), i + 4).join(' ') + ' »');
+      }
+    });
+    console.log('Lectures de Fillion non révisées comparées : ' + nbFr + '.');
+  }
+  ecartsPropre.forEach(function (e) { console.log('ÉCART : ' + e); });
+  console.log(ecartsPropre.length ? ecartsPropre.length + ' écart(s) dans le propre.' : 'Aucun écart : le latin du propre est la base corrigée par le tableau ; les lectures non révisées sont celles de Fillion.');
+  return ecartsPropre.length;
+}
+

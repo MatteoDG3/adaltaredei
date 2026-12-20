@@ -22,7 +22,12 @@
      6. les préfaces : champs, origine ; une préface propre à la France a
         le niveau a_verifier et un point M, ou bien une note et une réponse
         dans les points résolus du Missel (« preface-<id> ») ;
-     7. aucun fichier de sources/ n'est suivi par git.
+     7. aucun fichier de sources/ n'est suivi par git ;
+     8. le propre (voir verifierPropre, en fin de fichier) : fichiers chargés
+        et réunis, codes uniques et donnés par l'Ordo, champs et valeurs,
+        latin et français, renvois existants et sans boucle, conclusions,
+        préfaces, pièces obligatoires, lots livrés complets, index de l'Ordo
+        à jour, aucun texte du Missel sur l'accueil.
    ========================================================================= */
 
 'use strict';
@@ -54,7 +59,9 @@ var FORMES_DE_PARTIE = {
   'ordinaire-prieres-leonines': ['basse']
 };
 
-module.exports = function (erreur, avertir) {
+/* codesOrdo : tous les codes de messe que l'Ordo peut donner
+   (outils/verifier-ordo.js) ; facultatif. */
+module.exports = function (erreur, avertir, codesOrdo) {
   avertir = avertir || function () {};
   var RACINE = path.join(__dirname, '..');
   function lire(rel) { return fs.readFileSync(path.join(RACINE, rel), 'utf8').replace(/\r\n/g, '\n'); }
@@ -233,9 +240,12 @@ module.exports = function (erreur, avertir) {
     if (p.origine_texte === 'claude' && !idsRediges['preface-' + p.id]) erreur(ou + ' : préface rédigée absente de la liste de SOURCES-MISSEL.md (partie 10, « preface-' + p.id + ' »)');
   });
 
+  /* ---- 8. Propre de la messe ---- */
+  var resultatPropre = verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsPrefaces, lire, RACINE);
+
   /* ---- 4. Points M ouverts non employés ---- */
   Object.keys(ouverts).forEach(function (m) {
-    if (!ouverts[m]) avertir('Point ouvert ' + m + ' : aucun élément du Missel n’y renvoie (il peut concerner une phase à venir).');
+    if (!ouverts[m] && !resultatPropre.prefacesEmployees[m]) avertir('Point ouvert ' + m + ' : aucun élément du Missel n’y renvoie (il peut concerner une phase à venir).');
   });
 
   /* ---- 5. Lignes de SOURCES-MISSEL.md sans élément correspondant ---- */
@@ -253,15 +263,205 @@ module.exports = function (erreur, avertir) {
     avertir('Missel : git indisponible, suivi de sources/ non contrôlé.');
   }
 
-  return { parties: PARTIES.length, elements: nbElements, prefaces: PREFACES.length };
+  return { parties: PARTIES.length, elements: nbElements, prefaces: PREFACES.length, messes: resultatPropre.messes, pieces: resultatPropre.pieces };
 };
+
+/* =========================================================================
+   8. Propre de la messe (js/donnees-missel/propre*.js, conclusions.js,
+      js/ordo/index-missel.js)
+   ========================================================================= */
+
+/* Messes du pilote (phase 3) : chacune doit exister. Les lots suivants
+   s'ajoutent ici quand ils sont livrés (sources/codes-et-lots.md). */
+var LOTS_LIVRES = {
+  pilote: ['dimanche-4-avent', 'quatre-temps-avent-samedi', 'noel-nuit', 'noel-aurore', 'noel-jour',
+    'dimanche-octave-noel', 'careme-1-lundi', '01-14-saint-hilaire', 'commun-docteurs']
+};
+
+/* Pièces d'une messe, dans l'ordre du missel (même liste que js/missel.js) */
+var PIECES_PROPRE = ['introit', 'collecte', 'lectures', 'epitre', 'graduel', 'alleluia', 'trait', 'sequence',
+  'evangile', 'offertoire', 'secrete', 'communicantes', 'hanc_igitur', 'communion', 'postcommunion', 'oraison_sur_peuple'];
+var PIECES_OBLIGATOIRES = ['introit', 'collecte', 'epitre', 'evangile', 'offertoire', 'secrete', 'communion', 'postcommunion'];
+var ORAISONS = ['collecte', 'secrete', 'postcommunion', 'oraison_sur_peuple', 'oraison'];
+var LECTURES = ['epitre', 'evangile', 'lecon'];
+var CHAMPS_MESSE = ['code', 'titre_la', 'titre_fr', 'station', 'preface', 'rubrique', 'temps_pascal'].concat(PIECES_PROPRE);
+var CHAMPS_PIECE = ['rubrique', 'reference', 'titre_la', 'titre_fr', 'la', 'fr', 'conclusion', 'origine_texte',
+  'origine_fr', 'revise', 'niveau', 'ref', 'note', 'autres'];
+var CHAMPS_LECTURE = ['lecon', 'graduel', 'hymne', 'oraison'];
+var ORIGINES_FR = ['fillion', 'claude', 'utilisateur'];
+/* Préfaces nommées sans texte tant que leur point M est ouvert */
+var PREFACES_SANS_TEXTE = { dedicace: 'M12', saints: 'M13', chrismale: 'M14' };
+var FORME_CODE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+function verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsPrefaces, lire, RACINE) {
+  var index = require('./generer-index-missel.js');
+  var d;
+  try { d = index.chargerDonnees(); }
+  catch (e) { erreur('Missel, propre : chargement des données : ' + e.message); return { messes: 0 }; }
+  var html = lire('missel.html');
+
+  /* Fichiers : chaque propre-*.js est chargé par missel.html et réuni dans propre.js */
+  var fichiers = fs.readdirSync(path.join(RACINE, 'js/donnees-missel')).filter(function (f) { return /^propre-.+\.js$/.test(f); });
+  var texteListe = lire('js/donnees-missel/propre.js');
+  fichiers.forEach(function (f) {
+    if (html.indexOf('<script src="js/donnees-missel/' + f + '"></script>') === -1) erreur('Missel, propre : ' + f + ' n’est pas chargé par missel.html');
+    var nom = (/^var (MISSEL_PROPRE_[A-Z_]+) = \[/m.exec(lire('js/donnees-missel/' + f)) || [])[1];
+    if (!nom) erreur('Missel, propre : ' + f + ' doit définir une variable MISSEL_PROPRE_… (liste)');
+    else if (texteListe.indexOf(nom) === -1) erreur('Missel, propre : ' + nom + ' (' + f + ') manque dans propre.js');
+  });
+  ['conclusions.js', 'propre.js'].forEach(function (f) {
+    if (html.indexOf('<script src="js/donnees-missel/' + f + '"></script>') === -1) erreur('Missel, propre : ' + f + ' n’est pas chargé par missel.html');
+  });
+
+  var PROPRE = d.MISSEL_PROPRE, CONCLUSIONS = d.MISSEL_CONCLUSIONS || {};
+  if (!Array.isArray(PROPRE)) { erreur('Missel, propre : MISSEL_PROPRE doit être une liste'); return { messes: 0 }; }
+  Object.keys(CONCLUSIONS).forEach(function (c) {
+    if (!CONCLUSIONS[c].la || !CONCLUSIONS[c].fr) erreur('Missel, conclusion ' + c + ' : latin ou français manquant');
+  });
+
+  /* Codes uniques */
+  var messes = {}, groupeDe = {};
+  PROPRE.forEach(function (g) {
+    if (['temps', 'saints', 'communs'].indexOf(g.groupe) === -1) erreur('Missel, propre : groupe inconnu « ' + g.groupe + ' »');
+    if (!g.titre || !g.titre_la || !Array.isArray(g.messes)) erreur('Missel, propre, groupe ' + g.groupe + ' : titre ou liste des messes manquant');
+    (g.messes || []).forEach(function (m) {
+      if (!FORME_CODE.test(m.code || '')) erreur('Missel, propre : code invalide « ' + m.code + ' »');
+      if (messes[m.code]) erreur('Missel, propre : code en double « ' + m.code + ' »');
+      messes[m.code] = m;
+      groupeDe[m.code] = g.groupe;
+    });
+  });
+
+  /* Pièce en suivant les renvois ; null si le renvoi est cassé ou boucle */
+  function resoudre(m, cle, ou) {
+    var p = m[cle], vus = {}, chemin = m.code;
+    while (p && p.renvoi !== undefined) {
+      if (Object.keys(p).length !== 1) erreur(ou + ' : un renvoi ne contient que « renvoi »');
+      if (!messes[p.renvoi]) { erreur(ou + ' : renvoi vers une messe absente « ' + p.renvoi + ' »'); return null; }
+      if (vus[p.renvoi] || p.renvoi === m.code) { erreur(ou + ' : renvoi en boucle (' + chemin + ' → ' + p.renvoi + ')'); return null; }
+      vus[p.renvoi] = true;
+      chemin += ' → ' + p.renvoi;
+      var cibleRenvoi = p.renvoi;
+      p = messes[cibleRenvoi][cle];
+      if (!p) { erreur(ou + ' : la messe « ' + cibleRenvoi + ' » visée par le renvoi n’a pas cette pièce'); return null; }
+    }
+    return p;
+  }
+
+  function verifierTexte(p, cle, ou) {
+    if (!p || typeof p !== 'object') { erreur(ou + ' : pièce invalide'); return; }
+    if (p.renvoi !== undefined) { erreur(ou + ' : renvoi interdit à cet endroit'); return; }
+    Object.keys(p).forEach(function (k) { if (CHAMPS_PIECE.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
+    if (!p.la || !String(p.la).trim()) erreur(ou + ' : latin vide');
+    if (!p.fr || !String(p.fr).trim()) erreur(ou + ' : français vide');
+    if (p.la && p.fr) {
+      if (p.la.split('\n').length !== p.fr.split('\n').length) erreur(ou + ' : le latin et le français n’ont pas le même nombre de lignes');
+      if ((p.la.match(/\{/g) || []).length !== (p.la.match(/\}/g) || []).length) erreur(ou + ' : accolades déséquilibrées dans le latin');
+      if ((p.la.match(/\{/g) || []).length !== (p.fr.match(/\{/g) || []).length) erreur(ou + ' : pas autant de rubriques { } en latin et en français');
+      if (/[✠✛]/.test(p.la + p.fr)) erreur(ou + ' : croix à écrire « + »');
+      if (/\s$|^\s/.test(p.la) || /\s$|^\s/.test(p.fr)) erreur(ou + ' : espace au début ou à la fin du texte');
+    }
+    if (ORIGINES_TEXTE.indexOf(p.origine_texte) === -1) erreur(ou + ' : origine_texte invalide « ' + p.origine_texte + ' »');
+    if (ORIGINES_FR.indexOf(p.origine_fr) === -1) erreur(ou + ' : origine_fr invalide « ' + p.origine_fr + ' »');
+    if (p.origine_fr === 'fillion' && LECTURES.indexOf(cle) === -1) erreur(ou + ' : seules les lectures viennent de Fillion');
+    if (p.revise !== undefined && p.revise !== true) erreur(ou + ' : revise doit valoir true');
+    if (p.revise && p.origine_fr !== 'fillion') erreur(ou + ' : revise ne s’emploie que pour une lecture de Fillion ajustée');
+    if (NIVEAUX.indexOf(p.niveau) === -1) erreur(ou + ' : niveau invalide « ' + p.niveau + ' »');
+    if (p.niveau === 'a_verifier') employerPoint(p.ref, ou);
+    else if (p.ref !== undefined) erreur(ou + ' : ref sans niveau a_verifier');
+    if (ORAISONS.indexOf(cle) !== -1) {
+      if (!CONCLUSIONS[p.conclusion]) erreur(ou + ' : conclusion inconnue « ' + p.conclusion + ' » (conclusions.js)');
+      if (p.fr && !/\.$/.test(p.fr)) erreur(ou + ' : le français d’une oraison finit par un point (la conclusion suit)');
+      if (p.la && !/[:.]$/.test(p.la)) erreur(ou + ' : le latin d’une oraison finit par « : » ou « . »');
+    } else if (p.conclusion !== undefined) erreur(ou + ' : conclusion permise seulement pour une oraison');
+    if (LECTURES.indexOf(cle) !== -1 && (!p.titre_la || !p.titre_fr || !p.reference)) erreur(ou + ' : une lecture a un titre latin, un titre français et une référence');
+    if (p.reference !== undefined) {
+      if (!String(p.reference).trim()) erreur(ou + ' : référence vide');
+      /* Nom complet du livre : « 1 Pierre 5, 6-11 », jamais « 1 P. 5 » */
+      if (/(^|[\s;])(?:[1-4] )?[A-ZÉ][a-zéèô]{0,4}\.\s*\d/.test(p.reference)) erreur(ou + ' : référence abrégée « ' + p.reference + ' » : écrire le nom complet du livre');
+    }
+    (p.autres || []).forEach(function (a, i) { verifierTexte(a, cle, ou + ', autre texte ' + (i + 1)); });
+  }
+
+  var nbPieces = 0, prefacesEmployees = {};
+  Object.keys(messes).forEach(function (code) {
+    var m = messes[code], ou = 'Missel, propre ' + code;
+    Object.keys(m).forEach(function (k) { if (CHAMPS_MESSE.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
+    if (!m.titre_la || !m.titre_fr) erreur(ou + ' : titre latin ou français manquant');
+    /* Préface : en ligne, ou nommée sans texte tant que son point M est ouvert */
+    if (groupeDe[code] === 'communs') {
+      if (m.preface !== undefined) erreur(ou + ' : un commun ne fixe pas de préface (elle dépend de la fête)');
+    } else if (!m.preface) erreur(ou + ' : préface manquante');
+    else if (!idsPrefaces[m.preface]) {
+      var point = PREFACES_SANS_TEXTE[m.preface];
+      if (!point) erreur(ou + ' : préface inconnue « ' + m.preface + ' »');
+      else if (!(point in ouverts)) erreur(ou + ' : préface « ' + m.preface + ' » sans texte, alors que ' + point + ' n’est plus ouvert');
+      else prefacesEmployees[point] = true;
+    }
+    /* Code donné par l'Ordo (les communs n'en ont pas besoin) */
+    if (codesOrdo && groupeDe[code] !== 'communs' && codesOrdo.indexOf(code) === -1) erreur(ou + ' : code que l’Ordo ne donne jamais');
+
+    PIECES_OBLIGATOIRES.forEach(function (cle) { if (!m[cle]) erreur(ou + ' : pièce obligatoire manquante « ' + cle + ' »'); });
+    PIECES_PROPRE.forEach(function (cle) {
+      if (m[cle] === undefined) return;
+      nbPieces++;
+      var op = ou + ', ' + cle;
+      if (cle === 'lectures') {
+        if (!Array.isArray(m.lectures) || !m.lectures.length) { erreur(op + ' : liste attendue'); return; }
+        m.lectures.forEach(function (l, i) {
+          var ol = op + ' ' + (i + 1);
+          Object.keys(l).forEach(function (k) { if (CHAMPS_LECTURE.indexOf(k) === -1) erreur(ol + ' : champ inconnu « ' + k + ' »'); });
+          if (!l.lecon) erreur(ol + ' : leçon manquante');
+          CHAMPS_LECTURE.forEach(function (k) { if (l[k]) verifierTexte(l[k], k === 'lecon' ? 'lecon' : k, ol + ', ' + k); });
+        });
+        return;
+      }
+      if (m[cle].renvoi !== undefined) resoudre(m, cle, op);   // le texte visé est contrôlé avec sa propre messe
+      else verifierTexte(m[cle], cle, op);
+    });
+    if (m.temps_pascal !== undefined) {
+      Object.keys(m.temps_pascal).forEach(function (cle) {
+        if (PIECES_PROPRE.indexOf(cle) === -1 || cle === 'lectures') erreur(ou + ', temps_pascal : pièce inconnue « ' + cle + ' »');
+        else verifierTexte(m.temps_pascal[cle], cle, ou + ', temps_pascal, ' + cle);
+      });
+    }
+  });
+
+  /* Lots livrés : toutes leurs messes existent */
+  Object.keys(LOTS_LIVRES).forEach(function (lot) {
+    LOTS_LIVRES[lot].forEach(function (code) {
+      if (!messes[code]) erreur('Missel, propre : messe du lot « ' + lot + ' » absente : ' + code);
+    });
+  });
+  /* Codes de l'Ordo pas encore en ligne : simple avertissement */
+  if (codesOrdo) {
+    var manquants = codesOrdo.filter(function (c) { return !messes[c]; });
+    if (manquants.length) avertir('Missel, propre : ' + manquants.length + ' des ' + codesOrdo.length + ' codes de messe de l’Ordo ne sont pas encore en ligne (l’Ordo n’affiche pas de lien pour eux).');
+  }
+
+  /* Index de l'Ordo à jour */
+  var attendu = index.construire();
+  var actuel = fs.existsSync(path.join(RACINE, index.SORTIE)) ? lire(index.SORTIE) : '';
+  if (actuel !== attendu.replace(/\r\n/g, '\n')) erreur('Missel, propre : ' + index.SORTIE + ' périmé : lancer node outils/generer-index-missel.js');
+  var accueil = lire('index.html');
+  var posIndex = accueil.indexOf('<script src="js/ordo/index-missel.js"></script>');
+  if (posIndex === -1 || posIndex > accueil.indexOf('<script src="js/ordo/ordo.js"></script>')) erreur('Missel, propre : index.html doit charger js/ordo/index-missel.js avant js/ordo/ordo.js');
+  /* Aucun texte du Missel dans l'accueil : seuls les titres de l'index */
+  ['ordinaire.js', 'prefaces.js', 'conclusions.js', 'propre'].forEach(function (f) {
+    if (accueil.indexOf('js/donnees-missel/' + f) !== -1) erreur('Missel, propre : index.html ne charge aucun texte du Missel (' + f + ')');
+  });
+
+  return { messes: Object.keys(messes).length, pieces: nbPieces, prefacesEmployees: prefacesEmployees };
+}
+
 
 /* Lancement seul : node outils/verifier-missel.js */
 if (require.main === module) {
   var erreurs = [];
-  var r = module.exports(function (m) { erreurs.push(m); }, function (m) { console.log('Avertissement : ' + m); });
+  var codes = require('./verifier-ordo.js')(function () {}).codes;
+  var r = module.exports(function (m) { erreurs.push(m); }, function (m) { console.log('Avertissement : ' + m); }, codes);
   erreurs.forEach(function (e) { console.log('ERREUR : ' + e); });
-  console.log('Missel : ' + r.parties + ' parties, ' + r.elements + ' éléments, ' + r.prefaces + ' préfaces.');
+  console.log('Missel : ' + r.parties + ' parties, ' + r.elements + ' éléments, ' + r.prefaces + ' préfaces ; propre : ' + r.messes + ' messes, ' + r.pieces + ' pièces.');
   console.log(erreurs.length ? erreurs.length + ' erreur(s).' : 'Aucune erreur.');
   process.exit(erreurs.length ? 1 : 0);
 }

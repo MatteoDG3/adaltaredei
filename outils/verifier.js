@@ -513,7 +513,7 @@ fichiersSite().forEach(function (rel) {
 var resultatOrdo = require('./verifier-ordo.js')(erreur);
 
 /* 7 bis. Missel (js/donnees-missel/) : contrôles détaillés dans outils/verifier-missel.js */
-var resultatMissel = require('./verifier-missel.js')(erreur, avertir);
+var resultatMissel = require('./verifier-missel.js')(erreur, avertir, resultatOrdo.codes);
 
 /* 8. Application web : contrôles détaillés dans outils/verifier-application.js
    (asynchrone : la simulation du service worker calcule des empreintes) */
@@ -536,7 +536,7 @@ function terminer() {
     console.log('Ordo : ' + resultatOrdo.jours + ' jours calculés (1990–2100) ; ' + resultatOrdo.references + ' jours de référence.');
   }
   if (typeof resultatMissel !== 'undefined') {
-    console.log('Missel : ' + resultatMissel.parties + ' parties, ' + resultatMissel.elements + ' éléments, ' + resultatMissel.prefaces + ' préfaces.');
+    console.log('Missel : ' + resultatMissel.parties + ' parties, ' + resultatMissel.elements + ' éléments, ' + resultatMissel.prefaces + ' préfaces ; propre : ' + resultatMissel.messes + ' messes, ' + resultatMissel.pieces + ' pièces.');
   }
   if (typeof resultatApplication !== 'undefined') {
     console.log('Application : ' + resultatApplication.fichiers + ' fichiers en cache (' + (resultatApplication.poids / 1048576).toFixed(2) + ' Mo) ; simulation du service worker : ' + resultatApplication.simulation + '.');

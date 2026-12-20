@@ -60,6 +60,8 @@
   grid-template-columns: max-content minmax(0, 1fr);
   column-gap: var(--espace-3);
   row-gap: 0.3rem;
+  /* intitulé et valeur sur la même ligne de base, même quand la valeur est un lien haut de 44 px */
+  align-items: baseline;
 }
 .ordo-messe div { display: contents; }
 .ordo-messe dt {
@@ -77,6 +79,15 @@
   border: 0;
   font-variant-caps: normal;
   letter-spacing: 0;
+}
+
+/* Liens vers le Missel (messe du jour, préface) : soulignés, comme tout
+   lien du texte ; zone tactile d'au moins 44 px de haut */
+.ordo-messe dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-tactile);
+  line-height: 1.25;
 }
 
 /* Remarque du jour (Vendredi saint, Noël…) et point à vérifier */

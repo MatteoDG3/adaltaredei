@@ -41,13 +41,18 @@
   /* ---------------------------------------------------------------------
      Réglages mémorisés
      --------------------------------------------------------------------- */
-  var reglages = { forme: 'basse', affichage: 'bilingue' };
+  var reglages = { forme: 'basse', affichage: 'bilingue', messe: '', jourMesse: '' };
+  var vueCourante = 'ordinaire';
+  var sommaireOrdinaire = '';
 
   function lireReglages() {
     try {
       var r = JSON.parse(window.localStorage.getItem(CLE_REGLAGES) || '{}');
       if (FORMES.indexOf(r.forme) !== -1) reglages.forme = r.forme;
       if (AFFICHAGES.indexOf(r.affichage) !== -1) reglages.affichage = r.affichage;
+      /* Dernière messe du propre consultée, et le jour de la consultation */
+      if (typeof r.messe === 'string') reglages.messe = r.messe;
+      if (typeof r.jourMesse === 'string') reglages.jourMesse = r.jourMesse;
     } catch (err) { /* stockage refusé ou illisible : réglages par défaut */ }
   }
   function ecrireReglages() {
@@ -136,8 +141,12 @@
     return h + '</p>' + marqueNiveau(el) + '</div>';
   }
 
+  /* Emplacement du propre dans l'Ordinaire (« Introït du jour ») : un lien
+     vers la pièce de la messe choisie par cibleOrdinaire() ; l'adresse et la
+     mention qui suit le lien sont posées par majLiensPropre(). */
   function rendrePropre(el) {
-    return '<div class="element propre"><p><a class="rubrique lien-propre" href="#propre">' +
+    var cle = PIECE_DE_L_ORDINAIRE[el.fr] || '';
+    return '<div class="element propre"><p><a class="rubrique lien-propre" href="#propre" data-piece="' + cle + '">' +
       echapper(el.fr) + '</a> <span class="discret">— vue « Propre »</span></p></div>';
   }
 
@@ -231,7 +240,320 @@
     if (listeOuverte) sommaire += '</ol></li>';
 
     $('contenu-ordinaire').innerHTML = html;
-    $('sommaire').innerHTML = '<ol>' + sommaire + '</ol>';
+    sommaireOrdinaire = '<ol>' + sommaire + '</ol>';
+    if (vueCourante === 'ordinaire') $('sommaire').innerHTML = sommaireOrdinaire;
+    majLiensPropre();
+  }
+
+  /* ---------------------------------------------------------------------
+     Propre de la messe (MISSEL_PROPRE, js/donnees-missel/propre.js)
+     Adresses : #propre (messe du jour, puis liste des messes en ligne) ;
+     #propre-<code> (une messe) ; #propre-<code>-<pièce> (une pièce).
+     Les codes sont ceux de l'Ordo, écrits dans les données.
+     --------------------------------------------------------------------- */
+  var PROPRE = (typeof MISSEL_PROPRE !== 'undefined') ? MISSEL_PROPRE : [];
+  var CONCLUSIONS = (typeof MISSEL_CONCLUSIONS !== 'undefined') ? MISSEL_CONCLUSIONS : {};
+
+  /* Code → { messe, groupe } */
+  var MESSES = {};
+  PROPRE.forEach(function (g) {
+    g.messes.forEach(function (m) { MESSES[m.code] = { messe: m, groupe: g }; });
+  });
+
+  /* Pièces d'une messe, dans l'ordre du missel */
+  var PIECES = [
+    { cle: 'introit', fr: 'Introït', la: 'Introítus' },
+    { cle: 'collecte', fr: 'Collecte', la: 'Orátio' },
+    { cle: 'lectures', fr: 'Leçons', la: 'Lectiónes' },
+    { cle: 'epitre', fr: 'Épître', la: 'Epístola' },
+    { cle: 'graduel', fr: 'Graduel', la: 'Graduále' },
+    { cle: 'alleluia', fr: 'Alléluia', la: 'Allelúia' },
+    { cle: 'trait', fr: 'Trait', la: 'Tractus' },
+    { cle: 'sequence', fr: 'Séquence', la: 'Sequéntia' },
+    { cle: 'evangile', fr: 'Évangile', la: 'Evangélium' },
+    { cle: 'offertoire', fr: 'Offertoire', la: 'Offertórium' },
+    { cle: 'secrete', fr: 'Secrète', la: 'Secréta' },
+    { cle: 'preface', fr: 'Préface', la: 'Præfátio' },
+    { cle: 'communicantes', fr: 'Communicantes', la: 'Infra actiónem' },
+    { cle: 'hanc_igitur', fr: 'Hanc igitur', la: 'Infra actiónem' },
+    { cle: 'communion', fr: 'Communion', la: 'Commúnio' },
+    { cle: 'postcommunion', fr: 'Postcommunion', la: 'Postcommúnio' },
+    { cle: 'oraison_sur_peuple', fr: 'Oraison sur le peuple', la: 'Orátio super pópulum' }
+  ];
+  var ORDINAUX = ['Première', 'Deuxième', 'Troisième', 'Quatrième', 'Cinquième'];
+  /* Pièces des leçons des Quatre-Temps */
+  var PIECES_LECTURE = [
+    { cle: 'lecon', fr: 'Leçon' },
+    { cle: 'graduel', fr: 'Graduel' },
+    { cle: 'hymne', fr: 'Hymne' },
+    { cle: 'oraison', fr: 'Oraison' }
+  ];
+  /* Pièces du temps pascal remplaçant les chants entre l'épître et
+     l'évangile : affichées après le trait ; les autres, après leur pièce. */
+  var CHANTS = ['graduel', 'alleluia', 'trait'];
+  /* Emplacement de l'Ordinaire → pièce du propre */
+  var PIECE_DE_L_ORDINAIRE = {
+    'Introït du jour': 'introit', 'Collecte du jour': 'collecte', 'Épître du jour': 'epitre',
+    'Graduel du jour': 'graduel', 'Alléluia du jour': 'alleluia', 'Trait du jour': 'trait',
+    'Évangile du jour': 'evangile', 'Offertoire du jour': 'offertoire', 'Secrète du jour': 'secrete',
+    'Communion du jour': 'communion', 'Postcommunion du jour': 'postcommunion'
+  };
+  /* Pièce du propre → partie de l'Ordinaire où elle se dit */
+  var PARTIE_DE_L_ORDINAIRE = {
+    communicantes: 'ordinaire-communicantes', hanc_igitur: 'ordinaire-hanc-igitur'
+  };
+
+  function idPiece(code, cle) { return 'propre-' + code + '-' + cle.replace(/_/g, '-'); }
+
+  /* Pièce d'une messe, en suivant les renvois (« comme à telle messe »).
+     Renvoie { piece, source } ou null (renvoi vers une messe absente, boucle). */
+  function resoudre(messe, cle) {
+    var p = messe[cle], source = messe, vus = {};
+    while (p && p.renvoi) {
+      if (vus[p.renvoi] || !MESSES[p.renvoi]) return null;
+      vus[p.renvoi] = true;
+      source = MESSES[p.renvoi].messe;
+      p = source[cle];
+    }
+    return p ? { piece: p, source: source } : null;
+  }
+
+  /* Texte du propre : { } = rubrique ; « Ps. », ℣ et ℟ en tête de ligne en
+     rouge ; croix « + » en rouge. */
+  function formaterPropre(s) {
+    var h = typographie(echapper(s));
+    h = h.replace(/\{([^}]*)\}/g, '<span class="rubrique">$1</span>');
+    h = h.replace(/^Ps\. /, '<span class="signe-psaume" aria-label="Psaume">Ps.</span> ');
+    h = h.replace(/^℣\. /, '<span class="signe-versicule" aria-label="Verset">℣.</span> ');
+    h = h.replace(/^℟\. /, '<span class="signe-repons" aria-label="Répons">℟.</span> ');
+    return h.replace(/\+/g, '<span class="signe-croix" aria-hidden="true">+</span>');
+  }
+
+  /* Latin et français en regard, ligne à ligne (« \n » sépare les lignes) ;
+     la conclusion d'une oraison suit sa dernière ligne. */
+  function rendreLignes(p) {
+    var la = p.la.split('\n'), fr = p.fr.split('\n');
+    var c = p.conclusion && CONCLUSIONS[p.conclusion];
+    if (c) {
+      la[la.length - 1] += ' ' + c.la;
+      fr[fr.length - 1] += ' ' + c.fr;
+    }
+    var h = '';
+    for (var i = 0; i < Math.max(la.length, fr.length); i++) {
+      h += '<div class="bilingue">' +
+        '<p lang="la">' + formaterPropre(la[i] || '') + '</p>' +
+        '<p lang="fr">' + formaterPropre(fr[i] || '') + '</p></div>';
+    }
+    return h;
+  }
+
+  /* Contenu d'une pièce : rubrique, référence, titre de la lecture, texte,
+     marque de niveau, puis les autres textes permis (« autres »), sauf pour
+     une pièce reprise d'une autre messe : ils valent pour celle-ci seulement. */
+  function rendreContenuPiece(p, sansAutres) {
+    var h = '';
+    if (p.rubrique) h += '<p class="rubrique rubrique-propre">' + formaterRubrique(p.rubrique) + '</p>';
+    if (p.reference) h += '<p class="reference-propre">' + echapper(p.reference) + '</p>';
+    if (p.titre_la || p.titre_fr) {
+      h += '<div class="bilingue titre-lecture"><p lang="la">' + formaterPropre(p.titre_la || '') + '</p>' +
+        '<p lang="fr">' + formaterPropre(p.titre_fr || '') + '</p></div>';
+    }
+    h += rendreLignes(p) + marqueNiveau(p);
+    (sansAutres ? [] : p.autres || []).forEach(function (a) {
+      h += '<div class="autre-texte">' + rendreContenuPiece(a) + '</div>';
+    });
+    return h;
+  }
+
+  function titrePiece(fr, la, niveau) {
+    return '<h' + niveau + ' class="titre-partie-messe">' + echapper(fr) +
+      (la ? '<span class="reference" lang="la">' + echapper(la) + '</span>' : '') + '</h' + niveau + '>';
+  }
+
+  /* Lien vers une autre messe (texte simple si la messe est absente) */
+  function lienMesse(code) {
+    var m = MESSES[code];
+    return m ? '<a href="#propre-' + code + '">' + echapper(m.messe.titre_fr) + '</a>' : '';
+  }
+
+  function rendrePiece(messe, def) {
+    var r = resoudre(messe, def.cle);
+    if (!r) return '';
+    var h = '<section class="piece-propre" id="' + idPiece(messe.code, def.cle) + '">' + titrePiece(def.fr, def.la, 3);
+    if (def.cle === 'lectures') {
+      r.piece.forEach(function (lecture, i) {
+        h += '<div class="lecture-propre">';
+        PIECES_LECTURE.forEach(function (d) {
+          if (!lecture[d.cle]) return;
+          var nom = d.cle === 'lecon' ? (ORDINAUX[i] || (i + 1) + 'e') + ' leçon' : d.fr;
+          h += '<div class="sous-piece">' + titrePiece(nom, '', 4) + rendreContenuPiece(lecture[d.cle]) + '</div>';
+        });
+        h += '</div>';
+      });
+    } else {
+      h += rendreContenuPiece(r.piece, r.source !== messe);
+    }
+    if (r.source !== messe) h += '<p class="renvoi-propre discret">Texte de la messe : ' + lienMesse(r.source.code) + '</p>';
+    if (PARTIE_DE_L_ORDINAIRE[def.cle]) {
+      h += '<p class="renvoi-propre discret"><a href="#' + PARTIE_DE_L_ORDINAIRE[def.cle] + '">Suite à l’Ordinaire</a></p>';
+    }
+    return h + '</section>';
+  }
+
+  /* Pièces du temps pascal (champ temps_pascal) */
+  function rendreTempsPascal(messe, cles) {
+    var tp = messe.temps_pascal;
+    if (!tp) return '';
+    var h = '';
+    PIECES.forEach(function (def) {
+      if (cles.indexOf(def.cle) === -1 || !tp[def.cle]) return;
+      h += '<section class="piece-propre" id="' + idPiece(messe.code, 'temps-pascal-' + def.cle) + '">' +
+        titrePiece(def.fr + ' du temps pascal', '', 3) + rendreContenuPiece(tp[def.cle]) + '</section>';
+    });
+    return h;
+  }
+
+  /* Préface : nom et lien vers son texte, à l'Ordinaire. Une préface absente
+     de MISSEL_PREFACES est seulement nommée. */
+  function rendrePrefacePropre(messe) {
+    if (!messe.preface) return '';
+    var prefaces = (typeof MISSEL_PREFACES !== 'undefined') ? MISSEL_PREFACES : [];
+    var connue = prefaces.filter(function (p) { return p.id === messe.preface; })[0];
+    var nom = connue ? connue.fr
+      : (typeof Ordo !== 'undefined' && Ordo.PREFACES[messe.preface] ? 'Préface ' + Ordo.PREFACES[messe.preface] : '');
+    if (!nom) return '';
+    var h = '<section class="piece-propre" id="' + idPiece(messe.code, 'preface') + '">' + titrePiece('Préface', 'Præfátio', 3) + '<p>';
+    h += connue ? '<a href="#ordinaire-preface-' + connue.id + '">' + echapper(nom) + '</a>'
+      : echapper(nom) + ' <span class="discret">(texte pas encore en ligne)</span>';
+    if (connue && connue.origine === 'propre_france') h += ' <span class="discret">— propre à la France</span>';
+    return h + '</p></section>';
+  }
+
+  function rendreMesse(messe) {
+    var h = '<h2 id="titre-propre" class="titre-vue">' + echapper(messe.titre_fr) +
+      '<small lang="la">' + echapper(messe.titre_la) + '</small></h2>';
+    if (messe.station) h += '<p class="station-propre">Station ' + echapper(messe.station) + '</p>';
+    h += AVIS_PROPRE;
+    if (messe.rubrique) h += '<div class="element rubrique-missel"><p class="rubrique">' + formaterRubrique(messe.rubrique) + '</p></div>';
+    PIECES.forEach(function (def) {
+      if (def.cle === 'preface') { h += rendrePrefacePropre(messe); return; }
+      h += rendrePiece(messe, def);
+      if (def.cle === 'trait') h += rendreTempsPascal(messe, CHANTS);
+      else if (CHANTS.indexOf(def.cle) === -1) h += rendreTempsPascal(messe, [def.cle]);
+    });
+    h += '<p class="liens-propre"><a href="#ordinaire">Ordinaire de la messe</a> · <a href="#propre-liste">Liste des messes</a></p>';
+    return h;
+  }
+
+  var AVIS_PROPRE = '<p class="avis-traduction discret">Texte latin du Missel romain de 1962. Épîtres et évangiles : traduction de l’abbé Fillion, ajustée au texte du Missel ; oraisons et chants : traduction rédigée pour le site. Rubriques en rouge, rédigées pour le site.</p>';
+
+  /* Messes du jour d'après l'Ordo (js/ordo/ordo.js), si la page le charge */
+  function ordoDuJour() {
+    if (typeof Ordo === 'undefined') return null;
+    var d = new Date();
+    return Ordo.jour(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+
+  function rendreListe(avis) {
+    var h = '<h2 id="titre-propre" class="titre-vue">Propre de la messe<small lang="la">Próprium Missæ</small></h2>';
+    if (avis) h += '<p class="avis-propre">' + avis + '</p>';
+    var r = ordoDuJour();
+    if (r) {
+      h += '<section class="messe-du-jour" aria-labelledby="titre-messe-du-jour">' +
+        '<h3 id="titre-messe-du-jour" class="titre-partie-messe">Messe du jour</h3>' +
+        '<p>' + echapper(r.dateTexte) + ' : ' + echapper(r.nom) + '.</p>';
+      if (!r.messe) {
+        h += '<p>Pas de messe ce jour.</p>';
+      } else {
+        var enLigne = r.messes.filter(function (c) { return MESSES[c]; });
+        if (enLigne.length) {
+          h += '<ul class="liste-messes">' + enLigne.map(function (c) { return '<li>' + lienMesse(c) + '</li>'; }).join('') + '</ul>';
+        }
+        if (enLigne.length < r.messes.length) {
+          h += '<p class="discret">' + (enLigne.length ? 'Les autres messes de ce jour ne sont' : 'La messe de ce jour n’est') + ' pas encore en ligne.</p>';
+        }
+      }
+      h += '</section>';
+    }
+    h += '<h3 class="titre-partie-messe" id="propre-liste">Messes en ligne</h3>';
+    PROPRE.forEach(function (g) {
+      if (!g.messes.length) return;
+      h += '<section class="groupe-propre" id="propre-groupe-' + g.groupe + '" aria-labelledby="titre-groupe-' + g.groupe + '">' +
+        '<h4 class="titre-groupe" id="titre-groupe-' + g.groupe + '">' + echapper(g.titre) +
+        ' <span class="reference" lang="la">' + echapper(g.titre_la) + '</span></h4><ul class="liste-messes">' +
+        g.messes.map(function (m) { return '<li>' + lienMesse(m.code) + '</li>'; }).join('') + '</ul></section>';
+    });
+    return h;
+  }
+
+  /* Ancre de la vue Propre → { messe, cle } (cle : pièce visée, ou '') */
+  function lireAncrePropre(ancre) {
+    var code = ancre.replace(/^propre-?/, '');
+    if (MESSES[code]) return { messe: MESSES[code].messe, cle: '' };
+    for (var c in MESSES) {
+      if (code.indexOf(c + '-') === 0) return { messe: MESSES[c].messe, cle: code.slice(c.length + 1) };
+    }
+    return null;
+  }
+
+  /* Sommaire de la vue Propre : pièces de la messe, ou groupes de la liste */
+  function sommairePropre(messe) {
+    if (!messe) {
+      return '<ol><li><a href="#propre">Messe du jour</a></li>' + PROPRE.filter(function (g) { return g.messes.length; }).map(function (g) {
+        return '<li><a href="#propre-groupe-' + g.groupe + '">' + echapper(g.titre) + '</a></li>';
+      }).join('') + '</ol>';
+    }
+    var h = '<ol><li><span class="section-sommaire">' + echapper(messe.titre_fr) + '</span><ol>';
+    PIECES.forEach(function (def) {
+      if (document.getElementById(idPiece(messe.code, def.cle))) {
+        h += '<li><a href="#' + idPiece(messe.code, def.cle) + '">' + echapper(def.fr) + '</a></li>';
+      }
+    });
+    return h + '</ol></li><li><a href="#propre-liste">Liste des messes</a></li></ol>';
+  }
+
+  var messeAffichee = null;   // code de la messe affichée, pour ne pas la reconstruire
+
+  function afficherPropre(ancre) {
+    var cible = (ancre === 'propre' || ancre === 'propre-liste' || /^propre-groupe-/.test(ancre)) ? null : lireAncrePropre(ancre);
+    var inconnue = !cible && ancre !== 'propre' && ancre !== 'propre-liste' && !/^propre-groupe-/.test(ancre);
+    var code = cible ? cible.messe.code : (inconnue ? '?inconnue' : '');
+    if (code !== messeAffichee) {
+      $('contenu-propre').innerHTML = cible ? rendreMesse(cible.messe)
+        : rendreListe(inconnue ? 'La messe demandée n’est pas en ligne. Voici la messe du jour et les messes en ligne.' : '');
+      messeAffichee = code;
+    }
+    $('sommaire').innerHTML = sommairePropre(cible ? cible.messe : null);
+    if (cible) {
+      reglages.messe = cible.messe.code;
+      reglages.jourMesse = jourCourant();
+      ecrireReglages();
+    }
+  }
+
+  function jourCourant() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+
+  /* Messe ouverte depuis un emplacement de l'Ordinaire : la dernière messe
+     consultée le jour même, sinon la première messe du jour en ligne. */
+  function cibleOrdinaire() {
+    if (reglages.messe && reglages.jourMesse === jourCourant() && MESSES[reglages.messe]) return reglages.messe;
+    var r = ordoDuJour();
+    var enLigne = r && r.messe ? r.messes.filter(function (c) { return MESSES[c]; }) : [];
+    return enLigne[0] || '';
+  }
+
+  function majLiensPropre() {
+    var code = cibleOrdinaire();
+    Array.prototype.forEach.call(document.querySelectorAll('.lien-propre'), function (a) {
+      var cle = a.getAttribute('data-piece');
+      var messe = code && MESSES[code].messe;
+      var existe = messe && cle && resoudre(messe, cle);
+      a.setAttribute('href', messe ? '#' + (existe ? idPiece(code, cle) : 'propre-' + code) : '#propre');
+      a.nextElementSibling.textContent = messe ? '— ' + messe.titre_fr : '— vue « Propre »';
+    });
   }
 
   /* ---------------------------------------------------------------------
@@ -240,7 +562,9 @@
   function appliquerAffichage() {
     var corps = document.body;
     AFFICHAGES.forEach(function (a) { corps.classList.toggle('affichage-' + a, reglages.affichage === a); });
-    var resume = NOMS_FORMES[reglages.forme] + ' · ' + NOMS_AFFICHAGES[reglages.affichage];
+    /* La forme de la messe ne change rien au propre */
+    var resume = vueCourante === 'propre' ? 'Affichage : ' + NOMS_AFFICHAGES[reglages.affichage]
+      : NOMS_FORMES[reglages.forme] + ' · ' + NOMS_AFFICHAGES[reglages.affichage];
     $('resume-reglages').textContent = resume;
     $('resume-impression').textContent = resume;
   }
@@ -293,7 +617,14 @@
     var a = vueDepuisAdresse();
     $('ordinaire').hidden = a.vue !== 'ordinaire';
     $('propre').hidden = a.vue !== 'propre';
-    $('colonne-missel').hidden = a.vue !== 'ordinaire';
+    vueCourante = a.vue;
+    /* Réglages et sommaire dans les deux vues ; la forme de la messe et le
+       sommaire de l'Ordinaire ne servent qu'à l'Ordinaire. */
+    $('choix-forme').hidden = a.vue !== 'ordinaire';
+    $('sommaire').setAttribute('aria-label', a.vue === 'propre' ? 'Sommaire du propre' : 'Sommaire de l’Ordinaire');
+    if (a.vue === 'propre') afficherPropre(a.ancre);
+    else { $('sommaire').innerHTML = sommaireOrdinaire; majLiensPropre(); }
+    appliquerAffichage();
     ['ordinaire', 'propre'].forEach(function (v) {
       var b = $('vue-' + v);
       if (v === a.vue) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
@@ -301,7 +632,10 @@
     /* Ancre d'une vue (#ordinaire, #propre) : on garde le titre, le bouton et
        les réglages en vue. Ancre d'une partie : la cible n'était peut-être pas
        visible au moment du saut, on y va maintenant. */
-    if (a.ancre === 'ordinaire' || a.ancre === 'propre') {
+    /* Une messe entière, une ancre inconnue : pas d'élément sous cette ancre,
+       on montre le haut de la vue. */
+    var messeSeule = a.vue === 'propre' && !document.getElementById(a.ancre);
+    if (a.ancre === 'ordinaire' || a.ancre === 'propre' || messeSeule) {
       document.querySelector('.tete-missel').scrollIntoView();
       return;
     }

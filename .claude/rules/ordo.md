@@ -16,13 +16,14 @@ Pour le jour choisi (aujourd'hui à l'ouverture ; veille, lendemain ou autre dat
 - la date ;
 - la fête ou la férie, avec la qualité du saint (évêque, martyr…) ;
 - son rang (« Fête de IIIe classe », « Dimanche de Ire classe »…) et, le cas échéant, « transférée du … » ;
+- la messe dans le Missel (ligne « Messe », avant la couleur) : le titre de chaque messe du jour en ligne, en lien vers `missel.html#propre-<code>` (trois liens à Noël et le 2 novembre) ; ligne masquée si aucune messe du jour n'est en ligne, sans mention « à venir » ;
 - la couleur des ornements (pastille et nom en toutes lettres) ;
-- Gloria (oui ou non), Credo (oui ou non), préface ;
+- Gloria (oui ou non), Credo (oui ou non), préface (en lien vers `missel.html#ordinaire-preface-<code>` si son texte est dans le Missel) ;
 - *Communicantes* : « Commun » ou propre (Noël, Épiphanie, Jeudi saint, Pâques, Ascension, Pentecôte), avec mention du *Hanc igitur* propre (Jeudi saint, octaves de Pâques et de la Pentecôte) ;
 - une remarque pour les jours particuliers (Noël, Rameaux, Jeudi, Vendredi et Samedi saints, dimanches après l'Épiphanie reportés) ;
 - « ‡ à vérifier » quand le jour dépend d'un point ouvert d'`A_VERIFIER.md`.
 
-Les commémoraisons ne sont pas affichées.
+Les commémoraisons ne sont pas affichées. Les liens (soulignés, zone tactile de 44 px) suivent `js/ordo/index-missel.js` (`MISSEL_INDEX`, produit par `node outils/generer-index-missel.js`) : codes et titres seulement, aucun texte du Missel n'est chargé par l'accueil.
 
 ## Sources et règles liturgiques
 
@@ -74,6 +75,7 @@ Les commémoraisons ne sont pas affichées.
 |---|---|
 | `js/ordo/sanctoral.js` | fêtes fixes de Ire, IIe et IIIe classe et vigiles (`DONNEES_SANCTORAL`), champs décrits en tête du fichier |
 | `js/ordo/ordo.js` | moteur (`Ordo.jour(annee, mois, jour)`) : temps liturgique, préséance, transferts, Gloria, Credo, préface ; puis l'affichage du bloc `#ordo` |
+| `js/ordo/index-missel.js` | messes et préfaces en ligne dans le Missel (`MISSEL_INDEX`), produit par `node outils/generer-index-missel.js`, jamais modifié à la main ; chargé avant `ordo.js` |
 | `css/ordo.css` | présentation du bloc, selon `DESIGN.md` |
 | `outils/verifier-ordo.js` | contrôles appelés par `outils/verifier.js` : données, codes uniques, chaque jour de 1990 à 2100 (célébration et codes de messe), jours de référence |
 

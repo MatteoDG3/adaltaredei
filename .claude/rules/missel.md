@@ -6,6 +6,8 @@ paths:
   - "js/donnees-missel/**"
   - "outils/verifier-missel.js"
   - "outils/collationner-missel.js"
+  - "outils/generer-index-missel.js"
+  - "outils/importer-propre.js"
 ---
 
 # Règles propres au Missel
@@ -14,7 +16,7 @@ Le Missel (`missel.html`) donne les textes de la messe en latin et en français,
 
 Deux vues, partagées par un bouton :
 - **Ordinaire** (`missel.html#ordinaire`) : tout l'Ordinaire, avec l'aspersion avant la messe et les prières léonines après la messe basse.
-- **Propre** (`missel.html#propre`) : textes de la messe du jour. Vide pour l'instant, avec une phrase d'attente ; elle sera remplie par le prompt de l'Ordo.
+- **Propre** (`missel.html#propre`) : la messe du jour (d'après l'Ordo) et la liste des messes en ligne ; `missel.html#propre-<code>` ouvre une messe.
 
 ## État
 
@@ -25,7 +27,9 @@ Deux vues, partagées par un bouton :
 | 2 | de l'offertoire à la fin du Canon, préface commune | validée le 20/12 |
 | 3 | du Pater au dernier évangile, renvoi complet | validée le 20/12 |
 | 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; 3 préfaces sans texte (M12–M14) |
-| 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | livrée, attend la validation |
+| 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | validée et publiée le 20/12 |
+
+Propre de la messe (prompt du 20/12) : phase 1, codes de l'Ordo ; phase 2, Ordinaire et préfaces relus sur le Missel de 1962 (publiées le 20/12) ; phase 3, vue Propre, index et liens de l'Ordo, pilote de huit messes et du commun des docteurs (livrée, attend la validation) ; ensuite un lot par phase.
 
 Une phase par échange, validée par l'utilisateur. Section activée en phase 5 : liens dans la navigation de toutes les pages et dans la liste des sections de l'accueil.
 
@@ -36,8 +40,11 @@ Une phase par échange, validée par l'utilisateur. Section activée en phase 5 
 | `missel.html`, `css/missel.css`, `js/missel.js` | page, styles propres, affichage et réglages |
 | `js/donnees-missel/ordinaire.js` | `MISSEL_ORDINAIRE` : les parties, dans l'ordre |
 | `js/donnees-missel/prefaces.js` | `MISSEL_PREFACES` |
+| `js/donnees-missel/propre*.js`, `conclusions.js` | propre de la messe (voir « Propre de la messe ») |
+| `js/ordo/sanctoral.js`, `js/ordo/ordo.js` | chargés aussi par `missel.html`, pour la messe du jour (l'affichage de l'Ordo ne s'y lance pas) |
 | `outils/verifier-missel.js` | contrôles, appelés aussi par `outils/verifier.js` |
-| `outils/collationner-missel.js` | compare le latin et le français des données au fichier source |
+| `outils/collationner-missel.js` | compare le latin et le français des données au fichier source ; pour le propre, à la base d'import corrigée et à Fillion |
+| `outils/generer-index-missel.js` | écrit `js/ordo/index-missel.js` (à relancer après tout ajout au propre ou aux préfaces) |
 | `SOURCES-MISSEL.md` | provenance, corrections, révisions, textes rédigés, plan |
 | `dist/missel.html` | fichier unique hors ligne, produit par `node outils/assembler.js` (à relancer après toute modification du Missel) ; les liens vers les autres pages y deviennent du texte simple |
 
@@ -105,23 +112,48 @@ Exemple :
 
 Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, revise, note, texte_la, texte_fr }` ; « \n » sépare les paragraphes. La page affiche toutes les préfaces à la suite de la partie `ordinaire-preface`, chacune sous son ancre ; une liste de liens les précède dès qu'il y en a plus d'une. `id` est le code de l'Ordo (`avent`, `careme`…) ; `origine` vaut `missel_1962` ou `propre_france`. Une préface de France porte la mention « propre à la France » ; elle a le niveau `a_verifier` et un point M, puis, une fois le point résolu, le niveau `rubrique` et une note. Elle suit l'usage de France de 1962, jamais les textes de *Quo magis* (2020). Une préface dont le texte n'est pas établi par une source sûre n'a pas d'entrée : ni texte approximatif, ni titre seul (M12–M14). Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
 
-## Format prévu pour le propre
+## Propre de la messe
 
-Décrit ici, à remplir par un prochain prompt. **Aucune donnée du propre n'est créée avant.**
+Prompt du 20/12/2026 (décisions D1–D10 dans `SUIVI.md`) : environ 350 messes, calendrier général, par lots de 25 messes au plus (`sources/codes-et-lots.md`), une session par lot. Sources, méthode, lots livrés et corrections du latin : `SOURCES-MISSEL.md`, partie 12.
 
-- Un fichier par période, une variable globale par fichier :
+**Exclus** (une rubrique d'une phrase signale le rite omis) : bénédictions et processions, messe chrismale, Vendredi saint, vigile pascale, messes votives, messes de Requiem autres que les trois du 2 novembre, commémoraisons (ni affichées, ni rédigées). Inclus : Rameaux (messe), lundi au mercredi saints, Jeudi saint (messe du soir).
+
+### Fichiers
 
 | Fichier | Variable | Contenu |
 |---|---|---|
-| `js/donnees-missel/propre-temps.js` | `MISSEL_PROPRE_TEMPS` | temps liturgiques |
-| `js/donnees-missel/propre-saints.js` | `MISSEL_PROPRE_SAINTS` | fêtes fixes |
+| `js/donnees-missel/propre-temps-<période>.js` | `MISSEL_PROPRE_TEMPS_<PÉRIODE>` | temps : `avent`, `noel`, `careme`… |
+| `js/donnees-missel/propre-saints-<mois>.js` | `MISSEL_PROPRE_SAINTS_<MOIS>` | fêtes fixes, un fichier par mois |
 | `js/donnees-missel/propre-communs.js` | `MISSEL_PROPRE_COMMUNS` | communs des saints |
+| `js/donnees-missel/propre.js` | `MISSEL_PROPRE` | liste unique des groupes `{ groupe, titre, titre_la, messes }` (`temps`, `saints`, `communs`), qui réunit les fichiers ci-dessus dans l'ordre du missel |
+| `js/donnees-missel/conclusions.js` | `MISSEL_CONCLUSIONS` | conclusions des oraisons, écrites une fois |
+| `js/ordo/index-missel.js` | `MISSEL_INDEX` | produit par `node outils/generer-index-missel.js` : `{ propres: { code: titre_fr }, prefaces: [codes] }`, titres seulement ; chargé par `index.html` avant `ordo.js` |
+| `outils/importer-propre.js` | — | importe le latin de Divinum Officium dans `sources/propre/base.json` (sans la base, s'arrête sans erreur) |
 
-- Si un fichier devient trop lourd, il se découpe par période plus courte (`propre-temps-avent.js`, `MISSEL_PROPRE_TEMPS_AVENT`).
-- Une entrée par messe, sous un code stable, en minuscules sans accents : `dimanche-1-avent` (temps), `12-08-immaculee-conception` (saints : mois-jour-nom), `commun-martyr-pontife` (communs).
-- Une entrée : `code`, `titre_la`, `titre_fr`, puis `introit`, `collecte`, `epitre`, `graduel`, `alleluia`, `trait`, `sequence`, `evangile`, `offertoire`, `secrete`, `communion`, `postcommunion`. Chacun a la forme `{ la, fr, reference, origine_texte, niveau, ref, note }`, ou `{ renvoi: 'code' }` quand la messe prend le texte d'une autre. Un champ sans objet est absent.
-- `communicantes` et `hanc_igitur` propres (Noël, Épiphanie, Jeudi saint, Pâques, Ascension, Pentecôte) : mêmes champs, dans le propre. L'Ordinaire garde le texte commun avec une rubrique qui les signale.
-- La préface est donnée par son code (`preface: 'avent'`).
+Ajouter un fichier : le charger dans `missel.html` avant `propre.js`, l'ajouter à `propre.js`, puis lancer `node outils/generer-index-missel.js`. Chaque fichier est une liste de messes, dans l'ordre du missel.
+
+### Une messe
+
+`{ code, titre_la, titre_fr, station, preface, rubrique, temps_pascal, <pièces> }`
+- `code` : celui de l'Ordo (`.claude/rules/ordo.md`), écrit dans les données, jamais déduit du nom ; il ne change plus une fois publié. Les communs ont un code `commun-…` que l'Ordo ne donne pas.
+- `station` : « à Saint-Pierre » (affiché « Station à Saint-Pierre »). `rubrique` : remarque d'une phrase sur toute la messe.
+- `preface` : code de la préface (`avent`), absent pour un commun. Une préface absente de `MISSEL_PREFACES` (M12–M14, dont `saints`) est nommée sans lien.
+- Pièces, dans l'ordre du missel : `introit`, `collecte`, `lectures`, `epitre`, `graduel`, `alleluia`, `trait`, `sequence`, `evangile`, `offertoire`, `secrete`, `communicantes`, `hanc_igitur`, `communion`, `postcommunion`, `oraison_sur_peuple`. Obligatoires : introït, collecte, épître, évangile, offertoire, secrète, communion, postcommunion. Une pièce sans objet est absente.
+- `lectures` (Quatre-Temps…) : liste, avant l'épître, de `{ lecon, graduel, hymne, oraison }` ; les samedis des Quatre-Temps en ont cinq, avec `hymne` à la cinquième.
+- `temps_pascal` : `{ <pièce>: … }`, texte qui remplace la pièce au temps pascal (l'alléluia qui remplace graduel et trait est affiché après le trait).
+
+### Une pièce
+
+`{ rubrique, reference, titre_la, titre_fr, la, fr, conclusion, origine_texte, origine_fr, revise, niveau, ref, note, autres }`, ou `{ renvoi: 'code' }` quand la messe reprend la pièce d'une autre (même clé ; la page affiche le texte et le nom de la messe d'où il vient).
+- `la`, `fr` : « \n » sépare les lignes, affichées en regard une à une (même nombre de lignes dans les deux langues). En tête de ligne, `Ps.`, `℣.`, `℟.` sont en rouge ; `{…}` entoure une rubrique dans le texte (`{T. P.}`, `{Hic genuflectitur}`).
+- `reference` : nom complet du livre, « 1 Pierre 5, 6-11 », jamais « 1 P. 5 » (refusé par `verifier-missel.js`).
+- `titre_la`, `titre_fr` : titre de la lecture (« Léctio Isaíæ Prophétæ. »), obligatoires avec la référence pour `epitre`, `evangile`, `lecon`.
+- `conclusion` : obligatoire pour une oraison (`collecte`, `secrete`, `postcommunion`, `oraison_sur_peuple`, `oraison` des leçons) : `per-dominum`, `per-eundem`, `qui-tecum`, `qui-vivis`. Le latin de l'oraison finit par « : » ou « . », le français par un point ; la conclusion suit sur la même ligne.
+- `origine_texte` : `source` (latin importé puis relu sur le Missel) ; `origine_fr` : `fillion` (lectures), `claude` (traduction du site), `utilisateur`.
+- `revise: true` : lecture de Fillion ajustée au-delà de la formule d'ouverture (voir `SOURCES-MISSEL.md`, partie 12).
+- `autres` : autres textes permis (autre épître, oraison « pour un docteur non pontife »…), même forme, chacun avec sa rubrique ; non affichés quand la pièce est reprise par renvoi.
+
+`communicantes` et `hanc_igitur` propres se rangent dans le propre ; l'Ordinaire garde le texte commun et ses onze emplacements « … du jour », sans texte.
 
 ## Adresses et liens
 
@@ -130,11 +162,15 @@ Décrit ici, à remplir par un prochain prompt. **Aucune donnée du propre n'est
 | `missel.html#ordinaire`, `missel.html#propre` | la vue |
 | `missel.html#ordinaire-<partie>` | une partie de l'Ordinaire |
 | `missel.html#ordinaire-preface-<code>` | une préface |
-| `missel.html#propre-<code>` | une messe du propre (à venir) |
+| `missel.html#propre-<code>` | une messe du propre ; un code absent ouvre la liste, avec une phrase |
+| `missel.html#propre-<code>-<pièce>` | une pièce (`-introit`, `-lectures`, `-oraison-sur-peuple`…) |
+| `missel.html#propre-liste` | la liste des messes en ligne |
 
 Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconnue ouvre l'Ordinaire.
 
-**Liens depuis l'Ordo** : toujours `missel.html#propre-<code>` pour la messe et `missel.html#ordinaire-preface-<code>` pour la préface, avec les codes des données. L'Ordo ne recopie aucun texte du Missel. Un lien n'est affiché que si l'entrée existe.
+**Liens depuis l'Ordo** : toujours `missel.html#propre-<code>` pour la messe et `missel.html#ordinaire-preface-<code>` pour la préface, avec les codes des données, d'après `MISSEL_INDEX`. L'Ordo ne recopie aucun texte du Missel. Un lien n'est affiché que si l'entrée existe.
+
+**Depuis l'Ordinaire** : un emplacement « … du jour » mène à la pièce de la dernière messe consultée le jour même, sinon de la première messe du jour en ligne, sinon à `#propre` ; la mention qui suit le lien nomme la messe.
 
 ## Interface
 
@@ -151,6 +187,7 @@ Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconn
 - Paroles de la consécration en capitales, comme dans la source.
 - Au rechargement, la page va elle-même à l'ancre de l'adresse (le contenu est construit par le script), puis y retourne une fois la police chargée.
 - Impression A4 : textes en regard, rubriques en rouge avec un signe lisible en noir et blanc, sans réglages ni sommaire.
+- Vue Propre : réglages dans la même colonne, sans la forme de messe (sans effet sur le propre) ; sommaire des pièces de la messe, ou des groupes de la liste. Titre de la messe (français, latin en dessous), station, avis sur les traductions, rubrique générale, puis les pièces sous leur titre (français et latin), référence en italique, titre de la lecture, texte en regard ; préface : lien vers son texte à l'Ordinaire ; *Communicantes* : lien « Suite à l'Ordinaire » ; liens vers l'Ordinaire et la liste en fin de messe. Liste : messe du jour (date, nom, liens ; « pas encore en ligne » sinon), puis les trois groupes.
 
 ## Points « à vérifier »
 
@@ -166,15 +203,21 @@ Numérotés M01, M02… dans `A_VERIFIER.md` (V : Cérémonial et Ordo ; P : app
 - que chaque texte `claude` figure dans la liste, et chaque texte `revise` dans le tableau, de `SOURCES-MISSEL.md` ;
 - que chaque préface de France a son point M, ouvert ou résolu ;
 - qu'aucun élément `propre` ne contient de texte ;
-- qu'aucun fichier de `sources/` n'est suivi par git.
+- qu'aucun fichier de `sources/` n'est suivi par git ;
+- pour le propre : chaque fichier chargé par `missel.html` et réuni dans `propre.js` ; codes uniques, et donnés par l'Ordo (sauf les communs) ; champs et valeurs permis ; latin et français, même nombre de lignes, rubriques `{ }` équilibrées ; renvois vers une messe et une pièce existantes, sans boucle ; conclusion connue pour chaque oraison ; référence au nom complet ; préface en ligne ou nommée sous un point M ouvert ; pièces obligatoires ; messes des lots livrés (`LOTS_LIVRES`) toutes présentes (erreur), codes de l'Ordo pas encore en ligne (avertissement, avec leur nombre) ; `index-missel.js` à jour et chargé avant `ordo.js` ; aucun texte du Missel chargé par `index.html`.
 
 `node outils/collationner-missel.js` compare le latin `source` au fichier source, en tenant compte du tableau des corrections, et liste les autres écarts. Pour le français, un élément `source` non révisé doit reprendre la traduction de la source telle quelle, et chaque révision du tableau doit avoir son « avant » dans la source et son « après » dans l'élément. Le fichier source n'étant pas publié, l'outil le dit et s'arrête sans erreur s'il est absent.
+
+Pour le propre, il applique le tableau de `SOURCES-MISSEL.md` (partie 12) à `sources/propre/base.json` : le résultat doit être exactement le latin des données, et chaque correction doit trouver son « avant ». Une lecture de Fillion non révisée, formule d'ouverture ôtée, doit se lire telle quelle dans la suite de ses versets (`sources/fillion/fillion.json` ; seules différences admises : majuscules de révérence, apostrophes, *œ*, espaces, accent des capitales). Sans ces fichiers, il le dit.
 
 ## Interdits
 
 - Inventer ou compléter de mémoire un texte liturgique sans marque « à vérifier ».
 - Corriger le latin au-delà des corrections permises, ou retirer un accent.
 - Réviser sans raison écrite ; recopier une traduction protégée.
-- Écrire un texte du propre ou une donnée d'exemple avant le prompt du propre.
+- Réciter de mémoire un texte du propre, latin ou biblique : il est extrait de `sources/` ; s'il y manque, la messe reste hors ligne.
+- Employer les traductions françaises de Divinum Officium, de Lefebvre, Feder, Crampon, Osty ou de l'AELF.
+- Étendre un lot au-delà de 25 messes, ou abréger la relecture du latin sur le Missel.
+- Charger un texte du Missel dans `index.html` : seulement `js/ordo/index-missel.js`.
 - Fixer les règles d'emploi des préfaces.
 - Recopier dans une rubrique le détail des gestes du Cérémonial.

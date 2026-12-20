@@ -516,6 +516,10 @@ var Ordo = (function () {
   var bloc = document.getElementById('ordo');
   if (!bloc) return;
 
+  /* Index du Missel (absent : aucun lien) */
+  var INDEX = (typeof MISSEL_INDEX !== 'undefined') ? MISSEL_INDEX : { propres: {}, prefaces: [] };
+  function echapper(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
   var NOMS_COULEURS = { blanc: 'Blanc', rouge: 'Rouge', vert: 'Vert', violet: 'Violet', rose: 'Rose', noir: 'Noir' };
   function $(id) { return document.getElementById(id); }
   /* Exposants typographiques : 1er, 2e, IIIe… */
@@ -545,10 +549,25 @@ var Ordo = (function () {
 
     /* Vendredi et Samedi saints : pas de messe, donc ni Gloria, ni Credo, ni préface */
     ['ordo-messe', 'ordo-messe-credo', 'ordo-messe-preface', 'ordo-messe-communicantes'].forEach(function (id) { $(id).hidden = !r.messe; });
+
+    /* Messe du jour dans le Missel : un lien par messe en ligne (trois à
+       Noël, trois le 2 novembre), d'après MISSEL_INDEX (js/ordo/index-missel.js,
+       produit par outils/generer-index-missel.js). Sans messe en ligne, la
+       ligne est masquée : ni lien mort, ni mention « à venir ». */
+    var enLigne = r.messe ? r.messes.filter(function (c) { return INDEX.propres[c]; }) : [];
+    $('ordo-ligne-messe').hidden = !enLigne.length;
+    $('ordo-lien-messe').innerHTML = enLigne.map(function (c) {
+      return '<a href="missel.html#propre-' + c + '">' + echapper(INDEX.propres[c]) + '</a>';
+    }).join('<br>');
+
     if (r.messe) {
       $('ordo-gloria').textContent = r.gloria ? 'Oui' : 'Non';
       $('ordo-credo').textContent = r.credo ? 'Oui' : 'Non';
-      $('ordo-preface').textContent = r.prefaceNom.charAt(0).toUpperCase() + r.prefaceNom.slice(1);
+      var nomPreface = r.prefaceNom.charAt(0).toUpperCase() + r.prefaceNom.slice(1);
+      /* Préface en lien si son texte est dans le Missel */
+      $('ordo-preface').innerHTML = INDEX.prefaces.indexOf(r.preface) !== -1
+        ? '<a href="missel.html#ordinaire-preface-' + r.preface + '">' + echapper(nomPreface) + '</a>'
+        : echapper(nomPreface);
       $('ordo-communicantes').innerHTML = r.communicantesNom +
         (r.hancIgitur ? ', avec <i lang="la">Hanc igitur</i> propre' : '');
     }

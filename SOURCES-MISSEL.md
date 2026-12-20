@@ -512,3 +512,76 @@ Relevées et contrôlées le 20/12/2026. Tous ces fichiers restent dans `sources
   - Texte numérique : version de magnificat.ca, réunie dans `sources/fillion/fillion.json` par `sources/fillion/extraire.js`. Texte océrisé de l'imprimé : `sources/fillion/numerisation/`.
   - Dix passages comparés à l'imprimé (1 Corinthiens 4, 1-5 ; Galates 4, 1-7 ; Tite 2, 11-15 ; Hébreux 1, 1-12 ; Isaïe 40, 9-11 ; Ézéchiel 34, 11-16 ; Matthieu 25, 31-46 ; Luc 2, 1-14 ; Luc 3, 1-6 ; Jean 1, 1-14) : une seule différence de mot sûre, Matthieu 25, 34 (« ceux qui seront à sa droite » dans l'imprimé, « sont » dans la version numérique).
   - Défauts de la version numérique, à corriger d'après l'imprimé : majuscules de révérence ajoutées (« Il », « Son », « Mon »), absentes de l'imprimé ; quelques coquilles ; une trentaine de versets manquants ou mal numérotés (par exemple Romains 5, 5). Chaque lecture est donc comparée à l'imprimé avant publication (`sources/fillion/comparer.js`).
+
+## 12. Propre de la messe
+
+### Méthode
+
+- **Latin** : importé par `outils/importer-propre.js` depuis les fichiers latins de Divinum Officium (rubriques de 1960), jamais retapé ; graphie du Missel (*i* pour *j*, *æ*), accents complétés d'après le Missel. Chaque pièce est ensuite relue sur l'image du Missel de 1962 (`sources/missel-1962.pdf`, non publié). Tout écart entre la base et le Missel est corrigé d'après le Missel et figure dans le tableau ci-dessous ; `node outils/collationner-missel.js` vérifie que le latin des données est exactement la base corrigée par ce tableau.
+- **Conclusions des oraisons** : écrites une fois dans `js/donnees-missel/conclusions.js`, d'après le Code des rubriques ; chaque oraison porte son code.
+- **Épîtres, leçons et évangiles** : Fillion (voir partie 11), comparé à l'imprimé (`origine_fr: 'fillion'`). Ajustements permis sans marque : formule d'ouverture traduite du latin du Missel (« En ce temps-là », « Mes frères », « Mon bien-aimé », « En ces jours-là ») ; minuscules de l'imprimé rétablies ; fautes de la version numérique corrigées d'après l'imprimé (*Isaïe 45, 3* « enfouies » ; *Galates 4, 4* « venue » ; *Matthieu 25, 34* « seront » et *36* « venus » ; *2 Thessaloniciens 2, 2* « de nous »). Tout autre ajustement au texte du Missel (mot omis ou ajouté par le Missel, vouvoiement de Dieu et de Notre-Seigneur, « Saint-Esprit ») : `revise: true`. Le collationnement vérifie qu'une lecture non révisée reprend Fillion tel quel.
+- **Oraisons, chants, titres et rubriques** : traduction rédigée pour le site (`origine_fr: 'claude'`) : littérale, dans l'ordre du latin, vouvoiement de Dieu, « Ainsi soit-il », « Saint-Esprit », vocabulaire traditionnel. Quand le Père parle au Fils (Psaume 2, Psaume 109, Hébreux 1), le tutoiement du texte est gardé.
+
+### Lots livrés
+
+| Lot | Date | Messes | Remarques |
+|---|---|---|---|
+| pilote | 20/12/2026 | `quatre-temps-avent-samedi`, `dimanche-4-avent`, `noel-nuit`, `noel-aurore`, `noel-jour`, `dimanche-octave-noel`, `careme-1-lundi`, `01-14-saint-hilaire`, `commun-docteurs` | 116 corrections du latin (tableau ci-dessous). Lectures de Fillion révisées : *Isaïe 19, 35 et 40* ; *Daniel 3* ; *2 Thessaloniciens 2* ; *Tite 2 et 3* ; *Luc 2, 33-40* ; *Ézéchiel 34* ; *2 Timothée 4* ; *Ecclésiastique 39*. Coquille évidente du Missel non reproduite : à l'alléluia du dimanche dans l'octave de Noël, il imprime *præcíncti* ; le site donne *præcínxit*, comme à la messe de l'aurore, dont il reprend le texte (renvoi). |
+
+### Corrections du latin du propre (base → Missel de 1962)
+
+Une ligne par pièce ; chemin de la pièce dans les données (`lectures.0.lecon` : première leçon).
+
+| Messe | Pièce | Corrections |
+|---|---|---|
+| `quatre-temps-avent-samedi` | `lectures.0.lecon` | `salvatórem et propugnatórem` → `salvatórem, et propugnatórem` ; `hóstiis et in munéribus` → `hóstiis, et in munéribus` ; `revertántur` → `reverténtur` ; `Dóminus, Deus noster` → `Dóminus Deus noster` |
+| `quatre-temps-avent-samedi` | `lectures.0.oraison` | `iugo et vetústa` → `iugo ex vetústa` |
+| `quatre-temps-avent-samedi` | `lectures.1.lecon` | `ínvia, ei exsultábit` → `ínvia, et exsultábit` ; `Carméli et Saron` → `Carméli, et Saron` |
+| `quatre-temps-avent-samedi` | `lectures.2.lecon` | `Ecce, Deus vester` → `Ecce Deus vester` ; `bráchium` → `brácchium` ; `bráchio` → `brácchio` ; `Dóminus, Deus noster` → `Dóminus Deus noster` |
+| `quatre-temps-avent-samedi` | `lectures.2.graduel` | `Dómine, Deus virtútum` → `Dómine Deus virtútum` |
+| `quatre-temps-avent-samedi` | `lectures.2.oraison` | `Prǽsta` → `Præsta` ; `sollémnitas et præséntis` → `solémnitas, et præséntis` |
+| `quatre-temps-avent-samedi` | `lectures.3.lecon` | `subiíciam` → `subíciam` ; `abscónditos et arcána` → `abscónditos, et arcána` ; `ut scias, quia` → `ut scias quia` ; `lucem et creans` → `lucem, et creans` ; `pacem et creans` → `pacem, et creans` ; `gérminet Salvatórem` → `gérminet salvatórem` |
+| `quatre-temps-avent-samedi` | `lectures.4.lecon` | `Azaría et sóciis` → `Azaría, et sóciis` ; `incéndit, quos répperit iuxta fornácem de Chaldǽis, minístros` → `incéndit quos réperit iuxta fornácem de Chaldǽis minístros` |
+| `quatre-temps-avent-samedi` | `lectures.4.hymne` | `Dómine, Deus patrum` → `Dómine Deus patrum` ; `laudábilis et gloriósus` → `laudábilis, et gloriósus` ; `laudábile et gloriósum` → `laudábile, et gloriósum` ; `laudábili et glorióso` → `laudábili, et glorióso` ; `ventórum et super` → `ventórum, et super` ; `Ángeli et Sancti tui. Et laudent te et gloríficent` → `Ángeli, et Sancti tui. Et laudent te, et gloríficent` ; `Amen. Et laudábilis, et gloriósus` → `Amen. Et laudábili, et glorióso` |
+| `quatre-temps-avent-samedi` | `epitre` | `supra omne, quod dícitur Deus aut quod` → `supra omne quod dícitur Deus, aut quod` ; `osténdens se, tamquam` → `osténdens se tamquam` ; `retinétis, quod, cum` → `retinétis, quod cum` ; `detíneat, scitis, ut` → `detíneat scitis, ut` ; `tantum ut, qui tenet` → `tantum ut qui tenet` |
+| `quatre-temps-avent-samedi` | `evangile` | `Iturǽæ et Trachonítidis` → `Iturǽæ, et Trachonítidis` ; `Isaíæ Prophétæ` → `Isaíæ prophétæ` ; `mons et collis` → `mons, et collis` |
+| `quatre-temps-avent-samedi` | `offertoire` | `sanctus et Salvátor` → `sanctus, et salvátor` |
+| `quatre-temps-avent-samedi` | `secrete` | `profíciant et salúti` → `profíciant, et salúti` |
+| `quatre-temps-avent-samedi` | `postcommunion` | `Dómine, Deus noster` → `Dómine Deus noster` ; `fácias et futúrum` → `fácias, et futúrum` |
+| `dimanche-4-avent` | `epitre` | `iúdicer aut ab humáno` → `iúdicer, aut ab humáno` |
+| `dimanche-4-avent` | `graduel` | `ómnibus, qui ínvocant` → `ómnibus qui ínvocant` |
+| `dimanche-4-avent` | `evangile` | `Iturǽæ et Trachonítidis` → `Iturǽæ, et Trachonítidis` ; `Isaíæ Prophétæ` → `Isaíæ prophétæ` ; `mons et collis` → `mons, et collis` |
+| `dimanche-4-avent` | `offertoire` | `plena ; Dóminus` → `plena : Dóminus` |
+| `dimanche-4-avent` | `secrete` | `profíciant et salúti` → `profíciant, et salúti` |
+| `dimanche-4-avent` | `postcommunion` | `ut, cum frequentatióne` → `ut cum frequentatióne` |
+| `noel-nuit` | `epitre` | `ut, abnegántes impietátem et` → `ut abnegántes impietátem, et` ; `sóbrie et iuste et pie` → `sóbrie, et iuste, et pie` ; `spem et advéntum` → `spem, et advéntum` ; `lóquere et exhortáre` → `lóquere, et exhortáre` ; `Iesu, Dómino` → `Iesu Dómino` |
+| `noel-nuit` | `graduel` | `splendóribus Sanctórum` → `splendóribus sanctórum` |
+| `noel-nuit` | `evangile` | `dies, ut páreret` → `dies ut páreret` ; `Deum et dicéntium` → `Deum, et dicéntium` |
+| `noel-nuit` | `offertoire` | `cæli et exsúltet` → `cæli, et exsúltet` |
+| `noel-nuit` | `communicantes` | `diem sacratíssimum celebrántes, quo` → `noctem sacratíssimam celebrántes, qua` ; `Christi : sed` → `Christi :` |
+| `noel-nuit` | `communion` | `splendóribus Sanctórum` → `splendóribus sanctórum` |
+| `noel-nuit` | `postcommunion` | `Dómine, Deus noster` → `Dómine Deus noster` |
+| `noel-aurore` | `epitre` | `nos fecit, per lavácrum` → `nos fecit per lavácrum` ; `Christum, Salvatórem` → `Christum Salvatórem` ; `ut, iustificáti` → `ut iustificáti` ; `Iesu, Dómino` → `Iesu Dómino` |
+| `noel-aurore` | `graduel` | `Benedíctus, qui venit` → `Benedíctus qui venit` |
+| `noel-aurore` | `evangile` | `festinántes, et invenérunt Maríam, et Ioseph, et Infántem` → `festinántes : et invenérunt Maríam et Ioseph, et infántem` ; `de Púero hoc` → `de púero hoc` ; `pastóres, glorificántes et laudántes` → `pastóres glorificántes, et laudántes` ; `audíerant et víderant` → `audíerant, et víderant` |
+| `noel-aurore` | `communion` | `sanctus et Salvátor` → `sanctus, et salvátor` |
+| `noel-aurore` | `postcommunion` | `réppulit` → `répulit` |
+| `noel-jour` | `introit` | `nomen eius magni` → `nomen eius, magni` |
+| `noel-jour` | `epitre` | `in Prophétis` → `in prophétis` ; `substántia ? eius` → `substántiæ eius` ; `Primogénitum` → `primogénitum` ; `iustítiam et odísti` → `iustítiam, et odísti` |
+| `noel-jour` | `offertoire` | `cæli et tua` → `cæli, et tua` ; `terrárum et plenitúdinem` → `terrárum, et plenitúdinem` |
+| `noel-jour` | `communicantes` | `Christi : sed` → `Christi :` |
+| `dimanche-octave-noel` | `introit` | `Sermo tuus` → `sermo tuus` |
+| `dimanche-octave-noel` | `epitre` | `et nos, cum essémus` → `et nos cum essémus` |
+| `dimanche-octave-noel` | `evangile` | `María Mater` → `María mater` ; `Maríam Matrem` → `Maríam matrem` ; `ruínam et in` → `ruínam, et in` ; `signum, cui` → `signum cui` |
+| `dimanche-octave-noel` | `communion` | `Púerum et Matrem` → `púerum, et matrem` ; `ánimam Púeri` → `ánimam púeri` |
+| `careme-1-lundi` | `introit` | `Dóminum, Deum nostrum` → `Dóminum Deum nostrum` |
+| `careme-1-lundi` | `collecte` | `nos, Deus, salutáris` → `nos, Deus salutáris` |
+| `careme-1-lundi` | `graduel` | `Dómine, Deus virtútum` → `Dómine Deus virtútum` |
+| `careme-1-lundi` | `trait` | `nos, Deus, salutáris` → `nos, Deus salutáris` |
+| `careme-1-lundi` | `evangile` | `manducáre ; sitívi` → `manducáre : sitívi` ; `bíbere ; hospes` → `bíbere : hospes` ; `potum ; hospes` → `potum : hospes` ; `me ; nudus` → `me : nudus` ; `me ; infírmus` → `me : infírmus` ; `me ; in cárcere` → `me : in cárcere` ; `pávimus te ; sitiéntem` → `pávimus te : sitiéntem` ; `collégimus te ? aut nudum` → `collégimus te : aut nudum` ; `infírmus et in cárcere` → `infírmus, et in cárcere` ; `Amen, dico` → `Amen dico` ; `diábolo et ángelis` → `diábolo, et ángelis` |
+| `careme-1-lundi` | `communion` | `Amen, dico` → `Amen dico` |
+| `commun-docteurs` | `epitre` | `ipsíus et regnum` → `ipsíus, et regnum` ; `desidéria, coacervábunt` → `desidéria coacervábunt` |
+| `commun-docteurs` | `epitre.autres.0` | `intelligéntiæ` → `intellegéntiæ` |
+| `commun-docteurs` | `temps_pascal.alleluia` | `índuit eum.` → `índuit eum. Allelúia.` |
+| `commun-docteurs` | `evangile` | `ómnibus, qui in domo` → `ómnibus qui in domo` ; `legem aut prophétas` → `legem, aut prophétas` ; `Amen, quippe` → `Amen quippe` ; `unum aut unus` → `unum, aut unus` ; `fécerit et docúerit` → `fécerit, et docúerit` |
+| `commun-docteurs` | `communion` | `servus et prudens` → `servus, et prudens` ; `dóminus super` → `Dóminus super` |

@@ -1,0 +1,226 @@
+/* =========================================================================
+   importer-propre.js — Extrait le latin du propre de la base d'import
+   -------------------------------------------------------------------------
+   Lancer depuis le dossier du projet :
+       node outils/importer-propre.js dimanche-4-avent noel-nuit …
+       node outils/importer-propre.js tout      (toutes les messes connues)
+
+   Lit les fichiers latins de Divinum Officium (licence MIT), gardés hors du
+   site dans sources/divinum-officium/depot/, et écrit sources/propre/base.json :
+       { "<code>": { "<pièce>": { la, reference, titre_la, conclusion } } }
+   Ce fichier est la base de la relecture et de la collation ; il n'est pas
+   publié. Aucun texte n'est retapé : l'outil applique seulement
+     - les renvois (@Fichier:Section) et le nom du saint (N.) ;
+     - la graphie du site : « j » → « i », « cœl » → « cæl », espace devant
+       ; : ! ?, croix « + », rubrique entre accolades.
+   Il prend la forme ordinaire de chaque section (celle de 1960 pour les
+   messes ci-dessous) et signale les sections qui ont des variantes.
+
+   MESSES dit, pour chaque code, où lire la messe. Chaque lot y ajoute les
+   siennes. « commun » : fichier lu quand la messe n'a pas la section.
+   « noms » : le nom du saint au cas voulu par chaque oraison.
+   « pieces » : section exacte à lire, quand elle n'est pas l'habituelle.
+   « trait » : le chant que la base nomme graduel est un trait.
+   « pascal » : section de l'Alléluia du temps pascal.
+   « autres » : second texte au choix pour une pièce (communs).
+   ========================================================================= */
+
+'use strict';
+
+var fs = require('fs');
+var path = require('path');
+
+var RACINE = path.join(__dirname, '..');
+var DEPOT = path.join(RACINE, 'sources/divinum-officium/depot/web/www');
+var SORTIE = path.join(RACINE, 'sources/propre/base.json');
+
+var MESSES = {
+  'quatre-temps-avent-samedi': { fichier: 'Tempora/Adv3-6', trait: true },
+  'dimanche-4-avent': { fichier: 'Tempora/Adv4-0' },
+  'noel-nuit': { fichier: 'Sancti/12-25m1', pieces: { communicantes: 'Ordo/Prefationes:C-Nat' } },
+  'noel-aurore': { fichier: 'Sancti/12-25m2' },
+  'noel-jour': { fichier: 'Sancti/12-25m3', pieces: { communicantes: 'Ordo/Prefationes:C-Nat' } },
+  'dimanche-octave-noel': { fichier: 'Tempora/Nat1-0' },
+  'careme-1-lundi': { fichier: 'Tempora/Quad1-1' },
+  'commun-docteurs': { fichier: 'Commune/C4a', commun: 'Commune/C4', pieces: { trait: 'Commune/C4-1:Tractus' }, pascal: 'Commune/C4a:GradualeP',
+    autres: { epitre: 'Commune/C4a:Lectio in 2 loco', secrete: 'Commune/C5a:Secreta', postcommunion: 'Commune/C5a:Postcommunio' } },
+  '01-14-saint-hilaire': { fichier: 'Commune/C4a', seulement: ['collecte', 'secrete', 'postcommunion'], noms: { collecte: 'Hilárium', secrete: 'Hilárii', postcommunion: 'Hilárius' } }
+};
+
+/* Pièce du site → section du fichier latin */
+var SECTIONS = {
+  introit: 'Introitus', collecte: 'Oratio', epitre: 'Lectio', graduel: 'Graduale', trait: 'Tractus',
+  sequence: 'Sequentia', evangile: 'Evangelium', offertoire: 'Offertorium', secrete: 'Secreta',
+  communion: 'Communio', postcommunion: 'Postcommunio', oraison_sur_peuple: 'Super populum'
+};
+var CONCLUSIONS = {
+  'Per Dominum': 'per-dominum', 'Per eundem': 'per-eundem', 'Per eumdem': 'per-eundem',
+  'Qui tecum': 'qui-tecum', 'Qui vivis': 'qui-vivis', 'Per Dominum eiusdem': 'per-dominum-eiusdem'
+};
+
+/* Mots que la base écrit sans accent, ou avec un accent de trop : l'accent est
+   remis partout. C'est la convention du site : tout mot de trois syllabes ou
+   plus porte son accent, même sur une capitale, où le Missel ne l'imprime pas. */
+var ACCENTS = {};
+('Ádiuva Ángelus Ángeli Ángelo Ángelis Ángelos Éxcita Éxiit Ítaque Inítium Ómnia ómnia ópera bráchium ' +
+ 'beáti Cǽsare confráctum dédimus desérto diébus eléctum fácie fáciens família famílias fílium fúerit Galilǽa grátia habéret ' +
+ 'importúne ióta Ioánnem Iudǽam iustítiam Léctio lúceat magístros obtíneat Dómini Dóminus pastóres prǽside regiónis sacerdótum ' +
+ 'salutáre secúndum vítia vocátur').split(' ').forEach(function (m) { ACCENTS[sansAccent(m)] = m; });
+ACCENTS.Ephraim = 'Ephraïm';
+function sansAccent(m) { return m.normalize('NFD').replace(/[\u0301]/g, ''); }
+
+/* ---- Lecture des fichiers ---- */
+var avertissements = [];
+function lireFichier(nom) {
+  var chemins = ['missa/Latin/', 'horas/Latin/'].map(function (d) { return path.join(DEPOT, d + nom + '.txt'); });
+  return chemins.filter(fs.existsSync).map(function (c) { return fs.readFileSync(c, 'utf8').replace(/\r\n/g, '\n'); });
+}
+/* Contenu d'une section : première occurrence sans condition */
+function section(fichier, nom, profondeur) {
+  if ((profondeur || 0) > 6) throw new Error('renvois en boucle : ' + fichier + ':' + nom);
+  var textes = lireFichier(fichier), trouve = null;
+  textes.some(function (t) {
+    var blocs = t.split(/^(?=\[)/m).filter(function (b) { return b.indexOf('[' + nom + ']') === 0; });
+    if (blocs.length > 1 || (blocs[0] && /^\(/m.test(blocs[0]))) avertissements.push(fichier + ' : variantes de [' + nom + '], à contrôler');
+    if (blocs.length) trouve = blocs[0].replace(/^\[[^\n]*\n/, '').trim();
+    return trouve !== null;
+  });
+  if (trouve === null) return null;
+  /* Les variantes suivent la forme ordinaire, après une ligne « (… ) » */
+  trouve = trouve.split(/^\((?:sed|rubrica|si|deinde)[^\n]*\)\s*$/m)[0].trim();
+  var r = /^@([^:\n]+)(?::([^:\n]+))?$/m.exec(trouve);
+  if (r && trouve === r[0]) return section(r[1], r[2] || nom, (profondeur || 0) + 1);
+  return trouve;
+}
+
+/* ---- Graphie du site ---- */
+function graphie(s) {
+  return s.replace(/j/g, 'i').replace(/J/g, 'I')
+    .replace(/([Cc])(?:œ|oe)l/g, '$1æl').replace(/([Pp])œnit/g, '$1ænit')
+    .replace(/\(Hic genufléctitur\)|\(Hic genuflectitur\)/g, '({Hic genuflectitur})')
+    .replace(/\((Allelúia(?:, allelúia)?)\.\)/g, '({T. P.} $1.)')
+    .replace(/[A-Za-zÀ-ÿŒœǼǽ]+/g, function (m) {
+      var nu = sansAccent(m);
+      return Object.prototype.hasOwnProperty.call(ACCENTS, nu) && (m === nu || m === 'fámilia' || m === 'háberet') ? ACCENTS[nu] : m;
+    })
+    .replace(/\+\+/g, '+').replace(/¶/g, '')
+    .replace(/\s*([;:!?])/g, ' $1').replace(/[ \t]+/g, ' ').trim();
+}
+
+function finir(ligne) { return /[.!?})]$/.test(ligne) ? ligne : ligne.replace(/,?$/, '.'); }
+
+/* Lignes d'une section : références (!…), conclusion ($…), textes */
+function analyser(brut) {
+  var p = { refs: [], lignes: [], conclusion: '', titre: '' };
+  brut.split('\n').forEach(function (l) {
+    l = l.trim();
+    if (!l || l === '_') return;
+    if (l.charAt(0) === '!') { p.refs.push(l.slice(1).trim()); p.lignes.push({ ref: l.slice(1).trim() }); return; }
+    if (l.charAt(0) === '$') { p.conclusion = CONCLUSIONS[l.slice(1).replace(/\.$/, '')] || ''; return; }
+    if (l.charAt(0) === '&') { p.lignes.push({ gloria: true }); return; }
+    p.lignes.push({ la: graphie(l.replace(/^v\. /, '').replace(/^V\. /, '℣. ')) });
+  });
+  return p;
+}
+
+function importer(code) {
+  var m = MESSES[code], r = {};
+  if (!m) throw new Error('messe inconnue : ' + code + ' (à ajouter dans MESSES)');
+  function lire(piece, sec) {
+    var propre = m.pieces && m.pieces[piece];
+    if (propre) return section(propre.split(':')[0], propre.split(':')[1]);
+    var t = section(m.fichier, sec);
+    return t === null && m.commun ? section(m.commun, sec) : t;
+  }
+  function simple(brut, nom) {
+    var p = analyser(brut);
+    var o = { la: p.lignes.filter(function (l) { return l.la; }).map(function (l) { return l.la; }).join('\n') };
+    if (nom) o.la = o.la.replace(/\bN\./, nom);
+    if (p.refs.length) o.reference = p.refs.join(' ; ');
+    if (p.conclusion) o.conclusion = p.conclusion;
+    return o;
+  }
+  /* Lecture : la première ligne est l'annonce (« Léctio Isaíæ Prophétæ ») */
+  function lecture(brut) {
+    var l = brut.split('\n'), o = simple(l.slice(1).join('\n'));
+    o.titre_la = graphie(l[0]).replace(/\s*\+\s*/g, ' ').replace(/\.$/, '') + '.';
+    return o;
+  }
+  /* Graduel, Alléluia et trait, réunis dans la même section */
+  function chants(brut, dans) {
+    var parts = { graduel: [], alleluia: [], trait: [] }, refs = { graduel: [], alleluia: [], trait: [] }, ou = 'graduel';
+    analyser(brut).lignes.forEach(function (l) {
+      if (l.ref === 'Tractus') { ou = 'trait'; return; }
+      if (l.ref) { refs[ou].push(l.ref); return; }
+      var a = /^(.*?)\s*(Allelúia, allelúia[.,])$/.exec(l.la);
+      if (a) { if (a[1]) parts[ou].push(a[1]); ou = 'alleluia'; parts.alleluia.push('Allelúia, allelúia.'); return; }
+      /* la base omet parfois le signe ℣. d'un verset, ou son point final */
+      parts[ou].push(finir(parts[ou].length && !/^℣/.test(l.la) ? '℣. ' + l.la : l.la));
+    });
+    if (m.trait) { parts.trait = parts.graduel; refs.trait = refs.graduel; parts.graduel = []; }
+    Object.keys(parts).forEach(function (k) {
+      if (!parts[k].length) return;
+      dans[k] = { la: parts[k].join('\n') };
+      if (refs[k].length) dans[k].reference = refs[k].join(' ; ');
+    });
+  }
+
+  Object.keys(SECTIONS).forEach(function (piece) {
+    if (m.seulement && m.seulement.indexOf(piece) === -1) return;
+    var brut = lire(piece, SECTIONS[piece]);
+    if (!brut) return;
+    if (piece === 'graduel') { chants(brut, r); return; }
+    if (piece === 'epitre' || piece === 'evangile') { r[piece] = lecture(brut); return; }
+    if (piece === 'introit') {
+      /* antienne, psaume, Glória Patri ; la reprise de l'antienne n'est pas recopiée */
+      var p = analyser(brut), t = p.lignes.filter(function (l) { return l.la; });
+      r.introit = { la: finir(t[0].la) + '\nPs. ' + finir(t[1].la) + '\n℣. Glória Patri.', reference: p.refs.join(' ; ') };
+      return;
+    }
+    if (piece === 'oraison_sur_peuple') {
+      brut = brut.split('\n').filter(function (l) { return !/Orémus|Humiliáte/.test(l) && !/^!Oratio/.test(l); }).join('\n');
+    }
+    r[piece] = simple(brut, m.noms && m.noms[piece]);
+  });
+  /* Leçons qui précèdent l'épître (Quatre-Temps) */
+  for (var i = 1; i <= 5; i++) {
+    var lec = section(m.fichier, 'LectioL' + i);
+    if (!lec) break;
+    var o = {}, h = lec.split(/^!Hymnus$/m);
+    o.lecon = lecture(h[0]);
+    if (h[1]) o.hymne = simple(h[1]);
+    var g = section(m.fichier, 'GradualeL' + i);
+    if (g) { var t = m.trait; m.trait = false; chants(g, o); m.trait = t; }
+    o.oraison = simple(section(m.fichier, 'OratioL' + i));
+    (r.lectures = r.lectures || []).push(o);
+  }
+  if (m.pieces && m.pieces.communicantes) r.communicantes = simple(lire('communicantes'));
+  if (m.pascal) {
+    var q = {};
+    chants(section(m.pascal.split(':')[0], m.pascal.split(':')[1]), q);
+    r.temps_pascal = { alleluia: q.alleluia };
+  }
+  Object.keys(m.autres || {}).forEach(function (piece) {
+    var brut = section(m.autres[piece].split(':')[0], m.autres[piece].split(':')[1]);
+    r[piece].autres = [piece === 'epitre' ? lecture(brut) : simple(brut)];
+  });
+  return r;
+}
+
+module.exports = { importer: importer, MESSES: MESSES };
+
+if (require.main === module) {
+  if (!fs.existsSync(DEPOT)) {
+    console.log('Base d’import absente (sources/divinum-officium/) : elle n’est pas publiée avec le site.');
+    process.exit(0);
+  }
+  var codes = process.argv.slice(2);
+  if (!codes.length) { console.log('Donner un ou plusieurs codes de messe, ou « tout ».'); process.exit(1); }
+  if (codes[0] === 'tout') codes = Object.keys(MESSES);
+  var base = fs.existsSync(SORTIE) ? JSON.parse(fs.readFileSync(SORTIE, 'utf8')) : {};
+  codes.forEach(function (c) { base[c] = importer(c); console.log(c + ' : ' + Object.keys(base[c]).join(', ')); });
+  if (!fs.existsSync(path.dirname(SORTIE))) fs.mkdirSync(path.dirname(SORTIE), { recursive: true });
+  fs.writeFileSync(SORTIE, JSON.stringify(base, null, 1) + '\n');
+  avertissements.filter(function (a, i, t) { return t.indexOf(a) === i; }).forEach(function (a) { console.log('À contrôler : ' + a); });
+  console.log('Écrit : sources/propre/base.json');
+}

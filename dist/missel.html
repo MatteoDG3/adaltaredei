@@ -686,7 +686,6 @@ div.fenetre {
 .vue[hidden] { display: none; }
 .titre-vue { font-size: 1.6rem; margin: var(--espace-3) 0 var(--espace-2); }
 .avis-traduction { font-size: var(--taille-petite); font-style: italic; }
-.attente { margin-top: var(--espace-4); font-style: italic; color: var(--encre-douce); }
 
 /* Grande division (Messe des catéchumènes…) : petites capitales centrées */
 .section-missel {
@@ -741,6 +740,44 @@ div.fenetre {
 .titre-preface .reference { font-variant-caps: normal; letter-spacing: normal; font-style: italic; color: var(--encre-douce); }
 .marque-france { margin: 0 0 var(--espace-1); font-style: italic; font-size: var(--taille-petite); }
 
+/* ---------- Vue « Propre » ---------- */
+
+/* Messe du jour et liste des messes en ligne */
+.avis-propre { margin: var(--espace-3) 0; font-style: italic; }
+.messe-du-jour { margin: var(--espace-4) 0; }
+.titre-groupe {
+  margin: var(--espace-4) 0 var(--espace-1);
+  font-size: 1em;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+.titre-groupe .reference { font-variant-caps: normal; letter-spacing: normal; font-style: italic; color: var(--encre-douce); }
+.liste-messes { list-style: none; margin: 0 0 var(--espace-3); padding: 0; }
+.liste-messes a { display: flex; align-items: center; min-height: var(--cible-tactile); line-height: 1.3; }
+.groupe-propre, #propre-liste { scroll-margin-top: var(--espace-3); }
+
+/* Une messe : station, pièces dans l'ordre du missel */
+.station-propre { margin: 0 0 var(--espace-2); font-style: italic; }
+.piece-propre { margin: var(--espace-4) 0 0; scroll-margin-top: var(--espace-3); }
+.piece-propre .titre-partie-messe { margin-bottom: var(--espace-1); }
+.rubrique-propre { margin: 0 0 var(--espace-1); }
+/* Référence biblique, sous le titre de la pièce */
+.reference-propre { margin: 0 0 var(--espace-1); font-style: italic; font-size: var(--taille-petite); color: var(--encre-douce); }
+/* Titre d'une lecture (« Léctio Isaíæ Prophétæ. ») : en italique */
+.bilingue.titre-lecture > p { font-style: italic; }
+.piece-propre .bilingue { margin-bottom: var(--espace-2); }
+/* « Ps. » en tête de ligne : rouge et en romain, comme ℣ et ℟ */
+.signe-psaume { color: var(--rouge); font-style: normal; }
+/* Leçons des Quatre-Temps et autres textes permis */
+.lecture-propre { margin: var(--espace-3) 0 0; }
+.sous-piece { margin: var(--espace-2) 0 0; }
+.sous-piece .titre-partie-messe { font-size: 0.95em; }
+.autre-texte { margin: var(--espace-3) 0 0; padding-left: var(--espace-3); border-left: 1px solid var(--filet); }
+.renvoi-propre { margin: var(--espace-1) 0 0; font-size: var(--taille-petite); font-style: italic; }
+.liens-propre { margin: var(--espace-5) 0 0; padding-top: var(--espace-3); border-top: 1px solid var(--filet); }
+.liens-propre a, .renvoi-propre a { display: inline-block; min-height: var(--cible-tactile); line-height: var(--cible-tactile); }
+
 /* Niveaux */
 .marque-verifier, .marque-usage { margin: var(--espace-1) 0 0; font-size: var(--taille-petite); color: var(--encre-douce); }
 .marque-usage { font-style: italic; }
@@ -787,7 +824,7 @@ div.fenetre {
 @media print {
   @page { size: A4; margin: 15mm 16mm; }
   body { font-size: 10.5pt; }
-  .colonne-missel, .choix-vue, .lien-rubrique, .propre .discret { display: none !important; }
+  .colonne-missel, .choix-vue, .lien-rubrique, .propre .discret, .liens-propre { display: none !important; }
   .tete-missel { padding: 0 0 var(--espace-2); }
   .texte-missel { padding: 0; max-width: none; }
   /* Toujours le latin et le français en regard */
@@ -797,10 +834,11 @@ div.fenetre {
   .affichage-la .bilingue > [lang="fr"], .affichage-fr .bilingue > [lang="la"] { display: block; }
   .bilingue > [lang="fr"] { margin-top: 0; }
   /* Rubriques : rouge, et un signe « ¶ » lisible en noir et blanc */
-  .rubrique-missel .rubrique::before, .lien-propre::before { content: "¶\00a0"; }
-  .element, .titre-partie-messe, .preface .bilingue { break-inside: avoid; }
+  .rubrique-missel .rubrique::before, .lien-propre::before, .rubrique-propre::before { content: "¶\00a0"; }
+  .element, .titre-partie-messe, .preface .bilingue, .piece-propre .bilingue { break-inside: avoid; }
+  .renvoi-propre a { min-height: 0; line-height: inherit; }
   .liste-prefaces { display: none; }
-  .titre-partie-messe { break-after: avoid; }
+  .titre-partie-messe, .titre-lecture, .reference-propre, .rubrique-propre { break-after: avoid; }
   a { text-decoration: none; }
 }
 
@@ -847,7 +885,7 @@ div.fenetre {
           <label class="case"><input type="radio" name="affichage" value="la"> Latin seul</label>
           <label class="case"><input type="radio" name="affichage" value="fr"> Français seul</label>
         </fieldset>
-        <fieldset>
+        <fieldset id="choix-forme">
           <legend>Forme de la messe</legend>
           <label class="case"><input type="radio" name="forme" value="basse" checked> Messe basse</label>
           <label class="case"><input type="radio" name="forme" value="chantee"> Messe chantée</label>
@@ -868,17 +906,20 @@ div.fenetre {
         <noscript><p>L’affichage de l’Ordinaire demande JavaScript.</p></noscript>
       </section>
 
-      <!-- Vue « Propre » : vide jusqu'à l'arrivée de l'Ordo -->
+      <!-- Vue « Propre » : remplie par js/missel.js (messe du jour et liste,
+           ou une messe : missel.html#propre-<code>) -->
       <section id="propre" class="vue" aria-labelledby="titre-propre" hidden>
-        <h2 id="titre-propre" class="titre-vue">Propre de la messe<small lang="la">Proprium Missæ</small></h2>
-        <p class="attente">Les textes propres de la messe du jour seront ajoutés avec l’Ordo.</p>
+        <div id="contenu-propre">
+          <h2 id="titre-propre" class="titre-vue">Propre de la messe<small lang="la">Próprium Missæ</small></h2>
+        </div>
+        <noscript><p>L’affichage du propre demande JavaScript.</p></noscript>
       </section>
     </main>
   </div>
 
   <!-- Pied de page commun -->
   <footer class="pied-site">
-    <p>Sources : <i lang="la">Missale Romanum</i>, édition typique de 1962 ; Code des rubriques de 1960. Traduction française de l’auteur du site, révisée pour le site.</p>
+    <p>Sources : <i lang="la">Missale Romanum</i>, édition typique de 1962 ; Code des rubriques de 1960. Traduction française de l’auteur du site, révisée pour le site ; épîtres et évangiles du propre d’après l’abbé Fillion.</p>
     <p>Les passages marqués ‡ sont à vérifier dans un missel imprimé.</p>
   </footer>
 
@@ -2705,6 +2746,2015 @@ var MISSEL_PREFACES = (function () {
 
 </script>
   <script>
+/* ---- js/donnees-missel/conclusions.js ---- */
+/* =========================================================================
+   conclusions.js — Conclusions des oraisons du propre
+   -------------------------------------------------------------------------
+   Une oraison du propre (collecte, secrète, postcommunion, oraison sur le
+   peuple) porte un code de conclusion (champ « conclusion ») ; le texte
+   n'est écrit qu'ici. Latin : Code des rubriques de 1960 (Missel de 1962),
+   accents ajoutés. Français : traduction du site, sur le modèle
+   du *Per eúndem* de l'Ordinaire (après le Pater).
+   L'oraison se termine, en latin, par « : » ou par « . », en français par
+   un point ; la conclusion suit, avec une majuscule.
+   ========================================================================= */
+
+var MISSEL_CONCLUSIONS = {
+  'per-dominum': {
+    la: 'Per Dóminum nostrum Iesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.',
+    fr: 'Par Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.'
+  },
+  'per-eundem': {
+    la: 'Per eúndem Dóminum nostrum Iesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.',
+    fr: 'Par le même Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.'
+  },
+  'qui-tecum': {
+    la: 'Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.',
+    fr: 'Lui qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.'
+  },
+  'qui-vivis': {
+    la: 'Qui vivis et regnas cum Deo Patre in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.',
+    fr: 'Vous qui, étant Dieu, vivez et régnez avec Dieu le Père dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.'
+  }
+};
+
+</script>
+  <script>
+/* ---- js/donnees-missel/propre-temps-avent.js ---- */
+/* =========================================================================
+   propre-temps-avent.js — Propre de la messe : temps de l’Avent
+   -------------------------------------------------------------------------
+   Format des données et règles : .claude/rules/missel.md. Origine des
+   textes et corrections du latin : SOURCES-MISSEL.md. Chaque messe porte
+   le code que lui donne l'Ordo. Dans un texte, { } entoure une rubrique.
+   ========================================================================= */
+
+var MISSEL_PROPRE_TEMPS_AVENT = [
+  {
+    code: 'quatre-temps-avent-samedi',
+    titre_la: 'Sábbato Quátuor Témporum Advéntus',
+    titre_fr: 'Samedi des Quatre-Temps de l’Avent',
+    station: 'à Saint-Pierre',
+    preface: 'avent',
+    rubrique: 'Hors de la messe conventuelle et de la messe d’ordination, la forme brève est permise : la collecte, la première leçon avec son graduel, puis, après *Dóminus vobíscum* et sans *Flectámus génua*, l’oraison qui la suit, l’épître, le trait et l’évangile.',
+    introit: {
+      reference: 'Psaume 79, 4 et 2',
+      la: 'Veni, et osténde nobis fáciem tuam, Dómine, qui sedes super Chérubim : et salvi érimus.\nPs. Qui regis Israël, inténde : qui dedúcis, velut ovem, Ioseph.\n℣. Glória Patri.',
+      fr: 'Venez, et montrez-nous votre visage, Seigneur, vous qui siégez sur les Chérubins, et nous serons sauvés.\nPs. Vous qui gouvernez Israël, soyez attentif, vous qui conduisez Joseph comme une brebis.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      rubrique: 'Avant l’oraison : *Orémus. Flectámus génua. Leváte.*',
+      la: 'Deus, qui cónspicis, quia ex nostra pravitáte afflígimur : concéde propítius ; ut ex tua visitatióne consolémur :',
+      fr: 'Ô Dieu, qui voyez combien nous sommes affligés par notre propre malice, accordez-nous, dans votre bonté, d’être consolés par votre visite.',
+      conclusion: 'qui-vivis',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    lectures: [
+      {
+        lecon: {
+          reference: 'Isaïe 19, 20-22',
+          titre_la: 'Léctio Isaíæ Prophétæ.',
+          titre_fr: 'Lecture du prophète Isaïe.',
+          la: 'In diébus illis : Clamábunt ad Dóminum a fácie tribulántis, et mittet eis salvatórem, et propugnatórem, qui líberet eos. Et cognoscétur Dóminus ab Ægýpto, et cognóscent Ægýptii Dóminum in die illa : et colent eum in hóstiis, et in munéribus : et vota vovébunt Dómino, et solvent. Et percútiet Dóminus Ægýptum plaga, et sanábit eam : et reverténtur ad Dóminum, et placábitur eis, et sanábit eos Dóminus Deus noster.',
+          fr: 'En ces jours-là, ils crieront au Seigneur en face de l’oppresseur, et il leur enverra un sauveur et un défenseur qui les délivrera. Alors le Seigneur sera connu de l’Égypte, et les Égyptiens connaîtront le Seigneur en ce jour-là ; ils l’honoreront par des sacrifices et des oblations ; ils feront des vœux au Seigneur, et ils les accompliront. Le Seigneur frappera l’Égypte d’une plaie, et il la guérira ; et ils reviendront au Seigneur, et il leur deviendra favorable, et le Seigneur notre Dieu les guérira.',
+          origine_texte: 'source',
+          origine_fr: 'fillion',
+          revise: true,
+          niveau: 'rubrique'
+        },
+        graduel: {
+          reference: 'Psaume 18, 7 et 2',
+          la: 'A summo cælo egréssio eius : et occúrsus eius usque ad summum eius.\n℣. Cæli enárrant glóriam Dei : et ópera mánuum eius annúntiat firmaméntum.',
+          fr: 'Il part du plus haut du ciel, et sa course s’achève à l’autre sommet.\n℣. Les cieux racontent la gloire de Dieu, et le firmament annonce l’ouvrage de ses mains.',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        },
+        oraison: {
+          rubrique: 'Avant l’oraison : *Orémus. Flectámus génua. Leváte.*',
+          la: 'Concéde, quǽsumus, omnípotens Deus : ut, qui sub peccáti iugo ex vetústa servitúte deprímimur ; exspectáta unigéniti Fílii tui nova nativitáte liberémur :',
+          fr: 'Accordez, nous vous en prions, Dieu tout-puissant, que nous, qui sommes accablés sous le joug du péché par une ancienne servitude, nous soyons délivrés par la nouvelle naissance, si attendue, de votre Fils unique.',
+          conclusion: 'qui-tecum',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        }
+      },
+      {
+        lecon: {
+          reference: 'Isaïe 35, 1-7',
+          titre_la: 'Léctio Isaíæ Prophétæ.',
+          titre_fr: 'Lecture du prophète Isaïe.',
+          la: 'Hæc dicit Dóminus : Lætábitur desérta et ínvia, et exsultábit solitúdo, et florébit quasi lílium. Gérminans germinábit, et exsultábit lætabúnda et laudans : glória Líbani data est ei : decor Carméli, et Saron, ipsi vidébunt glóriam Dómini, et decórem Dei nostri. Confortáte manus dissolútas, et génua debília roboráte. Dícite pusillánimis : Confortámini, et nolíte timére : ecce, Deus vester ultiónem addúcet retributiónis : Deus ipse véniet, et salvábit vos. Tunc aperiéntur óculi cæcórum, et aures surdórum patébunt. Tunc sáliet sicut cervus claudus, et apérta erit lingua mutórum : quia scissæ sunt in desérto aquæ, et torréntes in solitúdine. Et quæ erat árida, erit in stagnum, et sítiens in fontes aquárum : ait Dóminus omnípotens.',
+          fr: 'Voici ce que dit le Seigneur : Le pays désert et sans chemin se réjouira, la solitude sera dans l’allégresse et fleurira comme un lis. Elle poussera et germera, elle tressaillira de joie et de louanges ; la gloire du Liban lui sera donnée, la beauté du Carmel et de Saron ; ils verront eux-mêmes la gloire du Seigneur, et la beauté de notre Dieu. Fortifiez les mains languissantes, et affermissez les genoux qui chancellent. Dites aux pusillanimes : Prenez courage et ne craignez point ; voici votre Dieu qui apporte la vengeance et les représailles ; Dieu lui-même viendra, et il vous sauvera. Alors les yeux des aveugles verront, et les oreilles des sourds seront ouvertes. Alors le boiteux bondira comme un cerf, et la langue des muets sera déliée ; car des eaux jailliront dans le désert, et des torrents dans la solitude. La terre aride se changera en étang, et la terre desséchée, en fontaines d’eaux, dit le Seigneur tout-puissant.',
+          origine_texte: 'source',
+          origine_fr: 'fillion',
+          revise: true,
+          niveau: 'rubrique'
+        },
+        graduel: {
+          reference: 'Psaume 18, 6 et 7',
+          la: 'In sole pósuit tabernáculum suum : et ipse tamquam sponsus procédens de thálamo suo.\n℣. A summo cælo egréssio eius : et occúrsus eius usque ad summum eius.',
+          fr: 'Dans le soleil il a établi sa tente, et il est lui-même comme l’époux qui sort de sa chambre nuptiale.\n℣. Il part du plus haut du ciel, et sa course s’achève à l’autre sommet.',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        },
+        oraison: {
+          rubrique: 'Avant l’oraison : *Orémus. Flectámus génua. Leváte.*',
+          la: 'Indígnos nos, quǽsumus, Dómine, fámulos tuos, quos actiónis própriæ culpa contrístat, unigéniti Fílii tui advéntu lætífica :',
+          fr: 'Nous, vos indignes serviteurs, que contriste la faute de nos propres actions, réjouissez-nous, nous vous en prions, Seigneur, par l’avènement de votre Fils unique.',
+          conclusion: 'qui-tecum',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        }
+      },
+      {
+        lecon: {
+          reference: 'Isaïe 40, 9-11',
+          titre_la: 'Léctio Isaíæ Prophétæ.',
+          titre_fr: 'Lecture du prophète Isaïe.',
+          la: 'Hæc dicit Dóminus : Super montem excélsum ascénde tu, qui evangelízas Sion : exálta in fortitúdine vocem tuam, qui evangelízas Ierúsalem : exálta, noli timére. Dic civitátibus Iuda : Ecce Deus vester : ecce, Dóminus Deus in fortitúdine véniet, et brácchium eius dominábitur : ecce, merces eius cum eo, et opus illíus coram illo. Sicut pastor gregem suum pascet : in brácchio suo congregábit agnos, et in sinu suo levábit, Dóminus Deus noster.',
+          fr: 'Voici ce que dit le Seigneur : Monte sur une haute montagne, toi qui annonces la bonne nouvelle à Sion ; élève ta voix avec force, toi qui annonces la bonne nouvelle à Jérusalem ; élève-la, ne crains point. Dis aux villes de Juda : Voici votre Dieu, voici que le Seigneur Dieu vient avec puissance, et son bras dominera ; sa récompense est avec lui, et son œuvre est devant lui. Comme un pasteur il fera paître son troupeau ; il réunira les agneaux dans ses bras, et il les prendra dans son sein, le Seigneur notre Dieu.',
+          origine_texte: 'source',
+          origine_fr: 'fillion',
+          revise: true,
+          niveau: 'rubrique'
+        },
+        graduel: {
+          reference: 'Psaume 79, 20 et 3',
+          la: 'Dómine Deus virtútum, convérte nos : et osténde fáciem tuam, et salvi érimus.\n℣. Éxcita, Dómine, poténtiam tuam, et veni, ut salvos fácias nos.',
+          fr: 'Seigneur, Dieu des armées, convertissez-nous ; montrez votre visage, et nous serons sauvés.\n℣. Réveillez, Seigneur, votre puissance, et venez, pour nous sauver.',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        },
+        oraison: {
+          rubrique: 'Avant l’oraison : *Orémus. Flectámus génua. Leváte.*',
+          la: 'Præsta, quǽsumus, omnípotens Deus : ut Fílii tui ventúra solémnitas, et præséntis nobis vitæ remédia cónferat, et prǽmia ætérna concédat.',
+          fr: 'Faites, nous vous en prions, Dieu tout-puissant, que la solennité prochaine de votre Fils nous apporte les remèdes de la vie présente et nous accorde les récompenses éternelles.',
+          conclusion: 'per-eundem',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        }
+      },
+      {
+        lecon: {
+          reference: 'Isaïe 45, 1-8',
+          titre_la: 'Léctio Isaíæ Prophétæ.',
+          titre_fr: 'Lecture du prophète Isaïe.',
+          la: 'Hæc dicit Dóminus christo meo Cyro, cuius apprehéndi déxteram, ut subíciam ante fáciem eius gentes, et dorsa regum vertam, et apériam coram eo iánuas, et portæ non claudéntur. Ego ante te ibo : et gloriósos terræ humiliábo : portas ǽreas cónteram, et vectes férreos confríngam. Et dabo tibi thesáuros abscónditos, et arcána secretórum : ut scias quia ego Dóminus, qui voco nomen tuum, Deus Israël. Propter servum meum Iacob, et Israël eléctum meum, et vocávi te nómine tuo : assimilávi te, et non cognovísti me. Ego Dóminus, et non est ámplius : extra me non est Deus : accínxi te, et non cognovísti me : ut sciant hi, qui ab ortu solis, et qui ab occidénte, quóniam absque me non est. Ego Dóminus, et non est alter, formans lucem, et creans ténebras, fáciens pacem, et creans malum : ego Dóminus fáciens ómnia hæc. Roráte, cæli, désuper, et nubes pluant iustum : aperiátur terra, et gérminet salvatórem : et iustítia oriátur simul : ego Dóminus creávi eum.',
+          fr: 'Voici ce que dit le Seigneur à mon christ Cyrus, que j’ai pris par la main pour lui assujettir les nations, pour mettre les rois en fuite, pour ouvrir devant lui les portes sans qu’aucune lui soit fermée : J’irai devant toi, et j’humilierai les grands de la terre ; je romprai les portes d’airain, et je briserai les gonds de fer ; et je te donnerai des trésors cachés et des richesses enfouies dans le secret, afin que tu saches que je suis le Seigneur, qui t’ai appelé par ton nom, le Dieu d’Israël ; à cause de Jacob mon serviteur, et d’Israël mon élu, je t’ai appelé par ton nom ; j’ai tracé ton portrait, et tu ne m’as pas connu. Je suis le Seigneur, et il n’y en a pas d’autre ; hors de moi il n’y a pas de Dieu. Je t’ai ceint, et tu ne m’as pas connu ; afin que l’on sache, du lever du soleil au couchant, qu’il n’y a pas de Dieu hors de moi. Je suis le Seigneur, et il n’y en a pas d’autre. Je forme la lumière et je crée les ténèbres, je fais la paix et je crée les maux : je suis le Seigneur qui fais toutes ces choses. Cieux, répandez d’en haut votre rosée, et que les nuées fassent pleuvoir le juste ; que la terre s’ouvre, et qu’elle germe le sauveur, et que la justice naisse en même temps. Moi, le Seigneur, je l’ai créé.',
+          origine_texte: 'source',
+          origine_fr: 'fillion',
+          niveau: 'rubrique'
+        },
+        graduel: {
+          reference: 'Psaume 79, 3, 2 et 3',
+          la: 'Éxcita, Dómine, poténtiam tuam, et veni, ut salvos fácias nos.\n℣. Qui regis Israël, inténde : qui dedúcis, velut ovem, Ioseph : qui sedes super Chérubim, appáre coram Ephraïm, Béniamin, et Manásse.',
+          fr: 'Réveillez, Seigneur, votre puissance, et venez, pour nous sauver.\n℣. Vous qui gouvernez Israël, soyez attentif, vous qui conduisez Joseph comme une brebis ; vous qui siégez sur les Chérubins, paraissez devant Éphraïm, Benjamin et Manassé.',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        },
+        oraison: {
+          rubrique: 'Avant l’oraison : *Orémus. Flectámus génua. Leváte.*',
+          la: 'Preces pópuli tui, quǽsumus, Dómine, cleménter exáudi : ut, qui iuste pro peccátis nostris afflígimur, pietátis tuæ visitatióne consolémur :',
+          fr: 'Exaucez avec clémence, nous vous en prions, Seigneur, les prières de votre peuple, afin que, justement affligés pour nos péchés, nous soyons consolés par la visite de votre bonté.',
+          conclusion: 'qui-vivis',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        }
+      },
+      {
+        lecon: {
+          rubrique: 'À la fin de cette leçon, on ne répond pas *Deo grátias* : l’hymne suit aussitôt.',
+          reference: 'Daniel 3, 47-51',
+          titre_la: 'Léctio Daniélis Prophétæ.',
+          titre_fr: 'Lecture du prophète Daniel.',
+          la: 'In diébus illis : Ángelus Dómini descéndit cum Azaría, et sóciis eius in fornácem : et excússit flammam ignis de fornáce, et fecit médium fornácis quasi ventum roris flantem. Flamma autem effundebátur super fornácem cúbitis quadragínta novem : et erúpit, et incéndit quos réperit iuxta fornácem de Chaldǽis minístros regis, qui eam incendébant. Et non tétigit eos omníno ignis, neque contristávit, nec quidquam moléstiæ íntulit. Tunc hi tres quasi ex uno ore laudábant, et glorificábant, et benedicébant Deum in fornáce, dicéntes :',
+          fr: 'En ces jours-là, l’ange du Seigneur descendit auprès d’Azarias et de ses compagnons dans la fournaise, et il écarta les flammes et le feu de la fournaise, et il fit au milieu de la fournaise comme un vent de rosée qui soufflait. Or la flamme s’élevait quarante-neuf coudées de haut au-dessus de la fournaise ; et elle s’élança et brûla ceux des Chaldéens qu’elle trouva près de la fournaise, les serviteurs du roi qui l’attisaient. Et le feu ne les toucha nullement ; il ne les incommoda pas et ne leur causa aucune peine. Alors ces trois hommes, comme d’une seule bouche, louaient, glorifiaient et bénissaient Dieu dans la fournaise, en disant :',
+          origine_texte: 'source',
+          origine_fr: 'fillion',
+          revise: true,
+          niveau: 'rubrique'
+        },
+        hymne: {
+          reference: 'Daniel 3, 52-56',
+          la: 'Benedíctus es, Dómine Deus patrum nostrórum. Et laudábilis, et gloriósus in sǽcula.\nEt benedíctum nomen glóriæ tuæ, quod est sanctum. Et laudábile, et gloriósum in sǽcula.\nBenedíctus es in templo sancto glóriæ tuæ. Et laudábilis, et gloriósus in sǽcula.\nBenedíctus es super thronum sanctum regni tui. Et laudábilis, et gloriósus in sǽcula.\nBenedíctus es super sceptrum divinitátis tuæ. Et laudábilis, et gloriósus in sǽcula.\nBenedíctus es, qui sedes super Chérubim, íntuens abýssos. Et laudábilis, et gloriósus in sǽcula.\nBenedíctus es, qui ámbulas super pennas ventórum, et super undas maris. Et laudábilis, et gloriósus in sǽcula.\nBenedícant te omnes Ángeli, et Sancti tui. Et laudent te, et gloríficent in sǽcula.\nBenedícant te cæli, terra, mare, et ómnia quæ in eis sunt. Et laudent te et gloríficent in sǽcula.\nGlória Patri, et Fílio, et Spirítui Sancto. Et laudábili, et glorióso in sǽcula.\nSicut erat in princípio, et nunc, et semper : et in sǽcula sæculórum. Amen. Et laudábili, et glorióso in sǽcula.\nBenedíctus es, Dómine Deus patrum nostrórum. Et laudábilis, et gloriósus in sǽcula.',
+          fr: 'Vous êtes béni, Seigneur, Dieu de nos pères. Et digne de louange, et glorieux dans les siècles.\nEt béni est le saint nom de votre gloire. Et digne de louange, et glorieux dans les siècles.\nVous êtes béni dans le saint temple de votre gloire. Et digne de louange, et glorieux dans les siècles.\nVous êtes béni sur le trône saint de votre royaume. Et digne de louange, et glorieux dans les siècles.\nVous êtes béni sur le sceptre de votre divinité. Et digne de louange, et glorieux dans les siècles.\nVous êtes béni, vous qui siégez sur les Chérubins et dont le regard pénètre les abîmes. Et digne de louange, et glorieux dans les siècles.\nVous êtes béni, vous qui marchez sur les ailes des vents et sur les flots de la mer. Et digne de louange, et glorieux dans les siècles.\nQue tous vos anges et vos saints vous bénissent. Et qu’ils vous louent et vous glorifient dans les siècles.\nQue les cieux, la terre, la mer et tout ce qu’ils renferment vous bénissent. Et qu’ils vous louent et vous glorifient dans les siècles.\nGloire au Père et au Fils, et au Saint-Esprit. Au Dieu digne de louange, et glorieux dans les siècles.\nComme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il. Au Dieu digne de louange, et glorieux dans les siècles.\nVous êtes béni, Seigneur, Dieu de nos pères. Et digne de louange, et glorieux dans les siècles.',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        },
+        oraison: {
+          rubrique: 'Avant l’oraison, *Dóminus vobíscum* et *Orémus*, sans *Flectámus génua*.',
+          la: 'Deus, qui tribus púeris mitigásti flammas ígnium : concéde propítius ; ut nos fámulos tuos non exúrat flamma vitiórum.',
+          fr: 'Ô Dieu, qui avez adouci pour les trois enfants les flammes du feu, accordez-nous, dans votre bonté, que la flamme des vices ne nous consume pas, nous vos serviteurs.',
+          conclusion: 'per-dominum',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        }
+      }
+    ],
+    epitre: {
+      reference: '2 Thessaloniciens 2, 1-8',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Thessalonicénses.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Thessaloniciens.',
+      la: 'Fratres : Rogámus vos per advéntum Dómini nostri Iesu Christi, et nostræ congregatiónis in ipsum : ut non cito moveámini a vestro sensu, neque terreámini, neque per spíritum, neque per sermónem, neque per epístolam tamquam per nos missam, quasi instet dies Dómini. Ne quis vos sedúcat ullo modo : quóniam nisi vénerit discéssio primum, et revelátus fúerit homo peccáti, fílius perditiónis, qui adversátur, et extóllitur supra omne quod dícitur Deus, aut quod cólitur, ita ut in templo Dei sédeat osténdens se tamquam sit Deus. Non retinétis, quod cum adhuc essem apud vos, hæc dicébam vobis ? Et nunc quid detíneat scitis, ut revelétur in suo témpore. Nam mystérium iam operátur iniquitátis : tantum ut qui tenet nunc, téneat, donec de médio fiat. Et tunc revelábitur ille iníquus, quem Dóminus Iesus interfíciet spíritu oris sui, et déstruet illustratióne advéntus sui.',
+      fr: 'Mes frères, nous vous conjurons, par l’avènement de Notre-Seigneur Jésus-Christ, et par notre réunion avec lui, de ne pas vous laisser facilement ébranler dans votre bon sens, et que vous ne soyez pas épouvantés, soit par quelque prophétie, soit par quelque parole ou quelque lettre qu’on prétendrait venir de nous, comme si le jour du Seigneur était proche. Que personne ne vous séduise en aucune manière ; car il faut que l’apostasie arrive auparavant, et qu’on ait vu paraître l’homme de péché, le fils de la perdition, l’adversaire qui s’élève au-dessus de tout ce qui est appelé Dieu, ou qui est adoré, jusqu’à s’asseoir dans le temple de Dieu, se faisant lui-même passer pour Dieu. Ne vous souvenez-vous pas que je vous ai dit ces choses, lorsque j’étais encore auprès de vous ? Et maintenant vous savez ce qui le retient, afin qu’il ne paraisse qu’en son temps. Car le mystère d’iniquité est actif déjà ; seulement il faut que celui qui le retient encore soit mis de côté. Et alors se manifestera cet impie, que le Seigneur Jésus tuera par le souffle de sa bouche, et qu’il détruira par l’éclat de son avènement.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    trait: {
+      reference: 'Psaume 79, 2-3',
+      la: 'Qui regis Israël, inténde : qui dedúcis, velut ovem, Ioseph.\n℣. Qui sedes super Chérubim, appáre coram Ephraïm, Béniamin, et Manásse.\n℣. Éxcita, Dómine, poténtiam tuam, et veni : ut salvos fácias nos.',
+      fr: 'Vous qui gouvernez Israël, soyez attentif, vous qui conduisez Joseph comme une brebis.\n℣. Vous qui siégez sur les Chérubins, paraissez devant Éphraïm, Benjamin et Manassé.\n℣. Réveillez, Seigneur, votre puissance, et venez, pour nous sauver.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Luc 3, 1-6',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'Anno quintodécimo impérii Tibérii Cǽsaris, procuránte Póntio Piláto Iudǽam, tetrárcha autem Galilǽæ Heróde, Philíppo autem fratre eius tetrárcha Iturǽæ, et Trachonítidis regiónis, et Lysánia Abilínæ tetrárcha, sub princípibus sacerdótum Anna et Cáipha : factum est verbum Dómini super Ioánnem, Zacharíæ fílium, in desérto. Et venit in omnem regiónem Iordánis, prǽdicans baptísmum pæniténtiæ in remissiónem peccatórum, sicut scriptum est in libro sermónum Isaíæ prophétæ : Vox clamántis in desérto : Paráte viam Dómini : rectas fácite sémitas eius : omnis vallis implébitur : et omnis mons, et collis humiliábitur : et erunt prava in dirécta, et áspera in vias planas : et vidébit omnis caro salutáre Dei.',
+      fr: 'La quinzième année du règne de Tibère César, Ponce Pilate étant gouverneur de la Judée ; Hérode, tétrarque de la Galilée ; Philippe, son frère, tétrarque de l’Iturée et de la province de Trachonite, et Lysanias, tétrarque de l’Abilène ; sous les grands prêtres Anne et Caïphe, la parole du Seigneur se fit entendre à Jean, fils de Zacharie, dans le désert. Et il vint dans toute la région du Jourdain, prêchant le baptême de pénitence pour la rémission des péchés, ainsi qu’il est écrit au livre des discours du prophète Isaïe : Voix de celui qui crie dans le désert : Préparez le chemin du Seigneur, rendez droits ses sentiers ; toute vallée sera comblée, et toute montagne et toute colline seront abaissées, ce qui est tortueux sera redressé, et ce qui est raboteux sera aplani ; et toute chair verra le salut de Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Zacharie 9, 9',
+      la: 'Exsúlta satis, fília Sion, prǽdica, fília Ierúsalem : ecce, Rex tuus venit tibi sanctus, et salvátor.',
+      fr: 'Réjouis-toi grandement, fille de Sion ; publie ta joie, fille de Jérusalem : voici que ton Roi vient à toi, saint et sauveur.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Sacrifíciis præséntibus, quǽsumus, Dómine, placátus inténde : ut et devotióni nostræ profíciant, et salúti.',
+      fr: 'Regardez favorablement, nous vous en prions, Seigneur, les sacrifices ici présents, afin qu’ils servent à notre dévotion et à notre salut.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 18, 6-7',
+      la: 'Exsultávit ut gigas ad curréndam viam : a summo cælo egréssio eius, et occúrsus eius usque ad summum eius.',
+      fr: 'Il s’est élancé comme un géant pour parcourir sa carrière : il part du plus haut du ciel, et sa course s’achève à l’autre sommet.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Quǽsumus, Dómine Deus noster : ut sacrosáncta mystéria, quæ pro reparatiónis nostræ munímine contulísti ; et præsens nobis remédium esse fácias, et futúrum.',
+      fr: 'Nous vous en prions, Seigneur notre Dieu : les saints mystères que vous nous avez donnés pour protéger l’œuvre de notre rétablissement, faites qu’ils soient pour nous un remède dans le présent et dans l’avenir.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'dimanche-4-avent',
+    titre_la: 'Domínica quarta Advéntus',
+    titre_fr: 'Quatrième dimanche de l’Avent',
+    station: 'aux Douze-Apôtres',
+    preface: 'avent',
+    introit: {
+      reference: 'Isaïe 45, 8 ; Psaume 18, 2',
+      la: 'Roráte, cæli, désuper, et nubes pluant iustum : aperiátur terra, et gérminet Salvatórem.\nPs. Cæli enárrant glóriam Dei : et ópera mánuum eius annúntiat firmaméntum.\n℣. Glória Patri.',
+      fr: 'Cieux, répandez d’en haut votre rosée, et que les nuées fassent pleuvoir le juste ; que la terre s’ouvre, et qu’elle germe le Sauveur.\nPs. Les cieux racontent la gloire de Dieu, et le firmament annonce l’ouvrage de ses mains.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Éxcita, quǽsumus, Dómine, poténtiam tuam, et veni : et magna nobis virtúte succúrre ; ut per auxílium grátiæ tuæ, quod nostra peccáta præpédiunt, indulgéntia tuæ propitiatiónis accéleret :',
+      fr: 'Réveillez, nous vous en prions, Seigneur, votre puissance, et venez ; secourez-nous par votre grande force, afin que, par l’aide de votre grâce, ce que retardent nos péchés, l’indulgence de votre miséricorde le hâte.',
+      conclusion: 'qui-vivis',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: '1 Corinthiens 4, 1-5',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Corínthios.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Corinthiens.',
+      la: 'Fratres : Sic nos exístimet homo ut minístros Christi, et dispensatóres mysteriórum Dei. Hic iam quǽritur inter dispensatóres, ut fidélis quis inveniátur. Mihi autem pro mínimo est, ut a vobis iúdicer, aut ab humáno die : sed neque meípsum iúdico. Nihil enim mihi cónscius sum : sed non in hoc iustificátus sum : qui autem iúdicat me, Dóminus est. Ítaque nolíte ante tempus iudicáre, quoadúsque véniat Dóminus : qui et illuminábit abscóndita tenebrárum, et manifestábit consília córdium : et tunc laus erit unicúique a Deo.',
+      fr: 'Mes frères, que les hommes nous regardent comme les ministres du Christ et les dispensateurs des mystères de Dieu. Or ce qu’on demande des dispensateurs, c’est qu’ils soient trouvés fidèles. Pour moi, je me mets fort peu en peine d’être jugé par vous, ou par un tribunal humain ; mais je ne me juge pas non plus moi-même. Car ma conscience ne me reproche rien, mais je ne suis pas justifié pour cela ; celui qui me juge, c’est le Seigneur. C’est pourquoi ne jugez point avant le temps, jusqu’à ce que vienne le Seigneur, qui mettra en lumière les choses cachées dans les ténèbres, et qui manifestera les desseins des cœurs ; et alors chacun recevra de Dieu la louange qui lui sera due.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 144, 18 et 21',
+      la: 'Prope est Dóminus ómnibus invocántibus eum : ómnibus qui ínvocant eum in veritáte.\n℣. Laudem Dómini loquétur os meum : et benedícat omnis caro nomen sanctum eius.',
+      fr: 'Le Seigneur est proche de tous ceux qui l’invoquent, de tous ceux qui l’invoquent en vérité.\n℣. Ma bouche dira la louange du Seigneur ; et que toute chair bénisse son saint nom.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      rubrique: 'Aux féries de l’Avent où l’on reprend cette messe, on dit le graduel seul, sans l’*Allelúia* ni son verset.',
+      la: 'Allelúia, allelúia.\n℣. Veni, Dómine, et noli tardáre : reláxa facínora plebis tuæ Israël. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Venez, Seigneur, et ne tardez pas ; remettez les fautes d’Israël, votre peuple. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: { renvoi: 'quatre-temps-avent-samedi' },
+    offertoire: {
+      reference: 'Luc 1, 28',
+      la: 'Ave, María, grátia plena : Dóminus tecum : benedícta tu in muliéribus, et benedíctus fructus ventris tui.',
+      fr: 'Je vous salue, Marie, pleine de grâce : le Seigneur est avec vous ; vous êtes bénie entre les femmes, et le fruit de vos entrailles est béni.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: { renvoi: 'quatre-temps-avent-samedi' },
+    communion: {
+      reference: 'Isaïe 7, 14',
+      la: 'Ecce, Virgo concípiet et páriet fílium : et vocábitur nomen eius Emmánuel.',
+      fr: 'Voici que la Vierge concevra et enfantera un fils, et son nom sera Emmanuel.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Sumptis munéribus, quǽsumus, Dómine : ut cum frequentatióne mystérii, crescat nostræ salútis efféctus.',
+      fr: 'Après avoir reçu vos dons, nous vous prions, Seigneur, qu’avec la fréquentation de ce mystère croisse l’effet de notre salut.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  }
+];
+
+</script>
+  <script>
+/* ---- js/donnees-missel/propre-temps-noel.js ---- */
+/* =========================================================================
+   propre-temps-noel.js — Propre de la messe : temps de Noël
+   -------------------------------------------------------------------------
+   Format des données et règles : .claude/rules/missel.md. Origine des
+   textes et corrections du latin : SOURCES-MISSEL.md. Chaque messe porte
+   le code que lui donne l'Ordo. Dans un texte, { } entoure une rubrique.
+   ========================================================================= */
+
+var MISSEL_PROPRE_TEMPS_NOEL = [
+  {
+    code: 'noel-nuit',
+    titre_la: 'In Nativitáte Dómini, ad primam Missam in nocte',
+    titre_fr: 'Noël, messe de la nuit',
+    station: 'à Sainte-Marie-Majeure, à la Crèche',
+    preface: 'nativite',
+    introit: {
+      reference: 'Psaume 2, 7 et 1',
+      la: 'Dóminus dixit ad me : Fílius meus es tu, ego hódie génui te.\nPs. Quare fremuérunt gentes : et pópuli meditáti sunt inánia ?\n℣. Glória Patri.',
+      fr: 'Le Seigneur m’a dit : Tu es mon Fils, je t’ai engendré aujourd’hui.\nPs. Pourquoi les nations ont-elles frémi, et les peuples ont-ils formé de vains projets ?\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, qui hanc sacratíssimam noctem veri lúminis fecísti illustratióne claréscere : da, quǽsumus ; ut, cuius lucis mystéria in terra cognóvimus, eius quoque gáudiis in cælo perfruámur :',
+      fr: 'Ô Dieu, qui avez fait resplendir cette nuit très sainte de l’éclat de la vraie lumière, accordez-nous, nous vous en prions, après avoir connu sur la terre les mystères de cette lumière, de goûter aussi ses joies dans le ciel.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Tite 2, 11-15',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Titum.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul à Tite.',
+      la: 'Caríssime : Appáruit grátia Dei Salvatóris nostri ómnibus homínibus, erúdiens nos, ut abnegántes impietátem, et sæculária desidéria, sóbrie, et iuste, et pie vivámus in hoc sǽculo, exspectántes beátam spem, et advéntum glóriæ magni Dei et Salvatóris nostri Iesu Christi : qui dedit semetípsum pro nobis : ut nos redímeret ab omni iniquitáte, et mundáret sibi pópulum acceptábilem, sectatórem bonórum óperum. Hæc lóquere, et exhortáre : in Christo Iesu Dómino nostro.',
+      fr: 'Mon bien-aimé, la grâce de Dieu notre sauveur s’est manifestée à tous les hommes ; nous enseignant à renoncer à l’impiété et aux convoitises mondaines, pour que nous vivions sobrement, et justement, et pieusement dans ce siècle, attendant la bienheureuse espérance et l’avènement de la gloire du grand Dieu et de notre Sauveur Jésus-Christ, qui s’est livré lui-même pour nous, afin de nous racheter de toute iniquité, et de se faire de nous un peuple purifié, agréable, et zélé pour les bonnes œuvres. Dis ces choses, et exhorte, en Jésus-Christ notre Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 109, 3 et 1',
+      la: 'Tecum princípium in die virtútis tuæ : in splendóribus sanctórum, ex útero ante lucíferum génui te.\n℣. Dixit Dóminus Dómino meo : Sede a dextris meis : donec ponam inimícos tuos, scabéllum pedum tuórum.',
+      fr: 'Avec toi est la souveraineté au jour de ta puissance, dans les splendeurs des saints ; de mon sein, avant l’astre du matin, je t’ai engendré.\n℣. Le Seigneur a dit à mon Seigneur : Assieds-toi à ma droite, jusqu’à ce que je fasse de tes ennemis l’escabeau de tes pieds.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 2, 7',
+      la: 'Allelúia, allelúia.\n℣. Dóminus dixit ad me : Fílius meus es tu, ego hódie génui te. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Le Seigneur m’a dit : Tu es mon Fils, je t’ai engendré aujourd’hui. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Luc 2, 1-14',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Éxiit edíctum a Cǽsare Augústo, ut describerétur univérsus orbis. Hæc descríptio prima facta est a prǽside Sýriæ Cyríno : et ibant omnes ut profiteréntur sínguli in suam civitátem. Ascéndit autem et Ioseph a Galilǽa de civitáte Názareth, in Iudǽam in civitátem David, quæ vocátur Béthlehem : eo quod esset de domo et família David, ut profiterétur cum María desponsáta sibi uxóre prægnánte. Factum est autem, cum essent ibi, impléti sunt dies ut páreret. Et péperit fílium suum primogénitum, et pannis eum invólvit, et reclinávit eum in præsépio : quia non erat eis locus in diversório. Et pastóres erant in regióne eádem vigilántes, et custodiéntes vigílias noctis super gregem suum. Et ecce, Ángelus Dómini stetit iuxta illos, et cláritas Dei circumfúlsit illos, et timuérunt timóre magno. Et dixit illis Ángelus : Nolíte timére : ecce enim, evangelízo vobis gáudium magnum, quod erit omni pópulo : quia natus est vobis hódie Salvátor, qui est Christus Dóminus, in civitáte David. Et hoc vobis signum : Inveniétis infántem pannis involútum, et pósitum in præsépio. Et súbito facta est cum Ángelo multitúdo milítiæ cæléstis, laudántium Deum, et dicéntium : Glória in altíssimis Deo, et in terra pax hóminibus bonæ voluntátis.',
+      fr: 'En ce temps-là, il parut un édit de César Auguste, ordonnant un recensement de toute la terre. Ce premier recensement fut fait par Cyrinus, gouverneur de Syrie. Et tous allaient se faire enregistrer, chacun dans sa ville. Joseph aussi monta de Nazareth, ville de Galilée, en Judée, dans la ville de David, appelée Bethléem, parce qu’il était de la maison et de la famille de David, pour se faire enregistrer avec Marie son épouse, qui était enceinte. Or il arriva, pendant qu’ils étaient là, que les jours où elle devait enfanter furent accomplis. Et elle enfanta son fils premier-né, et elle l’enveloppa de langes, et le coucha dans une crèche, parce qu’il n’y avait pas de place pour eux dans l’hôtellerie. Et il y avait, dans la même contrée, des bergers qui passaient les veilles de la nuit à la garde de leur troupeau. Et voici qu’un ange du Seigneur leur apparut, et qu’une lumière divine resplendit autour d’eux ; et ils furent saisis d’une grande crainte. Et l’ange leur dit : Ne craignez point ; car voici que je vous annonce une grande joie qui sera pour tout le peuple : c’est qu’il vous est né aujourd’hui, dans la ville de David, un Sauveur, qui est le Christ, le Seigneur. Et vous le reconnaîtrez à ce signe : Vous trouverez un enfant enveloppé de langes, et couché dans une crèche. Au même instant, il se joignit à l’ange une troupe de l’armée céleste, louant Dieu, et disant : Gloire à Dieu au plus haut des cieux, et, sur la terre, paix aux hommes de bonne volonté.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 95, 11 et 13',
+      la: 'Læténtur cæli, et exsúltet terra ante fáciem Dómini : quóniam venit.',
+      fr: 'Que les cieux se réjouissent, et que la terre exulte devant la face du Seigneur, car il vient.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Accépta tibi sit, Dómine, quǽsumus, hodiérnæ festivitátis oblátio : ut, tua grátia largiénte, per hæc sacrosáncta commércia, in illíus inveniámur forma, in quo tecum est nostra substántia :',
+      fr: 'Que l’oblation de la fête de ce jour vous soit agréable, Seigneur, nous vous en prions, afin que, par la largesse de votre grâce et par ces échanges sacrés, nous soyons trouvés conformes à celui en qui notre nature est unie à vous.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communicantes: {
+      rubrique: 'À cette messe, *noctem sacratíssimam… qua* ; aux autres messes de Noël et de l’octave, *diem sacratíssimum… quo*. Le prêtre continue comme à l’Ordinaire, à partir de *sed et beáti Ioseph*.',
+      la: 'Communicántes, et noctem sacratíssimam celebrántes, qua beátæ Maríæ intemeráta virgínitas huic mundo édidit Salvatórem : sed et memóriam venerántes, in primis eiúsdem gloriósæ semper Vírginis Maríæ, Genetrícis eiúsdem Dei et Dómini nostri Iesu Christi :',
+      fr: 'Unis dans une même communion, et célébrant la nuit très sainte où la virginité sans tache de la bienheureuse Marie a donné au monde le Sauveur, nous vénérons d’abord la mémoire de cette même glorieuse Marie toujours Vierge, Mère de ce même Jésus-Christ, notre Dieu et Seigneur,',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 109, 3',
+      la: 'In splendóribus sanctórum, ex útero ante lucíferum génui te.',
+      fr: 'Dans les splendeurs des saints, de mon sein, avant l’astre du matin, je t’ai engendré.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Da nobis, quǽsumus, Dómine Deus noster : ut, qui Nativitátem Dómini nostri Iesu Christi mystériis nos frequentáre gaudémus ; dignis conversatiónibus ad eius mereámur perveníre consórtium :',
+      fr: 'Accordez-nous, nous vous en prions, Seigneur notre Dieu, qu’ayant la joie de célébrer par ces mystères la Nativité de notre Seigneur Jésus-Christ, nous méritions, par une vie digne de lui, de parvenir à partager sa gloire.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'noel-aurore',
+    titre_la: 'In Nativitáte Dómini, ad secúndam Missam in auróra',
+    titre_fr: 'Noël, messe de l’aurore',
+    station: 'à Sainte-Anastasie',
+    preface: 'nativite',
+    introit: {
+      reference: 'Isaïe 9, 2 et 6 ; Psaume 92, 1',
+      la: 'Lux fulgébit hódie super nos : quia natus est nobis Dóminus : et vocábitur Admirábilis, Deus, Princeps pacis, Pater futúri sǽculi : cuius regni non erit finis.\nPs. Dóminus regnávit, decórem indútus est : indútus est Dóminus fortitúdinem, et præcínxit se.\n℣. Glória Patri.',
+      fr: 'La lumière brillera aujourd’hui sur nous, car le Seigneur nous est né ; et il sera appelé Admirable, Dieu, Prince de la paix, Père du siècle à venir, lui dont le règne n’aura pas de fin.\nPs. Le Seigneur règne, il s’est revêtu de beauté ; le Seigneur s’est revêtu de force, et il s’est ceint.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Da nobis, quǽsumus, omnípotens Deus : ut, qui nova incarnáti Verbi tui luce perfúndimur ; hoc in nostro respléndeat ópere, quod per fidem fulget in mente.',
+      fr: 'Accordez-nous, nous vous en prions, Dieu tout-puissant, à nous qui sommes inondés de la lumière nouvelle de votre Verbe incarné, de faire resplendir dans nos œuvres ce qui, par la foi, brille dans notre âme.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Tite 3, 4-7',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Titum.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul à Tite.',
+      la: 'Caríssime : Appáruit benígnitas et humánitas Salvatóris nostri Dei : non ex opéribus iustítiæ, quæ fécimus nos, sed secúndum suam misericórdiam salvos nos fecit per lavácrum regeneratiónis et renovatiónis Spíritus Sancti, quem effúdit in nos abúnde per Iesum Christum Salvatórem nostrum : ut iustificáti grátia ipsíus, herédes simus secúndum spem vitæ ætérnæ : in Christo Iesu Dómino nostro.',
+      fr: 'Mon bien-aimé, la bonté de Dieu, notre Sauveur, et son amour pour les hommes ont paru ; il nous a sauvés, non à cause des œuvres de justice que nous aurions faites, mais en vertu de sa miséricorde, par le bain de la régénération et du renouvellement du Saint-Esprit, qu’il a répandu sur nous abondamment par Jésus-Christ notre Sauveur, afin que, justifiés par sa grâce, nous devinssions héritiers, conformément à l’espérance de la vie éternelle, en Jésus-Christ notre Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 117, 26, 27 et 23',
+      la: 'Benedíctus qui venit in nómine Dómini : Deus Dóminus, et illúxit nobis.\n℣. A Dómino factum est istud : et est mirábile in óculis nostris.',
+      fr: 'Béni soit celui qui vient au nom du Seigneur ; le Seigneur est Dieu, et il a fait briller sur nous sa lumière.\n℣. C’est le Seigneur qui a fait cela, et c’est admirable à nos yeux.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 92, 1',
+      la: 'Allelúia, allelúia.\n℣. Dóminus regnávit, decórem índuit : índuit Dóminus fortitúdinem, et præcínxit se virtúte. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Le Seigneur règne, il s’est revêtu de beauté ; le Seigneur s’est revêtu de force, et il s’est ceint de puissance. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Luc 2, 15-20',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Pastóres loquebántur ad ínvicem : Transeámus usque Béthlehem, et videámus hoc verbum, quod factum est, quod Dóminus osténdit nobis. Et venérunt festinántes : et invenérunt Maríam et Ioseph, et infántem pósitum in præsépio. Vidéntes autem cognovérunt de verbo, quod dictum erat illis de púero hoc. Et omnes, qui audiérunt, miráti sunt : et de his, quæ dicta erant a pastóribus ad ipsos. María autem conservábat ómnia verba hæc, cónferens in corde suo. Et revérsi sunt pastóres glorificántes, et laudántes Deum in ómnibus, quæ audíerant, et víderant, sicut dictum est ad illos.',
+      fr: 'En ce temps-là, les bergers se disaient l’un à l’autre : Passons jusqu’à Bethléem, et voyons ce qui est arrivé, ce que le Seigneur nous a fait connaître. Et ils y allèrent en grande hâte, et ils trouvèrent Marie et Joseph, et l’enfant couché dans une crèche. Et en le voyant, ils reconnurent la vérité de ce qui leur avait été dit au sujet de cet enfant. Et tous ceux qui l’entendirent admirèrent ce qui leur avait été raconté par les bergers. Or Marie conservait toutes ces choses, les repassant dans son cœur. Et les bergers s’en retournèrent, glorifiant et louant Dieu de tout ce qu’ils avaient entendu et vu, selon ce qu’il leur avait été dit.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 92, 1-2',
+      la: 'Deus firmávit orbem terræ, qui non commovébitur : paráta sedes tua, Deus, ex tunc, a sǽculo tu es.',
+      fr: 'Dieu a affermi le globe de la terre, qui ne sera point ébranlé ; votre trône, ô Dieu, est établi dès l’origine ; vous êtes de toute éternité.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Múnera nostra, quǽsumus, Dómine, Nativitátis hodiérnæ mystériis apta provéniant, et pacem nobis semper infúndant : ut, sicut homo génitus idem refúlsit et Deus, sic nobis hæc terréna substántia cónferat, quod divínum est.',
+      fr: 'Que nos dons, nous vous en prions, Seigneur, soient dignes des mystères de la Nativité de ce jour, et qu’ils répandent toujours en nous la paix ; afin que, comme celui qui est né homme a resplendi aussi comme Dieu, de même cette substance terrestre nous confère ce qui est divin.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communicantes: { renvoi: 'noel-jour' },
+    communion: {
+      reference: 'Zacharie 9, 9',
+      la: 'Exsúlta, fília Sion, lauda, fília Ierúsalem : ecce, Rex tuus venit sanctus, et salvátor mundi.',
+      fr: 'Réjouis-toi, fille de Sion ; chante des louanges, fille de Jérusalem : voici que ton Roi vient, saint et sauveur du monde.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Huius nos, Dómine, sacraménti semper nóvitas natális instáuret : cuius Natívitas singuláris humánam répulit vetustátem.',
+      fr: 'Que la nouveauté de ce sacrement de la Nativité nous renouvelle toujours, Seigneur, par celui dont la naissance unique a chassé la vétusté de l’homme.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'noel-jour',
+    titre_la: 'In Nativitáte Dómini, ad tértiam Missam in die',
+    titre_fr: 'Noël, messe du jour',
+    station: 'à Sainte-Marie-Majeure',
+    preface: 'nativite',
+    rubrique: 'À cette messe, on omet le dernier évangile.',
+    introit: {
+      reference: 'Isaïe 9, 6 ; Psaume 97, 1',
+      la: 'Puer natus est nobis, et fílius datus est nobis : cuius impérium super húmerum eius : et vocábitur nomen eius, magni consílii Ángelus.\nPs. Cantáte Dómino cánticum novum, quia mirabília fecit.\n℣. Glória Patri.',
+      fr: 'Un enfant nous est né, et un fils nous a été donné ; l’empire est sur son épaule, et son nom sera : l’Ange du grand conseil.\nPs. Chantez au Seigneur un cantique nouveau, car il a fait des merveilles.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Concéde, quǽsumus, omnípotens Deus : ut nos Unigéniti tui nova per carnem Natívitas líberet ; quos sub peccáti iugo vetústa sérvitus tenet.',
+      fr: 'Accordez, nous vous en prions, Dieu tout-puissant, que la nouvelle naissance de votre Fils unique dans la chair nous délivre, nous qu’une ancienne servitude tient sous le joug du péché.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Hébreux 1, 1-12',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Hebrǽos.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Hébreux.',
+      la: 'Multifáriam, multísque modis olim Deus loquens pátribus in prophétis : novíssime diébus istis locútus est nobis in Fílio, quem constítuit herédem universórum, per quem fecit et sǽcula : qui cum sit splendor glóriæ, et figúra substántiæ eius, portánsque ómnia verbo virtútis suæ, purgatiónem peccatórum fáciens, sedet ad déxteram maiestátis in excélsis : tanto mélior Ángelis efféctus, quanto differéntius præ illis nomen hereditávit. Cui enim dixit aliquándo Angelórum : Fílius meus es tu, ego hódie génui te ? Et rursum : Ego ero illi in patrem, et ipse erit mihi in fílium ? Et cum íterum introdúcit primogénitum in orbem terræ, dicit : Et adórent eum omnes Ángeli Dei. Et ad Ángelos quidem dicit : Qui facit Ángelos suos spíritus, et minístros suos flammam ignis. Ad Fílium autem : Thronus tuus, Deus, in sǽculum sǽculi : virga æquitátis, virga regni tui. Dilexísti iustítiam, et odísti iniquitátem : proptérea unxit te Deus, Deus tuus, óleo exsultatiónis præ particípibus tuis. Et : Tu in princípio, Dómine, terram fundásti : et ópera mánuum tuárum sunt cæli. Ipsi períbunt, tu autem permanébis ; et omnes ut vestiméntum veteráscent : et velut amíctum mutábis eos, et mutabúntur : tu autem idem ipse es, et anni tui non defícient.',
+      fr: 'Après avoir, à bien des reprises et de bien des manières, parlé autrefois à nos pères par les prophètes, Dieu, dans ces derniers temps, nous a parlé par le Fils, qu’il a établi héritier de toutes choses, par lequel aussi il a fait les mondes ; et qui, étant la splendeur de sa gloire, et l’empreinte de sa substance, et soutenant toutes choses par la parole de sa puissance, après avoir opéré la purification des péchés, s’est assis à la droite de la Majesté, au plus haut des cieux ; devenu d’autant supérieur aux anges, qu’il a hérité d’un nom plus excellent que le leur. Car auquel des anges a-t-il jamais dit : Tu es mon Fils, je t’ai engendré aujourd’hui ? Et encore : Je serai son Père et il sera mon Fils ? Et de nouveau, lorsqu’il introduit son premier-né dans le monde, il dit : Que tous les anges de Dieu l’adorent. À la vérité, quant aux anges, il dit : Celui qui fait de ses anges des vents, et de ses ministres une flamme de feu ; mais, quant au Fils : Ton trône, ô Dieu, est dans les siècles des siècles ; le sceptre de ton règne est un sceptre d’équité. Tu as aimé la justice, et tu as haï l’injustice ; c’est pourquoi, ô Dieu, ton Dieu t’a oint d’une huile d’allégresse, de préférence à tes compagnons. Et encore : C’est vous, Seigneur, qui, au commencement, avez fondé la terre, et les cieux sont l’ouvrage de vos mains. Ils périront, mais vous demeurerez ; et tous ils vieilliront comme un vêtement, et vous les changerez comme un manteau, et ils seront changés ; mais vous, vous êtes le même, et vos années ne finiront pas.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 97, 3-4 et 2',
+      la: 'Vidérunt omnes fines terræ salutáre Dei nostri : iubiláte Deo, omnis terra.\n℣. Notum fecit Dóminus salutáre suum : ante conspéctum géntium revelávit iustítiam suam.',
+      fr: 'Toutes les extrémités de la terre ont vu le salut de notre Dieu ; acclamez Dieu, toute la terre.\n℣. Le Seigneur a fait connaître son salut ; aux yeux des nations il a révélé sa justice.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      la: 'Allelúia, allelúia.\n℣. Dies sanctificátus illúxit nobis : veníte, gentes, et adoráte Dóminum : quia hódie descéndit lux magna super terram. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Un jour sanctifié a brillé pour nous ; venez, nations, et adorez le Seigneur, car aujourd’hui une grande lumière est descendue sur la terre. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Jean 1, 1-14',
+      titre_la: 'Inítium sancti Evangélii secúndum Ioánnem.',
+      titre_fr: 'Commencement du saint Évangile selon saint Jean.',
+      la: 'In princípio erat Verbum, et Verbum erat apud Deum, et Deus erat Verbum. Hoc erat in princípio apud Deum. Ómnia per ipsum facta sunt : et sine ipso factum est nihil, quod factum est : in ipso vita erat, et vita erat lux hóminum : et lux in ténebris lucet, et ténebræ eam non comprehendérunt. Fuit homo missus a Deo, cui nomen erat Ioánnes. Hic venit in testimónium, ut testimónium perhibéret de lúmine, ut omnes créderent per illum. Non erat ille lux, sed ut testimónium perhibéret de lúmine. Erat lux vera, quæ illúminat omnem hóminem veniéntem in hunc mundum. In mundo erat, et mundus per ipsum factus est, et mundus eum non cognóvit. In própria venit, et sui eum non recepérunt. Quotquot autem recepérunt eum, dedit eis potestátem fílios Dei fíeri, his, qui credunt in nómine eius : qui non ex sanguínibus, neque ex voluntáte carnis, neque ex voluntáte viri, sed ex Deo nati sunt. ({Hic genuflectitur}) Et Verbum caro factum est, et habitávit in nobis : et vídimus glóriam eius, glóriam quasi Unigéniti a Patre, plenum grátiæ et veritátis.',
+      fr: 'Au commencement était le Verbe, et le Verbe était avec Dieu, et le Verbe était Dieu. Il était au commencement avec Dieu. Toutes choses ont été faites par lui, et rien de ce qui a été fait n’a été fait sans lui. En lui était la vie, et la vie était la lumière des hommes ; et la lumière luit dans les ténèbres, et les ténèbres ne l’ont pas saisie. Il y eut un homme envoyé de Dieu, dont le nom était Jean. Il vint pour servir de témoin, pour rendre témoignage à la lumière, afin que tous crussent par lui. Il n’était pas la lumière, mais il vint pour rendre témoignage à la lumière. C’était la vraie lumière, qui éclaire tout homme venant en ce monde. Il était dans le monde, et le monde a été fait par lui, et le monde ne l’a pas connu. Il est venu chez lui, et les siens ne l’ont pas reçu. Mais, à tous ceux qui l’ont reçu, il a donné le pouvoir de devenir enfants de Dieu ; à ceux qui croient en son nom, qui ne sont pas nés du sang, ni de la volonté de la chair, ni de la volonté de l’homme, mais de Dieu. ({On fléchit le genou}) Et le Verbe a été fait chair, et il a habité parmi nous ; et nous avons vu sa gloire, gloire comme du Fils unique venu du Père, plein de grâce et de vérité.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 88, 12 et 15',
+      la: 'Tui sunt cæli, et tua est terra : orbem terrárum, et plenitúdinem eius tu fundásti : iustítia et iudícium præparátio sedis tuæ.',
+      fr: 'À vous sont les cieux, et à vous est la terre ; le globe de la terre et tout ce qu’il contient, c’est vous qui l’avez fondé ; la justice et le jugement sont l’appui de votre trône.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Obláta, Dómine, múnera, nova Unigéniti tui Nativitáte sanctífica : nosque a peccatórum nostrórum máculis emúnda.',
+      fr: 'Sanctifiez, Seigneur, par la nouvelle Nativité de votre Fils unique, les dons qui vous sont offerts, et purifiez-nous des souillures de nos péchés.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communicantes: {
+      rubrique: 'Le prêtre continue comme à l’Ordinaire, à partir de *sed et beáti Ioseph*.',
+      la: 'Communicántes, et diem sacratíssimum celebrántes, quo beátæ Maríæ intemeráta virgínitas huic mundo édidit Salvatórem : sed et memóriam venerántes, in primis eiúsdem gloriósæ semper Vírginis Maríæ, Genetrícis eiúsdem Dei et Dómini nostri Iesu Christi :',
+      fr: 'Unis dans une même communion, et célébrant le jour très saint où la virginité sans tache de la bienheureuse Marie a donné au monde le Sauveur, nous vénérons d’abord la mémoire de cette même glorieuse Marie toujours Vierge, Mère de ce même Jésus-Christ, notre Dieu et Seigneur,',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 97, 3',
+      la: 'Vidérunt omnes fines terræ salutáre Dei nostri.',
+      fr: 'Toutes les extrémités de la terre ont vu le salut de notre Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Præsta, quǽsumus, omnípotens Deus : ut natus hódie Salvátor mundi, sicut divínæ nobis generatiónis est auctor ; ita et immortalitátis sit ipse largítor :',
+      fr: 'Faites, nous vous en prions, Dieu tout-puissant, que le Sauveur du monde, né aujourd’hui, qui est pour nous l’auteur d’une naissance divine, nous accorde aussi lui-même l’immortalité.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'dimanche-octave-noel',
+    titre_la: 'Domínica infra octávam Nativitátis Dómini',
+    titre_fr: 'Dimanche dans l’octave de Noël',
+    preface: 'nativite',
+    introit: {
+      reference: 'Sagesse 18, 14-15 ; Psaume 92, 1',
+      la: 'Dum médium siléntium tenérent ómnia, et nox in suo cursu médium iter habéret, omnípotens sermo tuus, Dómine, de cælis a regálibus sédibus venit.\nPs. Dóminus regnávit, decórem indútus est : indútus est Dóminus fortitúdinem, et præcínxit se.\n℣. Glória Patri.',
+      fr: 'Tandis qu’un profond silence enveloppait toutes choses, et que la nuit, dans sa course, était au milieu de son chemin, votre parole toute-puissante, Seigneur, vint des cieux, du trône royal.\nPs. Le Seigneur règne, il s’est revêtu de beauté ; le Seigneur s’est revêtu de force, et il s’est ceint.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Omnípotens sempitérne Deus, dírige actus nostros in beneplácito tuo : ut in nómine dilécti Fílii tui mereámur bonis opéribus abundáre :',
+      fr: 'Dieu tout-puissant et éternel, dirigez nos actions selon votre bon plaisir, afin qu’au nom de votre Fils bien-aimé nous méritions d’abonder en bonnes œuvres.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Galates 4, 1-7',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Gálatas.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Galates.',
+      la: 'Fratres : Quanto témpore heres párvulus est, nihil differt a servo, cum sit dóminus ómnium : sed sub tutóribus et actóribus est usque ad præfinítum tempus a patre : ita et nos cum essémus párvuli, sub eleméntis mundi erámus serviéntes. At ubi venit plenitúdo témporis, misit Deus Fílium suum, factum ex mulíere, factum sub lege, ut eos, qui sub lege erant, redímeret, ut adoptiónem filiórum reciperémus. Quóniam autem estis fílii, misit Deus Spíritum Fílii sui in corda vestra, clamántem : Abba, Pater. Ítaque iam non est servus, sed fílius : quod si fílius, et heres per Deum.',
+      fr: 'Mes frères, tant que l’héritier est enfant, il ne diffère en rien d’un esclave, quoiqu’il soit le maître de tout ; mais il est sous des tuteurs et des curateurs, jusqu’au temps marqué par le père. Ainsi nous-mêmes, lorsque nous étions enfants, nous étions sous l’esclavage des rudiments du monde. Mais, lorsque fut venue la plénitude des temps, Dieu a envoyé son Fils, formé d’une femme, assujetti à la loi, pour qu’il rachetât ceux qui étaient sous la loi, pour que nous reçussions l’adoption des fils. Et parce que vous êtes fils, Dieu a envoyé dans vos cœurs l’Esprit de son Fils, qui crie : Abba, Père ! Ainsi, nul n’est plus esclave, mais fils. S’il est fils, il est aussi héritier par la grâce de Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 44, 3 et 2',
+      la: 'Speciósus forma præ fíliis hóminum : diffúsa est grátia in lábiis tuis.\n℣. Eructávit cor meum verbum bonum, dico ego ópera mea Regi : lingua mea cálamus scribæ, velóciter scribéntis.',
+      fr: 'Vous êtes le plus beau des enfants des hommes ; la grâce est répandue sur vos lèvres.\n℣. De mon cœur a jailli une bonne parole ; je dis mes œuvres au Roi ; ma langue est le roseau du scribe qui écrit rapidement.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: { renvoi: 'noel-aurore' },
+    evangile: {
+      reference: 'Luc 2, 33-40',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Erat Ioseph et María mater Iesu, mirántes super his quæ dicebántur de illo. Et benedíxit illis Símeon, et dixit ad Maríam matrem eius : Ecce, pósitus est hic in ruínam, et in resurrectiónem multórum in Israël : et in signum cui contradicétur : et tuam ipsíus ánimam pertransíbit gládius, ut reveléntur ex multis córdibus cogitatiónes. Et erat Anna prophetíssa, fília Phánuel, de tribu Aser : hæc procésserat in diébus multis, et víxerat cum viro suo annis septem a virginitáte sua. Et hæc vídua usque ad annos octogínta quátuor : quæ non discedébat de templo, ieiúniis et obsecratiónibus sérviens nocte ac die. Et hæc, ipsa hora supervéniens, confitebátur Dómino, et loquebátur de illo ómnibus, qui exspectábant redemptiónem Israël. Et ut perfecérunt ómnia secúndum legem Dómini, revérsi sunt in Galilǽam in civitátem suam Názareth. Puer autem crescébat, et confortabátur, plenus sapiéntia : et grátia Dei erat in illo.',
+      fr: 'En ce temps-là, Joseph et Marie, mère de Jésus, étaient dans l’admiration des choses qu’on disait de lui. Et Siméon les bénit, et dit à Marie sa mère : Voici que cet enfant est établi pour la ruine et pour la résurrection d’un grand nombre en Israël, et comme un signe qui excitera la contradiction, et, à vous-même, un glaive vous percera l’âme, afin que les pensées de cœurs nombreux soient dévoilées. Il y avait aussi une prophétesse, Anne, fille de Phanuel, de la tribu d’Aser ; elle était très avancée en âge, et elle avait vécu sept ans avec son mari depuis sa virginité. Elle était veuve alors, et âgée de quatre-vingt-quatre ans ; elle ne s’éloignait pas du temple, servant Dieu jour et nuit dans les jeûnes et les prières. Elle aussi, étant survenue à cette même heure, elle louait le Seigneur, et parlait de lui à tous ceux qui attendaient la rédemption d’Israël. Après qu’ils eurent tout accompli selon la loi du Seigneur, ils retournèrent en Galilée, à Nazareth, leur ville. Cependant l’enfant croissait et se fortifiait, rempli de sagesse, et la grâce de Dieu était en lui.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: { renvoi: 'noel-aurore' },
+    secrete: {
+      la: 'Concéde, quǽsumus, omnípotens Deus : ut óculis tuæ maiestátis munus oblátum, et grátiam nobis piæ devotiónis obtíneat, et efféctum beátæ perennitátis acquírat.',
+      fr: 'Accordez, nous vous en prions, Dieu tout-puissant, que le don offert aux yeux de votre majesté nous obtienne la grâce d’une pieuse dévotion et nous acquière la possession de l’éternité bienheureuse.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communicantes: { renvoi: 'noel-jour' },
+    communion: {
+      reference: 'Matthieu 2, 20',
+      la: 'Tolle púerum, et matrem eius, et vade in terram Israël : defúncti sunt enim, qui quærébant ánimam púeri.',
+      fr: 'Prends l’enfant et sa mère, et va dans la terre d’Israël, car ceux qui en voulaient à la vie de l’enfant sont morts.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Per huius, Dómine, operatiónem mystérii, et vítia nostra purgéntur, et iusta desidéria compleántur.',
+      fr: 'Par l’action de ce mystère, Seigneur, que nos vices soient purifiés et nos justes désirs accomplis.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  }
+];
+
+</script>
+  <script>
+/* ---- js/donnees-missel/propre-temps-careme.js ---- */
+/* =========================================================================
+   propre-temps-careme.js — Propre de la messe : temps du Carême
+   -------------------------------------------------------------------------
+   Format des données et règles : .claude/rules/missel.md. Origine des
+   textes et corrections du latin : SOURCES-MISSEL.md. Chaque messe porte
+   le code que lui donne l'Ordo. Dans un texte, { } entoure une rubrique.
+   ========================================================================= */
+
+var MISSEL_PROPRE_TEMPS_CAREME = [
+  {
+    code: 'careme-1-lundi',
+    titre_la: 'Féria secúnda post Domínicam primam Quadragésimæ',
+    titre_fr: 'Lundi de la première semaine de Carême',
+    station: 'à Saint-Pierre-aux-Liens',
+    preface: 'careme',
+    introit: {
+      reference: 'Psaume 122, 2 et 1',
+      la: 'Sicut óculi servórum in mánibus dominórum suórum : ita óculi nostri ad Dóminum Deum nostrum, donec misereátur nobis : miserére nobis, Dómine, miserére nobis.\nPs. Ad te levávi óculos meos : qui hábitas in cælis.\n℣. Glória Patri.',
+      fr: 'Comme les yeux des serviteurs sont fixés sur les mains de leurs maîtres, ainsi nos yeux sont tournés vers le Seigneur notre Dieu, jusqu’à ce qu’il ait pitié de nous. Ayez pitié de nous, Seigneur, ayez pitié de nous.\nPs. J’ai levé les yeux vers vous, qui habitez dans les cieux.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Convérte nos, Deus salutáris noster : et, ut nobis ieiúnium quadragesimále profíciat, mentes nostras cæléstibus ínstrue disciplínis.',
+      fr: 'Convertissez-nous, Dieu notre Sauveur, et, pour que le jeûne du Carême nous soit profitable, instruisez nos âmes par les enseignements célestes.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Ézéchiel 34, 11-16',
+      titre_la: 'Léctio Ezechiélis Prophétæ.',
+      titre_fr: 'Lecture du prophète Ézéchiel.',
+      la: 'Hæc dicit Dóminus Deus : Ecce, ego ipse requíram oves meas, et visitábo eas. Sicut vísitat pastor gregem suum in die, quando fúerit in médio óvium suárum dissipatárum : sic visitábo oves meas, et liberábo eas de ómnibus locis, in quibus dispérsæ fúerant in die nubis et calíginis. Et edúcam eas de pópulis, et congregábo eas de terris, et indúcam eas in terram suam : et pascam eas in móntibus Israël, in rivis, et in cunctis sédibus terræ. In páscuis ubérrimis pascam eas, et in móntibus excélsis Israël erunt páscua eárum : ibi requiéscent in herbis viréntibus, et in páscuis pínguibus pascéntur super montes Israël. Ego pascam oves meas, et ego eas accubáre fáciam, dicit Dóminus Deus. Quod períerat, requíram ; et quod abiéctum erat, redúcam ; et quod confráctum fúerat, alligábo ; et quod infírmum fúerat, consolidábo ; et quod pingue et forte, custódiam : et pascam illas in iudício, dicit Dóminus omnípotens.',
+      fr: 'Ainsi parle le Seigneur Dieu : Voici, je chercherai moi-même mes brebis, et je les visiterai. Comme un pasteur visite son troupeau lorsqu’il se trouve au milieu de ses brebis dispersées, ainsi je visiterai mes brebis, et je les délivrerai de tous les lieux où elles avaient été dispersées au jour du nuage et de l’obscurité. Je les retirerai d’entre les peuples, je les rassemblerai de divers pays, et je les ferai revenir dans leur propre pays, et je les ferai paître sur les montagnes d’Israël, le long des ruisseaux et dans tous les lieux habités du pays. Je les ferai paître dans les pâturages les plus fertiles ; les hautes montagnes d’Israël seront le lieu de leur pâture ; elles s’y reposeront sur les herbes verdoyantes, et elles paîtront sur les montagnes d’Israël en de gras pâturages. Je ferai moi-même paître mes brebis, et je les ferai moi-même reposer, dit le Seigneur Dieu. Je chercherai ce qui était perdu, je ramènerai ce qui était égaré, je panserai ce qui était blessé, je fortifierai ce qui était faible, et je conserverai ce qui était gras et fort, et je les ferai paître avec justice, dit le Seigneur tout-puissant.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 83, 10 et 9',
+      la: 'Protéctor noster, áspice, Deus, et réspice super servos tuos.\n℣. Dómine Deus virtútum, exáudi preces servórum tuórum.',
+      fr: 'Ô Dieu, notre protecteur, regardez, et jetez les yeux sur vos serviteurs.\n℣. Seigneur, Dieu des armées, exaucez les prières de vos serviteurs.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      reference: 'Psaume 102, 10 ; Psaume 78, 8-9',
+      la: 'Dómine, non secúndum peccáta nostra, quæ fécimus nos : neque secúndum iniquitátes nostras retríbuas nobis.\n℣. Dómine, ne memíneris iniquitátum nostrárum antiquárum : cito antícipent nos misericórdiæ tuæ, quia páuperes facti sumus nimis. ({Hic genuflectitur})\n℣. Ádiuva nos, Deus salutáris noster : et propter glóriam nóminis tui, Dómine, líbera nos : et propítius esto peccátis nostris, propter nomen tuum.',
+      fr: 'Seigneur, ne nous rendez pas selon les péchés que nous avons commis, ni selon nos iniquités.\n℣. Seigneur, ne vous souvenez pas de nos anciennes iniquités ; que vos miséricordes nous préviennent sans tarder, car nous sommes devenus bien pauvres. ({On fléchit le genou})\n℣. Aidez-nous, ô Dieu notre Sauveur ; et pour la gloire de votre nom, Seigneur, délivrez-nous ; et soyez propice à nos péchés, à cause de votre nom.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Matthieu 25, 31-46',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Matthǽum.',
+      titre_fr: 'Suite du saint Évangile selon saint Matthieu.',
+      la: 'In illo témpore : Dixit Iesus discípulis suis : Cum vénerit Fílius hóminis in maiestáte sua, et omnes Ángeli cum eo, tunc sedébit super sedem maiestátis suæ : et congregabúntur ante eum omnes gentes, et separábit eos ab ínvicem, sicut pastor ségregat oves ab hædis : et státuet oves quidem a dextris suis, hædos autem a sinístris. Tunc dicet Rex his, qui a dextris eius erunt : Veníte, benedícti Patris mei, possidéte parátum vobis regnum a constitutióne mundi. Esurívi enim, et dedístis mihi manducáre : sitívi, et dedístis mihi bíbere : hospes eram, et collegístis me : nudus, et cooperuístis me : infírmus, et visitástis me : in cárcere eram, et venístis ad me. Tunc respondébunt ei iusti, dicéntes : Dómine, quando te vídimus esuriéntem, et pávimus te : sitiéntem, et dédimus tibi potum ? quando autem te vídimus hóspitem, et collégimus te : aut nudum, et cooperúimus te ? aut quando te vídimus infírmum, aut in cárcere, et vénimus ad te ? Et respóndens Rex, dicet illis : Amen dico vobis : quámdiu fecístis uni ex his frátribus meis mínimis, mihi fecístis. Tunc dicet et his, qui a sinístris erunt : Discédite a me, maledícti, in ignem ætérnum, qui parátus est diábolo, et ángelis eius. Esurívi enim, et non dedístis mihi manducáre : sitívi, et non dedístis mihi potum : hospes eram, et non collegístis me : nudus, et non cooperuístis me : infírmus, et in cárcere, et non visitástis me. Tunc respondébunt ei et ipsi, dicéntes : Dómine, quando te vídimus esuriéntem, aut sitiéntem, aut hóspitem, aut nudum, aut infírmum, aut in cárcere, et non ministrávimus tibi ? Tunc respondébit illis, dicens : Amen dico vobis : Quámdiu non fecístis uni de minóribus his, nec mihi fecístis. Et ibunt hi in supplícium ætérnum : iusti autem in vitam ætérnam.',
+      fr: 'En ce temps-là, Jésus dit à ses disciples : Lorsque le Fils de l’homme viendra dans sa majesté, avec tous les anges, il s’assiéra sur le trône de sa majesté. Toutes les nations seront assemblées devant lui ; et il séparera les uns d’avec les autres, comme le berger sépare les brebis d’avec les boucs ; et il placera les brebis à sa droite, et les boucs à sa gauche. Alors le Roi dira à ceux qui seront à sa droite : Venez, les bénis de mon Père, possédez le royaume qui vous a été préparé dès l’établissement du monde. Car j’ai eu faim, et vous m’avez donné à manger ; j’ai eu soif, et vous m’avez donné à boire ; j’étais sans asile, et vous m’avez recueilli ; j’étais nu, et vous m’avez vêtu ; j’étais malade, et vous m’avez visité ; j’étais en prison, et vous êtes venus à moi. Alors les justes lui répondront : Seigneur, quand est-ce que nous vous avons vu avoir faim, et que nous vous avons donné à manger ; avoir soif, et que nous vous avons donné à boire ? Quand est-ce que nous vous avons vu sans asile, et que nous vous avons recueilli ; ou nu, et que nous vous avons vêtu ? Ou quand est-ce que nous vous avons vu malade ou en prison, et que nous sommes venus à vous ? Et le Roi leur dira : En vérité, je vous le dis, toutes les fois que vous l’avez fait à l’un de ces plus petits d’entre mes frères, c’est à moi que vous l’avez fait. Il dira ensuite à ceux qui seront à gauche : Retirez-vous de moi, maudits, allez au feu éternel, qui a été préparé pour le diable et pour ses anges. Car j’ai eu faim, et vous ne m’avez pas donné à manger ; j’ai eu soif, et vous ne m’avez pas donné à boire ; j’étais sans asile, et vous ne m’avez pas recueilli ; j’étais nu, et vous ne m’avez pas vêtu ; j’étais malade et en prison, et vous ne m’avez pas visité. Alors ils lui répondront, eux aussi : Seigneur, quand est-ce que nous vous avons vu avoir faim, ou avoir soif, ou sans asile, ou nu, ou malade, ou en prison, et que nous ne vous avons pas assisté ? Alors il leur répondra : En vérité, je vous le dis, toutes les fois que vous ne l’avez pas fait à l’un de ces plus petits, c’est à moi que vous ne l’avez pas fait. Et ceux-ci iront au supplice éternel, mais les justes à la vie éternelle.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 118, 18, 26 et 73',
+      la: 'Levábo óculos meos, et considerábo mirabília tua, Dómine, ut dóceas me iustítias tuas : da mihi intelléctum, et discam mandáta tua.',
+      fr: 'Je lèverai les yeux, et je considérerai vos merveilles, Seigneur, afin que vous m’enseigniez vos justices ; donnez-moi l’intelligence, et j’apprendrai vos commandements.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Múnera tibi, Dómine, obláta sanctífica : nosque a peccatórum nostrórum máculis emúnda.',
+      fr: 'Sanctifiez, Seigneur, les dons qui vous sont offerts, et purifiez-nous des souillures de nos péchés.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Matthieu 25, 40 et 34',
+      la: 'Amen dico vobis : quod uni ex mínimis meis fecístis, mihi fecístis : veníte, benedícti Patris mei, possidéte parátum vobis regnum ab inítio sǽculi.',
+      fr: 'En vérité, je vous le dis : ce que vous avez fait à l’un des plus petits d’entre les miens, c’est à moi que vous l’avez fait ; venez, les bénis de mon Père, possédez le royaume qui vous a été préparé dès le commencement du monde.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Salutáris tui, Dómine, múnere satiáti, súpplices exorámus : ut, cuius lætámur gustu, renovémur efféctu.',
+      fr: 'Rassasiés du don de votre salut, Seigneur, nous vous supplions humblement de nous renouveler par l’effet de ce dont le goût nous réjouit.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    oraison_sur_peuple: {
+      rubrique: 'Le prêtre dit : *Orémus. Humiliáte cápita vestra Deo.*',
+      la: 'Absólve, quǽsumus, Dómine, nostrórum víncula peccatórum : et, quidquid pro eis merémur, propitiátus avérte.',
+      fr: 'Rompez, nous vous en prions, Seigneur, les liens de nos péchés, et, dans votre miséricorde, détournez de nous tout ce que nous méritons pour eux.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  }
+];
+
+</script>
+  <script>
+/* ---- js/donnees-missel/propre-saints-janvier.js ---- */
+/* =========================================================================
+   propre-saints-janvier.js — Propre de la messe : fêtes des saints de janvier
+   -------------------------------------------------------------------------
+   Format des données et règles : .claude/rules/missel.md. Origine des
+   textes et corrections du latin : SOURCES-MISSEL.md. Chaque messe porte
+   le code que lui donne l'Ordo. Dans un texte, { } entoure une rubrique.
+   ========================================================================= */
+
+var MISSEL_PROPRE_SAINTS_JANVIER = [
+  {
+    code: '01-14-saint-hilaire',
+    titre_la: 'S. Hilárii Epíscopi, Confessóris et Ecclésiæ Doctóris',
+    titre_fr: 'Saint Hilaire, évêque, confesseur et docteur de l’Église',
+    preface: 'saints',
+    introit: { renvoi: 'commun-docteurs' },
+    collecte: {
+      la: 'Deus, qui pópulo tuo ætérnæ salútis beátum Hilárium minístrum tribuísti : præsta, quǽsumus ; ut, quem Doctórem vitæ habúimus in terris, intercessórem habére mereámur in cælis.',
+      fr: 'Ô Dieu, qui avez donné à votre peuple le bienheureux Hilaire pour ministre du salut éternel, faites, nous vous en prions, que nous méritions d’avoir pour intercesseur dans les cieux celui que nous avons eu sur la terre pour docteur de la vie.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: { renvoi: 'commun-docteurs' },
+    graduel: { renvoi: 'commun-docteurs' },
+    alleluia: { renvoi: 'commun-docteurs' },
+    evangile: { renvoi: 'commun-docteurs' },
+    offertoire: { renvoi: 'commun-docteurs' },
+    secrete: {
+      la: 'Sancti Hilárii Pontíficis tui atque Doctóris nobis, Dómine, pia non desit orátio : quæ et múnera nostra concíliet ; et tuam nobis indulgéntiam semper obtíneat.',
+      fr: 'Que la pieuse prière de saint Hilaire, votre Pontife et Docteur, ne nous manque pas, Seigneur : qu’elle rende nos dons agréables, et qu’elle nous obtienne toujours votre indulgence.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: { renvoi: 'commun-docteurs' },
+    postcommunion: {
+      la: 'Ut nobis, Dómine, tua sacrifícia dent salútem : beátus Hilárius Póntifex tuus et Doctor egrégius, quǽsumus, precátor accédat.',
+      fr: 'Afin que votre sacrifice nous donne le salut, Seigneur, que le bienheureux Hilaire, votre Pontife et éminent Docteur, nous vous en prions, intercède pour nous.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  }
+];
+
+</script>
+  <script>
+/* ---- js/donnees-missel/propre-communs.js ---- */
+/* =========================================================================
+   propre-communs.js — Propre de la messe : communs des saints
+   -------------------------------------------------------------------------
+   Format des données et règles : .claude/rules/missel.md. Origine des
+   textes et corrections du latin : SOURCES-MISSEL.md. Chaque messe porte
+   le code que lui donne l'Ordo. Dans un texte, { } entoure une rubrique.
+   ========================================================================= */
+
+var MISSEL_PROPRE_COMMUNS = [
+  {
+    code: 'commun-docteurs',
+    titre_la: 'Commúne Doctórum',
+    titre_fr: 'Commun des docteurs',
+    introit: {
+      reference: 'Ecclésiastique 15, 5 ; Psaume 91, 2',
+      la: 'In médio Ecclésiæ apéruit os eius : et implévit eum Dóminus spíritu sapiéntiæ et intelléctus : stolam glóriæ índuit eum. ({T. P.} Allelúia, allelúia.)\nPs. Bonum est confitéri Dómino : et psállere nómini tuo, Altíssime.\n℣. Glória Patri.',
+      fr: 'Au milieu de l’Église, le Seigneur lui a ouvert la bouche, et il l’a rempli de l’esprit de sagesse et d’intelligence ; il l’a revêtu de la robe de gloire. ({T. P.} Alléluia, alléluia.)\nPs. Il est bon de louer le Seigneur, et de chanter votre nom, ô Très-Haut.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, qui pópulo tuo ætérnæ salútis beátum N. minístrum tribuísti : præsta, quǽsumus ; ut, quem Doctórem vitæ habúimus in terris, intercessórem habére mereámur in cælis.',
+      fr: 'Ô Dieu, qui avez donné à votre peuple le bienheureux N. pour ministre du salut éternel, faites, nous vous en prions, que nous méritions d’avoir pour intercesseur dans les cieux celui que nous avons eu sur la terre pour docteur de la vie.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: '2 Timothée 4, 1-8',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Timótheum.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul à Timothée.',
+      la: 'Caríssime : Testíficor coram Deo, et Iesu Christo, qui iudicatúrus est vivos et mórtuos, per advéntum ipsíus, et regnum eius : prǽdica verbum, insta opportúne, importúne : árgue, óbsecra, íncrepa in omni patiéntia, et doctrína. Erit enim tempus, cum sanam doctrínam non sustinébunt, sed ad sua desidéria coacervábunt sibi magístros, pruriéntes áuribus, et a veritáte quidem audítum avértent, ad fábulas autem converténtur. Tu vero vígila, in ómnibus labóra, opus fac Evangelístæ, ministérium tuum imple. Sóbrius esto. Ego enim iam delíbor, et tempus resolutiónis meæ instat. Bonum certámen certávi, cursum consummávi, fidem servávi. In réliquo repósita est mihi coróna iustítiæ, quam reddet mihi Dóminus in illa die, iustus iudex : non solum autem mihi, sed et iis, qui díligunt advéntum eius.',
+      fr: 'Mon bien-aimé, je t’adjure, devant Dieu et Jésus-Christ, qui doit juger les vivants et les morts, par son avènement et par son règne, prêche la parole, insiste à temps et à contretemps, reprends, supplie, menace, en toute patience et toujours en instruisant. Car il viendra un temps où les hommes ne supporteront plus la saine doctrine ; mais ils amasseront autour d’eux des docteurs selon leurs désirs ; et éprouvant aux oreilles une vive démangeaison, ils détourneront l’ouïe de la vérité, et ils la tourneront vers des fables. Mais toi, sois vigilant, travaille constamment, fais l’œuvre d’un évangéliste, acquitte-toi pleinement de ton ministère ; sois sobre. Car pour moi, je vais être immolé, et le temps de ma dissolution approche. J’ai combattu le bon combat, j’ai achevé ma course, j’ai gardé la foi. Reste la couronne de justice qui m’est réservée, que le Seigneur, le juste juge, me rendra en ce jour-là ; et non seulement à moi, mais aussi à ceux qui aiment son avènement.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique',
+      autres: [
+        {
+          rubrique: 'Autre épître, à certaines fêtes de docteurs.',
+          reference: 'Ecclésiastique 39, 6-14',
+          titre_la: 'Léctio libri Sapiéntiæ.',
+          titre_fr: 'Lecture du livre de la Sagesse.',
+          la: 'Iustus cor suum tradet ad vigilándum dilúculo ad Dóminum, qui fecit illum, et in conspéctu Altíssimi deprecábitur. Apériet os suum in oratióne, et pro delíctis suis deprecábitur. Si enim Dóminus magnus volúerit, spíritu intellegéntiæ replébit illum : et ipse tamquam imbres mittet elóquia sapiéntiæ suæ, et in oratióne confitébitur Dómino : et ipse díriget consílium eius et disciplínam, et in abscónditis suis consiliábitur. Ipse palam fáciet disciplínam doctrínæ suæ, et in lege testaménti Dómini gloriábitur. Collaudábunt multi sapiéntiam eius, et usque in sǽculum non delébitur. Non recédet memória eius, et nomen eius requirétur a generatióne in generatiónem. Sapiéntiam eius enarrábunt gentes, et laudem eius enuntiábit ecclésia.',
+          fr: 'Le juste appliquera son cœur à veiller dès le matin auprès du Seigneur qui l’a créé, et il priera en présence du Très-Haut. Il ouvrira sa bouche pour la prière, et il demandera pardon pour ses péchés. Car si le souverain Seigneur le veut, il le remplira de l’esprit d’intelligence, et alors il répandra comme la pluie les paroles de sa sagesse, et il glorifiera le Seigneur dans la prière. Il réglera ses conseils et sa doctrine, et il méditera les secrets de Dieu. Il publiera les instructions de sa doctrine, et il mettra sa gloire dans la loi de l’alliance du Seigneur. Beaucoup loueront sa sagesse, et il ne sera jamais oublié. Sa mémoire ne s’effacera point, et son nom sera honoré de génération en génération. Les nations publieront sa sagesse, et l’assemblée célébrera ses louanges.',
+          origine_texte: 'source',
+          origine_fr: 'fillion',
+          revise: true,
+          niveau: 'rubrique'
+        }
+      ]
+    },
+    graduel: {
+      reference: 'Psaume 36, 30-31',
+      la: 'Os iusti meditábitur sapiéntiam, et lingua eius loquétur iudícium.\n℣. Lex Dei eius in corde ipsíus : et non supplantabúntur gressus eius.',
+      fr: 'La bouche du juste méditera la sagesse, et sa langue énoncera le jugement.\n℣. La loi de son Dieu est dans son cœur, et ses pas ne chancelleront point.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Ecclésiastique 45, 9',
+      la: 'Allelúia, allelúia.\n℣. Amávit eum Dóminus, et ornávit eum : stolam glóriæ índuit eum. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Le Seigneur l’a aimé, et il l’a orné ; il l’a revêtu de la robe de gloire. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 111, 1-3',
+      la: 'Beátus vir, qui timet Dóminum : in mandátis eius cupit nimis.\n℣. Potens in terra erit semen eius : generátio rectórum benedicétur.\n℣. Glória et divítiæ in domo eius : et iustítia eius manet in sǽculum sǽculi.',
+      fr: 'Heureux l’homme qui craint le Seigneur ; il mettra toutes ses délices dans ses commandements.\n℣. Sa postérité sera puissante sur la terre ; la race des justes sera bénie.\n℣. La gloire et les richesses sont dans sa maison, et sa justice demeure dans les siècles des siècles.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Ecclésiastique 45, 9 ; Osée 14, 6',
+        la: 'Allelúia, allelúia.\n℣. Amávit eum Dóminus, et ornávit eum : stolam glóriæ índuit eum. Allelúia.\n℣. Iustus germinábit sicut lílium : et florébit in ætérnum ante Dóminum. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Le Seigneur l’a aimé, et il l’a orné ; il l’a revêtu de la robe de gloire. Alléluia.\n℣. Le juste germera comme le lis, et il fleurira éternellement devant le Seigneur. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Matthieu 5, 13-19',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Matthǽum.',
+      titre_fr: 'Suite du saint Évangile selon saint Matthieu.',
+      la: 'In illo témpore : Dixit Iesus discípulis suis : Vos estis sal terræ. Quod si sal evanúerit, in quo saliétur ? Ad níhilum valet ultra, nisi ut mittátur foras, et conculcétur ab homínibus. Vos estis lux mundi. Non potest cívitas abscóndi supra montem pósita. Neque accéndunt lucérnam, et ponunt eam sub módio, sed super candelábrum, ut lúceat ómnibus qui in domo sunt. Sic lúceat lux vestra coram homínibus, ut vídeant ópera vestra bona, et gloríficent Patrem vestrum, qui in cælis est. Nolíte putáre, quóniam veni sólvere legem, aut prophétas : non veni sólvere, sed adimplére. Amen quippe dico vobis, donec tránseat cælum et terra, ióta unum, aut unus apex non præteríbit a lege, donec ómnia fiant. Qui ergo sólverit unum de mandátis istis mínimis, et docúerit sic hómines, mínimus vocábitur in regno cælórum : qui autem fécerit, et docúerit, hic magnus vocábitur in regno cælórum.',
+      fr: 'En ce temps-là, Jésus dit à ses disciples : Vous êtes le sel de la terre. Mais si le sel s’affadit, avec quoi le salera-t-on ? Il n’est plus bon qu’à être jeté dehors, et foulé aux pieds par les hommes. Vous êtes la lumière du monde. Une ville située sur une montagne ne peut être cachée ; et on n’allume pas une lampe pour la mettre sous le boisseau, mais on la met sur le candélabre, afin qu’elle éclaire tous ceux qui sont dans la maison. Que votre lumière luise ainsi devant les hommes, afin qu’ils voient vos bonnes œuvres, et qu’ils glorifient votre Père qui est dans les cieux. Ne pensez pas que je sois venu abolir la loi ou les prophètes ; je ne suis pas venu les abolir, mais les accomplir. Car en vérité, je vous le dis, jusqu’à ce que passent le ciel et la terre, un seul iota ou un seul trait ne disparaîtra pas de la loi, que tout ne soit accompli. Celui donc qui violera l’un de ces plus petits commandements, et qui enseignera les hommes à le faire, sera appelé le plus petit dans le royaume des cieux ; mais celui qui fera et enseignera, celui-là sera appelé grand dans le royaume des cieux.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 91, 13',
+      la: 'Iustus ut palma florébit : sicut cedrus, quæ in Líbano est, multiplicábitur. ({T. P.} Allelúia.)',
+      fr: 'Le juste fleurira comme le palmier ; il se multipliera comme le cèdre du Liban. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      rubrique: 'Pour un docteur pontife :',
+      la: 'Sancti N. Pontíficis tui atque Doctóris nobis, Dómine, pia non desit orátio : quæ et múnera nostra concíliet ; et tuam nobis indulgéntiam semper obtíneat.',
+      fr: 'Que la pieuse prière de saint N., votre Pontife et Docteur, ne nous manque pas, Seigneur : qu’elle rende nos dons agréables, et qu’elle nous obtienne toujours votre indulgence.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique',
+      autres: [
+        {
+          rubrique: 'Pour un docteur non pontife :',
+          la: 'Sancti N. Confessóris tui atque Doctóris nobis, Dómine, pia non desit orátio : quæ et múnera nostra concíliet ; et tuam nobis indulgéntiam semper obtíneat.',
+          fr: 'Que la pieuse prière de saint N., votre Confesseur et Docteur, ne nous manque pas, Seigneur : qu’elle rende nos dons agréables, et qu’elle nous obtienne toujours votre indulgence.',
+          conclusion: 'per-dominum',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        }
+      ]
+    },
+    communion: {
+      reference: 'Luc 12, 42',
+      la: 'Fidélis servus, et prudens, quem constítuit Dóminus super famíliam suam : ut det illis in témpore trítici mensúram. ({T. P.} Allelúia.)',
+      fr: 'Voici le serviteur fidèle et prudent que le Seigneur a établi sur sa famille, pour leur donner en son temps leur mesure de blé. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      rubrique: 'Pour un docteur pontife :',
+      la: 'Ut nobis, Dómine, tua sacrifícia dent salútem : beátus N. Póntifex tuus et Doctor egrégius, quǽsumus, precátor accédat.',
+      fr: 'Afin que votre sacrifice nous donne le salut, Seigneur, que le bienheureux N., votre Pontife et éminent Docteur, nous vous en prions, intercède pour nous.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique',
+      autres: [
+        {
+          rubrique: 'Pour un docteur non pontife :',
+          la: 'Ut nobis, Dómine, tua sacrifícia dent salútem : beátus N. Conféssor tuus et Doctor egrégius, quǽsumus, precátor accédat.',
+          fr: 'Afin que votre sacrifice nous donne le salut, Seigneur, que le bienheureux N., votre Confesseur et éminent Docteur, nous vous en prions, intercède pour nous.',
+          conclusion: 'per-dominum',
+          origine_texte: 'source',
+          origine_fr: 'claude',
+          niveau: 'rubrique'
+        }
+      ]
+    }
+  }
+];
+
+</script>
+  <script>
+/* ---- js/donnees-missel/propre.js ---- */
+/* =========================================================================
+   propre.js — Liste unique du propre de la messe
+   -------------------------------------------------------------------------
+   Réunit les fichiers du propre (un par période, chargés avant celui-ci)
+   en trois groupes, dans l'ordre du missel. Pour ajouter un fichier : le
+   charger dans missel.html avant propre.js, l'ajouter ici, puis lancer
+   node outils/generer-index-missel.js (index pour l'Ordo de l'accueil).
+   ========================================================================= */
+
+var MISSEL_PROPRE = [
+  {
+    groupe: 'temps',
+    titre: 'Propre du temps',
+    titre_la: 'Próprium de Témpore',
+    messes: [].concat(
+      MISSEL_PROPRE_TEMPS_AVENT,
+      MISSEL_PROPRE_TEMPS_NOEL,
+      MISSEL_PROPRE_TEMPS_CAREME
+    )
+  },
+  {
+    groupe: 'saints',
+    titre: 'Propre des saints',
+    titre_la: 'Próprium Sanctórum',
+    messes: [].concat(
+      MISSEL_PROPRE_SAINTS_JANVIER
+    )
+  },
+  {
+    groupe: 'communs',
+    titre: 'Communs des saints',
+    titre_la: 'Commúne Sanctórum',
+    messes: [].concat(
+      MISSEL_PROPRE_COMMUNS
+    )
+  }
+];
+
+</script>
+  <!-- Ordo (calendrier) : messe du jour de la vue Propre -->
+  <script>
+/* ---- js/ordo/sanctoral.js ---- */
+/* =========================================================================
+   sanctoral.js — Fêtes fixes du calendrier général du Missel romain de 1962
+   -------------------------------------------------------------------------
+   Une entrée par jour (clé « MM-JJ »), ou une liste quand une fête et une
+   vigile tombent le même jour. Seules figurent les fêtes de Ire, IIe et
+   IIIe classe et les vigiles : les simples commémoraisons (IVe classe)
+   ne changent ni la messe du jour ni sa couleur, et ne sont pas reprises.
+
+   Les fêtes fixes du temps de Noël (25 décembre au 13 janvier) sont
+   calculées avec le temps (ordo.js), sauf les fêtes de saints des 26, 27
+   et 28 décembre.
+
+   Champs :
+     code     code de la messe, « mois-jour-nom », sans accents ; unique ; il
+              garde la date du calendrier si la fête est transférée et ne change
+              plus une fois publié (adresse missel.html#propre-<code>)
+     messes   liste des codes, quand la fête a plusieurs messes (2 novembre)
+     nom      nom de la fête, en français
+     qualite  qualité du saint (évêque, martyr…), facultative
+     classe   1, 2 ou 3
+     couleur  blanc, rouge, vert, violet, rose ou noir
+     genre    seigneur, vierge (la Sainte Vierge), joseph, apotre,
+              evangeliste, saint, ange, dedicace, defunts, vigile ;
+              il fixe la préface et le Credo par défaut (voir ordo.js)
+     seigneur true : fête du Seigneur (passe avant un dimanche de IIe classe)
+     preface  préface propre, quand le genre ne suffit pas
+     credo, gloria  true ou false, quand la règle générale ne suffit pas
+     verifier numéro du point « à vérifier » (A_VERIFIER.md)
+     transfertPrioritaire  true : passe avant les autres fêtes transférées
+
+   Années bissextiles : saint Matthias (24 février) se fête le 25 et saint
+   Gabriel de l'Addolorata (27 février) le 28 ; ordo.js fait le décalage.
+   ========================================================================= */
+
+var DONNEES_SANCTORAL = {
+  /* ---- Janvier ---- */
+  '01-14': { code: '01-14-saint-hilaire', nom: 'Saint Hilaire', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '01-15': { code: '01-15-saint-paul-ermite', nom: 'Saint Paul, premier ermite', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '01-16': { code: '01-16-saint-marcel', nom: 'Saint Marcel Ier', qualite: 'Pape et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '01-17': { code: '01-17-saint-antoine-abbe', nom: 'Saint Antoine', qualite: 'Abbé', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '01-20': { code: '01-20-saints-fabien-et-sebastien', nom: 'Saints Fabien et Sébastien', qualite: 'Martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '01-21': { code: '01-21-sainte-agnes', nom: 'Sainte Agnès', qualite: 'Vierge et martyre', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '01-22': { code: '01-22-saints-vincent-et-anastase', nom: 'Saints Vincent et Anastase', qualite: 'Martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '01-23': { code: '01-23-saint-raymond-de-penafort', nom: 'Saint Raymond de Peñafort', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '01-24': { code: '01-24-saint-timothee', nom: 'Saint Timothée', qualite: 'Évêque et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '01-25': { code: '01-25-conversion-saint-paul', nom: 'Conversion de saint Paul', qualite: 'Apôtre', classe: 3, couleur: 'blanc', genre: 'apotre' },
+  '01-26': { code: '01-26-saint-polycarpe', nom: 'Saint Polycarpe', qualite: 'Évêque et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '01-27': { code: '01-27-saint-jean-chrysostome', nom: 'Saint Jean Chrysostome', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '01-28': { code: '01-28-saint-pierre-nolasque', nom: 'Saint Pierre Nolasque', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '01-29': { code: '01-29-saint-francois-de-sales', nom: 'Saint François de Sales', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '01-30': { code: '01-30-sainte-martine', nom: 'Sainte Martine', qualite: 'Vierge et martyre', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '01-31': { code: '01-31-saint-jean-bosco', nom: 'Saint Jean Bosco', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+
+  /* ---- Février ---- */
+  '02-01': { code: '02-01-saint-ignace-d-antioche', nom: 'Saint Ignace d’Antioche', qualite: 'Évêque et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '02-02': { code: '02-02-purification', nom: 'Purification de la Sainte Vierge', classe: 2, couleur: 'blanc', genre: 'seigneur', seigneur: true, preface: 'nativite' },
+  '02-04': { code: '02-04-saint-andre-corsini', nom: 'Saint André Corsini', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '02-05': { code: '02-05-sainte-agathe', nom: 'Sainte Agathe', qualite: 'Vierge et martyre', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '02-06': { code: '02-06-saint-tite', nom: 'Saint Tite', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '02-07': { code: '02-07-saint-romuald', nom: 'Saint Romuald', qualite: 'Abbé', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '02-08': { code: '02-08-saint-jean-de-matha', nom: 'Saint Jean de Matha', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '02-09': { code: '02-09-saint-cyrille-d-alexandrie', nom: 'Saint Cyrille d’Alexandrie', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '02-10': { code: '02-10-sainte-scholastique', nom: 'Sainte Scholastique', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '02-11': { code: '02-11-notre-dame-de-lourdes', nom: 'Apparition de la Vierge Immaculée à Lourdes', classe: 3, couleur: 'blanc', genre: 'vierge' },
+  '02-12': { code: '02-12-sept-fondateurs-des-servites', nom: 'Les sept saints Fondateurs des Servites', qualite: 'Confesseurs', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '02-22': { code: '02-22-chaire-de-saint-pierre', nom: 'Chaire de saint Pierre', qualite: 'Apôtre', classe: 2, couleur: 'blanc', genre: 'apotre' },
+  '02-23': { code: '02-23-saint-pierre-damien', nom: 'Saint Pierre Damien', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '02-24': { code: '02-24-saint-matthias', nom: 'Saint Matthias', qualite: 'Apôtre', classe: 2, couleur: 'rouge', genre: 'apotre' },
+  '02-27': { code: '02-27-saint-gabriel-de-l-addolorata', nom: 'Saint Gabriel de l’Addolorata', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+
+  /* ---- Mars ---- */
+  '03-04': { code: '03-04-saint-casimir', nom: 'Saint Casimir', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '03-06': { code: '03-06-saintes-perpetue-et-felicite', nom: 'Saintes Perpétue et Félicité', qualite: 'Martyres', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '03-07': { code: '03-07-saint-thomas-d-aquin', nom: 'Saint Thomas d’Aquin', qualite: 'Confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '03-08': { code: '03-08-saint-jean-de-dieu', nom: 'Saint Jean de Dieu', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '03-09': { code: '03-09-sainte-francoise-romaine', nom: 'Sainte Françoise Romaine', qualite: 'Veuve', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '03-10': { code: '03-10-quarante-martyrs', nom: 'Les quarante Martyrs de Sébaste', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '03-12': { code: '03-12-saint-gregoire-le-grand', nom: 'Saint Grégoire le Grand', qualite: 'Pape, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '03-17': { code: '03-17-saint-patrice', nom: 'Saint Patrice', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '03-18': { code: '03-18-saint-cyrille-de-jerusalem', nom: 'Saint Cyrille de Jérusalem', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '03-19': { code: '03-19-saint-joseph', nom: 'Saint Joseph', qualite: 'Époux de la Sainte Vierge, confesseur et patron de l’Église universelle', classe: 1, couleur: 'blanc', genre: 'joseph' },
+  '03-21': { code: '03-21-saint-benoit', nom: 'Saint Benoît', qualite: 'Abbé', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '03-24': { code: '03-24-saint-gabriel-archange', nom: 'Saint Gabriel', qualite: 'Archange', classe: 3, couleur: 'blanc', genre: 'ange' },
+  /* Annonciation : si elle est transférée en même temps qu'une autre fête, elle passe la première */
+  '03-25': { code: '03-25-annonciation', nom: 'Annonciation de la Sainte Vierge', classe: 1, couleur: 'blanc', genre: 'vierge', transfertPrioritaire: true },
+  '03-27': { code: '03-27-saint-jean-damascene', nom: 'Saint Jean Damascène', qualite: 'Confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '03-28': { code: '03-28-saint-jean-de-capistran', nom: 'Saint Jean de Capistran', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+
+  /* ---- Avril ---- */
+  '04-02': { code: '04-02-saint-francois-de-paule', nom: 'Saint François de Paule', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '04-04': { code: '04-04-saint-isidore', nom: 'Saint Isidore', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '04-05': { code: '04-05-saint-vincent-ferrier', nom: 'Saint Vincent Ferrier', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '04-11': { code: '04-11-saint-leon-le-grand', nom: 'Saint Léon le Grand', qualite: 'Pape, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '04-13': { code: '04-13-saint-hermenegilde', nom: 'Saint Herménégilde', qualite: 'Martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '04-14': { code: '04-14-saint-justin', nom: 'Saint Justin', qualite: 'Martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '04-21': { code: '04-21-saint-anselme', nom: 'Saint Anselme', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '04-22': { code: '04-22-saints-soter-et-caius', nom: 'Saints Soter et Caïus', qualite: 'Papes et martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '04-24': { code: '04-24-saint-fidele-de-sigmaringen', nom: 'Saint Fidèle de Sigmaringen', qualite: 'Martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '04-25': { code: '04-25-saint-marc', nom: 'Saint Marc', qualite: 'Évangéliste', classe: 2, couleur: 'rouge', genre: 'evangeliste' },
+  '04-26': { code: '04-26-saints-clet-et-marcellin', nom: 'Saints Clet et Marcellin', qualite: 'Papes et martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '04-27': { code: '04-27-saint-pierre-canisius', nom: 'Saint Pierre Canisius', qualite: 'Confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '04-28': { code: '04-28-saint-paul-de-la-croix', nom: 'Saint Paul de la Croix', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '04-29': { code: '04-29-saint-pierre-de-verone', nom: 'Saint Pierre de Vérone', qualite: 'Martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '04-30': { code: '04-30-sainte-catherine-de-sienne', nom: 'Sainte Catherine de Sienne', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+
+  /* ---- Mai ---- */
+  '05-01': { code: '05-01-saint-joseph-artisan', nom: 'Saint Joseph artisan', qualite: 'Époux de la Sainte Vierge, confesseur', classe: 1, couleur: 'blanc', genre: 'joseph' },
+  '05-02': { code: '05-02-saint-athanase', nom: 'Saint Athanase', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-04': { code: '05-04-sainte-monique', nom: 'Sainte Monique', qualite: 'Veuve', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-05': { code: '05-05-saint-pie-v', nom: 'Saint Pie V', qualite: 'Pape et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-07': { code: '05-07-saint-stanislas', nom: 'Saint Stanislas', qualite: 'Évêque et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '05-09': { code: '05-09-saint-gregoire-de-nazianze', nom: 'Saint Grégoire de Nazianze', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-10': { code: '05-10-saint-antonin', nom: 'Saint Antonin', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-11': { code: '05-11-saints-philippe-et-jacques', nom: 'Saints Philippe et Jacques', qualite: 'Apôtres', classe: 2, couleur: 'rouge', genre: 'apotre' },
+  '05-12': { code: '05-12-saints-neree-et-achillee', nom: 'Saints Nérée, Achillée, Domitille et Pancrace', qualite: 'Martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '05-13': { code: '05-13-saint-robert-bellarmin', nom: 'Saint Robert Bellarmin', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-15': { code: '05-15-saint-jean-baptiste-de-la-salle', nom: 'Saint Jean-Baptiste de La Salle', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-16': { code: '05-16-saint-ubald', nom: 'Saint Ubald', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-17': { code: '05-17-saint-pascal-baylon', nom: 'Saint Pascal Baylon', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-18': { code: '05-18-saint-venance', nom: 'Saint Venance', qualite: 'Martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '05-19': { code: '05-19-saint-pierre-celestin', nom: 'Saint Pierre Célestin', qualite: 'Pape et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-20': { code: '05-20-saint-bernardin-de-sienne', nom: 'Saint Bernardin de Sienne', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-25': { code: '05-25-saint-gregoire-vii', nom: 'Saint Grégoire VII', qualite: 'Pape et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-26': { code: '05-26-saint-philippe-neri', nom: 'Saint Philippe Néri', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-27': { code: '05-27-saint-bede-le-venerable', nom: 'Saint Bède le Vénérable', qualite: 'Confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-28': { code: '05-28-saint-augustin-de-cantorbery', nom: 'Saint Augustin de Cantorbéry', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-29': { code: '05-29-sainte-marie-madeleine-de-pazzi', nom: 'Sainte Marie-Madeleine de Pazzi', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '05-31': { code: '05-31-sainte-marie-reine', nom: 'Sainte Marie Reine', classe: 2, couleur: 'blanc', genre: 'vierge' },
+
+  /* ---- Juin ---- */
+  '06-01': { code: '06-01-sainte-angele-merici', nom: 'Sainte Angèle Merici', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-04': { code: '06-04-saint-francois-caracciolo', nom: 'Saint François Caracciolo', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-05': { code: '06-05-saint-boniface', nom: 'Saint Boniface', qualite: 'Évêque et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '06-06': { code: '06-06-saint-norbert', nom: 'Saint Norbert', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-10': { code: '06-10-sainte-marguerite-d-ecosse', nom: 'Sainte Marguerite d’Écosse', qualite: 'Reine et veuve', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-11': { code: '06-11-saint-barnabe', nom: 'Saint Barnabé', qualite: 'Apôtre', classe: 3, couleur: 'rouge', genre: 'apotre', credo: true },
+  '06-12': { code: '06-12-saint-jean-de-saint-facond', nom: 'Saint Jean de Saint-Facond', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-13': { code: '06-13-saint-antoine-de-padoue', nom: 'Saint Antoine de Padoue', qualite: 'Confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-14': { code: '06-14-saint-basile-le-grand', nom: 'Saint Basile le Grand', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-17': { code: '06-17-saint-gregoire-barbarigo', nom: 'Saint Grégoire Barbarigo', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-18': { code: '06-18-saint-ephrem', nom: 'Saint Éphrem', qualite: 'Diacre, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-19': { code: '06-19-sainte-julienne-falconieri', nom: 'Sainte Julienne Falconieri', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-21': { code: '06-21-saint-louis-de-gonzague', nom: 'Saint Louis de Gonzague', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-22': { code: '06-22-saint-paulin-de-nole', nom: 'Saint Paulin de Nole', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-23': { code: '06-23-vigile-saint-jean-baptiste', nom: 'Vigile de saint Jean-Baptiste', classe: 2, couleur: 'violet', genre: 'vigile' },
+  '06-24': { code: '06-24-nativite-saint-jean-baptiste', nom: 'Nativité de saint Jean-Baptiste', classe: 1, couleur: 'blanc', genre: 'saint' },
+  '06-25': { code: '06-25-saint-guillaume', nom: 'Saint Guillaume', qualite: 'Abbé', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '06-26': { code: '06-26-saints-jean-et-paul', nom: 'Saints Jean et Paul', qualite: 'Martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '06-28': { code: '06-28-vigile-saints-pierre-et-paul', nom: 'Vigile des saints Pierre et Paul', classe: 2, couleur: 'violet', genre: 'vigile' },
+  '06-29': { code: '06-29-saints-pierre-et-paul', nom: 'Saints Pierre et Paul', qualite: 'Apôtres', classe: 1, couleur: 'rouge', genre: 'apotre' },
+  '06-30': { code: '06-30-commemoraison-saint-paul', nom: 'Commémoraison de saint Paul', qualite: 'Apôtre', classe: 3, couleur: 'rouge', genre: 'apotre', credo: false },
+
+  /* ---- Juillet ---- */
+  '07-01': { code: '07-01-precieux-sang', nom: 'Le Très Précieux Sang de Notre-Seigneur', classe: 1, couleur: 'rouge', genre: 'seigneur', seigneur: true, preface: 'croix' },
+  '07-02': { code: '07-02-visitation', nom: 'Visitation de la Sainte Vierge', classe: 2, couleur: 'blanc', genre: 'vierge' },
+  '07-03': { code: '07-03-saint-irenee', nom: 'Saint Irénée', qualite: 'Évêque et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '07-05': { code: '07-05-saint-antoine-marie-zaccaria', nom: 'Saint Antoine-Marie Zaccaria', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-07': { code: '07-07-saints-cyrille-et-methode', nom: 'Saints Cyrille et Méthode', qualite: 'Évêques et confesseurs', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-08': { code: '07-08-sainte-elisabeth-de-portugal', nom: 'Sainte Élisabeth de Portugal', qualite: 'Reine et veuve', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-10': { code: '07-10-sept-freres-martyrs', nom: 'Les sept Frères martyrs, saintes Rufine et Seconde', qualite: 'Martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '07-12': { code: '07-12-saint-jean-gualbert', nom: 'Saint Jean Gualbert', qualite: 'Abbé', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-14': { code: '07-14-saint-bonaventure', nom: 'Saint Bonaventure', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-15': { code: '07-15-saint-henri', nom: 'Saint Henri', qualite: 'Empereur et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-18': { code: '07-18-saint-camille-de-lellis', nom: 'Saint Camille de Lellis', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-19': { code: '07-19-saint-vincent-de-paul', nom: 'Saint Vincent de Paul', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-20': { code: '07-20-saint-jerome-emilien', nom: 'Saint Jérôme Émilien', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-21': { code: '07-21-saint-laurent-de-brindes', nom: 'Saint Laurent de Brindes', qualite: 'Confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-22': { code: '07-22-sainte-marie-madeleine', nom: 'Sainte Marie-Madeleine', qualite: 'Pénitente', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-23': { code: '07-23-saint-apollinaire', nom: 'Saint Apollinaire', qualite: 'Évêque et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '07-25': { code: '07-25-saint-jacques', nom: 'Saint Jacques', qualite: 'Apôtre', classe: 2, couleur: 'rouge', genre: 'apotre' },
+  '07-26': { code: '07-26-sainte-anne', nom: 'Sainte Anne', qualite: 'Mère de la Sainte Vierge', classe: 2, couleur: 'blanc', genre: 'saint' },
+  '07-28': { code: '07-28-saints-nazaire-et-celse', nom: 'Saints Nazaire et Celse, Victor Ier et Innocent Ier', qualite: 'Martyrs ; Innocent Ier, pape et confesseur', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '07-29': { code: '07-29-sainte-marthe', nom: 'Sainte Marthe', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '07-31': { code: '07-31-saint-ignace-de-loyola', nom: 'Saint Ignace de Loyola', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+
+  /* ---- Août ---- */
+  '08-02': { code: '08-02-saint-alphonse-de-liguori', nom: 'Saint Alphonse de Liguori', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-04': { code: '08-04-saint-dominique', nom: 'Saint Dominique', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-05': { code: '08-05-notre-dame-aux-neiges', nom: 'Dédicace de Sainte-Marie-aux-Neiges', classe: 3, couleur: 'blanc', genre: 'vierge' },
+  '08-06': { code: '08-06-transfiguration', nom: 'Transfiguration de Notre-Seigneur', classe: 2, couleur: 'blanc', genre: 'seigneur', seigneur: true, preface: 'commune' },
+  '08-07': { code: '08-07-saint-gaetan', nom: 'Saint Gaétan', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-08': { code: '08-08-saint-jean-marie-vianney', nom: 'Saint Jean-Marie Vianney', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-09': { code: '08-09-vigile-saint-laurent', nom: 'Vigile de saint Laurent', classe: 3, couleur: 'violet', genre: 'vigile' },
+  '08-10': { code: '08-10-saint-laurent', nom: 'Saint Laurent', qualite: 'Martyr', classe: 2, couleur: 'rouge', genre: 'saint' },
+  '08-12': { code: '08-12-sainte-claire', nom: 'Sainte Claire', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-14': { code: '08-14-vigile-assomption', nom: 'Vigile de l’Assomption', classe: 2, couleur: 'violet', genre: 'vigile' },
+  '08-15': { code: '08-15-assomption', nom: 'Assomption de la Sainte Vierge', classe: 1, couleur: 'blanc', genre: 'vierge' },
+  '08-16': { code: '08-16-saint-joachim', nom: 'Saint Joachim', qualite: 'Père de la Sainte Vierge, confesseur', classe: 2, couleur: 'blanc', genre: 'saint' },
+  '08-17': { code: '08-17-saint-hyacinthe', nom: 'Saint Hyacinthe', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-19': { code: '08-19-saint-jean-eudes', nom: 'Saint Jean Eudes', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-20': { code: '08-20-saint-bernard', nom: 'Saint Bernard', qualite: 'Abbé et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-21': { code: '08-21-sainte-jeanne-francoise-de-chantal', nom: 'Sainte Jeanne-Françoise de Chantal', qualite: 'Veuve', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-22': { code: '08-22-coeur-immacule-de-marie', nom: 'Cœur Immaculé de Marie', classe: 2, couleur: 'blanc', genre: 'vierge' },
+  '08-23': { code: '08-23-saint-philippe-benizi', nom: 'Saint Philippe Benizi', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-24': { code: '08-24-saint-barthelemy', nom: 'Saint Barthélemy', qualite: 'Apôtre', classe: 2, couleur: 'rouge', genre: 'apotre' },
+  '08-25': { code: '08-25-saint-louis', nom: 'Saint Louis', qualite: 'Roi et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-27': { code: '08-27-saint-joseph-calasanz', nom: 'Saint Joseph Calasanz', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-28': { code: '08-28-saint-augustin', nom: 'Saint Augustin', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-29': { code: '08-29-decollation-saint-jean-baptiste', nom: 'Décollation de saint Jean-Baptiste', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '08-30': { code: '08-30-sainte-rose-de-lima', nom: 'Sainte Rose de Lima', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '08-31': { code: '08-31-saint-raymond-nonnat', nom: 'Saint Raymond Nonnat', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+
+  /* ---- Septembre ---- */
+  '09-02': { code: '09-02-saint-etienne-de-hongrie', nom: 'Saint Étienne de Hongrie', qualite: 'Roi et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '09-03': { code: '09-03-saint-pie-x', nom: 'Saint Pie X', qualite: 'Pape et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '09-05': { code: '09-05-saint-laurent-justinien', nom: 'Saint Laurent Justinien', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '09-08': { code: '09-08-nativite-de-la-sainte-vierge', nom: 'Nativité de la Sainte Vierge', classe: 2, couleur: 'blanc', genre: 'vierge' },
+  '09-10': { code: '09-10-saint-nicolas-de-tolentino', nom: 'Saint Nicolas de Tolentino', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '09-12': { code: '09-12-saint-nom-de-marie', nom: 'Très Saint Nom de Marie', classe: 3, couleur: 'blanc', genre: 'vierge' },
+  '09-14': { code: '09-14-exaltation-de-la-sainte-croix', nom: 'Exaltation de la Sainte Croix', classe: 2, couleur: 'rouge', genre: 'seigneur', seigneur: true, preface: 'croix' },
+  '09-15': { code: '09-15-sept-douleurs', nom: 'Les Sept Douleurs de la Sainte Vierge', classe: 2, couleur: 'blanc', genre: 'vierge' },
+  '09-16': { code: '09-16-saints-corneille-et-cyprien', nom: 'Saints Corneille et Cyprien', qualite: 'Pape et évêque, martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '09-18': { code: '09-18-saint-joseph-de-cupertino', nom: 'Saint Joseph de Cupertino', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '09-19': { code: '09-19-saint-janvier', nom: 'Saint Janvier et ses compagnons', qualite: 'Martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '09-21': { code: '09-21-saint-matthieu', nom: 'Saint Matthieu', qualite: 'Apôtre et évangéliste', classe: 2, couleur: 'rouge', genre: 'apotre' },
+  '09-22': { code: '09-22-saint-thomas-de-villeneuve', nom: 'Saint Thomas de Villeneuve', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '09-23': { code: '09-23-saint-lin', nom: 'Saint Lin', qualite: 'Pape et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '09-27': { code: '09-27-saints-come-et-damien', nom: 'Saints Côme et Damien', qualite: 'Martyrs', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '09-28': { code: '09-28-saint-wenceslas', nom: 'Saint Wenceslas', qualite: 'Duc et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '09-29': { code: '09-29-saint-michel', nom: 'Dédicace de saint Michel Archange', classe: 1, couleur: 'blanc', genre: 'ange' },
+  '09-30': { code: '09-30-saint-jerome', nom: 'Saint Jérôme', qualite: 'Prêtre, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+
+  /* ---- Octobre ---- */
+  '10-02': { code: '10-02-saints-anges-gardiens', nom: 'Les saints Anges gardiens', classe: 3, couleur: 'blanc', genre: 'ange' },
+  '10-03': { code: '10-03-sainte-therese-de-l-enfant-jesus', nom: 'Sainte Thérèse de l’Enfant-Jésus', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-04': { code: '10-04-saint-francois-d-assise', nom: 'Saint François d’Assise', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-06': { code: '10-06-saint-bruno', nom: 'Saint Bruno', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-07': { code: '10-07-notre-dame-du-rosaire', nom: 'Notre-Dame du Rosaire', classe: 2, couleur: 'blanc', genre: 'vierge' },
+  '10-08': { code: '10-08-sainte-brigitte', nom: 'Sainte Brigitte', qualite: 'Veuve', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-09': { code: '10-09-saint-jean-leonardi', nom: 'Saint Jean Léonardi', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-10': { code: '10-10-saint-francois-de-borgia', nom: 'Saint François de Borgia', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-11': { code: '10-11-maternite-de-la-sainte-vierge', nom: 'Maternité de la Sainte Vierge', classe: 2, couleur: 'blanc', genre: 'vierge' },
+  '10-13': { code: '10-13-saint-edouard', nom: 'Saint Édouard', qualite: 'Roi et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-14': { code: '10-14-saint-calixte', nom: 'Saint Calixte Ier', qualite: 'Pape et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '10-15': { code: '10-15-sainte-therese-d-avila', nom: 'Sainte Thérèse d’Avila', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-16': { code: '10-16-sainte-hedwige', nom: 'Sainte Hedwige', qualite: 'Veuve', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-17': { code: '10-17-sainte-marguerite-marie', nom: 'Sainte Marguerite-Marie Alacoque', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-18': { code: '10-18-saint-luc', nom: 'Saint Luc', qualite: 'Évangéliste', classe: 2, couleur: 'rouge', genre: 'evangeliste' },
+  '10-19': { code: '10-19-saint-pierre-d-alcantara', nom: 'Saint Pierre d’Alcantara', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-20': { code: '10-20-saint-jean-de-kenty', nom: 'Saint Jean de Kenty', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-23': { code: '10-23-saint-antoine-marie-claret', nom: 'Saint Antoine-Marie Claret', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '10-24': { code: '10-24-saint-raphael', nom: 'Saint Raphaël', qualite: 'Archange', classe: 3, couleur: 'blanc', genre: 'ange' },
+  '10-28': { code: '10-28-saints-simon-et-jude', nom: 'Saints Simon et Jude', qualite: 'Apôtres', classe: 2, couleur: 'rouge', genre: 'apotre' },
+
+  /* ---- Novembre ---- */
+  '11-01': { code: '11-01-toussaint', nom: 'La Toussaint', classe: 1, couleur: 'blanc', genre: 'saint' },
+  '11-02': { code: '11-02-defunts', messes: ['11-02-defunts-1', '11-02-defunts-2', '11-02-defunts-3'], nom: 'Commémoraison de tous les fidèles défunts', classe: 1, couleur: 'noir', genre: 'defunts' },
+  '11-04': { code: '11-04-saint-charles-borromee', nom: 'Saint Charles Borromée', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-09': { code: '11-09-dedicace-du-saint-sauveur', nom: 'Dédicace de l’archibasilique du Très-Saint-Sauveur', classe: 2, couleur: 'blanc', genre: 'dedicace', seigneur: true },
+  '11-10': { code: '11-10-saint-andre-avellin', nom: 'Saint André Avellin', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-11': { code: '11-11-saint-martin', nom: 'Saint Martin', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-12': { code: '11-12-saint-martin-pape', nom: 'Saint Martin Ier', qualite: 'Pape et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '11-13': { code: '11-13-saint-didace', nom: 'Saint Didace', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-14': { code: '11-14-saint-josaphat', nom: 'Saint Josaphat', qualite: 'Évêque et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '11-15': { code: '11-15-saint-albert-le-grand', nom: 'Saint Albert le Grand', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-16': { code: '11-16-sainte-gertrude', nom: 'Sainte Gertrude', qualite: 'Vierge', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-17': { code: '11-17-saint-gregoire-le-thaumaturge', nom: 'Saint Grégoire le Thaumaturge', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-18': { code: '11-18-dedicace-des-basiliques', nom: 'Dédicace des basiliques des saints Pierre et Paul', classe: 3, couleur: 'blanc', genre: 'dedicace' },
+  '11-19': { code: '11-19-sainte-elisabeth-de-hongrie', nom: 'Sainte Élisabeth de Hongrie', qualite: 'Veuve', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-20': { code: '11-20-saint-felix-de-valois', nom: 'Saint Félix de Valois', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-21': { code: '11-21-presentation-de-la-sainte-vierge', nom: 'Présentation de la Sainte Vierge', classe: 3, couleur: 'blanc', genre: 'vierge' },
+  '11-22': { code: '11-22-sainte-cecile', nom: 'Sainte Cécile', qualite: 'Vierge et martyre', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '11-23': { code: '11-23-saint-clement', nom: 'Saint Clément Ier', qualite: 'Pape et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '11-24': { code: '11-24-saint-jean-de-la-croix', nom: 'Saint Jean de la Croix', qualite: 'Confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-25': { code: '11-25-sainte-catherine-d-alexandrie', nom: 'Sainte Catherine d’Alexandrie', qualite: 'Vierge et martyre', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '11-26': { code: '11-26-saint-silvestre', nom: 'Saint Silvestre', qualite: 'Abbé', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '11-30': { code: '11-30-saint-andre', nom: 'Saint André', qualite: 'Apôtre', classe: 2, couleur: 'rouge', genre: 'apotre' },
+
+  /* ---- Décembre ---- */
+  '12-02': { code: '12-02-sainte-bibiane', nom: 'Sainte Bibiane', qualite: 'Vierge et martyre', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '12-03': { code: '12-03-saint-francois-xavier', nom: 'Saint François Xavier', qualite: 'Confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '12-04': { code: '12-04-saint-pierre-chrysologue', nom: 'Saint Pierre Chrysologue', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '12-06': { code: '12-06-saint-nicolas', nom: 'Saint Nicolas', qualite: 'Évêque et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '12-07': { code: '12-07-saint-ambroise', nom: 'Saint Ambroise', qualite: 'Évêque, confesseur et docteur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '12-08': { code: '12-08-immaculee-conception', nom: 'Immaculée Conception de la Sainte Vierge', classe: 1, couleur: 'blanc', genre: 'vierge', passeAvantAvent: true },
+  '12-11': { code: '12-11-saint-damase', nom: 'Saint Damase Ier', qualite: 'Pape et confesseur', classe: 3, couleur: 'blanc', genre: 'saint' },
+  '12-13': { code: '12-13-sainte-lucie', nom: 'Sainte Lucie', qualite: 'Vierge et martyre', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '12-16': { code: '12-16-saint-eusebe', nom: 'Saint Eusèbe', qualite: 'Évêque et martyr', classe: 3, couleur: 'rouge', genre: 'saint' },
+  '12-21': { code: '12-21-saint-thomas', nom: 'Saint Thomas', qualite: 'Apôtre', classe: 2, couleur: 'rouge', genre: 'apotre' },
+  /* Dans l'octave de Noël : préface de la Nativité et Credo, à cause de l'octave */
+  '12-26': { code: '12-26-saint-etienne', nom: 'Saint Étienne', qualite: 'Premier martyr', classe: 2, couleur: 'rouge', genre: 'saint', preface: 'nativite', credo: true },
+  '12-27': { code: '12-27-saint-jean', nom: 'Saint Jean', qualite: 'Apôtre et évangéliste', classe: 2, couleur: 'blanc', genre: 'apotre', preface: 'nativite' },
+  '12-28': { code: '12-28-saints-innocents', nom: 'Les saints Innocents', qualite: 'Martyrs', classe: 2, couleur: 'rouge', genre: 'saint', preface: 'nativite', credo: true }
+};
+
+</script>
+  <script>
+/* ---- js/ordo/ordo.js ---- */
+/* =========================================================================
+   ordo.js — Ordo du jour selon le Missel romain de 1962
+   -------------------------------------------------------------------------
+   Calcule, pour une date, la messe du jour : sa fête (ou sa férie), sa
+   classe, sa couleur, le Gloria, le Credo et la préface. Tout est calculé
+   ici, sans connexion. Deux parties :
+
+     1. Ordo (moteur, sans affichage) : Ordo.jour(annee, mois, jour)
+        renvoie un objet ; il sert aussi à outils/verifier.js.
+     2. L'affichage sur la page d'accueil (bloc #ordo), lancé seulement
+        si ce bloc existe.
+
+   Règles suivies (code des rubriques de 1960, Missel de 1962) :
+   - temps liturgique calculé à partir de Pâques et du premier dimanche
+     de l'Avent ; fêtes fixes dans js/ordo/sanctoral.js ;
+   - préséance entre le temps et les fêtes selon la classe des jours ;
+   - une fête de Ire classe empêchée est transférée au premier jour libre
+     (jour qui n'est ni de Ire ni de IIe classe) ;
+   - préfaces : celles du Missel, plus l'usage de France voulu par
+     l'utilisateur : préface de l'Avent aux messes du temps de l'Avent,
+     préface des saints aux fêtes des saints qui n'ont pas de préface
+     propre (pas aux fêtes des anges, qui ont la préface commune),
+     préface du Saint-Sacrement à la Fête-Dieu.
+
+   Codes de messe : Ordo.jour() renvoie « messes », la liste ordonnée des
+   codes des messes du jour (vide sans messe). Le code désigne la messe
+   dite, pas le nom du jour : une férie sans messe propre porte le code de
+   la messe qu'elle reprend. Les mêmes codes servent au propre du Missel
+   (missel.html#propre-<code>). Ils sont écrits ici, branche par branche,
+   et dans sanctoral.js ; ils ne changent plus une fois publiés.
+
+   Les points douteux portent un numéro « à vérifier » (A_VERIFIER.md).
+   ========================================================================= */
+
+var Ordo = (function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------------
+     Dates : un jour = un nombre entier (jours depuis le 1er janvier 1970,
+     en temps universel, pour éviter les changements d'heure).
+     --------------------------------------------------------------------- */
+  var MS_JOUR = 86400000;
+  function num(a, m, j) { return Math.round(Date.UTC(a, m - 1, j) / MS_JOUR); }
+  function decomposer(n) {
+    var d = new Date(n * MS_JOUR);
+    return { a: d.getUTCFullYear(), m: d.getUTCMonth() + 1, j: d.getUTCDate(), sem: d.getUTCDay() };
+  }
+  /* Premier dimanche à partir du jour n (n compris) */
+  function dimancheDes(n) { return n + (7 - decomposer(n).sem) % 7; }
+  /* Dernier dimanche avant le jour n (n compris) */
+  function dimancheAvant(n) { return n - decomposer(n).sem; }
+  function bissextile(a) { return (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0; }
+
+  /* Date de Pâques (calendrier grégorien, algorithme anonyme dit « de Meeus ») */
+  function paques(a) {
+    var b = a % 19, c = Math.floor(a / 100), d = a % 100;
+    var e = Math.floor(c / 4), f = c % 4, g = Math.floor((c + 8) / 25);
+    var h = Math.floor((c - g + 1) / 3);
+    var i = (19 * b + c - e - h + 15) % 30;
+    var k = Math.floor(d / 4), l = d % 4;
+    var m2 = (32 + 2 * f + 2 * k - i - l) % 7;
+    var n2 = Math.floor((b + 11 * i + 22 * m2) / 451);
+    var mois = Math.floor((i + m2 - 7 * n2 + 114) / 31);
+    var jour = ((i + m2 - 7 * n2 + 114) % 31) + 1;
+    return num(a, mois, jour);
+  }
+
+  /* Repères de l'année, calculés une fois par année */
+  var cacheReperes = {};
+  function reperes(a) {
+    if (cacheReperes[a]) return cacheReperes[a];
+    var P = paques(a);
+    var noel = num(a, 12, 25);
+    var avent4 = noel - (decomposer(noel).sem || 7);   // dimanche avant Noël
+    var r = {
+      paques: P,
+      septuagesime: P - 63,
+      cendres: P - 46,
+      careme1: P - 42,
+      passion: P - 14,
+      rameaux: P - 7,
+      ascension: P + 39,
+      pentecote: P + 49,
+      trinite: P + 56,
+      feteDieu: P + 60,
+      sacreCoeur: P + 68,
+      avent1: avent4 - 21,
+      christRoi: dimancheAvant(num(a, 10, 31)),          // dernier dimanche d'octobre
+      dimanche3Septembre: dimancheDes(num(a, 9, 15)),    // 3e dimanche de septembre (15 au 21)
+      sainteFamille: dimancheDes(num(a, 1, 7)),          // dimanche du 7 au 13 janvier
+      nomDeJesus: (function () {                          // dimanche du 2 au 5 janvier, sinon le 2
+        var d = dimancheDes(num(a, 1, 2));
+        return d <= num(a, 1, 5) ? d : num(a, 1, 2);
+      })(),
+      dimancheOctaveNoel: (function () {                  // dimanche du 26 au 31 décembre ; aucun si Noël est un dimanche
+        var d = dimancheDes(num(a, 12, 26));
+        return d <= num(a, 12, 31) ? d : null;
+      })()
+    };
+    cacheReperes[a] = r;
+    return r;
+  }
+
+  /* ---------------------------------------------------------------------
+     Libellés
+     --------------------------------------------------------------------- */
+  var JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
+              'septembre', 'octobre', 'novembre', 'décembre'];
+  function ordinalM(n) { return n === 1 ? '1er' : n + 'e'; }   // dimanche
+  function ordinalF(n) { return n === 1 ? '1re' : n + 'e'; }   // semaine
+  var ROMAINS = ['', 'I', 'II', 'III', 'IV'];
+  /* Nom du jour dans un code de messe (careme-1-lundi) */
+  var JOURS_CODE = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+
+  var PREFACES = {
+    avent: 'de l’Avent',
+    nativite: 'de la Nativité',
+    epiphanie: 'de l’Épiphanie',
+    careme: 'du Carême',
+    croix: 'de la Sainte Croix',
+    paques: 'de Pâques',
+    ascension: 'de l’Ascension',
+    pentecote: 'de la Pentecôte',
+    trinite: 'de la Très Sainte Trinité',
+    'sacre-coeur': 'du Sacré-Cœur',
+    'christ-roi': 'du Christ-Roi',
+    'saint-sacrement': 'du Très Saint Sacrement',
+    vierge: 'de la Sainte Vierge',
+    joseph: 'de saint Joseph',
+    apotres: 'des Apôtres',
+    saints: 'des Saints',
+    commune: 'commune',
+    defunts: 'des Défunts'
+  };
+  /* Préface par défaut d'une fête, selon son genre (sanctoral.js) */
+  var PREFACE_DU_GENRE = {
+    vierge: 'vierge', joseph: 'joseph', apotre: 'apotres', evangeliste: 'apotres',
+    saint: 'saints', ange: 'commune', dedicace: 'commune', defunts: 'defunts', vigile: 'commune'
+  };
+
+  /* ---------------------------------------------------------------------
+     1. Le temps : la célébration que donne le cycle temporel ce jour-là
+     --------------------------------------------------------------------- */
+  /* Dimanche après la Pentecôte (n est un dimanche, de la Trinité au dernier) :
+     { code, epiphanie }. Le 24e formulaire se dit toujours le dernier ; entre
+     le 23e et lui viennent les dimanches de l'Épiphanie restants, dans l'ordre
+     qui finit par le 6e. « epiphanie » est alors le numéro du dimanche reporté.
+     Le Christ-Roi ne compte pas ici : ses féries reprennent ce dimanche. */
+  function dimanchePentecote(n, R) {
+    var dernier = R.avent1 - 7, numero = (n - R.pentecote) / 7;
+    if (n === dernier) return { code: 'dimanche-dernier-pentecote', epiphanie: 0 };
+    if (numero <= 23) return { code: 'dimanche-' + numero + '-pentecote', epiphanie: 0 };
+    var epiphanie = 7 - (dernier - n) / 7;
+    return { code: 'dimanche-' + epiphanie + '-epiphanie-reporte', epiphanie: epiphanie };
+  }
+
+  /* Fabrique une célébration du temps avec les valeurs par défaut */
+  function du_temps(o) {
+    o.temps = true;
+    if (o.gloria === undefined) o.gloria = false;
+    if (o.credo === undefined) o.credo = o.type === 'dimanche';
+    return o;
+  }
+
+  function temporal(n) {
+    var d = decomposer(n), a = d.a, R = reperes(a), P = R.paques;
+    var dim = d.sem === 0, jour = JOURS[d.sem];
+    var semaine;
+
+    /* ---- Temps de Noël, du 1er au 13 janvier ---- */
+    if (d.m === 1 && d.j <= 13) {
+      if (d.j === 1) return du_temps({ nom: 'Octave de la Nativité de Notre-Seigneur', code: 'octave-noel', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel' });
+      if (n === R.nomDeJesus) return du_temps({ nom: 'Très Saint Nom de Jésus', code: 'nom-de-jesus', type: 'fete', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel', seigneur: true });
+      if (d.j <= 5) return du_temps({ nom: jour + ' du temps de Noël', code: 'octave-noel', type: 'ferie', classe: 4, couleur: 'blanc', gloria: true, credo: false, preface: 'nativite', saison: 'noel' });
+      if (d.j === 6) return du_temps({ nom: 'Épiphanie de Notre-Seigneur', code: 'epiphanie', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'epiphanie', saison: 'epiphanie' });
+      if (n === R.sainteFamille) return du_temps({ nom: 'La Sainte Famille', code: 'sainte-famille', type: 'fete', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'epiphanie', saison: 'epiphanie', seigneur: true });
+      if (d.j === 13) return du_temps({ nom: 'Commémoraison du Baptême de Notre-Seigneur', code: 'bapteme-de-notre-seigneur', type: 'fete', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'epiphanie', saison: 'epiphanie', seigneur: true });
+      return du_temps({ nom: jour + ' du temps de l’Épiphanie', code: n < R.sainteFamille ? 'epiphanie' : 'dimanche-1-epiphanie', type: 'ferie', classe: 4, couleur: 'blanc', gloria: true, credo: false, preface: 'epiphanie', saison: 'epiphanie' });
+    }
+
+    /* ---- Temps après l'Épiphanie (14 janvier – samedi avant la Septuagésime) ---- */
+    if (n < R.septuagesime) {
+      semaine = 1 + Math.floor((n - R.sainteFamille) / 7);   // la Sainte Famille est le 1er dimanche
+      if (dim) return du_temps({ nom: ordinalM(semaine) + ' dimanche après l’Épiphanie', code: 'dimanche-' + semaine + '-epiphanie', type: 'dimanche', classe: 2, couleur: 'vert', gloria: true, preface: 'trinite', saison: 'apres-epiphanie' });
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine après l’Épiphanie', code: 'dimanche-' + semaine + '-epiphanie', type: 'ferie', classe: 4, couleur: 'vert', preface: 'commune', saison: 'apres-epiphanie' });
+    }
+
+    /* ---- Temps de la Septuagésime ---- */
+    if (n < R.cendres) {
+      var nomsDim = ['la Septuagésime', 'la Sexagésime', 'la Quinquagésime'];
+      var codesDim = ['septuagesime', 'sexagesime', 'quinquagesime'];
+      semaine = Math.floor((n - R.septuagesime) / 7);
+      if (dim) return du_temps({ nom: 'Dimanche de ' + nomsDim[semaine], code: codesDim[semaine], type: 'dimanche', classe: 2, couleur: 'violet', preface: 'trinite', saison: 'septuagesime' });
+      return du_temps({ nom: jour + ' après ' + nomsDim[semaine], code: codesDim[semaine], type: 'ferie', classe: 4, couleur: 'violet', preface: 'commune', saison: 'septuagesime' });
+    }
+
+    /* ---- Carême ---- */
+    if (n < R.passion) {
+      if (n === R.cendres) return du_temps({ nom: 'Mercredi des Cendres', code: 'cendres', type: 'ferie', classe: 1, couleur: 'violet', preface: 'careme', saison: 'careme' });
+      if (n < R.careme1) return du_temps({ nom: jour + ' après les Cendres', code: 'cendres-' + JOURS_CODE[d.sem], type: 'ferie', classe: 3, couleur: 'violet', preface: 'careme', saison: 'careme' });
+      semaine = 1 + Math.floor((n - R.careme1) / 7);
+      if (dim) return du_temps({ nom: ordinalM(semaine) + ' dimanche de Carême' + (semaine === 4 ? ' (Lætare)' : ''), code: 'dimanche-' + semaine + '-careme', type: 'dimanche', classe: 1, couleur: semaine === 4 ? 'rose' : 'violet', preface: 'careme', saison: 'careme' });
+      if (semaine === 1 && (d.sem === 3 || d.sem === 5 || d.sem === 6)) return du_temps({ nom: jour + ' des Quatre-Temps de Carême', code: 'quatre-temps-careme-' + JOURS_CODE[d.sem], type: 'ferie', classe: 2, couleur: 'violet', preface: 'careme', saison: 'careme' });
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine de Carême', code: 'careme-' + semaine + '-' + JOURS_CODE[d.sem], type: 'ferie', classe: 3, couleur: 'violet', preface: 'careme', saison: 'careme' });
+    }
+
+    /* ---- Temps de la Passion ---- */
+    if (n < R.rameaux) {
+      if (dim) return du_temps({ nom: 'Dimanche de la Passion', code: 'passion', type: 'dimanche', classe: 1, couleur: 'violet', preface: 'croix', saison: 'passion' });
+      return du_temps({ nom: jour + ' de la semaine de la Passion', code: 'passion-' + JOURS_CODE[d.sem], type: 'ferie', classe: 3, couleur: 'violet', preface: 'croix', saison: 'passion' });
+    }
+
+    /* ---- Semaine sainte ---- */
+    if (n < P) {
+      var k = n - R.rameaux;
+      if (k === 0) return du_temps({ nom: 'Dimanche des Rameaux', code: 'rameaux', type: 'dimanche', classe: 1, couleur: 'violet', preface: 'croix', saison: 'passion', note: 'Bénédiction et procession des rameaux en rouge.' });
+      if (k <= 3) return du_temps({ nom: jour + ' saint', code: JOURS_CODE[d.sem] + '-saint', type: 'ferie', classe: 1, couleur: 'violet', preface: 'croix', saison: 'passion' });
+      if (k === 4) return du_temps({ nom: 'Jeudi saint', code: 'jeudi-saint', type: 'ferie', classe: 1, couleur: 'blanc', gloria: true, preface: 'croix', saison: 'passion', note: 'Messe du soir, en mémoire de la Cène du Seigneur.' });
+      if (k === 5) return du_temps({ nom: 'Vendredi saint', type: 'ferie', classe: 1, couleur: 'noir', sansMesse: true, saison: 'passion', note: 'Pas de messe : action liturgique de la Passion et de la mort du Seigneur (noir, puis violet pour la communion).' });
+      return du_temps({ nom: 'Samedi saint', type: 'ferie', classe: 1, couleur: 'violet', sansMesse: true, saison: 'passion', note: 'Pas de messe le jour. La vigile pascale, célébrée la nuit, est en blanc.' });
+    }
+
+    /* ---- Octave de Pâques ---- */
+    if (n <= P + 7) {
+      if (n === P) return du_temps({ nom: 'Dimanche de Pâques', code: 'paques', type: 'dimanche', classe: 1, couleur: 'blanc', gloria: true, preface: 'paques', saison: 'paques' });
+      if (n === P + 7) return du_temps({ nom: 'Dimanche in albis', code: 'dimanche-in-albis', type: 'dimanche', classe: 1, couleur: 'blanc', gloria: true, preface: 'paques', saison: 'paques' });
+      return du_temps({ nom: (n === P + 6 ? 'Samedi in albis' : jour + ' de Pâques'), code: 'paques-' + JOURS_CODE[d.sem], type: 'octave', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'paques', saison: 'paques' });
+    }
+
+    /* ---- Temps pascal jusqu'à l'Ascension ---- */
+    if (n < R.ascension) {
+      semaine = Math.floor((n - P) / 7);          // dimanche in albis = 1er dimanche après Pâques
+      if (dim) return du_temps({ nom: ordinalM(semaine) + ' dimanche après Pâques', code: 'dimanche-' + semaine + '-paques', type: 'dimanche', classe: 2, couleur: 'blanc', gloria: true, preface: 'paques', saison: 'paques' });
+      if (n === R.ascension - 1) return du_temps({ nom: 'Vigile de l’Ascension', code: 'vigile-ascension', type: 'vigile', classe: 2, couleur: 'blanc', gloria: true, credo: false, preface: 'paques', saison: 'paques' });
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine après Pâques', code: semaine === 1 ? 'dimanche-in-albis' : 'dimanche-' + semaine + '-paques', type: 'ferie', classe: 4, couleur: 'blanc', gloria: true, preface: 'paques', saison: 'paques' });
+    }
+
+    /* ---- Ascension et ses jours ---- */
+    if (n < R.pentecote - 1) {
+      if (n === R.ascension) return du_temps({ nom: 'Ascension de Notre-Seigneur', code: 'ascension', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'ascension', saison: 'paques' });
+      if (dim) return du_temps({ nom: 'Dimanche après l’Ascension', code: 'dimanche-ascension', type: 'dimanche', classe: 2, couleur: 'blanc', gloria: true, preface: 'ascension', saison: 'paques' });
+      return du_temps({ nom: jour + ' du temps de l’Ascension', code: n < R.ascension + 3 ? 'ascension' : 'dimanche-ascension', type: 'ferie', classe: 4, couleur: 'blanc', gloria: true, preface: 'ascension', saison: 'paques' });
+    }
+
+    /* ---- Pentecôte et son octave ---- */
+    if (n < R.trinite) {
+      if (n === R.pentecote - 1) return du_temps({ nom: 'Vigile de la Pentecôte', code: 'vigile-pentecote', type: 'vigile', classe: 1, couleur: 'rouge', gloria: true, credo: false, preface: 'pentecote', saison: 'paques' });
+      if (n === R.pentecote) return du_temps({ nom: 'Dimanche de la Pentecôte', code: 'pentecote', type: 'dimanche', classe: 1, couleur: 'rouge', gloria: true, preface: 'pentecote', saison: 'paques' });
+      var qt = d.sem === 3 || d.sem === 5 || d.sem === 6;
+      return du_temps({ nom: qt ? jour + ' des Quatre-Temps de la Pentecôte' : jour + ' de la Pentecôte', code: (qt ? 'quatre-temps-pentecote-' : 'pentecote-') + JOURS_CODE[d.sem], type: 'octave', classe: 1, couleur: 'rouge', gloria: true, credo: true, preface: 'pentecote', saison: 'paques' });
+    }
+    if (n === R.trinite) return du_temps({ nom: 'Fête de la Très Sainte Trinité', code: 'trinite', type: 'dimanche', classe: 1, couleur: 'blanc', gloria: true, preface: 'trinite', saison: 'apres-pentecote' });
+
+    /* ---- Temps après la Pentecôte ---- */
+    if (n < R.avent1) {
+      if (n === R.feteDieu) return du_temps({ nom: 'Fête du Très Saint Sacrement (Fête-Dieu)', code: 'fete-dieu', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'saint-sacrement', saison: 'apres-pentecote', seigneur: true });
+      if (n === R.sacreCoeur) return du_temps({ nom: 'Sacré-Cœur de Jésus', code: 'sacre-coeur', type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'sacre-coeur', saison: 'apres-pentecote', seigneur: true });
+      if (n === R.christRoi) return du_temps({ nom: 'Notre-Seigneur Jésus-Christ Roi', code: 'christ-roi', type: 'dimanche', classe: 1, couleur: 'blanc', gloria: true, preface: 'christ-roi', saison: 'apres-pentecote', seigneur: true });
+      semaine = Math.floor((dimancheAvant(n) - R.pentecote) / 7);   // la Trinité est le 1er dimanche
+      var formulaire = dimanchePentecote(dimancheAvant(n), R);      // messe du dimanche, reprise par les féries
+      if (dim) {
+        var nomDim = n === R.avent1 - 7 ? 'Dernier dimanche après la Pentecôte' : ordinalM(semaine) + ' dimanche après la Pentecôte';
+        return du_temps({ nom: nomDim, code: formulaire.code, type: 'dimanche', classe: 2, couleur: 'vert', gloria: true, preface: 'trinite', saison: 'apres-pentecote',
+          note: formulaire.epiphanie ? 'Dimanche reporté : oraisons, épître et évangile du ' + formulaire.epiphanie + 'e dimanche après l’Épiphanie ; introït, graduel, alléluia, offertoire et communion du 23e dimanche après la Pentecôte.' : '' });
+      }
+      if ((d.sem === 3 || d.sem === 5 || d.sem === 6) && dimancheAvant(n) === R.dimanche3Septembre) {
+        return du_temps({ nom: jour + ' des Quatre-Temps de septembre', code: 'quatre-temps-septembre-' + JOURS_CODE[d.sem], type: 'ferie', classe: 2, couleur: 'violet', preface: 'commune', saison: 'apres-pentecote' });
+      }
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine après la Pentecôte', code: formulaire.code, type: 'ferie', classe: 4, couleur: 'vert', preface: 'commune', saison: 'apres-pentecote' });
+    }
+
+    /* ---- Avent ---- */
+    if (d.m < 12 || d.j <= 23) {
+      semaine = 1 + Math.floor((n - R.avent1) / 7);
+      if (dim) return du_temps({ nom: ordinalM(semaine) + ' dimanche de l’Avent' + (semaine === 3 ? ' (Gaudete)' : ''), code: 'dimanche-' + semaine + '-avent', type: 'dimanche', classe: 1, couleur: semaine === 3 ? 'rose' : 'violet', preface: 'avent', saison: 'avent' });
+      if (semaine === 3 && (d.sem === 3 || d.sem === 5 || d.sem === 6)) return du_temps({ nom: jour + ' des Quatre-Temps de l’Avent', code: 'quatre-temps-avent-' + JOURS_CODE[d.sem], type: 'ferie', classe: 2, couleur: 'violet', preface: 'avent', saison: 'avent' });
+      return du_temps({ nom: jour + ' de la ' + ordinalF(semaine) + ' semaine de l’Avent', code: 'dimanche-' + semaine + '-avent', type: 'ferie', classe: d.j >= 17 && d.m === 12 ? 2 : 3, couleur: 'violet', preface: 'avent', saison: 'avent' });
+    }
+
+    /* ---- Vigile de Noël, Noël et son octave ---- */
+    if (d.j === 24) return du_temps({ nom: 'Vigile de la Nativité de Notre-Seigneur', code: 'vigile-noel', type: 'vigile', classe: 1, couleur: 'violet', credo: dim, preface: 'avent', saison: 'avent' });
+    if (d.j === 25) return du_temps({ nom: 'Nativité de Notre-Seigneur', messes: ['noel-nuit', 'noel-aurore', 'noel-jour'], type: 'fete', classe: 1, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel', note: 'Trois messes : de la nuit, de l’aurore et du jour.' });
+    if (n === R.dimancheOctaveNoel) return du_temps({ nom: 'Dimanche dans l’octave de la Nativité', code: 'dimanche-octave-noel', type: 'dimanche', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel' });
+    var rangOctave = ['', '', 'IIe', 'IIIe', 'IVe', 'Ve', 'VIe', 'VIIe'][d.j - 24];
+    return du_temps({ nom: rangOctave + ' jour dans l’octave de la Nativité', code: 'jours-octave-noel', type: 'octave', classe: 2, couleur: 'blanc', gloria: true, credo: true, preface: 'nativite', saison: 'noel' });
+  }
+
+  /* ---------------------------------------------------------------------
+     2. Le sanctoral : la meilleure fête fixe de ce jour, sans transfert
+     --------------------------------------------------------------------- */
+  function cleSanctoral(n) {
+    var d = decomposer(n), j = d.j;
+    if (d.m === 2 && bissextile(d.a)) {
+      if (j === 24) return null;          // jour bissextile : rien
+      if (j > 24) j -= 1;                  // 25 → 24 (saint Matthias), 28 → 27 (saint Gabriel)
+    }
+    return (d.m < 10 ? '0' : '') + d.m + '-' + (j < 10 ? '0' : '') + j;
+  }
+
+  /* Complète une fête avec les valeurs déduites de son genre */
+  function completer(f) {
+    var o = {};
+    Object.keys(f).forEach(function (k) { o[k] = f[k]; });
+    o.temps = false;
+    o.type = f.genre === 'vigile' ? 'vigile' : 'fete';
+    if (o.preface === undefined) o.preface = PREFACE_DU_GENRE[f.genre];
+    if (o.gloria === undefined) o.gloria = f.genre !== 'vigile' && f.genre !== 'defunts';
+    if (o.credo === undefined) {
+      o.credo = (f.classe === 1 && f.genre !== 'defunts') ||
+        (f.classe === 2 && ['seigneur', 'vierge', 'apotre', 'evangeliste', 'dedicace'].indexOf(f.genre) !== -1);
+    }
+    return o;
+  }
+
+  function sanctoralBrut(n) {
+    var d = decomposer(n);
+    /* Les Défunts tombant un dimanche passent au lundi 3 novembre */
+    if (d.m === 11 && d.j === 2 && d.sem === 0) return null;
+    if (d.m === 11 && d.j === 3 && d.sem === 1) return completer(DONNEES_SANCTORAL['11-02']);
+    var cle = cleSanctoral(n);
+    var e = cle && DONNEES_SANCTORAL[cle];
+    if (!e) return null;
+    var liste = Array.isArray(e) ? e : [e];
+    /* Plusieurs entrées (fête et vigile) : la plus haute classe, la fête avant la vigile */
+    liste = liste.map(completer).sort(function (x, y) {
+      return x.classe - y.classe || (x.type === 'vigile') - (y.type === 'vigile');
+    });
+    if (liste[0].type === 'vigile' && !feteCelebree(n + 1)) return null;
+    return liste[0];
+  }
+
+  /* La fête fixe du jour n est-elle célébrée ce jour-là ? Sinon (transférée
+     ou réduite à une commémoraison), sa vigile est omise. */
+  function feteCelebree(n) {
+    return feteLEmporte(temporal(n), sanctoralBrut(n));
+  }
+
+  /* ---------------------------------------------------------------------
+     3. Préséance : la fête S l'emporte-t-elle sur la célébration du temps T ?
+     --------------------------------------------------------------------- */
+  function feteLEmporte(T, S) {
+    if (!S) return false;
+    if (T.classe === 1) {
+      /* Seule l'Immaculée Conception passe avant un dimanche de l'Avent */
+      return !!S.passeAvantAvent && T.type === 'dimanche' && T.saison === 'avent';
+    }
+    if (T.classe === 2) {
+      /* Dimanche de IIe classe : seules les fêtes de Ire classe et les fêtes
+         du Seigneur de IIe classe passent avant lui */
+      if (T.type === 'dimanche') return S.classe === 1 || (S.classe === 2 && !!S.seigneur);
+      /* Férie ou jour d'octave de IIe classe : les fêtes de IIe classe passent */
+      return S.classe <= 2 && S.type !== 'vigile';
+    }
+    if (T.classe === 3) {
+      /* Carême et Passion : la férie passe avant les fêtes de IIIe classe */
+      if (T.saison === 'careme' || T.saison === 'passion') return S.classe <= 2;
+      return S.classe <= 3 && !(T.type === 'vigile' && S.type === 'vigile');
+    }
+    return S.classe <= 3;
+  }
+
+  /* ---------------------------------------------------------------------
+     4. Transferts des fêtes de Ire classe empêchées (calculés par année)
+     --------------------------------------------------------------------- */
+  var cacheTransferts = {};
+  function transferts(a) {
+    if (cacheTransferts[a]) return cacheTransferts[a];
+    var cibles = {}, empechees = [];
+    /* 1. Les fêtes de Ire classe empêchées dans l'année */
+    for (var n = num(a, 1, 1), fin = num(a, 12, 31); n <= fin; n++) {
+      var S = sanctoralBrut(n);
+      if (!S || S.classe !== 1 || S.type === 'vigile') continue;
+      var T = temporal(n);
+      if (feteLEmporte(T, S)) continue;
+      /* Deux fêtes du Seigneur le même jour : la plus haute est célébrée,
+         l'autre omise (Sacré-Cœur le 1er juillet : pas de Précieux Sang) */
+      if (S.seigneur && T.seigneur) continue;
+      empechees.push({ jour: n, fete: S });
+    }
+    /* 2. L'Annonciation passe la première (2035 : Annonciation le 2 avril,
+       saint Joseph le 3), puis les autres dans l'ordre des dates */
+    empechees.sort(function (x, y) {
+      return (y.fete.transfertPrioritaire ? 1 : 0) - (x.fete.transfertPrioritaire ? 1 : 0) || x.jour - y.jour;
+    });
+    /* 3. Chacune au premier jour libre : ni Ire ni IIe classe, pas déjà pris */
+    empechees.forEach(function (e) {
+      var k = e.jour + 1;
+      while (true) {
+        var T2 = temporal(k), S2 = sanctoralBrut(k);
+        if (T2.classe >= 3 && (!S2 || S2.classe >= 3) && !cibles[k]) break;
+        k++;
+      }
+      var copie = {};
+      Object.keys(e.fete).forEach(function (c) { copie[c] = e.fete[c]; });
+      copie.transfereDu = e.jour;
+      cibles[k] = copie;
+    });
+    cacheTransferts[a] = cibles;
+    return cibles;
+  }
+
+  /* ---------------------------------------------------------------------
+     5. Communicantes (et Hanc igitur) propres du Canon
+     Ils dépendent de la période, non de la fête : dans l'octave de Noël,
+     par exemple, saint Étienne garde le Communicantes de Noël.
+     Renvoie { code, verifier } ou null (Communicantes commun).
+     --------------------------------------------------------------------- */
+  var COMMUNICANTES = {
+    nativite: 'Propre de Noël',
+    epiphanie: 'Propre de l’Épiphanie',
+    'jeudi-saint': 'Propre du Jeudi saint',
+    paques: 'Propre de Pâques',
+    ascension: 'Propre de l’Ascension',
+    pentecote: 'Propre de la Pentecôte'
+  };
+  /* Hanc igitur propre : Jeudi saint, octaves de Pâques et de la Pentecôte */
+  var HANC_IGITUR = { 'jeudi-saint': true, paques: true, pentecote: true };
+
+  function communicantes(n) {
+    var d = decomposer(n), R = reperes(d.a), P = R.paques;
+    /* Octave de Noël : du 25 décembre au 1er janvier */
+    if ((d.m === 12 && d.j >= 25) || (d.m === 1 && d.j === 1)) return { code: 'nativite' };
+    /* Épiphanie : le 6 janvier seulement */
+    if (d.m === 1 && d.j === 6) return { code: 'epiphanie' };
+    if (n === P - 3) return { code: 'jeudi-saint' };
+    /* Octave de Pâques : du dimanche de Pâques au samedi in albis */
+    if (n >= P && n <= P + 6) return { code: 'paques' };
+    /* Ascension : le jour de la fête seulement (la préface, elle, reste jusqu'à la vigile de la Pentecôte) */
+    if (n === R.ascension) return { code: 'ascension' };
+    /* Vigile de la Pentecôte et octave de la Pentecôte */
+    if (n >= R.pentecote - 1 && n <= R.pentecote + 6) return { code: 'pentecote' };
+    return null;
+  }
+
+  /* ---------------------------------------------------------------------
+     6. Le jour : choix de la célébration et calcul de la messe
+     --------------------------------------------------------------------- */
+  function jour(a, m, j) {
+    var n = num(a, m, j), d = decomposer(n);
+    var T = temporal(n);
+    var S = transferts(a)[n] || sanctoralBrut(n);
+    var C = feteLEmporte(T, S) ? S : T;
+
+    /* Sainte Marie au samedi : tout samedi dont l'office est d'une férie de
+       IVe classe, en tout temps. La messe change selon la période. */
+    if (C === T && T.classe === 4 && d.sem === 6) {
+      var codeSamedi = T.saison === 'paques' ? 'sainte-marie-samedi-pascal'
+        : T.saison === 'apres-pentecote' ? 'sainte-marie-samedi-pentecote'
+        : n <= num(a, 2, 2) ? 'sainte-marie-samedi-noel'      // jusqu'au 2 février
+        : 'sainte-marie-samedi-septuagesime';                 // du 3 février au Carême
+      C = { nom: 'Sainte Marie au samedi', code: codeSamedi, type: 'samedi', classe: 4, couleur: 'blanc', gloria: true, credo: false, preface: 'vierge', temps: false };
+    }
+
+    var r = {
+      date: { annee: d.a, mois: d.m, jour: d.j, semaine: d.sem },
+      dateTexte: JOURS[d.sem] + ' ' + (d.j === 1 ? '1er' : d.j) + ' ' + MOIS[d.m - 1] + ' ' + d.a,
+      nom: C.nom,
+      qualite: C.qualite || '',
+      classe: C.classe,
+      type: C.type,
+      couleur: C.couleur,
+      note: C.note || '',
+      verifier: C.verifier || '',
+      transfereDu: ''
+    };
+    if (C.transfereDu !== undefined) {
+      var t = decomposer(C.transfereDu);
+      r.transfereDu = (t.j === 1 ? '1er' : t.j) + ' ' + MOIS[t.m - 1];
+    }
+    if (C.sansMesse) {
+      r.messe = false; r.messes = []; r.gloria = null; r.credo = null; r.preface = null; r.prefaceNom = '';
+    } else {
+      r.messe = true;
+      r.messes = C.messes ? C.messes.slice() : [C.code];
+      r.gloria = !!C.gloria;
+      /* Un dimanche, le Credo est toujours dit, même si une fête l'emporte */
+      r.credo = !!C.credo || d.sem === 0;
+      r.preface = C.preface;
+      /* Un dimanche, une fête sans préface propre prend celle du temps, qui
+         est alors celle de la Trinité (Transfiguration, saint Michel…) */
+      if (r.preface === 'commune' && d.sem === 0) r.preface = 'trinite';
+      r.prefaceNom = PREFACES[r.preface];
+      var com = communicantes(n);
+      r.communicantes = com ? com.code : '';
+      r.communicantesNom = com ? COMMUNICANTES[com.code] : 'Commun';
+      r.hancIgitur = !!(com && HANC_IGITUR[com.code]);
+      /* Plusieurs points douteux possibles, séparés par une espace */
+      if (com && com.verifier) r.verifier = (r.verifier ? r.verifier + ' ' : '') + com.verifier;
+    }
+    return r;
+  }
+
+  /* Libellé du rang : « Fête de IIIe classe », « Dimanche de Ire classe »… */
+  function rang(r) {
+    var classe = r.classe === 1 ? 'Ire' : ROMAINS[r.classe] + 'e';
+    var debut = { fete: 'Fête', dimanche: 'Dimanche', ferie: 'Férie', vigile: 'Vigile', octave: 'Jour d’octave' }[r.type];
+    return debut ? debut + ' de ' + classe + ' classe' : classe + ' classe';
+  }
+
+  return {
+    jour: jour,
+    rang: rang,
+    paques: function (a) { var d = decomposer(paques(a)); return d; },
+    PREFACES: PREFACES,
+    MOIS: MOIS
+  };
+})();
+
+/* =========================================================================
+   Affichage sur la page d'accueil (bloc #ordo)
+   ========================================================================= */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var bloc = document.getElementById('ordo');
+  if (!bloc) return;
+
+  /* Index du Missel (absent : aucun lien) */
+  var INDEX = (typeof MISSEL_INDEX !== 'undefined') ? MISSEL_INDEX : { propres: {}, prefaces: [] };
+  function echapper(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var NOMS_COULEURS = { blanc: 'Blanc', rouge: 'Rouge', vert: 'Vert', violet: 'Violet', rose: 'Rose', noir: 'Noir' };
+  function $(id) { return document.getElementById(id); }
+  /* Exposants typographiques : 1er, 2e, IIIe… */
+  function exposants(texte) {
+    return texte
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/\b(\d+|[IVX]+)(er|re|e)\b/g, '$1<sup>$2</sup>')
+      .replace(/ ([;:!?])/g, ' $1');
+  }
+
+  var aujourdhui = new Date();
+  var courant = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
+
+  function afficher() {
+    var r = Ordo.jour(courant.getFullYear(), courant.getMonth() + 1, courant.getDate());
+    var estAujourdhui = courant.getTime() === new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate()).getTime();
+    $('ordo-quand').textContent = estAujourdhui ? 'Ordo du jour' : 'Ordo';
+    $('ordo-date').innerHTML = exposants(r.dateTexte);
+    $('ordo-nom').innerHTML = exposants(r.nom);
+    $('ordo-qualite').innerHTML = exposants(r.qualite);
+    $('ordo-qualite').hidden = !r.qualite;
+    $('ordo-rang').innerHTML = exposants(Ordo.rang(r) + (r.transfereDu ? ' · transférée du ' + r.transfereDu : ''));
+
+    var couleur = $('ordo-couleur');
+    couleur.className = 'bandeau-liturgique liturgie-' + r.couleur;
+    couleur.textContent = NOMS_COULEURS[r.couleur];
+
+    /* Vendredi et Samedi saints : pas de messe, donc ni Gloria, ni Credo, ni préface */
+    ['ordo-messe', 'ordo-messe-credo', 'ordo-messe-preface', 'ordo-messe-communicantes'].forEach(function (id) { $(id).hidden = !r.messe; });
+
+    /* Messe du jour dans le Missel : un lien par messe en ligne (trois à
+       Noël, trois le 2 novembre), d'après MISSEL_INDEX (js/ordo/index-missel.js,
+       produit par outils/generer-index-missel.js). Sans messe en ligne, la
+       ligne est masquée : ni lien mort, ni mention « à venir ». */
+    var enLigne = r.messe ? r.messes.filter(function (c) { return INDEX.propres[c]; }) : [];
+    $('ordo-ligne-messe').hidden = !enLigne.length;
+    $('ordo-lien-messe').innerHTML = enLigne.map(function (c) {
+      return '<a href="#">' + echapper(INDEX.propres[c]) + '</a>';
+    }).join('<br>');
+
+    if (r.messe) {
+      $('ordo-gloria').textContent = r.gloria ? 'Oui' : 'Non';
+      $('ordo-credo').textContent = r.credo ? 'Oui' : 'Non';
+      var nomPreface = r.prefaceNom.charAt(0).toUpperCase() + r.prefaceNom.slice(1);
+      /* Préface en lien si son texte est dans le Missel */
+      $('ordo-preface').innerHTML = INDEX.prefaces.indexOf(r.preface) !== -1
+        ? '<a href="#">' + echapper(nomPreface) + '</a>'
+        : echapper(nomPreface);
+      $('ordo-communicantes').innerHTML = r.communicantesNom +
+        (r.hancIgitur ? ', avec <i lang="la">Hanc igitur</i> propre' : '');
+    }
+    $('ordo-note').innerHTML = exposants(r.note);
+    $('ordo-note').hidden = !r.note;
+    $('ordo-verifier').hidden = !r.verifier;
+
+    var iso = courant.getFullYear() + '-' + ('0' + (courant.getMonth() + 1)).slice(-2) + '-' + ('0' + courant.getDate()).slice(-2);
+    $('ordo-choix-date').value = iso;
+    $('ordo-aujourdhui').disabled = estAujourdhui;
+  }
+
+  function decaler(jours) {
+    courant = new Date(courant.getFullYear(), courant.getMonth(), courant.getDate() + jours);
+    afficher();
+  }
+  $('ordo-veille').addEventListener('click', function () { decaler(-1); });
+  $('ordo-lendemain').addEventListener('click', function () { decaler(1); });
+  $('ordo-aujourdhui').addEventListener('click', function () {
+    courant = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
+    afficher();
+  });
+  $('ordo-choix-date').addEventListener('change', function () {
+    var v = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.value);
+    if (!v) return;
+    courant = new Date(+v[1], +v[2] - 1, +v[3]);
+    afficher();
+  });
+
+  bloc.classList.add('ordo-pret');
+  afficher();
+})();
+
+</script>
+  <script>
 /* ---- js/missel.js ---- */
 /* =========================================================================
    missel.js — Affichage du Missel (missel.html)
@@ -2749,13 +4799,18 @@ var MISSEL_PREFACES = (function () {
   /* ---------------------------------------------------------------------
      Réglages mémorisés
      --------------------------------------------------------------------- */
-  var reglages = { forme: 'basse', affichage: 'bilingue' };
+  var reglages = { forme: 'basse', affichage: 'bilingue', messe: '', jourMesse: '' };
+  var vueCourante = 'ordinaire';
+  var sommaireOrdinaire = '';
 
   function lireReglages() {
     try {
       var r = JSON.parse(window.localStorage.getItem(CLE_REGLAGES) || '{}');
       if (FORMES.indexOf(r.forme) !== -1) reglages.forme = r.forme;
       if (AFFICHAGES.indexOf(r.affichage) !== -1) reglages.affichage = r.affichage;
+      /* Dernière messe du propre consultée, et le jour de la consultation */
+      if (typeof r.messe === 'string') reglages.messe = r.messe;
+      if (typeof r.jourMesse === 'string') reglages.jourMesse = r.jourMesse;
     } catch (err) { /* stockage refusé ou illisible : réglages par défaut */ }
   }
   function ecrireReglages() {
@@ -2844,8 +4899,12 @@ var MISSEL_PREFACES = (function () {
     return h + '</p>' + marqueNiveau(el) + '</div>';
   }
 
+  /* Emplacement du propre dans l'Ordinaire (« Introït du jour ») : un lien
+     vers la pièce de la messe choisie par cibleOrdinaire() ; l'adresse et la
+     mention qui suit le lien sont posées par majLiensPropre(). */
   function rendrePropre(el) {
-    return '<div class="element propre"><p><a class="rubrique lien-propre" href="#propre">' +
+    var cle = PIECE_DE_L_ORDINAIRE[el.fr] || '';
+    return '<div class="element propre"><p><a class="rubrique lien-propre" href="#propre" data-piece="' + cle + '">' +
       echapper(el.fr) + '</a> <span class="discret">— vue « Propre »</span></p></div>';
   }
 
@@ -2939,7 +4998,320 @@ var MISSEL_PREFACES = (function () {
     if (listeOuverte) sommaire += '</ol></li>';
 
     $('contenu-ordinaire').innerHTML = html;
-    $('sommaire').innerHTML = '<ol>' + sommaire + '</ol>';
+    sommaireOrdinaire = '<ol>' + sommaire + '</ol>';
+    if (vueCourante === 'ordinaire') $('sommaire').innerHTML = sommaireOrdinaire;
+    majLiensPropre();
+  }
+
+  /* ---------------------------------------------------------------------
+     Propre de la messe (MISSEL_PROPRE, js/donnees-missel/propre.js)
+     Adresses : #propre (messe du jour, puis liste des messes en ligne) ;
+     #propre-<code> (une messe) ; #propre-<code>-<pièce> (une pièce).
+     Les codes sont ceux de l'Ordo, écrits dans les données.
+     --------------------------------------------------------------------- */
+  var PROPRE = (typeof MISSEL_PROPRE !== 'undefined') ? MISSEL_PROPRE : [];
+  var CONCLUSIONS = (typeof MISSEL_CONCLUSIONS !== 'undefined') ? MISSEL_CONCLUSIONS : {};
+
+  /* Code → { messe, groupe } */
+  var MESSES = {};
+  PROPRE.forEach(function (g) {
+    g.messes.forEach(function (m) { MESSES[m.code] = { messe: m, groupe: g }; });
+  });
+
+  /* Pièces d'une messe, dans l'ordre du missel */
+  var PIECES = [
+    { cle: 'introit', fr: 'Introït', la: 'Introítus' },
+    { cle: 'collecte', fr: 'Collecte', la: 'Orátio' },
+    { cle: 'lectures', fr: 'Leçons', la: 'Lectiónes' },
+    { cle: 'epitre', fr: 'Épître', la: 'Epístola' },
+    { cle: 'graduel', fr: 'Graduel', la: 'Graduále' },
+    { cle: 'alleluia', fr: 'Alléluia', la: 'Allelúia' },
+    { cle: 'trait', fr: 'Trait', la: 'Tractus' },
+    { cle: 'sequence', fr: 'Séquence', la: 'Sequéntia' },
+    { cle: 'evangile', fr: 'Évangile', la: 'Evangélium' },
+    { cle: 'offertoire', fr: 'Offertoire', la: 'Offertórium' },
+    { cle: 'secrete', fr: 'Secrète', la: 'Secréta' },
+    { cle: 'preface', fr: 'Préface', la: 'Præfátio' },
+    { cle: 'communicantes', fr: 'Communicantes', la: 'Infra actiónem' },
+    { cle: 'hanc_igitur', fr: 'Hanc igitur', la: 'Infra actiónem' },
+    { cle: 'communion', fr: 'Communion', la: 'Commúnio' },
+    { cle: 'postcommunion', fr: 'Postcommunion', la: 'Postcommúnio' },
+    { cle: 'oraison_sur_peuple', fr: 'Oraison sur le peuple', la: 'Orátio super pópulum' }
+  ];
+  var ORDINAUX = ['Première', 'Deuxième', 'Troisième', 'Quatrième', 'Cinquième'];
+  /* Pièces des leçons des Quatre-Temps */
+  var PIECES_LECTURE = [
+    { cle: 'lecon', fr: 'Leçon' },
+    { cle: 'graduel', fr: 'Graduel' },
+    { cle: 'hymne', fr: 'Hymne' },
+    { cle: 'oraison', fr: 'Oraison' }
+  ];
+  /* Pièces du temps pascal remplaçant les chants entre l'épître et
+     l'évangile : affichées après le trait ; les autres, après leur pièce. */
+  var CHANTS = ['graduel', 'alleluia', 'trait'];
+  /* Emplacement de l'Ordinaire → pièce du propre */
+  var PIECE_DE_L_ORDINAIRE = {
+    'Introït du jour': 'introit', 'Collecte du jour': 'collecte', 'Épître du jour': 'epitre',
+    'Graduel du jour': 'graduel', 'Alléluia du jour': 'alleluia', 'Trait du jour': 'trait',
+    'Évangile du jour': 'evangile', 'Offertoire du jour': 'offertoire', 'Secrète du jour': 'secrete',
+    'Communion du jour': 'communion', 'Postcommunion du jour': 'postcommunion'
+  };
+  /* Pièce du propre → partie de l'Ordinaire où elle se dit */
+  var PARTIE_DE_L_ORDINAIRE = {
+    communicantes: 'ordinaire-communicantes', hanc_igitur: 'ordinaire-hanc-igitur'
+  };
+
+  function idPiece(code, cle) { return 'propre-' + code + '-' + cle.replace(/_/g, '-'); }
+
+  /* Pièce d'une messe, en suivant les renvois (« comme à telle messe »).
+     Renvoie { piece, source } ou null (renvoi vers une messe absente, boucle). */
+  function resoudre(messe, cle) {
+    var p = messe[cle], source = messe, vus = {};
+    while (p && p.renvoi) {
+      if (vus[p.renvoi] || !MESSES[p.renvoi]) return null;
+      vus[p.renvoi] = true;
+      source = MESSES[p.renvoi].messe;
+      p = source[cle];
+    }
+    return p ? { piece: p, source: source } : null;
+  }
+
+  /* Texte du propre : { } = rubrique ; « Ps. », ℣ et ℟ en tête de ligne en
+     rouge ; croix « + » en rouge. */
+  function formaterPropre(s) {
+    var h = typographie(echapper(s));
+    h = h.replace(/\{([^}]*)\}/g, '<span class="rubrique">$1</span>');
+    h = h.replace(/^Ps\. /, '<span class="signe-psaume" aria-label="Psaume">Ps.</span> ');
+    h = h.replace(/^℣\. /, '<span class="signe-versicule" aria-label="Verset">℣.</span> ');
+    h = h.replace(/^℟\. /, '<span class="signe-repons" aria-label="Répons">℟.</span> ');
+    return h.replace(/\+/g, '<span class="signe-croix" aria-hidden="true">+</span>');
+  }
+
+  /* Latin et français en regard, ligne à ligne (« \n » sépare les lignes) ;
+     la conclusion d'une oraison suit sa dernière ligne. */
+  function rendreLignes(p) {
+    var la = p.la.split('\n'), fr = p.fr.split('\n');
+    var c = p.conclusion && CONCLUSIONS[p.conclusion];
+    if (c) {
+      la[la.length - 1] += ' ' + c.la;
+      fr[fr.length - 1] += ' ' + c.fr;
+    }
+    var h = '';
+    for (var i = 0; i < Math.max(la.length, fr.length); i++) {
+      h += '<div class="bilingue">' +
+        '<p lang="la">' + formaterPropre(la[i] || '') + '</p>' +
+        '<p lang="fr">' + formaterPropre(fr[i] || '') + '</p></div>';
+    }
+    return h;
+  }
+
+  /* Contenu d'une pièce : rubrique, référence, titre de la lecture, texte,
+     marque de niveau, puis les autres textes permis (« autres »), sauf pour
+     une pièce reprise d'une autre messe : ils valent pour celle-ci seulement. */
+  function rendreContenuPiece(p, sansAutres) {
+    var h = '';
+    if (p.rubrique) h += '<p class="rubrique rubrique-propre">' + formaterRubrique(p.rubrique) + '</p>';
+    if (p.reference) h += '<p class="reference-propre">' + echapper(p.reference) + '</p>';
+    if (p.titre_la || p.titre_fr) {
+      h += '<div class="bilingue titre-lecture"><p lang="la">' + formaterPropre(p.titre_la || '') + '</p>' +
+        '<p lang="fr">' + formaterPropre(p.titre_fr || '') + '</p></div>';
+    }
+    h += rendreLignes(p) + marqueNiveau(p);
+    (sansAutres ? [] : p.autres || []).forEach(function (a) {
+      h += '<div class="autre-texte">' + rendreContenuPiece(a) + '</div>';
+    });
+    return h;
+  }
+
+  function titrePiece(fr, la, niveau) {
+    return '<h' + niveau + ' class="titre-partie-messe">' + echapper(fr) +
+      (la ? '<span class="reference" lang="la">' + echapper(la) + '</span>' : '') + '</h' + niveau + '>';
+  }
+
+  /* Lien vers une autre messe (texte simple si la messe est absente) */
+  function lienMesse(code) {
+    var m = MESSES[code];
+    return m ? '<a href="#propre-' + code + '">' + echapper(m.messe.titre_fr) + '</a>' : '';
+  }
+
+  function rendrePiece(messe, def) {
+    var r = resoudre(messe, def.cle);
+    if (!r) return '';
+    var h = '<section class="piece-propre" id="' + idPiece(messe.code, def.cle) + '">' + titrePiece(def.fr, def.la, 3);
+    if (def.cle === 'lectures') {
+      r.piece.forEach(function (lecture, i) {
+        h += '<div class="lecture-propre">';
+        PIECES_LECTURE.forEach(function (d) {
+          if (!lecture[d.cle]) return;
+          var nom = d.cle === 'lecon' ? (ORDINAUX[i] || (i + 1) + 'e') + ' leçon' : d.fr;
+          h += '<div class="sous-piece">' + titrePiece(nom, '', 4) + rendreContenuPiece(lecture[d.cle]) + '</div>';
+        });
+        h += '</div>';
+      });
+    } else {
+      h += rendreContenuPiece(r.piece, r.source !== messe);
+    }
+    if (r.source !== messe) h += '<p class="renvoi-propre discret">Texte de la messe : ' + lienMesse(r.source.code) + '</p>';
+    if (PARTIE_DE_L_ORDINAIRE[def.cle]) {
+      h += '<p class="renvoi-propre discret"><a href="#' + PARTIE_DE_L_ORDINAIRE[def.cle] + '">Suite à l’Ordinaire</a></p>';
+    }
+    return h + '</section>';
+  }
+
+  /* Pièces du temps pascal (champ temps_pascal) */
+  function rendreTempsPascal(messe, cles) {
+    var tp = messe.temps_pascal;
+    if (!tp) return '';
+    var h = '';
+    PIECES.forEach(function (def) {
+      if (cles.indexOf(def.cle) === -1 || !tp[def.cle]) return;
+      h += '<section class="piece-propre" id="' + idPiece(messe.code, 'temps-pascal-' + def.cle) + '">' +
+        titrePiece(def.fr + ' du temps pascal', '', 3) + rendreContenuPiece(tp[def.cle]) + '</section>';
+    });
+    return h;
+  }
+
+  /* Préface : nom et lien vers son texte, à l'Ordinaire. Une préface absente
+     de MISSEL_PREFACES est seulement nommée. */
+  function rendrePrefacePropre(messe) {
+    if (!messe.preface) return '';
+    var prefaces = (typeof MISSEL_PREFACES !== 'undefined') ? MISSEL_PREFACES : [];
+    var connue = prefaces.filter(function (p) { return p.id === messe.preface; })[0];
+    var nom = connue ? connue.fr
+      : (typeof Ordo !== 'undefined' && Ordo.PREFACES[messe.preface] ? 'Préface ' + Ordo.PREFACES[messe.preface] : '');
+    if (!nom) return '';
+    var h = '<section class="piece-propre" id="' + idPiece(messe.code, 'preface') + '">' + titrePiece('Préface', 'Præfátio', 3) + '<p>';
+    h += connue ? '<a href="#ordinaire-preface-' + connue.id + '">' + echapper(nom) + '</a>'
+      : echapper(nom) + ' <span class="discret">(texte pas encore en ligne)</span>';
+    if (connue && connue.origine === 'propre_france') h += ' <span class="discret">— propre à la France</span>';
+    return h + '</p></section>';
+  }
+
+  function rendreMesse(messe) {
+    var h = '<h2 id="titre-propre" class="titre-vue">' + echapper(messe.titre_fr) +
+      '<small lang="la">' + echapper(messe.titre_la) + '</small></h2>';
+    if (messe.station) h += '<p class="station-propre">Station ' + echapper(messe.station) + '</p>';
+    h += AVIS_PROPRE;
+    if (messe.rubrique) h += '<div class="element rubrique-missel"><p class="rubrique">' + formaterRubrique(messe.rubrique) + '</p></div>';
+    PIECES.forEach(function (def) {
+      if (def.cle === 'preface') { h += rendrePrefacePropre(messe); return; }
+      h += rendrePiece(messe, def);
+      if (def.cle === 'trait') h += rendreTempsPascal(messe, CHANTS);
+      else if (CHANTS.indexOf(def.cle) === -1) h += rendreTempsPascal(messe, [def.cle]);
+    });
+    h += '<p class="liens-propre"><a href="#ordinaire">Ordinaire de la messe</a> · <a href="#propre-liste">Liste des messes</a></p>';
+    return h;
+  }
+
+  var AVIS_PROPRE = '<p class="avis-traduction discret">Texte latin du Missel romain de 1962. Épîtres et évangiles : traduction de l’abbé Fillion, ajustée au texte du Missel ; oraisons et chants : traduction rédigée pour le site. Rubriques en rouge, rédigées pour le site.</p>';
+
+  /* Messes du jour d'après l'Ordo (js/ordo/ordo.js), si la page le charge */
+  function ordoDuJour() {
+    if (typeof Ordo === 'undefined') return null;
+    var d = new Date();
+    return Ordo.jour(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+
+  function rendreListe(avis) {
+    var h = '<h2 id="titre-propre" class="titre-vue">Propre de la messe<small lang="la">Próprium Missæ</small></h2>';
+    if (avis) h += '<p class="avis-propre">' + avis + '</p>';
+    var r = ordoDuJour();
+    if (r) {
+      h += '<section class="messe-du-jour" aria-labelledby="titre-messe-du-jour">' +
+        '<h3 id="titre-messe-du-jour" class="titre-partie-messe">Messe du jour</h3>' +
+        '<p>' + echapper(r.dateTexte) + ' : ' + echapper(r.nom) + '.</p>';
+      if (!r.messe) {
+        h += '<p>Pas de messe ce jour.</p>';
+      } else {
+        var enLigne = r.messes.filter(function (c) { return MESSES[c]; });
+        if (enLigne.length) {
+          h += '<ul class="liste-messes">' + enLigne.map(function (c) { return '<li>' + lienMesse(c) + '</li>'; }).join('') + '</ul>';
+        }
+        if (enLigne.length < r.messes.length) {
+          h += '<p class="discret">' + (enLigne.length ? 'Les autres messes de ce jour ne sont' : 'La messe de ce jour n’est') + ' pas encore en ligne.</p>';
+        }
+      }
+      h += '</section>';
+    }
+    h += '<h3 class="titre-partie-messe" id="propre-liste">Messes en ligne</h3>';
+    PROPRE.forEach(function (g) {
+      if (!g.messes.length) return;
+      h += '<section class="groupe-propre" id="propre-groupe-' + g.groupe + '" aria-labelledby="titre-groupe-' + g.groupe + '">' +
+        '<h4 class="titre-groupe" id="titre-groupe-' + g.groupe + '">' + echapper(g.titre) +
+        ' <span class="reference" lang="la">' + echapper(g.titre_la) + '</span></h4><ul class="liste-messes">' +
+        g.messes.map(function (m) { return '<li>' + lienMesse(m.code) + '</li>'; }).join('') + '</ul></section>';
+    });
+    return h;
+  }
+
+  /* Ancre de la vue Propre → { messe, cle } (cle : pièce visée, ou '') */
+  function lireAncrePropre(ancre) {
+    var code = ancre.replace(/^propre-?/, '');
+    if (MESSES[code]) return { messe: MESSES[code].messe, cle: '' };
+    for (var c in MESSES) {
+      if (code.indexOf(c + '-') === 0) return { messe: MESSES[c].messe, cle: code.slice(c.length + 1) };
+    }
+    return null;
+  }
+
+  /* Sommaire de la vue Propre : pièces de la messe, ou groupes de la liste */
+  function sommairePropre(messe) {
+    if (!messe) {
+      return '<ol><li><a href="#propre">Messe du jour</a></li>' + PROPRE.filter(function (g) { return g.messes.length; }).map(function (g) {
+        return '<li><a href="#propre-groupe-' + g.groupe + '">' + echapper(g.titre) + '</a></li>';
+      }).join('') + '</ol>';
+    }
+    var h = '<ol><li><span class="section-sommaire">' + echapper(messe.titre_fr) + '</span><ol>';
+    PIECES.forEach(function (def) {
+      if (document.getElementById(idPiece(messe.code, def.cle))) {
+        h += '<li><a href="#' + idPiece(messe.code, def.cle) + '">' + echapper(def.fr) + '</a></li>';
+      }
+    });
+    return h + '</ol></li><li><a href="#propre-liste">Liste des messes</a></li></ol>';
+  }
+
+  var messeAffichee = null;   // code de la messe affichée, pour ne pas la reconstruire
+
+  function afficherPropre(ancre) {
+    var cible = (ancre === 'propre' || ancre === 'propre-liste' || /^propre-groupe-/.test(ancre)) ? null : lireAncrePropre(ancre);
+    var inconnue = !cible && ancre !== 'propre' && ancre !== 'propre-liste' && !/^propre-groupe-/.test(ancre);
+    var code = cible ? cible.messe.code : (inconnue ? '?inconnue' : '');
+    if (code !== messeAffichee) {
+      $('contenu-propre').innerHTML = cible ? rendreMesse(cible.messe)
+        : rendreListe(inconnue ? 'La messe demandée n’est pas en ligne. Voici la messe du jour et les messes en ligne.' : '');
+      messeAffichee = code;
+    }
+    $('sommaire').innerHTML = sommairePropre(cible ? cible.messe : null);
+    if (cible) {
+      reglages.messe = cible.messe.code;
+      reglages.jourMesse = jourCourant();
+      ecrireReglages();
+    }
+  }
+
+  function jourCourant() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+
+  /* Messe ouverte depuis un emplacement de l'Ordinaire : la dernière messe
+     consultée le jour même, sinon la première messe du jour en ligne. */
+  function cibleOrdinaire() {
+    if (reglages.messe && reglages.jourMesse === jourCourant() && MESSES[reglages.messe]) return reglages.messe;
+    var r = ordoDuJour();
+    var enLigne = r && r.messe ? r.messes.filter(function (c) { return MESSES[c]; }) : [];
+    return enLigne[0] || '';
+  }
+
+  function majLiensPropre() {
+    var code = cibleOrdinaire();
+    Array.prototype.forEach.call(document.querySelectorAll('.lien-propre'), function (a) {
+      var cle = a.getAttribute('data-piece');
+      var messe = code && MESSES[code].messe;
+      var existe = messe && cle && resoudre(messe, cle);
+      a.setAttribute('href', messe ? '#' + (existe ? idPiece(code, cle) : 'propre-' + code) : '#propre');
+      a.nextElementSibling.textContent = messe ? '— ' + messe.titre_fr : '— vue « Propre »';
+    });
   }
 
   /* ---------------------------------------------------------------------
@@ -2948,7 +5320,9 @@ var MISSEL_PREFACES = (function () {
   function appliquerAffichage() {
     var corps = document.body;
     AFFICHAGES.forEach(function (a) { corps.classList.toggle('affichage-' + a, reglages.affichage === a); });
-    var resume = NOMS_FORMES[reglages.forme] + ' · ' + NOMS_AFFICHAGES[reglages.affichage];
+    /* La forme de la messe ne change rien au propre */
+    var resume = vueCourante === 'propre' ? 'Affichage : ' + NOMS_AFFICHAGES[reglages.affichage]
+      : NOMS_FORMES[reglages.forme] + ' · ' + NOMS_AFFICHAGES[reglages.affichage];
     $('resume-reglages').textContent = resume;
     $('resume-impression').textContent = resume;
   }
@@ -3001,7 +5375,14 @@ var MISSEL_PREFACES = (function () {
     var a = vueDepuisAdresse();
     $('ordinaire').hidden = a.vue !== 'ordinaire';
     $('propre').hidden = a.vue !== 'propre';
-    $('colonne-missel').hidden = a.vue !== 'ordinaire';
+    vueCourante = a.vue;
+    /* Réglages et sommaire dans les deux vues ; la forme de la messe et le
+       sommaire de l'Ordinaire ne servent qu'à l'Ordinaire. */
+    $('choix-forme').hidden = a.vue !== 'ordinaire';
+    $('sommaire').setAttribute('aria-label', a.vue === 'propre' ? 'Sommaire du propre' : 'Sommaire de l’Ordinaire');
+    if (a.vue === 'propre') afficherPropre(a.ancre);
+    else { $('sommaire').innerHTML = sommaireOrdinaire; majLiensPropre(); }
+    appliquerAffichage();
     ['ordinaire', 'propre'].forEach(function (v) {
       var b = $('vue-' + v);
       if (v === a.vue) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
@@ -3009,7 +5390,10 @@ var MISSEL_PREFACES = (function () {
     /* Ancre d'une vue (#ordinaire, #propre) : on garde le titre, le bouton et
        les réglages en vue. Ancre d'une partie : la cible n'était peut-être pas
        visible au moment du saut, on y va maintenant. */
-    if (a.ancre === 'ordinaire' || a.ancre === 'propre') {
+    /* Une messe entière, une ancre inconnue : pas d'élément sous cette ancre,
+       on montre le haut de la vue. */
+    var messeSeule = a.vue === 'propre' && !document.getElementById(a.ancre);
+    if (a.ancre === 'ordinaire' || a.ancre === 'propre' || messeSeule) {
       document.querySelector('.tete-missel').scrollIntoView();
       return;
     }

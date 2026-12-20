@@ -59,7 +59,7 @@
           <label class="case"><input type="radio" name="affichage" value="la"> Latin seul</label>
           <label class="case"><input type="radio" name="affichage" value="fr"> Français seul</label>
         </fieldset>
-        <fieldset>
+        <fieldset id="choix-forme">
           <legend>Forme de la messe</legend>
           <label class="case"><input type="radio" name="forme" value="basse" checked> Messe basse</label>
           <label class="case"><input type="radio" name="forme" value="chantee"> Messe chantée</label>
@@ -80,17 +80,20 @@
         <noscript><p>L’affichage de l’Ordinaire demande JavaScript.</p></noscript>
       </section>
 
-      <!-- Vue « Propre » : vide jusqu'à l'arrivée de l'Ordo -->
+      <!-- Vue « Propre » : remplie par js/missel.js (messe du jour et liste,
+           ou une messe : missel.html#propre-<code>) -->
       <section id="propre" class="vue" aria-labelledby="titre-propre" hidden>
-        <h2 id="titre-propre" class="titre-vue">Propre de la messe<small lang="la">Proprium Missæ</small></h2>
-        <p class="attente">Les textes propres de la messe du jour seront ajoutés avec l’Ordo.</p>
+        <div id="contenu-propre">
+          <h2 id="titre-propre" class="titre-vue">Propre de la messe<small lang="la">Próprium Missæ</small></h2>
+        </div>
+        <noscript><p>L’affichage du propre demande JavaScript.</p></noscript>
       </section>
     </main>
   </div>
 
   <!-- Pied de page commun -->
   <footer class="pied-site">
-    <p>Sources : <i lang="la">Missale Romanum</i>, édition typique de 1962 ; Code des rubriques de 1960. Traduction française de l’auteur du site, révisée pour le site.</p>
+    <p>Sources : <i lang="la">Missale Romanum</i>, édition typique de 1962 ; Code des rubriques de 1960. Traduction française de l’auteur du site, révisée pour le site ; épîtres et évangiles du propre d’après l’abbé Fillion.</p>
     <p>Les passages marqués ‡ sont à vérifier dans un missel imprimé.</p>
     <!-- DEBUT APPLICATION (lien vers installer.html ; outils/assembler.js le retire du fichier unique) -->
     <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
@@ -100,6 +103,16 @@
   <!-- Données (chaque fichier définit une variable globale), puis affichage -->
   <script src="js/donnees-missel/ordinaire.js"></script>
   <script src="js/donnees-missel/prefaces.js"></script>
+  <script src="js/donnees-missel/conclusions.js"></script>
+  <script src="js/donnees-missel/propre-temps-avent.js"></script>
+  <script src="js/donnees-missel/propre-temps-noel.js"></script>
+  <script src="js/donnees-missel/propre-temps-careme.js"></script>
+  <script src="js/donnees-missel/propre-saints-janvier.js"></script>
+  <script src="js/donnees-missel/propre-communs.js"></script>
+  <script src="js/donnees-missel/propre.js"></script>
+  <!-- Ordo (calendrier) : messe du jour de la vue Propre -->
+  <script src="js/ordo/sanctoral.js"></script>
+  <script src="js/ordo/ordo.js"></script>
   <script src="js/missel.js"></script>
 </body>
 </html>
