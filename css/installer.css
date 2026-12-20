@@ -1,0 +1,40 @@
+/* =========================================================================
+   installer.css — Page d'aide à l'installation (installer.html)
+   -------------------------------------------------------------------------
+   Une colonne de lecture, comme une page de notice. Seule la mise en page
+   est propre à cette page : titres de section (.titre-partie-messe),
+   bouton (.bouton), notes (.note-commune, .discret) et pied de page
+   viennent de css/commun.css. Règles : .claude/rules/application.md.
+   ========================================================================= */
+
+.page-aide {
+  max-width: var(--mesure);
+  margin: 0 auto;
+  padding: var(--espace-4) var(--marge-page) 0;
+}
+
+/* Titre de page : grand corps, romain, sans gras (DESIGN.md, hiérarchie d’une page) */
+.page-aide h1 {
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: var(--espace-2) 0 var(--espace-3);
+}
+.chapeau { font-size: 1.05em; }
+
+/* Bouton d'installation directe : le bouton puis une phrase discrète */
+.installation-directe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2) var(--espace-3);
+  margin: var(--espace-3) 0;
+}
+.installation-directe[hidden] { display: none; }
+
+.page-aide ol, .page-aide ul { margin: 0 0 var(--espace-3); padding-left: 1.6em; }
+.page-aide li { margin-bottom: var(--espace-1); }
+.page-aide li::marker { color: var(--encre-douce); }
+
+@media (min-width: 768px) {
+  .page-aide { padding-top: var(--espace-5); }
+}

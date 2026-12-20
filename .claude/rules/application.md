@@ -1,0 +1,189 @@
+---
+paths:
+  - "manifest.webmanifest"
+  - "sw.js"
+  - "js/application.js"
+  - "icones/**"
+  - "installer.html"
+  - "css/installer.css"
+  - "outils/generer-sw.js"
+  - "outils/icones.js"
+  - "outils/serveur.js"
+  - "outils/verifier-application.js"
+  - "maquettes/icone/**"
+  - ".gitattributes"
+---
+
+# Règles propres à l'application (web progressive)
+
+Le site est aussi une application web installable depuis le navigateur (sans magasin d'applications) et utilisable hors ligne après une première visite en ligne. C'est une **amélioration progressive** : sans service worker (navigateur ancien, ouverture par double-clic en `file://`, fichier unique `dist/messe-tridentine.html`), tout fonctionne à l'identique. Ces règles complètent `CLAUDE.md`, qui reste valable.
+
+État : livrée et recettée sur ordinateur le 20/12 (phases 1 à 4). Reste la recette sur appareil, après publication : liste de contrôle ci-dessous et points P01–P09 d'`A_VERIFIER.md`.
+
+## Fichiers
+
+| Fichier | Rôle | Produit par |
+|---|---|---|
+| `manifest.webmanifest` | manifeste : nom, couleurs, icônes, `id` = `/adaltaredei/`, `start_url` et `scope` = `./` | à la main |
+| `sw.js` | service worker : précache de la liste, réponse depuis le cache, mise à jour | code à la main ; **liste et version** par `node outils/generer-sw.js` |
+| `js/application.js` | lien du manifeste (hors `file://`), couleur de la barre système, classe `mode-autonome`, bouton d'installation d'`installer.html`, enregistrement du service worker, avis de mise à jour, rechargement au changement de version, vérification au retour au premier plan | à la main |
+| `icones/` | `icone-512.png`, `icone-192.png`, `icone-maskable-512.png`, `apple-touch-icon-180.png`, `icone-32.png` et `icone.svg` (onglet) | `node outils/icones.js` |
+| `.gitattributes` | fichiers texte toujours enregistrés en LF : le contenu publié, sur lequel portent les empreintes | à la main |
+| `installer.html`, `css/installer.css` | page d'aide à l'installation ; sa feuille ne contient que la mise en page (titres, bouton et notes viennent de `css/commun.css`) | à la main |
+| `outils/icones.js` | description unique du pictogramme ; écrit le SVG et trace les PNG | — |
+| `outils/generer-sw.js` | écrit la liste du cache dans `sw.js` | — |
+| `outils/serveur.js` | serveur local de test, `http://localhost:8080/adaltaredei/`, 127.0.0.1 seulement (configuration `application-locale` de `.claude/launch.json`) | — |
+| `outils/verifier-application.js` | contrôles de l'application, appelés par `outils/verifier.js` | — |
+| `maquettes/icone/` | rendus de mise au point du pictogramme (`node outils/icones.js --maquettes`) ; jamais en cache | `outils/icones.js` |
+| `references/` | images de référence fournies par l'utilisateur ; **ignoré par git, jamais publié** | — |
+
+## Principe
+
+1. Le site reste un site : chaque page s'ouvre en ligne et par double-clic. Aucune fonction ne dépend du service worker.
+2. Hors ligne complet : après une seule visite de n'importe quelle page publique, toutes les pages publiques et tous leurs fichiers sont sur l'appareil.
+3. Jamais deux versions mêlées : une page utilise les fichiers d'une seule version, du premier au dernier.
+4. Rien d'autre que le site : `sw.js` et `js/application.js` ne contactent que le site lui-même, pour ses propres fichiers.
+5. L'origine `matteodg3.github.io` est partagée avec d'autres projets : portée `./`, caches nommés `adaltaredei-…`, `id` du manifeste absolu `/adaltaredei/`.
+
+## Stratégie de cache
+
+- **Empreintes et fins de ligne.** Git enregistre les fichiers texte en LF (`.gitattributes`) et GitHub Pages les sert ainsi, alors que la copie de travail peut être en CRLF sous Windows. `generer-sw.js` calcule donc l'empreinte d'un fichier texte après avoir ramené CRLF à LF, et `serveur.js` sert les fichiers de la même façon. Une simple différence de fins de ligne ne change pas l'empreinte.
+- **Liste générée.** Entre les commentaires `// DEBUT LISTE GENEREE` et `// FIN LISTE GENEREE` de `sw.js`, `outils/generer-sw.js` écrit `VERSION` (empreinte de la liste) et `FICHIERS` (couples `[adresse, empreinte]`, SHA-256 abrégé à 12 caractères, triés). Il ne touche à rien d'autre, affiche le poids total et avertit au-delà de 20 Mo (seuil provisoire, à réexaminer avec le Missel).
+- **Contenu de la liste** : les pages publiques (fichiers `.html` de la racine), tout ce qu'elles chargent (`href`, `src`, `url()` des feuilles, icônes du manifeste) et le manifeste. Jamais : `sw.js` lui-même, `maquettes/`, `references/`, `dist/`, `outils/`, `sources/`, `.claude/`, fichiers `.md`, `fonts/OFL.txt`.
+- **Installation** : nouveau cache `adaltaredei-<VERSION>`. Un fichier dont l'empreinte n'a pas changé est recopié depuis un cache `adaltaredei-` précédent ; les autres sont demandés au site avec `cache: 'reload'`. L'empreinte de chaque fichier est recalculée dans le service worker (`crypto.subtle`) avant sa mise en cache : un fichier qui ne correspond pas (cache du CDN encore périmé après une publication) fait échouer l'installation, et l'ancienne version reste en service jusqu'à la vérification suivante.
+- **Requêtes** : une requête GET du site dont l'adresse, sans paramètres, figure dans la liste (`./` et le sous-chemin seul valant `index.html`) reçoit la réponse du cache ; si le fichier y manque, `fetch()` le redemande au site. Toute autre requête suit son cours, sans intervention.
+- **Activation** : suppression des seuls caches `adaltaredei-` d'une autre version. Pas de `skipWaiting()` à l'installation.
+- **Mise à jour** : quand une version attend, avis en haut du contenu principal ; « Recharger » demande au service worker en attente de s'activer ; au changement de contrôleur, **chaque page ouverte** se recharge. Au retour au premier plan, une vérification au plus par heure.
+- **Enregistrement** : seulement si `'serviceWorker' in navigator` et en `https:` ou sur `localhost` ; `register('sw.js', { scope: './', updateViaCache: 'none' })`.
+
+Après toute création, suppression ou modification d'un fichier du site : `node outils/generer-sw.js`, puis `node outils/verifier.js`.
+
+## Pictogramme
+
+- Sujet : l'élévation de l'hostie. Le prêtre de dos au centre, bras levés en courbe continue (coudes non marqués, à la demande de l'utilisateur), l'hostie au-dessus de la tête ; chasuble à la française vue de dos, en trapèze (épaules larges et marquées, côtés qui se resserrent vers le bas, coins du bas arrondis) portant une croix latine au trait simple ; aube évasée à deux plis ; deux servants agenouillés, vus de dos, symétriques, qui soulèvent d'une main le bas de la chasuble ; ligne de marche. Autel, chandeliers, fleurs, vitrail omis.
+- Style : trait rouge des rubriques (`#c2361b`) sur fond papier du thème clair (`#fbfbfa`), une seule épaisseur, extrémités et jonctions arrondies, sans remplissage, sans texte, sans dégradé ni ombre, symétrique.
+- Description unique dans `outils/icones.js` : repère 1000 × 1000, `SUR_AXE` + `MOITIE_GAUCHE` (la droite par symétrie). Le SVG et les PNG en sont produits ; ils ne se retouchent jamais à la main.
+- Épaisseur : 30 unités sur 1000 pour la scène complète. Seuils contrôlés par l'outil : au moins 2 px à 144 px, au moins 1,5 px à 32 px.
+- Version simplifiée (onglet, 32 px et SVG) : le prêtre seul (hostie, bras, tête, chasuble et croix), sans aube ni marche (formes `detail: true`), trait de 2 px à 32 px. Sans la tête, la silhouette se lisait comme une bouteille. À 32 px la scène complète a un trait de 1 px et devient illisible.
+- Version maskable : la scène entière dans le cercle central de 80 % ; l'outil le vérifie.
+- Les images de référence ne sont jamais dans le dépôt : `references/` est dans `.gitignore`. Le dessin est original ; il ne décalque ni ne vectorise aucune référence.
+
+## Balises obligatoires d'une page publique
+
+Dans le `<head>` de chaque page publique, après `js/theme.js` et les feuilles de style, le bloc de `ceremonial.html`, repris à l'identique, entre deux commentaires repères que `outils/assembler.js` retire du fichier unique :
+
+    <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
+    <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+    <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png">
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-title" content="Ad altare Dei">
+    <script src="js/application.js" defer></script>
+    <!-- FIN APPLICATION -->
+
+Le lien du manifeste n'est **pas** écrit dans la page : sous `file://`, Chrome refuse de lire le manifeste et écrit une erreur dans la console (essai du 20/12). `js/application.js` l'ajoute hors `file://` (point P04).
+
+Balise viewport : `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`, sans blocage du zoom.
+
+Dernière ligne du pied de page, entre les mêmes repères (retirée du fichier unique) :
+
+    <!-- DEBUT APPLICATION (lien vers installer.html ; outils/assembler.js le retire du fichier unique) -->
+    <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
+    <!-- FIN APPLICATION -->
+
+Masquée en mode autonome (classe `mode-autonome` posée par `js/application.js`, et requête `display-mode: standalone`).
+
+## Avis de mise à jour et installation
+
+- Avis : `js/application.js` pose dès le chargement une zone vide `<div class="zone-avis" role="status">` en tête de `<main>` ; quand une version attend (et que la page était déjà servie par le service worker), il y écrit « Une nouvelle version du site est disponible. » et un bouton `.bouton` « Recharger ». Aucun déplacement du focus, aucune fenêtre. Le bouton envoie « activer » au service worker en attente ; au `controllerchange`, chaque page ouverte se recharge une fois. Avis ignoré : la version s'applique quand plus aucune page ne l'utilise (prochain lancement).
+- Première mise à jour après la publication de cette phase : la version installée auparavant n'a pas le code de l'avis ; la nouvelle version s'applique au prochain lancement, sans avis.
+- Installation : sur `installer.html` seulement, `beforeinstallprompt` est intercepté et fait paraître le bouton « Installer l'application » (`#installation-directe`, `hidden` d'emblée) ; ailleurs, le navigateur garde son comportement. Les noms de menus de la page sont marqués ‡ jusqu'à leur vérification sur appareil (P07).
+- Les commentaires de `css/commun.css` ne nomment pas les fichiers de l'application : la feuille est intégrée au fichier unique de `dist/`, que `verifier-application.js` contrôle par recherche de ces noms.
+
+## Cibles tactiles et zones sûres
+
+- Toute commande : au moins 44 × 44 px à 375 px de large (`--cible-tactile`).
+- Sous 768 px, liens du sommaire du Cérémonial : 44 px de haut et de large au moins (bloc « 8. Application » de `css/commun.css`).
+- Exception validée par l'utilisateur (14/12) : termes du glossaire soulignés dans le texte courant (liens dans une phrase, exception « en ligne » du critère WCAG 2.5.8).
+- Zones sûres : marges `env(safe-area-inset-*)` sur `body` et sur la fenêtre du glossaire, dans le seul bloc « 8. Application » de `css/commun.css` (P06).
+
+## Procédure de test
+
+1. `node outils/icones.js` (si le pictogramme change), `node outils/generer-sw.js`, `node outils/verifier.js` → « Aucune erreur ».
+2. `node outils/serveur.js`, puis `http://localhost:8080/adaltaredei/` dans le volet navigateur : le service worker s'enregistre.
+3. Hors ligne : après une visite de l'accueil, arrêter le serveur ; recharger `index.html`, `ceremonial.html`, `installer.html` ; dans le Cérémonial, changer le type de messe, l'évêque, le nombre de servants et le rôle.
+4. Mise à jour : modifier un fichier, régénérer `sw.js`, relancer le serveur ; la page ouverte affiche l'avis ; « Recharger » charge la nouvelle version ; seuls les fichiers modifiés sont retéléchargés (onglet Réseau).
+5. Sans régression : `index.html` et `ceremonial.html` par double-clic, `dist/messe-tridentine.html` (sans manifeste, service worker ni `js/application.js`), console sans erreur.
+6. Captures à 375 et 1280 px, deux thèmes.
+7. Sur appareil (après publication) : la liste de contrôle ci-dessous et les points P… d'`A_VERIFIER.md`.
+
+## Liste de contrôle sur appareil
+
+À faire après chaque publication qui touche l'application, sur https://matteodg3.github.io/adaltaredei/. Cocher ici ou dans le compte rendu ; toute différence constatée devient une correction ou un point P….
+
+Avant tout : attendre une dizaine de minutes après la publication (cache de GitHub Pages). Une installation lancée trop tôt peut échouer sur une empreinte, sans dommage : l'ancienne version reste en service et la vérification suivante réessaie.
+
+iPhone et iPad (Safari) :
+- [ ] Le site s'ouvre ; partage, « Sur l'écran d'accueil » : nom proposé « Ad altare Dei », icône nette (P02, P04, P07).
+- [ ] Ouverte depuis l'icône : plein écran sans barre de Safari ; barre d'état lisible en thème clair et en thème sombre, avec et sans choix au bouton (P05).
+- [ ] Pied de page sans « Installer l'application » ; `installer.html` dit « Vous consultez en ce moment l'application installée ».
+- [ ] Le nom du site ramène à l'accueil depuis le Cérémonial et depuis `installer.html` (aucune impasse sans bouton retour).
+- [ ] Mode avion, application fermée puis rouverte : accueil (Ordo), Cérémonial (type de messe, évêque, nombre de servants, fonction, glossaire), `installer.html`.
+- [ ] Paysage puis portrait : texte, bouton de thème et « Fermer » du glossaire hors de l'encoche et de la barre d'accueil (P06).
+- [ ] Le zoom par pincement fonctionne ; aucun défilement horizontal.
+- [ ] Thème et sélection du Cérémonial distincts de ceux de Safari (P08).
+- [ ] Désinstallation : « Supprimer l'app » (P07).
+
+Android (Chrome) :
+- [ ] Après une visite, `installer.html` montre le bouton « Installer l'application » ; il ouvre la fenêtre du navigateur, puis disparaît (P09).
+- [ ] Nom sous l'icône entier ou tronqué (P01) ; icône adaptative entière dans la forme du lanceur (P02).
+- [ ] Ouverte depuis l'icône : plein écran, barre système de la couleur du papier dans les deux thèmes (P05).
+- [ ] Mode avion : mêmes essais que sur iPhone ; le geste « retour » du système ramène à la page précédente.
+- [ ] Désinstallation par appui long (P07).
+
+Ordinateur (Chrome ou Edge, puis Safari sur Mac) :
+- [ ] Icône d'onglet lisible sur barre claire et sombre (P03).
+- [ ] Installation (icône de la barre d'adresse ou menu) ; la fenêtre s'ouvre sans barre d'adresse (P07).
+- [ ] Hors ligne (Wi-Fi coupé) : rechargement des trois pages.
+
+Mise à jour (à la publication suivante) :
+- [ ] La première mise à jour après la publication de l'application se fait sans avis (l'ancienne version n'en a pas le code) : la nouvelle version s'applique au lancement suivant.
+- [ ] Les suivantes : application ouverte en ligne, l'avis paraît en haut de la page ; « Recharger » charge la nouvelle version ; avis ignoré, application fermée puis rouverte : nouvelle version, sans avis.
+
+## Exemples et contre-exemples
+
+Exemple — bloc généré dans `sw.js` :
+
+    // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
+    const VERSION = '3f9c2e1a7b04';
+    const FICHIERS = [
+      ['./ceremonial.html', '0be77f12c9a3'],
+      ['./css/commun.css', 'c51d0a8e44f6']
+    ];
+    // FIN LISTE GENEREE
+
+Contre-exemples (refusés) :
+
+    importScripts('…/workbox-sw.js');                 // bibliothèque, autre hôte
+    const CACHE = 'v1';                                // version écrite à la main
+    self.addEventListener('install', e => self.skipWaiting());          // deux versions mêlées
+    caches.keys().then(n => n.forEach(c => caches.delete(c)));          // efface les caches des autres projets de l'hôte
+    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));  // réseau d'abord, toutes requêtes
+
+## Périmètre exclu
+
+Application native ou emballage pour magasin (Capacitor, TWA, Cordova) ; bibliothèque (Workbox) ou dépendance npm ; mise en cache à la volée ou « réseau d'abord » ; notifications, localisation, fenêtre d'installation insistante ou modale ; blocage du zoom ; changement de la disposition de la navigation (prompt du design) ; mise en cache de `dist/`.
+
+## Contrôles automatiques (`outils/verifier.js` → `outils/verifier-application.js`)
+
+- `sw.js` à jour : liste recalculée en mémoire et comparée ; sinon erreur « Lancer « node outils/generer-sw.js » ».
+- Liste : chaque page publique et le manifeste présents, chaque fichier existant, aucun fichier exclu.
+- Manifeste : JSON valide, champs requis, `id` = `/adaltaredei/`, `start_url` et `scope` = `./`, `display` = `standalone`, couleurs = `--papier` du thème clair, icônes 192, 512 et 512 maskable existantes aux dimensions déclarées (en-tête PNG).
+- `icones/icone.svg` identique à la description de `outils/icones.js`.
+- Bloc d'application de chaque page publique identique à celui de `ceremonial.html`, sans lien du manifeste ; ajout du lien dans `js/application.js` ; balise viewport commune ; zoom non bloqué.
+- Pied de page : bloc « Installer l'application » de chaque page publique identique à celui de `ceremonial.html` ; lien masqué en mode autonome dans `css/commun.css` ; marges des zones sûres présentes.
+- `installer.html` présent, bouton caché d'emblée ; dans `js/application.js` : `beforeinstallprompt`, zone `role="status"`, texte de l'avis, message « activer », `controllerchange`, classe `mode-autonome`, aucun `.focus(`.
+- Comportement de `sw.js`, joué hors du navigateur (bac à sable `vm`, avec la liste recalculée) : installation complète avec `cache: 'reload'` et sans `skipWaiting()` ; mise à jour qui ne retélécharge que le fichier modifié ; échec si une empreinte est fausse ; activation qui ne supprime que les caches `adaltaredei-` d'une autre version ; réponse pour les adresses de la liste seulement (portée seule, paramètres, ancre), jamais pour un autre hôte, un autre projet, un fichier hors liste ou une requête POST ; repli vers le site si un fichier manque ; message « activer ».
+- Aucune référence d'application dans `dist/` ; `references/` dans `.gitignore`.
+- Contrôles communs de `verifier.js`, qui parcourt aussi `sw.js` et le manifeste : adresses Internet, modules, citations ; `fetch(` interdit partout sauf dans `sw.js` (seule exception).

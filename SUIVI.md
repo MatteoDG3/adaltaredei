@@ -1,5 +1,4 @@
 # Suivi du projet (60 lignes au maximum)
-
 ## Historique du Cérémonial (terminé)
 - Phases 0 à 6 (10–13/12/2026) : RECAPITULATIF.md ; moteur, interface, outils et messe basse ; chantée ; solennelle sans puis avec évêque ; pontificale au trône sans aspersion ; relecture, fichier unique, README. 119 points « à vérifier » posés et résolus.
 - Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvoi aux sources ; aucune tournure conditionnelle ni renvoi « comme à la messe… » (contrôlé par verifier.js) ; sommaire à une seule partie ouverte.
@@ -7,14 +6,14 @@
 - 14/12 : instructions réorganisées (CLAUDE.md commun, .claude/rules/ceremonial.md). Ordo du jour sur l’accueil (demande de l’utilisateur) : js/ordo/, css/ordo.css, .claude/rules/ordo.md ; Communicantes et Hanc igitur propres ; V120–V132 résolus le 14/12 (sources/reponses-V120-V132.md).
 
 ## Tâche en cours
-Ordo livré (calendrier général de 1962) ; à décider : propre de France ou diocésain. **Missel, phase 0 livrée le 17/12** : .claude/rules/missel.md, SOURCES-MISSEL.md (inventaire, 39 corrections du latin, plan des 57 parties, 5 révisions d’exemple) ; attend la validation avant la phase 1. Traduction française : de l’utilisateur (20/12). Fichiers de sources/ retirés du suivi git (20/12).
+Application web (PWA) : phases 1 à 4 livrées le 20/12 (manifeste, icônes, sw.js généré, js/application.js, installer.html, verifier-application.js, CLAUDE.md, DESIGN.md § 10) ; recette sur ordinateur faite. À faire : commit (l’application seule est cohérente sans les fichiers du Missel : sw.js est alors régénéré sur 30 fichiers), publication sur accord, puis liste de contrôle sur appareil (.claude/rules/application.md) et P01–P09. Ordo : propre de France ou diocésain à décider. **Missel** : phase 0 validée le 20/12 (traduction de l’utilisateur ; sources/ hors de git ; 5 révisions approuvées). **Phase 1 livrée le 20/12** : missel.html (non encore liée), css/missel.css, js/missel.js, données des prières au bas de l’autel au Credo (14 parties, 123 éléments), verifier-missel.js (branché dans verifier.js), collationner-missel.js (aucun écart), révisions R06–R22, 5 textes rédigés ; validée le 20/12. **Phase 2 livrée le 20/12** : offertoire, encensement, préface (dialogue et préface commune), Sanctus, Canon entier (41 parties, 222 éléments) ; révisions R23–R38 ; 2 textes rédigés ; attend la validation avant la phase 3. Commits des phases 1 et 2 différés jusqu’au commit de l’application (missel.html et verifier.js en dépendent).
 
 ## Décisions prises
 - Composition : tableau « nombre → rôles » (RECAPITULATIF, section 3), repris tel quel. Paires (acolytes, porte-flambeaux) : quand une paire entre, le naviculaire disparaît (repris par le thuriféraire) puis revient au cran suivant.
 - Niveaux : « rubrique » = Missel, CE ou norme de Fortescue ; « usage » = coutumier ; « à vérifier ».
 - « Céroféraire » évité (sens opposés chez Le Vavasseur et dans le CE) ; cérémoniaires et serviteurs de l'évêque comptés comme servants, même si les textes les veulent clercs.
 - Node.js v24, git (main). Moteur pur + Rendu + Interface ; cumul « au titre de » ; captures sur dist/.
-- Missel (17/12) : source dans sources/ (ignoré par git) ; accents aussi sur les capitales ; `qui` et `voix` par forme de messe ; codes des préfaces = ceux de l’Ordo ; Communicantes propres rangés dans le futur propre.
+- Missel (17/12) : source dans sources/ (ignoré par git) ; accents aussi sur les capitales ; `qui` et `voix` par forme de messe ; codes des préfaces = ceux de l’Ordo ; Communicantes propres rangés dans le futur propre. Phase 1 (20/12) : bloc d’application dans missel.html (exigé par verifier.js) ; mots latins des rubriques en romain.
 - Ordo (14/12) : préface de l’Avent au temps de l’Avent, préface des Saints aux fêtes de saints sans préface propre (usage de France) ; pas de commémoraisons affichées ; fête de Ire classe empêchée → 1er jour ni Ire ni IIe classe.
 - Présentation (14/12) : EB Garamond 19 px, vermillon #c2361b / #f0735a, niveau en marge ; pas d’entrée « Accueil » ; police sans « locl » (u→v) ; contrastes : outils/contrastes.js.
 - Phase 2 : « redige » accepte { sansEveque, avecEveque } ; conditions unDesRoles/aucunDesRoles ;
@@ -28,6 +27,7 @@ Ordo livré (calendrier général de 1962) ; à décider : propre de France ou d
 
 ## Corrections demandées par l'utilisateur
 - 14/12 : nouvelle devise de l'accueil (le Cérémonial n'est plus le seul but) ; Ordo retiré de la navigation et du sommaire ; « fonction » au lieu de « rôle » dans les textes affichés du Cérémonial.
+- 14/12, application, pictogramme : bras sans coudes marqués ; chasuble à la française, en trapèze pour marquer les épaules.
 - 14/12, Ordo, réponses V120–V132 : préface commune (Fête-Dieu, Transfiguration, anges) ; Léon II retiré, Irénée au 3/7 ; vigile de l'Ascension IIe cl. avec Gloria ; Annonciation transférée avant saint Joseph ; Communicantes propre le 6/1 et à l'Ascension seulement.
 - 11/12, réponses V01–V20 : pontificale sans aspersion, porte-croix sous-diacre, flambeaux 4–8,
   servants 13–21 ; chantée + évêque en mozette sans trône, un chapelain, servants 1–9 ; chantée :
@@ -57,4 +57,4 @@ Ordo livré (calendrier général de 1962) ; à décider : propre de France ou d
   thuriféraire sur le côté des marches ; communion des servants Th-N-A1-A2-Cér ; naviculaire porte-croix sans crucifère.
 
 ## Points ouverts
-Cérémonial : aucun (119 résolus). Ordo : aucun (V120–V132 résolus). Missel : M01–M13.
+Cérémonial : aucun (119 résolus). Ordo : aucun (V120–V132 résolus). Application : P01–P09, à voir sur appareil. Missel : M01–M13.

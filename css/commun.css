@@ -14,6 +14,7 @@
      6. Composants communs (rubrique, titre de partie, bloc bilingue,
         bandeau liturgique, formulaires, notes)
      7. Impression
+     8. Application (zones sûres, mode autonome, cibles tactiles)
 
    Chaque page ajoute sa propre feuille (accueil.css, ceremonial.css ;
    plus tard missel.css, ordo.css) sans modifier celle-ci.
@@ -366,4 +367,84 @@ input[type="checkbox"], input[type="range"] { accent-color: var(--rouge); }
   .entete-site, .pied-site, .bouton-theme { display: none !important; }
   .seulement-impression { display: block; }
   body { background: #fff; color: #000; }
+}
+
+
+/* ---------- 8. Application ----------
+   Le site comme application web installée (règles :
+   .claude/rules/application.md). Ce bloc se limite aux zones sûres, au mode
+   autonome et aux cibles tactiles : il ne change aucune couleur, aucune
+   police ni aucun composant existant. */
+
+/* Zones sûres. La balise viewport (viewport-fit=cover) étend la page sous
+   l'encoche et les barres système (iPhone tenu en paysage, barre d'accueil
+   en bas) ; le contenu s'en écarte d'autant. Ailleurs, env() vaut 0 et rien
+   ne change. */
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+/* Fenêtre du glossaire (Cérémonial), fixée sur tout l'écran : son cadre et
+   le bouton « Fermer » restent hors de l'encoche. « div.fenetre » l'emporte
+   sur la marge de ceremonial.css, chargée après cette feuille. */
+div.fenetre {
+  padding: max(var(--espace-3), env(safe-area-inset-top, 0px)) max(var(--espace-3), env(safe-area-inset-right, 0px))
+           max(var(--espace-3), env(safe-area-inset-bottom, 0px)) max(var(--espace-3), env(safe-area-inset-left, 0px));
+}
+
+/* Cibles tactiles d'au moins 44 px sur téléphone : liens du sommaire du
+   Cérémonial (25 px de haut sans cette règle). Exception admise : les termes
+   du glossaire soulignés dans le texte courant. */
+@media (max-width: 767px) {
+  .sommaire a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cible-tactile);
+    min-width: var(--cible-tactile);   /* mots courts : « Gloria », « Credo » */
+  }
+}
+
+/* Lien « Installer l'application » du pied de page : zone de 44 px de haut ;
+   masqué quand le site tourne déjà comme application installée (classe
+   « mode-autonome » posée par le script de l'application sur <html>, et
+   requête display-mode). Ce fichier est aussi intégré au fichier unique de
+   dist/ : ses commentaires ne nomment pas les fichiers de l'application. */
+.lien-installer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-tactile);
+}
+.mode-autonome .lien-installer { display: none; }
+@media (display-mode: standalone) {
+  .lien-installer { display: none; }
+}
+/* Phrase réservée au mode autonome (page d'aide à l'installation : « Vous
+   consultez en ce moment l'application installée. ») */
+.seulement-autonome { display: none; }
+.mode-autonome .seulement-autonome { display: block; }
+@media (display-mode: standalone) {
+  .seulement-autonome { display: block; }
+}
+
+/* Avis de mise à jour, en haut du contenu principal : une ligne de texte et
+   un bouton, entre filets fins, sans aplat ni fenêtre. Placé dans une zone
+   role="status" (lue par les lecteurs d'écran, sans déplacer le focus). */
+.avis-mise-a-jour {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2) var(--espace-3);
+  margin: 0 0 var(--espace-4);
+  padding: var(--espace-2) 0;
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
+  font-size: var(--taille-petite);
+  text-align: left;
+}
+.avis-mise-a-jour .bouton { font-size: 1em; }
+@media print {
+  .zone-avis { display: none !important; }
 }

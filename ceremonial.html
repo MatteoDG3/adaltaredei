@@ -2,12 +2,21 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cérémonial — Ad altare Dei</title>
   <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
   <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/commun.css">
   <link rel="stylesheet" href="css/ceremonial.css">
+  <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Ad altare Dei">
+  <script src="js/application.js" defer></script>
+  <!-- FIN APPLICATION -->
 </head>
 <body>
   <!-- En-tête commun à toutes les pages -->
@@ -87,6 +96,9 @@
   <footer class="pied-site">
     <p>Sources : rubriques du Missel romain de 1962 ; Fortescue, O’Connell et Reid, <i>The Ceremonies of the Roman Rite Described</i> ; Le Vavasseur, Haegy et Stercky, <i>Manuel de liturgie et cérémonial selon le rit romain</i> ; <i lang="la">Caeremoniale Episcoporum</i>.</p>
     <p>Les usages varient selon les lieux : les actions d’<i>usage courant</i> sont signalées comme telles.</p>
+    <!-- DEBUT APPLICATION (lien vers installer.html ; outils/assembler.js le retire du fichier unique) -->
+    <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
+    <!-- FIN APPLICATION -->
   </footer>
 
   <!-- Fenêtre du glossaire -->

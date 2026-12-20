@@ -18,6 +18,16 @@ function lire(relatif) { return fs.readFileSync(path.join(RACINE, relatif), 'utf
 
 var html = lire(PAGE);
 
+// 0. Balises de l'application web (manifeste, icônes, theme-color,
+//    js/application.js, lien « Installer l'application ») : elles n'ont pas
+//    de sens dans un fichier ouvert depuis le disque. Tout ce qui est compris
+//    entre les repères « DEBUT APPLICATION » et « FIN APPLICATION » est retiré.
+var nbBlocsApplication = 0;
+html = html.replace(/[ \t]*<!-- DEBUT APPLICATION[\s\S]*?<!-- FIN APPLICATION -->[ \t]*\r?\n?/g, function () {
+  nbBlocsApplication++;
+  return '';
+});
+
 // 1. Feuilles de style intégrées. Les polices appelées par url() sont
 //    intégrées à leur tour, encodées en base64 (adresse « data: »).
 var nbPolices = 0;
@@ -55,4 +65,4 @@ fs.writeFileSync(sortie, html, 'utf8');
 
 console.log('Fichier unique produit : dist/messe-tridentine.html (' +
   Math.round(Buffer.byteLength(html, 'utf8') / 1024) + ' Ko, ' + nbScripts + ' scripts et ' +
-  nbPolices + ' fichiers de police intégrés).');
+  nbPolices + ' fichiers de police intégrés ; ' + nbBlocsApplication + ' bloc(s) d’application retiré(s)).');

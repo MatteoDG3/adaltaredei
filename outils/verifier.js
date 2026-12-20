@@ -22,6 +22,9 @@
      6. les chemins : chaque fichier appelé par une page (href, src) ou
         par une feuille de style (url()) existe dans le dossier.
      7. l'Ordo (js/ordo/) : voir outils/verifier-ordo.js.
+     8. l'application web (sw.js à jour, manifeste, icônes, balises des
+        pages publiques, comportement du service worker, dist/ sans
+        référence d'application) : voir outils/verifier-application.js.
    Il termine avec le code 1 s'il y a au moins une erreur.
    ========================================================================= */
 
@@ -456,6 +459,8 @@ function fichiersSite() {
   parcourir('maquettes', /\.html$/, false);
   parcourir('css', /\.css$/, true);
   parcourir('js', /\.js$/, true);
+  // Application web : service worker et manifeste (racine)
+  ['sw.js', 'manifest.webmanifest'].forEach(function (f) { if (fs.existsSync(path.join(RACINE, f))) liste.push(f); });
   return liste;
 }
 
@@ -481,7 +486,8 @@ fichiersSite().forEach(function (rel) {
 var INTERDITS = [
   { motif: /https?:\/\//i, message: 'adresse Internet' },
   { motif: /\/\/[a-z0-9-]+\.[a-z]{2,}\//i, message: 'adresse Internet sans protocole' },
-  { motif: /\bfetch\s*\(/, message: 'appel fetch()' },
+  // fetch() : seul sw.js y a droit, pour demander au site les fichiers de sa liste
+  { motif: /\bfetch\s*\(/, message: 'appel fetch()', sauf: ['sw.js'] },
   { motif: /^\s*import[\s{*]/m, message: 'import de module' },
   { motif: /\bimport\s*\(/, message: 'import() dynamique' },
   { motif: /^\s*export\s/m, message: 'export de module' },
@@ -494,6 +500,7 @@ var CITATIONS = /\b(?:[Pp]p?\.|[Pp]ages?|[Cc]hap\.|[Cc]hapitres?)(?:\s*\d+|\s+[I
 fichiersSite().forEach(function (rel) {
   var texte = lire(rel);
   INTERDITS.forEach(function (i) {
+    if (i.sauf && i.sauf.indexOf(rel) !== -1) return;
     if (i.motif.test(texte)) erreur(rel + ' : ' + i.message + ' interdit(e)');
   });
   var lignes = texte.split('\n');
@@ -505,7 +512,17 @@ fichiersSite().forEach(function (rel) {
 /* 7. Ordo (js/ordo/) : contrôles détaillés dans outils/verifier-ordo.js */
 var resultatOrdo = require('./verifier-ordo.js')(erreur);
 
-terminer();
+
+/* 8. Application web : contrôles détaillés dans outils/verifier-application.js
+   (asynchrone : la simulation du service worker calcule des empreintes) */
+var resultatApplication;
+require('./verifier-application.js')(erreur).then(function (r) {
+  resultatApplication = r;
+  terminer();
+}, function (e) {
+  erreur('Application : exception « ' + e.message + ' »');
+  terminer();
+});
 
 function terminer() {
   console.log('Vérification du site « Ad altare Dei »');
@@ -515,6 +532,12 @@ function terminer() {
   }
   if (typeof resultatOrdo !== 'undefined') {
     console.log('Ordo : ' + resultatOrdo.jours + ' jours calculés (1990–2100) ; ' + resultatOrdo.references + ' jours de référence.');
+  }
+  if (typeof resultatMissel !== 'undefined') {
+    console.log('Missel : ' + resultatMissel.parties + ' parties, ' + resultatMissel.elements + ' éléments, ' + resultatMissel.prefaces + ' préfaces.');
+  }
+  if (typeof resultatApplication !== 'undefined') {
+    console.log('Application : ' + resultatApplication.fichiers + ' fichiers en cache (' + (resultatApplication.poids / 1048576).toFixed(2) + ' Mo) ; simulation du service worker : ' + resultatApplication.simulation + '.');
   }
   avertissements.forEach(function (a) { console.log('Avertissement : ' + a); });
   erreurs.slice(0, 200).forEach(function (e) { console.log('ERREUR : ' + e); });

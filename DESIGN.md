@@ -108,3 +108,16 @@ L'Ordo n'a pas de page propre : il est sur l'accueil (bloc `#ordo`, `css/ordo.cs
 2. Créer `css/missel.css` pour ce qui est propre à la section. **Ne pas modifier `css/commun.css`** : les composants prévus (`.bilingue`, `.rubrique`, `.titre-partie-messe`, `.bandeau-liturgique`, signes ℣ ℟) y sont déjà.
 3. Dans la navigation de toutes les pages (`index.html`, `ceremonial.html`, `maquettes/composants.html`), remplacer le `<span class="a-venir">` par un lien. Sur l'accueil, ajouter le lien dans la liste des sections et retirer « à venir ».
 4. Relancer `node outils/verifier.js` (chemins, absence de ressource Internet) et `node outils/contrastes.js` si une couleur a été ajoutée.
+
+## 10. Application
+
+Le site s'installe comme application web et fonctionne hors ligne (règles : `.claude/rules/application.md`). Ce qui suit ne modifie aucune règle précédente.
+
+- **Pictogramme et icônes** : l'élévation de l'hostie, prêtre de dos en chasuble à la française et deux servants agenouillés, au trait du rouge des rubriques (`#c2361b`) sur le papier du thème clair (`#fbfbfa`) ; une seule épaisseur, sans remplissage, sans texte, symétrique. Onglet et 32 px : le prêtre seul. Fichiers produits par `node outils/icones.js` dans `icones/`, jamais retouchés à la main.
+- **Barre système** : deux balises `theme-color`, `--papier` de chaque thème (`#fbfbfa`, `#1c1b1a`) ; quand le visiteur choisit un thème avec le bouton, la barre prend le papier de ce thème.
+- **Avis de mise à jour** : une ligne en tête du contenu principal, entre deux filets fins, en petit corps : « Une nouvelle version du site est disponible. » et un bouton `.bouton` « Recharger ». Ni aplat, ni fenêtre, ni déplacement du focus ; zone `role="status"`. Masqué à l'impression.
+- **Lien « Installer l'application »** : dernière ligne du pied de page, lien ordinaire ; masqué quand le site tourne comme application installée. Pas de bandeau ni de fenêtre d'installation : le bouton d'installation directe n'apparaît que sur `installer.html`, et seulement si le navigateur le propose.
+- **Zones sûres** : balise viewport `width=device-width, initial-scale=1, viewport-fit=cover` (zoom jamais bloqué) ; marges `env(safe-area-inset-*)` sur `body` et sur la fenêtre du glossaire.
+- **Cibles tactiles** : au moins 44 px (`--cible-tactile`) ; sous 768 px, les liens du sommaire du Cérémonial prennent cette hauteur. Exception admise : les termes du glossaire soulignés dans le texte courant.
+- **CSS** : tout ce qui précède est dans le seul bloc « 8. Application » de `css/commun.css` ; `css/installer.css` ne contient que la mise en page de `installer.html`.
+

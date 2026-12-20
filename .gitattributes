@@ -1,0 +1,6 @@
+# Fins de ligne : git enregistre toujours les fichiers texte en LF, quel que
+# soit le réglage du poste (core.autocrlf). GitHub Pages sert donc du LF, et
+# les empreintes de sw.js (outils/generer-sw.js) sont calculées sur ce contenu.
+* text=auto
+*.png binary
+*.woff2 binary

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <!-- Ad altare Dei : élévation de l'hostie. Produit par outils/icones.js, ne pas modifier à la main. -->
+  <rect width="1000" height="1000" fill="#fbfbfa"/>
+  <g transform="translate(-80.42 -0.9) scale(1.160844)" fill="none" stroke="#c2361b" stroke-width="53.84" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="500" cy="128" r="40"/>
+    <circle cx="500" cy="282" r="54"/>
+    <polyline points="500,425 500,700"/>
+    <path d="M500,350 C440,350 350,350 328,376 C340,500 360,650 372,735 C376,768 436,775 500,775"/>
+    <polyline points="428,500 500,500"/>
+    <path d="M402,352 C345,300 400,185 462,150"/>
+    <path d="M500,350 C560,350 650,350 672,376 C660,500 640,650 628,735 C624,768 564,775 500,775"/>
+    <polyline points="572,500 500,500"/>
+    <path d="M598,352 C655,300 600,185 538,150"/>
+  </g>
+</svg>

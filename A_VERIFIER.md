@@ -1,6 +1,6 @@
 # Points à vérifier auprès d'un cérémoniaire
 
-Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
+Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel ; P : application) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
 
 ## Points ouverts
 
@@ -20,13 +20,29 @@ Ordo : aucun point ouvert après les réponses V120 à V132 (14/12).
 | M04 | `ordinaire.js`, *Communicántes* et *Líbera nos* (l. 306, 398) | Le Missel de 1962 imprime-t-il *Genetrícis*, *Genetríce*, ou *Genitrícis*, *Genitríce* ? | graphie de la source (*Geni-*) |
 | M05 | `ordinaire.js`, *Súscipe, sancte Pater* (l. 197) | Le Missel de 1962 imprime-t-il *neglegéntiis* ou *negligéntiis* ? | graphie de la source (*negligéntiis*) |
 | M06 | `ordinaire.js` (l. 3, 35, 181) | Où le Missel de 1962 place-t-il la croix dans *In nómine Patris* (au début des prières), *Adiutórium nostrum* et *Et vitam ventúri sǽculi* ? | place de la source |
-| M07 | `ordinaire.js`, `prefaces.js` (l. 41, 197, 207, 217, 251, 279, 398, 497) | Ponctuation et majuscules : virgules devant les vocatifs (*et vobis, fratres*), *Dómine, sancte Pater, omnípotens ætérne Deus* ou *Dómine sancte, Pater omnípotens, ætérne Deus* dans les préfaces, *Ite, missa est* ou *Missa* ? | ponctuation de la source |
+| M07 | `ordinaire.js`, `prefaces.js` (l. 41, 197, 207, 217, 251, 279, 398, 482, 497, 506) | Ponctuation et majuscules : virgules devant les vocatifs (*et vobis, fratres*), *Dómine, sancte Pater, omnípotens ætérne Deus* ou *Dómine sancte, Pater omnípotens, ætérne Deus* dans les préfaces, *Ite, missa est* ou *Missa* ; point-virgule de *et præsta ; ut* (*Corpus tuum*, *Pláceat*) ? | ponctuation de la source |
 | M08 | `ordinaire.js`, Pater (l. 393) | Le prêtre répond-il *Amen* en secret après *Sed líbera nos a malo* ? La source l'omet. | *Amen* ajouté, marqué ‡ |
 | M09 | `ordinaire.js`, postcommunion (l. 489) | *Orémus* suit-il bien *Dóminus vobíscum* avant la postcommunion ? La source l'omet. | *Orémus* ajouté, marqué ‡ |
 | M10 | `prefaces.js`, préface de l'Avent | Texte latin exact et approbation pour la France (propre de France, missel d'autel français vers 1962) ? | à rédiger en phase 4, marquée ‡ |
 | M11 | `prefaces.js`, préface du Très Saint Sacrement | Même question. Au moins deux versions ont circulé en France : laquelle ? | à rédiger en phase 4, marquée ‡ |
 | M12 | `prefaces.js`, préface de la Dédicace | Même question. | à rédiger en phase 4, marquée ‡ |
 | M13 | `prefaces.js`, préface de tous les Saints et des saints Patrons | Même question, avec le titre exact. | à rédiger en phase 4, marquée ‡ |
+
+### Application : à vérifier sur appareil (P…)
+
+Points de l'application web (`.claude/rules/application.md`), à confirmer sur un vrai téléphone après publication.
+
+| N° | Fichier | Question précise | Appareil |
+|---|---|---|---|
+| P01 | `manifest.webmanifest` (`short_name`) | Sous l'icône de l'écran d'accueil, « Ad altare Dei » (13 signes) s'affiche-t-il en entier, ou tronqué (« Ad altare D… ») ? Si tronqué : retenir « Ad altare ». | Android, Chrome, lanceur par défaut |
+| P02 | `outils/icones.js` (scène complète) | À la taille réelle de l'écran d'accueil, reconnaît-on d'un coup d'œil le prêtre élevant l'hostie et les deux servants agenouillés ? La version maskable rognée par le lanceur et l'icône 180 px aux coins arrondis par iOS restent-elles entières ? | iPhone (Safari) et Android (Chrome) |
+| P04 | `js/application.js` (lien du manifeste ajouté par script) | Le lien vers le manifeste est ajouté par script, hors `file://`. Sur iPhone, « Ajouter à l'écran d'accueil » reprend-il bien le nom « Ad altare Dei », l'icône et l'ouverture en plein écran sans barre de Safari ? | iPhone et iPad, Safari |
+| P05 | balises `theme-color`, `js/application.js` | La barre d'état (heure, batterie) reste-t-elle lisible dans l'application installée, en thème clair comme en thème sombre, avec ou sans thème choisi par le bouton ? | iPhone (Safari) et Android (Chrome) |
+| P06 | `css/commun.css` (bloc Application, zones sûres) | Dans l'application installée, iPhone tenu en paysage (encoche à gauche ou à droite) puis en portrait : le texte, le bouton de thème et le bouton « Fermer » du glossaire restent-ils hors de l'encoche et de la barre d'accueil, sans bande vide excessive ? | iPhone à encoche ou à îlot (Safari) |
+| P07 | `installer.html` (noms de menus marqués ‡) | Les commandes citées existent-elles sous ces noms : partage puis « Sur l'écran d'accueil » et « Ajouter » (iPhone, iPad) ; menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil » (Android) ; icône d'installation de la barre d'adresse (Chrome, Edge) ; Fichier, « Ajouter au Dock » (Safari sur Mac) ; « Supprimer l'app », « Désinstaller » ? Corriger chaque nom vu, puis retirer son ‡. | iPhone, iPad, Android, Windows, Mac |
+| P08 | `installer.html` (iPhone : données séparées, copie effacée) | Sur iPhone, l'application installée garde-t-elle un thème et une sélection du Cérémonial distincts de Safari, et effacer les données de Safari laisse-t-il intacte sa copie hors ligne ? Dans Safari seul, la copie hors ligne disparaît-elle après quelques semaines sans visite ? | iPhone, Safari et application installée |
+| P09 | `installer.html`, `js/application.js` (bouton d'installation) | Sur Android avec Chrome, le bouton « Installer l'application » d'`installer.html` apparaît-il après une visite, ouvre-t-il la fenêtre d'installation du navigateur, et disparaît-il une fois l'application installée ? | Android (Chrome), ordinateur (Chrome, Edge) |
+| P03 | `outils/icones.js` (version simplifiée) | Dans la barre d'onglets, l'icône de 32 px et le SVG (prêtre seul, hostie, chasuble à croix) se lisent-ils, sur barre claire et sur barre sombre ? | Chrome et Safari, ordinateur et téléphone |
 
 ## Points résolus de l'Ordo (réponses du 14 décembre 2026)
 

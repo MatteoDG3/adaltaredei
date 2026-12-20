@@ -15,6 +15,7 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
 | Cérémonial (chaque rôle de la messe, geste par geste) | `ceremonial.html` | terminé | `.claude/rules/ceremonial.md` |
 | Missel (textes de la messe, latin et français) | `missel.html` | à venir | `.claude/rules/missel.md`, à venir |
 
+- Le site est aussi une application web, installable depuis le navigateur et utilisable hors ligne après une première visite (règles : `.claude/rules/application.md`). Il reste entièrement utilisable sans elle, en ligne comme par double-clic.
 - L'Ordo n'a pas de page propre : il s'affiche sur l'accueil. Pour la date du jour, il présente la date, la fête, la couleur liturgique, la présence ou l'absence du *Gloria* et du *Credo*, et la préface.
 - Trois travaux à venir, chacun avec son propre prompt : le design de l'accueil avec l'Ordo, le calcul de l'Ordo, le Missel. Chaque prompt fixe ses sources, ses données et son interface dans le fichier de règles de sa section. N'anticipe pas l'un dans l'autre.
 
@@ -39,13 +40,15 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
 
 ## 4. Règles techniques communes
 
-- Site statique en HTML, CSS et JavaScript natifs. Aucun framework, aucune bibliothèque, aucune étape de construction : les pages servies sont les fichiers du dépôt (seul `dist/messe-tridentine.html` est produit par un outil, pour l'usage hors ligne).
-- Aucune requête réseau : ni police, ni image, ni statistique, ni API, ni appel d'IA. Toutes les ressources sont dans le dépôt (`fonts/`, `css/`, `js/`). Ce qui se calcule (par exemple le calendrier de l'Ordo) se calcule localement en JavaScript ; la date du jour vient de l'horloge de l'appareil.
-- Chaque page s'ouvre par double-clic depuis le disque (adresse `file://`) comme en ligne : données chargées par des balises `<script src>` classiques, chaque fichier de données définissant une variable globale. Ni `fetch()`, ni modules ES (`import`, `export`, `type="module"`).
+- Site statique en HTML, CSS et JavaScript natifs. Aucun framework, aucune bibliothèque, aucune étape de construction : les pages servies sont les fichiers du dépôt. Seuls trois fichiers ou groupes de fichiers sont produits par un outil, et ne se modifient jamais à la main : `dist/messe-tridentine.html` (fichier unique pour le téléphone, `node outils/assembler.js`), la liste du cache dans `sw.js` (`node outils/generer-sw.js`) et les icônes de `icones/` (`node outils/icones.js`).
+- Aucune requête vers un autre hôte que le site lui-même : ni police, ni image, ni statistique, ni API, ni appel d'IA. Toutes les ressources sont dans le dépôt (`fonts/`, `css/`, `js/`, `icones/`). Seuls `sw.js` et `js/application.js` contactent le site lui-même, pour mettre en cache et mettre à jour ses propres fichiers. Ce qui se calcule (par exemple le calendrier de l'Ordo) se calcule localement en JavaScript ; la date du jour vient de l'horloge de l'appareil.
+- Chaque page s'ouvre par double-clic depuis le disque (adresse `file://`) comme en ligne : données chargées par des balises `<script src>` classiques, chaque fichier de données définissant une variable globale. Ni `fetch()`, ni modules ES (`import`, `export`, `type="module"`). Seule exception pour `fetch()` : `sw.js`, qui ne s'exécute jamais sous `file://` ; il ne l'appelle que pour demander au site les fichiers de sa propre liste.
 - `localStorage` (thème, dernière sélection) : toujours dans un `try/catch`.
 - Code lisible par un bon programmeur qui débute en développement web, commenté en français. Noms de champs de données en français, sans accents.
 - Outils de contrôle en Node.js, dans `outils/`.
 - Publication : GitHub Pages sert le dépôt tel quel. Pousser sur GitHub, c'est publier.
+- Application : après toute création, suppression ou modification d'un fichier du site, lancer `node outils/generer-sw.js` avant `node outils/verifier.js`, qui signale une liste du cache périmée. Toute page publique (fichier `.html` de la racine) reprend la balise viewport, les balises d'application du `<head>` de `ceremonial.html` (bloc `DEBUT APPLICATION` … `FIN APPLICATION`) et le lien « Installer l'application » de son pied de page (même repères) ; `verifier.js` le contrôle.
+- Les images de référence du dossier `references/` (ignoré par git) ne sont jamais publiées : ni commit, ni cache.
 
 Fichiers communs :
 
@@ -57,16 +60,20 @@ Fichiers communs :
 | `fonts/` | EB Garamond en woff2 (romain, italique, demi-gras) et `OFL.txt` |
 | `maquettes/composants.html` | tous les composants communs, y compris ceux préparés pour le Missel et l'Ordo |
 | `DESIGN.md` | charte graphique |
-| `outils/verifier.js` | vérification automatique (contrôles communs et contrôles du Cérémonial) |
+| `manifest.webmanifest`, `sw.js`, `js/application.js`, `icones/` | application web : manifeste, service worker (liste du cache générée), enregistrement, couleur de la barre système, avis de mise à jour, icônes |
+| `installer.html` + `css/installer.css` | aide à l'installation de l'application, liée depuis le pied de page de chaque page |
+| `outils/verifier.js` | vérification automatique (contrôles communs, Cérémonial ; Ordo et application dans `verifier-ordo.js` et `verifier-application.js`) |
+| `outils/generer-sw.js`, `outils/icones.js`, `outils/serveur.js` | liste du cache de `sw.js` ; pictogramme et icônes ; serveur local de test (`http://localhost:8080/adaltaredei/`) |
 | `outils/contrastes.js` | contrastes WCAG des deux thèmes |
 | `README.md` | mode d'emploi public du dépôt |
 | `SUIVI.md`, `A_VERIFIER.md` | suivi du travail (voir § 7) |
 
 Ajouter une section qui a sa propre page (le Missel) :
-1. Suivre `DESIGN.md` § 9 : page `missel.html`, feuille `css/missel.css`, lien dans la navigation de `index.html`, `ceremonial.html` et `maquettes/composants.html` à la place du `<span class="a-venir">`.
+1. Suivre `DESIGN.md` § 9 : page `missel.html` (avec la balise viewport, le bloc d'application du `<head>` et le lien « Installer l'application » du pied de page de `ceremonial.html`), feuille `css/missel.css`, lien dans la navigation de `index.html`, `ceremonial.html` et `maquettes/composants.html` à la place du `<span class="a-venir">`.
 2. Ne pas modifier `css/commun.css` pour ajouter une section (seule une évolution de la charte le justifie).
 3. Créer `.claude/rules/missel.md` avec un en-tête `paths` qui liste les fichiers de la section ; y écrire ses sources, ses données et son interface. Ce fichier-ci ne change pas.
-4. Relancer `node outils/verifier.js` (il contrôle déjà les chemins et l'absence de ressource Internet dans toutes les pages).
+4. Lancer `node outils/generer-sw.js` (la nouvelle page et ses fichiers entrent dans le cache de l'application).
+5. Relancer `node outils/verifier.js` (il contrôle déjà les chemins et l'absence de ressource Internet dans toutes les pages).
 
 L'Ordo fait exception : il n'a ni `ordo.html` ni entrée de navigation vers une page propre, et `DESIGN.md` § 9 ne s'applique pas tel quel. Ses fichiers (scripts, données, styles) et le sort de l'entrée « Ordo » de la navigation seront fixés par les prompts du design et de l'Ordo, puis notés dans `.claude/rules/ordo.md`, dont l'en-tête `paths` inclura `index.html`.
 
@@ -100,7 +107,7 @@ La présentation de l'Ordo sur l'accueil fera l'objet d'un travail de design à 
 - `SUIVI.md` (60 lignes au maximum) : historique résumé, tâche en cours, décisions prises, corrections demandées par l'utilisateur.
 - `A_VERIFIER.md` : chaque point « à vérifier », avec son numéro, le fichier concerné et la question précise à poser à un cérémoniaire ; les réponses obtenues sont gardées dans `sources/`.
 - Vérifications avant de terminer une tâche :
-  1. `node outils/verifier.js`, à corriger jusqu'à « Aucune erreur » ;
+  1. `node outils/generer-sw.js`, puis `node outils/verifier.js`, à corriger jusqu'à « Aucune erreur » ;
   2. `node outils/contrastes.js` si une couleur a changé ;
   3. pour toute modification visible : captures à 375 px et à 1280 px de large, dans les deux thèmes, avec le volet navigateur de l'application de bureau Claude (serveur local `site-local` de `.claude/launch.json`) ou, à défaut, avec Playwright ; examine-les.
 - Puis mets à jour `SUIVI.md` et propose un commit git de la tâche.
@@ -110,8 +117,9 @@ La présentation de l'Ordo sur l'accueil fera l'objet d'un travail de design à 
 
 - Modifier `CLAUDE.md`. → Propose le changement à l'utilisateur.
 - Pousser sur GitHub ou publier quoi que ce soit sans accord explicite. → Propose le commit, attends le « oui ».
-- Faire une requête réseau ou appeler une IA ou une API. → Ressources dans le dépôt, calculs en local.
-- Utiliser un framework, une bibliothèque, `fetch()` ou des modules ES. → JavaScript natif et balises `<script>` classiques.
+- Contacter un autre hôte que le site, appeler une IA ou une API. → Ressources dans le dépôt, calculs en local ; seuls `sw.js` et `js/application.js` contactent le site, pour ses propres fichiers.
+- Utiliser un framework, une bibliothèque, `fetch()` (hors de `sw.js`) ou des modules ES. → JavaScript natif et balises `<script>` classiques.
+- Modifier à la main la liste du cache de `sw.js` ou les icônes. → `node outils/generer-sw.js`, `node outils/icones.js`.
 - Inventer une rubrique, un geste ou une référence. → Niveau « à vérifier » et entrée dans `A_VERIFIER.md`.
 - Citer une page, un chapitre ou un paragraphe d'un cérémonial. → Nommer seulement l'ouvrage.
 - Publier une traduction protégée. → Traduction du domaine public ou rédigée pour le site, source notée.

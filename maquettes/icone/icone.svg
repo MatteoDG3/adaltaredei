@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <!-- Ad altare Dei : élévation de l'hostie. Produit par outils/icones.js, ne pas modifier à la main. -->
+  <rect width="1000" height="1000" fill="#fbfbfa"/>
+  <g transform="translate(-7.67 -4.12) scale(1.015348)" fill="none" stroke="#c2361b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="500" cy="128" r="40"/>
+    <circle cx="500" cy="282" r="54"/>
+    <polyline points="500,425 500,700"/>
+    <polyline points="110,905 890,905"/>
+    <path d="M500,350 C440,350 350,350 328,376 C340,500 360,650 372,735 C376,768 436,775 500,775"/>
+    <polyline points="428,500 500,500"/>
+    <path d="M402,352 C345,300 400,185 462,150"/>
+    <polyline points="388,795 374,905"/>
+    <polyline points="440,815 436,905"/>
+    <circle cx="230" cy="612" r="46"/>
+    <path d="M143,905 C145,790 165,668 230,664 C295,668 315,790 317,905"/>
+    <path d="M148,819 C200,840 260,840 312,819"/>
+    <path d="M271,687 C318,680 356,715 380,765"/>
+    <path d="M500,350 C560,350 650,350 672,376 C660,500 640,650 628,735 C624,768 564,775 500,775"/>
+    <polyline points="572,500 500,500"/>
+    <path d="M598,352 C655,300 600,185 538,150"/>
+    <polyline points="612,795 626,905"/>
+    <polyline points="560,815 564,905"/>
+    <circle cx="770" cy="612" r="46"/>
+    <path d="M857,905 C855,790 835,668 770,664 C705,668 685,790 683,905"/>
+    <path d="M852,819 C800,840 740,840 688,819"/>
+    <path d="M729,687 C682,680 644,715 620,765"/>
+  </g>
+</svg>
