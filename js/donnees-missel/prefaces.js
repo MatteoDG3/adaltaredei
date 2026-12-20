@@ -29,15 +29,15 @@ var MISSEL_PREFACES = (function () {
   'use strict';
 
   /* Début ordinaire : « Il est vraiment digne et juste… » */
-  var DEBUT_LA = 'Vere dignum et iustum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere : Dómine sancte, Pater omnípotens, ætérne Deus : ';
-  var DEBUT_FR = 'Il est vraiment digne et juste, équitable et salutaire, de vous rendre grâces toujours et partout, Seigneur saint, Père tout-puissant, Dieu éternel : ';
+  var DEBUT_LA = 'Vere dignum et iustum est, æquum et salutáre, nos tibi semper, et ubíque grátias ágere : Dómine, sancte Pater, omnípotens ætérne Deus : ';
+  var DEBUT_FR = 'Il est vraiment digne et juste, équitable et salutaire, de vous rendre grâces toujours et partout, Seigneur, Père saint, Dieu tout-puissant et éternel : ';
 
   /* Conclusion « Et ídeo cum Ángelis… » */
   var FIN_ANGES_LA = 'Et ídeo cum Ángelis et Archángelis, cum Thronis et Dominatiónibus, cumque omni milítia cæléstis exércitus, hymnum glóriæ tuæ cánimus, sine fine dicéntes :';
   var FIN_ANGES_FR = 'C’est pourquoi, avec les Anges et les Archanges, avec les Trônes et les Dominations, et avec toute la milice de l’armée céleste, nous chantons l’hymne de votre gloire, disant sans fin :';
 
   /* Conclusion « Per quem maiestátem tuam… » (celle de la préface commune) */
-  var FIN_MAJESTE_LA = 'Per quem maiestátem tuam laudant Ángeli, adórant Dominatiónes, tremunt Potestátes. Cæli cælorúmque Virtútes ac beáta Séraphim sócia exsultatióne concélebrant. Cum quibus et nostras voces ut admítti iúbeas, deprecámur, súpplici confessióne dicéntes :';
+  var FIN_MAJESTE_LA = 'Per quem maiestátem tuam laudant Ángeli, adórant Dominatiónes, tremunt Potestátes. Cæli, cælorúmque Virtútes, ac beáta Séraphim, sócia exsultatióne concélebrant. Cum quibus et nostras voces, ut admítti iúbeas, deprecámur, súpplici confessióne dicéntes :';
   var FIN_MAJESTE_FR = 'C’est par lui que les Anges louent votre majesté, que les Dominations l’adorent, que les Puissances tremblent devant elle ; que les Cieux, les Vertus des cieux et les bienheureux Séraphins la célèbrent dans une même allégresse. Avec eux, nous vous prions d’ordonner que nos voix aussi soient admises, tandis que nous disons dans une humble louange :';
 
   /* Préface de 1962 rédigée pour le site */
@@ -56,15 +56,14 @@ var MISSEL_PREFACES = (function () {
     fr: 'Préface commune',
     origine: 'missel_1962',
     origine_texte: 'source',
-    niveau: 'a_verifier', ref: 'M07',
-    note: 'Coupe du début à contrôler : d’autres éditions portent « Dómine sancte, Pater omnípotens, ætérne Deus ».',
+    niveau: 'rubrique',
     revise: true,
-    texte_la: 'Vere dignum et iustum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere : Dómine, sancte Pater, omnípotens ætérne Deus : per Christum Dóminum nostrum.\nPer quem maiestátem tuam laudant Ángeli, adórant Dominatiónes, tremunt Potestátes. Cæli cælorúmque Virtútes ac beáta Séraphim sócia exsultatióne concélebrant. Cum quibus et nostras voces ut admítti iúbeas, deprecámur, súpplici confessióne dicéntes :',
+    texte_la: 'Vere dignum et iustum est, æquum et salutáre, nos tibi semper, et ubíque grátias ágere : Dómine, sancte Pater, omnípotens ætérne Deus : per Christum Dóminum nostrum.\nPer quem maiestátem tuam laudant Ángeli, adórant Dominatiónes, tremunt Potestátes. Cæli, cælorúmque Virtútes, ac beáta Séraphim, sócia exsultatióne concélebrant. Cum quibus et nostras voces, ut admítti iúbeas, deprecámur, súpplici confessióne dicéntes :',
     texte_fr: 'Il est vraiment digne et juste, équitable et salutaire, de vous rendre grâces toujours et partout, Seigneur, Père saint, Dieu tout-puissant et éternel, par le Christ notre Seigneur.\nC’est par lui que les Anges louent votre majesté, que les Dominations l’adorent, que les Puissances tremblent devant elle ; que les Cieux, les Vertus des cieux et les bienheureux Séraphins la célèbrent dans une même allégresse. Avec eux, nous vous prions d’ordonner que nos voix aussi soient admises, tandis que nous disons dans une humble louange :'
   },
 
   rediges('nativite', 'Præfátio de Nativitáte Dómini', 'Préface de la Nativité',
-    DEBUT_LA + 'Quia per incarnáti Verbi mystérium nova mentis nostræ óculis lux tuæ claritátis infúlsit : ut, dum visibíliter Deum cognóscimus, per hunc in invisibílium amórem rapiámur.\n' + FIN_ANGES_LA,
+    DEBUT_LA + 'Quia, per incarnáti Verbi mystérium, nova mentis nostræ óculis lux tuæ claritátis infúlsit : ut dum visibíliter Deum cognóscimus, per hunc in invisibílium amórem rapiámur.\n' + FIN_ANGES_LA,
     DEBUT_FR + 'car, par le mystère du Verbe incarné, la lumière nouvelle de votre clarté a brillé aux yeux de notre âme, afin que, connaissant Dieu sous une forme visible, nous soyons par lui ravis à l’amour des choses invisibles.\n' + FIN_ANGES_FR),
 
   rediges('epiphanie', 'Præfátio de Epiphanía Dómini', 'Préface de l’Épiphanie',
@@ -72,7 +71,7 @@ var MISSEL_PREFACES = (function () {
     DEBUT_FR + 'car, lorsque votre Fils unique est apparu dans la substance de notre nature mortelle, il nous a restaurés par la lumière nouvelle de son immortalité.\n' + FIN_ANGES_FR),
 
   rediges('careme', 'Præfátio de Quadragésima', 'Préface du Carême',
-    DEBUT_LA + 'Qui corporáli ieiúnio vítia cómprimis, mentem élevas, virtútem largíris et prǽmia : per Christum Dóminum nostrum.\n' + FIN_MAJESTE_LA,
+    DEBUT_LA + 'Qui corporáli ieiúnio vítia cómprimis, mentem élevas, virtútem largíris, et prǽmia : per Christum Dóminum nostrum.\n' + FIN_MAJESTE_LA,
     DEBUT_FR + 'vous qui, par le jeûne corporel, réprimez les vices, élevez l’âme, donnez la force et la récompense, par le Christ notre Seigneur.\n' + FIN_MAJESTE_FR),
 
   rediges('croix', 'Præfátio de sancta Cruce', 'Préface de la Sainte Croix',
@@ -89,20 +88,20 @@ var MISSEL_PREFACES = (function () {
     DEBUT_FR + 'par le Christ notre Seigneur, qui, après sa résurrection, s’est montré à tous ses disciples et, sous leurs yeux, s’est élevé au ciel, pour nous rendre participants de sa divinité.\n' + FIN_ANGES_FR),
 
   rediges('sacre-coeur', 'Præfátio de sacratíssimo Corde Iesu', 'Préface du Sacré-Cœur',
-    DEBUT_LA + 'Qui Unigénitum tuum in Cruce pendéntem láncea mílitis transfígi voluísti : ut apértum Cor, divínæ largitátis sacrárium, torréntes nobis fúnderet miseratiónis et grátiæ : et quod amóre nostri flagráre numquam déstitit, piis esset réquies, et pæniténtibus patéret salútis refúgium.\n' + FIN_ANGES_LA,
+    DEBUT_LA + 'Qui Unigénitum tuum in cruce pendéntem láncea mílitis transfígi voluísti, ut apértum Cor, divínæ largitátis sacrárium, torréntes nobis fúnderet miseratiónis et grátiæ, et quod amóre nostri flagráre numquam déstitit, piis esset réquies et pæniténtibus patéret salútis refúgium.\n' + FIN_ANGES_LA,
     DEBUT_FR + 'vous qui avez voulu que votre Fils unique, suspendu à la Croix, fût transpercé par la lance du soldat, afin que son Cœur ouvert, sanctuaire de la divine libéralité, répandît sur nous des torrents de miséricorde et de grâce, et que ce Cœur, qui n’a jamais cessé de brûler d’amour pour nous, fût le repos des âmes pieuses et le refuge de salut ouvert aux pénitents.\n' + FIN_ANGES_FR),
 
   rediges('christ-roi', 'Præfátio de D. N. Iesu Christo Rege', 'Préface du Christ-Roi',
-    DEBUT_LA + 'Qui unigénitum Fílium tuum, Dóminum nostrum Iesum Christum, Sacerdótem ætérnum et universórum Regem, óleo exsultatiónis unxísti : ut seípsum in ara crucis hóstiam immaculátam et pacíficam ófferens, redemptiónis humánæ sacraménta perágeret : et suo subiéctis império ómnibus creatúris, ætérnum et universále regnum imménsæ tuæ tráderet Maiestáti. Regnum veritátis et vitæ ; regnum sanctitátis et grátiæ ; regnum iustítiæ, amóris et pacis.\n' + FIN_ANGES_LA,
+    DEBUT_LA + 'Qui unigénitum Fílium tuum Dóminum nostrum Iesum Christum, Sacerdótem ætérnum et universórum Regem, óleo exsultatiónis unxísti : ut, seípsum in ara crucis, hóstiam immaculátam et pacíficam ófferens, redemptiónis humánæ sacraménta perágeret : et suo subiéctis império ómnibus creatúris, ætérnum et universále regnum imménsæ tuæ tráderet Maiestáti : regnum veritátis et vitæ ; regnum sanctitátis et grátiæ ; regnum iustítiæ, amóris et pacis.\n' + FIN_ANGES_LA,
     DEBUT_FR + 'vous qui avez oint de l’huile d’allégresse votre Fils unique, notre Seigneur Jésus-Christ, Prêtre éternel et Roi de l’univers, afin que, s’offrant lui-même sur l’autel de la croix comme une hostie immaculée et pacifique, il accomplît les mystères de la rédemption humaine, et que, toutes les créatures étant soumises à son empire, il remît à votre immense Majesté un royaume éternel et universel : royaume de vérité et de vie, royaume de sainteté et de grâce, royaume de justice, d’amour et de paix.\n' + FIN_ANGES_FR),
 
   rediges('pentecote', 'Præfátio de Spíritu Sancto', 'Préface du Saint-Esprit (Pentecôte)',
-    DEBUT_LA + 'per Christum Dóminum nostrum. Qui ascéndens super omnes cælos, sedénsque ad déxteram tuam, promíssum Spíritum Sanctum hodiérna die in fílios adoptiónis effúdit. Quaprópter profúsis gáudiis totus in orbe terrárum mundus exsúltat. Sed et supérnæ Virtútes, atque angélicæ Potestátes, hymnum glóriæ tuæ cóncinunt, sine fine dicéntes :',
+    DEBUT_LA + 'per Christum Dóminum nostrum. Qui ascéndens super omnes cælos, sedénsque ad déxteram tuam, promíssum Spíritum Sanctum hodiérna die in fílios adoptiónis effúdit. Quaprópter profúsis gáudiis, totus in orbe terrárum mundus exsúltat. Sed et supérnæ Virtútes, atque angélicæ Potestátes, hymnum glóriæ tuæ cóncinunt, sine fine dicéntes :',
     DEBUT_FR + 'par le Christ notre Seigneur, qui, montant au-dessus de tous les cieux et assis à votre droite, a répandu en ce jour sur les fils d’adoption le Saint-Esprit promis. C’est pourquoi, dans une joie débordante, le monde entier exulte par toute la terre. Et les Vertus d’en haut et les Puissances angéliques chantent aussi l’hymne de votre gloire, disant sans fin :',
     '*Hodiérna die* (« en ce jour ») se dit le jour de la Pentecôte et pendant l’octave.'),
 
   rediges('trinite', 'Præfátio de sanctíssima Trinitáte', 'Préface de la Très Sainte Trinité',
-    DEBUT_LA + 'Qui cum unigénito Fílio tuo et Spíritu Sancto unus es Deus, unus es Dóminus : non in uníus singularitáte persónæ, sed in uníus Trinitáte substántiæ. Quod enim de tua glória, revelánte te, crédimus, hoc de Fílio tuo, hoc de Spíritu Sancto, sine differéntia discretiónis sentímus. Ut in confessióne veræ sempiternǽque Deitátis, et in persónis propríetas, et in esséntia únitas, et in maiestáte adorétur æquálitas.\nQuam laudant Ángeli atque Archángeli, Chérubim quoque ac Séraphim : qui non cessant clamáre quotídie, una voce dicéntes :',
+    DEBUT_LA + 'Qui cum unigénito Fílio tuo, et Spíritu Sancto, unus es Deus, unus es Dóminus : non in uníus singularitáte persónæ, sed in uníus Trinitáte substántiæ. Quod enim de tua glória, revelánte te, crédimus, hoc de Fílio tuo, hoc de Spíritu Sancto, sine differéntia discretiónis sentímus. Ut in confessióne veræ sempiternǽque Deitátis, et in persónis propríetas, et in esséntia únitas, et in maiestáte adorétur æquálitas.\nQuam laudant Ángeli atque Archángeli, Chérubim quoque ac Séraphim : qui non cessant clamáre quotídie, una voce dicéntes :',
     DEBUT_FR + 'vous qui, avec votre Fils unique et le Saint-Esprit, êtes un seul Dieu, un seul Seigneur, non dans l’unité d’une seule personne, mais dans la Trinité d’une seule substance. Car ce que nous croyons de votre gloire, sur votre révélation, nous le croyons aussi de votre Fils et du Saint-Esprit, sans différence ni distinction ; en sorte que, confessant la vraie et éternelle Divinité, nous adorons la propriété dans les personnes, l’unité dans l’essence et l’égalité dans la majesté.\nC’est elle que louent les Anges et les Archanges, les Chérubins aussi et les Séraphins, qui ne cessent de chanter chaque jour, disant d’une seule voix :'),
 
   rediges('vierge', 'Præfátio de beáta María Vírgine', 'Préface de la Sainte Vierge',
@@ -115,11 +114,11 @@ var MISSEL_PREFACES = (function () {
     DEBUT_FR + 'et de vous magnifier par de justes louanges, de vous bénir et de vous glorifier en la fête du bienheureux Joseph, qui, homme juste, a été donné par vous pour époux à la Vierge Mère de Dieu, et qui, serviteur fidèle et prudent, a été établi sur votre Famille, pour garder, à la place d’un père, votre Fils unique conçu sous l’ombre du Saint-Esprit, Jésus-Christ notre Seigneur.\n' + FIN_MAJESTE_FR),
 
   rediges('apotres', 'Præfátio de Apóstolis', 'Préface des Apôtres',
-    'Vere dignum et iustum est, æquum et salutáre : Te, Dómine, supplíciter exoráre, ut gregem tuum, Pastor ætérne, non déseras : sed per beátos Apóstolos tuos contínua protectióne custódias. Ut iísdem rectóribus gubernétur, quos óperis tui vicários eídem contulísti præésse pastóres.\n' + FIN_ANGES_LA,
+    'Vere dignum et iustum est, æquum et salutáre : Te, Dómine, supplíciter exoráre, ut gregem tuum, pastor ætérne, non déseras : sed per beátos Apóstolos tuos, contínua protectióne custódias : Ut iísdem rectóribus gubernétur, quos óperis tui vicários eídem contulísti præésse pastóres.\n' + FIN_ANGES_LA,
     'Il est vraiment digne et juste, équitable et salutaire, de vous supplier humblement, Seigneur, de ne pas abandonner votre troupeau, ô Pasteur éternel, mais de le garder, par vos bienheureux apôtres, d’une protection continuelle ; afin qu’il soit gouverné par ces mêmes chefs que vous avez établis à sa tête comme pasteurs et vicaires de votre œuvre.\n' + FIN_ANGES_FR),
 
   rediges('defunts', 'Præfátio Defunctórum', 'Préface des Défunts',
-    DEBUT_LA + 'per Christum Dóminum nostrum. In quo nobis spes beátæ resurrectiónis effúlsit, ut quos contrístat certa moriéndi condício, eósdem consolétur futúræ immortalitátis promíssio. Tuis enim fidélibus, Dómine, vita mutátur, non tóllitur : et dissolúta terréstris huius incolátus domo, ætérna in cælis habitátio comparátur.\n' + FIN_ANGES_LA,
+    DEBUT_LA + 'per Christum Dóminum nostrum. In quo nobis spes beátæ resurrectiónis effúlsit, ut quos contrístat certa moriéndi condítio, eósdem consolétur futúræ immortalitátis promíssio. Tuis enim fidélibus, Dómine, vita mutátur, non tóllitur, et dissolúta terréstris huius incolátus domo, ætérna in cælis habitátio comparátur.\n' + FIN_ANGES_LA,
     DEBUT_FR + 'par le Christ notre Seigneur, en qui a brillé pour nous l’espérance de la bienheureuse résurrection, afin que ceux que la certitude de mourir attriste soient consolés par la promesse de l’immortalité future. Car pour vos fidèles, Seigneur, la vie est changée, non enlevée ; et quand se dissout la maison de ce séjour terrestre, une demeure éternelle leur est préparée dans les cieux.\n' + FIN_ANGES_FR),
 
   /* ----- Préfaces propres à la France ----- */

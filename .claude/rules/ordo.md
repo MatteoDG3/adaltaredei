@@ -19,7 +19,7 @@ Pour le jour choisi (aujourd'hui à l'ouverture ; veille, lendemain ou autre dat
 - la couleur des ornements (pastille et nom en toutes lettres) ;
 - Gloria (oui ou non), Credo (oui ou non), préface ;
 - *Communicantes* : « Commun » ou propre (Noël, Épiphanie, Jeudi saint, Pâques, Ascension, Pentecôte), avec mention du *Hanc igitur* propre (Jeudi saint, octaves de Pâques et de la Pentecôte) ;
-- une remarque pour les jours particuliers (Noël, Rameaux, Jeudi, Vendredi et Samedi saints) ;
+- une remarque pour les jours particuliers (Noël, Rameaux, Jeudi, Vendredi et Samedi saints, dimanches après l'Épiphanie reportés) ;
 - « ‡ à vérifier » quand le jour dépend d'un point ouvert d'`A_VERIFIER.md`.
 
 Les commémoraisons ne sont pas affichées.
@@ -28,11 +28,45 @@ Les commémoraisons ne sont pas affichées.
 
 - Calendrier général du Missel romain de 1962 et code des rubriques de 1960 (classes, préséance, transferts, vigiles, Quatre-Temps, Gloria, Credo, préfaces).
 - Réponses aux points V120–V132, avec leurs sources : `sources/reponses-V120-V132.md`. Quand deux fêtes de Ire classe sont transférées ensemble, l'Annonciation passe la première (`transfertPrioritaire`).
+- Corrections V133–V143 du 20/12/2026 (calendrier de 1960), avec leurs sources : `sources/reponses-V133-V143.md`.
+  - Dimanche dans l'octave de Noël : celui du 26 au 31 décembre ; il passe avant saint Étienne, saint Jean et les saints Innocents. Noël un dimanche : il est omis, jamais reporté au 30.
+  - Sainte Marie au samedi : tout samedi dont l'office est d'une férie de IVe classe, en tout temps.
+  - Après le 23e dimanche après la Pentecôte : les dimanches de l'Épiphanie restants, dans l'ordre qui finit par le 6e, puis le dernier dimanche. S'il n'y a que 23 dimanches, le 23e formulaire est omis.
+- Corrections V144–V147 du 20/12/2026 (Code des rubriques, accord de l'utilisateur) :
+  - saint Marc et saint Luc : préface des Apôtres ;
+  - dimanche de IIe classe occupé par une fête sans préface propre (hors des temps de Noël et de Pâques) : préface de la Trinité ;
+  - vigile de IIe ou de IIIe classe : omise si sa fête est transférée ou réduite à une commémoraison ;
+  - deux fêtes de Notre-Seigneur le même jour : la plus haute est célébrée, l'autre omise, jamais transférée.
+- Le calendrier et le Code font autorité dans `sources/missel-1962.pdf` : les 223 entrées de `sanctoral.js` y ont été comparées (jour et classe) le 20/12/2026.
+- Un ordo publié sert de comparaison, jamais d'autorité : en cas d'écart, le Code des rubriques tranche, et la correction attend l'accord de l'utilisateur.
 - Préfaces, selon l'usage de France voulu par l'utilisateur :
   - préface de l'Avent aux messes du temps de l'Avent (dimanches, féries, Quatre-Temps, vigile de Noël) ;
-  - préface des Saints aux fêtes des saints qui n'ont pas de préface propre (les Apôtres, saint Joseph et la Sainte Vierge gardent la leur ; dans l'octave de Noël, préface de la Nativité). Les fêtes des anges ont la préface commune : la rubrique de la préface des Saints les exclut (V124).
+  - préface des Saints aux fêtes des saints qui n'ont pas de préface propre (les Apôtres et les Évangélistes, saint Joseph et la Sainte Vierge gardent la leur ; dans l'octave de Noël, préface de la Nativité). Les fêtes des anges ont la préface commune : la rubrique de la préface des Saints les exclut (V124) ;
+  - préface du Saint-Sacrement à la Fête-Dieu seulement (V143, décision du 20/12/2026) ; la Transfiguration garde la préface commune (V120), sauf un dimanche (V145).
 - *Communicantes* propre : il dépend de la période (octave de Noël du 25 décembre au 1er janvier, Épiphanie le 6 janvier seulement, Jeudi saint, octave de Pâques jusqu'au samedi *in albis*, Ascension le jour de la fête seulement, vigile et octave de la Pentecôte), quelle que soit la fête du jour.
 - Pas de propre de France ni de propre diocésain pour l'instant : seulement le calendrier général.
+
+## Codes de messe
+
+`Ordo.jour(annee, mois, jour).messes` est la liste ordonnée des codes des messes du jour, vide les Vendredi et Samedi saints. (`messe`, au singulier, reste un booléen.) Les mêmes codes servent au propre du Missel : `missel.html#propre-<code>`.
+
+- Le code désigne la messe dite, pas le nom du jour : une férie sans messe propre porte le code de la messe qu'elle reprend.
+- Minuscules sans accents ni ligatures, mots séparés par des tirets. Il est écrit dans les données, jamais déduit du nom affiché, et ne change plus une fois publié.
+- Temps : propriété `code` (ou `messes`) de chaque branche d'`ordo.js`. Saints : champ `code` de `sanctoral.js`, « mois-jour-nom », avec la date du calendrier même si la fête est transférée ou décalée par l'année bissextile.
+- Plusieurs messes : `noel-nuit`, `noel-aurore`, `noel-jour` ; `11-02-defunts-1`, `-2`, `-3`.
+- Samedis : `sainte-marie-samedi-noel` (jusqu'au 2 février), `-septuagesime` (du 3 février au Carême), `-pascal`, `-pentecote`.
+- Dimanches reportés : `dimanche-3-epiphanie-reporte` à `dimanche-6-epiphanie-reporte`.
+
+| Férie | Messe reprise |
+|---|---|
+| Carême, Passion, Quatre-Temps, lundi au mercredi saints | la sienne |
+| 2 au 5 janvier | `octave-noel` |
+| 7 janvier jusqu'à la Sainte Famille | `epiphanie` |
+| après la Sainte Famille | `dimanche-1-epiphanie` (ne se dit jamais le dimanche) |
+| après la Trinité | `dimanche-1-pentecote` (même remarque) |
+| entre l'Ascension et le dimanche suivant | `ascension` |
+| après un dimanche empêché par une fête | celle du dimanche empêché |
+| toute autre férie | celle du dimanche précédent |
 
 ## Fichiers
 
@@ -41,7 +75,7 @@ Les commémoraisons ne sont pas affichées.
 | `js/ordo/sanctoral.js` | fêtes fixes de Ire, IIe et IIIe classe et vigiles (`DONNEES_SANCTORAL`), champs décrits en tête du fichier |
 | `js/ordo/ordo.js` | moteur (`Ordo.jour(annee, mois, jour)`) : temps liturgique, préséance, transferts, Gloria, Credo, préface ; puis l'affichage du bloc `#ordo` |
 | `css/ordo.css` | présentation du bloc, selon `DESIGN.md` |
-| `outils/verifier-ordo.js` | contrôles appelés par `outils/verifier.js` : données, chaque jour de 1990 à 2100, jours de référence |
+| `outils/verifier-ordo.js` | contrôles appelés par `outils/verifier.js` : données, codes uniques, chaque jour de 1990 à 2100 (célébration et codes de messe), jours de référence |
 
 ## Règles de travail
 

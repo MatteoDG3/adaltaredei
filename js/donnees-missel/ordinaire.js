@@ -32,7 +32,7 @@
      « \n » = retour à la ligne dans un même texte ;
      espaces ordinaires devant ; : ! ? (la page ajoute les espaces fines).
 
-   Latin : fichier source, avec les seules corrections du tableau de
+   Latin : fichier source, corrigé d'après le Missel de 1962 selon le tableau de
    SOURCES-MISSEL.md. Traduction : celle de l'utilisateur, révisée selon les
    critères de .claude/rules/missel.md (révisions dans SOURCES-MISSEL.md).
    ========================================================================= */
@@ -123,8 +123,8 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Et avec votre esprit.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { id: 'exaudi-nos', type: 'texte', qui: 'pretre', formes: CHANTEES, voix: 'chante',
-          la: 'Orémus.\nExáudi nos, Dómine sancte, Pater omnípotens, ætérne Deus : et míttere dignéris sanctum Ángelum tuum de cælis ; qui custódiat, fóveat, prótegat, vísitet atque deféndat omnes habitántes in hoc habitáculo. Per Christum Dóminum nostrum.',
-          fr: 'Prions.\nExaucez-nous, Seigneur saint, Père tout-puissant, Dieu éternel, et daignez envoyer du ciel votre saint Ange, pour qu’il garde, soutienne, protège, visite et défende tous ceux qui demeurent en cette maison. Par le Christ notre Seigneur.',
+          la: 'Orémus.\nExáudi nos, Dómine, sancte Pater, omnípotens ætérne Deus : et míttere dignéris sanctum Ángelum tuum de cælis ; qui custódiat, fóveat, prótegat, vísitet atque deféndat omnes habitántes in hoc habitáculo. Per Christum Dóminum nostrum.',
+          fr: 'Prions.\nExaucez-nous, Seigneur, Père saint, Dieu tout-puissant et éternel, et daignez envoyer du ciel votre saint Ange, pour qu’il garde, soutienne, protège, visite et défende tous ceux qui demeurent en cette maison. Par le Christ notre Seigneur.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { id: 'amen-aspersion', type: 'texte', qui: 'choeur', signe: 'repons', formes: CHANTEES, voix: 'chante',
           la: 'Amen.',
@@ -151,8 +151,7 @@ var MISSEL_ORDINAIRE = (function () {
         { id: 'in-nomine', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_PRIERES,
           la: 'In nómine Patris, et Fílii, + et Spíritus Sancti. Amen.',
           fr: 'Au nom du Père et du Fils, + et du Saint-Esprit. Ainsi soit-il.',
-          niveau: 'a_verifier', ref: 'M06', origine_texte: 'source',
-          note: 'Place de la croix à contrôler dans un missel imprimé.' },
+          niveau: 'rubrique', origine_texte: 'source' },
         { id: 'introibo-1', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: VOIX_PRIERES,
           la: 'Introíbo ad altáre Dei.',
           fr: 'J’irai vers l’autel de Dieu.',
@@ -174,7 +173,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Ce psaume est omis aux messes du temps, du dimanche de la Passion au Jeudi saint, et aux messes des défunts : on passe alors à *Adiutórium nostrum*.' },
         { id: 'iudica-1', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Iúdica me, Deus, et discérne causam meam de gente non sancta : ab hómine iníquo et dolóso érue me.',
+          la: 'Iúdica me, Deus, et discérne causam meam de gente non sancta : ab hómine iníquo, et dolóso érue me.',
           fr: 'Jugez-moi, ô Dieu, et séparez ma cause de celle d’une nation impie : de l’homme injuste et trompeur délivrez-moi.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'iudica-2', type: 'texte', qui: REPONDANT, signe: 'repons', formes: TOUTES, voix: VOIX_PRIERES,
@@ -225,8 +224,7 @@ var MISSEL_ORDINAIRE = (function () {
         { id: 'adiutorium', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: VOIX_PRIERES,
           la: 'Adiutórium + nostrum in nómine Dómini.',
           fr: 'Notre secours + est dans le Nom du Seigneur.',
-          niveau: 'a_verifier', ref: 'M06', origine_texte: 'source',
-          note: 'Place de la croix à contrôler dans un missel imprimé.' },
+          niveau: 'rubrique', origine_texte: 'source' },
         { id: 'qui-fecit', type: 'texte', qui: REPONDANT, signe: 'repons', formes: TOUTES, voix: VOIX_PRIERES,
           la: 'Qui fecit cælum et terram.',
           fr: 'Qui a fait le ciel et la terre.',
@@ -234,10 +232,9 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Profondément incliné, le prêtre dit le *Confíteor* ; il se frappe trois fois la poitrine à *mea culpa*.' },
         { id: 'confiteor-pretre', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michaéli Archángelo, beáto Ioánni Baptístæ, sanctis Apóstolis Petro et Paulo, ómnibus Sanctis, et vobis fratres : quia peccávi nimis cogitatióne, verbo et ópere :\nMea culpa, mea culpa, mea máxima culpa.\nÍdeo precor beátam Maríam semper Vírginem, beátum Michaélem Archángelum, beátum Ioánnem Baptístam, sanctos Apóstolos Petrum et Paulum, omnes Sanctos, et vos, fratres, oráre pro me ad Dóminum Deum nostrum.',
+          la: 'Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michaéli Archángelo, beáto Ioánni Baptístæ, sanctis Apóstolis Petro et Paulo, ómnibus Sanctis, et vobis, fratres : quia peccávi nimis cogitatióne, verbo et ópere :\nmea culpa, mea culpa, mea máxima culpa.\nÍdeo precor beátam Maríam semper Vírginem, beátum Michaélem Archángelum, beátum Ioánnem Baptístam, sanctos Apóstolos Petrum et Paulum, omnes Sanctos, et vos, fratres, oráre pro me ad Dóminum Deum nostrum.',
           fr: 'Je confesse à Dieu tout-puissant, à la bienheureuse Marie toujours Vierge, à saint Michel archange, à saint Jean-Baptiste, aux saints apôtres Pierre et Paul, à tous les saints, et à vous, mes frères, que j’ai beaucoup péché, par pensées, par paroles et par actions :\nC’est ma faute, c’est ma faute, c’est ma très grande faute.\nC’est pourquoi je supplie la bienheureuse Marie toujours Vierge, saint Michel archange, saint Jean-Baptiste, les saints apôtres Pierre et Paul, tous les saints et vous, mes frères, de prier pour moi le Seigneur notre Dieu.',
-          niveau: 'a_verifier', ref: 'M07', origine_texte: 'source', revise: true,
-          note: 'Ponctuation à contrôler : « et vobis, fratres » attendu.' },
+          niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'misereatur-tui', type: 'texte', qui: REPONDANT, signe: 'repons', formes: TOUTES, voix: VOIX_PRIERES,
           la: 'Misereátur tui omnípotens Deus, et, dimíssis peccátis tuis, perdúcat te ad vitam ætérnam.',
           fr: 'Que le Dieu tout-puissant vous fasse miséricorde, qu’il vous pardonne vos péchés et vous conduise à la vie éternelle.',
@@ -252,11 +249,11 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: ['solennelle'], niveau: 'rubrique',
           fr: 'Le diacre et le sous-diacre, inclinés, disent à leur tour le *Confíteor*, tournés vers le célébrant à *tibi, pater* et *te, pater*.' },
         { id: 'confiteor-servant', type: 'texte', qui: REPONDANT, signe: 'repons', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michaéli Archángelo, beáto Ioánni Baptístæ, sanctis Apóstolis Petro et Paulo, ómnibus Sanctis, et tibi, pater : quia peccávi nimis cogitatióne, verbo et ópere :\nMea culpa, mea culpa, mea máxima culpa.\nÍdeo precor beátam Maríam semper Vírginem, beátum Michaélem Archángelum, beátum Ioánnem Baptístam, sanctos Apóstolos Petrum et Paulum, omnes Sanctos, et te, pater, oráre pro me ad Dóminum Deum nostrum.',
+          la: 'Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michaéli Archángelo, beáto Ioánni Baptístæ, sanctis Apóstolis Petro et Paulo, ómnibus Sanctis, et tibi, pater : quia peccávi nimis cogitatióne, verbo et ópere :\nmea culpa, mea culpa, mea máxima culpa.\nÍdeo precor beátam Maríam semper Vírginem, beátum Michaélem Archángelum, beátum Ioánnem Baptístam, sanctos Apóstolos Petrum et Paulum, omnes Sanctos, et te, pater, oráre pro me ad Dóminum Deum nostrum.',
           fr: 'Je confesse à Dieu tout-puissant, à la bienheureuse Marie toujours Vierge, à saint Michel archange, à saint Jean-Baptiste, aux saints apôtres Pierre et Paul, à tous les saints, et à vous, mon Père, que j’ai beaucoup péché, par pensées, par paroles et par actions :\nC’est ma faute, c’est ma faute, c’est ma très grande faute.\nC’est pourquoi je supplie la bienheureuse Marie toujours Vierge, saint Michel archange, saint Jean-Baptiste, les saints apôtres Pierre et Paul, tous les saints et vous, mon Père, de prier pour moi le Seigneur notre Dieu.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'misereatur-vestri', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Misereátur vestri omnípotens Deus, et dimíssis peccátis vestris, perdúcat vos ad vitam ætérnam.',
+          la: 'Misereátur vestri omnípotens Deus, et, dimíssis peccátis vestris, perdúcat vos ad vitam ætérnam.',
           fr: 'Que le Dieu tout-puissant vous fasse miséricorde, qu’il vous pardonne vos péchés et vous conduise à la vie éternelle.',
           niveau: 'rubrique', origine_texte: 'source' },
         { id: 'amen-misereatur-vestri', type: 'texte', qui: REPONDANT, signe: 'repons', formes: TOUTES, voix: VOIX_PRIERES,
@@ -264,7 +261,7 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source' },
         { id: 'indulgentiam', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Indulgéntiam, + absolutiónem et remissiónem peccatórum nostrórum tríbuat nobis omnípotens et miséricors Dóminus.',
+          la: 'Indulgéntiam, + absolutiónem, et remissiónem peccatórum nostrórum tríbuat nobis omnípotens et miséricors Dóminus.',
           fr: 'Que le Seigneur tout-puissant et miséricordieux nous accorde + le pardon, l’absolution et la rémission de nos péchés.',
           niveau: 'rubrique', origine_texte: 'source' },
         { id: 'amen-indulgentiam', type: 'texte', qui: REPONDANT, signe: 'repons', formes: TOUTES, voix: VOIX_PRIERES,
@@ -522,11 +519,11 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Soyez béni + par celui en l’honneur de qui vous allez être brûlé. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { id: 'munda-cor', type: 'texte', qui: { basse: 'pretre', chantee: 'pretre', solennelle: 'diacre' }, formes: TOUTES, voix: 'secret',
-          la: 'Munda cor meum ac lábia mea, omnípotens Deus, qui lábia Isaíæ Prophétæ cálculo mundásti igníto : ita me tua grata miseratióne dignáre mundáre, ut sanctum Evangélium tuum digne váleam nuntiáre. Per Christum Dóminum nostrum. Amen.',
+          la: 'Munda cor meum, ac lábia mea, omnípotens Deus, qui lábia Isaíæ Prophétæ cálculo mundásti igníto : ita me tua grata miseratióne dignáre mundáre, ut sanctum Evangélium tuum digne váleam nuntiáre. Per Christum Dóminum nostrum. Amen.',
           fr: 'Purifiez mon cœur et mes lèvres, Dieu tout-puissant, qui avez purifié les lèvres du prophète Isaïe avec un charbon ardent : daignez, par votre gracieuse miséricorde, me purifier de même, afin que je puisse annoncer dignement votre saint Évangile. Par le Christ notre Seigneur. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'iube-domine', type: 'texte', qui: 'pretre', formes: ['basse', 'chantee'], voix: 'secret',
-          la: 'Iube, Dómine, benedícere. Dóminus sit in corde meo et in lábiis meis : ut digne et competénter annúntiem Evangélium suum. Amen.',
+          la: 'Iube, Dómine, benedícere. Dóminus sit in corde meo, et in lábiis meis : ut digne et competénter annúntiem Evangélium suum. Amen.',
           fr: 'Seigneur, veuillez me bénir. Que le Seigneur soit dans mon cœur et sur mes lèvres, afin que j’annonce dignement et convenablement son Évangile. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source' },
         { type: 'rubrique', formes: ['solennelle'], niveau: 'rubrique',
@@ -536,7 +533,7 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Veuillez, mon père, me bénir.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { id: 'dominus-sit-in-corde-tuo', type: 'texte', qui: 'pretre', formes: ['solennelle'], voix: 'basse',
-          la: 'Dóminus sit in corde tuo et in lábiis tuis : ut digne et competénter annúnties Evangélium suum : In nómine Patris, et Fílii, + et Spíritus Sancti. Amen.',
+          la: 'Dóminus sit in corde tuo, et in lábiis tuis : ut digne et competénter annúnties Evangélium suum : In nómine Patris, et Fílii, + et Spíritus Sancti. Amen.',
           fr: 'Que le Seigneur soit dans votre cœur et sur vos lèvres, afin que vous annonciez dignement et convenablement son Évangile : au nom du Père et du Fils, + et du Saint-Esprit. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'claude' }
       ]
@@ -581,7 +578,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre baise le livre et dit à voix basse :' },
         { id: 'per-evangelica', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: 'basse',
-          la: 'Per evangélica dicta, deleántur nostra delícta.',
+          la: 'Per evangélica dicta deleántur nostra delícta.',
           fr: 'Que par les paroles de l’Évangile nos péchés soient effacés.',
           niveau: 'rubrique', origine_texte: 'source' },
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
@@ -606,7 +603,7 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Je crois en un seul Dieu.',
           niveau: 'rubrique', origine_texte: 'source' },
         { id: 'credo-2', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Patrem omnipoténtem, factórem cæli et terræ, visibílium ómnium et invisibílium.',
+          la: 'Patrem omnipoténtem, factórem cæli et terræ, visibílium ómnium, et invisibílium.',
           fr: 'Le Père tout-puissant, qui a fait le ciel et la terre, toutes les choses visibles et invisibles.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'credo-3', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_PRIERES,
@@ -614,7 +611,7 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Et en un seul Seigneur, Jésus-Christ, Fils unique de Dieu, né du Père avant tous les siècles ; Dieu de Dieu, lumière de lumière, vrai Dieu du vrai Dieu ; engendré et non pas fait, consubstantiel au Père, par qui tout a été fait.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'credo-4', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Qui propter nos hómines et propter nostram salútem descéndit de cælis.',
+          la: 'Qui propter nos hómines, et propter nostram salútem descéndit de cælis.',
           fr: 'Qui, pour nous autres hommes et pour notre salut, est descendu des cieux.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
@@ -622,22 +619,21 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: CHANTEES, niveau: 'rubrique',
           fr: 'Quand le chœur chante ces paroles, le célébrant, s’il est assis, se découvre et s’incline ; les assistants debout s’agenouillent.' },
         { id: 'credo-5', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Et incarnátus est de Spíritu Sancto ex María Vírgine : et homo factus est.',
+          la: 'Et incarnátus est de Spíritu Sancto ex María Vírgine : Et homo factus est.',
           fr: 'Et il s’est incarné, par l’opération du Saint-Esprit, dans le sein de la Vierge Marie, et il s’est fait homme.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'credo-6', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Crucifíxus étiam pro nobis ; sub Póntio Piláto passus, et sepúltus est. Et resurréxit tértia die, secúndum Scriptúras. Et ascéndit in cælum : sedet ad déxteram Patris. Et íterum ventúrus est cum glória iudicáre vivos et mórtuos : cuius regni non erit finis.',
+          la: 'Crucifíxus étiam pro nobis : sub Póntio Piláto passus, et sepúltus est. Et resurréxit tértia die, secúndum Scriptúras. Et ascéndit in cælum : sedet ad déxteram Patris. Et íterum ventúrus est cum glória iudicáre vivos, et mórtuos : cuius regni non erit finis.',
           fr: 'Il a été crucifié aussi pour nous, il a souffert sous Ponce Pilate et il a été mis au tombeau. Il est ressuscité le troisième jour, selon les Écritures. Il est monté au ciel, il est assis à la droite du Père. Il viendra de nouveau avec gloire juger les vivants et les morts, et son règne n’aura point de fin.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'credo-7', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Et in Spíritum Sanctum, Dóminum et vivificántem : qui ex Patre Filióque procédit. Qui cum Patre, et Fílio simul adorátur et conglorificátur : qui locútus est per Prophétas.',
+          la: 'Et in Spíritum Sanctum, Dóminum, et vivificántem : qui ex Patre, Filióque procédit. Qui cum Patre, et Fílio simul adorátur, et conglorificátur : qui locútus est per Prophétas.',
           fr: 'Je crois au Saint-Esprit, qui est aussi Seigneur et qui donne la vie, qui procède du Père et du Fils ; qui est adoré et glorifié conjointement avec le Père et le Fils ; qui a parlé par les prophètes.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'credo-8', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Et unam, sanctam, cathólicam et Apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto resurrectiónem mortuórum. + Et vitam ventúri sǽculi. Amen.',
+          la: 'Et unam sanctam cathólicam et apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto resurrectiónem mortuórum. + Et vitam ventúri sǽculi. Amen.',
           fr: 'Je crois l’Église, une, sainte, catholique et apostolique. Je confesse un seul baptême pour la rémission des péchés, et j’attends la résurrection des morts, + et la vie du siècle à venir. Ainsi soit-il.',
-          niveau: 'a_verifier', ref: 'M06', origine_texte: 'source', revise: true,
-          note: 'Place de la croix à contrôler : on attend « Et vitam + ventúri sǽculi ».' }
+          niveau: 'rubrique', origine_texte: 'source', revise: true }
       ]
     },
 
@@ -683,10 +679,9 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Le diacre présente au célébrant la patène avec l’hostie ; le célébrant l’offre en disant en secret :',
           lien: { href: 'ceremonial.html', texte: 'offertoire décrit dans le Cérémonial' } },
         { id: 'suscipe-sancte-pater', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Súscipe, sancte Pater omnípotens ætérne Deus, hanc immaculátam hóstiam, quam ego indígnus fámulus tuus óffero tibi Deo meo vivo et vero, pro innumerabílibus peccátis et offensiónibus et negligéntiis meis, et pro ómnibus circumstántibus, sed et pro ómnibus fidélibus christiánis vivis atque defúnctis : ut mihi et illis profíciat ad salútem in vitam ætérnam. Amen.',
+          la: 'Súscipe, sancte Pater, omnípotens ætérne Deus, hanc immaculátam hóstiam, quam ego indígnus fámulus tuus óffero tibi Deo meo vivo, et vero, pro innumerabílibus peccátis, et offensiónibus, et neglegéntiis meis, et pro ómnibus circumstántibus, sed et pro ómnibus fidélibus christiánis vivis atque defúnctis : ut mihi, et illis profíciat ad salútem in vitam ætérnam. Amen.',
           fr: 'Recevez, Père saint, Dieu éternel et tout-puissant, cette hostie sans tache, que moi, votre indigne serviteur, je vous offre à vous, mon Dieu vivant et vrai, pour mes innombrables péchés, offenses et négligences, pour tous ceux qui m’entourent, ainsi que pour tous les fidèles chrétiens vivants et morts, afin qu’elle serve à mon salut et au leur pour la vie éternelle. Ainsi soit-il.',
-          niveau: 'a_verifier', ref: 'M05', origine_texte: 'source',
-          note: 'Graphie à contrôler : *neglegéntiis* dans d’autres éditions. Virgule après *Pater* : voir aussi M07.' }
+          niveau: 'rubrique', origine_texte: 'source' }
       ]
     },
 
@@ -705,7 +700,7 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Bénissez, mon révérend père.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { id: 'deus-qui-humanae', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Deus, + qui humánæ substántiæ dignitátem mirabíliter condidísti, et mirabílius reformásti : da nobis per huius aquæ et vini mystérium, eius divinitátis esse consórtes, qui humanitátis nostræ fíeri dignátus est párticeps, Iesus Christus, Fílius tuus, Dóminus noster, qui tecum vivit et regnat in unitáte Spíritus Sancti Deus : per ómnia sǽcula sæculórum. Amen.',
+          la: 'Deus, + qui humánæ substántiæ dignitátem mirabíliter condidísti, et mirabílius reformásti : da nobis per huius aquæ et vini mystérium, eius divinitátis esse consórtes, qui humanitátis nostræ fíeri dignátus est párticeps, Iesus Christus Fílius tuus Dóminus noster : Qui tecum vivit et regnat in unitáte Spíritus Sancti Deus : per ómnia sǽcula sæculórum. Amen.',
           fr: 'Ô Dieu, + qui avez admirablement fondé la dignité de la nature humaine et l’avez restaurée plus admirablement encore : donnez-nous, par le mystère de cette eau et de ce vin, d’avoir part à la divinité de celui qui a daigné partager notre humanité, Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source', revise: true }
       ]
@@ -722,10 +717,9 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: ['solennelle'], niveau: 'rubrique',
           fr: 'Le diacre présente le calice au célébrant et le soutient avec lui ; ils disent ensemble en secret :' },
         { id: 'offerimus-tibi', type: 'texte', qui: { basse: 'pretre', chantee: 'pretre', solennelle: ['pretre', 'diacre'] }, formes: TOUTES, voix: 'secret',
-          la: 'Offérimus tibi Dómine, cálicem salutáris, tuam deprecántes cleméntiam : ut in conspéctu divínæ maiestátis tuæ, pro nostra et totíus mundi salúte cum odóre suavitátis ascéndat. Amen.',
+          la: 'Offérimus tibi, Dómine, cálicem salutáris, tuam deprecántes cleméntiam : ut in conspéctu divínæ maiestátis tuæ, pro nostra, et totíus mundi salúte cum odóre suavitátis ascéndat. Amen.',
           fr: 'Nous vous offrons, Seigneur, le calice du salut, implorant votre clémence : qu’il s’élève en odeur de suavité devant votre divine majesté, pour notre salut et celui du monde entier. Ainsi soit-il.',
-          niveau: 'a_verifier', ref: 'M07', origine_texte: 'source',
-          note: 'Ponctuation à contrôler : « Offérimus tibi, Dómine » attendu.' }
+          niveau: 'rubrique', origine_texte: 'source' }
       ]
     },
 
@@ -753,10 +747,9 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre se redresse, lève les yeux et les mains, puis bénit l’hostie et le calice en disant en secret :' },
         { id: 'veni-sanctificator', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Veni sanctificátor omnípotens ætérne Deus : et béne+dic hoc sacrifícium tuo sancto nómini præparátum.',
+          la: 'Veni, sanctificátor omnípotens ætérne Deus : et béne+dic hoc sacrifícium, tuo sancto nómini præparátum.',
           fr: 'Venez, Sanctificateur, Dieu éternel et tout-puissant, et bénissez + ce sacrifice préparé pour la gloire de votre saint Nom.',
-          niveau: 'a_verifier', ref: 'M07', origine_texte: 'source',
-          note: 'Ponctuation à contrôler : « Veni, sanctificátor » attendu.' }
+          niveau: 'rubrique', origine_texte: 'source' }
       ]
     },
 
@@ -782,13 +775,13 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: CHANTEES, niveau: 'rubrique',
           fr: 'Il encense l’hostie et le calice en disant :' },
         { id: 'incensum-istud', type: 'texte', qui: 'pretre', formes: CHANTEES, voix: 'basse',
-          la: 'Incénsum istud, a te benedíctum, ascéndat ad te, Dómine, et descéndat super nos misericórdia tua.',
+          la: 'Incénsum istud a te benedíctum, ascéndat ad te, Dómine : et descéndat super nos misericórdia tua.',
           fr: 'Que cet encens béni par vous, Seigneur, monte vers vous, et que descende sur nous votre miséricorde.',
           niveau: 'rubrique', origine_texte: 'source' },
         { type: 'rubrique', formes: CHANTEES, niveau: 'rubrique',
           fr: 'Il encense l’autel en disant :' },
         { id: 'dirigatur', type: 'texte', qui: 'pretre', formes: CHANTEES, voix: 'basse',
-          la: 'Dirigátur, Dómine, orátio mea, sicut incénsum in conspéctu tuo : elevátio mánuum meárum sacrifícium vespertínum. Pone, Dómine, custódiam ori meo, et óstium circumstántiæ lábiis meis : ut non declínet cor meum in verba malítiæ, ad excusándas excusatiónes in peccátis.',
+          la: 'Dirigátur, Dómine, orátio mea, sicut incénsum, in conspéctu tuo : elevátio mánuum meárum sacrifícium vespertínum. Pone, Dómine, custódiam ori meo, et óstium circumstántiæ lábiis meis : ut non declínet cor meum in verba malítiæ, ad excusándas excusatiónes in peccátis.',
           fr: 'Seigneur, que ma prière s’élève comme l’encens en votre présence ; que mes mains levées soient comme le sacrifice du soir. Placez, Seigneur, une garde à ma bouche et une barrière autour de mes lèvres ; afin que mon cœur ne se porte pas à des paroles mauvaises pour chercher des excuses au péché.',
           niveau: 'rubrique', origine_texte: 'source' },
         { type: 'rubrique', formes: CHANTEES, niveau: 'rubrique',
@@ -812,7 +805,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Au coin de l’Épître, le prêtre se lave l’extrémité des doigts en disant en secret :' },
         { id: 'lavabo', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Lavábo inter innocéntes manus meas : et circúmdabo altáre tuum, Dómine. Ut áudiam vocem laudis : et enárrem univérsa mirabília tua. Dómine, diléxi decórem domus tuæ : et locum habitatiónis glóriæ tuæ. Ne perdas cum ímpiis, Deus, ánimam meam : et cum viris sánguinum vitam meam. In quorum mánibus iniquitátes sunt : déxtera eórum repléta est munéribus. Ego autem in innocéntia mea ingréssus sum : rédime me, et miserére mei. Pes meus stetit in dirécto : in ecclésiis benedícam te, Dómine.',
+          la: 'Lavábo inter innocéntes manus meas : et circúmdabo altáre tuum, Dómine : Ut áudiam vocem laudis, et enárrem univérsa mirabília tua. Dómine, diléxi decórem domus tuæ, et locum habitatiónis glóriæ tuæ. Ne perdas cum ímpiis, Deus, ánimam meam, et cum viris sánguinum vitam meam : In quorum mánibus iniquitátes sunt : déxtera eórum repléta est munéribus. Ego autem in innocéntia mea ingréssus sum : rédime me, et miserére mei. Pes meus stetit in dirécto : in ecclésiis benedícam te, Dómine.',
           fr: 'Je laverai mes mains parmi les innocents, et j’entourerai votre autel, Seigneur, pour entendre la voix de la louange, et raconter toutes vos merveilles. Seigneur, j’aime la beauté de votre maison, et le lieu du séjour de votre gloire. Dieu, ne perdez pas mon âme avec les impies, ni ma vie avec les hommes de sang. Leurs mains commettent l’iniquité, et leur droite est comblée de présents. Pour moi, je marche dans l’innocence : rachetez-moi et ayez pitié de moi. Mon pied s’est tenu dans le droit chemin : je vous bénirai, Seigneur, dans les assemblées.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
@@ -833,7 +826,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Au milieu de l’autel, légèrement incliné, les mains jointes posées sur l’autel, le prêtre dit en secret :' },
         { id: 'suscipe-sancta-trinitas', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Súscipe, sancta Trínitas, hanc oblatiónem, quam tibi offérimus ob memóriam passiónis, resurrectiónis, et ascensiónis Iesu Christi, Dómini nostri, et in honórem beátæ Maríæ semper Vírginis, et beáti Ioánnis Baptístæ, et sanctórum Apostolórum Petri et Páuli, et istórum, et ómnium sanctórum : ut illis profíciat ad honórem, nobis autem ad salútem : et illi pro nobis intercédere dignéntur in cælis, quorum memóriam ágimus in terris. Per eúndem Christum Dóminum nostrum. Amen.',
+          la: 'Súscipe, sancta Trínitas, hanc oblatiónem, quam tibi offérimus ob memóriam passiónis, resurrectiónis, et ascensiónis Iesu Christi Dómini nostri : et in honórem beátæ Maríæ semper Vírginis, et beáti Ioánnis Baptístæ, et sanctórum Apostolórum Petri et Páuli, et istórum, et ómnium Sanctórum : ut illis profíciat ad honórem, nobis autem ad salútem : et illi pro nobis intercédere dignéntur in cælis, quorum memóriam ágimus in terris. Per eúndem Christum Dóminum nostrum. Amen.',
           fr: 'Recevez, Trinité Sainte, cette offrande que nous vous présentons en mémoire de la Passion, de la Résurrection et de l’Ascension de Jésus-Christ notre Seigneur ; et en l’honneur de la bienheureuse Marie toujours Vierge, de saint Jean-Baptiste, des saints apôtres Pierre et Paul, de ceux-ci et de tous vos saints : qu’elle serve à leur honneur et à notre salut ; et qu’ils daignent intercéder au ciel pour nous qui faisons mémoire d’eux sur la terre. Par le même Christ notre Seigneur. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source', revise: true }
       ]
@@ -848,12 +841,11 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre baise l’autel, se tourne vers le peuple et dit *Oráte, fratres* en élevant un peu la voix, puis achève la phrase à voix basse en se retournant vers l’autel.' },
         { id: 'orate-fratres', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'haute',
-          la: 'Oráte fratres, ut meum ac vestrum sacrifícium acceptábile fiat apud Deum Patrem omnipoténtem.',
+          la: 'Oráte, fratres : ut meum ac vestrum sacrifícium acceptábile fiat apud Deum Patrem omnipoténtem.',
           fr: 'Priez, mes frères, afin que mon sacrifice, qui est aussi le vôtre, soit agréé par Dieu le Père tout-puissant.',
-          niveau: 'a_verifier', ref: 'M07', origine_texte: 'source',
-          note: 'Ponctuation à contrôler : « Oráte, fratres » attendu.' },
+          niveau: 'rubrique', origine_texte: 'source' },
         { id: 'suscipiat', type: 'texte', qui: REPONDANT, signe: 'repons', formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Suscípiat Dóminus sacrifícium de mánibus tuis ad láudem et glóriam nóminis sui, ad utilitátem quoque nostram, totiúsque Ecclésiæ suæ sanctæ.',
+          la: 'Suscípiat Dóminus sacrifícium de mánibus tuis ad láudem, et glóriam nóminis sui, ad utilitátem quoque nostram, totiúsque Ecclésiæ suæ sanctæ.',
           fr: 'Que le Seigneur reçoive de vos mains le sacrifice, à la louange et à la gloire de son nom, et aussi pour notre bien et celui de toute sa sainte Église.',
           niveau: 'rubrique', origine_texte: 'source' },
         { id: 'amen-suscipiat', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: 'basse',
@@ -935,7 +927,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: CHANTEES, niveau: 'rubrique',
           fr: 'Le chœur chante le Sanctus. Le prêtre, incliné, le dit à voix basse avec ses ministres ; il se redresse et se signe à *Benedíctus*.' },
         { id: 'sanctus', type: 'texte', qui: { basse: 'pretre', chantee: 'pretre', solennelle: ['pretre', 'diacre', 'sous_diacre'] }, formes: TOUTES, voix: VOIX_PRIERES,
-          la: 'Sanctus, Sanctus, Sanctus, Dóminus Deus Sábaoth. Pleni sunt cæli et terra glória tua. Hosánna in excélsis. Benedíctus + qui venit in nómine Dómini. Hosánna in excélsis.',
+          la: 'Sanctus, Sanctus, Sanctus Dóminus Deus Sábaoth. Pleni sunt cæli et terra glória tua. Hosánna in excélsis. Benedíctus + qui venit in nómine Dómini. Hosánna in excélsis.',
           fr: 'Saint, Saint, Saint est le Seigneur, Dieu des armées. Les cieux et la terre sont pleins de votre gloire. Hosanna au plus haut des cieux. Béni soit + celui qui vient au Nom du Seigneur. Hosanna au plus haut des cieux.',
           niveau: 'rubrique', origine_texte: 'source', revise: true }
       ]
@@ -952,14 +944,13 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le Canon se dit tout entier en secret. Le prêtre lève les yeux et les mains, puis, profondément incliné, les mains jointes posées sur l’autel, commence :' },
         { id: 'te-igitur', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Te ígitur, clementíssime Pater, per Iesum Christum, Fílium tuum, Dóminum nostrum, súpplices rogámus ac pétimus, uti accépta hábeas, et benedícas hæc + dona, hæc + múnera, hæc + sacrifícia illibáta.',
+          la: 'Te ígitur, clementíssime Pater, per Iesum Christum Fílium tuum Dóminum nostrum, súpplices rogámus, ac pétimus, uti accépta hábeas, et benedícas hæc + dona, hæc + múnera, hæc + sancta sacrifícia illibáta,',
           fr: 'Nous vous prions donc avec une humble instance, Père très clément, et nous vous demandons, par Jésus-Christ, votre Fils, notre Seigneur, d’avoir pour agréables et de bénir ces + dons, ces + présents, ces + sacrifices saints et sans tache.',
-          niveau: 'a_verifier', ref: 'M01', origine_texte: 'source', revise: true,
-          note: 'La source omet *sancta* (« hæc + sancta sacrifícia illibáta ») ; le français le traduit (« saints »).' },
+          niveau: 'rubrique', origine_texte: 'source', revise: true },
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Il baise l’autel avant *uti accépta hábeas* et trace trois croix sur l’hostie et le calice ; puis, les mains étendues, il poursuit.' },
         { id: 'in-primis', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'In primis quæ tibi offérimus pro Ecclésia tua sancta cathólica ; quam pacificáre, custodíre, adunáre, et régere dignéris toto orbe terrárum : una cum fámulo tuo Papa nostro N., et Antístite nostro N., et ómnibus orthodóxis, atque cathólicæ et apostólicæ fídei cultóribus.',
+          la: 'in primis, quæ tibi offérimus pro Ecclésia tua sancta cathólica : quam pacificáre, custodíre, adunáre, et régere dignéris toto orbe terrárum : una cum fámulo tuo Papa nostro N. et Antístite nostro N. et ómnibus orthodóxis, atque cathólicæ, et apostólicæ fídei cultóribus.',
           fr: 'Tout d’abord, nous vous les offrons pour votre sainte Église catholique : daignez lui donner la paix, la protéger, la réunir et la gouverner par toute la terre ; et en même temps pour votre serviteur notre Pape N., notre évêque N., et tous les orthodoxes, ainsi que ceux qui professent la foi catholique et apostolique.',
           niveau: 'rubrique', origine_texte: 'source', revise: true }
       ]
@@ -974,7 +965,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Les mains jointes, le prêtre prie un moment pour ceux qu’il veut recommander, puis poursuit, les mains étendues.' },
         { id: 'memento-vivants', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Meménto, Dómine, famulórum famularúmque tuárum N. et N. et ómnium circumstántium, quorum tibi fides cógnita est et nota devótio, pro quibus tibi offérimus : vel qui tibi ófferunt hoc sacrifícium laudis, pro se suísque ómnibus : pro redemptióne animárum suárum, pro spe salútis et incolumitátis suæ : tibíque reddunt vota sua ætérno Deo, vivo et vero.',
+          la: 'Meménto, Dómine, famulórum, famularúmque tuárum N. et N. et ómnium circumstántium, quorum tibi fides cógnita est, et nota devótio, pro quibus tibi offérimus : vel qui tibi ófferunt hoc sacrifícium laudis, pro se, suísque ómnibus : pro redemptióne animárum suárum, pro spe salútis, et incolumitátis suæ : tibíque reddunt vota sua ætérno Deo, vivo et vero.',
           fr: 'Souvenez-vous, Seigneur, de vos serviteurs et de vos servantes N. et N., et de tous ceux qui nous entourent, dont vous connaissez la foi et la dévotion. Nous vous offrons pour eux, ou ils vous offrent eux-mêmes ce sacrifice de louange, pour eux et pour tous les leurs, pour la rédemption de leurs âmes, dans l’espérance de leur salut et de leur sauvegarde ; et ils vous rendent leurs vœux, à vous, Dieu éternel, vivant et vrai.',
           niveau: 'rubrique', origine_texte: 'source', revise: true }
       ]
@@ -989,10 +980,10 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Certains jours ont un *Communicántes* propre, donné dans le propre de la messe ; l’Ordo indique s’il y a lieu. Sinon, le prêtre dit :' },
         { id: 'communicantes', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Communicántes, et memóriam venerántes, in primis gloriósæ semper Vírginis Maríæ, Genitrícis Dei et Dómini nostri Iesu Christi : Sed et beáti Ioseph, eiúsdem Vírginis Sponsi, et beatórum Apostolórum ac Mártyrum tuórum, Petri et Páuli, Andréæ, Iacóbi, Ioánnis, Thómæ, Iacóbi, Philíppi, Bartholomǽi, Matthǽi, Simónis, et Thaddǽi : Lini, Cleti, Cleméntis, Xysti, Cornélii, Cypriáni, Lauréntii, Chrysógoni, Ioánnis et Páuli, Cosmæ et Damiáni : et ómnium Sanctórum tuórum ; quorum méritis precibúsque concédas, ut in ómnibus protectiónis tuæ muniámur auxílio. Per eúndem Christum Dóminum nostrum. Amen.',
+          la: 'Communicántes, et memóriam venerántes, in primis gloriósæ semper Vírginis Maríæ, Genetrícis Dei et Dómini nostri Iesu Christi : sed et beáti Ioseph eiúsdem Vírginis Sponsi, et beatórum Apostolórum ac Mártyrum tuórum, Petri et Páuli, Andréæ, Iacóbi, Ioánnis, Thómæ, Iacóbi, Philíppi, Bartholomǽi, Matthǽi, Simónis et Thaddǽi : Lini, Cleti, Cleméntis, Xysti, Cornélii, Cypriáni, Lauréntii, Chrysógoni, Ioánnis et Páuli, Cosmæ et Damiáni : et ómnium Sanctórum tuórum ; quorum méritis, precibúsque concédas, ut in ómnibus protectiónis tuæ muniámur auxílio. Per eúndem Christum Dóminum nostrum. Amen.',
           fr: 'Unis dans une même communion, nous vénérons d’abord la mémoire de la glorieuse Marie toujours Vierge, Mère de notre Dieu et Seigneur Jésus-Christ, puis celle du bienheureux Joseph, époux de la même Vierge, de vos bienheureux apôtres et martyrs, Pierre et Paul, André, Jacques, Jean, Thomas, Jacques, Philippe, Barthélemy, Matthieu, Simon et Jude, Lin, Clet, Clément, Sixte, Corneille, Cyprien, Laurent, Chrysogone, Jean et Paul, Côme et Damien, et de tous vos saints. À leurs prières et par leurs mérites, accordez-nous d’être fortifiés en toute occasion par le secours de votre protection. Par le même Christ notre Seigneur. Ainsi soit-il.',
-          niveau: 'a_verifier', ref: 'M04', origine_texte: 'source', revise: true,
-          note: 'Graphie à contrôler : *Genetrícis* dans d’autres éditions. Saint Joseph figure au Canon depuis le décret du 13 novembre 1962.' }
+          niveau: 'rubrique', origine_texte: 'source', revise: true,
+          note: 'Saint Joseph figure au Canon depuis le décret du 13 novembre 1962.' }
       ]
     },
 
@@ -1005,7 +996,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre étend les mains au-dessus de l’hostie et du calice. Quelques jours ont un *Hanc ígitur* propre, donné dans le propre de la messe.' },
         { id: 'hanc-igitur', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Hanc ígitur oblatiónem servitútis nostræ, sed et cunctæ famíliæ tuæ, quǽsumus, Dómine, ut placátus accípias : diésque nostros in tua pace dispónas, atque ab ætérna damnatióne nos éripi, et in electórum tuórum iúbeas grege numerári. Per Christum, Dóminum nostrum. Amen.',
+          la: 'Hanc ígitur oblatiónem servitútis nostræ, sed et cunctæ famíliæ tuæ, quǽsumus, Dómine, ut placátus accípias : diésque nostros in tua pace dispónas, atque ab ætérna damnatióne nos éripi, et in electórum tuórum iúbeas grege numerári. Per Christum Dóminum nostrum. Amen.',
           fr: 'Cette oblation donc de notre ministère, mais aussi de votre famille entière, nous vous prions, Seigneur, de l’accepter avec bienveillance, de disposer nos jours dans votre paix, et d’ordonner que nous soyons arrachés à la damnation éternelle et comptés dans la troupe de vos élus. Par le Christ notre Seigneur. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source' }
       ]
@@ -1035,13 +1026,13 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre prend l’hostie, lève les yeux, s’incline et bénit l’hostie aux mots indiqués.' },
         { id: 'qui-pridie', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Qui prídie quam paterétur, accépit panem in sanctas ac venerábiles manus suas, et elevátis óculis in cælum ad te Deum Patrem suum omnipoténtem, tibi grátias agens, bene+díxit, fregit, dedítque discípulis suis, dicens : Accípite, et manducáte ex hoc omnes.',
+          la: 'Qui prídie, quam paterétur, accépit panem in sanctas, ac venerábiles manus suas, et elevátis óculis in cælum ad te Deum Patrem suum omnipoténtem, tibi grátias agens, bene+díxit, fregit, dedítque discípulis suis, dicens : Accípite, et manducáte ex hoc omnes.',
           fr: 'La veille du jour où il a souffert, il a pris du pain dans ses mains saintes et vénérables et, les yeux levés au ciel vers vous, Dieu son Père tout-puissant, vous rendant grâces, l’a + béni, rompu et donné à ses disciples, en disant : Prenez et mangez tous de ceci :',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Incliné, les coudes appuyés sur l’autel, le prêtre prononce distinctement, en secret, les paroles de la consécration :' },
         { id: 'consecration-hostie-paroles', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'HOC EST ENIM CORPUS MEUM',
+          la: 'HOC EST ENIM CORPUS MEUM.',
           fr: 'CAR CECI EST MON CORPS.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
@@ -1059,10 +1050,9 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre découvre le calice, le prend des deux mains, s’incline et le bénit au mot indiqué.' },
         { id: 'simili-modo', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Símili modo póstquam cenátum est, accípiens et hunc præclárum cálicem in sanctas ac venerábiles manus suas : tibi grátias agens, bene+díxit, dedítque discípulis suis, dicens : Accípite, et bíbite ex eo omnes.',
+          la: 'Símili modo póstquam cenátum est, accípiens et hunc præclárum Cálicem in sanctas ac venerábiles manus suas : item tibi grátias agens, bene+díxit, dedítque discípulis suis, dicens : Accípite, et bíbite ex eo omnes.',
           fr: 'De même, après le repas, prenant aussi ce très glorieux calice dans ses mains saintes et vénérables, vous rendant grâces encore, il l’a + béni et donné à ses disciples, en disant : Prenez, et buvez-en tous :',
-          niveau: 'a_verifier', ref: 'M02', origine_texte: 'source', revise: true,
-          note: 'La source omet *item* (« manus suas : item tibi grátias agens ») ; le français le traduit (« encore »).' },
+          niveau: 'rubrique', origine_texte: 'source', revise: true },
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Tenant le calice un peu élevé, il prononce distinctement, en secret, les paroles de la consécration :' },
         { id: 'consecration-calice-paroles', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
@@ -1088,7 +1078,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Les mains étendues, le prêtre poursuit ; il trace trois croix sur l’hostie et le calice ensemble, puis une sur l’hostie et une sur le calice.' },
         { id: 'unde-et-memores', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Unde et mémores, Dómine, nos servi tui, sed et plebs tua sancta, eiúsdem Christi Fílii tui, Dómini nostri, tam beátæ passiónis, nec non et ab ínferis resurrectiónis, sed et in cælos gloriósæ ascensiónis : offérimus præcláræ maiestáti tuæ de tuis donis ac datis hóstiam + puram, hóstiam + sanctam, hóstiam + immaculátam, Panem + sanctum vitæ ætérnæ, et Cálicem + salútis perpétuæ.',
+          la: 'Unde et mémores, Dómine, nos servi tui, sed et plebs tua sancta, eiúsdem Christi Fílii tui Dómini nostri tam beátæ passiónis, nec non et ab ínferis resurrectiónis, sed et in cælos gloriósæ ascensiónis : offérimus præcláræ maiestáti tuæ de tuis donis, ac datis, hóstiam + puram, hóstiam + sanctam, hóstiam + immaculátam, Panem + sanctum vitæ ætérnæ, et Cálicem + salútis perpétuæ.',
           fr: 'C’est pourquoi, Seigneur, nous vos serviteurs, et aussi votre peuple saint, en mémoire de la bienheureuse Passion de votre Fils Jésus-Christ notre Seigneur, de sa Résurrection des enfers et aussi de sa glorieuse Ascension dans les cieux, nous présentons à votre sublime majesté cette offrande venant des biens que vous nous avez donnés : la victime + pure, la victime + sainte, la victime + immaculée, le Pain + sacré de la vie éternelle et le Calice + de l’éternel salut.',
           niveau: 'rubrique', origine_texte: 'source' }
       ]
@@ -1116,10 +1106,9 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Profondément incliné, les mains jointes posées sur l’autel, le prêtre dit cette prière ; il baise l’autel à *ex hac altáris participatióne*, se redresse, bénit l’hostie et le calice, puis se signe.' },
         { id: 'supplices', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Súpplices te rogámus, omnípotens Deus, iube hæc perférri per manus sancti Ángeli tui in sublíme altáre tuum, in conspéctu divínæ maiestátis tuæ : ut quotquot ex hac altáris participatióne sacrosánctum Fílii Cor+pus, et Sán+guinem sumpsérimus, omni benedictióne + cælésti et grátia repleámur. Per eúndem Christum Dóminum nostrum. Amen.',
+          la: 'Súpplices te rogámus, omnípotens Deus : iube hæc perférri per manus sancti Ángeli tui in sublíme altáre tuum, in conspéctu divínæ maiestátis tuæ : ut quotquot ex hac altáris participatióne sacrosánctum Fílii tui Cor+pus, et Sán+guinem sumpsérimus, omni benedictióne + cælésti et grátia repleámur. Per eúndem Christum Dóminum nostrum. Amen.',
           fr: 'Suppliants, nous vous en prions, Dieu tout-puissant : ordonnez que ces offrandes soient portées par les mains de votre saint Ange sur votre sublime autel, en présence de votre majesté divine ; afin que, nous tous qui recevrons par cette participation de l’autel le + Corps et le + Sang très saints de votre Fils, nous soyons comblés de toute bénédiction + céleste et de toute grâce. Par le même Christ notre Seigneur. Ainsi soit-il.',
-          niveau: 'a_verifier', ref: 'M03', origine_texte: 'source', revise: true,
-          note: 'La source omet *tui* (« sacrosánctum Fílii tui Corpus ») ; le français le traduit (« votre Fils »).' }
+          niveau: 'rubrique', origine_texte: 'source', revise: true }
       ]
     },
 
@@ -1138,7 +1127,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Les mains jointes, il prie un moment pour les défunts qu’il veut recommander, puis poursuit, les mains étendues.' },
         { id: 'ipsis-domine', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Ipsis, Dómine, et ómnibus in Christo quiescéntibus, locum refrigérii, lucis et pacis, ut indúlgeas, deprecámur. Per eúndem Christum Dóminum nostrum. Amen.',
+          la: 'Ipsis, Dómine, et ómnibus in Christo quiescéntibus, locum refrigérii, lucis et pacis, ut indúlgeas deprecámur. Per eúndem Christum Dóminum nostrum. Amen.',
           fr: 'À eux, Seigneur, et à tous ceux qui reposent dans le Christ, nous vous supplions d’accorder le lieu du rafraîchissement, de la lumière et de la paix. Par le même Christ notre Seigneur. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source' }
       ]
@@ -1153,7 +1142,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre se frappe la poitrine en disant à voix un peu élevée *Nobis quoque peccatóribus*, puis poursuit en secret, les mains étendues.' },
         { id: 'nobis-quoque', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Nobis quoque peccatóribus fámulis tuis, de multitúdine miseratiónum tuárum sperántibus, partem áliquam et societátem donáre dignéris, cum tuis sanctis Apóstolis et Martýribus : cum Ioánne, Stéphano, Matthía, Bárnaba, Ignátio, Alexándro, Marcellíno, Petro, Felicitáte, Perpétua, Ágatha, Lúcia, Agnéte, Cæcília, Anastásia, et ómnibus Sanctis tuis : intra quorum nos consórtium, non æstimátor mériti, sed véniæ, quǽsumus, largítor admítte. Per Christum, Dóminum nostrum.',
+          la: 'Nobis quoque peccatóribus fámulis tuis, de multitúdine miseratiónum tuárum sperántibus, partem áliquam, et societátem donáre dignéris, cum tuis sanctis Apóstolis et Martýribus : cum Ioánne, Stéphano, Matthía, Bárnaba, Ignátio, Alexándro, Marcellíno, Petro, Felicitáte, Perpétua, Ágatha, Lúcia, Agnéte, Cæcília, Anastásia et ómnibus Sanctis tuis : intra quorum nos consórtium, non æstimátor mériti, sed véniæ, quǽsumus, largítor admítte. Per Christum Dóminum nostrum.',
           fr: 'À nous aussi, pécheurs, vos serviteurs, qui espérons en l’abondance de vos miséricordes, daignez accorder quelque participation à la société de vos saints apôtres et martyrs, avec Jean, Étienne, Mathias, Barnabé, Ignace, Alexandre, Marcellin, Pierre, Félicité, Perpétue, Agathe, Lucie, Agnès, Cécile, Anastasie, et avec tous vos saints ; vous qui donnez largement et ne regardez pas au mérite, mais au pardon, nous vous en prions, admettez-nous dans leur compagnie. Par le Christ notre Seigneur.',
           niveau: 'rubrique', origine_texte: 'source', revise: true }
       ]
@@ -1168,7 +1157,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre trace trois croix sur l’hostie et le calice ensemble.' },
         { id: 'per-quem', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Per quem hæc ómnia, Dómine, semper bona creas, sanctí+ficas, viví+ficas, bene+dícis et præstas nobis.',
+          la: 'Per quem hæc ómnia, Dómine, semper bona creas, sanctí+ficas, viví+ficas, bene+dícis, et præstas nobis.',
           fr: 'Par lui, Seigneur, vous ne cessez de créer tous ces biens, de les + sanctifier, de les + vivifier, de les + bénir et de nous les donner.',
           niveau: 'rubrique', origine_texte: 'source' }
       ]
@@ -1184,7 +1173,7 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Le prêtre découvre le calice et fait la génuflexion. Tenant l’hostie, il trace trois croix sur le calice et deux entre le calice et lui-même, puis élève un peu l’hostie et le calice ensemble.',
           lien: { href: 'ceremonial.html', texte: 'petite élévation décrite dans le Cérémonial' } },
         { id: 'per-ipsum', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Per ip+sum, et cum ip+so, et in ip+so, est tibi Deo Patri + omnipoténti in unitáte Spíritus + Sancti omnis honor, et glória.',
+          la: 'Per ip+sum, et cum ip+so, et in ip+so, est tibi Deo Patri + omnipoténti, in unitáte Spíritus + Sancti, omnis honor, et glória.',
           fr: 'Par + lui, et avec + lui, et en + lui, est à vous, Dieu le Père + tout-puissant, en l’unité du Saint + Esprit, tout honneur et toute gloire.',
           niveau: 'rubrique', origine_texte: 'source' },
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
@@ -1211,11 +1200,11 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Les mains jointes, le prêtre dit à voix haute l’invitatoire ; il étend les mains au *Pater noster*.' },
         { id: 'praeceptis', type: 'texte', qui: 'pretre', formes: TOUTES, voix: VOIX_CHANT,
-          la: 'Orémus. Præcéptis salutáribus móniti, et divína institutióne formáti, audémus dícere.',
+          la: 'Orémus : Præcéptis salutáribus móniti, et divína institutióne formáti, audémus dícere :',
           fr: 'Prions. Instruits par des préceptes salutaires et formés par l’enseignement divin, nous osons dire :',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'pater-noster', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: VOIX_CHANT,
-          la: 'Pater noster, qui es in cælis : sanctificétur nomen tuum ; advéniat regnum tuum ; fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum quotidiánum da nobis hódie ; et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris ; et ne nos indúcas in tentatiónem.',
+          la: 'Pater noster, qui es in cælis : Sanctificétur nomen tuum : Advéniat regnum tuum : Fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum quotidiánum da nobis hódie : Et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris. Et ne nos indúcas in tentatiónem.',
           fr: 'Notre Père, qui êtes aux cieux, que votre Nom soit sanctifié, que votre règne arrive, que votre volonté soit faite, sur la terre comme au ciel. Donnez-nous aujourd’hui notre pain de chaque jour, pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés, et ne nous laissez pas succomber à la tentation.',
           niveau: 'rubrique', origine_texte: 'source' },
         { id: 'sed-libera-nos', type: 'texte', qui: REPONSE_CHANTEE, signe: 'repons', formes: TOUTES, voix: VOIX_CHANT,
@@ -1225,8 +1214,8 @@ var MISSEL_ORDINAIRE = (function () {
         { id: 'amen-pater', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
           la: 'Amen.',
           fr: 'Ainsi soit-il.',
-          niveau: 'a_verifier', ref: 'M08', origine_texte: 'claude',
-          note: 'Absent de la source ; le prêtre le dit en secret avant le *Líbera nos*.' }
+          niveau: 'rubrique', origine_texte: 'claude',
+          note: 'Dit en secret par le prêtre, avant le *Líbera nos*.' }
       ]
     },
 
@@ -1239,14 +1228,13 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre prend la patène et poursuit en secret ; à *da propítius pacem*, il se signe avec la patène, la baise et la glisse sous l’hostie.' },
         { id: 'libera-nos', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Líbera nos, quǽsumus Dómine, ab ómnibus malis, prætéritis, præséntibus et futúris : et intercedénte beáta et gloriósa semper Vírgine Dei Genitríce María, cum beátis Apóstolis tuis Petro et Páulo, atque Andréa, et ómnibus Sanctis, + da propítius pacem in diébus nostris : ut, ope misericórdiæ tuæ adiúti, et a peccáto simus semper líberi et ab omni perturbatióne secúri.',
+          la: 'Líbera nos, quǽsumus, Dómine, ab ómnibus malis, prætéritis, præséntibus, et futúris ; et intercedénte beáta, et gloriósa semper Vírgine Dei Genetríce María, cum beátis Apóstolis tuis Petro et Páulo, atque Andréa et ómnibus Sanctis, + da propítius pacem in diébus nostris : ut ope misericórdiæ tuæ adiúti, et a peccáto simus semper líberi, et ab omni perturbatióne secúri.',
           fr: 'Délivrez-nous, Seigneur, nous vous en prions, de tous les maux passés, présents et à venir ; et par l’intercession de la bienheureuse et glorieuse Marie toujours Vierge, Mère de Dieu, avec vos bienheureux apôtres Pierre et Paul, André, et tous les saints, + donnez-nous, dans votre bonté, la paix en nos jours, afin qu’aidés par le secours de votre miséricorde, nous soyons toujours libres du péché et à l’abri de tout trouble.',
-          niveau: 'a_verifier', ref: 'M04', origine_texte: 'source', revise: true,
-          note: 'Graphie à contrôler : *Genetríce* dans d’autres éditions. Virgule de *quǽsumus, Dómine* : voir aussi M07.' },
+          niveau: 'rubrique', origine_texte: 'source', revise: true },
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Il découvre le calice, fait la génuflexion et rompt l’hostie au-dessus du calice en disant :' },
         { id: 'per-eundem-libera', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Per eúndem Dóminum nostrum Iesum Christum, Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti Deus.',
+          la: 'Per eúndem Dóminum nostrum Iesum Christum Fílium tuum. Qui tecum vivit et regnat in unitáte Spíritus Sancti Deus.',
           fr: 'Par le même Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit.',
           niveau: 'rubrique', origine_texte: 'source' },
         { id: 'per-omnia-libera', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: VOIX_CHANT,
@@ -1279,7 +1267,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Le prêtre met la parcelle dans le calice en disant en secret :' },
         { id: 'haec-commixtio', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Hæc commíxtio et consecrátio Córporis et Sánguinis Dómini nostri Iesu Christi, fiat accipiéntibus nobis in vitam ætérnam. Amen.',
+          la: 'Hæc commíxtio, et consecrátio Córporis et Sánguinis Dómini nostri Iesu Christi, fiat accipiéntibus nobis in vitam ætérnam. Amen.',
           fr: 'Que ce mélange et cette consécration du Corps et du Sang de notre Seigneur Jésus-Christ, que nous allons recevoir, nous servent pour la vie éternelle. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source', revise: true }
       ]
@@ -1317,7 +1305,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Incliné, les mains jointes posées sur l’autel, les yeux fixés sur l’hostie, le prêtre dit en secret les trois prières suivantes. La première est omise aux messes des défunts.' },
         { id: 'domine-qui-dixisti', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Dómine Iesu Christe, qui dixísti Apóstolis tuis : Pacem relínquo vobis, pacem meam do vobis : ne respícias peccáta mea, sed fidem Ecclésiæ tuæ ; eámque secúndum voluntátem tuam pacificáre et coadunáre dignéris : Qui vivis et regnas Deus per ómnia sǽcula sæculórum. Amen.',
+          la: 'Dómine Iesu Christe, qui dixísti Apóstolis tuis : Pacem relínquo vobis, pacem meam do vobis : ne respícias peccáta mea, sed fidem Ecclésiæ tuæ : eámque secúndum voluntátem tuam pacificáre et coadunáre dignéris : Qui vivis et regnas Deus per ómnia sǽcula sæculórum. Amen.',
           fr: 'Seigneur Jésus-Christ, qui avez dit à vos apôtres : Je vous laisse la paix, je vous donne ma paix, ne regardez pas mes péchés, mais la foi de votre Église ; et daignez, conformément à votre volonté, lui donner la paix et l’unité. Vous qui, étant Dieu, vivez et régnez dans tous les siècles des siècles. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { type: 'rubrique', formes: ['solennelle'], niveau: 'rubrique',
@@ -1332,7 +1320,7 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Et avec votre esprit.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { id: 'domine-fili-dei', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Dómine Iesu Christe, Fili Dei vivi, qui ex voluntáte Patris, cooperánte Spíritu Sancto, per mortem tuam mundum vivificásti : líbera me per hoc sacrosánctum Corpus et Sánguinem tuum ab ómnibus iniquitátibus meis et univérsis malis : et fac me tuis semper inhærére mandátis, et a te numquam separári permíttas : Qui cum eódem Deo Patre et Spíritu Sancto vivis et regnas Deus in sǽcula sæculórum. Amen.',
+          la: 'Dómine Iesu Christe, Fili Dei vivi, qui ex voluntáte Patris, cooperánte Spíritu Sancto, per mortem tuam mundum vivificásti : líbera me per hoc sacrosánctum Corpus et Sánguinem tuum ab ómnibus iniquitátibus meis, et univérsis malis : et fac me tuis semper inhærére mandátis, et a te numquam separári permíttas : Qui cum eódem Deo Patre et Spíritu Sancto vivis et regnas Deus in sǽcula sæculórum. Amen.',
           fr: 'Seigneur Jésus-Christ, Fils du Dieu vivant, qui, selon la volonté du Père et avec la coopération du Saint-Esprit, avez donné la vie au monde par votre mort, délivrez-moi par ce Corps et ce Sang très saints de toutes mes iniquités et de tous les maux ; faites que je m’attache toujours à vos commandements, et ne permettez pas que je sois jamais séparé de vous. Vous qui, étant Dieu, vivez et régnez avec le même Dieu le Père et le Saint-Esprit, dans les siècles des siècles. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source', revise: true },
         { id: 'perceptio', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
@@ -1472,8 +1460,7 @@ var MISSEL_ORDINAIRE = (function () {
         { id: 'oremus-postcommunion', type: 'texte', qui: 'pretre', signe: 'versicule', formes: TOUTES, voix: VOIX_CHANT,
           la: 'Orémus.',
           fr: 'Prions.',
-          niveau: 'a_verifier', ref: 'M09', origine_texte: 'claude',
-          note: 'Absent de la source.' },
+          niveau: 'rubrique', origine_texte: 'claude' },
         { type: 'propre', qui: 'pretre', formes: TOUTES, fr: 'Postcommunion du jour' },
         { type: 'rubrique', formes: ['basse'], niveau: 'rubrique',
           fr: 'À la fin de la postcommunion, le servant répond *Amen*.' },
@@ -1505,8 +1492,7 @@ var MISSEL_ORDINAIRE = (function () {
         { id: 'ite-missa-est', type: 'texte', qui: { basse: 'pretre', chantee: 'pretre', solennelle: 'diacre' }, signe: 'versicule', formes: TOUTES, voix: VOIX_CHANT,
           la: 'Ite, Missa est.',
           fr: 'Allez : la Messe est dite.',
-          niveau: 'a_verifier', ref: 'M07', origine_texte: 'source',
-          note: 'Majuscule à contrôler : « Ite, missa est » attendu.' },
+          niveau: 'rubrique', origine_texte: 'source' },
         { id: 'deo-gratias-renvoi', type: 'texte', qui: REPONSE_CHANTEE, signe: 'repons', formes: TOUTES, voix: VOIX_CHANT,
           la: 'Deo grátias.',
           fr: 'Nous rendons grâces à Dieu.',
@@ -1514,7 +1500,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Pendant l’octave de Pâques, Vigile pascale comprise, on ajoute deux *allelúia* :' },
         { id: 'ite-missa-est-pascal', type: 'texte', qui: { basse: 'pretre', chantee: 'pretre', solennelle: 'diacre' }, signe: 'versicule', formes: TOUTES, voix: VOIX_CHANT,
-          la: 'Ite, missa est, allelúia, allelúia.',
+          la: 'Ite, Missa est, allelúia, allelúia.',
           fr: 'Allez, la messe est dite, alléluia, alléluia.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { id: 'deo-gratias-pascal', type: 'texte', qui: REPONSE_CHANTEE, signe: 'repons', formes: TOUTES, voix: VOIX_CHANT,
@@ -1553,7 +1539,7 @@ var MISSEL_ORDINAIRE = (function () {
         { type: 'rubrique', formes: TOUTES, niveau: 'rubrique',
           fr: 'Incliné, les mains jointes posées sur l’autel, le prêtre dit en secret :' },
         { id: 'placeat', type: 'texte', qui: 'pretre', formes: TOUTES, voix: 'secret',
-          la: 'Pláceat tibi, sancta Trínitas, obséquium servitútis meæ : et præsta ; ut sacrifícium, quod óculis tuæ maiestátis indígnus óbtuli, tibi sit acceptábile, mihíque et ómnibus, pro quibus illud óbtuli, sit, te miseránte, propitiábile. Per Christum Dóminum nostrum. Amen.',
+          la: 'Pláceat tibi, sancta Trínitas, obséquium servitútis meæ : et præsta, ut sacrifícium quod óculis tuæ maiestátis indígnus óbtuli, tibi sit acceptábile ; mihíque et ómnibus pro quibus illud óbtuli, sit, te miseránte, propitiábile. Per Christum Dóminum nostrum. Amen.',
           fr: 'Agréez, Trinité Sainte, l’hommage de mon ministère : et faites que le sacrifice que, malgré mon indignité, j’ai présenté aux regards de votre Majesté, vous soit agréable, et que, par votre miséricorde, il puisse attirer votre faveur sur moi et sur tous ceux pour lesquels je vous l’ai offert. Par le Christ notre Seigneur. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'source' }
       ]

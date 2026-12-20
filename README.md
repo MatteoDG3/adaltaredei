@@ -35,7 +35,7 @@ Vue « Ordinaire » : tout l’Ordinaire de 1962, de l’aspersion aux prières 
 
 ### L’Ordo
 
-Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défaut, avec veille, lendemain ou toute autre date), il donne la fête ou la férie, sa classe, la couleur des ornements, le Gloria, le Credo, la préface et le *Communicantes* (commun ou propre, avec le *Hanc igitur* propre le cas échéant). Il suit le calendrier général du Missel romain de 1962 et le code des rubriques de 1960 ; les préfaces de l’Avent et des Saints suivent l’usage de France. Tout est calculé dans le navigateur (`js/ordo/ordo.js`), à partir des fêtes fixes de `js/ordo/sanctoral.js`.
+Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défaut, avec veille, lendemain ou toute autre date), il donne la fête ou la férie, sa classe, la couleur des ornements, le Gloria, le Credo, la préface et le *Communicantes* (commun ou propre, avec le *Hanc igitur* propre le cas échéant). Il suit le calendrier général du Missel romain de 1962 et le code des rubriques de 1960 ; les préfaces de l’Avent, des Saints et du Saint-Sacrement (Fête-Dieu) suivent l’usage de France. Chaque jour porte aussi le code de sa messe (`Ordo.jour(…).messes`), le même que dans le propre du Missel, à venir. Tout est calculé dans le navigateur (`js/ordo/ordo.js`), à partir des fêtes fixes de `js/ordo/sanctoral.js`.
 
 ## Sources et droits
 

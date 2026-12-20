@@ -6,6 +6,7 @@
 - 14/12 : instructions réorganisées (CLAUDE.md commun, .claude/rules/ceremonial.md). Ordo du jour sur l’accueil (demande de l’utilisateur) : js/ordo/, css/ordo.css, .claude/rules/ordo.md ; Communicantes et Hanc igitur propres ; V120–V132 résolus le 14/12 (sources/reponses-V120-V132.md).
 
 ## Tâche en cours
+**Propre du Missel, lié à l’Ordo** (prompt du 20/12, décisions D1–D10). **Phase 1 livrée le 20/12** : calendrier corrigé (V133–V143), champ `messes` de Ordo.jour(), codes dans ordo.js et sanctoral.js, verifier-ordo.js, ordo.md ; 350 codes et 14 lots : sources/codes-et-lots.md. V144–V147 corrigés selon le Code (accord du 20/12). **Phase 2 livrée le 20/12** : Missel de 1962 contrôlé (sources/missel-1962.pdf ; repérage, méthode et outils : sources/pages-missel-1962.md) ; Divinum Officium et Fillion dans sources/ (SOURCES-MISSEL.md § 11 : Fillion revoit Sacy) ; M01–M09 et M15 appliqués à l’Ordinaire et aux préfaces (accord du 20/12 ; 109 corrections de la source, SOURCES-MISSEL.md § 4 et 5 ; relevé dans sources/reponses-M01-M09-M14.md). Ensuite : phase 3 (vue Propre, index, liens, pilote de 8 messes), puis un lot par phase, une session par lot. Phases 1 et 2 publiées le 20/12 (accord de l’utilisateur).
 Application web (PWA) : phases 1 à 4 livrées le 20/12 (manifeste, icônes, sw.js généré, js/application.js, installer.html, verifier-application.js, CLAUDE.md, DESIGN.md § 10) ; recette sur ordinateur faite ; commit 9edd6b6 (application seule, sw.js sur 30 fichiers), publié le 20/12 : 30 empreintes conformes en ligne, service worker actif dans Chrome. À faire : liste de contrôle sur appareil (.claude/rules/application.md) et P01–P09. Ordo : propre de France ou diocésain à décider. **Missel** : phase 0 validée le 20/12 (traduction de l’utilisateur ; sources/ hors de git ; 5 révisions approuvées). **Phase 1 livrée le 20/12** : missel.html (non encore liée), css/missel.css, js/missel.js, données des prières au bas de l’autel au Credo (14 parties, 123 éléments), verifier-missel.js (branché dans verifier.js), collationner-missel.js (aucun écart), révisions R06–R22, 5 textes rédigés ; validée le 20/12. Phase 2 (offertoire, préface commune, Canon ; R23–R38) validée le 20/12. Phase 3 (Pater au dernier évangile ; R39–R47) validée le 20/12. Phase 4 (aspersion, prières léonines, 15 préfaces rédigées ; M11–M14 sans texte) validée le 20/12. **Phase 5 livrée le 20/12** : collation du français ajoutée (aucun écart, 47 révisions confirmées), impression A4 contrôlée, « Usage courant » affiché une fois par série, dist/missel.html (assembler.js), section activée (navigation des 4 pages, accueil, README) ; commit 65eaed4, publié le 20/12. Réponses M10–M13 (20/12, sources/reponses-M10-M13.md) : M10 résolu (‡ retiré), M11 résolu (préface du Saint-Sacrement ajoutée, traduction du site), soit 17 préfaces ; M12 : texte à transmettre ; M13, M14 ouverts.
 
 ## Décisions prises
@@ -32,8 +33,7 @@ Application web (PWA) : phases 1 à 4 livrées le 20/12 (manifeste, icônes, sw.
 - 11/12, réponses V01–V20 : pontificale sans aspersion, porte-croix sous-diacre, flambeaux 4–8,
   servants 13–21 ; chantée + évêque en mozette sans trône, un chapelain, servants 1–9 ; chantée :
   2 flambeaux au plus ; basse + évêque : prie-Dieu côté Épître ; porte-bénitier par type ;
-  cas non décrit → geste retenu si messe basse et solennelle s’accordent.
-  et après, main droite, vin repris de la gauche si seul ; *tibi, pater* ; *Per evangelica dicta*
+  cas non décrit → geste retenu si messe basse et solennelle s’accordent. et après, main droite, vin repris de la gauche si seul ; *tibi, pater* ; *Per evangelica dicta*
   dit par l’évêque ; prières léonines (cas d’omission) ; voile plié en trois côté Épître, puis
   voile et bourse présentés après les ablutions (usage de l’utilisateur).
 - 11/12, décisions V03, V04, V21, V25, V26, V28, V33 : départ = évêque salué puis autel ; chapelain
@@ -57,4 +57,4 @@ Application web (PWA) : phases 1 à 4 livrées le 20/12 (manifeste, icônes, sw.
   thuriféraire sur le côté des marches ; communion des servants Th-N-A1-A2-Cér ; naviculaire porte-croix sans crucifère.
 
 ## Points ouverts
-Cérémonial : aucun (119 résolus). Ordo : aucun (V120–V132 résolus). Application : P01–P09, à voir sur appareil. Missel : M01–M09, M12–M14.
+Cérémonial : aucun (119 résolus). Ordo : aucun. Application : P01–P09, à voir sur appareil. Missel : M12, M13 (texte de France à transmettre), M14 (latin trouvé, préface à rédiger), M16 (place de trois croix, à décider).

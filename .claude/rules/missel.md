@@ -45,7 +45,7 @@ Une phase par échange, validée par l'utilisateur. Section activée en phase 5 
 
 ## Latin
 
-- Source : `sources/ordinaire-messe-source.txt` (non publiée). Corrections permises : accent manquant, graphie en i, *æ* pour *oe*, coquille évidente. Chacune figure dans le tableau de `SOURCES-MISSEL.md`.
+- Source : `sources/ordinaire-messe-source.txt` (non publiée). Corrections permises : accent manquant, graphie en i, *æ* pour *oe*, coquille évidente, et mots, ponctuation ou majuscules d'après le Missel de 1962 numérisé (`sources/missel-1962.pdf`, lu sur l'image). Chacune figure dans un tableau de `SOURCES-MISSEL.md`.
 - Tout autre écart avec le texte de 1962 est marqué « à vérifier » (point M), jamais corrigé en silence.
 - Accents toniques conservés partout, aussi sur les capitales (*Ómnia*).
 - Texte absent de la source : c'est le texte réel du Missel de 1962 ou du propre de France, avec `origine_texte: 'claude'` et une ligne dans la liste de `SOURCES-MISSEL.md`. Un doute sur un mot : « à vérifier », jamais un complément au hasard.

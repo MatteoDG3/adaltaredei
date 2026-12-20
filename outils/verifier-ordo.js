@@ -2,11 +2,15 @@
    verifier-ordo.js — Contrôles de l'Ordo (js/ordo/), appelés par verifier.js
    -------------------------------------------------------------------------
    1. Données du sanctoral : champs obligatoires, valeurs permises, dates
-      réelles, points « à vérifier » présents dans A_VERIFIER.md.
+      réelles, points « à vérifier » présents dans A_VERIFIER.md ; un code
+      de messe unique par fête, qui commence par sa date.
    2. Chaque jour de 1990 à 2100 : une célébration complète (nom, classe,
-      couleur, Gloria, Credo, préface connue).
+      couleur, Gloria, Credo, préface connue) et ses codes de messe (champ
+      « messes »), vide seulement les Vendredi et Samedi saints.
    3. Dates de Pâques connues et jours de référence, vérifiés un par un
-      (préséance, transferts, années bissextiles, Quatre-Temps…).
+      (préséance, transferts, années bissextiles, Quatre-Temps…),
+      puis jours de référence des codes de messe.
+   Renvoie aussi « codes » : tous les codes que l'Ordo peut donner.
    ========================================================================= */
 
 var fs = require('fs');
@@ -23,10 +27,14 @@ module.exports = function (erreur) {
   var S = ctx.DONNEES_SANCTORAL, Ordo = ctx.Ordo;
   var COULEURS = ['blanc', 'rouge', 'vert', 'violet', 'rose', 'noir'];
   var GENRES = ['seigneur', 'vierge', 'joseph', 'apotre', 'evangeliste', 'saint', 'ange', 'dedicace', 'defunts', 'vigile'];
-  var CHAMPS = ['nom', 'qualite', 'classe', 'couleur', 'genre', 'seigneur', 'preface', 'credo', 'gloria', 'verifier', 'passeAvantAvent', 'transfertPrioritaire'];
+  var CHAMPS = ['code', 'messes', 'nom', 'qualite', 'classe', 'couleur', 'genre', 'seigneur', 'preface', 'credo', 'gloria', 'verifier', 'passeAvantAvent', 'transfertPrioritaire'];
   var JOURS_MOIS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
   var aVerifier = fs.readFileSync(path.join(RACINE, 'A_VERIFIER.md'), 'utf8');
+
+  /* Code de messe : minuscules sans accents, mots et nombres séparés par un tiret */
+  var FORME_CODE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  var codesFetes = {};
 
   /* ---- 1. Données ---- */
   Object.keys(S).forEach(function (cle) {
@@ -36,6 +44,14 @@ module.exports = function (erreur) {
       var ou = 'sanctoral ' + cle + ' (' + f.nom + ')';
       Object.keys(f).forEach(function (k) { if (CHAMPS.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
       if (!f.nom) erreur(ou + ' : nom manquant');
+      if (!f.code) erreur(ou + ' : code de messe manquant');
+      [f.code].concat(f.messes || []).forEach(function (c) {
+        if (!c) return;
+        if (!FORME_CODE.test(c)) erreur(ou + ' : code mal formé « ' + c + ' »');
+        if (c.indexOf(cle + '-') !== 0) erreur(ou + ' : le code « ' + c + ' » doit commencer par « ' + cle + '- »');
+        if (codesFetes[c]) erreur(ou + ' : code « ' + c + ' » déjà donné le ' + codesFetes[c]);
+        codesFetes[c] = cle;
+      });
       if ([1, 2, 3].indexOf(f.classe) === -1) erreur(ou + ' : classe invalide');
       if (COULEURS.indexOf(f.couleur) === -1) erreur(ou + ' : couleur invalide');
       if (GENRES.indexOf(f.genre) === -1) erreur(ou + ' : genre invalide');
@@ -46,8 +62,9 @@ module.exports = function (erreur) {
   });
 
   /* ---- 2. Tous les jours de 1990 à 2100 ---- */
-  var nbJours = 0;
+  var nbJours = 0, codes = {};
   for (var a = 1990; a <= 2100; a++) {
+    var pa = Ordo.paques(a), paques = Date.UTC(a, pa.m - 1, pa.j);
     for (var mo = 1; mo <= 12; mo++) {
       var dernier = new Date(Date.UTC(a, mo, 0)).getUTCDate();
       for (var j = 1; j <= dernier; j++) {
@@ -62,6 +79,17 @@ module.exports = function (erreur) {
           if (aVerifier.indexOf('| ' + v + ' |') === -1) erreur(ou + ' : point ' + v + ' absent de A_VERIFIER.md');
         });
         if (r.messe && !r.communicantesNom) erreur(ou + ' : Communicantes manquant');
+        /* Codes de messe : aucun les Vendredi et Samedi saints, au moins un les autres jours */
+        var avantPaques = (paques - Date.UTC(a, mo - 1, j)) / 86400000;
+        var sansMesse = avantPaques === 2 || avantPaques === 1;
+        if (!Array.isArray(r.messes)) erreur(ou + ' : liste « messes » manquante');
+        else {
+          if (sansMesse !== (r.messes.length === 0)) erreur(ou + ' (' + r.nom + ') : ' + r.messes.length + ' code(s) de messe');
+          r.messes.forEach(function (c) {
+            if (!FORME_CODE.test(c || '') || /undefined|null/.test(c)) erreur(ou + ' (' + r.nom + ') : code mal formé « ' + c + ' »');
+            codes[c] = true;
+          });
+        }
       }
     }
   }
@@ -82,7 +110,20 @@ module.exports = function (erreur) {
     ['2026-12-03', 'Saint François Xavier', 'blanc', true, false, 'saints'],
     ['2026-12-21', 'Saint Thomas', 'rouge', true, true, 'apotres'],
     ['2026-12-28', 'Les saints Innocents', 'rouge', true, true, 'nativite'],
-    ['2026-12-30', 'Dimanche dans l’octave', 'blanc', true, true, 'nativite'],
+    ['2026-12-27', 'Dimanche dans l’octave', 'blanc', true, true, 'nativite'],             // V133
+    ['2026-12-30', 'VIe jour dans l’octave', 'blanc', true, true, 'nativite'],             // V133
+    ['2021-12-26', 'Dimanche dans l’octave', 'blanc', true, true, 'nativite'],             // V133
+    ['2022-12-30', 'VIe jour dans l’octave', 'blanc', true, true, 'nativite'],             // V133 : Noël un dimanche
+    ['2027-01-02', 'Sainte Marie au samedi', 'blanc', true, false, 'vierge'],              // V134
+    ['2027-04-10', 'Sainte Marie au samedi', 'blanc', true, false, 'vierge'],              // V134
+    ['2026-11-08', '24e dimanche après la Pentecôte', 'vert', true, true, 'trinite'],      // V135
+    ['2027-04-23', 'Vendredi de la 3e semaine après Pâques', 'blanc', true, false, 'paques'], // V136
+    ['2027-06-23', 'Vigile de saint Jean-Baptiste', 'violet', false, false, 'commune'],    // V137
+    ['2027-06-25', 'Saint Guillaume', 'blanc', true, false, 'saints'],                     // V138
+    ['2027-07-16', 'Vendredi de la 8e semaine après la Pentecôte', 'vert', false, false, 'commune'], // V139
+    ['2027-07-28', 'Saints Nazaire et Celse', 'rouge', true, false, 'saints'],             // V140
+    ['2028-08-08', 'Saint Jean-Marie Vianney', 'blanc', true, false, 'saints'],            // V141
+    ['2028-10-23', 'Saint Antoine-Marie Claret', 'blanc', true, false, 'saints'],          // V142
     ['2027-01-03', 'Très Saint Nom de Jésus', 'blanc', true, true, 'nativite'],
     ['2027-01-10', 'La Sainte Famille', 'blanc', true, true, 'epiphanie'],
     ['2027-01-13', 'Commémoraison du Baptême', 'blanc', true, true, 'epiphanie'],
@@ -96,7 +137,16 @@ module.exports = function (erreur) {
     ['2022-06-25', 'Nativité de saint Jean-Baptiste', 'blanc', true, true, 'saints', '24 juin'],
     ['2022-06-24', 'Sacré-Cœur', 'blanc', true, true, 'sacre-coeur'],
     ['2025-11-03', 'Commémoraison de tous les fidèles défunts', 'noir', false, false, 'defunts'],
-    ['2025-11-09', 'Dédicace de l’archibasilique', 'blanc', true, true, 'commune'],
+    ['2025-11-09', 'Dédicace de l’archibasilique', 'blanc', true, true, 'trinite'],           // V145 : un dimanche
+    ['2026-11-09', 'Dédicace de l’archibasilique', 'blanc', true, true, 'commune'],
+    ['2028-08-06', 'Transfiguration', 'blanc', true, true, 'trinite'],                       // V145
+    ['2030-09-29', 'Dédicace de saint Michel', 'blanc', true, true, 'trinite'],              // V145
+    ['2028-04-25', 'Saint Marc', 'rouge', true, true, 'apotres'],                            // V144
+    ['2027-10-18', 'Saint Luc', 'rouge', true, true, 'apotres'],                             // V144
+    ['2031-08-09', 'Sainte Marie au samedi', 'blanc', true, false, 'vierge'],                // V146 : saint Laurent un dimanche
+    ['2022-06-23', 'Jeudi de la 2e semaine après la Pentecôte', 'vert', false, false, 'commune'], // V146 : saint Jean transféré
+    ['2011-07-01', 'Sacré-Cœur', 'blanc', true, true, 'sacre-coeur'],                        // V147
+    ['2011-07-04', 'Lundi de la 3e semaine après la Pentecôte', 'vert', false, false, 'commune'], // V147 : Précieux Sang omis
     ['2025-08-10', '9e dimanche après la Pentecôte', 'vert', true, true, 'trinite'],
     ['2028-02-25', 'Saint Matthias', 'rouge', true, true, 'apotres'],
     ['2028-02-28', 'Saint Gabriel', 'blanc', true, false, 'saints'],
@@ -105,11 +155,11 @@ module.exports = function (erreur) {
     ['2026-11-22', 'Dernier dimanche après la Pentecôte', 'vert', true, true, 'trinite'],
     ['2026-07-11', 'Sainte Marie au samedi', 'blanc', true, false, 'vierge'],
     ['2026-08-09', '11e dimanche après la Pentecôte', 'vert', true, true, 'trinite'],
-    ['2027-08-09', 'Saint Jean-Marie Vianney', 'blanc', true, false, 'saints'],    // et non la vigile
+    ['2027-08-09', 'Vigile de saint Laurent', 'violet', false, false, 'commune'],          // V141
     ['2027-05-15', 'Vigile de la Pentecôte', 'rouge', true, false, 'pentecote'],
     ['2027-05-19', 'Mercredi des Quatre-Temps de la Pentecôte', 'rouge', true, true, 'pentecote'],
     /* Réponses V120–V132 (sources/reponses-V120-V132.md) */
-    ['2027-05-27', 'Fête du Très Saint Sacrement', 'blanc', true, true, 'commune'],          // V120
+    ['2027-05-27', 'Fête du Très Saint Sacrement', 'blanc', true, true, 'saint-sacrement'],  // V143 (remplace V120)
     ['2026-08-06', 'Transfiguration', 'blanc', true, true, 'commune'],                       // V120
     ['2027-02-22', 'Chaire de saint Pierre', 'blanc', true, true, 'apotres'],                // V121
     ['2027-06-11', 'Saint Barnabé', 'rouge', true, true, 'apotres'],                         // V122
@@ -135,6 +185,48 @@ module.exports = function (erreur) {
     else if (attendu !== obtenu) erreur('ordo ' + x[0] + ' (' + r.nom + ') : ' + obtenu + ' au lieu de ' + attendu);
   });
 
+  /* Classe, quand elle ne se déduit pas des champs ci-dessus */
+  [['2027-06-23', 2], ['2027-06-28', 2], ['2027-08-09', 3]].forEach(function (x) {
+    var p = x[0].split('-').map(Number), r = Ordo.jour(p[0], p[1], p[2]);
+    if (r.classe !== x[1]) erreur('ordo ' + x[0] + ' (' + r.nom + ') : classe ' + r.classe + ' au lieu de ' + x[1]);
+  });
+
+  /* Codes de messe : date, codes attendus dans l'ordre */
+  var MESSES = [
+    ['2025-11-03', ['11-02-defunts-1', '11-02-defunts-2', '11-02-defunts-3']],
+    ['2026-11-08', ['dimanche-5-epiphanie-reporte']],
+    ['2026-11-15', ['dimanche-6-epiphanie-reporte']],
+    ['2026-11-22', ['dimanche-dernier-pentecote']],
+    ['2026-12-19', ['quatre-temps-avent-samedi']],
+    ['2026-12-22', ['dimanche-4-avent']],
+    ['2026-12-25', ['noel-nuit', 'noel-aurore', 'noel-jour']],
+    ['2026-12-27', ['dimanche-octave-noel']],
+    ['2026-12-30', ['jours-octave-noel']],
+    ['2027-01-02', ['sainte-marie-samedi-noel']],
+    ['2027-01-04', ['octave-noel']],
+    ['2027-01-08', ['epiphanie']],
+    ['2027-01-12', ['dimanche-1-epiphanie']],
+    ['2027-02-03', ['sexagesime']],
+    ['2027-03-26', []],
+    ['2027-03-27', []],
+    ['2027-04-05', ['03-25-annonciation']],
+    ['2027-04-10', ['sainte-marie-samedi-pascal']],
+    ['2031-05-23', ['ascension']],
+    ['2027-05-14', ['dimanche-ascension']],
+    ['2027-05-24', ['dimanche-1-pentecote']],
+    ['2027-05-27', ['fete-dieu']],
+    ['2027-06-25', ['06-25-saint-guillaume']],
+    ['2027-08-09', ['08-09-vigile-saint-laurent']],
+    ['2027-11-03', ['dimanche-4-epiphanie-reporte']],
+    ['2026-10-26', ['dimanche-22-pentecote']],          // lendemain du Christ-Roi : dimanche empêché
+    ['2028-02-25', ['02-24-saint-matthias']],           // année bissextile
+    ['2038-11-21', ['dimanche-dernier-pentecote']]      // 23 dimanches seulement : le 23e est omis
+  ];
+  MESSES.forEach(function (x) {
+    var p = x[0].split('-').map(Number), r = Ordo.jour(p[0], p[1], p[2]);
+    if (r.messes.join(', ') !== x[1].join(', ')) erreur('ordo ' + x[0] + ' (' + r.nom + ') : messes « ' + r.messes.join(', ') + ' » au lieu de « ' + x[1].join(', ') + ' »');
+  });
+
   /* Communicantes propres : date, code attendu ('' = commun), Hanc igitur propre */
   var COMMUNICANTES = [
     ['2026-12-24', '', false], ['2026-12-25', 'nativite', false], ['2026-12-26', 'nativite', false],
@@ -158,5 +250,5 @@ module.exports = function (erreur) {
   var vs = Ordo.jour(2027, 3, 26);
   if (vs.messe !== false || vs.couleur !== 'noir') erreur('ordo 2027-03-26 : le Vendredi saint doit être sans messe, en noir');
 
-  return { jours: nbJours, references: REFERENCES.length + COMMUNICANTES.length };
+  return { jours: nbJours, references: REFERENCES.length + MESSES.length + COMMUNICANTES.length, codes: Object.keys(codes) };
 };

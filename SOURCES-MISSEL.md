@@ -44,7 +44,7 @@ Emplacements du propre : introït, collecte, épître, graduel, alléluia, trait
 | 126, 181 | Gloria et Credo en un seul bloc | découpés en versets, texte inchangé |
 | 181, 183 | « (Ici on fléchit le genou) », « (Hic genuflectitur) » | deviennent une rubrique |
 | 185, 195 | « Offertoire » écrit deux fois comme titre | une partie pour l'antienne, une pour chaque prière |
-| 292, 330, 353 | mots absents du Canon : *sancta*, *item*, *tui* | non corrigés, points M01 à M03 |
+| 292, 330, 353 | mots absents du Canon : *sancta*, *item*, *tui* | ajoutés d’après le Missel de 1962, points M01 à M03 |
 | 308 | français : « Barthélémy » | « Barthélemy » |
 | 369 | français : « Ànous aussi » | « À nous aussi » |
 | 486-494 | « POSTCOMMUNION » écrit deux fois | le second titre est le renvoi |
@@ -52,10 +52,10 @@ Emplacements du propre : introït, collecte, épître, graduel, alléluia, trait
 
 ## 3. Conventions de transcription
 
-- Latin selon la source, avec quatre corrections permises : accent tonique manquant, graphie en i, *æ* au lieu de *oe*, coquille évidente (dont l'espace devant une virgule).
+- Latin selon la source, avec quatre corrections permises : accent tonique manquant, graphie en i, *æ* au lieu de *oe*, coquille évidente (dont l'espace devant une virgule). Les mots, la ponctuation et les majuscules suivent le Missel de 1962 numérisé (partie 5).
 - Accents toniques : tout mot de trois syllabes ou plus porte le sien, **même sur une capitale initiale** (*Ómnia*, *Ángeli*, *Ídeo*), que les missels imprimés laissent souvent sans accent. *Æ* et *æ* accentués s'écrivent *Ǽ* et *ǽ*.
 - Les accents que la source met sur des mots de deux syllabes (*Páuli*, *Páulo*, *Thómæ*, *láudem*, *Láudans*, *póstquam*, *crédunt*) sont justes mais superflus : ils sont gardés.
-- Graphie en i partout : *Iesu*, *huius*, *eius*, *maiestátis*. Les majuscules et la ponctuation de la source sont gardées (M07).
+- Graphie en i partout : *Iesu*, *huius*, *eius*, *maiestátis*.
 - Signe de croix : `+` dans les données, comme dans la source ; la page l'affiche avec `.signe-croix`. La police du site n'a ni ✠ ni ✛.
 - Croix à l'intérieur d'un mot : `bene+díctam`, `vobís+cum`, sans espace.
 - Espaces ordinaires dans les données devant `; : ! ?` ; la page affiche des espaces fines insécables.
@@ -63,7 +63,7 @@ Emplacements du propre : introït, collecte, épître, graduel, alléluia, trait
 
 ## 4. Corrections typographiques du latin
 
-Contrôlées une à une : chaque forme de la colonne « Source » se trouve bien à la ligne indiquée. Au total : 39 corrections, 44 occurrences.
+Contrôlées une à une : chaque forme de la colonne « Source » se trouve bien à la ligne indiquée. Au total : 39 corrections, 44 occurrences, puis celles du Missel de 1962 (second tableau).
 
 | N° | Ligne | Source | Correction | Raison |
 |---|---|---|---|---|
@@ -107,25 +107,147 @@ Contrôlées une à une : chaque forme de la colonne « Source » se trouve bien
 | L38 | 528 | Omnia | Ómnia | accent manquant (capitale) |
 | L39 | 530 | propria | própria | accent manquant |
 
-## 5. Écarts de fond avec le Missel de 1962
+### Corrections d'après le Missel de 1962 (20 décembre 2026)
 
-Non corrigés dans le texte ; chacun a son entrée dans `A_VERIFIER.md`.
+Accord de l'utilisateur du 20/12/2026 (points M01 à M05 et M07). Chaque passage a été lu sur l'image du Missel numérisé (`sources/missel-1962.pdf`). La colonne « Raison » donne le point d'`A_VERIFIER.md`. Au total : 109 corrections.
 
-| Point | Ligne | Source | Texte connu de 1962 |
-|---|---|---|---|
-| M01 | 292 | *hæc + sacrifícia illibáta* | *hæc + sancta sacrifícia illibáta* |
-| M02 | 330 | *manus suas : tibi grátias agens* | *manus suas : item tibi grátias agens* |
-| M03 | 353 | *sacrosánctum Fílii Cor+pus* | *sacrosánctum Fílii tui Cor+pus* |
-| M04 | 306, 398 | *Genitrícis*, *Genitríce* | *Genetrícis*, *Genetríce* |
-| M05 | 197 | *negligéntiis* | *neglegéntiis* |
-| M06 | 3, 35, 181 | croix avant *et Spíritus Sancti* (signe de croix initial), avant *nostrum*, avant *Et vitam* | place de ces croix à contrôler ; à la fin du Credo, on attend *Et vitam + ventúri sǽculi* |
-| M07 | 41, 197, 207, 217, 251, 279, 398, 497 | ponctuation et majuscules (*et vobis fratres*, *Veni sanctificátor*, *Oráte fratres*, *Dómine, sancte Pater, omnípotens ætérne Deus*, *Ite, Missa est*) | virgules, coupe du début des préfaces et majuscules à contrôler |
-| M08 | 393 | pas d'*Amen* après *Sed líbera nos a malo* | *Amen* dit en secret par le prêtre |
-| M09 | 489 | pas d'*Orémus* avant la postcommunion | *Orémus* |
+| N° | Ligne | Source | Correction | Raison |
+|---|---|---|---|---|
+| L40 | 12 | hómine iníquo et | hómine iníquo, et | M07 |
+| L41 | 41 | et vobis fratres | et vobis, fratres | M07 |
+| L42 | 42, 56 | Mea culpa, | mea culpa, | M07 |
+| L43 | 63 | Deus, et dimíssis | Deus, et, dimíssis | M07 |
+| L44 | 65 | absolutiónem et | absolutiónem, et | M07 |
+| L45 | 153 | cor meum ac | cor meum, ac | M07 |
+| L46 | 157 | corde meo et | corde meo, et | M07 |
+| L47 | 175 | evangélica dicta, deleántur | evangélica dicta deleántur | M07 |
+| L48 | 181 | visibílium ómnium et | visibílium ómnium, et | M07 |
+| L49 | 181 | nos hómines et | nos hómines, et | M07 |
+| L50 | 181 | et homo | Et homo | M07 |
+| L51 | 181 | nobis ; sub | nobis : sub | M07 |
+| L52 | 181 | iudicáre vivos et | iudicáre vivos, et | M07 |
+| L53 | 181 | Sanctum, Dóminum et | Sanctum, Dóminum, et | M07 |
+| L54 | 181 | ex Patre Filióque | ex Patre, Filióque | M07 |
+| L55 | 181 | simul adorátur et | simul adorátur, et | M07 |
+| L56 | 181 | Et unam, sanctam, cathólicam | Et unam sanctam cathólicam | M07 |
+| L57 | 181 | et Apostólicam Ecclésiam. | et apostólicam Ecclésiam. | M07 |
+| L58 | 292, 402 | Iesum Christum, Fílium | Iesum Christum Fílium | M07 |
+| L59 | 197 | sancte Pater omnípotens | sancte Pater, omnípotens | M07 |
+| L60 | 197 | meo vivo et | meo vivo, et | M07 |
+| L61 | 197 | innumerabílibus peccátis et | innumerabílibus peccátis, et | M07 |
+| L62 | 197 | et offensiónibus et | et offensiónibus, et | M07 |
+| L63 | 197 | et negligéntiis meis, | et neglegéntiis meis, | M05, M07 |
+| L64 | 197 | ut mihi et | ut mihi, et | M07 |
+| L65 | 202 | Iesus Christus, Fílius | Iesus Christus Fílius | M07 |
+| L66 | 202 | Fílius tuus, Dóminus | Fílius tuus Dóminus | M07 |
+| L67 | 202 | Dóminus noster, qui tecum | Dóminus noster : Qui tecum | M07 |
+| L68 | 207 | Offérimus tibi Dómine, | Offérimus tibi, Dómine, | M07 |
+| L69 | 207 | pro nostra et | pro nostra, et | M07 |
+| L70 | 217 | Veni sanctificátor | Veni, sanctificátor | M07 |
+| L71 | 217 | hoc sacrifícium tuo | hoc sacrifícium, tuo | M07 |
+| L72 | 226 | Incénsum istud, a | Incénsum istud a | M07 |
+| L73 | 226 | te, Dómine, et | te, Dómine : et | M07 |
+| L74 | 230 | sicut incénsum in | sicut incénsum, in | M07 |
+| L75 | 239 | tuum, Dómine. Ut | tuum, Dómine : Ut | M07 |
+| L76 | 239 | vocem laudis : et | vocem laudis, et | M07 |
+| L77 | 239 | domus tuæ : et | domus tuæ, et | M07 |
+| L78 | 239 | ánimam meam : et | ánimam meam, et | M07 |
+| L79 | 239 | vitam meam. In | vitam meam : In | M07 |
+| L80 | 246 | Iesu Christi, Dómini | Iesu Christi Dómini | M07 |
+| L81 | 246 | Dómini nostri, et | Dómini nostri : et | M07 |
+| L82 | 246 | ómnium sanctórum : | ómnium Sanctórum : | M07 |
+| L83 | 251 | Oráte fratres, ut | Oráte, fratres : ut | M07 |
+| L84 | 252 | ad láudem et | ad láudem, et | M07 |
+| L85 | 279 | tibi semper et | tibi semper, et | M07 |
+| L86 | 280 | Potestátes. Cæli cælorúmque | Potestátes. Cæli, cælorúmque | M07 |
+| L87 | 280 | cælorúmque Virtútes ac | cælorúmque Virtútes, ac | M07 |
+| L88 | 280 | beáta Séraphim sócia | beáta Séraphim, sócia | M07 |
+| L89 | 280 | nostras voces ut | nostras voces, ut | M07 |
+| L90 | 286 | Sanctus, Sanctus, Dóminus | Sanctus, Sanctus Dóminus | M07 |
+| L91 | 292 | Fílium tuum, Dóminum | Fílium tuum Dóminum | M07 |
+| L92 | 292 | súpplices rogámus ac | súpplices rogámus, ac | M07 |
+| L93 | 292 | sacrifícia | sancta sacrifícia | M01 |
+| L94 | 292 | sacrifícia illibáta. | sacrifícia illibáta, | M07 |
+| L95 | 296 | In primis quæ | in primis, quæ | M07 |
+| L96 | 296 | cathólica ; quam | cathólica : quam | M07 |
+| L97 | 296 | nostro N., et | nostro N. et | M07 |
+| L98 | 296 | atque cathólicæ et | atque cathólicæ, et | M07 |
+| L99 | 301 | Dómine, famulórum famularúmque | Dómine, famulórum, famularúmque | M07 |
+| L100 | 301 | cógnita est et | cógnita est, et | M07 |
+| L101 | 301 | pro se suísque | pro se, suísque | M07 |
+| L102 | 301 | spe salútis et | spe salútis, et | M07 |
+| L103 | 306 | Maríæ, Genitrícis Dei | Maríæ, Genetrícis Dei | M04 |
+| L104 | 306 | Sed et | sed et | M07 |
+| L105 | 306 | beáti Ioseph, eiúsdem | beáti Ioseph eiúsdem | M07 |
+| L106 | 306 | Matthǽi, Simónis, et | Matthǽi, Simónis et | M07 |
+| L107 | 306 | quorum méritis precibúsque | quorum méritis, precibúsque | M07 |
+| L108 | 311, 367 | Per Christum, Dóminum | Per Christum Dóminum | M07 |
+| L109 | 321 | Qui prídie quam | Qui prídie, quam | M07 |
+| L110 | 321 | in sanctas ac | in sanctas, ac | M07 |
+| L111 | 325 | CORPUS MEUM | CORPUS MEUM. | M07 |
+| L112 | 330 | præclárum cálicem in | præclárum Cálicem in | M07 |
+| L113 | 330 | tibi | item tibi | M02 |
+| L114 | 343 | Fílii tui, Dómini | Fílii tui Dómini | M07 |
+| L115 | 343 | Dómini nostri, tam | Dómini nostri tam | M07 |
+| L116 | 343 | tuis donis ac | tuis donis, ac | M07 |
+| L117 | 343 | ac datis hóstiam | ac datis, hóstiam | M07 |
+| L118 | 353 | omnípotens Deus, iube | omnípotens Deus : iube | M07 |
+| L119 | 353 | Fílii Cor+pus, | Fílii tui Cor+pus, | M03 |
+| L120 | 362 | ut indúlgeas, deprecámur. | ut indúlgeas deprecámur. | M07 |
+| L121 | 367 | partem áliquam et | partem áliquam, et | M07 |
+| L122 | 367 | Cæcília, Anastásia, et | Cæcília, Anastásia et | M07 |
+| L123 | 372 | viví+ficas, bene+dícis et | viví+ficas, bene+dícis, et | M07 |
+| L124 | 376 | omnipoténti in | omnipoténti, in | M07 |
+| L125 | 376 | Sancti omnis | Sancti, omnis | M07 |
+| L126 | 388 | Orémus. Præcéptis | Orémus : Præcéptis | M07 |
+| L127 | 388 | audémus dícere. | audémus dícere : | M07 |
+| L128 | 392 | sanctificétur nomen | Sanctificétur nomen | M07 |
+| L129 | 392 | tuum ; advéniat regnum | tuum : Advéniat regnum | M07 |
+| L130 | 392 | tuum ; fiat volúntas | tuum : Fiat volúntas | M07 |
+| L131 | 392 | hódie ; et dimítte | hódie : Et dimítte | M07 |
+| L132 | 392 | debitóribus nostris ; et ne | debitóribus nostris. Et ne | M07 |
+| L133 | 398 | nos, quǽsumus Dómine, | nos, quǽsumus, Dómine, | M07 |
+| L134 | 398 | prætéritis, præséntibus et | prætéritis, præséntibus, et | M07 |
+| L135 | 398 | futúris : et | futúris ; et | M07 |
+| L136 | 398 | intercedénte beáta et | intercedénte beáta, et | M07 |
+| L137 | 398 | Dei Genitríce María, | Dei Genetríce María, | M04 |
+| L138 | 398 | atque Andréa, et | atque Andréa et | M07 |
+| L139 | 398 | ut, ope | ut ope | M07 |
+| L140 | 398 | semper líberi et | semper líberi, et | M07 |
+| L141 | 402 | Fílium tuum, qui tecum | Fílium tuum. Qui tecum | M07 |
+| L142 | 416 | Hæc commíxtio et | Hæc commíxtio, et | M07 |
+| L143 | 430 | tuæ ; eámque | tuæ : eámque | M07 |
+| L144 | 435 | iniquitátibus meis et | iniquitátibus meis, et | M07 |
+| L145 | 506 | et præsta ; ut | et præsta, ut | M07 |
+| L146 | 506 | ut sacrifícium, quod | ut sacrifícium quod | M07 |
+| L147 | 506 | sit acceptábile, mihíque | sit acceptábile ; mihíque | M07 |
+| L148 | 506 | et ómnibus, pro | et ómnibus pro | M07 |
 
-M01 à M03 : d'autres éditions en ligne du Canon portent bien ces trois mots, et la traduction de la source les traduit aussi (« saintes », « encore », « votre Fils »). Ce sont très probablement des oublis de copie. Elles ont été consultées le 17/12/2026 : Wikipédia en anglais, *Text and rubrics of the Roman Canon* (*sancta*), et Fordham University, *Tridentine Mass* (les trois mots).
+## 5. Accord avec le Missel de 1962
 
-Saint Joseph au Canon (ligne 306) n'est pas une erreur : son nom a été ajouté par décret le 13 novembre 1962. Il manque dans les exemplaires imprimés avant cette date.
+Le latin de l'Ordinaire et des préfaces a été relu le 20/12/2026 sur le Missel de 1962 numérisé : mots, ponctuation et majuscules suivent désormais ce Missel. Corrections de la source : partie 4. Les textes rédigés pour le site ont été corrigés de la même façon :
+
+| Élément | Correction |
+|---|---|
+| `exaudi-nos` et début commun des préfaces | *Dómine, sancte Pater, omnípotens ætérne Deus* ; en français, « Seigneur, Père saint, Dieu tout-puissant et éternel » |
+| `ite-missa-est-pascal` | *Ite, Missa est* |
+| début et fins communes des préfaces | *semper, et ubíque* ; *Cæli, cælorúmque Virtútes, ac beáta Séraphim, sócia* ; *nostras voces, ut admítti* |
+| `preface-nativite` | *Quia, per incarnáti Verbi mystérium, nova… ut dum visibíliter* |
+| `preface-careme` | *largíris, et prǽmia* |
+| `preface-sacre-coeur` | *in cruce* ; *voluísti, ut* ; *grátiæ, et quod* ; *réquies et* |
+| `preface-christ-roi` | *Fílium tuum Dóminum* ; *ut, seípsum in ara crucis, hóstiam* ; *Maiestáti : regnum* |
+| `preface-pentecote` | *profúsis gáudiis, totus* |
+| `preface-trinite` | *Fílio tuo, et Spíritu Sancto, unus* |
+| `preface-apotres` | *pastor ætérne* ; *Apóstolos tuos, contínua protectióne custódias : Ut* |
+| `preface-defunts` | *condítio* (M15) ; *tóllitur, et dissolúta* |
+
+Ce qui diffère encore du Missel, par choix :
+- les accents : le site accentue les capitales (*Ángeli*) et garde ceux de la source sur quelques mots de deux syllabes (*Páulo*, *láudem*), que le Missel n'imprime pas (partie 3) ;
+- les signes de croix : le Missel n'en imprime pas là où une rubrique dit seulement de se signer ; le site garde la place de la source (M06). Trois croix imprimées ailleurs dans le Missel restent à décider (M16) ;
+- trois signes tenus pour des coquilles du Missel, non reproduites : pas de virgule après *resurrectiónis* (*Unde et mémores*) ni après *In mundo erat* (dernier évangile ; le même évangile l'a à la messe du jour de Noël), et deux-points après *Dominatiónibus* dans la seule préface de la Nativité ;
+- la mise en paragraphes et les textes absents du Missel : préfaces propres à la France, prières léonines, communion des fidèles. Le début commun de la préface de l'Avent suit celui des autres préfaces ; celle du Saint-Sacrement garde le texte retenu par l'utilisateur.
+
+Saint Joseph au Canon (ligne 306) : son nom a été ajouté par décret le 13 novembre 1962. Il figure dans le Missel numérisé.
 
 ## 6. Plan de l'Ordinaire
 
@@ -315,9 +437,9 @@ Passages gardés (déjà conformes) : la plupart des versets du psaume 42 et des
 
 ## 10. Textes rédigés pour le site (`origine_texte : claude`)
 
-Absents de la source. Latin selon l'édition typique de 1962, traduction du site. **À relire contre un missel imprimé de 1962.**
+Absents de la source. Latin selon l'édition typique de 1962, traduction du site. Relu le 20/12/2026 sur le Missel numérisé, sauf les textes qu'il ne contient pas (partie 5).
 
-Les préfaces rédigées suivent la coupe de l'édition typique (*Dómine sancte, Pater omnípotens, ætérne Deus*), qui diffère de celle de la préface commune de la source (M07). Traductions du site, sans reprise d'un missel des fidèles.
+Les préfaces rédigées ont été relues le 20/12/2026 sur le Missel de 1962 numérisé (partie 5). Traductions du site, sans reprise d'un missel des fidèles.
 
 | Élément | Passage | Point M |
 |---|---|---|
@@ -378,3 +500,15 @@ Les préfaces rédigées suivent la coupe de l'édition typique (*Dómine sancte
 | `preface-defunts` | préface des Défunts | — |
 | `preface-avent` | préface de l'Avent, propre à la France | M10 résolu |
 | `preface-saint-sacrement` | préface du Très Saint Sacrement, propre à la France (latin retenu par l'utilisateur, traduction du site) | M11 résolu |
+
+## 11. Sources du propre
+
+Relevées et contrôlées le 20/12/2026. Tous ces fichiers restent dans `sources/`, hors de git : ni le Missel numérisé, ni une image de ses pages ne sont publiés.
+
+- **Latin, autorité** : Missel romain de 1962 numérisé (`sources/missel-1962.pdf`), contrôlé comme édition typique de 1962 (décret du 26 juillet 1960, quatre classes, calendrier). Sans supplément pour la France. Sa couche de texte sert à comparer les mots par script ; les accents et la ponctuation se lisent sur l'image. Repérage et méthode : `sources/pages-missel-1962.md`.
+- **Latin, base d'import** : fichiers latins de Divinum Officium (licence MIT), état du 20/12/2026 (`95f2f8a`), dans `sources/divinum-officium/depot/`.
+- **Lectures en français** : *La Sainte Bible* de L.-Cl. Fillion (Letouzey et Ané, sixième édition, 1922-1925), domaine public.
+  - Traducteur : sa préface dit que le français est « la traduction de Sacy, souvent retouchée et rendue plus conforme au texte ». C'est donc Sacy revu par Fillion, et non une traduction entièrement neuve.
+  - Texte numérique : version de magnificat.ca, réunie dans `sources/fillion/fillion.json` par `sources/fillion/extraire.js`. Texte océrisé de l'imprimé : `sources/fillion/numerisation/`.
+  - Dix passages comparés à l'imprimé (1 Corinthiens 4, 1-5 ; Galates 4, 1-7 ; Tite 2, 11-15 ; Hébreux 1, 1-12 ; Isaïe 40, 9-11 ; Ézéchiel 34, 11-16 ; Matthieu 25, 31-46 ; Luc 2, 1-14 ; Luc 3, 1-6 ; Jean 1, 1-14) : une seule différence de mot sûre, Matthieu 25, 34 (« ceux qui seront à sa droite » dans l'imprimé, « sont » dans la version numérique).
+  - Défauts de la version numérique, à corriger d'après l'imprimé : majuscules de révérence ajoutées (« Il », « Son », « Mon »), absentes de l'imprimé ; quelques coquilles ; une trentaine de versets manquants ou mal numérotés (par exemple Romains 5, 5). Chaque lecture est donc comparée à l'imprimé avant publication (`sources/fillion/comparer.js`).

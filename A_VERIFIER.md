@@ -6,26 +6,22 @@ Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel ; P : appli
 
 Cérémonial : aucun point ouvert après les réponses V118 et V119 (13/12).
 
-Ordo : aucun point ouvert après les réponses V120 à V132 (14/12).
+### Ordo (V…)
+
+Aucun point ouvert après les réponses V144 à V147 (20/12).
 
 ### Missel : textes de l'Ordinaire (M…)
+
+M01–M09 et M15 ont été résolus d’après le Missel de 1962 numérisé (voir plus bas).
 
 À contrôler dans un Missel d'autel de 1962. Lignes : fichier source de l'Ordinaire. Détail : `SOURCES-MISSEL.md`.
 
 | N° | Fichier | Question précise | Retenu en attendant |
 |---|---|---|---|
-| M01 | `ordinaire.js`, *Te ígitur* (l. 292) | Lit-on *hæc + sancta sacrifícia illibáta* ? La source omet *sancta*. | texte de la source, marqué ‡ |
-| M02 | `ordinaire.js`, *Símili modo* (l. 330) | Lit-on *manus suas : item tibi grátias agens* ? La source omet *item*. | texte de la source, marqué ‡ |
-| M03 | `ordinaire.js`, *Súpplices* (l. 353) | Lit-on *sacrosánctum Fílii tui Corpus* ? La source omet *tui*. | texte de la source, marqué ‡ |
-| M04 | `ordinaire.js`, *Communicántes* et *Líbera nos* (l. 306, 398) | Le Missel de 1962 imprime-t-il *Genetrícis*, *Genetríce*, ou *Genitrícis*, *Genitríce* ? | graphie de la source (*Geni-*) |
-| M05 | `ordinaire.js`, *Súscipe, sancte Pater* (l. 197) | Le Missel de 1962 imprime-t-il *neglegéntiis* ou *negligéntiis* ? | graphie de la source (*negligéntiis*) |
-| M06 | `ordinaire.js` (l. 3, 35, 181) | Où le Missel de 1962 place-t-il la croix dans *In nómine Patris* (au début des prières), *Adiutórium nostrum* et *Et vitam ventúri sǽculi* ? | place de la source |
-| M07 | `ordinaire.js`, `prefaces.js` (l. 41, 197, 207, 217, 251, 279, 398, 482, 497, 506) | Ponctuation et majuscules : virgules devant les vocatifs (*et vobis, fratres*), *Dómine, sancte Pater, omnípotens ætérne Deus* ou *Dómine sancte, Pater omnípotens, ætérne Deus* dans les préfaces, *Ite, missa est* ou *Missa* ; point-virgule de *et præsta ; ut* (*Corpus tuum*, *Pláceat*) ? | ponctuation de la source |
-| M08 | `ordinaire.js`, Pater (l. 393) | Le prêtre répond-il *Amen* en secret après *Sed líbera nos a malo* ? La source l'omet. | *Amen* ajouté, marqué ‡ |
-| M09 | `ordinaire.js`, postcommunion (l. 489) | *Orémus* suit-il bien *Dóminus vobíscum* avant la postcommunion ? La source l'omet. | *Orémus* ajouté, marqué ‡ |
-| M12 | `prefaces.js`, préface de la Dédicace | Choix fait le 20/12 : texte de l'usage de France, continu, *Hæc est arca…* et *Hæc fidelíter in terris…* sans parenthèses. Reste à transmettre : le texte complet, latin et français. | non rédigée : la réponse du 20/12 ne contient pas le texte |
-| M13 | `prefaces.js`, préface de tous les Saints et des saints Patrons | Texte latin exact et titre, d'après un missel français de 1962 ? La version de *Quo magis* (2020) est écartée. | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
-| M14 | `prefaces.js`, préface de la messe chrismale | Texte latin exact de la préface de la messe chrismale du Jeudi saint dans le Missel de 1962 (ordo de la Semaine sainte de 1955) ? | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
+| M12 | `prefaces.js`, préface de la Dédicace | Choix fait le 20/12 : texte de l'usage de France, continu, *Hæc est arca…* et *Hæc fidelíter in terris…* sans parenthèses. Reste à transmettre : le texte complet, latin et français. | non rédigée : la réponse du 20/12 ne contient pas le texte ; **absent du Missel numérisé, qui n’a pas de supplément pour la France** |
+| M13 | `prefaces.js`, préface de tous les Saints et des saints Patrons | Texte latin exact et titre, d'après un missel français de 1962 ? La version de *Quo magis* (2020) est écartée. | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni ; **absent du Missel numérisé, qui n’a pas de supplément pour la France** |
+| M14 | `prefaces.js`, préface de la messe chrismale | Texte latin exact de la préface de la messe chrismale du Jeudi saint dans le Missel de 1962 (ordo de la Semaine sainte de 1955) ? | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni ; **Missel de 1962 : le texte y est, transcrit dans `sources/reponses-M01-M09-M14.md`** |
+| M16 | `ordinaire.js`, `ab-illo-introit`, `ab-illo-evangile`, `initium` | Le Missel imprime la croix au milieu du mot dans *Ab illo bene+dicáris*, et avant *Inítium sancti Evangélii* ; le site la met après *benedicáris* et après *Inítium*. Suivre le Missel ? | place actuelle du site, en attendant l’accord de l’utilisateur |
 
 ### Application : à vérifier sur appareil (P…)
 
@@ -45,6 +41,25 @@ Points de l'application web (`.claude/rules/application.md`), à confirmer sur u
 
 ## Points résolus du Missel (réponses du 20 décembre 2026)
 
+### Relevé dans le Missel de 1962
+
+Corrections appliquées avec l'accord de l'utilisateur. Détail : `sources/reponses-M01-M09-M14.md` et `SOURCES-MISSEL.md` (parties 4 et 5).
+
+| N° | Réponse retenue | Appliqué dans |
+|---|---|---|
+| M01 | *hæc + sancta sacrifícia illibáta* | `ordinaire.js`, `te-igitur` |
+| M02 | *manus suas : item tibi grátias agens* | `ordinaire.js`, `simili-modo` |
+| M03 | *sacrosánctum Fílii tui Corpus* | `ordinaire.js`, `supplices` |
+| M04 | *Genetrícis*, *Genetríce* | `ordinaire.js`, `communicantes`, `libera-nos` |
+| M05 | *neglegéntiis* | `ordinaire.js`, `suscipe-sancte-pater` |
+| M06 | Aucune croix imprimée dans *In nómine Patris*, *Adiutórium nostrum* ni *Et vitam ventúri sǽculi* : une rubrique dit de se signer. Place de la croix gardée. | ‡ retiré, texte inchangé |
+| M07 | Ponctuation et majuscules du Missel dans tout l'Ordinaire et dans les préfaces, dont *Dómine, sancte Pater, omnípotens ætérne Deus* et *Ite, Missa est*. | `ordinaire.js`, `prefaces.js` |
+| M08 | *Amen* dit en secret par le prêtre après *Sed líbera nos a malo*. | ‡ retiré, texte inchangé |
+| M09 | *Orémus* avant la postcommunion, comme à la collecte. | ‡ retiré, texte inchangé |
+| M15 | Préface des défunts : *condítio*. | `prefaces.js`, `defunts` |
+
+### Préfaces propres à la France
+
 Détail et sources : `sources/reponses-M10-M13.md`. Règle : usage de France de 1962 ; les textes du décret *Quo magis* (2020) ne sont pas repris.
 
 | N° | Réponse retenue | Appliqué dans |
@@ -52,13 +67,42 @@ Détail et sources : `sources/reponses-M10-M13.md`. Règle : usage de France de 
 | M10 | Préface de l'Avent : *Quem pérdito hóminum géneri Salvatórem…*, sans changement. Mêmes mots que le Missel de Paris de 1738. | `prefaces.js`, `preface-avent` |
 | M11 | Préface du Très Saint Sacrement : version française (*verum æternúmque Pontíficem…*), *primus óbtulit, et primus dócuit*, sans virgule après *pro nobis*. D'après un missel Mame de 1963, supposé représentatif de l'usage de 1962. Traduction du site. | `prefaces.js`, `preface-saint-sacrement` |
 
+## Points résolus de l'Ordo (calendrier de 1960, 20 décembre 2026)
+
+Écarts corrigés d'après le calendrier général et le Code des rubriques de 1960. Détail et sources : `sources/reponses-V133-V143.md`.
+
+| N° | Réponse retenue | Appliqué dans |
+|---|---|---|
+| V133 | Dimanche dans l'octave de Noël : celui qui tombe du 26 au 31 décembre ; il l'emporte sur saint Étienne, saint Jean et les saints Innocents. Noël un dimanche : il est omis, et le 30 est le VIe jour dans l'octave. | `js/ordo/ordo.js` |
+| V134 | Sainte Marie au samedi : tout samedi dont l'office est d'une férie de IVe classe, en tout temps. | `js/ordo/ordo.js` |
+| V135 | Dimanches après l'Épiphanie reportés après le 23e dimanche après la Pentecôte : signalés par une remarque. | `js/ordo/ordo.js` |
+| V136 | 23 avril, saint Georges : simple commémoraison, retirée. | `js/ordo/sanctoral.js` |
+| V137 | Vigiles de saint Jean-Baptiste (23 juin) et des saints Pierre et Paul (28 juin) : IIe classe. | `js/ordo/sanctoral.js` |
+| V138 | 25 juin : saint Guillaume, abbé, IIIe classe, ajouté. | `js/ordo/sanctoral.js` |
+| V139 | 16 juillet, Notre-Dame du Mont-Carmel : simple commémoraison, retirée. | `js/ordo/sanctoral.js` |
+| V140 | 28 juillet : saints Nazaire et Celse, Victor Ier et Innocent Ier, IIIe classe, ajoutés. | `js/ordo/sanctoral.js` |
+| V141 | 8 août : saint Jean-Marie Vianney, IIIe classe ; 9 août : vigile de saint Laurent, IIIe classe. | `js/ordo/sanctoral.js` |
+| V142 | 23 octobre : saint Antoine-Marie Claret, évêque et confesseur, IIIe classe, ajouté. | `js/ordo/sanctoral.js` |
+| V143 | Fête-Dieu : préface du Saint-Sacrement, propre à la France (décision de l'utilisateur ; remplace V120 pour ce jour). Le Missel de 1962 pour l'Église universelle a la préface commune. | `js/ordo/ordo.js` |
+
+## Points résolus de l'Ordo (suite : accord du 20 décembre 2026)
+
+L'utilisateur a choisi de suivre le Code des rubriques de 1960, relu en latin dans le Missel numérisé. Détail : `sources/reponses-V133-V143.md`.
+
+| N° | Réponse retenue | Appliqué dans |
+|---|---|---|
+| V144 | Saint Marc et saint Luc : préface des Apôtres, qui se dit aux fêtes des Apôtres et des Évangélistes. | `js/ordo/ordo.js` |
+| V145 | Fête sans préface propre tombant un dimanche de IIe classe, hors des temps de Noël et de Pâques : préface de la Trinité. | `js/ordo/ordo.js` |
+| V146 | Vigile de IIe ou de IIIe classe : omise si sa fête est transférée ou réduite à une commémoraison. | `js/ordo/ordo.js` |
+| V147 | Deux fêtes de la même Personne divine le même jour : la plus haute est célébrée, l'autre omise (Précieux Sang en 2011 et 2095). | `js/ordo/ordo.js` |
+
 ## Points résolus de l'Ordo (réponses du 14 décembre 2026)
 
 Détail et sources : `sources/reponses-V120-V132.md`.
 
 | N° | Réponse retenue | Appliqué dans |
 |---|---|---|
-| V120 | Fête-Dieu et Transfiguration : préface commune. | `js/ordo/ordo.js`, `js/ordo/sanctoral.js` |
+| V120 | Transfiguration : préface commune. Fête-Dieu : réponse remplacée par V143. | `js/ordo/sanctoral.js` |
 | V121 | Chaire de saint Pierre (22 février) : Credo dit. | `js/ordo/sanctoral.js` |
 | V122 | Saint Barnabé (11 juin) : Credo dit ; Commémoraison de saint Paul (30 juin) : Credo omis, préface des Apôtres. | `js/ordo/sanctoral.js` |
 | V123 | Saint Léon II retiré du calendrier de 1960 ; saint Irénée, évêque et martyr, IIIe classe, le 3 juillet (le 28 juin reste la vigile des saints Pierre et Paul). | `js/ordo/sanctoral.js` |

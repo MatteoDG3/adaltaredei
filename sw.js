@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '99c7caf3fa25';
+const VERSION = 'ea925bee7f7f';
 const FICHIERS = [
   ['./ceremonial.html', 'b55ed235f174'],
   ['./css/accueil.css', 'ea2e2c6e10df'],
@@ -48,12 +48,12 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', 'e07fede28a37'],
+  ['./index.html', 'f3ecb90fda2f'],
   ['./installer.html', '3ad1a4735bda'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
-  ['./js/donnees-missel/ordinaire.js', '2d3c4fea09e3'],
-  ['./js/donnees-missel/prefaces.js', '3d3e679b160a'],
+  ['./js/donnees-missel/ordinaire.js', '74e1d39dc463'],
+  ['./js/donnees-missel/prefaces.js', 'de5c8d1d5edd'],
   ['./js/donnees/aspersion.js', '21b4f3f48f20'],
   ['./js/donnees/basse.js', 'aa097aa63035'],
   ['./js/donnees/chantee.js', 'b3aab1051ed3'],
@@ -61,8 +61,8 @@ const FICHIERS = [
   ['./js/donnees/pontificale.js', 'f84c77521e3b'],
   ['./js/donnees/solennelle.js', 'd7ab89ed3d33'],
   ['./js/missel.js', 'e576b04b9c63'],
-  ['./js/ordo/ordo.js', 'cbf5d1316a10'],
-  ['./js/ordo/sanctoral.js', '1e6ab7a6623c'],
+  ['./js/ordo/ordo.js', '06c489c50b5d'],
+  ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
