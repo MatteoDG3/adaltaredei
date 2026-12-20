@@ -11,13 +11,13 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
 | Section | Page | État | Règles propres |
 |---|---|---|---|
 | Accueil | `index.html` | terminé | ce fichier |
-| Ordo du jour, sur l'accueil | `index.html` | à venir | `.claude/rules/ordo.md`, à venir |
+| Ordo du jour, sur l'accueil | `index.html` (bloc `#ordo`) | en ligne | `.claude/rules/ordo.md` |
 | Cérémonial (chaque rôle de la messe, geste par geste) | `ceremonial.html` | terminé | `.claude/rules/ceremonial.md` |
-| Missel (textes de la messe, latin et français) | `missel.html` | à venir | `.claude/rules/missel.md`, à venir |
+| Missel (textes de la messe, latin et français) | `missel.html` | Ordinaire et préfaces en ligne ; propre à venir | `.claude/rules/missel.md` |
 
 - Le site est aussi une application web, installable depuis le navigateur et utilisable hors ligne après une première visite (règles : `.claude/rules/application.md`). Il reste entièrement utilisable sans elle, en ligne comme par double-clic.
-- L'Ordo n'a pas de page propre : il s'affiche sur l'accueil. Pour la date du jour, il présente la date, la fête, la couleur liturgique, la présence ou l'absence du *Gloria* et du *Credo*, et la préface.
-- Trois travaux à venir, chacun avec son propre prompt : le design de l'accueil avec l'Ordo, le calcul de l'Ordo, le Missel. Chaque prompt fixe ses sources, ses données et son interface dans le fichier de règles de sa section. N'anticipe pas l'un dans l'autre.
+- L'Ordo n'a pas de page propre : il s'affiche sur l'accueil. Pour le jour choisi (aujourd'hui par défaut), il présente la date, la fête, son rang, la couleur liturgique, la présence ou l'absence du *Gloria* et du *Credo*, la préface et le *Communicantes*.
+- Travail à venir, avec son propre prompt : le propre du Missel (vue « Propre » de `missel.html`, vide pour l'instant) et son lien avec l'Ordo. Un prompt qui touche à une section existante met à jour son fichier de règles.
 
 ## 2. Public et ton
 
@@ -36,11 +36,11 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
   - fonctions pontificales et présence de l'évêque : *Caeremoniale Episcoporum*.
 - Le Vavasseur est antérieur aux réformes de 1955-1962 : en cas de désaccord, les rubriques de 1962 l'emportent.
 - Préfaces : l'Ordo indique celles en usage en France, en particulier la préface de l'Avent pendant l'Avent et la préface des Saints aux fêtes des saints. Elles ne font pas partie des préfaces du Missel de 1962 pour l'Église universelle : elles sont présentées comme propres à la France, jamais comme une règle universelle.
-- Les sources propres au Missel et à l'Ordo (dont le calendrier suivi et le texte des préfaces de France) seront fixées dans leurs fichiers de règles.
+- Le calendrier suivi par l'Ordo et les textes suivis par le Missel sont fixés dans leurs fichiers de règles.
 
 ## 4. Règles techniques communes
 
-- Site statique en HTML, CSS et JavaScript natifs. Aucun framework, aucune bibliothèque, aucune étape de construction : les pages servies sont les fichiers du dépôt. Seuls trois fichiers ou groupes de fichiers sont produits par un outil, et ne se modifient jamais à la main : `dist/messe-tridentine.html` (fichier unique pour le téléphone, `node outils/assembler.js`), la liste du cache dans `sw.js` (`node outils/generer-sw.js`) et les icônes de `icones/` (`node outils/icones.js`).
+- Site statique en HTML, CSS et JavaScript natifs. Aucun framework, aucune bibliothèque, aucune étape de construction : les pages servies sont les fichiers du dépôt. Seuls trois groupes de fichiers sont produits par un outil, et ne se modifient jamais à la main : `dist/messe-tridentine.html` et `dist/missel.html` (fichiers uniques du Cérémonial et du Missel pour le téléphone, `node outils/assembler.js`), la liste du cache dans `sw.js` (`node outils/generer-sw.js`) et les icônes de `icones/` (`node outils/icones.js`).
 - Aucune requête vers un autre hôte que le site lui-même : ni police, ni image, ni statistique, ni API, ni appel d'IA. Toutes les ressources sont dans le dépôt (`fonts/`, `css/`, `js/`, `icones/`). Seuls `sw.js` et `js/application.js` contactent le site lui-même, pour mettre en cache et mettre à jour ses propres fichiers. Ce qui se calcule (par exemple le calendrier de l'Ordo) se calcule localement en JavaScript ; la date du jour vient de l'horloge de l'appareil.
 - Chaque page s'ouvre par double-clic depuis le disque (adresse `file://`) comme en ligne : données chargées par des balises `<script src>` classiques, chaque fichier de données définissant une variable globale. Ni `fetch()`, ni modules ES (`import`, `export`, `type="module"`). Seule exception pour `fetch()` : `sw.js`, qui ne s'exécute jamais sous `file://` ; il ne l'appelle que pour demander au site les fichiers de sa propre liste.
 - `localStorage` (thème, dernière sélection) : toujours dans un `try/catch`.
@@ -54,28 +54,28 @@ Fichiers communs :
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` + `css/accueil.css` | accueil : présentation du site et des sections ; Ordo du jour (à venir) |
+| `index.html` + `css/accueil.css` | accueil : présentation du site et des sections ; l'Ordo du jour a ses propres fichiers (`css/ordo.css`, `js/ordo/`) |
 | `css/commun.css` | variables des deux thèmes, typographie, en-tête, navigation, pied de page, composants communs, impression de base |
 | `js/theme.js` | thème clair ou sombre, chargé dans `<head>` avant les styles |
 | `fonts/` | EB Garamond en woff2 (romain, italique, demi-gras) et `OFL.txt` |
-| `maquettes/composants.html` | tous les composants communs, y compris ceux préparés pour le Missel et l'Ordo |
+| `maquettes/composants.html` | tous les composants communs, y compris ceux du Missel et de l'Ordo |
 | `DESIGN.md` | charte graphique |
 | `manifest.webmanifest`, `sw.js`, `js/application.js`, `icones/` | application web : manifeste, service worker (liste du cache générée), enregistrement, couleur de la barre système, avis de mise à jour, icônes |
 | `installer.html` + `css/installer.css` | aide à l'installation de l'application, liée depuis le pied de page de chaque page |
-| `outils/verifier.js` | vérification automatique (contrôles communs, Cérémonial ; Ordo et application dans `verifier-ordo.js` et `verifier-application.js`) |
+| `outils/verifier.js` | vérification automatique (contrôles communs, Cérémonial ; Ordo, Missel et application dans `verifier-ordo.js`, `verifier-missel.js` et `verifier-application.js`) |
 | `outils/generer-sw.js`, `outils/icones.js`, `outils/serveur.js` | liste du cache de `sw.js` ; pictogramme et icônes ; serveur local de test (`http://localhost:8080/adaltaredei/`) |
 | `outils/contrastes.js` | contrastes WCAG des deux thèmes |
 | `README.md` | mode d'emploi public du dépôt |
 | `SUIVI.md`, `A_VERIFIER.md` | suivi du travail (voir § 7) |
 
-Ajouter une section qui a sa propre page (le Missel) :
-1. Suivre `DESIGN.md` § 9 : page `missel.html` (avec la balise viewport, le bloc d'application du `<head>` et le lien « Installer l'application » du pied de page de `ceremonial.html`), feuille `css/missel.css`, lien dans la navigation de `index.html`, `ceremonial.html` et `maquettes/composants.html` à la place du `<span class="a-venir">`.
+Ajouter une section qui a sa propre page (`<section>.html`) :
+1. Suivre `DESIGN.md` § 9 : page avec la balise viewport, le bloc d'application du `<head>` et le lien « Installer l'application » du pied de page de `ceremonial.html` ; feuille `css/<section>.css` ; lien dans la navigation de toutes les pages de la racine et de `maquettes/composants.html`, et dans la liste des sections de l'accueil.
 2. Ne pas modifier `css/commun.css` pour ajouter une section (seule une évolution de la charte le justifie).
-3. Créer `.claude/rules/missel.md` avec un en-tête `paths` qui liste les fichiers de la section ; y écrire ses sources, ses données et son interface. Ce fichier-ci ne change pas.
+3. Créer `.claude/rules/<section>.md` avec un en-tête `paths` qui liste les fichiers de la section ; y écrire ses données et son interface.
 4. Lancer `node outils/generer-sw.js` (la nouvelle page et ses fichiers entrent dans le cache de l'application).
 5. Relancer `node outils/verifier.js` (il contrôle déjà les chemins et l'absence de ressource Internet dans toutes les pages).
 
-L'Ordo fait exception : il n'a ni `ordo.html` ni entrée de navigation vers une page propre, et `DESIGN.md` § 9 ne s'applique pas tel quel. Ses fichiers (scripts, données, styles) et le sort de l'entrée « Ordo » de la navigation seront fixés par les prompts du design et de l'Ordo, puis notés dans `.claude/rules/ordo.md`, dont l'en-tête `paths` inclura `index.html`.
+L'Ordo fait exception : à la demande de l'utilisateur, il n'a ni page propre, ni entrée dans la navigation ou dans la liste des sections.
 
 ## 5. Design
 
@@ -84,19 +84,19 @@ Toute modification visuelle suit `DESIGN.md`. En bref :
 - thèmes clair et sombre : le site suit le réglage de l'appareil, le bouton mémorise le choix, sans clignotement au chargement ;
 - police EB Garamond intégrée (`fonts/`), contraste WCAG AA dans les deux thèmes (`node outils/contrastes.js` après tout changement de couleur), jamais d'information par la couleur seule.
 
-La présentation de l'Ordo sur l'accueil fera l'objet d'un travail de design à part, qui mettra `DESIGN.md` à jour. D'ici là, `DESIGN.md` reste la référence : les couleurs liturgiques sont réservées à l'Ordo et toujours nommées en toutes lettres.
+Les couleurs liturgiques sont réservées à l'Ordo et toujours nommées en toutes lettres.
 
 ## 6. Exactitude et droits sur les contenus
 
 - N'invente aucun geste, aucune rubrique, aucun texte ni aucune référence pour boucher un trou. Marque le point « à vérifier », explique le doute en une phrase et ajoute-le à `A_VERIFIER.md`.
 - Trois niveaux d'affirmation : « rubrique » (Missel, *Caeremoniale Episcoporum* ou norme du cérémonial suivi), « usage courant » (coutume répandue, non prescrite), « à vérifier ».
 - Un usage local (nombre de flambeaux, emploi de la clochette…) n'est jamais présenté comme une règle universelle : il est classé « usage courant ».
-- Nomme l'ouvrage suivi, jamais un numéro de page, de chapitre ou de paragraphe d'un cérémonial.
+- Citer la source d'un texte, d'une traduction ou d'un geste n'est pas obligatoire. Si un ouvrage est cité, nomme-le seulement : jamais de numéro de page, de chapitre ou de paragraphe d'un cérémonial.
 - Suis les rubriques de 1962. Ne mélange ni avec la forme ordinaire de 1970, ni avec les rubriques d'avant 1955 ; signale toute différence importante.
 - Droits (site public) :
   - le texte latin des livres liturgiques est libre et peut être publié ;
   - une traduction française n'est publiée que si elle est dans le domaine public ou rédigée pour le site ; jamais une traduction protégée (missels des fidèles récents, sites de traduction) ;
-  - la source de chaque traduction (ouvrage et date, ou « traduction du site ») est notée dans les données ou dans le fichier de règles de la section.
+  - la source d'une traduction n'a pas à être notée, mais son droit d'être publiée est vérifié avant de l'utiliser ; en cas de doute, demande à l'utilisateur.
 
 ## 7. Méthode de travail
 
@@ -107,7 +107,7 @@ La présentation de l'Ordo sur l'accueil fera l'objet d'un travail de design à 
 - `SUIVI.md` (60 lignes au maximum) : historique résumé, tâche en cours, décisions prises, corrections demandées par l'utilisateur.
 - `A_VERIFIER.md` : chaque point « à vérifier », avec son numéro, le fichier concerné et la question précise à poser à un cérémoniaire ; les réponses obtenues sont gardées dans `sources/`.
 - Vérifications avant de terminer une tâche :
-  1. `node outils/generer-sw.js`, puis `node outils/verifier.js`, à corriger jusqu'à « Aucune erreur » ;
+  1. `node outils/assembler.js` si le Cérémonial ou le Missel a changé, `node outils/generer-sw.js`, puis `node outils/verifier.js`, à corriger jusqu'à « Aucune erreur » ;
   2. `node outils/contrastes.js` si une couleur a changé ;
   3. pour toute modification visible : captures à 375 px et à 1280 px de large, dans les deux thèmes, avec le volet navigateur de l'application de bureau Claude (serveur local `site-local` de `.claude/launch.json`) ou, à défaut, avec Playwright ; examine-les.
 - Puis mets à jour `SUIVI.md` et propose un commit git de la tâche.
@@ -121,8 +121,8 @@ La présentation de l'Ordo sur l'accueil fera l'objet d'un travail de design à 
 - Utiliser un framework, une bibliothèque, `fetch()` (hors de `sw.js`) ou des modules ES. → JavaScript natif et balises `<script>` classiques.
 - Modifier à la main la liste du cache de `sw.js` ou les icônes. → `node outils/generer-sw.js`, `node outils/icones.js`.
 - Inventer une rubrique, un geste ou une référence. → Niveau « à vérifier » et entrée dans `A_VERIFIER.md`.
-- Citer une page, un chapitre ou un paragraphe d'un cérémonial. → Nommer seulement l'ouvrage.
-- Publier une traduction protégée. → Traduction du domaine public ou rédigée pour le site, source notée.
+- Citer une page, un chapitre ou un paragraphe d'un cérémonial. → Nommer au plus l'ouvrage.
+- Publier une traduction protégée. → Traduction du domaine public ou rédigée pour le site.
 - S'écarter de `DESIGN.md` (couleur, police, effet). → Proposer l'évolution de la charte d'abord.
 - Écrire dans ce fichier des règles propres à une section. → Les mettre dans `.claude/rules/<section>.md`.
 
