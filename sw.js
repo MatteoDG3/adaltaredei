@@ -30,13 +30,14 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'b845062ac28b';
+const VERSION = '933960a80828';
 const FICHIERS = [
-  ['./ceremonial.html', 'ab8e9e3efd92'],
+  ['./ceremonial.html', 'b55ed235f174'],
   ['./css/accueil.css', 'ea2e2c6e10df'],
   ['./css/ceremonial.css', '01fd0471392d'],
   ['./css/commun.css', '033941209ecc'],
   ['./css/installer.css', 'ee70441d68d5'],
+  ['./css/missel.css', '0ccae8001b3a'],
   ['./css/ordo.css', 'f1bf42f5e570'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
@@ -47,21 +48,25 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '872c80d9ab2a'],
-  ['./installer.html', '3657184fd5e5'],
+  ['./index.html', 'e07fede28a37'],
+  ['./installer.html', '3ad1a4735bda'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
+  ['./js/donnees-missel/ordinaire.js', '2d3c4fea09e3'],
+  ['./js/donnees-missel/prefaces.js', '4e6cc24100e7'],
   ['./js/donnees/aspersion.js', '21b4f3f48f20'],
   ['./js/donnees/basse.js', 'aa097aa63035'],
   ['./js/donnees/chantee.js', 'b3aab1051ed3'],
   ['./js/donnees/commun.js', '0b30d23ad0de'],
   ['./js/donnees/pontificale.js', 'f84c77521e3b'],
   ['./js/donnees/solennelle.js', 'd7ab89ed3d33'],
+  ['./js/missel.js', 'e576b04b9c63'],
   ['./js/ordo/ordo.js', 'cbf5d1316a10'],
   ['./js/ordo/sanctoral.js', '1e6ab7a6623c'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/theme.js', 'd900ddbbe55c'],
-  ['./manifest.webmanifest', '3de022dce6a8']
+  ['./manifest.webmanifest', '3de022dce6a8'],
+  ['./missel.html', 'f5496675ed43']
 ];
 // FIN LISTE GENEREE
 

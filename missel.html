@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Missel — Ad altare Dei</title>
+  <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/missel.css">
+  <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Ad altare Dei">
+  <script src="js/application.js" defer></script>
+  <!-- FIN APPLICATION -->
+</head>
+<body>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="entete-site">
+    <a class="nom-site" href="index.html">Ad altare Dei</a>
+    <nav class="nav-site" aria-label="Sections du site">
+      <ul>
+        <li><a href="ceremonial.html">Cérémonial</a></li>
+        <li><a href="missel.html" aria-current="page">Missel</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="bouton-theme">Thème sombre</button>
+  </header>
+
+  <!-- En-tête imprimé seulement -->
+  <p id="entete-impression" class="seulement-impression">Ad altare Dei · Missel romain de 1962 — <span id="resume-impression"></span></p>
+
+  <!-- Titre de la page et bouton Ordinaire | Propre -->
+  <div class="tete-missel">
+    <h1 class="titre-missel">Missel<small lang="la">Missale Romanum, 1962</small></h1>
+    <div class="choix-vue" role="group" aria-label="Vue">
+      <a href="#ordinaire" id="vue-ordinaire" class="bouton-vue" aria-current="true">Ordinaire</a>
+      <a href="#propre" id="vue-propre" class="bouton-vue">Propre</a>
+    </div>
+  </div>
+
+  <div class="mise-en-page-missel">
+
+    <!-- Colonne de gauche (ordinateur) / panneau repliable en haut (téléphone) -->
+    <aside class="colonne-missel" id="colonne-missel">
+      <button type="button" id="bouton-reglages" class="bouton-reglages" aria-controls="reglages" aria-expanded="false">
+        <span class="intitule">Réglages</span>
+        <span id="resume-reglages" class="resume-reglages"></span>
+      </button>
+
+      <form id="reglages" class="reglages" onsubmit="return false;">
+        <fieldset>
+          <legend>Affichage</legend>
+          <label class="case"><input type="radio" name="affichage" value="bilingue" checked> Latin et français</label>
+          <label class="case"><input type="radio" name="affichage" value="la"> Latin seul</label>
+          <label class="case"><input type="radio" name="affichage" value="fr"> Français seul</label>
+        </fieldset>
+        <fieldset>
+          <legend>Forme de la messe</legend>
+          <label class="case"><input type="radio" name="forme" value="basse" checked> Messe basse</label>
+          <label class="case"><input type="radio" name="forme" value="chantee"> Messe chantée</label>
+          <label class="case"><input type="radio" name="forme" value="solennelle"> Messe solennelle</label>
+        </fieldset>
+      </form>
+
+      <button type="button" id="bouton-sommaire" class="bouton-sommaire" aria-controls="sommaire" aria-expanded="false">Sommaire</button>
+      <nav id="sommaire" class="sommaire-missel" aria-label="Sommaire de l’Ordinaire"></nav>
+    </aside>
+
+    <main class="texte-missel">
+      <!-- Vue « Ordinaire » : remplie par js/missel.js -->
+      <section id="ordinaire" class="vue" aria-labelledby="titre-ordinaire">
+        <h2 id="titre-ordinaire" class="titre-vue">Ordinaire de la messe<small lang="la">Ordo Missæ</small></h2>
+        <p class="avis-traduction discret">Texte latin du Missel romain de 1962. Traduction française révisée pour le site. Rubriques en rouge, rédigées pour le site.</p>
+        <div id="contenu-ordinaire"></div>
+        <noscript><p>L’affichage de l’Ordinaire demande JavaScript.</p></noscript>
+      </section>
+
+      <!-- Vue « Propre » : vide jusqu'à l'arrivée de l'Ordo -->
+      <section id="propre" class="vue" aria-labelledby="titre-propre" hidden>
+        <h2 id="titre-propre" class="titre-vue">Propre de la messe<small lang="la">Proprium Missæ</small></h2>
+        <p class="attente">Les textes propres de la messe du jour seront ajoutés avec l’Ordo.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pied de page commun -->
+  <footer class="pied-site">
+    <p>Sources : <i lang="la">Missale Romanum</i>, édition typique de 1962 ; Code des rubriques de 1960. Traduction française de l’auteur du site, révisée pour le site.</p>
+    <p>Les passages marqués ‡ sont à vérifier dans un missel imprimé.</p>
+    <!-- DEBUT APPLICATION (lien vers installer.html ; outils/assembler.js le retire du fichier unique) -->
+    <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
+    <!-- FIN APPLICATION -->
+  </footer>
+
+  <!-- Données (chaque fichier définit une variable globale), puis affichage -->
+  <script src="js/donnees-missel/ordinaire.js"></script>
+  <script src="js/donnees-missel/prefaces.js"></script>
+  <script src="js/missel.js"></script>
+</body>
+</html>

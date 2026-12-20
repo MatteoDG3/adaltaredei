@@ -2,7 +2,7 @@
 
 Ce fichier dit d'où vient chaque texte du Missel (`missel.html`) et ce qui a été changé. Les tableaux servent aussi aux contrôles : `outils/collationner-missel.js` lit le tableau des corrections du latin, `outils/verifier-missel.js` lit celui des révisions et la liste des textes rédigés. Garder leur forme.
 
-État : phase 0 (inventaire et conventions). Aucune page ni donnée n'existe encore.
+État : phases 1 à 5 livrées (Ordinaire complet, aspersion, prières léonines, 16 préfaces ; collationnement complet du latin et du français ; section activée).
 
 ## 1. Fichier source
 
@@ -205,27 +205,27 @@ Ancre : `ordinaire-preface-<code>`. Les codes sont ceux que l'Ordo emploie déj�
 | Code | Préface | Origine | Texte |
 |---|---|---|---|
 | `commune` | commune | Missel de 1962 | source |
-| `nativite` | de la Nativité | Missel de 1962 | à rédiger |
-| `epiphanie` | de l'Épiphanie | Missel de 1962 | à rédiger |
-| `careme` | du Carême | Missel de 1962 | à rédiger |
-| `croix` | de la Sainte Croix | Missel de 1962 | à rédiger |
-| `chrismale`* | de la messe chrismale | Missel de 1962 | à rédiger |
-| `paques` | de Pâques | Missel de 1962 | à rédiger |
-| `ascension` | de l'Ascension | Missel de 1962 | à rédiger |
-| `sacre-coeur` | du Sacré-Cœur | Missel de 1962 | à rédiger |
-| `christ-roi` | du Christ-Roi | Missel de 1962 | à rédiger |
-| `pentecote` | du Saint-Esprit (Pentecôte) | Missel de 1962 | à rédiger |
-| `trinite` | de la Très Sainte Trinité | Missel de 1962 | à rédiger |
-| `vierge` | de la Sainte Vierge | Missel de 1962 | à rédiger |
-| `joseph` | de saint Joseph | Missel de 1962 | à rédiger |
-| `apotres` | des Apôtres | Missel de 1962 | à rédiger |
-| `defunts` | des Défunts | Missel de 1962 | à rédiger |
-| `avent` | de l'Avent | propre à la France | à rédiger, M10 |
-| `saint-sacrement`* | du Très Saint Sacrement | propre à la France | à rédiger, M11 |
-| `dedicace`* | de la Dédicace | propre à la France | à rédiger, M12 |
-| `saints` | de tous les Saints et des saints Patrons | propre à la France | à rédiger, M13 |
+| `nativite` | de la Nativité | Missel de 1962 | rédigée (phase 4) |
+| `epiphanie` | de l'Épiphanie | Missel de 1962 | rédigée (phase 4) |
+| `careme` | du Carême | Missel de 1962 | rédigée (phase 4) |
+| `croix` | de la Sainte Croix | Missel de 1962 | rédigée (phase 4) |
+| `chrismale`* | de la messe chrismale | Missel de 1962 | non rédigée, M14 |
+| `paques` | de Pâques | Missel de 1962 | rédigée (phase 4) |
+| `ascension` | de l'Ascension | Missel de 1962 | rédigée (phase 4) |
+| `sacre-coeur` | du Sacré-Cœur | Missel de 1962 | rédigée (phase 4) |
+| `christ-roi` | du Christ-Roi | Missel de 1962 | rédigée (phase 4) |
+| `pentecote` | du Saint-Esprit (Pentecôte) | Missel de 1962 | rédigée (phase 4) |
+| `trinite` | de la Très Sainte Trinité | Missel de 1962 | rédigée (phase 4) |
+| `vierge` | de la Sainte Vierge | Missel de 1962 | rédigée (phase 4) |
+| `joseph` | de saint Joseph | Missel de 1962 | rédigée (phase 4) |
+| `apotres` | des Apôtres | Missel de 1962 | rédigée (phase 4) |
+| `defunts` | des Défunts | Missel de 1962 | rédigée (phase 4) |
+| `avent` | de l'Avent | propre à la France | rédigée (phase 4), M10 |
+| `saint-sacrement`* | du Très Saint Sacrement | propre à la France | non rédigée, M11 |
+| `dedicace`* | de la Dédicace | propre à la France | non rédigée, M12 |
+| `saints` | de tous les Saints et des saints Patrons | propre à la France | non rédigée, M13 |
 
-Soit 16 préfaces de 1962 (15 à rédiger) et 4 préfaces de France. Les préfaces ajoutées en 2020 par le décret *Quo magis* sont postérieures au Missel de 1962 : elles ne sont pas reprises comme telles. Trois d'entre elles portent sur les mêmes sujets que des préfaces de France (Saint-Sacrement, Dédicace, Saints) ; leur texte pourra servir de comparaison.
+Soit 16 préfaces de 1962 et 4 préfaces de France. En phase 4, 14 préfaces de 1962 et celle de l'Avent ont été rédigées ; quatre restent sans texte faute de source imprimée sûre (M11 à M14) : la page n'affiche rien plutôt qu'un texte incertain, et l'Ordo n'affichera pas de lien vers elles tant qu'elles manquent. Les préfaces ajoutées en 2020 par le décret *Quo magis* sont postérieures au Missel de 1962 : elles ne sont pas reprises comme telles. Trois d'entre elles portent sur les mêmes sujets que des préfaces de France (Saint-Sacrement, Dédicace, Saints) ; leur texte pourra servir de comparaison.
 
 ## 8. Messe basse, chantée, solennelle
 
@@ -259,21 +259,121 @@ Rubriques de 1962 qui diffèrent de l'usage antérieur, à signaler en note :
 
 ## 9. Révisions de la traduction
 
-Cinq exemples soumis à l'utilisateur en phase 0. Les autres s'ajouteront à chaque phase, avec la même forme. Colonne « Passage » : identifiant de la partie.
+R01 à R05 : exemples validés par l'utilisateur le 20/12/2026. Les autres s'ajoutent à chaque phase, avec la même forme. Colonne « Élément » : identifiant de l'élément dans `js/donnees-missel/ordinaire.js`. Dans la colonne « Source », « [...] » marque une coupure dans la citation. Les apostrophes suivent la source.
 
-| N° | Passage | Source | Révision | Raison |
+| N° | Élément | Source | Révision | Raison |
 |---|---|---|---|---|
-| R01 | `ordinaire-sanctus` | Saint, Saint, Saint, le Seigneur, Dieu des Forces célestes. Le ciel et la terre sont remplis de votre gloire. | Saint, Saint, Saint est le Seigneur, Dieu des armées. Les cieux et la terre sont pleins de votre gloire. | *Sábaoth* : « des armées » ; *cæli* est un pluriel ; *pleni sunt* : « sont pleins » |
-| R02 | `ordinaire-agnus-dei` | Agneau de Dieu, qui enlevez les péchés du monde : ayez pitié de nous. | Agneau de Dieu, qui effacez les péchés du monde : ayez pitié de nous. | formule des missels anciens ; même choix au Gloria et à l'*Ecce Agnus Dei* |
-| R03 | `ordinaire-credo` | Il a pris chair de la Vierge Marie par l'Esprit Saint, et s'est fait homme. | Et il s'est incarné, par l'opération du Saint-Esprit, dans le sein de la Vierge Marie, et il s'est fait homme. | *incarnátus est* ; ordre du latin (l'Esprit, puis la Vierge) ; « Saint-Esprit » |
-| R04 | `ordinaire-consecration-calice` | Car ceci est le calice de mon sang, celui de l'alliance nouvelle et éternelle - mystère de la foi - qui sera répandu pour vous et pour beaucoup en rémission des péchés. | Car ceci est le calice de mon sang, du Testament nouveau et éternel, mystère de la foi, lequel sera versé pour vous et pour beaucoup en rémission des péchés. | *novi et ætérni testaménti*, mot à mot ; tirets modernes supprimés |
-| R05 | `ordinaire-te-igitur` | Père très clément, c'est donc vous que nous prions, suppliants, et à qui nous demandons, par Jésus-Christ votre Fils, notre Seigneur, d'accepter et de bénir ces + dons, ces + présents, ces + offrandes saintes et immaculées. | Nous vous prions donc avec une humble instance, Père très clément, et nous vous demandons, par Jésus-Christ, votre Fils, notre Seigneur, d'avoir pour agréables et de bénir ces + dons, ces + présents, ces + sacrifices saints et sans tache. | *accépta habére* : « avoir pour agréables » ; *sacrifícia* : « sacrifices », non « offrandes » |
+| R01 | `sanctus` | Saint, Saint, Saint, le Seigneur, Dieu des Forces célestes. Le ciel et la terre sont remplis de votre gloire. | Saint, Saint, Saint est le Seigneur, Dieu des armées. Les cieux et la terre sont pleins de votre gloire. | *Sábaoth* : « des armées » ; *cæli* est un pluriel ; *pleni sunt* : « sont pleins » |
+| R02 | `agnus-dei` | Agneau de Dieu, qui enlevez les péchés du monde : ayez pitié de nous. | Agneau de Dieu, qui effacez les péchés du monde : ayez pitié de nous. | formule des missels anciens ; même choix au Gloria et à l'*Ecce Agnus Dei* |
+| R03 | `credo-5` | Il a pris chair de la Vierge Marie par l'Esprit Saint, et s'est fait homme. | Et il s'est incarné, par l'opération du Saint-Esprit, dans le sein de la Vierge Marie, et il s'est fait homme. | *incarnátus est* ; ordre du latin (l'Esprit, puis la Vierge) ; « Saint-Esprit » |
+| R04 | `consecration-calice-paroles` | CAR CECI EST LE CALICE DE MON SANG, CELUI DE L'ALLIANCE NOUVELLE ET ÉTERNELLE - MYSTÈRE DE LA FOI - QUI SERA RÉPANDU POUR VOUS ET POUR BEAUCOUP EN RÉMISSION DES PÉCHÉS. | CAR CECI EST LE CALICE DE MON SANG, DU TESTAMENT NOUVEAU ET ÉTERNEL, MYSTÈRE DE LA FOI, LEQUEL SERA VERSÉ POUR VOUS ET POUR BEAUCOUP EN RÉMISSION DES PÉCHÉS. | *novi et ætérni testaménti*, mot à mot ; tirets modernes supprimés ; capitales gardées, comme dans la source |
+| R05 | `te-igitur` | Père très clément, c'est donc vous que nous prions, suppliants, et à qui nous demandons, par Jésus-Christ votre Fils, notre Seigneur, d'accepter et de bénir ces + dons, ces + présents, ces + offrandes saintes et immaculées. | Nous vous prions donc avec une humble instance, Père très clément, et nous vous demandons, par Jésus-Christ, votre Fils, notre Seigneur, d'avoir pour agréables et de bénir ces + dons, ces + présents, ces + sacrifices saints et sans tache. | *accépta habére* : « avoir pour agréables » ; *sacrifícia* : « sacrifices », non « offrandes » |
+| R06 | `iudica-1` | Jugez-moi, mon Dieu, séparez ma cause de celle d'une nation infidèle : de l'homme injuste et trompeur, délivrez-moi. | Jugez-moi, ô Dieu, et séparez ma cause de celle d'une nation impie : de l'homme injuste et trompeur délivrez-moi. | *Deus* vocatif : « ô Dieu » ; *et* du latin ; *non sancta* : « impie », plus juste que « infidèle » |
+| R07 | `iudica-3` | Envoyez votre lumière et votre vérité : elles me guideront et me conduiront vers votre montagne sainte et vers vos tabernacles. | Envoyez votre lumière et votre vérité : ce sont elles qui m'ont guidé et conduit jusqu'à votre montagne sainte et jusqu'à vos tabernacles. | *deduxérunt, adduxérunt* sont au passé ; *ipsa* : « ce sont elles » |
+| R08 | `confiteor-pretre` | à la bienheureuse Marie toujours vierge, à saint Michel Archange, [...] et à vous mes frères, que j'ai beaucoup péché, en pensée, en parole et par action. | à la bienheureuse Marie toujours Vierge, à saint Michel archange, [...] et à vous, mes frères, que j'ai beaucoup péché, par pensées, par paroles et par actions : | formule des missels anciens (« en pensée, en parole » est la forme de 1970) ; « Vierge » comme titre ; même révision dans la seconde phrase |
+| R09 | `confiteor-servant` | à la bienheureuse Marie toujours vierge, à saint Michel Archange, [...] et à vous mon Père, que j'ai beaucoup péché, en pensée, en parole et par action. | à la bienheureuse Marie toujours Vierge, à saint Michel archange, [...] et à vous, mon Père, que j'ai beaucoup péché, par pensées, par paroles et par actions : | comme R08 |
+| R10 | `deus-tu-conversus` | Dieu, tournez-vous vers nous et donnez-nous la vie. | Ô Dieu, vous vous tournerez vers nous et vous nous rendrez la vie. | *vivificábis* est un futur ; *convérsus* : le retour de Dieu vers nous |
+| R11 | `aufer-a-nobis` | Enlevez nos fautes, Seigneur, nous vous en prions, afin que nous puissions pénétrer jusqu'au Saint des Saints avec une âme pure. | Ôtez de nous, Seigneur, nous vous en prions, nos iniquités, afin que nous méritions d'entrer avec des âmes pures dans le Saint des saints. | *a nobis* et *iniquitátes* traduits ; *mereámur* : « que nous méritions » ; *puris méntibus* au pluriel |
+| R12 | `oramus-te` | par les mérites de vos saints dont nous conservons ici les reliques, | par les mérites de vos saints dont les reliques sont ici, | *quorum relíquiæ hic sunt*, mot à mot |
+| R13 | `gloria-2` | Et paix sur la terre aux hommes de bonne volonté. | Et sur la terre paix aux hommes de bonne volonté. | ordre du latin (*in terra pax*) |
+| R14 | `gloria-3` | Nous vous rendons grâces pour votre immense gloire. | Nous vous rendons grâces à cause de votre grande gloire. | *propter magnam glóriam*, mot à mot |
+| R15 | `gloria-5` | Vous qui enlevez les péchés du monde, ayez pitié de nous. Vous qui enlevez les péchés du monde, accueillez notre prière. | Vous qui effacez les péchés du monde, ayez pitié de nous. Vous qui effacez les péchés du monde, recevez notre prière. | « qui effacez », comme R02 ; *súscipe* : « recevez » |
+| R16 | `munda-cor` | daignez aussi me purifier par votre miséricordieuse bonté, afin que je puisse proclamer dignement votre saint Évangile. | daignez, par votre gracieuse miséricorde, me purifier de même, afin que je puisse annoncer dignement votre saint Évangile. | *grata miseratióne* ; *ita* : « de même » ; *nuntiáre* : « annoncer » |
+| R17 | `credo-2` | Le Père tout-puissant, Créateur du ciel et de la terre, de l'univers visible et invisible. | Le Père tout-puissant, qui a fait le ciel et la terre, toutes les choses visibles et invisibles. | *factórem* ; *visibílium ómnium et invisibílium* (« l'univers » est la forme de 1970) |
+| R18 | `credo-3` | Et en un seul Seigneur, Jésus-Christ, le Fils unique de Dieu, né du Père avant tous les siècles. Dieu de Dieu, Lumière de Lumière, vrai Dieu de vrai Dieu. Engendré, non pas créé, consubstantiel au Père, et par qui tout a été fait. | Et en un seul Seigneur, Jésus-Christ, Fils unique de Dieu, né du Père avant tous les siècles ; Dieu de Dieu, lumière de lumière, vrai Dieu du vrai Dieu ; engendré et non pas fait, consubstantiel au Père, par qui tout a été fait. | *non factum* : « non pas fait » (« créé » est la forme de 1970) ; « vrai Dieu du vrai Dieu » |
+| R19 | `credo-4` | Pour nous, les hommes, et pour notre salut, il est descendu des cieux. | Qui, pour nous autres hommes et pour notre salut, est descendu des cieux. | relative du latin (*Qui*) ; « nous autres hommes », formule ancienne |
+| R20 | `credo-6` | Crucifié aussi pour nous, il a souffert sous Ponce Pilate et a été enseveli. Il est ressuscité le troisième jour, conformément aux Écritures. Et il est monté au ciel : il siège à la droite du Père. Il reviendra dans la gloire pour juger les vivants et les morts ; et son règne n'aura pas de fin. | Il a été crucifié aussi pour nous, il a souffert sous Ponce Pilate et il a été mis au tombeau. Il est ressuscité le troisième jour, selon les Écritures. Il est monté au ciel, il est assis à la droite du Père. Il viendra de nouveau avec gloire juger les vivants et les morts, et son règne n'aura point de fin. | *secúndum* : « selon » ; *sedet* : « est assis » ; *íterum* : « de nouveau » ; *cum glória* : « avec gloire » |
+| R21 | `credo-7` | Je crois en l'Esprit Saint, qui est Seigneur et qui donne la vie ; il procède du Père et du Fils. Avec le Père et le Fils, il reçoit même adoration et même gloire ; il a parlé par les prophètes. | Je crois au Saint-Esprit, qui est aussi Seigneur et qui donne la vie, qui procède du Père et du Fils ; qui est adoré et glorifié conjointement avec le Père et le Fils ; qui a parlé par les prophètes. | relatives du latin ; *simul adorátur et conglorificátur* ; « Saint-Esprit » |
+| R22 | `credo-8` | Je crois en l'Église, qui est une, sainte, catholique et apostolique. Je reconnais un seul baptême pour la rémission des péchés. Et j'attends la résurrection des morts. + Et la vie du monde à venir. | Je crois l'Église, une, sainte, catholique et apostolique. Je confesse un seul baptême pour la rémission des péchés, et j'attends la résurrection des morts, + et la vie du siècle à venir. | « je crois l'Église », sans « en », comme le latin ; *Confíteor* : « je confesse » ; *sǽculi* : « siècle » |
+| R23 | `deus-qui-humanae` | Dieu, qui avez admirablement fondé | Ô Dieu, + qui avez admirablement fondé | *Deus* vocatif : « Ô Dieu » ; croix placée comme dans le latin |
+| R24 | `per-intercessionem` | et le recevoir comme un parfum agréable. | et le recevoir en odeur de suavité. | *in odórem suavitátis* : même formule qu'à l'*Offérimus* |
+| R25 | `lavabo` | et je me tiendrai auprès de votre autel, Seigneur. Pour entendre | et j'entourerai votre autel, Seigneur, pour entendre | *circúmdabo* : « j'entourerai » ; une seule phrase, comme le latin |
+| R26 | `lavabo-gloria-patri` | et pour les siècles des siècles. | et dans les siècles des siècles. | même formule qu'au psaume 42 |
+| R27 | `suscipe-sancta-trinitas` | Marie toujours vierge | Marie toujours Vierge | « Vierge » comme titre, comme au *Confíteor* (R08) |
+| R28 | `preface-commune` | Il est vraiment juste et nécessaire, c'est notre devoir et notre salut de vous rendre grâces [...] que les Puissances la révèrent, que les Cieux et les Vertus des cieux, ainsi que les bienheureux Séraphins, la célèbrent dans une même allégresse. À leurs chants nous vous supplions de laisser se joindre aussi nos voix, pour proclamer dans une humble louange... | Il est vraiment digne et juste, équitable et salutaire, de vous rendre grâces [...] que les Puissances tremblent devant elle ; que les Cieux, les Vertus des cieux et les bienheureux Séraphins la célèbrent dans une même allégresse. Avec eux, nous vous prions d'ordonner que nos voix aussi soient admises, tandis que nous disons dans une humble louange : | *dignum et iustum, æquum et salutáre*, mot à mot ; *tremunt* : « tremblent » ; *ut admítti iúbeas* : « d'ordonner que… soient admises » ; points de suspension remplacés par deux-points |
+| R29 | `in-primis` | tous ceux qui enseignent la vraie doctrine, et ceux qui gardent la foi catholique et apostolique. | et tous les orthodoxes, ainsi que ceux qui professent la foi catholique et apostolique. | *orthodóxis atque… fídei cultóribus*, mot à mot |
+| R30 | `memento-vivants` | et de tous ceux qui nous entourent : vous connaissez leur foi, vous avez éprouvé leur attachement. [...] dans l'espérance de leur salut et de leur intégrité ; et ils vous adressent leurs prières, à vous, Dieu éternel, vivant et vrai. | et de tous ceux qui nous entourent, dont vous connaissez la foi et la dévotion. [...] dans l'espérance de leur salut et de leur sauvegarde ; et ils vous rendent leurs vœux, à vous, Dieu éternel, vivant et vrai. | *quorum… fides cógnita est et nota devótio* : relative du latin ; *incolumitátis* : « sauvegarde » ; *reddunt vota* : « rendent leurs vœux » |
+| R31 | `communicantes` | la glorieuse Marie toujours vierge, mère de notre Dieu et Seigneur Jésus-Christ, puis celle du bienheureux Joseph, l'époux de la Vierge, [...] Philippe, Barthélémy, | la glorieuse Marie toujours Vierge, Mère de notre Dieu et Seigneur Jésus-Christ, puis celle du bienheureux Joseph, époux de la même Vierge, [...] Philippe, Barthélemy, | « Vierge » et « Mère » comme titres ; *eiúsdem* : « de la même » ; « Barthélemy », coquille de la source |
+| R32 | `qui-pridie` | en disant : « Prenez et mangez tous de ceci : | en disant : Prenez et mangez tous de ceci : | guillemets retirés : les paroles du Christ ne sont pas entre guillemets dans le latin, et le guillemet fermant tombait dans un autre élément |
+| R33 | `consecration-hostie-paroles` | CAR CECI EST MON CORPS. » | CAR CECI EST MON CORPS. | comme R32 |
+| R34 | `simili-modo` | en disant : « Prenez, et buvez-en tous : | en disant : Prenez, et buvez-en tous : | comme R32 |
+| R35 | `haec-quotiescumque` | Chaque fois que vous ferez cela, vous le ferez en mémoire de moi. » | Toutes les fois que vous ferez ces choses, vous les ferez en mémoire de moi. | *hæc* est un pluriel ; guillemet retiré (R32) |
+| R36 | `supra-quae` | et les accepter comme vous avez bien voulu accepter les présents | et les avoir pour agréables, comme vous avez daigné avoir pour agréables les présents | *accépta habére* : « avoir pour agréable » ; *dignátus es* : « vous avez daigné » |
+| R37 | `supplices` | nous soyons comblés + de toute grâce et bénédiction céleste. | nous soyons comblés de toute bénédiction + céleste et de toute grâce. | ordre du latin (*omni benedictióne + cælésti et grátia*), la croix au même endroit |
+| R38 | `nobis-quoque` | Ànous aussi, pécheurs, | À nous aussi, pécheurs, | coquille de la source |
+| R39 | `praeceptis` | Prions. Éclairés par de salutaires prescriptions et formés par l'enseignement divin | Prions. Instruits par des préceptes salutaires et formés par l'enseignement divin | *præcéptis… móniti* : « instruits par des préceptes » |
+| R40 | `libera-nos` | Marie toujours vierge, Mère de Dieu, [...] + soyez-nous favorable et donnez la paix à notre temps, afin qu'aidés par votre abondante miséricorde, nous soyons à jamais libérés du péché et préservés de toutes sortes de troubles. | Marie toujours Vierge, Mère de Dieu, [...] + donnez-nous, dans votre bonté, la paix en nos jours, afin qu'aidés par le secours de votre miséricorde, nous soyons toujours libres du péché et à l'abri de tout trouble. | « Vierge » comme titre ; *da propítius pacem in diébus nostris* ; *ope misericórdiæ* (« abondante » n'est pas dans le latin) ; *semper líberi… secúri* |
+| R41 | `haec-commixtio` | Que ce mélange sacramentel du corps et du sang de notre Seigneur Jésus-Christ, que nous allons recevoir, nous serve pour la vie éternelle. | Que ce mélange et cette consécration du Corps et du Sang de notre Seigneur Jésus-Christ, que nous allons recevoir, nous servent pour la vie éternelle. | *commíxtio et consecrátio* : les deux mots traduits ; « Corps », « Sang » comme au Canon |
+| R42 | `domine-qui-dixisti` | Je vous laisse la paix, Je vous donne ma paix, | Je vous laisse la paix, je vous donne ma paix, | majuscule fautive |
+| R43 | `domine-fili-dei` | avec la coopération de l'Esprit Saint, avez donné la vie au monde par votre mort ; libérez-moi par votre corps et votre sang sacrés de tous mes péchés et de tous les maux : | avec la coopération du Saint-Esprit, avez donné la vie au monde par votre mort, délivrez-moi par ce Corps et ce Sang très saints de toutes mes iniquités et de tous les maux ; | « Saint-Esprit » ; *hoc sacrosánctum* : « ce… très saints » ; *iniquitátibus* : « iniquités » |
+| R44 | `ecce-agnus-dei` | voici celui qui enlève les péchés du monde. | voici celui qui efface les péchés du monde. | « qui efface », comme R02 |
+| R45 | `quod-ore` | que nous l'embrassions d'une âme pure, | que nous le recevions d'une âme pure, | *capiámus* : « que nous recevions » |
+| R46 | `corpus-tuum` | Que votre corps que j'ai pris et votre sang que j'ai bu, Seigneur, adhèrent à mes entrailles ; et faites que le péché ne laisse aucune tache en moi, que de purs et saints mystères ont restauré. | Que votre Corps que j'ai pris et votre Sang que j'ai bu, Seigneur, adhèrent à mes entrailles ; et faites qu'il ne reste en moi aucune tache de péché, à moi que de purs et saints sacrements ont nourri. | *non remáneat scélerum mácula* ; *Sacraménta* : « sacrements » ; *refecérunt* : « ont nourri » |
+| R47 | `in-principio` | il a donné le pouvoir de devenir enfants de Dieu, à ceux qui ne sont point nés du sang, | il a donné le pouvoir de devenir enfants de Dieu, à ceux qui croient en son nom, qui ne sont point nés du sang, | *his, qui crédunt in nómine eius* manquait dans la traduction de la source |
 
-Exemple de passage **gardé** : *Súscipe, sancte Pater* (« Recevez, Père saint, Dieu éternel et tout-puissant, cette hostie sans tache… »), déjà littéral et de style ancien.
+Passages gardés (déjà conformes) : la plupart des versets du psaume 42 et des prières au bas de l'autel, *Misereátur*, *Indulgéntiam*, Kyrie, *Iube, Dómine*, dialogue de l'évangile, *Per evangélica dicta* ; phase 2 : *Súscipe, sancte Pater*, *Offérimus*, *In spíritu humilitátis*, *Veni, sanctificátor*, prières de l'encensement (sauf R24), *Oráte, fratres*, dialogue de la préface, *Hanc ígitur*, *Quam oblatiónem*, *Unde et mémores*, Mémento des défunts, *Per quem*, *Per ipsum* ; phase 3 : Pater, *Pax Dómini*, *Percéptio*, communion du prêtre, *Dómine, non sum dignus*, renvoi, *Pláceat*, bénédiction, dernier évangile (sauf R47).
 
 ## 10. Textes rédigés pour le site (`origine_texte : claude`)
 
-Aucun pour l'instant. Chaque texte rédigé sera ajouté ici à sa phase, **à relire contre un missel imprimé de 1962**.
+Absents de la source. Latin selon l'édition typique de 1962, traduction du site. **À relire contre un missel imprimé de 1962.**
 
-| Identifiant de l'élément | Passage | Point M |
+Les préfaces rédigées suivent la coupe de l'édition typique (*Dómine sancte, Pater omnípotens, ætérne Deus*), qui diffère de celle de la préface commune de la source (M07). Traductions du site, sans reprise d'un missel des fidèles.
+
+| Élément | Passage | Point M |
 |---|---|---|
+| `benedicite-pater` | demande de bénédiction de l'encens par le diacre, *Benedícite, pater reverénde* (messe solennelle) | — |
+| `ab-illo-introit` | bénédiction de l'encens avant l'encensement de l'autel, *Ab illo benedicáris* | — |
+| `ab-illo-evangile` | bénédiction de l'encens avant l'évangile, même formule | — |
+| `iube-domne` | demande de bénédiction du diacre, *Iube, domne, benedícere* (messe solennelle) | — |
+| `dominus-sit-in-corde-tuo` | bénédiction du diacre par le célébrant, *Dóminus sit in corde tuo* (messe solennelle) | — |
+| `benedicite-pater-eau` | demande de bénédiction de l'eau par le sous-diacre, *Benedícite, pater reverénde* (messe solennelle) | — |
+| `benedicite-pater-offertoire` | demande de bénédiction de l'encens par le diacre à l'offertoire, même formule (messe solennelle) | — |
+| `amen-pater` | *Amen* dit en secret par le prêtre après *Sed líbera nos a malo* | M08 |
+| `agnus-dei-defunts` | Agnus Dei des messes des défunts (*dona eis réquiem*, *réquiem sempitérnam*) | — |
+| `pax-tecum` | messe solennelle : *Pax tecum*, donné par le célébrant au diacre | — |
+| `et-cum-spiritu-pax-tecum` | messe solennelle : réponse du diacre, *Et cum spíritu tuo* | — |
+| `oremus-postcommunion` | *Orémus* avant la postcommunion | M09 |
+| `ite-missa-est-pascal` | *Ite, missa est, allelúia, allelúia* (octave de Pâques) | — |
+| `deo-gratias-pascal` | réponse *Deo grátias, allelúia, allelúia* | — |
+| `benedicamus-domino` | *Benedicámus Dómino*, quand une procession suit | — |
+| `deo-gratias-benedicamus` | réponse *Deo grátias* | — |
+| `requiescant` | *Requiéscant in pace*, aux messes des défunts | — |
+| `amen-requiescant` | réponse *Amen* | — |
+| `asperges-me` | antienne *Aspérges me* (Ps 50, 9) | — |
+| `miserere-asperges` | verset du psaume 50, *Miserére mei* | — |
+| `gloria-patri-asperges` | *Glória Patri* de l'aspersion | — |
+| `vidi-aquam` | antienne *Vidi aquam* (temps pascal) | — |
+| `confitemini-vidi` | verset du psaume 117, *Confitémini Dómino* | — |
+| `ostende-nobis-aspersion` | versets de l'aspersion : *Osténde nobis* | — |
+| `et-salutare-aspersion` | réponse *Et salutáre tuum* | — |
+| `domine-exaudi-aspersion` | verset *Dómine, exáudi* | — |
+| `et-clamor-aspersion` | réponse *Et clamor meus* | — |
+| `dominus-vobiscum-aspersion` | *Dóminus vobíscum* | — |
+| `et-cum-spiritu-aspersion` | *Et cum spíritu tuo* | — |
+| `exaudi-nos` | oraison *Exáudi nos* | — |
+| `amen-aspersion` | réponse *Amen* | — |
+| `ave-maria-1` | prières léonines : *Ave María*, première partie | — |
+| `ave-maria-2` | *Ave María*, seconde partie (*Sancta María*) | — |
+| `salve-regina` | *Salve, Regína* | — |
+| `ora-pro-nobis` | verset *Ora pro nobis, sancta Dei Génitrix* | — |
+| `ut-digni` | réponse *Ut digni efficiámur* | — |
+| `deus-refugium` | oraison *Deus, refúgium nostrum* | — |
+| `amen-deus-refugium` | réponse *Amen* | — |
+| `sancte-michael` | prière à saint Michel | — |
+| `cor-iesu` | invocation *Cor Iesu sacratíssimum* (usage courant) | — |
+| `miserere-nobis-cor-iesu` | réponse *Miserére nobis* (usage courant) | — |
+| `preface-nativite` | préface de la Nativité | — |
+| `preface-epiphanie` | préface de l'Épiphanie | — |
+| `preface-careme` | préface du Carême | — |
+| `preface-croix` | préface de la Sainte Croix | — |
+| `preface-paques` | préface de Pâques | — |
+| `preface-ascension` | préface de l'Ascension | — |
+| `preface-sacre-coeur` | préface du Sacré-Cœur | — |
+| `preface-christ-roi` | préface du Christ-Roi | — |
+| `preface-pentecote` | préface du Saint-Esprit | — |
+| `preface-trinite` | préface de la Très Sainte Trinité | — |
+| `preface-vierge` | préface de la Sainte Vierge | — |
+| `preface-joseph` | préface de saint Joseph | — |
+| `preface-apotres` | préface des Apôtres | — |
+| `preface-defunts` | préface des Défunts | — |
+| `preface-avent` | préface de l'Avent, propre à la France | M10 |

@@ -12,7 +12,7 @@ Le site est statique et fonctionne hors ligne : aucun serveur, aucune connexion,
 |---|---|---|---|
 | Accueil | `index.html` | en ligne | présentation du site et des sections, ordo du jour |
 | Cérémonial | `ceremonial.html` | en ligne | pour chaque fonction de la messe, du servant au célébrant : quoi faire, à quel moment, où et comment |
-| Missel | — | à venir | les textes de la messe en latin et en français, avec leurs rubriques |
+| Missel | `missel.html` | en ligne | l’Ordinaire de la messe en latin et en français, avec ses rubriques et les préfaces ; le propre du jour viendra avec l’Ordo |
 | Ordo | `index.html` (bloc « Ordo du jour ») | en ligne | pour chaque jour : fête, classe, couleur, Gloria, Credo et préface, calculés dans le navigateur |
 
 ### Le Cérémonial
@@ -29,6 +29,10 @@ Le plan du chœur est indicatif : la disposition réelle dépend de chaque égli
 
 Hors périmètre : messes de Requiem, Semaine sainte, ordinations, exposition du Saint-Sacrement, présence ou célébration d’un évêque autre que l’évêque diocésain.
 
+### Le Missel
+
+Vue « Ordinaire » : tout l’Ordinaire de 1962, de l’aspersion aux prières léonines, selon la forme choisie (messe basse, chantée ou solennelle), en latin et en français, latin seul ou français seul, et les préfaces. Le latin vient du Missel romain de 1962 ; la traduction française est révisée ou rédigée pour le site. Vue « Propre » : à venir. Sources, corrections et révisions : `SOURCES-MISSEL.md`.
+
 ### L’Ordo
 
 Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défaut, avec veille, lendemain ou toute autre date), il donne la fête ou la férie, sa classe, la couleur des ornements, le Gloria, le Credo, la préface et le *Communicantes* (commun ou propre, avec le *Hanc igitur* propre le cas échéant). Il suit le calendrier général du Missel romain de 1962 et le code des rubriques de 1960 ; les préfaces de l’Avent et des Saints suivent l’usage de France. Tout est calculé dans le navigateur (`js/ordo/ordo.js`), à partir des fêtes fixes de `js/ordo/sanctoral.js`.
@@ -44,8 +48,8 @@ Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défau
 ## Ouvrir le site
 
 - **En ligne** : https://matteodg3.github.io/adaltaredei/
-- **Sur ordinateur, depuis le dépôt** : double-cliquer sur `index.html` (accueil) ou sur `ceremonial.html` (le Cérémonial).
-- **Sur téléphone, hors ligne** : copier `dist/messe-tridentine.html`, qui contient tout le Cérémonial, sur le téléphone et l’ouvrir avec un navigateur.
+- **Sur ordinateur, depuis le dépôt** : double-cliquer sur `index.html` (accueil), `ceremonial.html` (le Cérémonial) ou `missel.html` (le Missel).
+- **Sur téléphone, hors ligne** : copier `dist/messe-tridentine.html` (tout le Cérémonial) ou `dist/missel.html` (tout le Missel) sur le téléphone et l’ouvrir avec un navigateur.
   - Sur Android, utiliser Chrome ou Firefox.
   - Sur iPhone, l’aperçu de l’app Fichiers peut ne pas exécuter le JavaScript. Dans ce cas, utiliser le lien en ligne.
 
@@ -106,7 +110,7 @@ Le script vérifie que les rôles, les positions, les termes du glossaire et les
 node outils/assembler.js
 ```
 
-Ce script produit `dist/messe-tridentine.html`, un fichier unique qui contient tout le Cérémonial (styles, scripts et police compris). Relancez-le après chaque correction.
+Ce script produit deux fichiers uniques (styles, scripts, données et police compris) : `dist/messe-tridentine.html` pour le Cérémonial et `dist/missel.html` pour le Missel. Relancez-le après chaque correction.
 
 ```
 node outils/contrastes.js

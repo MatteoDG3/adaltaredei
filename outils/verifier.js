@@ -512,6 +512,8 @@ fichiersSite().forEach(function (rel) {
 /* 7. Ordo (js/ordo/) : contrôles détaillés dans outils/verifier-ordo.js */
 var resultatOrdo = require('./verifier-ordo.js')(erreur);
 
+/* 7 bis. Missel (js/donnees-missel/) : contrôles détaillés dans outils/verifier-missel.js */
+var resultatMissel = require('./verifier-missel.js')(erreur, avertir);
 
 /* 8. Application web : contrôles détaillés dans outils/verifier-application.js
    (asynchrone : la simulation du service worker calcule des empreintes) */

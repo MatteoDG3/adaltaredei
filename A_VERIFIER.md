@@ -23,10 +23,11 @@ Ordo : aucun point ouvert après les réponses V120 à V132 (14/12).
 | M07 | `ordinaire.js`, `prefaces.js` (l. 41, 197, 207, 217, 251, 279, 398, 482, 497, 506) | Ponctuation et majuscules : virgules devant les vocatifs (*et vobis, fratres*), *Dómine, sancte Pater, omnípotens ætérne Deus* ou *Dómine sancte, Pater omnípotens, ætérne Deus* dans les préfaces, *Ite, missa est* ou *Missa* ; point-virgule de *et præsta ; ut* (*Corpus tuum*, *Pláceat*) ? | ponctuation de la source |
 | M08 | `ordinaire.js`, Pater (l. 393) | Le prêtre répond-il *Amen* en secret après *Sed líbera nos a malo* ? La source l'omet. | *Amen* ajouté, marqué ‡ |
 | M09 | `ordinaire.js`, postcommunion (l. 489) | *Orémus* suit-il bien *Dóminus vobíscum* avant la postcommunion ? La source l'omet. | *Orémus* ajouté, marqué ‡ |
-| M10 | `prefaces.js`, préface de l'Avent | Texte latin exact et approbation pour la France (propre de France, missel d'autel français vers 1962) ? | à rédiger en phase 4, marquée ‡ |
-| M11 | `prefaces.js`, préface du Très Saint Sacrement | Même question. Au moins deux versions ont circulé en France : laquelle ? | à rédiger en phase 4, marquée ‡ |
-| M12 | `prefaces.js`, préface de la Dédicace | Même question. | à rédiger en phase 4, marquée ‡ |
-| M13 | `prefaces.js`, préface de tous les Saints et des saints Patrons | Même question, avec le titre exact. | à rédiger en phase 4, marquée ‡ |
+| M10 | `prefaces.js`, préface de l'Avent | Texte latin exact et approbation pour la France (propre de France, missel d'autel français vers 1962) ? | rédigée en phase 4 d'après le texte connu, marquée ‡ |
+| M11 | `prefaces.js`, préface du Très Saint Sacrement | Même question. Au moins deux versions ont circulé en France : laquelle ? | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
+| M12 | `prefaces.js`, préface de la Dédicace | Même question. | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
+| M13 | `prefaces.js`, préface de tous les Saints et des saints Patrons | Même question, avec le titre exact. | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
+| M14 | `prefaces.js`, préface de la messe chrismale | Texte latin exact de la préface de la messe chrismale du Jeudi saint dans le Missel de 1962 (ordo de la Semaine sainte de 1955) ? | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
 
 ### Application : à vérifier sur appareil (P…)
 

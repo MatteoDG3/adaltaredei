@@ -1,10 +1,12 @@
 /* =========================================================================
-   assembler.js — Produit un fichier unique pour le téléphone
+   assembler.js — Produit des fichiers uniques pour le téléphone
    -------------------------------------------------------------------------
    Lancer depuis le dossier du projet :   node outils/assembler.js
-   Résultat : dist/messe-tridentine.html, qui contient tout le Cérémonial
-   (ceremonial.html, ses feuilles de style, ses scripts et la police). On
-   peut l'envoyer sur un téléphone et l'ouvrir sans connexion.
+   Résultat, un fichier par page, qui contient la page, ses feuilles de
+   style, ses scripts, ses données et la police. On peut l'envoyer sur un
+   téléphone et l'ouvrir sans connexion :
+     dist/messe-tridentine.html   le Cérémonial (ceremonial.html)
+     dist/missel.html             le Missel (missel.html)
    ========================================================================= */
 
 'use strict';
@@ -13,10 +15,24 @@ var fs = require('fs');
 var path = require('path');
 
 var RACINE = path.join(__dirname, '..');
-var PAGE = 'ceremonial.html';
 function lire(relatif) { return fs.readFileSync(path.join(RACINE, relatif), 'utf8'); }
 
+/* Page du site → fichier produit dans dist/ */
+var PAGES = [
+  { page: 'ceremonial.html', sortie: 'messe-tridentine.html' },
+  { page: 'missel.html', sortie: 'missel.html' }
+];
+
+var dossier = path.join(RACINE, 'dist');
+if (!fs.existsSync(dossier)) fs.mkdirSync(dossier);
+PAGES.forEach(function (p) { assembler(p.page, p.sortie); });
+
+function assembler(PAGE, nomSortie) {
 var html = lire(PAGE);
+
+// Repère lu par les scripts de la page (js/missel.js) : les liens qu'ils
+// construisent vers une autre page du site deviennent du texte simple.
+html = html.replace(/<html\b/, '<html data-fichier-unique');
 
 // 0. Balises de l'application web (manifeste, icônes, theme-color,
 //    js/application.js, lien « Installer l'application ») : elles n'ont pas
@@ -58,11 +74,10 @@ html = html.replace(/<a ([^>]*?)href="([^"#:]+\.html)(?:#[^"]*)?"([^>]*)>([\s\S]
   return '<span ' + (avant + apres).trim() + '>' + texte + '</span>';
 });
 
-var dossier = path.join(RACINE, 'dist');
-if (!fs.existsSync(dossier)) fs.mkdirSync(dossier);
-var sortie = path.join(dossier, 'messe-tridentine.html');
+var sortie = path.join(dossier, nomSortie);
 fs.writeFileSync(sortie, html, 'utf8');
 
-console.log('Fichier unique produit : dist/messe-tridentine.html (' +
+console.log('Fichier unique produit : dist/' + nomSortie + ' (' +
   Math.round(Buffer.byteLength(html, 'utf8') / 1024) + ' Ko, ' + nbScripts + ' scripts et ' +
   nbPolices + ' fichiers de police intégrés ; ' + nbBlocsApplication + ' bloc(s) d’application retiré(s)).');
+}

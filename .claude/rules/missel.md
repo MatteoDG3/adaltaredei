@@ -20,14 +20,14 @@ Deux vues, partagées par un bouton :
 
 | Phase | Contenu | État |
 |---|---|---|
-| 0 | inventaire, règles, conventions, plan | livrée, attend la validation |
-| 1 | page, styles, script, outils ; des prières au bas de l'autel au Credo | à venir |
-| 2 | de l'offertoire à la fin du Canon, préface commune | à venir |
-| 3 | du Pater au dernier évangile, renvoi complet | à venir |
-| 4 | textes rédigés : aspersion, prières léonines, préfaces | à venir |
-| 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | à venir |
+| 0 | inventaire, règles, conventions, plan | validée le 20/12 |
+| 1 | page, styles, script, outils ; des prières au bas de l'autel au Credo | validée le 20/12 |
+| 2 | de l'offertoire à la fin du Canon, préface commune | validée le 20/12 |
+| 3 | du Pater au dernier évangile, renvoi complet | validée le 20/12 |
+| 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; 4 préfaces sans texte (M11–M14) |
+| 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | livrée, attend la validation |
 
-Une phase par échange, validée par l'utilisateur. La section n'est activée (navigation, accueil) qu'en phase 5.
+Une phase par échange, validée par l'utilisateur. Section activée en phase 5 : liens dans la navigation de toutes les pages et dans la liste des sections de l'accueil.
 
 ## Fichiers
 
@@ -37,9 +37,9 @@ Une phase par échange, validée par l'utilisateur. La section n'est activée (n
 | `js/donnees-missel/ordinaire.js` | `MISSEL_ORDINAIRE` : les parties, dans l'ordre |
 | `js/donnees-missel/prefaces.js` | `MISSEL_PREFACES` |
 | `outils/verifier-missel.js` | contrôles, appelés aussi par `outils/verifier.js` |
-| `outils/collationner-missel.js` | compare le latin des données au fichier source |
+| `outils/collationner-missel.js` | compare le latin et le français des données au fichier source |
 | `SOURCES-MISSEL.md` | provenance, corrections, révisions, textes rédigés, plan |
-| `dist/missel.html` | fichier unique hors ligne, produit par `outils/assembler.js` |
+| `dist/missel.html` | fichier unique hors ligne, produit par `node outils/assembler.js` (à relancer après toute modification du Missel) ; les liens vers les autres pages y deviennent du texte simple |
 
 `css/commun.css`, le moteur et les données du Cérémonial ne se modifient pas pour le Missel.
 
@@ -77,9 +77,10 @@ Partie : `{ id, la, fr, section, elements }`. `id` est l'ancre (`ordinaire-…`)
 
 | Champ d'un élément | Valeurs |
 |---|---|
-| `id` | facultatif ; obligatoire si `origine_texte` vaut `claude` ou si `revise` est vrai (repère dans `SOURCES-MISSEL.md`) |
+| `id` | obligatoire pour un texte, unique ; repère dans `SOURCES-MISSEL.md` (révisions, textes rédigés) |
 | `type` | `texte`, `rubrique`, `propre`, `renvoi` |
 | `qui` | `pretre`, `diacre`, `sous_diacre`, `servant`, `peuple`, `choeur`, `tous` |
+| `signe` | `versicule` (℣) ou `repons` (℟), dans un dialogue ; une réponse est aussi mise en retrait |
 | `la`, `fr` | texte ; une rubrique n'a que `fr` ; un élément `propre` n'a que son étiquette (« Introït du jour ») |
 | `formes` | liste parmi `basse`, `chantee`, `solennelle` |
 | `voix` | `haute`, `basse`, `secret`, `chante` |
@@ -88,6 +89,7 @@ Partie : `{ id, la, fr, section, elements }`. `id` est l'ancre (`ordinaire-…`)
 | `origine_texte` | `source`, `claude` |
 | `revise` | `true` si la traduction de la source a été révisée |
 | `note` | facultative |
+| `lien` | rubrique seulement : `{ href: 'ceremonial.html', texte: '…' }` |
 
 - `qui` et `voix` acceptent aussi un objet par forme : `{ basse: 'servant', chantee: 'choeur', solennelle: 'choeur' }`. Ainsi un texte n'est jamais écrit deux fois.
 - `qui` accepte une liste quand deux personnes disent le texte : `['diacre', 'sous_diacre']`.
@@ -101,7 +103,7 @@ Exemple :
   formes: ['basse', 'chantee', 'solennelle'], voix: 'haute', niveau: 'rubrique', origine_texte: 'source' }
 ```
 
-Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, texte_la, texte_fr }`. `id` est le code de l'Ordo (`avent`, `careme`…) ; `origine` vaut `missel_1962` ou `propre_france`. Une préface de France porte la mention « propre à la France », le niveau `a_verifier` et un point M. Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
+Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, revise, note, texte_la, texte_fr }` ; « \n » sépare les paragraphes. La page affiche toutes les préfaces à la suite de la partie `ordinaire-preface`, chacune sous son ancre ; une liste de liens les précède dès qu'il y en a plus d'une. `id` est le code de l'Ordo (`avent`, `careme`…) ; `origine` vaut `missel_1962` ou `propre_france`. Une préface de France porte la mention « propre à la France », le niveau `a_verifier` et un point M. Une préface dont le texte n'est pas établi par une source sûre n'a pas d'entrée : ni texte approximatif, ni titre seul (M11–M14). Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
 
 ## Format prévu pour le propre
 
@@ -142,6 +144,12 @@ Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconn
 - Composants de `commun.css` utilisés tels quels : `.bilingue`, `.rubrique`, `.rubrique-marque`, `.titre-partie-messe`, `.signe-versicule`, `.signe-repons`, `.signe-croix`. Le latin d'un texte suivi est en romain.
 - Réponses distinguées du texte du prêtre par le signe ℟ et la typographie, jamais par la couleur seule.
 - Croix : `+` dans les données ; la police n'a ni ✠ ni ✛.
+- Une ligne en petites capitales (« Prêtre · à voix haute ») dit qui parle et de quelle voix, chaque fois que cela change.
+- Dans une rubrique ou une note, `*mots*` marque des mots latins : en romain dans la rubrique en italique.
+- Plusieurs éléments « usage courant » à la suite : la mention n'est affichée qu'une fois, après le dernier.
+- `<head>` : bloc d'application repris de `ceremonial.html` (`DEBUT APPLICATION` … `FIN APPLICATION`), exigé par `verifier.js`.
+- Paroles de la consécration en capitales, comme dans la source.
+- Au rechargement, la page va elle-même à l'ancre de l'adresse (le contenu est construit par le script), puis y retourne une fois la police chargée.
 - Impression A4 : textes en regard, rubriques en rouge avec un signe lisible en noir et blanc, sans réglages ni sommaire.
 
 ## Points « à vérifier »
@@ -160,7 +168,7 @@ Numérotés M01, M02… dans `A_VERIFIER.md` (V : Cérémonial et Ordo ; P : app
 - qu'aucun élément `propre` ne contient de texte ;
 - qu'aucun fichier de `sources/` n'est suivi par git.
 
-`node outils/collationner-missel.js` compare le latin `source` au fichier source, en tenant compte du tableau des corrections, et liste les autres écarts. Le fichier source n'étant pas publié, l'outil le dit et s'arrête sans erreur s'il est absent.
+`node outils/collationner-missel.js` compare le latin `source` au fichier source, en tenant compte du tableau des corrections, et liste les autres écarts. Pour le français, un élément `source` non révisé doit reprendre la traduction de la source telle quelle, et chaque révision du tableau doit avoir son « avant » dans la source et son « après » dans l'élément. Le fichier source n'étant pas publié, l'outil le dit et s'arrête sans erreur s'il est absent.
 
 ## Interdits
 
