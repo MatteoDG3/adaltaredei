@@ -7,13 +7,14 @@
 - 14/12 : instructions réorganisées (CLAUDE.md commun, .claude/rules/ceremonial.md). Ordo du jour sur l’accueil (demande de l’utilisateur) : js/ordo/, css/ordo.css, .claude/rules/ordo.md ; Communicantes et Hanc igitur propres ; V120–V132 résolus le 14/12 (sources/reponses-V120-V132.md).
 
 ## Tâche en cours
-Ordo livré (calendrier général de 1962) ; à décider : propre de France ou diocésain. Missel à venir.
+Ordo livré (calendrier général de 1962) ; à décider : propre de France ou diocésain. **Missel, phase 0 livrée le 17/12** : .claude/rules/missel.md, SOURCES-MISSEL.md (inventaire, 39 corrections du latin, plan des 57 parties, 5 révisions d’exemple) ; attend la validation avant la phase 1. Traduction française : de l’utilisateur (20/12). Fichiers de sources/ retirés du suivi git (20/12).
 
 ## Décisions prises
 - Composition : tableau « nombre → rôles » (RECAPITULATIF, section 3), repris tel quel. Paires (acolytes, porte-flambeaux) : quand une paire entre, le naviculaire disparaît (repris par le thuriféraire) puis revient au cran suivant.
 - Niveaux : « rubrique » = Missel, CE ou norme de Fortescue ; « usage » = coutumier ; « à vérifier ».
 - « Céroféraire » évité (sens opposés chez Le Vavasseur et dans le CE) ; cérémoniaires et serviteurs de l'évêque comptés comme servants, même si les textes les veulent clercs.
 - Node.js v24, git (main). Moteur pur + Rendu + Interface ; cumul « au titre de » ; captures sur dist/.
+- Missel (17/12) : source dans sources/ (ignoré par git) ; accents aussi sur les capitales ; `qui` et `voix` par forme de messe ; codes des préfaces = ceux de l’Ordo ; Communicantes propres rangés dans le futur propre.
 - Ordo (14/12) : préface de l’Avent au temps de l’Avent, préface des Saints aux fêtes de saints sans préface propre (usage de France) ; pas de commémoraisons affichées ; fête de Ire classe empêchée → 1er jour ni Ire ni IIe classe.
 - Présentation (14/12) : EB Garamond 19 px, vermillon #c2361b / #f0735a, niveau en marge ; pas d’entrée « Accueil » ; police sans « locl » (u→v) ; contrastes : outils/contrastes.js.
 - Phase 2 : « redige » accepte { sansEveque, avecEveque } ; conditions unDesRoles/aucunDesRoles ;
@@ -56,4 +57,4 @@ Ordo livré (calendrier général de 1962) ; à décider : propre de France ou d
   thuriféraire sur le côté des marches ; communion des servants Th-N-A1-A2-Cér ; naviculaire porte-croix sans crucifère.
 
 ## Points ouverts
-Cérémonial : aucun (119 résolus). Ordo : aucun (V120–V132 résolus).
+Cérémonial : aucun (119 résolus). Ordo : aucun (V120–V132 résolus). Missel : M01–M13.

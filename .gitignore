@@ -1,2 +1,5 @@
 node_modules/
 captures/
+
+# Sources de travail, non publiées
+sources/

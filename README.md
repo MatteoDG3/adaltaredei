@@ -142,5 +142,5 @@ Le site est publié par GitHub Pages à partir de la branche `main` de ce dépô
 | `.claude/rules/ceremonial.md`, `.claude/rules/ordo.md` | instructions propres au Cérémonial et à l’Ordo |
 | `RECAPITULATIF.md` | Cérémonial, pour chaque configuration : clergé, servants, cumuls, aspersion, sources |
 | `A_VERIFIER.md` | points douteux, avec la question à poser à un cérémoniaire, et réponses obtenues |
-| `sources/` | réponses complètes du cérémoniaire, avec leurs références |
+| `sources/` | réponses complètes du cérémoniaire et texte source du Missel ; dossier de travail, non publié |
 | `SUIVI.md` | état du projet d’une session à l’autre |

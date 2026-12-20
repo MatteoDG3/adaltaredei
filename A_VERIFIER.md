@@ -1,12 +1,32 @@
 # Points à vérifier auprès d'un cérémoniaire
 
-Chaque point porte un numéro (Vnn) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
+Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
 
 ## Points ouverts
 
 Cérémonial : aucun point ouvert après les réponses V118 et V119 (13/12).
 
 Ordo : aucun point ouvert après les réponses V120 à V132 (14/12).
+
+### Missel : textes de l'Ordinaire (M…)
+
+À contrôler dans un Missel d'autel de 1962. Lignes : fichier source de l'Ordinaire. Détail : `SOURCES-MISSEL.md`.
+
+| N° | Fichier | Question précise | Retenu en attendant |
+|---|---|---|---|
+| M01 | `ordinaire.js`, *Te ígitur* (l. 292) | Lit-on *hæc + sancta sacrifícia illibáta* ? La source omet *sancta*. | texte de la source, marqué ‡ |
+| M02 | `ordinaire.js`, *Símili modo* (l. 330) | Lit-on *manus suas : item tibi grátias agens* ? La source omet *item*. | texte de la source, marqué ‡ |
+| M03 | `ordinaire.js`, *Súpplices* (l. 353) | Lit-on *sacrosánctum Fílii tui Corpus* ? La source omet *tui*. | texte de la source, marqué ‡ |
+| M04 | `ordinaire.js`, *Communicántes* et *Líbera nos* (l. 306, 398) | Le Missel de 1962 imprime-t-il *Genetrícis*, *Genetríce*, ou *Genitrícis*, *Genitríce* ? | graphie de la source (*Geni-*) |
+| M05 | `ordinaire.js`, *Súscipe, sancte Pater* (l. 197) | Le Missel de 1962 imprime-t-il *neglegéntiis* ou *negligéntiis* ? | graphie de la source (*negligéntiis*) |
+| M06 | `ordinaire.js` (l. 3, 35, 181) | Où le Missel de 1962 place-t-il la croix dans *In nómine Patris* (au début des prières), *Adiutórium nostrum* et *Et vitam ventúri sǽculi* ? | place de la source |
+| M07 | `ordinaire.js`, `prefaces.js` (l. 41, 197, 207, 217, 251, 279, 398, 497) | Ponctuation et majuscules : virgules devant les vocatifs (*et vobis, fratres*), *Dómine, sancte Pater, omnípotens ætérne Deus* ou *Dómine sancte, Pater omnípotens, ætérne Deus* dans les préfaces, *Ite, missa est* ou *Missa* ? | ponctuation de la source |
+| M08 | `ordinaire.js`, Pater (l. 393) | Le prêtre répond-il *Amen* en secret après *Sed líbera nos a malo* ? La source l'omet. | *Amen* ajouté, marqué ‡ |
+| M09 | `ordinaire.js`, postcommunion (l. 489) | *Orémus* suit-il bien *Dóminus vobíscum* avant la postcommunion ? La source l'omet. | *Orémus* ajouté, marqué ‡ |
+| M10 | `prefaces.js`, préface de l'Avent | Texte latin exact et approbation pour la France (propre de France, missel d'autel français vers 1962) ? | à rédiger en phase 4, marquée ‡ |
+| M11 | `prefaces.js`, préface du Très Saint Sacrement | Même question. Au moins deux versions ont circulé en France : laquelle ? | à rédiger en phase 4, marquée ‡ |
+| M12 | `prefaces.js`, préface de la Dédicace | Même question. | à rédiger en phase 4, marquée ‡ |
+| M13 | `prefaces.js`, préface de tous les Saints et des saints Patrons | Même question, avec le titre exact. | à rédiger en phase 4, marquée ‡ |
 
 ## Points résolus de l'Ordo (réponses du 14 décembre 2026)
 
