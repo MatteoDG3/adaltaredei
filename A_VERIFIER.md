@@ -23,10 +23,8 @@ Ordo : aucun point ouvert après les réponses V120 à V132 (14/12).
 | M07 | `ordinaire.js`, `prefaces.js` (l. 41, 197, 207, 217, 251, 279, 398, 482, 497, 506) | Ponctuation et majuscules : virgules devant les vocatifs (*et vobis, fratres*), *Dómine, sancte Pater, omnípotens ætérne Deus* ou *Dómine sancte, Pater omnípotens, ætérne Deus* dans les préfaces, *Ite, missa est* ou *Missa* ; point-virgule de *et præsta ; ut* (*Corpus tuum*, *Pláceat*) ? | ponctuation de la source |
 | M08 | `ordinaire.js`, Pater (l. 393) | Le prêtre répond-il *Amen* en secret après *Sed líbera nos a malo* ? La source l'omet. | *Amen* ajouté, marqué ‡ |
 | M09 | `ordinaire.js`, postcommunion (l. 489) | *Orémus* suit-il bien *Dóminus vobíscum* avant la postcommunion ? La source l'omet. | *Orémus* ajouté, marqué ‡ |
-| M10 | `prefaces.js`, préface de l'Avent | Texte latin exact et approbation pour la France (propre de France, missel d'autel français vers 1962) ? | rédigée en phase 4 d'après le texte connu, marquée ‡ |
-| M11 | `prefaces.js`, préface du Très Saint Sacrement | Même question. Au moins deux versions ont circulé en France : laquelle ? | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
-| M12 | `prefaces.js`, préface de la Dédicace | Même question. | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
-| M13 | `prefaces.js`, préface de tous les Saints et des saints Patrons | Même question, avec le titre exact. | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
+| M12 | `prefaces.js`, préface de la Dédicace | Choix fait le 20/12 : texte de l'usage de France, continu, *Hæc est arca…* et *Hæc fidelíter in terris…* sans parenthèses. Reste à transmettre : le texte complet, latin et français. | non rédigée : la réponse du 20/12 ne contient pas le texte |
+| M13 | `prefaces.js`, préface de tous les Saints et des saints Patrons | Texte latin exact et titre, d'après un missel français de 1962 ? La version de *Quo magis* (2020) est écartée. | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
 | M14 | `prefaces.js`, préface de la messe chrismale | Texte latin exact de la préface de la messe chrismale du Jeudi saint dans le Missel de 1962 (ordo de la Semaine sainte de 1955) ? | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni |
 
 ### Application : à vérifier sur appareil (P…)
@@ -44,6 +42,15 @@ Points de l'application web (`.claude/rules/application.md`), à confirmer sur u
 | P08 | `installer.html` (iPhone : données séparées, copie effacée) | Sur iPhone, l'application installée garde-t-elle un thème et une sélection du Cérémonial distincts de Safari, et effacer les données de Safari laisse-t-il intacte sa copie hors ligne ? Dans Safari seul, la copie hors ligne disparaît-elle après quelques semaines sans visite ? | iPhone, Safari et application installée |
 | P09 | `installer.html`, `js/application.js` (bouton d'installation) | Sur Android avec Chrome, le bouton « Installer l'application » d'`installer.html` apparaît-il après une visite, ouvre-t-il la fenêtre d'installation du navigateur, et disparaît-il une fois l'application installée ? | Android (Chrome), ordinateur (Chrome, Edge) |
 | P03 | `outils/icones.js` (version simplifiée) | Dans la barre d'onglets, l'icône de 32 px et le SVG (prêtre seul, hostie, chasuble à croix) se lisent-ils, sur barre claire et sur barre sombre ? | Chrome et Safari, ordinateur et téléphone |
+
+## Points résolus du Missel (réponses du 20 décembre 2026)
+
+Détail et sources : `sources/reponses-M10-M13.md`. Règle : usage de France de 1962 ; les textes du décret *Quo magis* (2020) ne sont pas repris.
+
+| N° | Réponse retenue | Appliqué dans |
+|---|---|---|
+| M10 | Préface de l'Avent : *Quem pérdito hóminum géneri Salvatórem…*, sans changement. Mêmes mots que le Missel de Paris de 1738. | `prefaces.js`, `preface-avent` |
+| M11 | Préface du Très Saint Sacrement : version française (*verum æternúmque Pontíficem…*), *primus óbtulit, et primus dócuit*, sans virgule après *pro nobis*. D'après un missel Mame de 1963, supposé représentatif de l'usage de 1962. Traduction du site. | `prefaces.js`, `preface-saint-sacrement` |
 
 ## Points résolus de l'Ordo (réponses du 14 décembre 2026)
 

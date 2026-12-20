@@ -2,7 +2,7 @@
 
 Ce fichier dit d'où vient chaque texte du Missel (`missel.html`) et ce qui a été changé. Les tableaux servent aussi aux contrôles : `outils/collationner-missel.js` lit le tableau des corrections du latin, `outils/verifier-missel.js` lit celui des révisions et la liste des textes rédigés. Garder leur forme.
 
-État : phases 1 à 5 livrées (Ordinaire complet, aspersion, prières léonines, 16 préfaces ; collationnement complet du latin et du français ; section activée).
+État : phases 1 à 5 livrées (Ordinaire complet, aspersion, prières léonines, 17 préfaces ; collationnement complet du latin et du français ; section activée).
 
 ## 1. Fichier source
 
@@ -220,12 +220,12 @@ Ancre : `ordinaire-preface-<code>`. Les codes sont ceux que l'Ordo emploie déj�
 | `joseph` | de saint Joseph | Missel de 1962 | rédigée (phase 4) |
 | `apotres` | des Apôtres | Missel de 1962 | rédigée (phase 4) |
 | `defunts` | des Défunts | Missel de 1962 | rédigée (phase 4) |
-| `avent` | de l'Avent | propre à la France | rédigée (phase 4), M10 |
-| `saint-sacrement`* | du Très Saint Sacrement | propre à la France | non rédigée, M11 |
-| `dedicace`* | de la Dédicace | propre à la France | non rédigée, M12 |
+| `avent` | de l'Avent | propre à la France | rédigée (phase 4), M10 résolu |
+| `saint-sacrement`* | du Très Saint Sacrement | propre à la France | latin retenu par l'utilisateur, traduction du site, M11 résolu |
+| `dedicace`* | de la Dédicace | propre à la France | texte à transmettre, M12 |
 | `saints` | de tous les Saints et des saints Patrons | propre à la France | non rédigée, M13 |
 
-Soit 16 préfaces de 1962 et 4 préfaces de France. En phase 4, 14 préfaces de 1962 et celle de l'Avent ont été rédigées ; quatre restent sans texte faute de source imprimée sûre (M11 à M14) : la page n'affiche rien plutôt qu'un texte incertain, et l'Ordo n'affichera pas de lien vers elles tant qu'elles manquent. Les préfaces ajoutées en 2020 par le décret *Quo magis* sont postérieures au Missel de 1962 : elles ne sont pas reprises comme telles. Trois d'entre elles portent sur les mêmes sujets que des préfaces de France (Saint-Sacrement, Dédicace, Saints) ; leur texte pourra servir de comparaison.
+Soit 16 préfaces de 1962 et 4 préfaces de France. En phase 4, 14 préfaces de 1962 et celle de l'Avent ont été rédigées ; celle du Saint-Sacrement a été ajoutée le 20/12 (M11) ; trois restent sans texte faute de source sûre (M12 à M14) : la page n'affiche rien plutôt qu'un texte incertain, et l'Ordo n'affichera pas de lien vers elles tant qu'elles manquent. Les préfaces ajoutées en 2020 par le décret *Quo magis* sont postérieures au Missel de 1962 : elles ne sont pas reprises comme telles. Trois d'entre elles portent sur les mêmes sujets que des préfaces de France (Saint-Sacrement, Dédicace, Saints) ; leur texte est écarté (décision du 20/12 : usage de France de 1962).
 
 ## 8. Messe basse, chantée, solennelle
 
@@ -376,4 +376,5 @@ Les préfaces rédigées suivent la coupe de l'édition typique (*Dómine sancte
 | `preface-joseph` | préface de saint Joseph | — |
 | `preface-apotres` | préface des Apôtres | — |
 | `preface-defunts` | préface des Défunts | — |
-| `preface-avent` | préface de l'Avent, propre à la France | M10 |
+| `preface-avent` | préface de l'Avent, propre à la France | M10 résolu |
+| `preface-saint-sacrement` | préface du Très Saint Sacrement, propre à la France (latin retenu par l'utilisateur, traduction du site) | M11 résolu |

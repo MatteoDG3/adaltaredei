@@ -24,7 +24,7 @@ Deux vues, partagées par un bouton :
 | 1 | page, styles, script, outils ; des prières au bas de l'autel au Credo | validée le 20/12 |
 | 2 | de l'offertoire à la fin du Canon, préface commune | validée le 20/12 |
 | 3 | du Pater au dernier évangile, renvoi complet | validée le 20/12 |
-| 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; 4 préfaces sans texte (M11–M14) |
+| 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; 3 préfaces sans texte (M12–M14) |
 | 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | livrée, attend la validation |
 
 Une phase par échange, validée par l'utilisateur. Section activée en phase 5 : liens dans la navigation de toutes les pages et dans la liste des sections de l'accueil.
@@ -103,7 +103,7 @@ Exemple :
   formes: ['basse', 'chantee', 'solennelle'], voix: 'haute', niveau: 'rubrique', origine_texte: 'source' }
 ```
 
-Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, revise, note, texte_la, texte_fr }` ; « \n » sépare les paragraphes. La page affiche toutes les préfaces à la suite de la partie `ordinaire-preface`, chacune sous son ancre ; une liste de liens les précède dès qu'il y en a plus d'une. `id` est le code de l'Ordo (`avent`, `careme`…) ; `origine` vaut `missel_1962` ou `propre_france`. Une préface de France porte la mention « propre à la France », le niveau `a_verifier` et un point M. Une préface dont le texte n'est pas établi par une source sûre n'a pas d'entrée : ni texte approximatif, ni titre seul (M11–M14). Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
+Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, revise, note, texte_la, texte_fr }` ; « \n » sépare les paragraphes. La page affiche toutes les préfaces à la suite de la partie `ordinaire-preface`, chacune sous son ancre ; une liste de liens les précède dès qu'il y en a plus d'une. `id` est le code de l'Ordo (`avent`, `careme`…) ; `origine` vaut `missel_1962` ou `propre_france`. Une préface de France porte la mention « propre à la France » ; elle a le niveau `a_verifier` et un point M, puis, une fois le point résolu, le niveau `rubrique` et une note. Elle suit l'usage de France de 1962, jamais les textes de *Quo magis* (2020). Une préface dont le texte n'est pas établi par une source sûre n'a pas d'entrée : ni texte approximatif, ni titre seul (M12–M14). Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
 
 ## Format prévu pour le propre
 
@@ -164,7 +164,7 @@ Numérotés M01, M02… dans `A_VERIFIER.md` (V : Cérémonial et Ordo ; P : app
 - que chaque forme de messe donne une messe complète, du début à la fin ;
 - la correspondance, dans les deux sens, entre les éléments `a_verifier` et les points M ouverts ; un point d'une phase à venir donne un simple avertissement ;
 - que chaque texte `claude` figure dans la liste, et chaque texte `revise` dans le tableau, de `SOURCES-MISSEL.md` ;
-- que chaque préface de France a son point M ;
+- que chaque préface de France a son point M, ouvert ou résolu ;
 - qu'aucun élément `propre` ne contient de texte ;
 - qu'aucun fichier de `sources/` n'est suivi par git.
 

@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '933960a80828';
+const VERSION = '99c7caf3fa25';
 const FICHIERS = [
   ['./ceremonial.html', 'b55ed235f174'],
   ['./css/accueil.css', 'ea2e2c6e10df'],
@@ -53,7 +53,7 @@ const FICHIERS = [
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/donnees-missel/ordinaire.js', '2d3c4fea09e3'],
-  ['./js/donnees-missel/prefaces.js', '4e6cc24100e7'],
+  ['./js/donnees-missel/prefaces.js', '3d3e679b160a'],
   ['./js/donnees/aspersion.js', '21b4f3f48f20'],
   ['./js/donnees/basse.js', 'aa097aa63035'],
   ['./js/donnees/chantee.js', 'b3aab1051ed3'],

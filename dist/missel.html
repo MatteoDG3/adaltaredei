@@ -2584,7 +2584,8 @@ var MISSEL_ORDINAIRE = (function () {
      origine        missel_1962 ou propre_france
      origine_texte  source (fichier de l'utilisateur) ou claude (rédigé)
      niveau         rubrique ou a_verifier (avec ref : point M) ;
-                    une préface propre à la France est toujours a_verifier
+                    une préface propre à la France est a_verifier tant que
+                    son point M n'est pas résolu dans A_VERIFIER.md
      revise         true si la traduction de la source a été révisée
      note           facultative
      texte_la, texte_fr  « \n » = nouveau paragraphe
@@ -2593,8 +2594,7 @@ var MISSEL_ORDINAIRE = (function () {
    Préface commune : texte de la source. Les autres : textes rédigés pour le
    site (latin de l'édition typique de 1962 ou du propre de France,
    traduction du site), listés dans SOURCES-MISSEL.md. Non rédigées faute de
-   source imprimée sûre : chrismale (M14), saint-sacrement (M11),
-   dedicace (M12), saints (M13).
+   source sûre : chrismale (M14), dedicace (M12), saints (M13).
 
    Pour ne pas répéter les mêmes phrases, le début et les conclusions
    communes sont des constantes (DEBUT_LA, FIN_ANGES_LA…).
@@ -2700,13 +2700,21 @@ var MISSEL_PREFACES = (function () {
   /* ----- Préfaces propres à la France ----- */
 
   { id: 'avent', la: 'Præfátio de Advéntu', fr: 'Préface de l’Avent',
-    origine: 'propre_france', origine_texte: 'claude', niveau: 'a_verifier', ref: 'M10',
-    note: 'Propre à la France, et non du Missel de 1962 pour l’Église universelle. Texte et approbation à contrôler dans un missel d’autel français.',
+    origine: 'propre_france', origine_texte: 'claude', niveau: 'rubrique',
+    note: 'En usage en France ; absente du Missel de 1962 pour l’Église universelle.',
     texte_la: DEBUT_LA + 'per Christum Dóminum nostrum. Quem pérdito hóminum géneri Salvatórem miséricors et fidélis promisísti : cuius véritas instrúeret ínscios, sánctitas iustificáret ímpios, virtus adiuváret infírmos. Dum ergo prope est ut véniat quem missúrus es, et dies affúlget liberatiónis nostræ, in hac promissiónum tuárum fide, piis gáudiis exsultámus.\n' + FIN_ANGES_LA,
-    texte_fr: DEBUT_FR + 'par le Christ notre Seigneur, que, dans votre miséricorde et votre fidélité, vous avez promis comme Sauveur au genre humain perdu, afin que sa vérité instruise les ignorants, que sa sainteté justifie les impies, que sa force secoure les faibles. Maintenant donc que s’approche la venue de celui que vous allez envoyer, et que luit le jour de notre délivrance, dans la foi en vos promesses, nous exultons de saintes joies.\n' + FIN_ANGES_FR }
+    texte_fr: DEBUT_FR + 'par le Christ notre Seigneur, que, dans votre miséricorde et votre fidélité, vous avez promis comme Sauveur au genre humain perdu, afin que sa vérité instruise les ignorants, que sa sainteté justifie les impies, que sa force secoure les faibles. Maintenant donc que s’approche la venue de celui que vous allez envoyer, et que luit le jour de notre délivrance, dans la foi en vos promesses, nous exultons de saintes joies.\n' + FIN_ANGES_FR },
 
-  /* Non rédigées, faute de source imprimée sûre : chrismale (M14),
-     saint-sacrement (M11), dedicace (M12), saints (M13). */
+  /* Latin retenu par l'utilisateur (M11, 20/12), début compris : il ne suit
+     pas la ponctuation de DEBUT_LA. Traduction du site. */
+  { id: 'saint-sacrement', la: 'Præfátio de sanctíssimo Sacraménto', fr: 'Préface du Très Saint Sacrement',
+    origine: 'propre_france', origine_texte: 'claude', niveau: 'rubrique',
+    note: 'En usage en France (texte d’un missel Mame de 1963) ; absente du Missel de 1962 pour l’Église universelle.',
+    texte_la: 'Vere dignum et iustum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere : Dómine, sancte Pater, omnípotens ætérne Deus : per Christum Dóminum nostrum, verum æternúmque Pontíficem, et solum sine peccáti mácula Sacerdótem. Qui in novíssima cena formam sacrifícii perénnis instítuens, hóstiam se tibi primus óbtulit, et primus dócuit offérri. Cuius carne pro nobis immoláta dum páscimur, roborámur, et fuso sánguine dum potámur, ablúimur.\n' + FIN_ANGES_LA,
+    texte_fr: DEBUT_FR + 'par le Christ notre Seigneur, Pontife véritable et éternel, et seul Prêtre exempt de la tache du péché. À la dernière Cène, instituant la forme du sacrifice perpétuel, il s’est le premier offert à vous comme victime, et le premier il a enseigné à l’offrir. Quand nous mangeons sa chair immolée pour nous, nous sommes fortifiés ; et quand nous buvons son sang répandu, nous sommes purifiés.\n' + FIN_ANGES_FR }
+
+  /* Non rédigées, faute de source sûre : chrismale (M14), dedicace (M12),
+     saints (M13). */
   ];
 })();
 

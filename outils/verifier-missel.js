@@ -20,7 +20,8 @@
         est dans la liste de la partie 10, chaque texte révisé (revise) dans
         le tableau de la partie 9 ;
      6. les préfaces : champs, origine ; une préface propre à la France a
-        le niveau a_verifier et un point M ;
+        le niveau a_verifier et un point M, ou bien une note et une réponse
+        dans les points résolus du Missel (« preface-<id> ») ;
      7. aucun fichier de sources/ n'est suivi par git.
    ========================================================================= */
 
@@ -96,6 +97,9 @@ module.exports = function (erreur, avertir) {
   }
   var idsRevises = idsCites(partieDuDocument(9));
   var idsRediges = idsCites(partieDuDocument(10));
+
+  /* Points résolus du Missel */
+  var pointsResolus = (aVerifier.split(/^## Points résolus du Missel.*$/m)[1] || '').split(/^## /m)[0];
 
   /* Points M ouverts (avant « ## Points résolus ») */
   var ouverts = {};
@@ -217,7 +221,10 @@ module.exports = function (erreur, avertir) {
     if (ORIGINES_PREFACE.indexOf(p.origine) === -1) erreur(ou + ' : origine invalide « ' + p.origine + ' »');
     if (ORIGINES_TEXTE.indexOf(p.origine_texte) === -1) erreur(ou + ' : origine_texte invalide « ' + p.origine_texte + ' »');
     if (NIVEAUX.indexOf(p.niveau) === -1) erreur(ou + ' : niveau invalide « ' + p.niveau + ' »');
-    if (p.origine === 'propre_france' && p.niveau !== 'a_verifier') erreur(ou + ' : une préface propre à la France est « à vérifier »');
+    if (p.origine === 'propre_france' && p.niveau !== 'a_verifier') {
+      if (pointsResolus.indexOf('`preface-' + p.id + '`') === -1) erreur(ou + ' : une préface propre à la France est « à vérifier » tant que « preface-' + p.id + ' » n’est pas dans les points résolus du Missel (A_VERIFIER.md)');
+      if (!p.note) erreur(ou + ' : une préface propre à la France a une note qui le dit');
+    }
     if (p.niveau === 'a_verifier') employerPoint(p.ref, ou);
     if (p.revise !== undefined && p.revise !== true) erreur(ou + ' : revise doit valoir true');
     if (p.revise && !idsRevises['preface-' + p.id]) erreur(ou + ' : préface révisée absente du tableau des révisions de SOURCES-MISSEL.md (partie 9, « preface-' + p.id + ' »)');
