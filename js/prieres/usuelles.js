@@ -15,6 +15,12 @@ var PRIERES_USUELLES = (function () {
   var ACTE = { type: 'rubrique', niveau: 'usage_courant',
     fr: 'Le français est l’acte récité en France ; il ne traduit pas mot à mot le latin.' };
 
+  /* Écriture abrégée des éléments */
+  function RUB(fr) { return { type: 'rubrique', niveau: 'rubrique', fr: fr }; }
+  function VERSET(la, fr) { return { type: 'texte', signe: 'versicule', la: la, fr: fr }; }
+  function REPONS(la, fr) { return { type: 'texte', signe: 'repons', la: la, fr: fr }; }
+  var AMEN = REPONS('Amen.', 'Ainsi soit-il.');
+
   return {
     id: 'usuelles',
     fr: 'Prières usuelles',
@@ -237,14 +243,14 @@ var PRIERES_USUELLES = (function () {
       {
         id: 'de-profundis',
         la: 'De profúndis',
-        fr: 'De profundis',
+        fr: 'Prière pour les défunts',
         origine: {
-          la: 'psaume 129 de la Vulgate, bréviaire ; Réquiem ætérnam : Enchiridion indulgentiarum (1952)',
-          fr: 'version traditionnelle, Paroissiens romains (1866, 1872 et 1890)'
+          la: 'psaume 129 de la Vulgate, bréviaire ; versets et oraison Fidélium : Enchiridion indulgentiarum (1952), accents d’après le Rituel romain (Weller)',
+          fr: 'psaume : version traditionnelle, Paroissiens romains (1866, 1872 et 1890) ; oraison : celle des litanies des Saints (site) ; versets rédigés pour le site'
         },
         elements: [
           { type: 'rubrique', niveau: 'rubrique',
-            fr: 'Psaume 129. Quand on le dit pour les défunts, le verset *Réquiem ætérnam* remplace le *Glória Patri*.' },
+            fr: 'Psaume 129, puis les versets et l’oraison pour les défunts. Le verset *Réquiem ætérnam* remplace le *Glória Patri*.' },
           { type: 'texte',
             la: 'De profúndis clamávi ad te, Dómine : Dómine, exáudi vocem meam.',
             fr: 'Du fond de l’abîme j’ai crié vers vous, Seigneur : Seigneur, écoutez ma voix.' },
@@ -275,10 +281,18 @@ var PRIERES_USUELLES = (function () {
           { type: 'texte', signe: 'repons',
             la: 'Et lux perpétua lúceat eis.',
             fr: 'Et que la lumière éternelle les éclaire.' },
+          VERSET('A porta ínferi.', 'Des portes de l’enfer.'),
+          REPONS('Érue, Dómine, ánimas eórum.', 'Délivrez, Seigneur, leurs âmes.'),
           { type: 'texte', signe: 'versicule',
             la: 'Requiéscant in pace.',
             fr: 'Qu’ils reposent en paix.' },
-          { type: 'texte', signe: 'repons', la: 'Amen.', fr: 'Ainsi soit-il.' }
+          { type: 'texte', signe: 'repons', la: 'Amen.', fr: 'Ainsi soit-il.' },
+          VERSET('Dómine, exáudi oratiónem meam.', 'Seigneur, exaucez ma prière.'),
+          REPONS('Et clamor meus ad te véniat.', 'Et que mon cri parvienne jusqu’à vous.'),
+          { type: 'texte',
+            la: 'Orémus.\nFidélium, Deus, ómnium Cónditor et Redémptor, animábus famulórum famularúmque tuárum remissiónem cunctórum tríbue peccatórum : ut indulgéntiam, quam semper optavérunt, piis supplicatiónibus consequántur. Qui vivis et regnas in sǽcula sæculórum.',
+            fr: 'Prions.\nÔ Dieu, Créateur et Rédempteur de tous les fidèles, accordez aux âmes de vos serviteurs et de vos servantes la rémission de tous leurs péchés ; afin qu’elles obtiennent, par nos pieuses supplications, le pardon qu’elles ont toujours désiré. Vous qui vivez et régnez dans les siècles des siècles.' },
+          AMEN
         ]
       },
       {
@@ -307,6 +321,69 @@ var PRIERES_USUELLES = (function () {
           { type: 'texte',
             la: 'Ágimus tibi grátias, omnípotens Deus, pro univérsis benefíciis tuis : qui vivis et regnas in sǽcula sæculórum. Amen.',
             fr: 'Nous vous rendons grâces de tous vos bienfaits, Dieu tout-puissant, qui vivez et régnez dans les siècles des siècles. Ainsi soit-il.' }
+        ]
+      },
+      {
+        /* Forme du Rituel romain pour le repas de midi, sans ce qui est
+           propre aux communautés : demande du lecteur (Iube, domne), Tu autem,
+           psaumes et versets ajoutés après le repas. */
+        id: 'benediction-de-la-table',
+        la: 'Benedíctio mensæ',
+        fr: 'Bénédiction de la table',
+        origine: {
+          la: 'bénédiction de la table du Rituel romain, édition de Weller (1950-1952) ; recoupée avec les Benedictiones mensæ du monastère de Nursie (2008)',
+          fr: 'Bénédic et Ágimus : version traditionnelle, Paroissien romain (1866) ; Retribúere : celle des litanies des Saints (site) ; le reste rédigé pour le site'
+        },
+        elements: [
+          RUB('Forme du Rituel romain, où le prêtre conduit la prière et les autres répondent.'),
+          { type: 'rubrique', niveau: 'usage_courant',
+            fr: 'En famille, celui qui préside le repas dit la part du prêtre.' },
+          RUB('Avant le repas.'),
+          VERSET('Benedícite.', 'Bénissez.'),
+          REPONS('Benedícite.', 'Bénissez.'),
+          RUB('Celui qui conduit commence, et tous continuent :'),
+          { type: 'texte',
+            la: 'Óculi ómnium in te sperant, Dómine, et tu das escam illórum in témpore opportúno.\nÁperis tu manum tuam, et imples omne ánimal benedictióne.',
+            fr: 'Les yeux de tous espèrent en vous, Seigneur, et vous leur donnez leur nourriture au temps voulu.\nVous ouvrez votre main, et vous comblez de bénédiction tout être vivant.' },
+          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
+          { type: 'texte',
+            la: 'Kýrie, eléison. Christe, eléison. Kýrie, eléison.',
+            fr: 'Seigneur, ayez pitié de nous. Christ, ayez pitié de nous. Seigneur, ayez pitié de nous.' },
+          RUB('Le *Pater noster* se dit en secret jusqu’à *Et ne nos indúcas in tentatiónem*.'),
+          { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
+          VERSET('Et ne nos indúcas in tentatiónem.', 'Et ne nous laissez pas succomber à la tentation.'),
+          REPONS('Sed líbera nos a malo.', 'Mais délivrez-nous du mal.'),
+          { type: 'texte',
+            la: 'Orémus.\nBénedic, Dómine, nos, et hæc tua dona, quæ de tua largitáte sumus sumptúri. Per Christum Dóminum nostrum.',
+            fr: 'Prions.\nBénissez-nous, Seigneur, et bénissez en même temps les aliments que votre libéralité nous accorde. Par Jésus-Christ Notre-Seigneur.' },
+          AMEN,
+          RUB('Bénédiction :'),
+          { type: 'texte',
+            la: 'Mensæ cæléstis partícipes fáciat nos Rex ætérnæ glóriæ.',
+            fr: 'Que le Roi de l’éternelle gloire nous fasse prendre part à la table du ciel.' },
+          AMEN,
+          RUB('Au repas du soir, le Rituel donne d’autres versets : *Edent páuperes* au lieu d’*Óculi ómnium*, et pour la bénédiction *Ad cœnam vitæ ætérnæ perdúcat nos Rex ætérnæ glóriæ*.'),
+          RUB('Après le repas.'),
+          VERSET('Confiteántur tibi, Dómine, ómnia ópera tua.', 'Que toutes vos œuvres vous louent, Seigneur.'),
+          REPONS('Et sancti tui benedícant tibi.', 'Et que vos saints vous bénissent.'),
+          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
+          { type: 'texte',
+            la: 'Ágimus tibi grátias, omnípotens Deus, pro univérsis benefíciis tuis : qui vivis et regnas in sǽcula sæculórum.',
+            fr: 'Nous vous rendons grâces de tous vos bienfaits, Dieu tout-puissant, qui vivez et régnez dans les siècles des siècles.' },
+          AMEN,
+          RUB('Le Rituel ajoute ici le psaume 50 ou le psaume 116, le *Kýrie*, le *Pater noster* et des versets ; cette forme courte les omet.'),
+          { type: 'texte',
+            la: 'Retribúere dignáre, Dómine, ómnibus nobis bona faciéntibus propter nomen tuum, vitam ætérnam.',
+            fr: 'Daignez, Seigneur, pour la gloire de votre nom, donner en récompense la vie éternelle à tous ceux qui nous font du bien.' },
+          AMEN,
+          VERSET('Benedicámus Dómino.', 'Bénissons le Seigneur.'),
+          REPONS('Deo grátias.', 'Nous rendons grâces à Dieu.'),
+          VERSET('Fidélium ánimæ per misericórdiam Dei requiéscant in pace.', 'Que les âmes des fidèles défunts, par la miséricorde de Dieu, reposent en paix.'),
+          AMEN,
+          RUB('Le *Pater noster* se dit tout entier en secret.'),
+          { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
+          VERSET('Deus det nobis suam pacem.', 'Que Dieu nous donne sa paix.'),
+          AMEN
         ]
       }
     ]

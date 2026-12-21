@@ -53,10 +53,26 @@
     return '<div class="element texte"><div class="bilingue">' + lien('la') + lien('fr') + '</div></div>';
   }
 
+  /* Série d'invocations d'une litanie. Le répons n'est écrit qu'à la première
+     ligne, et à une ligne qui en a un autre ; les suivantes finissent par une
+     virgule. */
+  function rendreInvocations(el) {
+    return '<div class="element invocations">' + el.lignes.map(function (ligne, i) {
+      var repons = ligne[2] || (i === 0 ? el.repons : null);
+      function paragraphe(langue, texte) {
+        var fin = el.repons ? ',' : '';
+        if (repons) fin += ' <span class="signe-repons" aria-label="Répons">℟.</span> ' + Textes.formaterTexte(repons[langue]);
+        return '<p lang="' + langue + '">' + Textes.formaterTexte(texte) + fin + '</p>';
+      }
+      return '<div class="bilingue">' + paragraphe('la', ligne[0]) + paragraphe('fr', ligne[1]) + '</div>';
+    }).join('') + '</div>';
+  }
+
   function rendreElements(priere) {
     return priere.elements.map(function (el) {
       if (el.type === 'rubrique') return Textes.rendreRubrique(el);
       if (el.type === 'renvoi') return rendreRenvoi(el);
+      if (el.type === 'invocations') return rendreInvocations(el);
       return Textes.rendreTexte(el, '');
     }).join('');
   }

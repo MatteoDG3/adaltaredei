@@ -23,6 +23,10 @@
 /* Une prière dite de suite : lignes plus rapprochées que dans l'Ordinaire */
 .priere .element { margin-bottom: var(--espace-2); }
 
+/* Litanies : une invocation par ligne, lignes rapprochées */
+.invocations .bilingue { margin-bottom: var(--espace-1); }
+.invocations .bilingue > [lang="fr"] { margin-top: 0; }
+
 /* Prière appelée par une autre : lien vers son texte */
 .lien-priere { display: inline-block; padding: 0.3em 0; }
 

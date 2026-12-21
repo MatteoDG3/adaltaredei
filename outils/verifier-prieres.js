@@ -15,7 +15,9 @@
         lignes, renvois et liens internes existants ;
      5. le latin : accents toniques présents, un seul par mot ; graphie en i ;
      6. les textes abrégés (« etc. », points de suspension) sont refusés ;
-     7. les litanies : aucune invocation ajoutée après 1962 ;
+     7. les litanies : aucune invocation ajoutée après 1962 ; nombre
+        d'invocations de chaque série ; répons à la première seulement, et
+        rubrique qui dit de le répéter ;
      8. les points « à vérifier » : chaque élément a_verifier renvoie à un
         point Q ouvert de A_VERIFIER.md, et chaque point Q ouvert est employé
         (sinon avertissement).
@@ -32,7 +34,8 @@ var CHAMPS_PRIERE = ['id', 'la', 'fr', 'origine', 'elements'];
 var CHAMPS_ELEMENT = {
   texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note'],
   rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
-  renvoi: ['type', 'cible', 'la', 'fr']
+  renvoi: ['type', 'cible', 'la', 'fr'],
+  invocations: ['type', 'lignes', 'repons']
 };
 var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
 var SIGNES = ['versicule', 'repons'];
@@ -45,6 +48,18 @@ var INVOCATIONS_EXCLUES = [
   'custos redemptoris', 'serve christi', 'minister salutis', 'fulcimen in difficultatibus',
   'patrone exsulum', 'patrone afflictorum', 'patrone pauperum'
 ];
+
+/* Nombre d'invocations des séries qui ont un répons, après celles de la
+   Trinité, compté dans les livres de 1962 */
+var INVOCATIONS = {
+  'litanies-saint-nom-de-jesus': [38, 21],
+  'litanies-sacre-coeur': [33],
+  'litanies-precieux-sang': [24],
+  'litanies-sainte-vierge': [49],
+  'litanies-saint-michel': [22],
+  'litanies-saint-joseph': [26],
+  'litanies-des-saints': [63, 21, 18]
+};
 
 function sansAccents(s) {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/æ/g, 'ae').replace(/œ/g, 'oe');
@@ -148,7 +163,40 @@ module.exports = function (erreur, avertir) {
     });
   }
 
-  /* ---- 4, 6 et 7. Prières ---- */
+  /* ---- 7. Litanies ---- */
+  function controlerInvocations(el, oe) {
+    if (!Array.isArray(el.lignes) || !el.lignes.length) { erreur(oe + ' : aucune invocation'); return; }
+    function paire(la, fr, ou) {
+      bilan.textes++;
+      if (!la || !fr) { erreur(ou + ' : latin ou français vide'); return; }
+      controlerLatin(la, ou);
+      if (/\betc\b|…|\.\.\.|\n/i.test(la + ' ' + fr)) erreur(ou + ' : texte abrégé ou sur deux lignes');
+      INVOCATIONS_EXCLUES.forEach(function (inv) {
+        if (sansAccents(la).indexOf(inv) !== -1) erreur(ou + ' : invocation postérieure à 1962 « ' + inv + ' »');
+      });
+    }
+    if (el.repons) paire(el.repons.la, el.repons.fr, oe + ', répons');
+    el.lignes.forEach(function (ligne, i) {
+      var ou = oe + ', invocation ' + (i + 1);
+      paire(ligne[0], ligne[1], ou);
+      if (ligne[2]) paire(ligne[2].la, ligne[2].fr, ou + ', répons');
+      [ligne[0], ligne[1]].forEach(function (t) {
+        if (el.repons ? /[.,;:]$/.test(t) : !/\.$/.test(t)) erreur(ou + ' : ponctuation finale « ' + t + ' »');
+      });
+    });
+  }
+
+  function controlerLitanie(p, ou) {
+    var series = p.elements.filter(function (el) { return el.type === 'invocations' && el.repons; });
+    var nombres = series.slice(1).map(function (el) { return el.lignes.length; }).join(', ');
+    var attendus = (INVOCATIONS[p.id] || []).join(', ');
+    if (!series.length || series[0].lignes.length !== 4) erreur(ou + ' : la première série doit être celle de la Trinité');
+    if (nombres !== attendus) erreur(ou + ' : ' + nombres + ' invocations, ' + (attendus || 'aucune') + ' attendues');
+    var repeter = p.elements.findIndex(function (el) { return el.type === 'rubrique' && /se répète après chacune/.test(el.fr); });
+    if (repeter === -1 || repeter > p.elements.indexOf(series[0])) erreur(ou + ' : rubrique « le répons se répète après chacune » absente avant la première série');
+  }
+
+  /* ---- 4 et 6. Prières ---- */
   PRIERES.forEach(function (r) {
     bilan.rubriques++;
     champs(r, CHAMPS_RUBRIQUE, 'Prières, rubrique ' + r.id);
@@ -167,6 +215,7 @@ module.exports = function (erreur, avertir) {
         var oe = ou + ', élément ' + (i + 1);
         if (!CHAMPS_ELEMENT[el.type]) { erreur(oe + ' : type invalide « ' + el.type + ' »'); return; }
         champs(el, CHAMPS_ELEMENT[el.type], oe);
+        if (el.type === 'invocations') { controlerInvocations(el, oe); return; }
         if (!el.fr || !String(el.fr).trim()) { erreur(oe + ' : français vide'); return; }
         if (/\betc\b|…|\.\.\./i.test((el.la || '') + ' ' + el.fr)) erreur(oe + ' : texte abrégé');
         if (/[✠✛]/.test((el.la || '') + el.fr)) erreur(oe + ' : croix à écrire « + » (la police n’a pas ce signe)');
@@ -194,12 +243,8 @@ module.exports = function (erreur, avertir) {
         if (el.type === 'renvoi' && !PRIERES.some(function (x) { return x.prieres.some(function (y) { return y.id === el.cible; }); })) {
           erreur(oe + ' : renvoi vers une prière absente « ' + el.cible + ' »');
         }
-        if (r.id === 'litanies') {
-          INVOCATIONS_EXCLUES.forEach(function (inv) {
-            if (sansAccents(el.la).indexOf(inv) !== -1) erreur(oe + ' : invocation postérieure à 1962 « ' + inv + ' »');
-          });
-        }
       });
+      if (r.id === 'litanies') controlerLitanie(p, ou);
     });
   });
 

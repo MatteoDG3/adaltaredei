@@ -19,16 +19,16 @@ La page `prieres.html` donne les prières du chrétien et du prêtre en latin et
 | 0 | sources et architecture | validée le 21/12 |
 | 1 | page, sommaire, contrôles ; Angélus, Regina cæli, Ave Maria | validée le 21/12 |
 | 2 | prières usuelles, Veni Creator, Te Deum | validée le 21/12 |
-| 3 | litanies | à venir |
+| 3 | litanies, dont celle de saint Michel | publiée le 21/12 |
 | 4 | pénitence, communion, prières du prêtre | à venir |
 | 5 | bénédictions | à venir |
-| 6 | rosaire, textes relus (litanie de saint Michel, examen de conscience), relecture d'ensemble | à venir |
+| 6 | rosaire, examen de conscience relu, relecture d'ensemble | à venir |
 
 Une phase par échange, validée par l'utilisateur. Une prière dont le document ou la relecture manque est sautée, sans entrée vide ni « à venir » sur la page, et notée dans `SUIVI.md`.
 
 ## Rubriques du sommaire, dans cet ordre
 
-1. Prières usuelles : signe de croix, Pater, Ave, Gloria Patri, Symbole des Apôtres, actes de foi, d'espérance, de charité et de contrition, Angele Dei, Sub tuum, Memorare, Salve Regina, De profundis, avant et après le repas.
+1. Prières usuelles : signe de croix, Pater, Ave, Gloria Patri, Symbole des Apôtres, actes de foi, d'espérance, de charité et de contrition, Angele Dei, Sub tuum, Memorare, Salve Regina, prière pour les défunts (De profundis), avant et après le repas, bénédiction de la table.
 2. Au fil du jour et de l'année : Angélus, Regina cæli, Veni Creator, Te Deum.
 3. Rosaire.
 4. Litanies : Saint Nom de Jésus, Sacré-Cœur, Précieux Sang, Sainte Vierge, saint Michel, saint Joseph, tous les Saints.
@@ -61,15 +61,19 @@ Une nouvelle rubrique : son fichier, sa balise `<script>` dans `prieres.html`, s
 - Actes de foi, d’espérance, de charité, de contrition : le français est l’acte récité, non la traduction du latin ; une rubrique le dit.
 - Une ligne latine a sa ligne française (`\n` dans les deux, en même nombre). Jamais de « etc. ».
 - Une prière qui en appelle une autre emploie `type: 'renvoi'` : la prière appelée s'ouvre dans une fenêtre.
+- Litanies : une série est un élément `type: 'invocations'` (`lignes`, `repons` ; format dans `js/prieres/prieres.js`). La page n'écrit le répons qu'à la première ligne. Le nombre d'invocations de chaque série est fixé dans `verifier-prieres.js`.
+- Litanies de la sainte Vierge : verset et oraison selon le temps, comme dans le Rituel. Litanies des Saints : forme complète du Rituel, avec le psaume 69, les versets et les oraisons, sans les demandes ajoutées pour les bénédictions et les calamités.
 - Une prière dont le titre latin et le titre français ne diffèrent que par les accents n'affiche que le latin.
 
 ## Décisions de l'utilisateur (21/12)
 
 - **Litanies** : le répons (*ora pro nobis*, « priez pour nous ») n'est pas répété après chaque invocation. Il est écrit en entier à la première invocation de chaque série, et une rubrique dit qu'on le répète après chacune.
-- **Litanie de saint Michel** : latin rédigé d'après les titres de la litanie française transmise et appuyé sur la liturgie de ses fêtes ; français traduit de ce latin pour le site. Le français transmis n'est pas publié. Brouillon approuvé, sans changement (`sources/prieres/brouillon-A-litanie-saint-michel.md`).
+- **Litanie de saint Michel** : latin rédigé d'après les titres de la litanie française transmise et appuyé sur la liturgie de ses fêtes ; français traduit de ce latin pour le site. Le français transmis n'est pas publié. Brouillon approuvé, sans changement (`sources/prieres/brouillon-A-litanie-saint-michel.md`) ; en ligne avec les autres litanies, sous la mention « dévotion privée ».
 - **Scapulaire de saint Michel** : ouverture et fin du document transmis, gardées telles quelles ; pas de mention supplémentaire sur le ministre. Pluriels du document gardés.
 - **Rosaire** : le document transmis se modifie librement. Latin et français corrigés. Le Pater, l'Ave et les autres prières s'ouvrent dans une fenêtre. Mystères choisis par des menus déroulants. Jours d'avant 2002 : joyeux lundi et jeudi, douloureux mardi et vendredi, glorieux mercredi, samedi et dimanche. Mystères lumineux proposés en option, signalés comme ajoutés en 2002. Ni « temps ordinaire », ni invocations à la Vierge et aux saints, sauf *O María concépta sine peccáto* et son répons, dits trois fois à la conclusion.
 - **Examen de conscience** : brouillon approuvé dans son contenu, péchés capitaux à part, accord au masculin, intitulés simples des commandements (« Adorer Dieu seul et l'aimer »), jeûne et abstinence « aux jours prescrits ».
+- **Bénédiction de la table** : forme du Rituel romain pour le repas de midi (versets, *Bénedic*, *Mensæ cæléstis* ; après le repas, *Confiteántur*, *Ágimus*, *Retribúere*, *Benedicámus*, *Fidélium ánimæ*, *Deus det nobis*), sans ce qui est propre aux communautés (*Iube, domne*, *Tu autem*, psaumes et versets ajoutés). Les prières courtes « Avant le repas » et « Après le repas » restent.
+- **De profundis** : intitulé « Prière pour les défunts », suivi des versets et de l'oraison *Fidélium, Deus* de l'Enchiridion de 1952. Ancre `de-profundis` inchangée.
 - États de 1962 : Lorette sans *Mater Ecclésiæ*, *Regína famíliæ*, *Mater misericórdiæ*, *Mater spei*, *Solácium migrántium* ; saint Joseph sans les invocations de 2021. `verifier-prieres.js` les refuse.
 
 ## Interface

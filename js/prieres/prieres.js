@@ -17,10 +17,16 @@
      elements  liste ordonnée des éléments
 
    Un élément (mêmes champs que dans le Missel, .claude/rules/missel.md) :
-     type      texte, rubrique, renvoi
+     type      texte, rubrique, renvoi, invocations
      signe     versicule (℣) ou repons (℟)
      la, fr    latin et français, le même nombre de lignes (« \n ») ;
                une rubrique n'a que fr
+     lignes    invocations seulement : une série de litanies, une ligne par
+               invocation, [latin, français]
+     repons    { la, fr }, le répons de la série, écrit à la première ligne ;
+               les invocations s'écrivent alors sans ponctuation finale. Une
+               ligne qui a un autre répons le porte en troisième : [la, fr,
+               { la, fr }]
      cible     renvoi seulement : ancre de la prière appelée ; elle s'ouvre
                dans une fenêtre
      niveau    rubrique, usage_courant, a_verifier (avec ref : point Q)
@@ -32,5 +38,6 @@
 
 var PRIERES = [
   PRIERES_USUELLES,
-  PRIERES_JOUR_ET_ANNEE
+  PRIERES_JOUR_ET_ANNEE,
+  PRIERES_LITANIES
 ];
