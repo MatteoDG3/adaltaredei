@@ -67,6 +67,12 @@ Détail et sources : `sources/reponses-M10-M13.md`. Règle : usage de France de 
 | M10 | Préface de l'Avent : *Quem pérdito hóminum géneri Salvatórem…*, sans changement. Mêmes mots que le Missel de Paris de 1738. | `prefaces.js`, `preface-avent` |
 | M11 | Préface du Très Saint Sacrement : version française (*verum æternúmque Pontíficem…*), *primus óbtulit, et primus dócuit*, sans virgule après *pro nobis*. D'après un missel Mame de 1963, supposé représentatif de l'usage de 1962. Traduction du site. | `prefaces.js`, `preface-saint-sacrement` |
 
+## Point résolu du Missel et du Cérémonial (réponse du 21 décembre 2026)
+
+| N° | Réponse | Appliquée dans |
+|---|---|---|
+| M17 | Aspersion : le psaume (*Miserere*, ou *Confitemini* au temps pascal) est chanté avec le reste ; le célébrant et les servants ne le récitent pas de leur côté. Conforme au Missel de 1962, qui ne mentionne pas cette récitation. | `ordinaire.js`, `aspersion.js`, `commun.js` |
+
 ## Points résolus de l'Ordo (calendrier de 1960, 20 décembre 2026)
 
 Écarts corrigés d'après le calendrier général et le Code des rubriques de 1960. Détail et sources : `sources/reponses-V133-V143.md`.

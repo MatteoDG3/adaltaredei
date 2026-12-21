@@ -320,7 +320,6 @@ var DONNEES_COMMUN = {
      --------------------------------------------------------------------- */
   reponses: {
     'messe-basse': [
-      { partie: 'aspersion', pretre: '(pendant l’aspersion du peuple, le servant dit avec le célébrant)', ensemble: true, reponse: 'Psaume *Miserere mei, Deus* (Ps 50), en alternant les versets avec le célébrant ; au temps pascal, psaume *Confitemini Domino* (Ps 117).', traduction: 'Texte au Missel, en tête de l’Ordinaire, ou sur un carton.' },
       { partie: 'aspersion', pretre: '*Ostende nobis, Domine, misericordiam tuam.* (au temps pascal : *… alleluia*)', reponse: 'Et salutare tuum da nobis. (au temps pascal : … alleluia.)', traduction: 'Et accorde-nous ton salut.' },
       { partie: 'aspersion', pretre: '*Domine, exaudi orationem meam.*', reponse: 'Et clamor meus ad te veniat.', traduction: 'Et que mon cri parvienne jusqu’à toi.' },
       { partie: 'aspersion', pretre: '*Dominus vobiscum.*', reponse: 'Et cum spiritu tuo.', traduction: 'Et avec votre esprit.' },
@@ -407,8 +406,7 @@ var DONNEES_COMMUN = {
       { partie: 'dernier-evangile', pretre: '*Initium sancti Evangelii secundum Joannem.*', reponse: 'Gloria tibi, Domine.', traduction: 'Gloire à toi, Seigneur.' },
       { partie: 'dernier-evangile', pretre: '(fin du dernier évangile)', reponse: 'Deo gratias.', traduction: 'Rendons grâces à Dieu.' },
       { partie: 'retour-sacristie', pretre: '(arrivés à la sacristie, après l’inclination à la croix ; le servant le plus digne demande)', reponse: 'Jube, domne, benedicere.', traduction: 'Daignez, mon père, nous bénir.', note: 'Le célébrant répond : *Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.* (Que la bénédiction de Dieu tout-puissant, Père, Fils et Saint-Esprit, descende sur vous et y demeure toujours.)' },
-      { partie: 'retour-sacristie', pretre: '*Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.*', reponse: 'Amen.', traduction: 'Amen.' },
-      { partie: 'aspersion', pretre: '(pendant l’aspersion du peuple, le porte-bénitier dit avec le célébrant)', ensemble: true, reponse: 'Psaume *Miserere mei, Deus* (Ps 50), en alternant les versets avec le célébrant ; au temps pascal, psaume *Confitemini Domino* (Ps 117).', traduction: 'Texte au Missel, en tête de l’Ordinaire, ou sur un carton.' }
+      { partie: 'retour-sacristie', pretre: '*Benedictio Dei omnipotentis, Patris et Filii et Spiritus Sancti, descendat super vos et maneat semper.*', reponse: 'Amen.', traduction: 'Amen.' }
     ]
   }
 };

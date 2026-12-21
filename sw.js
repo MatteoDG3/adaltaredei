@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '0555c56c2e5a';
+const VERSION = 'de4f114f2ccb';
 const FICHIERS = [
   ['./ceremonial.html', '70f9edb7299b'],
   ['./css/accueil.css', 'ea2e2c6e10df'],
@@ -53,7 +53,7 @@ const FICHIERS = [
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
-  ['./js/donnees-missel/ordinaire.js', '74e1d39dc463'],
+  ['./js/donnees-missel/ordinaire.js', 'cf0d15f1f6ce'],
   ['./js/donnees-missel/prefaces.js', 'de5c8d1d5edd'],
   ['./js/donnees-missel/propre-communs.js', '917edc5db2ec'],
   ['./js/donnees-missel/propre-saints-aout.js', '7e9a31a4c6e0'],
@@ -67,12 +67,12 @@ const FICHIERS = [
   ['./js/donnees-missel/propre-temps-septuagesime.js', 'f859ef2ec0ea'],
   ['./js/donnees-missel/propre-votives.js', 'f0e5c586b2c0'],
   ['./js/donnees-missel/propre.js', '9ababd217a05'],
-  ['./js/donnees/aspersion.js', '21b4f3f48f20'],
-  ['./js/donnees/basse.js', 'aa097aa63035'],
-  ['./js/donnees/chantee.js', 'b3aab1051ed3'],
-  ['./js/donnees/commun.js', '0b30d23ad0de'],
-  ['./js/donnees/pontificale.js', 'f84c77521e3b'],
-  ['./js/donnees/solennelle.js', 'd7ab89ed3d33'],
+  ['./js/donnees/aspersion.js', '14be4e1ff02f'],
+  ['./js/donnees/basse.js', 'a86a488482a0'],
+  ['./js/donnees/chantee.js', 'c353d6475d36'],
+  ['./js/donnees/commun.js', '448322996031'],
+  ['./js/donnees/pontificale.js', 'df0a968f24a3'],
+  ['./js/donnees/solennelle.js', '37bc83607c32'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '43b9e8cf1bd1'],
   ['./js/ordo/index-missel.js', '8af66d4a8c85'],

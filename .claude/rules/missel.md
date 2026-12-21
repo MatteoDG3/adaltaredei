@@ -98,6 +98,7 @@ Partie : `{ id, la, fr, section, elements }`. `id` est l'ancre (`ordinaire-…`)
 | `note` | facultative |
 | `lien` | rubrique seulement : `{ href: 'ceremonial.html', texte: '…' }` |
 
+- `voix` (décision de l'utilisateur, 21/12/2026) : `secret` pour ce que le prêtre dit seul sans être entendu (offertoire, Canon, prières de l'encensement, *Per evangélica dicta*…) ; `basse`, à la messe chantée et à la messe solennelle, pour le Kyrie, le Gloria, le Credo, le Sanctus, l'Agnus Dei et les textes du propre que le prêtre lit pendant que le chœur les chante, pour ce qui se dit avec les ministres ou les servants, et pour l'*Amen* après le *Suscípiat* ; tous ces textes sont à voix haute à la messe basse, sauf cet *Amen*. La formule de communion des fidèles se dit à voix haute. À l'aspersion, le psaume est chanté par le chœur, jamais récité à part par le célébrant et les servants.
 - `qui` et `voix` acceptent aussi un objet par forme : `{ basse: 'servant', chantee: 'choeur', solennelle: 'choeur' }`. Ainsi un texte n'est jamais écrit deux fois.
 - `qui` accepte une liste quand deux personnes disent le texte : `['diacre', 'sous_diacre']`.
 - Un élément sans objet pour la forme choisie est masqué, pas grisé.
