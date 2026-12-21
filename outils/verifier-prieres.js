@@ -138,12 +138,12 @@ module.exports = function (erreur, avertir) {
     Object.keys(objet).forEach(function (k) { if (permis.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
   }
 
-  /* ---- 5. Accents du latin ---- */
+  /* ---- 5. Accents du latin (« Israël » s'écrit sans accent, comme dans le Missel) ---- */
   function controlerLatin(texte, ou) {
     (texte.normalize('NFC').match(/[\p{L}\u0301]+/gu) || []).forEach(function (mot) {
       var accents = (mot.normalize('NFD').match(/\u0301/g) || []).length;
       if (accents > 1) erreur(ou + ' : deux accents dans « ' + mot + ' »');
-      if (accents === 0 && syllabes(mot) >= 3) erreur(ou + ' : accent tonique manquant dans « ' + mot + ' »');
+      if (accents === 0 && syllabes(mot) >= 3 && mot !== 'Israël') erreur(ou + ' : accent tonique manquant dans « ' + mot + ' »');
       if (/j/i.test(mot)) erreur(ou + ' : graphie en i attendue dans « ' + mot + ' »');
     });
   }

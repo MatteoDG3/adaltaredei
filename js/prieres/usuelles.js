@@ -5,26 +5,310 @@
    Le format des données est décrit dans js/prieres/prieres.js.
    ========================================================================= */
 
-var PRIERES_USUELLES = {
-  id: 'usuelles',
-  fr: 'Prières usuelles',
-  prieres: [
-    {
-      id: 'ave-maria',
-      la: 'Ave María',
-      fr: 'Je vous salue, Marie',
-      origine: {
-        la: 'Catechismus catholicus de Gasparri (1930)',
-        fr: 'version traditionnelle, Paroissien romain (1901)'
+var PRIERES_USUELLES = (function () {
+  'use strict';
+
+  var GASPARRI = 'Catechismus catholicus de Gasparri (1930)';
+
+  /* Les actes : le français récité en France a son texte propre, qui ne suit
+     pas mot à mot le latin du catéchisme. */
+  var ACTE = { type: 'rubrique', niveau: 'usage_courant',
+    fr: 'Le français est l’acte récité en France ; il ne traduit pas mot à mot le latin.' };
+
+  return {
+    id: 'usuelles',
+    fr: 'Prières usuelles',
+    prieres: [
+      {
+        id: 'signe-de-croix',
+        la: 'Signum crucis',
+        fr: 'Signe de croix',
+        origine: {
+          la: GASPARRI,
+          fr: 'version traditionnelle, celle de l’Ordinaire de la messe (Missel du site)'
+        },
+        elements: [
+          { type: 'rubrique', niveau: 'usage_courant',
+            fr: 'De la main droite, on touche le front, la poitrine, l’épaule gauche, puis l’épaule droite.' },
+          { type: 'texte',
+            la: 'In nómine Patris, et Fílii, et Spíritus Sancti. Amen.',
+            fr: 'Au nom du Père et du Fils, et du Saint-Esprit. Ainsi soit-il.' }
+        ]
       },
-      elements: [
-        { type: 'texte',
-          la: 'Ave María, grátia plena, Dóminus tecum ; benedícta tu in muliéribus, et benedíctus fructus ventris tui, Iesus.',
-          fr: 'Je vous salue, Marie, pleine de grâce ; le Seigneur est avec vous ; vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni.' },
-        { type: 'texte',
-          la: 'Sancta María, Mater Dei, ora pro nobis peccatóribus, nunc et in hora mortis nostræ. Amen.',
-          fr: 'Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Ainsi soit-il.' }
-      ]
-    }
-  ]
-};
+      {
+        id: 'pater-noster',
+        la: 'Pater noster',
+        fr: 'Notre Père',
+        origine: {
+          la: GASPARRI + ' ; accents d’après le bréviaire',
+          fr: 'version traditionnelle, celle de l’Ordinaire de la messe (Missel du site)'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Pater noster, qui es in cælis, sanctificétur nomen tuum, advéniat regnum tuum, fiat volúntas tua, sicut in cælo et in terra.',
+            fr: 'Notre Père, qui êtes aux cieux, que votre Nom soit sanctifié, que votre règne arrive, que votre volonté soit faite, sur la terre comme au ciel.' },
+          { type: 'texte',
+            la: 'Panem nostrum quotidiánum da nobis hódie ; et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris ; et ne nos indúcas in tentatiónem, sed líbera nos a malo. Amen.',
+            fr: 'Donnez-nous aujourd’hui notre pain de chaque jour ; pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés ; et ne nous laissez pas succomber à la tentation, mais délivrez-nous du mal. Ainsi soit-il.' }
+        ]
+      },
+      {
+        id: 'ave-maria',
+        la: 'Ave María',
+        fr: 'Je vous salue, Marie',
+        origine: {
+          la: GASPARRI,
+          fr: 'version traditionnelle, Paroissien romain (1901)'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Ave María, grátia plena, Dóminus tecum ; benedícta tu in muliéribus, et benedíctus fructus ventris tui, Iesus.',
+            fr: 'Je vous salue, Marie, pleine de grâce ; le Seigneur est avec vous ; vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni.' },
+          { type: 'texte',
+            la: 'Sancta María, Mater Dei, ora pro nobis peccatóribus, nunc et in hora mortis nostræ. Amen.',
+            fr: 'Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Ainsi soit-il.' }
+        ]
+      },
+      {
+        id: 'gloria-patri',
+        la: 'Glória Patri',
+        fr: 'Gloire au Père',
+        origine: {
+          la: GASPARRI + ' ; accents d’après le bréviaire',
+          fr: 'version traditionnelle, celle de l’Ordinaire de la messe (Missel du site)'
+        },
+        elements: [
+          { type: 'texte', signe: 'versicule',
+            la: 'Glória Patri, et Fílio, et Spirítui Sancto.',
+            fr: 'Gloire au Père et au Fils, et au Saint-Esprit.' },
+          { type: 'texte', signe: 'repons',
+            la: 'Sicut erat in princípio, et nunc, et semper : et in sǽcula sæculórum. Amen.',
+            fr: 'Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.' }
+        ]
+      },
+      {
+        id: 'symbole-des-apotres',
+        la: 'Sýmbolum Apostolórum',
+        fr: 'Symbole des Apôtres',
+        origine: {
+          la: 'Enchiridion indulgentiarum (1952) ; accents d’après le bréviaire',
+          fr: 'version traditionnelle, Paroissien romain (1901)'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Credo in Deum, Patrem omnipoténtem, Creatórem cæli et terræ.',
+            fr: 'Je crois en Dieu, le Père tout-puissant, Créateur du ciel et de la terre ;' },
+          { type: 'texte',
+            la: 'Et in Iesum Christum, Fílium eius únicum, Dóminum nostrum : qui concéptus est de Spíritu Sancto, natus ex María Vírgine, passus sub Póntio Piláto, crucifíxus, mórtuus et sepúltus ; descéndit ad ínferos ; tértia die resurréxit a mórtuis ; ascéndit ad cælos ; sedet ad déxteram Dei Patris omnipoténtis ; inde ventúrus est iudicáre vivos et mórtuos.',
+            fr: 'Et en Jésus-Christ, son Fils unique, notre Seigneur, qui a été conçu du Saint-Esprit, est né de la Vierge Marie, a souffert sous Ponce Pilate, a été crucifié, est mort et a été enseveli, est descendu aux enfers, le troisième jour est ressuscité d’entre les morts, est monté aux cieux, est assis à la droite de Dieu le Père tout-puissant, d’où il viendra juger les vivants et les morts.' },
+          { type: 'texte',
+            la: 'Credo in Spíritum Sanctum, sanctam Ecclésiam cathólicam, Sanctórum communiónem, remissiónem peccatórum, carnis resurrectiónem, vitam ætérnam. Amen.',
+            fr: 'Je crois au Saint-Esprit, la sainte Église catholique, la communion des saints, la rémission des péchés, la résurrection de la chair, la vie éternelle. Ainsi soit-il.' }
+        ]
+      },
+      {
+        id: 'acte-de-foi',
+        la: 'Actus fídei',
+        fr: 'Acte de foi',
+        origine: {
+          la: GASPARRI + ' ; accents posés pour le site',
+          fr: 'version traditionnelle, Paroissiens romains (1893 et 1913)'
+        },
+        elements: [
+          ACTE,
+          { type: 'texte',
+            la: 'Deus meus, fírmiter credo te esse unum Deum in tribus distínctis Persónis, Patre, Fílio et Spíritu Sancto ; et Fílium propter nostram salútem incarnátum, passum et mórtuum esse, resurrexísse a mórtuis, et unicuíque pro méritis retribúere aut prǽmium in Paradíso aut pœnam in Inférno. Hæc ceteráque ómnia quæ credit et docet cathólica Ecclésia, credo quia tu ea revelásti, qui nec ipse falli nec nos fállere potes.',
+            fr: 'Mon Dieu, je crois fermement tout ce que vous avez révélé et que la sainte Église nous propose à croire, parce que vous êtes la suprême et infaillible vérité. Dans cette foi, je veux vivre et mourir.' }
+        ]
+      },
+      {
+        id: 'acte-d-esperance',
+        la: 'Actus spei',
+        fr: 'Acte d’espérance',
+        origine: {
+          la: GASPARRI + ' ; accents posés pour le site',
+          fr: 'version traditionnelle, Paroissiens romains (1893 et 1913)'
+        },
+        elements: [
+          ACTE,
+          { type: 'texte',
+            la: 'Deus meus, cum sis omnípotens, infiníte miséricors et fidélis, spero te mihi datúrum, ob mérita Iesu Christi, vitam ætérnam et grátias necessárias ad eam consequéndam, quam tu promisísti iis qui bona ópera fácient, quemádmodum, te adiuvánte, fácere constítuo.',
+            fr: 'Mon Dieu, j’espère avec une ferme confiance que vous me donnerez, par les mérites de Jésus-Christ, la vie éternelle et tout ce qui peut m’aider à l’obtenir, parce que vous êtes infiniment bon envers nous, tout-puissant et fidèle dans vos promesses. Dans cette espérance, je veux vivre et mourir.' }
+        ]
+      },
+      {
+        id: 'acte-de-charite',
+        la: 'Actus caritátis',
+        fr: 'Acte de charité',
+        origine: {
+          la: GASPARRI + ' ; accents posés pour le site',
+          fr: 'version traditionnelle, Paroissiens romains (1893 et 1913)'
+        },
+        elements: [
+          ACTE,
+          { type: 'texte',
+            la: 'Deus meus, ex toto corde amo te super ómnia, quia es infiníte bonus et infiníte amábilis ; et ob amórem tui próximum meum díligo sicut meípsum, eíque, si quid in me offéndit, ignósco.',
+            fr: 'Mon Dieu, je vous aime par-dessus toutes choses, de tout mon cœur, de toute mon âme et de toutes mes forces, parce que vous êtes infiniment bon en vous-même et infiniment aimable ; j’aime aussi mon prochain comme moi-même, pour l’amour de vous. Dans cette charité, je veux vivre et mourir.' }
+        ]
+      },
+      {
+        id: 'acte-de-contrition',
+        la: 'Actus contritiónis',
+        fr: 'Acte de contrition',
+        origine: {
+          la: GASPARRI + ' ; accents posés pour le site',
+          fr: 'version traditionnelle, Catéchisme de Québec (1888) et manuel de prières (1897)'
+        },
+        elements: [
+          ACTE,
+          { type: 'texte',
+            la: 'Deus meus, ex toto corde pǽnitet me ómnium meórum peccatórum, eáque detéstor, quia peccándo, non solum pœnas a te iuste statútas proméritus sum, sed præsértim quia offéndi te, summum bonum, ac dignum qui super ómnia diligáris. Ídeo fírmiter propóno, adiuvánte grátia tua, de cétero me non peccatúrum peccandíque occasiónes próximas fugitúrum.',
+            fr: 'Mon Dieu, j’ai un extrême regret de vous avoir offensé, parce que vous êtes infiniment bon et infiniment aimable, et que le péché vous déplaît ; pardonnez-moi par les mérites de Jésus-Christ, mon Sauveur ; je me propose, moyennant votre sainte grâce, de ne plus vous offenser et de faire pénitence.' }
+        ]
+      },
+      {
+        id: 'angele-dei',
+        la: 'Ángele Dei',
+        fr: 'Prière à l’Ange gardien',
+        origine: {
+          la: GASPARRI + ' ; accents posés pour le site',
+          fr: 'version traditionnelle, Beringer, Les Indulgences (1905) ; « dirigez-moi » d’après le Catéchisme de Québec (1888)'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Ángele Dei, qui custos es mei, me, tibi commíssum pietáte supérna, illúmina, custódi, rege et gubérna. Amen.',
+            fr: 'Ange de Dieu, qui êtes mon gardien par un bienfait de la divine charité, éclairez-moi, protégez-moi, dirigez-moi et gouvernez-moi. Ainsi soit-il.' }
+        ]
+      },
+      {
+        id: 'sub-tuum',
+        la: 'Sub tuum',
+        fr: 'Sub tuum',
+        origine: {
+          la: 'Enchiridion indulgentiarum (1952) ; accents d’après le bréviaire',
+          fr: 'version traditionnelle, Beringer, Les Indulgences (1905)'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Sub tuum præsídium confúgimus, sancta Dei Génitrix ; nostras deprecatiónes ne despícias in necessitátibus nostris, sed a perículis cunctis líbera nos semper, Virgo gloriósa et benedícta.',
+            fr: 'Nous nous réfugions sous votre protection, sainte Mère de Dieu ; ne méprisez pas les prières que nous vous adressons dans nos besoins, mais délivrez-nous toujours de tous les périls, Vierge comblée de gloire et de bénédiction.' }
+        ]
+      },
+      {
+        id: 'memorare',
+        la: 'Memoráre',
+        fr: 'Souvenez-vous',
+        origine: {
+          la: 'Enchiridion indulgentiarum (1952) ; accents posés pour le site',
+          fr: 'version traditionnelle, Beringer, Les Indulgences (1905) ; « très miséricordieuse » d’après un manuel de prières de 1897'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Memoráre, o piíssima Virgo María, non esse audítum a sǽculo, quemquam ad tua curréntem præsídia, tua implorántem auxília, tua peténtem suffrágia, esse derelíctum.',
+            fr: 'Souvenez-vous, ô très miséricordieuse Vierge Marie, qu’on n’a jamais entendu dire qu’aucun de ceux qui ont eu recours à votre protection, imploré votre assistance et réclamé vos suffrages, ait été abandonné.' },
+          { type: 'texte',
+            la: 'Ego tali animátus confidéntia ad te, Virgo Vírginum, Mater, curro ; ad te vénio ; coram te gemens peccátor assísto. Noli, Mater Verbi, verba mea despícere, sed audi propítia et exáudi. Amen.',
+            fr: 'Animé d’une pareille confiance, ô Vierge des vierges, ô ma Mère, je cours vers vous, je viens à vous, et, gémissant sous le poids de mes fautes, je me prosterne à vos pieds. Veuillez, ô Mère du Verbe, ne point mépriser mes prières, mais écoutez-les favorablement et daignez les exaucer. Ainsi soit-il.' }
+        ]
+      },
+      {
+        id: 'salve-regina',
+        la: 'Salve Regína',
+        fr: 'Salve Regina',
+        origine: {
+          la: 'Enchiridion indulgentiarum (1952) ; accents d’après le bréviaire',
+          fr: 'version traditionnelle, Beringer, Les Indulgences (1905)'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Salve, Regína, mater misericórdiæ, vita, dulcédo et spes nostra, salve.',
+            fr: 'Salut, ô notre Reine, Mère de miséricorde, notre vie, notre douceur et notre espérance, salut.' },
+          { type: 'texte',
+            la: 'Ad te clamámus, éxsules fílii Hevæ ; ad te suspirámus, geméntes et flentes in hac lacrimárum valle.',
+            fr: 'Nous élevons nos cris vers vous, pauvres exilés, malheureux enfants d’Ève ; nous soupirons vers vous, gémissants et pleurants dans cette vallée de larmes.' },
+          { type: 'texte',
+            la: 'Éia ergo, advocáta nostra, illos tuos misericórdes óculos ad nos convérte. Et Iesum, benedíctum fructum ventris tui, nobis post hoc exsílium osténde.',
+            fr: 'Allons donc, ô notre avocate, tournez vers nous vos yeux compatissants, et, après cet exil, montrez-nous Jésus, le fruit béni de votre sein,' },
+          { type: 'texte',
+            la: 'O clemens, o pia, o dulcis Virgo María.',
+            fr: 'Ô clémente, ô miséricordieuse, ô douce Vierge Marie.' }
+        ]
+      },
+      {
+        id: 'de-profundis',
+        la: 'De profúndis',
+        fr: 'De profundis',
+        origine: {
+          la: 'psaume 129 de la Vulgate, bréviaire ; Réquiem ætérnam : Enchiridion indulgentiarum (1952)',
+          fr: 'version traditionnelle, Paroissiens romains (1866, 1872 et 1890)'
+        },
+        elements: [
+          { type: 'rubrique', niveau: 'rubrique',
+            fr: 'Psaume 129. Quand on le dit pour les défunts, le verset *Réquiem ætérnam* remplace le *Glória Patri*.' },
+          { type: 'texte',
+            la: 'De profúndis clamávi ad te, Dómine : Dómine, exáudi vocem meam.',
+            fr: 'Du fond de l’abîme j’ai crié vers vous, Seigneur : Seigneur, écoutez ma voix.' },
+          { type: 'texte',
+            la: 'Fiant aures tuæ intendéntes in vocem deprecatiónis meæ.',
+            fr: 'Que vos oreilles soient attentives à la voix de ma prière.' },
+          { type: 'texte',
+            la: 'Si iniquitátes observáveris, Dómine : Dómine, quis sustinébit ?',
+            fr: 'Si vous exigez, Seigneur, un compte sévère de nos iniquités, qui pourra subsister devant vous, ô mon Dieu ?' },
+          { type: 'texte',
+            la: 'Quia apud te propitiátio est : et propter legem tuam sustínui te, Dómine.',
+            fr: 'Mais vous aimez à pardonner ; aussi, appuyé sur votre loi, j’attends, Seigneur, votre secours.' },
+          { type: 'texte',
+            la: 'Sustínuit ánima mea in verbo eius : sperávit ánima mea in Dómino.',
+            fr: 'Mon âme l’attend, fondée sur vos promesses ; mon âme se confie dans le Seigneur.' },
+          { type: 'texte',
+            la: 'A custódia matutína usque ad noctem, speret Israël in Dómino.',
+            fr: 'Depuis le matin jusqu’au soir, qu’Israël espère dans le Seigneur.' },
+          { type: 'texte',
+            la: 'Quia apud Dóminum misericórdia, et copiósa apud eum redémptio.',
+            fr: 'Car le Seigneur est plein de miséricorde, et l’on trouve en lui une abondante rédemption.' },
+          { type: 'texte',
+            la: 'Et ipse rédimet Israël ex ómnibus iniquitátibus eius.',
+            fr: 'C’est lui qui rachètera Israël de toutes ses iniquités.' },
+          { type: 'texte', signe: 'versicule',
+            la: 'Réquiem ætérnam dona eis, Dómine.',
+            fr: 'Donnez-leur, Seigneur, le repos éternel.' },
+          { type: 'texte', signe: 'repons',
+            la: 'Et lux perpétua lúceat eis.',
+            fr: 'Et que la lumière éternelle les éclaire.' },
+          { type: 'texte', signe: 'versicule',
+            la: 'Requiéscant in pace.',
+            fr: 'Qu’ils reposent en paix.' },
+          { type: 'texte', signe: 'repons', la: 'Amen.', fr: 'Ainsi soit-il.' }
+        ]
+      },
+      {
+        id: 'avant-le-repas',
+        la: 'Bénedic, Dómine, nos',
+        fr: 'Avant le repas',
+        origine: {
+          la: 'bénédiction de la table du Rituel romain, édition de Weller (1950-1952)',
+          fr: 'version traditionnelle, Paroissien romain (1866)'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Bénedic, Dómine, nos, et hæc tua dona, quæ de tua largitáte sumus sumptúri. Per Christum Dóminum nostrum. Amen.',
+            fr: 'Bénissez-nous, Seigneur, et bénissez en même temps les aliments que votre libéralité nous accorde. Par Jésus-Christ Notre-Seigneur. Ainsi soit-il.' }
+        ]
+      },
+      {
+        id: 'apres-le-repas',
+        la: 'Ágimus tibi grátias',
+        fr: 'Après le repas',
+        origine: {
+          la: 'Enchiridion indulgentiarum (1952) ; accents d’après la bénédiction de la table du Rituel romain',
+          fr: 'version traditionnelle, Paroissien romain (1866)'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Ágimus tibi grátias, omnípotens Deus, pro univérsis benefíciis tuis : qui vivis et regnas in sǽcula sæculórum. Amen.',
+            fr: 'Nous vous rendons grâces de tous vos bienfaits, Dieu tout-puissant, qui vivez et régnez dans les siècles des siècles. Ainsi soit-il.' }
+        ]
+      }
+    ]
+  };
+})();

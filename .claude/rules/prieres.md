@@ -17,8 +17,8 @@ La page `prieres.html` donne les prières du chrétien et du prêtre en latin et
 | Phase | Contenu | État |
 |---|---|---|
 | 0 | sources et architecture | validée le 21/12 |
-| 1 | page, sommaire, contrôles ; Angélus, Regina cæli, Ave Maria | livrée le 21/12 |
-| 2 | prières usuelles, Veni Creator, Te Deum | à venir |
+| 1 | page, sommaire, contrôles ; Angélus, Regina cæli, Ave Maria | validée le 21/12 |
+| 2 | prières usuelles, Veni Creator, Te Deum | validée le 21/12 |
 | 3 | litanies | à venir |
 | 4 | pénitence, communion, prières du prêtre | à venir |
 | 5 | bénédictions | à venir |
@@ -57,6 +57,8 @@ Une nouvelle rubrique : son fichier, sa balise `<script>` dans `prieres.html`, s
 - Chaque prière porte `origine: { la, fr }` : le livre d'où vient chaque texte, ou « rédigé pour le site ». L'origine n'est pas affichée. Les livres et leurs emplacements sont dans `sources/prieres/inventaire.md` (non publié).
 - Jamais de latin écrit de mémoire ou retraduit du français, sauf la litanie de saint Michel. Doute : niveau `a_verifier`, point Q01 et suivants dans `A_VERIFIER.md`.
 - Français : version traditionnelle du domaine public pour les prières sues par cœur ; sinon traduction rédigée pour le site.
+- Le signe de croix, le Pater et le Gloria Patri ont le même français que l’Ordinaire de la messe (Missel) ; une correction se fait des deux côtés.
+- Actes de foi, d’espérance, de charité, de contrition : le français est l’acte récité, non la traduction du latin ; une rubrique le dit.
 - Une ligne latine a sa ligne française (`\n` dans les deux, en même nombre). Jamais de « etc. ».
 - Une prière qui en appelle une autre emploie `type: 'renvoi'` : la prière appelée s'ouvre dans une fenêtre.
 - Une prière dont le titre latin et le titre français ne diffèrent que par les accents n'affiche que le latin.

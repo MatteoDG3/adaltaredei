@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'a21d32b1627a';
+const VERSION = '6cdfd2856a0f';
 const FICHIERS = [
   ['./ceremonial.html', '57642b8d93f8'],
   ['./css/accueil.css', 'fe644f895837'],
@@ -81,9 +81,9 @@ const FICHIERS = [
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/prieres.js', '692d21168267'],
-  ['./js/prieres/jour-et-annee.js', 'b0d12d5ce98c'],
+  ['./js/prieres/jour-et-annee.js', '128215ba78e3'],
   ['./js/prieres/prieres.js', '216a4a614afc'],
-  ['./js/prieres/usuelles.js', 'ff0c2959a8d3'],
+  ['./js/prieres/usuelles.js', '2c1e3ad8687a'],
   ['./js/textes.js', 'f42bb825938d'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
