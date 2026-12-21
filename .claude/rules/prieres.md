@@ -20,7 +20,7 @@ La page `prieres.html` donne les prières du chrétien et du prêtre en latin et
 | 1 | page, sommaire, contrôles ; Angélus, Regina cæli, Ave Maria | validée le 21/12 |
 | 2 | prières usuelles, Veni Creator, Te Deum | validée le 21/12 |
 | 3 | litanies, dont celle de saint Michel | publiée le 21/12 |
-| 4 | pénitence, communion (4a, publiée le 22/12) ; prières du prêtre : préparation et vêture (4b1, publiée le 22/12), action de grâces (4b2) | en cours |
+| 4 | pénitence, communion (4a, publiée le 22/12) ; prières du prêtre : préparation et vêture (4b1, publiée le 22/12), action de grâces (4b2, publiée le 22/12) | publiée |
 | 5 | bénédictions | à venir |
 | 6 | rosaire, examen de conscience relu, relecture d'ensemble | à venir |
 
@@ -34,7 +34,7 @@ Une phase par échange, validée par l'utilisateur. Une prière dont le document
 4. Litanies : Saint Nom de Jésus, Sacré-Cœur, Précieux Sang, Sainte Vierge, saint Michel, saint Joseph, tous les Saints.
 5. Sacrement de pénitence : avant la confession, manière de se confesser, absolution (paroles du prêtre seul), après la confession ; l'examen de conscience viendra en phase 6.
 6. Sainte communion : avant la communion et action de grâces de saint Thomas, Ánima Christi, En ego, Adoro te, O salutaris, Tantum ergo (verset et oraison du Saint-Sacrement). Prières du prêtre : renvoi à ces prières plutôt que copie.
-7. Prières du prêtre (Missel de 1962, sans les prières propres à l'évêque) : préparation à la messe (psaumes de Pie XII, comme dans le Missel), prière selon le jour, saint Ambroise, Vierge, saint Joseph, anges et saints, saint du jour, formule d'intention, vêture ; action de grâces. Le latin se relève sur l'image des pages du Missel, qui porte les accents (la couche de texte les a perdus).
+7. Prières du prêtre (Missel de 1962, sans les prières propres à l'évêque) : préparation à la messe (psaumes de Pie XII, comme dans le Missel), prière selon le jour, saint Ambroise, Vierge, saint Joseph, anges et saints, saint du jour, formule d'intention, vêture ; action de grâces (cantique, psaume 150, oraisons et prières du Missel, avec renvoi aux prières de la communion déjà en ligne ; les indulgences imprimées dans le Missel ne sont pas reproduites). Le latin se relève sur l'image des pages du Missel, qui porte les accents (la couche de texte les a perdus).
 8. Bénédictions.
 
 Aucune prière hors de cette liste sans l'accord de l'utilisateur. Le Missel n'est pas recopié : on y renvoie par un lien, sauf le Pater, l'Ave et le Salve Regina, donnés en entier.

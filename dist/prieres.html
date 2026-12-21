@@ -2838,7 +2838,8 @@ var PRIERES_COMMUNION = (function () {
    relevés sur l'image des pages, accents compris. Les psaumes y sont dans
    la version latine publiée sous Pie XII (1945). Les prières propres à
    l'évêque sont omises (décision de l'utilisateur). L'action de grâces
-   viendra dans une étape suivante.
+   (« Gratiarum actio post Missam ») renvoie aux prières de la communion
+   déjà sur la page (saint Thomas, Adoro te, Anima Christi, En ego).
    ========================================================================= */
 
 var PRIERES_PRETRE = (function () {
@@ -3052,6 +3053,115 @@ var PRIERES_PRETRE = (function () {
     ]
   );
 
+  /* ---- Action de grâces après la messe ---- */
+  var MISSEL_ACTION = 'Missel romain de 1962, action de grâces après la messe (relevé sur l’image de la page, accents compris)';
+
+  var ANTIENNE_ENFANTS = texte('Trium puerórum cantémus hymnum, quem cantábant Sancti in camíno ignis, benedicéntes Dóminum.',
+    'Chantons l’hymne des trois enfants, que chantaient les saints dans la fournaise ardente, en bénissant le Seigneur.');
+
+  /* Un renvoi vers une prière de la page. */
+  function renvoi(cible, la, fr) { return { type: 'renvoi', cible: cible, la: la, fr: fr }; }
+
+  var ACTION_DE_GRACES = [].concat(
+    [
+      rubrique('Le Missel propose au prêtre ces prières après la messe, à son gré.'),
+      rubrique('Antienne. Au temps pascal, on ajoute *allelúia*.'),
+      ANTIENNE_ENFANTS,
+      rubrique('Cantique des trois enfants (Daniel 3, 57-88 et 56).'),
+      texte('Benedícite, ómnia ópera Dómini, Dómino ; * laudáte et superexaltáte eum in sǽcula.',
+        'Toutes les œuvres du Seigneur, bénissez le Seigneur ; * louez-le et exaltez-le à jamais.'),
+      texte('Benedícite, Ángeli Dómini, Dómino ; * benedícite, cæli, Dómino.',
+        'Anges du Seigneur, bénissez le Seigneur ; * cieux, bénissez le Seigneur.'),
+      texte('Benedícite, aquæ omnes quæ super cælos sunt, Dómino ; * benedícite, omnes exércitus Dómini, Dómino.',
+        'Toutes les eaux qui sont au-dessus des cieux, bénissez le Seigneur ; * toutes les armées du Seigneur, bénissez le Seigneur.'),
+      texte('Benedícite, sol et luna, Dómino ; * benedícite, stellæ cæli, Dómino.',
+        'Soleil et lune, bénissez le Seigneur ; * étoiles du ciel, bénissez le Seigneur.'),
+      texte('Benedícite, omnis imber et ros, Dómino ; * benedícite, omnes venti, Dómino.',
+        'Pluie et rosée, bénissez le Seigneur ; * vents, bénissez tous le Seigneur.'),
+      texte('Benedícite, ignis et æstus, Dómino ; * benedícite, frigus et algor, Dómino.',
+        'Feu et chaleur, bénissez le Seigneur ; * froid et frimas, bénissez le Seigneur.'),
+      texte('Benedícite, rores et plúviæ, Dómino ; * benedícite, glácies et gelu, Dómino.',
+        'Rosées et ondées, bénissez le Seigneur ; * glace et gel, bénissez le Seigneur.'),
+      texte('Benedícite, pruínæ et nives, Dómino ; * benedícite, noctes et dies, Dómino.',
+        'Givres et neiges, bénissez le Seigneur ; * nuits et jours, bénissez le Seigneur.'),
+      texte('Benedícite, lux et ténebræ, Dómino ; * benedícite, fúlgura et nubes, Dómino.',
+        'Lumière et ténèbres, bénissez le Seigneur ; * éclairs et nuées, bénissez le Seigneur.'),
+      texte('Benedícat terra Dómino, * laudet et superexáltet eum in sǽcula.',
+        'Que la terre bénisse le Seigneur, * qu’elle le loue et l’exalte à jamais.'),
+      texte('Benedícite, montes et colles, Dómino ; * benedícite, univérsa germinántia in terra, Dómino.',
+        'Montagnes et collines, bénissez le Seigneur ; * tout ce qui germe sur la terre, bénissez le Seigneur.'),
+      texte('Benedícite, fontes, Dómino ; * benedícite, mária et flúmina, Dómino.',
+        'Sources, bénissez le Seigneur ; * mers et fleuves, bénissez le Seigneur.'),
+      texte('Benedícite, cete, et ómnia quæ movéntur in aquis, Dómino ; * benedícite, omnes vólucres cæli, Dómino.',
+        'Monstres marins et tout ce qui se meut dans les eaux, bénissez le Seigneur ; * oiseaux du ciel, bénissez tous le Seigneur.'),
+      texte('Benedícite, omnes béstiæ et pécora, Dómino ; * laudáte et superexaltáte eum in sǽcula.',
+        'Bêtes sauvages et troupeaux, bénissez tous le Seigneur ; * louez-le et exaltez-le à jamais.'),
+      texte('Benedícite, fílii hóminum, Dómino ; * benedícite, Israël, Dómino.',
+        'Enfants des hommes, bénissez le Seigneur ; * Israël, bénissez le Seigneur.'),
+      texte('Benedícite, sacerdótes Dómini, Dómino ; * benedícite, servi Dómini, Dómino.',
+        'Prêtres du Seigneur, bénissez le Seigneur ; * serviteurs du Seigneur, bénissez le Seigneur.'),
+      texte('Benedícite, spíritus et ánimæ iustórum, Dómino ; * benedícite, sancti et húmiles corde, Dómino.',
+        'Esprits et âmes des justes, bénissez le Seigneur ; * saints et humbles de cœur, bénissez le Seigneur.'),
+      texte('Benedícite, Ananía, Azaría, Mísaël, Dómino ; * laudáte et superexaltáte eum in sǽcula.',
+        'Ananias, Azarias, Misaël, bénissez le Seigneur ; * louez-le et exaltez-le à jamais.'),
+      texte('Benedicámus Patrem et Fílium cum Sancto Spíritu : * laudémus et superexaltémus eum in sǽcula.',
+        'Bénissons le Père et le Fils avec le Saint-Esprit : * louons-le et exaltons-le à jamais.'),
+      texte('Benedíctus es, Dómine, in firmaménto cæli ; * et laudábilis, et superexaltátus in sǽcula.',
+        'Vous êtes béni, Seigneur, au firmament du ciel ; * digne de louange et exalté à jamais.'),
+      rubrique('On ne dit ni *Glória Patri* ni *Amen*.')
+    ],
+    psaume(150, [
+      ['Laudáte Dóminum in sanctuário eius, * laudáte eum in augústo firmaménto eius.',
+        'Louez le Seigneur dans son sanctuaire, * louez-le dans son majestueux firmament.'],
+      ['Laudáte eum propter grándia ópera eius, * laudáte eum propter summam maiestátem eius.',
+        'Louez-le pour ses œuvres grandioses, * louez-le pour sa souveraine majesté.'],
+      ['Laudáte eum clangóre tubæ, * laudáte eum psaltério et cíthara.',
+        'Louez-le au son de la trompette, * louez-le sur le psaltérion et la cithare.'],
+      ['Laudáte eum týmpano et choro, * laudáte eum chordis et órgano.',
+        'Louez-le avec le tambourin et les danses, * louez-le sur les cordes et l’orgue.'],
+      ['Laudáte eum cýmbalis sonóris, laudáte eum cýmbalis crepitántibus : * omne quod spirat, laudet Dóminum !',
+        'Louez-le avec les cymbales sonores, louez-le avec les cymbales retentissantes : * que tout ce qui respire loue le Seigneur !']
+    ]),
+    [
+      rubrique('On répète l’antienne.'),
+      ANTIENNE_ENFANTS,
+      rubrique('Puis le prêtre dit :'),
+      texte('Kýrie, eléison. Christe, eléison. Kýrie, eléison.',
+        'Seigneur, ayez pitié de nous. Christ, ayez pitié de nous. Seigneur, ayez pitié de nous.'),
+      renvoi('pater-noster', 'Pater noster.', 'Notre Père.'),
+      verset('Et ne nos indúcas in tentatiónem.', 'Et ne nous laissez pas succomber à la tentation.'),
+      repons('Sed líbera nos a malo.', 'Mais délivrez-nous du mal.'),
+      verset('Confiteántur tibi, Dómine, ómnia ópera tua.', 'Que toutes vos œuvres vous louent, Seigneur.'),
+      repons('Et Sancti tui benedícant tibi.', 'Et que vos saints vous bénissent.'),
+      verset('Exsultábunt Sancti in glória.', 'Les saints tressailliront dans la gloire.'),
+      repons('Lætabúntur in cubílibus suis.', 'Ils se réjouiront sur leurs couches.'),
+      verset('Non nobis, Dómine, non nobis.', 'Non pas à nous, Seigneur, non pas à nous.'),
+      repons('Sed nómini tuo da glóriam.', 'Mais à votre nom donnez la gloire.'),
+      verset('Dómine, exáudi oratiónem meam.', 'Seigneur, exaucez ma prière.'),
+      repons('Et clamor meus ad te véniat.', 'Et que mon cri parvienne jusqu’à vous.'),
+      rubrique('Les trois oraisons se disent à la suite, sous une seule conclusion.'),
+      texte('Orémus.\nDeus, qui tribus púeris mitigásti flammas ígnium : concéde propítius ; ut nos fámulos tuos non exúrat flamma vitiórum.',
+        'Prions.\nÔ Dieu, qui avez adouci pour les trois enfants les flammes du feu, accordez-nous, dans votre bonté, que la flamme des vices ne nous consume pas, nous vos serviteurs.'),
+      texte('Actiónes nostras, quǽsumus, Dómine, aspirándo prǽveni et adiuvándo proséquere : ut cuncta nostra orátio et operátio a te semper incípiat, et per te cœpta finiátur.',
+        'Prévenez nos actions par votre inspiration, Seigneur, nous vous en prions, et soutenez-les par votre secours ; afin que toutes nos prières et toutes nos œuvres commencent toujours par vous, et que, commencées par vous, elles s’achèvent par vous.'),
+      texte('Da nobis, quǽsumus, Dómine, vitiórum nostrórum flammas exstínguere : qui beáto Lauréntio tribuísti tormentórum suórum incéndia superáre. Per Christum Dóminum nostrum.',
+        'Accordez-nous, Seigneur, nous vous en prions, d’éteindre les flammes de nos vices, vous qui avez donné au bienheureux Laurent de surmonter les feux de ses tourments. Par Jésus-Christ notre Seigneur.'),
+      AMEN,
+      rubrique('Le Missel donne ensuite les prières suivantes, dans cet ordre :'),
+      renvoi('action-de-graces-saint-thomas', 'Grátias tibi ago', 'Action de grâces de saint Thomas d’Aquin'),
+      renvoi('transfige', 'Transfíge, dulcíssime Dómine Iesu', 'Transpercez, très doux Seigneur Jésus'),
+      renvoi('adoro-te', 'Adóro te devóte', 'Rythme de saint Thomas d’Aquin'),
+      renvoi('anima-christi', 'Ánima Christi', 'Âme de Jésus-Christ'),
+      renvoi('suscipe-domine', 'Súscipe, Dómine', 'Offrande de soi-même'),
+      renvoi('en-ego', 'En ego, o bone et dulcíssime Iesu', 'Prière devant le crucifix'),
+      renvoi('oratio-universalis', 'Orátio universális', 'Prière universelle'),
+      renvoi('obsecro-te', 'Óbsecro te, dulcíssime Dómine Iesu Christe', 'Je vous en conjure, très doux Seigneur Jésus-Christ'),
+      renvoi('o-maria-virgo-et-mater', 'O María, Virgo et Mater sanctíssima', 'Prière à la sainte Vierge'),
+      renvoi('virginum-custos', 'Vírginum custos et pater', 'Prière à saint Joseph'),
+      renvoi('sancte-n-apres-la-messe', 'Sancte N., in cuius honórem', 'Prière au saint en l’honneur duquel la messe a été célébrée')
+    ]
+  );
+
   return {
     id: 'pretre',
     fr: 'Prières du prêtre',
@@ -3221,6 +3331,127 @@ var PRIERES_PRETRE = (function () {
           texte('Dómine, qui dixísti : Iugum meum suáve est et onus meum leve : fac, ut istud portáre sic váleam, quod cónsequar tuam grátiam. Amen.',
             'Seigneur, qui avez dit : Mon joug est doux et mon fardeau léger, faites que je puisse le porter de manière à obtenir votre grâce. Ainsi soit-il.'),
           rubrique('Puis il se couvre la tête, comme il convient.')
+        ]
+      },
+      {
+        id: 'action-de-graces-apres-la-messe',
+        la: 'Gratiárum áctio post Missam',
+        fr: 'Action de grâces après la messe',
+        origine: {
+          la: MISSEL_ACTION,
+          fr: 'rédigé pour le site ; oraisons *Deus, qui tribus púeris* et *Actiónes nostras* : celles du Missel (samedi des Quatre-Temps de l’Avent) et des Litanies des Saints (site)'
+        },
+        elements: ACTION_DE_GRACES
+      },
+      {
+        id: 'transfige',
+        la: 'Transfíge, dulcíssime Dómine Iesu',
+        fr: 'Transpercez, très doux Seigneur Jésus',
+        origine: { la: MISSEL_ACTION, fr: 'rédigé pour le site' },
+        elements: [
+          texte('Transfíge, dulcíssime Dómine Iesu, medúllas et víscera ánimæ meæ suavíssimo ac salubérrimo amóris tui vúlnere, vera serenáque et apostólica sanctíssima caritáte, ut lángueat et liquefíat ánima mea solo semper amóre et desidério tui ; te concupíscat et defíciat in átria tua, cúpiat dissólvi et esse tecum.',
+            'Transpercez, très doux Seigneur Jésus, la moelle et les entrailles de mon âme de la très suave et très salutaire blessure de votre amour, d’une charité vraie, sereine, apostolique et très sainte, afin que mon âme languisse et se fonde toujours du seul amour et du seul désir de vous ; qu’elle vous désire et défaille vers vos parvis, qu’elle souhaite d’être délivrée et d’être avec vous.'),
+          texte('Da, ut ánima mea te esúriat, panem Angelórum, refectiónem animárum sanctárum ; panem nostrum quotidiánum, supersubstantiálem, habéntem omnem dulcédinem et sapórem, et omne delectaméntum suavitátis. Te, in quem desíderant Ángeli prospícere, semper esúriat et cómedat cor meum, et dulcédine sapóris tui repleántur víscera ánimæ meæ ; te semper sítiat fontem vitæ, fontem sapiéntiæ et sciéntiæ, fontem ætérni lúminis, torréntem voluptátis, ubertátem domus Dei.',
+            'Donnez à mon âme d’avoir faim de vous, pain des anges, nourriture des âmes saintes, notre pain quotidien, supersubstantiel, qui avez toute douceur et toute saveur, et tout le charme de la suavité. Que mon cœur ait toujours faim de vous, que les anges désirent contempler, qu’il se nourrisse de vous, et que les entrailles de mon âme soient remplies de la douceur de votre saveur ; qu’il ait toujours soif de vous, source de vie, source de sagesse et de science, source de l’éternelle lumière, torrent de délices, abondance de la maison de Dieu.'),
+          texte('Te semper ámbiat, te quærat, te invéniat, ad te tendat, ad te pervéniat, te meditétur, te loquátur, et ómnia operétur in laudem et glóriam nóminis tui, cum humilitáte et discretióne, cum dilectióne et delectatióne, cum facilitáte et afféctu, cum perseverántia usque in finem ; ut tu sis solus semper spes mea, tota fidúcia mea, divítiæ meæ, delectátio mea, iucúnditas mea, gáudium meum, quies et tranquíllitas mea, pax mea, suávitas mea, odor meus, dulcédo mea, cibus meus, reféctio mea, refúgium meum, auxílium meum, sapiéntia mea, pórtio mea, posséssio mea, thesáurus meus, in quo fixa et firma et immobíliter semper sit radicáta mens mea et cor meum. Amen.',
+            'Qu’il vous recherche toujours, qu’il vous cherche, qu’il vous trouve, qu’il tende vers vous, qu’il parvienne jusqu’à vous, qu’il vous médite, qu’il parle de vous, et qu’il fasse tout pour la louange et la gloire de votre nom, avec humilité et discernement, avec amour et délectation, avec facilité et affection, avec persévérance jusqu’à la fin ; afin que vous seul soyez toujours mon espérance, toute ma confiance, mes richesses, mes délices, mon agrément, ma joie, mon repos et ma tranquillité, ma paix, ma suavité, mon parfum, ma douceur, ma nourriture, ma réfection, mon refuge, mon secours, ma sagesse, mon partage, mon bien, mon trésor, en qui mon esprit et mon cœur soient toujours fixés, affermis et enracinés de manière inébranlable. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'suscipe-domine',
+        la: 'Súscipe, Dómine, univérsam meam libertátem',
+        fr: 'Offrande de soi-même',
+        origine: { la: MISSEL_ACTION, fr: 'version traditionnelle, Beringer, Les Indulgences (1905)' },
+        elements: [
+          texte('Súscipe, Dómine, univérsam meam libertátem. Áccipe memóriam, intelléctum atque voluntátem omnem. Quidquid hábeo vel possídeo, mihi largítus es : id tibi totum restítuo, ac tuæ prorsus voluntáti trado gubernándum. Amórem tui solum cum grátia tua mihi dones, et dives sum satis, nec áliud quidquam ultra posco.',
+            'Prenez, Seigneur, et recevez toute ma liberté, ma mémoire, mon entendement et toute ma volonté. Tout ce que j’ai et tout ce que je possède, vous me l’avez donné ; je vous le rends : tout est à vous, disposez-en selon votre bon plaisir. Donnez-moi seulement votre amour avec votre grâce, et je suis assez riche et ne vous demande rien de plus.')
+        ]
+      },
+      {
+        id: 'oratio-universalis',
+        la: 'Orátio universális',
+        fr: 'Prière universelle',
+        origine: { la: MISSEL_ACTION, fr: 'rédigé pour le site' },
+        elements: [
+          rubrique('Prière répandue sous le nom du pape Clément XI.'),
+          texte('Credo, Dómine, sed credam fírmius ; spero, Dómine, sed sperem secúrius ; amo, Dómine, sed amem ardéntius ; dóleo, Dómine, sed dóleam veheméntius.',
+            'Je crois, Seigneur, mais que je croie plus fermement ; j’espère, Seigneur, mais que j’espère avec plus d’assurance ; j’aime, Seigneur, mais que j’aime plus ardemment ; je me repens, Seigneur, mais que je me repente plus vivement.'),
+          texte('Adóro te ut primum princípium, desídero ut finem últimum, laudo ut benefactórem perpétuum, ínvoco ut defensórem propítium.',
+            'Je vous adore comme mon premier principe, je vous désire comme ma fin dernière, je vous loue comme mon bienfaiteur perpétuel, je vous invoque comme mon défenseur favorable.'),
+          texte('Tua me sapiéntia dírige, iustítia cóntine, cleméntia soláre, poténtia prótege.',
+            'Dirigez-moi par votre sagesse, retenez-moi par votre justice, consolez-moi par votre clémence, protégez-moi par votre puissance.'),
+          texte('Óffero tibi, Deus, cogitánda, ut sint ad te ; dicénda, ut sint de te ; faciénda, ut sint secúndum te ; feránda, ut sint propter te.',
+            'Je vous offre, ô Dieu, mes pensées, pour qu’elles soient tournées vers vous ; mes paroles, pour qu’elles parlent de vous ; mes actions, pour qu’elles soient selon vous ; mes peines, pour qu’elles soient souffertes pour vous.'),
+          texte('Volo quod vis ; volo, quia vis ; volo, quómodo vis ; volo, quámdiu vis.',
+            'Je veux ce que vous voulez ; je le veux, parce que vous le voulez ; je le veux, comme vous le voulez ; je le veux, autant que vous le voulez.'),
+          texte('Oro, Dómine, intelléctum illúmines, voluntátem inflámmes, corpus emúndes, ánimam sanctífices.',
+            'Je vous prie, Seigneur, d’éclairer mon intelligence, d’embraser ma volonté, de purifier mon corps, de sanctifier mon âme.'),
+          texte('Défleam prætéritas iniquitátes, repéllam futúras tentatiónes, córrigam vitiósas propensiónes, éxcolam idóneas virtútes.',
+            'Que je pleure mes iniquités passées, que je repousse les tentations à venir, que je corrige mes penchants mauvais, que je cultive les vertus qui me conviennent.'),
+          texte('Tríbue mihi, bone Deus, amórem tui, ódium mei, zelum próximi, contémptum mundi.',
+            'Donnez-moi, ô bon Dieu, votre amour, la haine de moi-même, le zèle pour le prochain, le mépris du monde.'),
+          texte('Stúdeam superióribus obedíre, inferióribus subveníre, amícis consúlere, inimícis párcere.',
+            'Que je m’applique à obéir à mes supérieurs, à secourir mes inférieurs, à conseiller mes amis, à pardonner à mes ennemis.'),
+          texte('Vincam voluptátem austeritáte, avarítiam largitáte, iracúndiam lenitáte, tepiditátem pietáte.',
+            'Que je triomphe de la volupté par l’austérité, de l’avarice par la libéralité, de la colère par la douceur, de la tiédeur par la piété.'),
+          texte('Redde me prudéntem in consíliis, constántem in perículis, patiéntem in advérsis, húmilem in prósperis.',
+            'Rendez-moi prudent dans les conseils, constant dans les dangers, patient dans l’adversité, humble dans la prospérité.'),
+          texte('Fac, Dómine, ut sim in oratióne atténtus, in épulis sóbrius, in múnere sédulus, in propósito firmus.',
+            'Faites, Seigneur, que je sois attentif dans la prière, sobre dans les repas, diligent dans ma charge, ferme dans mes résolutions.'),
+          texte('Curem habére innocéntiam interiórem, modéstiam exteriórem, conversatiónem exemplárem, vitam regulárem.',
+            'Que j’aie soin de garder l’innocence intérieure, la modestie extérieure, une conduite exemplaire, une vie réglée.'),
+          texte('Natúræ invígilem domándæ, grátiæ fovéndæ, legi servándæ, salúti promeréndæ.',
+            'Que je veille à dompter la nature, à seconder la grâce, à observer la loi, à mériter le salut.'),
+          texte('Discam a te quam ténue quod terrénum, quam grande quod divínum, quam breve quod temporáneum, quam durábile quod ætérnum.',
+            'Que j’apprenne de vous combien est peu de chose ce qui est de la terre, combien est grand ce qui est de Dieu, combien est bref ce qui est du temps, combien est durable ce qui est éternel.'),
+          texte('Da mortem prævéniam, iudícium pertímeam, inférnum effúgiam, paradísum obtíneam. Per Christum Dóminum nostrum.',
+            'Donnez-moi de me préparer à la mort, de craindre le jugement, d’éviter l’enfer, d’obtenir le paradis. Par Jésus-Christ notre Seigneur.'),
+          AMEN
+        ]
+      },
+      {
+        id: 'obsecro-te',
+        la: 'Óbsecro te, dulcíssime Dómine Iesu Christe',
+        fr: 'Je vous en conjure, très doux Seigneur Jésus-Christ',
+        origine: { la: MISSEL_ACTION, fr: 'rédigé pour le site' },
+        elements: [
+          texte('Óbsecro te, dulcíssime Dómine Iesu Christe, ut pássio tua sit mihi virtus, qua múniar, prótegar atque deféndar ; vúlnera tua sint mihi cibus potúsque, quibus pascar, inébrier atque delécter ; aspérsio Sánguinis tui sit mihi ablútio ómnium delictórum meórum ; mors tua sit mihi vita indefíciens, crux tua sit mihi glória sempitérna. In his sit mihi reféctio, exsultátio, sánitas et dulcédo cordis mei : Qui vivis et regnas in sǽcula sæculórum. Amen.',
+            'Je vous en conjure, très doux Seigneur Jésus-Christ : que votre passion soit pour moi la force qui me fortifie, me protège et me défende ; que vos plaies soient pour moi la nourriture et le breuvage qui me nourrissent, m’enivrent et me comblent de délices ; que l’aspersion de votre sang soit pour moi l’ablution de tous mes péchés ; que votre mort soit pour moi une vie qui ne défaille pas, que votre croix soit pour moi une gloire éternelle. Qu’en elles soient ma réfection, mon allégresse, ma santé et la douceur de mon cœur. Vous qui vivez et régnez dans les siècles des siècles. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'o-maria-virgo-et-mater',
+        la: 'O María, Virgo et Mater sanctíssima',
+        fr: 'Prière à la sainte Vierge',
+        origine: { la: MISSEL_ACTION, fr: 'rédigé pour le site' },
+        elements: [
+          texte('O María, Virgo et Mater sanctíssima, ecce suscépi dilectíssimum Fílium tuum, quem immaculáto útero tuo concepísti, genuísti, lactásti, atque suavíssimis ampléxibus strinxísti.',
+            'Ô Marie, Vierge et Mère très sainte, voici que j’ai reçu votre Fils bien-aimé, que vous avez conçu dans votre sein immaculé, que vous avez enfanté, allaité et serré dans vos très doux embrassements.'),
+          texte('Ecce, cuius aspéctu lætabáris et ómnibus delíciis replebáris, illum ipsum tibi humíliter et amánter repræsénto et óffero, tuis brácchiis constringéndum, tuo corde amándum, sanctissimǽque Trinitáti in suprémum latríæ cultum, pro tui ipsíus honóre et glória et pro meis totiúsque mundi necessitátibus, offeréndum.',
+            'Voici celui dont la vue faisait votre joie et vous comblait de toutes délices : je vous le présente et vous l’offre humblement et avec amour, pour que vous le serriez dans vos bras, que vous l’aimiez de votre cœur, et que vous l’offriez à la très sainte Trinité en suprême culte d’adoration, pour votre honneur et votre gloire, et pour mes besoins et ceux du monde entier.'),
+          texte('Rogo ergo te, piíssima Mater, ímpetra mihi véniam ómnium peccatórum meórum, uberémque grátiam ipsi deínceps fidélius serviéndi, ac dénique grátiam finálem, ut eum tecum laudáre possim per ómnia sǽcula sæculórum. Amen.',
+            'Je vous en prie donc, très tendre Mère, obtenez-moi le pardon de tous mes péchés, une grâce abondante pour le servir désormais plus fidèlement, et enfin la grâce finale, afin que je puisse le louer avec vous dans tous les siècles des siècles. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'virginum-custos',
+        la: 'Vírginum custos et pater',
+        fr: 'Prière à saint Joseph',
+        origine: { la: MISSEL_ACTION, fr: 'rédigé pour le site' },
+        elements: [
+          texte('Vírginum custos et pater, sancte Ioseph, cuius fidéli custódiæ ipsa Innocéntia Christus Iesus et Virgo vírginum María commíssa fuit ; te per hoc utrúmque caríssimum pignus Iesum et Maríam óbsecro et obtéstor, ut me, ab omni immundítia præservátum, mente incontamináta, puro corde et casto córpore Iesu et Maríæ semper fácias castíssime famulári. Amen.',
+            'Gardien et père des vierges, saint Joseph, à la garde fidèle de qui furent confiés l’Innocence même, le Christ Jésus, et la Vierge des vierges, Marie : par ce double gage qui vous fut si cher, Jésus et Marie, je vous supplie et vous conjure de faire que, préservé de toute impureté, l’esprit sans souillure, le cœur pur et le corps chaste, je serve toujours Jésus et Marie dans une parfaite chasteté. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'sancte-n-apres-la-messe',
+        la: 'Sancte N., in cuius honórem',
+        fr: 'Prière au saint en l’honneur duquel la messe a été célébrée',
+        origine: { la: MISSEL_ACTION, fr: 'rédigé pour le site' },
+        elements: [
+          rubrique('On dit le nom du saint à la place de N.'),
+          texte('Sancte N., in cuius honórem incruéntum córporis et sánguinis Christi sacrifícium óbtuli, fac, tua poténti apud Deum intercessióne, ut, usu huius mystérii, passiónis et mortis eiúsdem Christi Salvatóris nostri mérita cónsequar, ac, cum illíus frequentatióne, contínuo crescat meæ salútis efféctus. Amen.',
+            'Saint N., en l’honneur de qui j’ai offert le sacrifice non sanglant du corps et du sang du Christ, faites, par votre puissante intercession auprès de Dieu, que, par l’usage de ce mystère, j’obtienne les mérites de la passion et de la mort du même Christ, notre Sauveur, et que, à mesure que je m’en approche, l’effet de mon salut croisse sans cesse. Ainsi soit-il.')
         ]
       }
     ]
