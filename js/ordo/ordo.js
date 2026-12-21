@@ -2,7 +2,8 @@
    ordo.js — Ordo du jour selon le Missel romain de 1962
    -------------------------------------------------------------------------
    Calcule, pour une date, la messe du jour : sa fête (ou sa férie), sa
-   classe, sa couleur, le Gloria, le Credo et la préface. Tout est calculé
+   classe, sa couleur, le Gloria, le Credo et la préface, puis le jeûne et
+   l'abstinence (droit commun de 1962). Tout est calculé
    ici, sans connexion. Deux parties :
 
      1. Ordo (moteur, sans affichage) : Ordo.jour(annee, mois, jour)
@@ -434,7 +435,70 @@ var Ordo = (function () {
   }
 
   /* ---------------------------------------------------------------------
-     6. Le jour : choix de la célébration et calcul de la messe
+     6. Jeûne et abstinence : droit commun de l'Église en 1962
+     Code de 1917 (canon 1252), modifié en 1955 (Samedi saint jusqu'à
+     minuit) et en 1957 (vigile de l'Assomption remplacée par celle de
+     l'Immaculée Conception). Les dispenses accordées aux diocèses ne sont
+     pas reprises. La loi dépend de la date, non de la messe du jour.
+     Renvoie { jeune, abstinence, note }.
+     --------------------------------------------------------------------- */
+  /* Fêtes de précepte du calendrier général (canon 1247) à date fixe : elles
+     lèvent l'abstinence, même un vendredi. Saint Joseph (19 mars) n'y est pas :
+     il tombe toujours en Carême, où la pénitence demeure. L'Ascension et la
+     Fête-Dieu, toujours un jeudi, n'ont ni jeûne ni abstinence. */
+  var FETES_DE_PRECEPTE = ['1-1', '1-6', '6-29', '8-15', '11-1', '12-8', '12-25'];
+  /* Mercredi, vendredi et samedi qui suivent les quatre dimanches des Quatre-Temps */
+  function quatreTemps(n, R) {
+    return [R.careme1, R.pentecote, R.dimanche3Septembre, R.avent1 + 14].some(function (dimanche) {
+      return n === dimanche + 3 || n === dimanche + 5 || n === dimanche + 6;
+    });
+  }
+
+  function penitence(n) {
+    var d = decomposer(n), R = reperes(d.a), cle = d.m + '-' + d.j;
+    var careme = n >= R.cendres && n < R.paques;
+    var p = { jeune: false, abstinence: false, note: '' };
+
+    /* Ni jeûne ni abstinence le dimanche ; une vigile n'est pas anticipée au samedi */
+    if (d.sem === 0) return p;
+    /* Ni jeûne ni abstinence aux fêtes de précepte (toutes hors du Carême) */
+    if (FETES_DE_PRECEPTE.indexOf(cle) !== -1) {
+      if (d.sem === 5) p.note = 'Fête de précepte : pas d’abstinence, même un vendredi.';
+      return p;
+    }
+
+    /* Sacré-Cœur, toujours un vendredi : il n'est pas de précepte en 1962, mais
+       l'abstinence y est levée aussi (choix de l'utilisateur) */
+    if (n === R.sacreCoeur) {
+      p.note = 'Fête du Sacré-Cœur : pas d’abstinence, même un vendredi.';
+      return p;
+    }
+
+    /* Abstinence tous les autres vendredis */
+    p.abstinence = d.sem === 5;
+
+    /* Carême : jeûne tous les jours ; abstinence aussi le mercredi des Cendres,
+       les vendredis et les samedis, Samedi saint compris */
+    if (careme) {
+      p.jeune = true;
+      if (n === R.cendres || d.sem === 6) p.abstinence = true;
+    }
+    /* Quatre-Temps et vigiles : jeûne et abstinence */
+    if (quatreTemps(n, R) || n === R.pentecote - 1 || cle === '10-31' || cle === '12-7' || cle === '12-24') {
+      p.jeune = p.abstinence = true;
+    }
+
+    if (cle === '12-7') p.note = 'Jeûne et abstinence de la vigile de l’Immaculée Conception.';
+    if (cle === '12-24') p.note = 'Le jeûne et l’abstinence de la vigile peuvent être anticipés au 23 décembre.';
+    if (cle === '10-31') p.note = 'Jeûne et abstinence de la vigile de la Toussaint, supprimée au calendrier en 1955.';
+    return p;
+  }
+  function nomPenitence(p) {
+    return p.jeune ? (p.abstinence ? 'Jeûne et abstinence' : 'Jeûne') : (p.abstinence ? 'Abstinence' : 'Ni jeûne ni abstinence');
+  }
+
+  /* ---------------------------------------------------------------------
+     7. Le jour : choix de la célébration et calcul de la messe
      --------------------------------------------------------------------- */
   function jour(a, m, j) {
     var n = num(a, m, j), d = decomposer(n);
@@ -488,6 +552,11 @@ var Ordo = (function () {
       /* Plusieurs points douteux possibles, séparés par une espace */
       if (com && com.verifier) r.verifier = (r.verifier ? r.verifier + ' ' : '') + com.verifier;
     }
+    var pen = penitence(n);
+    r.jeune = pen.jeune;
+    r.abstinence = pen.abstinence;
+    r.penitenceNom = nomPenitence(pen);
+    r.penitenceNote = pen.note;
     return r;
   }
 
@@ -571,8 +640,13 @@ var Ordo = (function () {
       $('ordo-communicantes').innerHTML = r.communicantesNom +
         (r.hancIgitur ? ', avec <i lang="la">Hanc igitur</i> propre' : '');
     }
-    $('ordo-note').innerHTML = exposants(r.note);
-    $('ordo-note').hidden = !r.note;
+    /* Jeûne et abstinence : affichés tous les jours, même sans messe */
+    $('ordo-penitence').textContent = r.penitenceNom;
+
+    /* Remarque sur la messe, puis remarque sur le jeûne et l'abstinence */
+    var notes = [r.note, r.penitenceNote].filter(Boolean).join(' ');
+    $('ordo-note').innerHTML = exposants(notes);
+    $('ordo-note').hidden = !notes;
     $('ordo-verifier').hidden = !r.verifier;
 
     var iso = courant.getFullYear() + '-' + ('0' + (courant.getMonth() + 1)).slice(-2) + '-' + ('0' + courant.getDate()).slice(-2);

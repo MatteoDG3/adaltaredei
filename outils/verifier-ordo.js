@@ -9,7 +9,8 @@
       « messes »), vide seulement les Vendredi et Samedi saints.
    3. Dates de Pâques connues et jours de référence, vérifiés un par un
       (préséance, transferts, années bissextiles, Quatre-Temps…),
-      puis jours de référence des codes de messe.
+      puis jours de référence des codes de messe, des Communicantes, du
+      jeûne et de l'abstinence.
    Renvoie aussi « codes » : tous les codes que l'Ordo peut donner.
    ========================================================================= */
 
@@ -79,8 +80,14 @@ module.exports = function (erreur) {
           if (aVerifier.indexOf('| ' + v + ' |') === -1) erreur(ou + ' : point ' + v + ' absent de A_VERIFIER.md');
         });
         if (r.messe && !r.communicantesNom) erreur(ou + ' : Communicantes manquant');
-        /* Codes de messe : aucun les Vendredi et Samedi saints, au moins un les autres jours */
         var avantPaques = (paques - Date.UTC(a, mo - 1, j)) / 86400000;
+        /* Jeûne et abstinence : une réponse chaque jour, jamais le dimanche ;
+           abstinence tous les vendredis, sauf aux fêtes de précepte et au Sacré-Cœur */
+        if (typeof r.jeune !== 'boolean' || typeof r.abstinence !== 'boolean' || !r.penitenceNom) erreur(ou + ' : jeûne ou abstinence manquant');
+        if (r.date.semaine === 0 && (r.jeune || r.abstinence)) erreur(ou + ' : jeûne ou abstinence un dimanche');
+        if (r.date.semaine === 5 && !r.abstinence && avantPaques !== -68 && ['1-1', '1-6', '6-29', '8-15', '11-1', '12-8', '12-25'].indexOf(mo + '-' + j) === -1) erreur(ou + ' : vendredi sans abstinence');
+        if (/Quatre-Temps/.test(r.nom) && !(r.jeune && r.abstinence)) erreur(ou + ' : Quatre-Temps sans jeûne ou sans abstinence');
+        /* Codes de messe : aucun les Vendredi et Samedi saints, au moins un les autres jours */
         var sansMesse = avantPaques === 2 || avantPaques === 1;
         if (!Array.isArray(r.messes)) erreur(ou + ' : liste « messes » manquante');
         else {
@@ -246,9 +253,31 @@ module.exports = function (erreur) {
     }
   });
 
+  /* Jeûne et abstinence (droit commun de 1962) : date, libellé attendu */
+  var JA = 'Jeûne et abstinence', JE = 'Jeûne', AB = 'Abstinence', NI = 'Ni jeûne ni abstinence';
+  var PENITENCE = [
+    ['2027-02-09', NI], ['2027-02-10', JA], ['2027-02-11', JE], ['2027-02-12', JA], ['2027-02-13', JA],   // des Cendres au samedi
+    ['2027-02-14', NI], ['2027-02-15', JE], ['2027-02-17', JA], ['2027-02-24', JE],                       // Carême, Quatre-Temps
+    ['2027-03-19', JA],                                                                                  // saint Joseph, un vendredi de Carême
+    ['2027-03-25', JE], ['2027-03-26', JA], ['2027-03-27', JA], ['2027-03-28', NI],                       // Triduum, Pâques
+    ['2027-04-02', AB], ['2027-05-06', NI], ['2027-05-15', JA], ['2027-05-19', JA], ['2027-05-20', NI],   // octave, Ascension, Pentecôte
+    ['2027-09-22', JA], ['2027-09-23', NI], ['2027-09-24', JA], ['2027-09-25', JA],                       // Quatre-Temps de septembre
+    ['2026-12-16', JA], ['2026-12-18', JA], ['2026-12-19', JA], ['2026-12-21', NI],                       // Quatre-Temps de l'Avent
+    ['2027-08-14', NI], ['2026-08-14', AB], ['2025-08-15', NI],                                          // Assomption : vigile sans jeûne depuis 1957
+    ['2026-10-31', JA], ['2027-10-31', NI], ['2024-11-01', NI],                                          // Toussaint : vigile gardée (V148)
+    ['2026-12-07', JA], ['2025-12-07', NI], ['2025-12-06', NI],                                          // Immaculée Conception ; dimanche : non anticipée
+    ['2026-12-24', JA], ['2023-12-24', NI], ['2026-12-25', NI],                       // Noël
+    ['2027-01-01', NI], ['2023-01-06', NI], ['2029-06-29', NI], ['2023-12-08', NI],                       // fêtes de précepte un vendredi
+    ['2027-06-04', NI], ['2027-06-11', AB]                                                               // Sacré-Cœur, vendredi suivant
+  ];
+  PENITENCE.forEach(function (x) {
+    var p = x[0].split('-').map(Number), r = Ordo.jour(p[0], p[1], p[2]);
+    if (r.penitenceNom !== x[1]) erreur('ordo ' + x[0] + ' (' + r.nom + ') : « ' + r.penitenceNom + ' » au lieu de « ' + x[1] + ' »');
+  });
+
   /* Vendredi saint : pas de messe */
   var vs = Ordo.jour(2027, 3, 26);
   if (vs.messe !== false || vs.couleur !== 'noir') erreur('ordo 2027-03-26 : le Vendredi saint doit être sans messe, en noir');
 
-  return { jours: nbJours, references: REFERENCES.length + MESSES.length + COMMUNICANTES.length, codes: Object.keys(codes) };
+  return { jours: nbJours, references: REFERENCES.length + MESSES.length + COMMUNICANTES.length + PENITENCE.length, codes: Object.keys(codes) };
 };

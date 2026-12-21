@@ -8,7 +8,7 @@ Cérémonial : aucun point ouvert après les réponses V118 et V119 (13/12).
 
 ### Ordo (V…)
 
-Aucun point ouvert après les réponses V144 à V147 (20/12).
+Aucun point ouvert après la réponse V148 (21/12).
 
 ### Missel : textes de l'Ordinaire (M…)
 
@@ -101,6 +101,12 @@ L'utilisateur a choisi de suivre le Code des rubriques de 1960, relu en latin da
 | V145 | Fête sans préface propre tombant un dimanche de IIe classe, hors des temps de Noël et de Pâques : préface de la Trinité. | `js/ordo/ordo.js` |
 | V146 | Vigile de IIe ou de IIIe classe : omise si sa fête est transférée ou réduite à une commémoraison. | `js/ordo/ordo.js` |
 | V147 | Deux fêtes de la même Personne divine le même jour : la plus haute est célébrée, l'autre omise (Précieux Sang en 2011 et 2095). | `js/ordo/ordo.js` |
+
+## Point résolu de l'Ordo (réponse du 21 décembre 2026)
+
+| N° | Réponse retenue | Appliqué dans |
+|---|---|---|
+| V148 | Vigile de la Toussaint (31 octobre), supprimée au calendrier en 1955 : jeûne et abstinence gardés (choix de l'utilisateur). | `js/ordo/ordo.js` |
 
 ## Points résolus de l'Ordo (réponses du 14 décembre 2026)
 

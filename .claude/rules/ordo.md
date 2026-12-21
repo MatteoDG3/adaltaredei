@@ -20,6 +20,7 @@ Pour le jour choisi (aujourd'hui à l'ouverture ; veille, lendemain ou autre dat
 - la couleur des ornements (pastille et nom en toutes lettres) ;
 - Gloria (oui ou non), Credo (oui ou non), préface (en lien vers `missel.html#ordinaire-preface-<code>` si son texte est dans le Missel) ;
 - *Communicantes* : « Commun » ou propre (Noël, Épiphanie, Jeudi saint, Pâques, Ascension, Pentecôte), avec mention du *Hanc igitur* propre (Jeudi saint, octaves de Pâques et de la Pentecôte) ;
+- la pénitence, tous les jours, même sans messe : « Jeûne et abstinence », « Jeûne », « Abstinence » ou « Ni jeûne ni abstinence » (demande de l'utilisateur, 21/12/2026) ;
 - une remarque pour les jours particuliers (Noël, Rameaux, Jeudi, Vendredi et Samedi saints, dimanches après l'Épiphanie reportés) ;
 - « ‡ à vérifier » quand le jour dépend d'un point ouvert d'`A_VERIFIER.md`.
 
@@ -45,6 +46,12 @@ Les commémoraisons ne sont pas affichées. Les liens (soulignés, zone tactile 
   - préface des Saints aux fêtes des saints qui n'ont pas de préface propre (les Apôtres et les Évangélistes, saint Joseph et la Sainte Vierge gardent la leur ; dans l'octave de Noël, préface de la Nativité). Les fêtes des anges ont la préface commune : la rubrique de la préface des Saints les exclut (V124) ;
   - préface du Saint-Sacrement à la Fête-Dieu seulement (V143, décision du 20/12/2026) ; la Transfiguration garde la préface commune (V120), sauf un dimanche (V145).
 - *Communicantes* propre : il dépend de la période (octave de Noël du 25 décembre au 1er janvier, Épiphanie le 6 janvier seulement, Jeudi saint, octave de Pâques jusqu'au samedi *in albis*, Ascension le jour de la fête seulement, vigile et octave de la Pentecôte), quelle que soit la fête du jour.
+- Jeûne et abstinence (`penitence()`, d'après la date seule, jamais d'après la messe) : droit commun de l'Église en 1962, soit le Code de 1917 (canon 1252) modifié en 1955 et en 1957 ; sources : `sources/jeune-abstinence-1962.md`.
+  - Abstinence : tous les vendredis de l'année, sauf les fêtes ci-dessous.
+  - Jeûne et abstinence : mercredi des Cendres, vendredis et samedis de Carême (Samedi saint jusqu'à minuit), Quatre-Temps, vigiles de la Pentecôte, de la Toussaint (gardée : V148), de l'Immaculée Conception (7 décembre ; elle remplace celle de l'Assomption depuis 1957) et de Noël (qui peut être anticipée au 23 décembre).
+  - Jeûne seul : les autres jours de Carême, dimanches exceptés.
+  - Ni l'un ni l'autre les dimanches (vigile omise, jamais anticipée au samedi) et aux fêtes de précepte du calendrier général hors du Carême, même un vendredi (décision de l'utilisateur, 21/12/2026) : Circoncision, Épiphanie, Ascension, Fête-Dieu, saints Pierre et Paul, Assomption, Toussaint, Immaculée Conception, Noël. Saint Joseph, toujours en Carême, ne lève rien. Le Sacré-Cœur n'est pas de précepte en 1962, mais l'abstinence y est levée aussi, par choix de l'utilisateur (21/12/2026).
+  - Les dispenses des diocèses (décret de 1949, très large usage en France) ne sont pas reprises ; l'accueil le dit, et dit que cette discipline n'est plus en vigueur, mais vivement encouragée.
 - Pas de propre de France ni de propre diocésain pour l'instant : seulement le calendrier général.
 
 ## Codes de messe
@@ -74,10 +81,10 @@ Les commémoraisons ne sont pas affichées. Les liens (soulignés, zone tactile 
 | Fichier | Contenu |
 |---|---|
 | `js/ordo/sanctoral.js` | fêtes fixes de Ire, IIe et IIIe classe et vigiles (`DONNEES_SANCTORAL`), champs décrits en tête du fichier |
-| `js/ordo/ordo.js` | moteur (`Ordo.jour(annee, mois, jour)`) : temps liturgique, préséance, transferts, Gloria, Credo, préface ; puis l'affichage du bloc `#ordo` |
+| `js/ordo/ordo.js` | moteur (`Ordo.jour(annee, mois, jour)`) : temps liturgique, préséance, transferts, Gloria, Credo, préface, jeûne et abstinence ; puis l'affichage du bloc `#ordo` |
 | `js/ordo/index-missel.js` | messes et préfaces en ligne dans le Missel (`MISSEL_INDEX`), produit par `node outils/generer-index-missel.js`, jamais modifié à la main ; chargé avant `ordo.js` |
 | `css/ordo.css` | présentation du bloc, selon `DESIGN.md` |
-| `outils/verifier-ordo.js` | contrôles appelés par `outils/verifier.js` : données, codes uniques, chaque jour de 1990 à 2100 (célébration et codes de messe), jours de référence |
+| `outils/verifier-ordo.js` | contrôles appelés par `outils/verifier.js` : données, codes uniques, chaque jour de 1990 à 2100 (célébration, codes de messe, jeûne et abstinence), jours de référence |
 
 ## Règles de travail
 

@@ -2,8 +2,8 @@
    ordo.css — Ordo du jour, sur la page d'accueil
    -------------------------------------------------------------------------
    Composé comme une entrée d'ordo imprimé : date en petites capitales,
-   nom de la fête en grand corps, rang en italique, puis quatre lignes
-   (couleur, Gloria, Credo, préface) entre deux filets fins. Aucune
+   nom de la fête en grand corps, rang en italique, puis quelques lignes
+   (couleur, Gloria, Credo, préface, pénitence…) entre deux filets fins. Aucune
    pastille de texte, aucune icône : tout est écrit en toutes lettres.
    ========================================================================= */
 
@@ -47,7 +47,7 @@
 /* Les lignes masquées par le script restent masquées malgré la grille */
 .ordo [hidden] { display: none; }
 
-/* Les quatre lignes de la messe : intitulé à gauche, valeur à droite */
+/* Les lignes de la messe et de la pénitence : intitulé à gauche, valeur à droite */
 .ordo-messe {
   margin: var(--espace-3) auto 0;
   max-width: 24rem;
