@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '1b5a4d88029b';
+const VERSION = '5c0769025d54';
 const FICHIERS = [
   ['./ceremonial.html', '57642b8d93f8'],
   ['./css/accueil.css', 'fe644f895837'],
@@ -81,17 +81,18 @@ const FICHIERS = [
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/prieres.js', '9d889008303c'],
-  ['./js/prieres/communion.js', '6f827d291f87'],
+  ['./js/prieres/communion.js', '53bb9faa0732'],
   ['./js/prieres/jour-et-annee.js', '128215ba78e3'],
   ['./js/prieres/litanies.js', '8cb4c60c1f64'],
   ['./js/prieres/penitence.js', 'f45e397affb4'],
-  ['./js/prieres/prieres.js', '7121f93c6a0f'],
-  ['./js/prieres/usuelles.js', 'eaa519e4d546'],
+  ['./js/prieres/pretre.js', '570d7fb799e5'],
+  ['./js/prieres/prieres.js', '7a7becca0125'],
+  ['./js/prieres/usuelles.js', '7e3a83cc4101'],
   ['./js/textes.js', 'f42bb825938d'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
   ['./missel.html', '60a3233dffa7'],
-  ['./prieres.html', 'd467896a460b']
+  ['./prieres.html', '50217ab941e5']
 ];
 // FIN LISTE GENEREE
 
