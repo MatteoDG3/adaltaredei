@@ -18,13 +18,14 @@ Pour le jour choisi (aujourd'hui à l'ouverture ; veille, lendemain ou autre dat
 - son rang (« Fête de IIIe classe », « Dimanche de Ire classe »…) et, le cas échéant, « transférée du … » ;
 - la messe dans le Missel (ligne « Messe », avant la couleur) : le titre de chaque messe du jour en ligne, en lien vers `missel.html#propre-<code>` (trois liens à Noël et le 2 novembre) ; ligne masquée si aucune messe du jour n'est en ligne, sans mention « à venir » ;
 - la couleur des ornements (pastille et nom en toutes lettres) ;
-- Gloria (oui ou non), Credo (oui ou non), préface (en lien vers `missel.html#ordinaire-preface-<code>` si son texte est dans le Missel) ;
-- *Communicantes* : « Commun » ou propre (Noël, Épiphanie, Jeudi saint, Pâques, Ascension, Pentecôte), avec mention du *Hanc igitur* propre (Jeudi saint, octaves de Pâques et de la Pentecôte) ;
-- la pénitence, tous les jours, même sans messe : « Jeûne et abstinence », « Jeûne », « Abstinence » ou « Ni jeûne ni abstinence » (demande de l'utilisateur, 21/12/2026) ;
+- ligne « Ordinaire » (intitulé choisi par l'utilisateur) : *Gloria*, *Credo*, ou les deux ; masquée s'ils sont omis tous deux ;
+- la préface (en lien vers `missel.html#ordinaire-preface-<code>` si son texte est dans le Missel) ;
+- *Communicantes*, seulement s'il est propre (Noël, Épiphanie, Jeudi saint, Pâques, Ascension, Pentecôte), avec mention du *Hanc igitur* propre (Jeudi saint, octaves de Pâques et de la Pentecôte) ;
+- la pénitence, seulement s'il y en a une, même sans messe : « Jeûne et abstinence », « Jeûne » ou « Abstinence » ;
 - une remarque pour les jours particuliers (Noël, Rameaux, Jeudi, Vendredi et Samedi saints, dimanches après l'Épiphanie reportés) ;
 - « ‡ à vérifier » quand le jour dépend d'un point ouvert d'`A_VERIFIER.md`.
 
-Les commémoraisons ne sont pas affichées. Les liens (soulignés, zone tactile de 44 px) suivent `js/ordo/index-missel.js` (`MISSEL_INDEX`, produit par `node outils/generer-index-missel.js`) : codes et titres seulement, aucun texte du Missel n'est chargé par l'accueil.
+Seul ce qui a lieu ce jour-là est affiché, jamais « non », « commun » ou « ni jeûne ni abstinence » (demande de l'utilisateur, 21/12/2026). Les commémoraisons ne sont pas affichées. Les liens (soulignés, zone tactile de 44 px) suivent `js/ordo/index-missel.js` (`MISSEL_INDEX`, produit par `node outils/generer-index-missel.js`) : codes et titres seulement, aucun texte du Missel n'est chargé par l'accueil.
 
 ## Sources et règles liturgiques
 

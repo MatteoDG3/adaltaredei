@@ -10432,8 +10432,14 @@ var Ordo = (function () {
     couleur.className = 'bandeau-liturgique liturgie-' + r.couleur;
     couleur.textContent = NOMS_COULEURS[r.couleur];
 
-    /* Vendredi et Samedi saints : pas de messe, donc ni Gloria, ni Credo, ni préface */
-    ['ordo-messe', 'ordo-messe-credo', 'ordo-messe-preface', 'ordo-messe-communicantes'].forEach(function (id) { $(id).hidden = !r.messe; });
+    /* Seul ce qui a lieu est affiché : une ligne sans objet est masquée
+       (Gloria et Credo omis, Communicantes commun, jour sans pénitence). Les
+       Vendredi et Samedi saints, sans messe, n'ont pas non plus de préface. */
+    var chants = [r.gloria && 'Gloria', r.credo && 'Credo'].filter(Boolean);
+    $('ordo-ligne-chants').hidden = !chants.length;
+    $('ordo-ligne-preface').hidden = !r.messe;
+    $('ordo-ligne-communicantes').hidden = !r.communicantes;
+    $('ordo-ligne-penitence').hidden = !(r.jeune || r.abstinence);
 
     /* Messe du jour dans le Missel : un lien par messe en ligne (trois à
        Noël, trois le 2 novembre), d'après MISSEL_INDEX (js/ordo/index-missel.js,
@@ -10446,8 +10452,7 @@ var Ordo = (function () {
     }).join('<br>');
 
     if (r.messe) {
-      $('ordo-gloria').textContent = r.gloria ? 'Oui' : 'Non';
-      $('ordo-credo').textContent = r.credo ? 'Oui' : 'Non';
+      $('ordo-chants').textContent = chants.join(', ');
       var nomPreface = r.prefaceNom.charAt(0).toUpperCase() + r.prefaceNom.slice(1);
       /* Préface en lien si son texte est dans le Missel */
       $('ordo-preface').innerHTML = INDEX.prefaces.indexOf(r.preface) !== -1
@@ -10456,7 +10461,6 @@ var Ordo = (function () {
       $('ordo-communicantes').innerHTML = r.communicantesNom +
         (r.hancIgitur ? ', avec <i lang="la">Hanc igitur</i> propre' : '');
     }
-    /* Jeûne et abstinence : affichés tous les jours, même sans messe */
     $('ordo-penitence').textContent = r.penitenceNom;
 
     /* Remarque sur la messe, puis remarque sur le jeûne et l'abstinence */

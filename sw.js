@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '4912eabbe179';
+const VERSION = 'a21d32b1627a';
 const FICHIERS = [
   ['./ceremonial.html', '57642b8d93f8'],
   ['./css/accueil.css', 'fe644f895837'],
@@ -38,7 +38,7 @@ const FICHIERS = [
   ['./css/commun.css', 'c9a30f8139d0'],
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', '0a8bdd788d9d'],
-  ['./css/ordo.css', 'df94a2e70b0f'],
+  ['./css/ordo.css', '0c5d83311cac'],
   ['./css/prieres.css', 'c0e15a575872'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
@@ -49,7 +49,7 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '34aff9cb6a07'],
+  ['./index.html', 'fb82741d188e'],
   ['./installer.html', 'd3f54d56b7f2'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
@@ -77,7 +77,7 @@ const FICHIERS = [
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '175cb249599f'],
   ['./js/ordo/index-missel.js', '8af66d4a8c85'],
-  ['./js/ordo/ordo.js', '7fff077c5c7f'],
+  ['./js/ordo/ordo.js', '4340db953108'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/prieres.js', '692d21168267'],

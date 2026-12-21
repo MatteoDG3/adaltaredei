@@ -2,8 +2,9 @@
    ordo.css — Ordo du jour, sur la page d'accueil
    -------------------------------------------------------------------------
    Composé comme une entrée d'ordo imprimé : date en petites capitales,
-   nom de la fête en grand corps, rang en italique, puis quelques lignes
-   (couleur, Gloria, Credo, préface, pénitence…) entre deux filets fins. Aucune
+   nom de la fête en grand corps, rang en italique, puis les seules
+   lignes utiles ce jour-là (couleur, Gloria et Credo, préface, pénitence…)
+   entre deux filets fins. Aucune
    pastille de texte, aucune icône : tout est écrit en toutes lettres.
    ========================================================================= */
 
@@ -70,6 +71,7 @@
   letter-spacing: var(--espacement-capitales);
 }
 .ordo-messe dd { margin: 0; }
+.ordo-messe dd[lang="la"] { font-style: normal; }
 /* Intitulé latin en romain : les petites capitales suffisent à le distinguer */
 .ordo-messe dt[lang="la"] { font-style: normal; }
 .ordo-messe .bandeau-liturgique {
