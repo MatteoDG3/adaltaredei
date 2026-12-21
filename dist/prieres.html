@@ -3470,8 +3470,10 @@ var PRIERES_PRETRE = (function () {
    Sources : Missel romain de 1962 (eau bénite ; extraits du Rituel en
    appendice : toute chose, cierges, nourriture), relevés sur l'image des
    pages, accents compris ; Rituale Romanum, édition de 1925 conforme à la
-   typique (maisons, lieu ou maison, véhicule), relevé sur l'image des pages,
-   graphie en i. Chaque bénédiction commence par une rubrique qui dit qui
+   typique (maisons, lieu ou maison, véhicule, croix, image, chapelets,
+   scapulaire du Mont-Carmel), relevé sur l'image des pages, graphie en i ;
+   scapulaire de saint Michel : document transmis par l'utilisateur, recoupé
+   avec le même Rituel. Chaque bénédiction commence par une rubrique qui dit qui
    peut la donner : ces bénédictions sont celles d'un prêtre.
    ========================================================================= */
 
@@ -3641,6 +3643,126 @@ var PRIERES_BENEDICTIONS = (function () {
             'Prions.\nSoyez favorable, Seigneur Dieu, à nos supplications, et bé + nissez ce véhicule de votre sainte main droite ; adjoignez-lui vos saints anges, pour qu’ils délivrent et gardent toujours de tout péril tous ceux qui y prendront place ; et de même que, par votre diacre Philippe, vous avez donné la foi et la grâce à l’Éthiopien assis sur son char et lisant les saintes Écritures, ainsi montrez le chemin du salut à vos serviteurs, afin que, soutenus par votre grâce et toujours appliqués aux bonnes œuvres, ils méritent d’obtenir les joies éternelles, après toutes les vicissitudes de la route et de cette vie. Par Jésus-Christ notre Seigneur.'),
           AMEN,
           rubrique('On l’asperge ensuite d’eau bénite.')
+        ])
+      },
+      {
+        id: 'benediction-d-une-croix',
+        la: 'Benedíctio Crucis',
+        fr: 'Bénédiction d’une croix ou d’un crucifix',
+        origine: { la: RITUEL, fr: 'rédigé pour le site' },
+        elements: [
+          rubrique(QUI_PEUT + ' Pour une croix exposée à la vénération publique, la bénédiction solennelle est réservée à l’Ordinaire, qui peut la confier à tout prêtre ; en privé, tout prêtre la donne sans permission.')
+        ].concat(OUVERTURE, [
+          texte('Orémus.\nRogámus te, Dómine sancte, Pater omnípotens, ætérne Deus : ut dignéris bene + dícere hoc signum Crucis, ut sit remédium salutáre géneri humáno ; sit solíditas fídei, proféctus bonórum óperum, redémptio animárum ; sit solámen, et protéctio, ac tutéla contra sæva iácula inimicórum. Per Christum Dóminum nostrum.',
+            'Prions.\nNous vous prions, Seigneur saint, Père tout-puissant, Dieu éternel, de daigner bé + nir ce signe de la croix, afin qu’il soit un remède salutaire pour le genre humain ; qu’il soit l’affermissement de la foi, le progrès dans les bonnes œuvres, la rédemption des âmes ; qu’il soit consolation, protection et défense contre les traits cruels des ennemis. Par Jésus-Christ notre Seigneur.'),
+          AMEN,
+          texte('Orémus.\nBéne + dic, Dómine Iesu Christe, hanc Crucem, per quam eripuísti mundum a potestáte dǽmonum, et superásti passióne tua suggestórem peccáti, qui gaudébat in prævaricatióne primi hóminis per ligni vétiti sumptiónem.',
+            'Prions.\nBé + nissez, Seigneur Jésus-Christ, cette croix, par laquelle vous avez arraché le monde à la puissance des démons, et vaincu par votre passion l’instigateur du péché, qui se réjouissait de la prévarication du premier homme, quand il goûta à l’arbre défendu.'),
+          rubrique('On asperge ici la croix d’eau bénite.'),
+          texte('Sanctificétur hoc signum Crucis in nómine Pa + tris, et Fí + lii, et Spíritus + Sancti ; ut orántes, inclinantésque se propter Dóminum ante istam Crucem, invéniant córporis et ánimæ sanitátem. Per eúndem Christum Dóminum nostrum.',
+            'Que ce signe de la croix soit sanctifié au nom du Père +, et du Fils +, et du Saint-Esprit + ; afin que ceux qui prieront et s’inclineront devant cette croix pour l’amour du Seigneur y trouvent la santé du corps et de l’âme. Par le même Jésus-Christ notre Seigneur.'),
+          AMEN,
+          rubrique('Puis le prêtre, à genoux devant la croix, l’adore avec dévotion et la baise ; ceux qui le veulent font de même.')
+        ])
+      },
+      {
+        id: 'benediction-d-une-image',
+        la: 'Benedíctio imáginis',
+        fr: 'Bénédiction d’une image',
+        origine: { la: RITUEL, fr: 'rédigé pour le site' },
+        elements: [
+          rubrique(QUI_PEUT + ' Pour une image exposée à la vénération publique, la bénédiction solennelle est réservée à l’Ordinaire, qui peut la confier à tout prêtre ; en privé, tout prêtre la donne sans permission.'),
+          rubrique('Image (peinte ou sculptée) de notre Seigneur, de la sainte Vierge ou d’un saint : on dit, parmi les mots entre parenthèses, ceux qui conviennent.')
+        ].concat(OUVERTURE, [
+          texte('Orémus.\nOmnípotens sempitérne Deus, qui Sanctórum tuórum imágines (sive effígies) sculpi, aut pingi non réprobas, ut quóties illas óculis córporis intuémur, tóties eórum actus et sanctitátem ad imitándum memóriæ óculis meditémur : hanc, quǽsumus, imáginem (seu sculptúram) in honórem et memóriam unigéniti Fílii tui Dómini nostri Iesu Christi (vel beatíssimæ Vírginis Maríæ, Matris Dómini nostri Iesu Christi, vel beáti N. Apóstoli tui, vel Mártyris, vel Pontíficis, vel Confessóris, vel beátæ N. Vírginis, vel Mártyris) adaptátam bene + dícere, et sancti + ficáre dignéris : et præsta ; ut quicúmque coram illa unigénitum Fílium tuum (vel beatíssimam Vírginem, vel gloriósum Apóstolum, vel Mártyrem, vel Pontíficem, vel Confessórem, vel gloriósam Vírginem, vel Mártyrem) supplíciter cólere et honoráre studúerit, illíus méritis et obténtu a te grátiam in præsénti, et ætérnam glóriam obtíneat in futúrum. Per (eúndem) Christum Dóminum nostrum.',
+            'Prions.\nDieu éternel et tout-puissant, qui ne réprouvez pas que l’on sculpte ou que l’on peigne les images (ou effigies) de vos saints, afin que, chaque fois que nos yeux de chair les regardent, nous méditions des yeux de la mémoire leurs actions et leur sainteté pour les imiter : daignez, nous vous en prions, bé + nir et sancti + fier cette image (ou statue) faite en l’honneur et en mémoire de votre Fils unique, notre Seigneur Jésus-Christ (ou de la bienheureuse Vierge Marie, Mère de notre Seigneur Jésus-Christ, ou du bienheureux N., votre apôtre, ou martyr, ou pontife, ou confesseur, ou de la bienheureuse N., vierge, ou martyre) ; et accordez que quiconque s’appliquera à honorer humblement devant elle votre Fils unique (ou la bienheureuse Vierge, ou le glorieux apôtre, ou martyr, ou pontife, ou confesseur, ou la glorieuse vierge, ou martyre) obtienne de vous, par ses mérites et son intercession, la grâce dans la vie présente et la gloire éternelle dans la vie à venir. Par (le même) Jésus-Christ notre Seigneur.'),
+          AMEN,
+          rubrique('On asperge ensuite l’image d’eau bénite.')
+        ])
+      },
+      {
+        id: 'benediction-des-chapelets',
+        la: 'Benedíctio coronárum sacratíssimi Rosárii',
+        fr: 'Bénédiction des chapelets',
+        origine: {
+          la: RITUEL + ' ; conclusion, abrégée à cet endroit, donnée en entier sous la forme que le Rituel imprime ailleurs',
+          fr: 'rédigé pour le site'
+        },
+        elements: [
+          rubrique('Bénédiction propre à l’ordre des Frères Prêcheurs. Le Rituel romain la range parmi celles que donnent seuls les prêtres qui en ont reçu l’indult apostolique.')
+        ].concat(OUVERTURE, [
+          texte('Orémus.\nOmnípotens et miséricors Deus, qui propter exímiam caritátem tuam, qua dilexísti nos, Fílium tuum unigénitum, Dóminum nostrum Iesum Christum, de cælis in terram descéndere, et de beatíssimæ Vírginis Maríæ Dóminæ nostræ útero sacratíssimo, Ángelo nuntiánte, carnem suscípere, crucémque ac mortem subíre, et tértia die glorióse a mórtuis resúrgere voluísti, ut nos eríperes de potestáte diáboli : obsecrámus imménsam cleméntiam tuam ; ut hæc signa Rosárii, in honórem et laudem eiúsdem Genetrícis Fílii tui ab Ecclésia tua fidéli dicáta, bene + dícas, et sanctí + fices, eísque tantam infúndas virtútem Spíritus + Sancti, ut, quicúmque horum quódlibet secum portáverit, atque in domo sua reverénter tenúerit, et in eis ad te, secúndum huius sanctæ Societátis institúta, divína contemplándo mystéria devóte oráverit, salúbri et perseveránti devotióne abúndet, sitque consors et párticeps ómnium gratiárum, privilegiórum, et indulgentiárum, quæ eídem Societáti per sanctam Sedem Apostólicam concéssa fuérunt, ab omni hoste visíbili et invisíbili semper et ubíque in hoc sǽculo liberétur, et in éxitu suo ab ipsa beatíssima Vírgine María Dei Genetríce tibi plenus bonis opéribus præsentári mereátur. Per eúndem Dóminum nostrum Iesum Christum Fílium tuum : qui tecum vivit et regnat in unitáte eiúsdem Spíritus Sancti Deus, per ómnia sǽcula sæculórum.',
+            'Prions.\nDieu tout-puissant et miséricordieux, qui, à cause de l’immense charité dont vous nous avez aimés, avez voulu que votre Fils unique, notre Seigneur Jésus-Christ, descende du ciel sur la terre, prenne chair, à l’annonce de l’ange, dans le sein très saint de la bienheureuse Vierge Marie, notre Dame, subisse la croix et la mort, et ressuscite glorieusement des morts le troisième jour, pour nous arracher à la puissance du démon : nous implorons votre immense clémence, afin que vous daigniez bé + nir et sancti + fier ces chapelets du Rosaire, consacrés par votre Église fidèle à l’honneur et à la louange de la Mère de votre Fils, et leur donner une telle vertu de l’Esprit + Saint que quiconque en portera un sur soi, le gardera avec respect dans sa maison et, selon les règles de cette sainte confrérie, vous priera en contemplant avec dévotion les divins mystères, abonde en une dévotion salutaire et persévérante ; qu’il ait part à toutes les grâces, privilèges et indulgences que le Saint-Siège apostolique a accordés à cette confrérie ; qu’il soit délivré toujours et partout, en ce monde, de tout ennemi visible et invisible ; et qu’à sa mort il mérite d’être présenté à vous, riche de bonnes œuvres, par la bienheureuse Vierge Marie, Mère de Dieu, elle-même. Par le même Jésus-Christ notre Seigneur, votre Fils, qui vit et règne avec vous en l’unité du même Saint-Esprit, Dieu, dans tous les siècles des siècles.'),
+          AMEN,
+          rubrique('On les asperge ensuite d’eau bénite.'),
+          rubrique('Forme brève, propre au même ordre (approuvée en 1918) :'),
+          texte('Ad laudem et glóriam Deíparæ Vírginis Maríæ, in memóriam mysteriórum vitæ, mortis et resurrectiónis eiúsdem Dómini nostri Iesu Christi, bene + dicátur et sancti + ficétur hæc sacratíssimi Rosárii coróna : in nómine Patris, et Fílii, + et Spíritus Sancti. Amen.',
+            'À la louange et à la gloire de la Vierge Marie, Mère de Dieu, en mémoire des mystères de la vie, de la mort et de la résurrection de notre Seigneur Jésus-Christ, que ce chapelet du très saint Rosaire soit bé + ni et sancti + fié : au nom du Père, et du Fils, + et du Saint-Esprit. Ainsi soit-il.')
+        ])
+      },
+      {
+        id: 'scapulaire-du-mont-carmel',
+        la: 'Benedíctio et imposítio scapuláris de Monte Carmélo',
+        fr: 'Scapulaire de Notre-Dame du Mont-Carmel',
+        origine: { la: RITUEL + ' ; forme brève, approuvée en 1888', fr: 'rédigé pour le site' },
+        elements: [
+          rubrique('Bénédiction propre à l’ordre du Carmel. Le Rituel romain la range parmi celles que donnent seuls les prêtres qui en ont reçu l’indult apostolique.'),
+          rubrique('Forme brève, surtout pour les réceptions privées. La personne qui reçoit le scapulaire est à genoux ; le prêtre, en surplis et étole blanche, ou au moins en étole, dit :'),
+          verset('Osténde nobis, Dómine, misericórdiam tuam.', 'Montrez-nous, Seigneur, votre miséricorde.'),
+          repons('Et salutáre tuum da nobis.', 'Et donnez-nous votre salut.'),
+          verset('Dómine, exáudi oratiónem meam.', 'Seigneur, exaucez ma prière.'),
+          repons('Et clamor meus ad te véniat.', 'Et que mon cri parvienne jusqu’à vous.')
+        ].concat(DOMINUS_VOBISCUM, [
+          texte('Orémus.\nDómine Iesu Christe, humáni géneris Salvátor, hunc hábitum, quem propter tuum tuǽque Genetrícis Vírginis Maríæ de Monte Carmélo amórem servus tuus (ancílla tua) devóte est delatúrus (delatúra), déxtera tua sanctí + fica, ut eádem Genetríce tua intercedénte, ab hoste malígno defénsus (defénsa) in tua grátia usque ad mortem persevéret : Qui vivis et regnas in sǽcula sæculórum.',
+            'Prions.\nSeigneur Jésus-Christ, Sauveur du genre humain, sancti + fiez de votre main droite cet habit que votre serviteur (votre servante) va porter avec dévotion par amour pour vous et pour votre Mère, la Vierge Marie du Mont-Carmel, afin que, par l’intercession de votre Mère, il (elle) soit défendu (défendue) contre l’ennemi malin et persévère dans votre grâce jusqu’à la mort. Vous qui vivez et régnez dans les siècles des siècles.'),
+          AMEN,
+          rubrique('Il asperge l’habit d’eau bénite, puis l’impose à la personne, ou à chacune séparément, en disant :'),
+          texte('Áccipe hunc hábitum benedíctum precans sanctíssimam Vírginem, ut eius méritis illum pérferas sine mácula, et te ab omni adversitáte deféndat, atque ad vitam perdúcat ætérnam.',
+            'Recevez cet habit béni, en priant la très sainte Vierge que, par ses mérites, vous le portiez sans tache, qu’elle vous défende de toute adversité et vous conduise à la vie éternelle.'),
+          AMEN,
+          rubrique('Puis il ajoute :'),
+          texte('Ego, ex potestáte mihi concéssa, recípio te (vos) ad participatiónem ómnium bonórum spirituálium, quæ, cooperánte misericórdia Iesu Christi, a Religiósis de Monte Carmélo peragúntur. In nómine Patris, et Fílii, + et Spíritus Sancti.',
+            'Et moi, par le pouvoir qui m’a été accordé, je vous reçois à la participation de tous les biens spirituels qui, avec le concours de la miséricorde de Jésus-Christ, s’accomplissent par les religieux du Mont-Carmel. Au nom du Père, et du Fils, + et du Saint-Esprit.'),
+          AMEN,
+          texte('Bene + dícat te (vos) Cónditor cæli et terræ, Deus omnípotens, qui te (vos) cooptáre dignátus est in Confraternitátem beátæ Maríæ Vírginis de Monte Carmélo : quam exorámus, ut in hora óbitus tui (vestri) cónterat caput serpéntis antíqui, atque palmam et corónam sempitérnæ hereditátis tandem consequáris (consequámini). Per Christum Dóminum nostrum.',
+            'Que le Créateur du ciel et de la terre, Dieu tout-puissant, vous bé + nisse, lui qui a daigné vous admettre dans la confrérie de la bienheureuse Vierge Marie du Mont-Carmel ; nous la supplions qu’à l’heure de votre mort elle écrase la tête de l’antique serpent, et que vous obteniez enfin la palme et la couronne de l’héritage éternel. Par Jésus-Christ notre Seigneur.'),
+          AMEN,
+          rubrique('On asperge d’eau bénite la personne reçue. Si plusieurs sont reçues ensemble, on met le texte au pluriel.'),
+          rubrique('Si l’on bénit seulement l’habit, la bénédiction commence au verset *Osténde nobis* et se termine par l’oraison *Dómine Iesu Christe*.')
+        ])
+      },
+      {
+        id: 'scapulaire-de-saint-michel',
+        la: 'Benedíctio et imposítio scapuláris sancti Michaélis Archángeli',
+        fr: 'Scapulaire de saint Michel archange',
+        origine: {
+          la: 'document transmis par l’utilisateur (ouverture, pluriels, bénédiction finale), gardé tel quel à la graphie en i près ; oraisons et formule d’imposition recoupées avec le Rituale Romanum de 1925 (image de la page)',
+          fr: 'rubriques : document transmis ; prières : rédigé pour le site'
+        },
+        elements: [
+          rubrique('S’il y a plusieurs personnes à recevoir en même temps, on met le texte au pluriel. Si l’on bénit seulement le scapulaire, la bénédiction commence au ℣. *Osténde* et se termine par l’oraison *Omnípotens sempitérne Deus*.'),
+          rubrique('La personne qui va recevoir le scapulaire se met à genoux. Le prêtre, revêtu du surplis et de l’étole blanche, dit :'),
+          verset('Osténde nobis, Dómine, misericórdiam tuam.', 'Montrez-nous, Seigneur, votre miséricorde.'),
+          repons('Et salutáre tuum da nobis.', 'Et donnez-nous votre salut.'),
+          verset('Dómine, exáudi oratiónem meam.', 'Seigneur, exaucez ma prière.'),
+          repons('Et clamor meus ad te véniat.', 'Et que mon cri parvienne jusqu’à vous.')
+        ].concat(DOMINUS_VOBISCUM, [
+          texte('Orémus.\nOmnípotens sempitérne Deus, qui Ecclésiam tuam contra diabólicas nequítias per sanctum Michaélem Archángelum deféndere dignáris : te súpplices exorámus ; ut hoc signum ad excitándam et fovéndam inter fidéles tuos in tantum Patrónum devotiónem institútum, bene + dícas et sancti + fíces ; et iis, qui illud gestáverint, eiúsdem sancti Archángeli auxílio roborátis, inimícos ánimæ et córporis in vita et in morte superáre concédas. Per Christum Dóminum nostrum.',
+            'Prions.\nDieu éternel et tout-puissant, qui daignez défendre votre Église contre les malices du démon par saint Michel archange, nous vous supplions humblement de bé + nir et de sancti + fier ce signe, institué pour éveiller et entretenir parmi vos fidèles la dévotion envers un si grand patron ; et d’accorder à ceux qui le porteront, fortifiés par le secours du même saint archange, de vaincre les ennemis de l’âme et du corps, dans la vie et dans la mort. Par Jésus-Christ notre Seigneur.'),
+          AMEN,
+          rubrique('Le prêtre asperge ensuite le scapulaire d’eau bénite, puis l’impose à la personne, ou à chaque personne séparément, en disant :'),
+          texte('Áccipe, frater (soror) [Accípite, fratres (soróres)], scapuláre sancti Michaélis Archángeli, ut, eo iúgiter interveniénte, vitam sanctam dúcere váleas (valeátis).',
+            'Recevez, mon frère (ma sœur) [mes frères (mes sœurs)], le scapulaire de saint Michel archange, afin que, par son intercession continuelle, vous puissiez mener une vie sainte.'),
+          AMEN,
+          rubrique('Il ajoute ensuite :'),
+          texte('Orémus.\nPreces nostras, quǽsumus, Dómine, benígnus exáudi, et hunc fámulum tuum (hanc fámulam tuam ; hos fámulos tuos ; has fámulas tuas) speciáli patrocínio sancti Michaélis Archángeli commíssum (commíssam ; commíssos ; commíssas) bene + dícere dignéris ; ut, per eius intercessiónem, quámlibet offénsam tuam evitándo et impediéndo, in tuo famulátu própriam aliorúmque sanctificatiónem cónsequi mereátur (mereántur). Per Christum Dóminum nostrum.',
+            'Prions.\nExaucez avec bonté nos prières, Seigneur, nous vous en prions, et daignez bé + nir votre serviteur (votre servante ; vos serviteurs ; vos servantes), confié à la protection spéciale de saint Michel archange ; afin que, par son intercession, en évitant et en empêchant toute offense envers vous, il mérite (ils méritent) d’obtenir, à votre service, sa propre sanctification et celle des autres. Par Jésus-Christ notre Seigneur.'),
+          AMEN,
+          rubrique('Puis le prêtre bénit la personne reçue, en disant :'),
+          texte('Benedícat te (vos) Deus omnípotens, qui te (vos) sub tutélam sancti Michaélis Archángeli collocáre dignátus est ; ipsúmque Archángelum exorámus, ut in hora óbitus tui (vestri) ab ómnibus insídiis inimíci te (vos) prótegat, et ánimam tuam (ánimas vestras) in lucem sanctam repræséntet. Per Christum Dóminum nostrum.',
+            'Que Dieu tout-puissant vous bénisse, lui qui a daigné vous placer sous la garde de saint Michel archange ; et nous prions l’archange lui-même de vous protéger, à l’heure de votre mort, contre toutes les embûches de l’ennemi, et de présenter votre âme (vos âmes) dans la sainte lumière. Par Jésus-Christ notre Seigneur.'),
+          AMEN,
+          rubrique('Enfin, le prêtre asperge d’eau bénite la ou les personnes reçues.')
         ])
       }
     ]
