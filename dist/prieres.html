@@ -2544,6 +2544,288 @@ var PRIERES_LITANIES = (function () {
 
 </script>
   <script>
+/* ---- js/prieres/penitence.js ---- */
+/* =========================================================================
+   penitence.js — Sacrement de pénitence
+   -------------------------------------------------------------------------
+   Définit PRIERES_PENITENCE, une rubrique de la page des Prières.
+   Le format des données est décrit dans js/prieres/prieres.js.
+
+   L'examen de conscience viendra à la phase 6 (brouillon approuvé, à relire).
+   ========================================================================= */
+
+var PRIERES_PENITENCE = (function () {
+  'use strict';
+
+  /* ---- Écriture abrégée des éléments ---- */
+  function rubrique(fr, lien) {
+    var r = { type: 'rubrique', niveau: 'rubrique', fr: fr };
+    if (lien) r.lien = lien;
+    return r;
+  }
+  function usage(fr) { return { type: 'rubrique', niveau: 'usage_courant', fr: fr }; }
+  function texte(la, fr) { return { type: 'texte', la: la, fr: fr }; }
+
+  var RITUEL = 'Rituel romain (1925), Ordo ministrandi sacramentum Pænitentiæ ; recoupé avec l’édition de Weller (1950-1952), dont les accents sont repris';
+
+  return {
+    id: 'penitence',
+    fr: 'Sacrement de pénitence',
+    prieres: [
+      {
+        id: 'avant-la-confession',
+        la: 'Súscipe confessiónem meam',
+        fr: 'Avant la confession',
+        origine: {
+          la: 'Raccolta (1886), forme sans « sacerdóti tuo » ; recoupée avec l’Enchiridion indulgentiarum (1952)',
+          fr: 'rédigé pour le site'
+        },
+        elements: [
+          rubrique('Avant de se confesser, on examine sa conscience, puis on peut dire cette prière.'),
+          texte('Súscipe confessiónem meam, piíssime ac clementíssime Dómine Iesu Christe, única spes salútis ánimæ meæ ; et da mihi, óbsecro, contritiónem cordis et lácrimas óculis meis, ut défleam diébus ac nóctibus omnes negligéntias meas cum humilitáte et puritáte cordis. Dómine Deus meus, súscipe preces meas.',
+            'Recevez ma confession, ô très bon et très clément Seigneur Jésus-Christ, unique espérance du salut de mon âme ; et donnez-moi, je vous en supplie, la contrition du cœur et des larmes à mes yeux, afin que je pleure jour et nuit toutes mes négligences, avec humilité et pureté de cœur. Seigneur mon Dieu, recevez mes prières.'),
+          texte('Salvátor mundi, Iesu bone, qui te crucis morti dedísti, ut peccatóres salvos fáceres, réspice me míserum peccatórem invocántem nomen tuum, et noli sic atténdere malum meum, ut obliviscáris bonum tuum ; et si commísi unde me damnáre potes, tu non amisísti unde salváre soles. Parce ergo mihi, qui es salvátor meus, et miserére peccatríci ánimæ meæ. Solve víncula eius, sana vúlnera.',
+            'Sauveur du monde, bon Jésus, qui vous êtes livré à la mort de la croix pour sauver les pécheurs, regardez-moi, misérable pécheur qui invoque votre nom ; ne regardez pas mon mal au point d’oublier votre bonté ; et si j’ai commis de quoi vous permettre de me condamner, vous n’avez pas perdu ce par quoi vous avez coutume de sauver. Pardonnez-moi donc, vous qui êtes mon Sauveur, et ayez pitié de mon âme pécheresse. Déliez ses liens, guérissez ses blessures.'),
+          texte('Emítte ígitur, piíssime Dómine, méritis puríssimæ et immaculátæ semper Vírginis Genitrícis tuæ Maríæ et Sanctórum tuórum, lucem tuam, veritátem tuam in ánimam meam, quæ omnes deféctus meos in veritáte mihi osténdat, de quibus confitéri me opórtet, atque iuvet et dóceat ipsos plene et contríto corde explicáre. Qui vivis et regnas Deus per ómnia sǽcula sæculórum. Amen.',
+            'Envoyez donc, ô très bon Seigneur, par les mérites de la très pure et immaculée Marie toujours Vierge, votre Mère, et de vos saints, votre lumière et votre vérité dans mon âme : qu’elles me montrent en vérité tous les manquements dont je dois me confesser, et qu’elles m’aident et m’apprennent à les déclarer pleinement, d’un cœur contrit. Vous qui vivez et régnez, Dieu, dans tous les siècles des siècles. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'maniere-de-se-confesser',
+        la: 'Confíteor Deo omnipoténti',
+        fr: 'Manière de se confesser',
+        origine: {
+          la: RITUEL,
+          fr: 'rédigé pour le site ; le Confíteor entier est celui du Missel du site'
+        },
+        elements: [
+          rubrique('Le pénitent s’agenouille et fait le signe de la croix.'),
+          { type: 'renvoi', cible: 'signe-de-croix', la: 'In nómine Patris.', fr: 'Au nom du Père.' },
+          usage('En France, il commence d’ordinaire par : « Bénissez-moi, mon Père, parce que j’ai péché. »'),
+          rubrique('Il dit le *Confíteor*, en latin ou en français, ou au moins ces mots :',
+            { href: 'missel.html#ordinaire-confiteor', texte: 'voir le Confíteor dans le Missel' }),
+          texte('Confíteor Deo omnipoténti, et tibi, pater.',
+            'Je confesse à Dieu tout-puissant, et à vous, mon Père.'),
+          rubrique('Le confesseur lui demande au besoin son état, depuis quand il ne s’est pas confessé et s’il a accompli la pénitence reçue.'),
+          rubrique('Le pénitent accuse tous ses péchés mortels, avec leur nombre, leur espèce et les circonstances qu’il est nécessaire de dire ; le prêtre l’interroge s’il les omet.'),
+          usage('Il termine en demandant pardon à Dieu de ces péchés et de ceux dont il ne se souvient pas.'),
+          rubrique('Il écoute les avis du confesseur et accepte la pénitence que celui-ci lui donne.'),
+          usage('Pendant que le prêtre donne l’absolution, il récite l’acte de contrition.'),
+          { type: 'renvoi', cible: 'acte-de-contrition', la: 'Actus contritiónis.', fr: 'Acte de contrition.' }
+        ]
+      },
+      {
+        id: 'absolution',
+        la: 'Absolutiónis forma commúnis',
+        fr: 'Absolution',
+        origine: {
+          la: RITUEL,
+          fr: 'rédigé pour le site'
+        },
+        elements: [
+          rubrique('Seul un prêtre qui a reçu la faculté d’entendre les confessions donne l’absolution. Ces paroles sont les siennes ; le pénitent ne les dit pas.'),
+          rubrique('Quand le pénitent a reçu et accepté sa pénitence, le prêtre dit d’abord :'),
+          texte('Misereátur tui omnípotens Deus, et dimíssis peccátis tuis, perdúcat te ad vitam ætérnam. Amen.',
+            'Que Dieu tout-puissant ait pitié de vous, qu’il vous pardonne vos péchés et vous conduise à la vie éternelle. Ainsi soit-il.'),
+          rubrique('Puis, la main droite élevée vers le pénitent :'),
+          texte('Indulgéntiam, absolutiónem, et remissiónem peccatórum tuórum tríbuat tibi omnípotens, et miséricors Dóminus. Amen.',
+            'Que le Seigneur tout-puissant et miséricordieux vous accorde le pardon, l’absolution et la rémission de vos péchés. Ainsi soit-il.'),
+          texte('Dóminus noster Iesus Christus te absólvat : et ego auctoritáte ipsíus te absólvo ab omni vínculo excommunicatiónis, suspensiónis, et interdícti, in quantum possum, et tu índiges. Deínde ego te absólvo a peccátis tuis, in nómine Patris, et Fílii, + et Spíritus Sancti. Amen.',
+            'Que notre Seigneur Jésus-Christ vous absolve ; et moi, par son autorité, je vous absous de tout lien d’excommunication, de suspense et d’interdit, autant que je le puis et que vous en avez besoin. Ensuite, je vous absous de vos péchés, au nom du Père, et du Fils, + et du Saint-Esprit. Ainsi soit-il.'),
+          rubrique('Si le pénitent est laïc, on omet le mot *suspensiónis*.'),
+          texte('Pássio Dómini nostri Iesu Christi, mérita beátæ Maríæ Vírginis, et ómnium Sanctórum, quidquid boni féceris, et mali sustinúeris, sint tibi in remissiónem peccatórum, augméntum grátiæ, et prǽmium vitæ ætérnæ. Amen.',
+            'Que la passion de notre Seigneur Jésus-Christ, les mérites de la bienheureuse Vierge Marie et de tous les saints, tout le bien que vous ferez et tout le mal que vous supporterez vous servent pour la rémission des péchés, l’accroissement de la grâce et la récompense de la vie éternelle. Ainsi soit-il.'),
+          rubrique('Pour une juste cause, le prêtre peut omettre le *Misereátur* et dire seulement *Dóminus noster Iesus Christus te absólvat*, jusqu’à *Pássio* exclusivement.'),
+          rubrique('En danger de mort, quand une grave nécessité presse, il peut dire brièvement :'),
+          texte('Ego te absólvo ab ómnibus censúris, et peccátis, in nómine Patris, et Fílii, et Spíritus Sancti. Amen.',
+            'Je vous absous de toutes les censures et de tous les péchés, au nom du Père, et du Fils, et du Saint-Esprit. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'apres-la-confession',
+        la: 'Sit tibi, Dómine',
+        fr: 'Après la confession',
+        origine: {
+          la: 'Raccolta (1886) ; recoupée avec l’Enchiridion indulgentiarum (1952)',
+          fr: 'rédigé pour le site'
+        },
+        elements: [
+          rubrique('Après la confession, le pénitent accomplit sans tarder la pénitence reçue ; il peut dire cette prière.'),
+          texte('Sit tibi, Dómine, óbsecro, méritis beátæ semper Vírginis Genitrícis tuæ Maríæ et ómnium Sanctórum, grata et accépta ista conféssio mea ; et quidquid mihi défuit nunc et álias de sufficiéntia contritiónis, de puritáte et integritáte confessiónis, súppleat píetas et misericórdia tua, et secúndum illam dignéris me habére plénius et perféctius absolútum in cælo. Qui vivis et regnas Deus per ómnia sǽcula sæculórum. Amen.',
+            'Que cette confession, Seigneur, je vous en supplie, vous soit agréable et bien reçue, par les mérites de la bienheureuse Marie toujours Vierge, votre Mère, et de tous les saints ; et que tout ce qui m’a manqué, maintenant et d’autres fois, dans la contrition, ou dans la pureté et l’intégrité de la confession, votre bonté et votre miséricorde le suppléent ; et daignez, selon cette miséricorde, me tenir dans le ciel pour plus pleinement et plus parfaitement absous. Vous qui vivez et régnez, Dieu, dans tous les siècles des siècles. Ainsi soit-il.')
+        ]
+      }
+    ]
+  };
+})();
+
+</script>
+  <script>
+/* ---- js/prieres/communion.js ---- */
+/* =========================================================================
+   communion.js — Sainte communion
+   -------------------------------------------------------------------------
+   Définit PRIERES_COMMUNION, une rubrique de la page des Prières.
+   Le format des données est décrit dans js/prieres/prieres.js.
+
+   Les prières de saint Thomas, l'Ánima Christi et l'Adoro te sont aussi
+   celles de l'action de grâces du prêtre (Missel de 1962) : les prières du
+   prêtre y renverront.
+   ========================================================================= */
+
+var PRIERES_COMMUNION = (function () {
+  'use strict';
+
+  /* ---- Écriture abrégée des éléments ---- */
+  function rubrique(fr, lien) {
+    var r = { type: 'rubrique', niveau: 'rubrique', fr: fr };
+    if (lien) r.lien = lien;
+    return r;
+  }
+  function texte(la, fr) { return { type: 'texte', la: la, fr: fr }; }
+  function verset(la, fr) { return { type: 'texte', signe: 'versicule', la: la, fr: fr }; }
+  function repons(la, fr) { return { type: 'texte', signe: 'repons', la: la, fr: fr }; }
+
+  var MISSEL_ACTION = 'Missel romain de 1962, action de grâces après la messe ; recoupé avec l’Enchiridion indulgentiarum (1952)';
+
+  return {
+    id: 'communion',
+    fr: 'Sainte communion',
+    prieres: [
+      {
+        id: 'avant-la-communion',
+        la: 'Omnípotens sempitérne Deus, ecce accédo',
+        fr: 'Avant la communion',
+        origine: {
+          la: 'Missel romain de 1962, préparation à la messe (prière de saint Thomas d’Aquin) ; recoupé avec l’Enchiridion indulgentiarum (1952)',
+          fr: 'rédigé pour le site'
+        },
+        elements: [
+          rubrique('Prière de saint Thomas d’Aquin. Les paroles de la communion des fidèles (*Ecce Agnus Dei*, *Dómine, non sum dignus*) sont dans l’Ordinaire de la messe.',
+            { href: 'missel.html#ordinaire-communion-fideles', texte: 'voir la communion des fidèles dans le Missel' }),
+          texte('Omnípotens sempitérne Deus, ecce accédo ad sacraméntum unigéniti Fílii tui, Dómini nostri Iesu Christi : accédo tamquam infírmus ad médicum vitæ, immúndus ad fontem misericórdiæ, cæcus ad lumen claritátis ætérnæ, pauper et egénus ad Dóminum cæli et terræ.',
+            'Dieu tout-puissant et éternel, voici que je m’approche du sacrement de votre Fils unique, notre Seigneur Jésus-Christ : je m’en approche comme un malade du médecin de la vie, comme un impur de la source de la miséricorde, comme un aveugle de la lumière de la clarté éternelle, comme un pauvre et un indigent du Seigneur du ciel et de la terre.'),
+          texte('Rogo ergo imménsæ largitátis tuæ abundántiam, quaténus meam curáre dignéris infirmitátem, laváre fœditátem, illumináre cæcitátem, ditáre paupertátem, vestíre nuditátem ; ut panem Angelórum, Regem regum et Dóminum dominántium, tanta suscípiam reveréntia et humilitáte, tanta contritióne et devotióne, tanta puritáte et fide, tali propósito et intentióne, sicut expédit salúti ánimæ meæ.',
+            'Je supplie donc l’abondance de votre immense largesse de daigner guérir mon infirmité, laver ma souillure, éclairer mon aveuglement, enrichir ma pauvreté, vêtir ma nudité, afin que je reçoive le pain des anges, le Roi des rois et le Seigneur des seigneurs, avec autant de respect et d’humilité, de contrition et de dévotion, de pureté et de foi, avec le propos et l’intention qui conviennent au salut de mon âme.'),
+          texte('Da mihi, quæso, Domínici córporis et sánguinis non solum suscípere sacraméntum, sed étiam rem et virtútem sacraménti. O mitíssime Deus, da mihi corpus unigéniti Fílii tui, Dómini nostri Iesu Christi, quod traxit de Vírgine María, sic suscípere, ut córpori suo mýstico mérear incorporári, et inter eius membra connumerári.',
+            'Donnez-moi, je vous prie, de recevoir non seulement le sacrement du corps et du sang du Seigneur, mais aussi la réalité et la vertu du sacrement. Ô Dieu très doux, donnez-moi de recevoir le corps de votre Fils unique, notre Seigneur Jésus-Christ, qu’il a pris de la Vierge Marie, de telle sorte que je mérite d’être incorporé à son corps mystique et compté parmi ses membres.'),
+          texte('O amantíssime Pater, concéde mihi diléctum Fílium tuum, quem nunc velátum in via suscípere propóno, reveláta tandem fácie perpétuo contemplári : Qui tecum vivit et regnat in unitáte Spíritus Sancti Deus, per ómnia sǽcula sæculórum. Amen.',
+            'Ô Père très aimant, accordez-moi de contempler enfin à visage découvert, pour toujours, votre Fils bien-aimé, que je me propose de recevoir maintenant sous un voile, pendant le voyage de cette vie. Lui qui vit et règne avec vous, en l’unité du Saint-Esprit, Dieu, dans tous les siècles des siècles. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'action-de-graces-saint-thomas',
+        la: 'Grátias tibi ago',
+        fr: 'Action de grâces de saint Thomas d’Aquin',
+        origine: { la: MISSEL_ACTION, fr: 'rédigé pour le site' },
+        elements: [
+          texte('Grátias tibi ago, Dómine sancte, Pater omnípotens, ætérne Deus, qui me peccatórem, indígnum fámulum tuum, nullis meis méritis, sed sola dignatióne misericórdiæ tuæ satiáre dignátus es pretióso córpore et sánguine Fílii tui, Dómini nostri, Iesu Christi. Et precor, ut hæc sancta commúnio non sit mihi reátus ad pœnam, sed intercéssio salutáris ad véniam.',
+            'Je vous rends grâces, Seigneur saint, Père tout-puissant, Dieu éternel, qui avez daigné me rassasier, moi pécheur, votre indigne serviteur, sans aucun mérite de ma part, mais par la seule bonté de votre miséricorde, du corps et du sang précieux de votre Fils, notre Seigneur Jésus-Christ. Et je vous prie que cette sainte communion ne soit pas pour moi un motif de châtiment, mais une intercession salutaire pour obtenir le pardon.'),
+          texte('Sit mihi armatúra fídei, et scutum bonæ voluntátis. Sit vitiórum meórum evacuátio, concupiscéntiæ et libídinis exterminátio, caritátis et patiéntiæ, humilitátis et obediéntiæ, omniúmque virtútum augmentátio : contra insídias inimicórum ómnium, tam visibílium quam invisibílium, firma defénsio : mótuum meórum, tam carnálium quam spirituálium, perfécta quietátio : in te uno ac vero Deo firma adhǽsio ; atque finis mei felix consummátio.',
+            'Qu’elle soit pour moi l’armure de la foi et le bouclier de la bonne volonté. Qu’elle soit la destruction de mes vices, l’extinction de la concupiscence et des désirs de la chair, l’accroissement de la charité et de la patience, de l’humilité et de l’obéissance, et de toutes les vertus ; une ferme défense contre les embûches de tous mes ennemis, visibles et invisibles ; l’apaisement parfait de tous mes mouvements, de la chair comme de l’esprit ; un ferme attachement à vous, seul vrai Dieu, et l’heureux accomplissement de ma fin.'),
+          texte('Et precor te, ut ad illud ineffábile convívium me peccatórem perdúcere dignéris, ubi tu, cum Fílio tuo et Spíritu Sancto, Sanctis tuis es lux vera, satíetas plena, gáudium sempitérnum, iucúnditas consummáta et felícitas perfécta. Per eúndem Christum Dóminum nostrum. Amen.',
+            'Et je vous prie de daigner me conduire, moi pécheur, à cet ineffable festin où, avec votre Fils et le Saint-Esprit, vous êtes pour vos saints la vraie lumière, le plein rassasiement, la joie éternelle, l’allégresse achevée et le bonheur parfait. Par le même Jésus-Christ notre Seigneur. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'anima-christi',
+        la: 'Ánima Christi',
+        fr: 'Âme de Jésus-Christ',
+        origine: {
+          la: MISSEL_ACTION,
+          fr: 'version traditionnelle, Beringer, Les Indulgences (1905)'
+        },
+        elements: [
+          texte('Ánima Christi, sanctífica me.\nCorpus Christi, salva me.\nSanguis Christi, inébria me.\nAqua láteris Christi, lava me.\nPássio Christi, confórta me.\nO bone Iesu, exáudi me.\nIntra tua vúlnera abscónde me.\nNe permíttas me separári a te.\nAb hoste malígno defénde me.\nIn hora mortis meæ voca me.\nEt iube me veníre ad te,\nUt cum Sanctis tuis laudem te\nIn sǽcula sæculórum. Amen.',
+            'Âme de Jésus-Christ, sanctifiez-moi.\nCorps de Jésus-Christ, sauvez-moi.\nSang de Jésus-Christ, enivrez-moi.\nEau du côté de Jésus, purifiez-moi.\nPassion de Jésus, fortifiez-moi.\nÔ bon Jésus, exaucez-moi.\nDans vos saintes plaies, cachez-moi.\nD’être séparé de vous, préservez-moi.\nDu malin esprit, défendez-moi.\nÀ l’heure de ma mort, appelez-moi.\nDe venir à vous, commandez-moi,\nParmi vos saints admettez-moi, afin que je vous loue\nDans les siècles des siècles. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'en-ego',
+        la: 'En ego, o bone et dulcíssime Iesu',
+        fr: 'Prière devant le crucifix',
+        origine: {
+          la: 'Enchiridion indulgentiarum (1952)',
+          fr: 'version traditionnelle, Manuel de cantiques et chants religieux (Canada, XIXe siècle ; Canadiana, CIHM 62962), orthographe modernisée'
+        },
+        elements: [
+          rubrique('Se dit à genoux devant une image de Jésus crucifié, en particulier après la communion.'),
+          texte('En ego, o bone et dulcíssime Iesu, ante conspéctum tuum génibus me provólvo, ac máximo ánimi ardóre te oro atque obtéstor, ut meum in cor vívidos fídei, spei et caritátis sensus, atque veram peccatórum meórum pæniténtiam, eáque emendándi firmíssimam voluntátem velis imprímere :',
+            'Ô bon et très doux Jésus, je me prosterne à genoux en votre présence ; et je vous prie et conjure avec toute la ferveur de mon âme de daigner graver dans mon cœur de vifs sentiments de foi, d’espérance et de charité, un vrai repentir de mes égarements et une volonté très ferme de m’en corriger,'),
+          texte('dum magno ánimi afféctu et dolóre tua quinque vúlnera mecum ipse consídero, ac mente contémplor, illud præ óculis habens, quod iam in ore ponébat tuo David prophéta de te, o bone Iesu : Fodérunt manus meas et pedes meos : dinumeravérunt ómnia ossa mea.',
+            'pendant que je considère en moi-même et que je contemple en esprit vos cinq plaies, avec une grande affection et une grande douleur, ayant devant les yeux ces paroles prophétiques que déjà David prononçait de vous, ô bon Jésus : Ils ont percé mes mains et mes pieds ; ils ont compté tous mes os.')
+        ]
+      },
+      {
+        id: 'adoro-te',
+        la: 'Adóro te devóte',
+        fr: 'Adoro te devote',
+        origine: {
+          la: MISSEL_ACTION,
+          fr: 'version traditionnelle, Beringer, Les Indulgences (1905)'
+        },
+        elements: [
+          rubrique('Hymne de saint Thomas d’Aquin.'),
+          texte('Adóro te devóte, latens Déitas,\nQuæ sub his figúris vere látitas :\nTibi se cor meum totum súbicit,\nQuia te contémplans totum déficit.',
+            'Prosterné devant vous, je vous adore,\nÔ Dieu vraiment caché sous ces figures.\nMon cœur se livre entièrement à vous,\nPuisque, en votre divine présence, il se perd dans son néant.'),
+          texte('Visus, tactus, gustus in te fállitur,\nSed audítu solo tuto créditur :\nCredo quidquid dixit Dei Fílius :\nNil hoc verbo Veritátis vérius.',
+            'Les yeux, le toucher et le goût sont ici trompés ;\nL’ouïe seule, qui entend la parole de la foi, ne trompe point ;\nJe crois tout ce qu’a dit le Fils de Dieu :\nIl n’y a rien de plus vrai que la parole de la Vérité même.'),
+          texte('In cruce latébat sola Déitas,\nAt hic latet simul et humánitas :\nAmbo tamen credens atque cónfitens,\nPeto quod petívit latro pǽnitens.',
+            'La divinité seule était cachée sur la croix ;\nIci, la divinité et l’humanité le sont également.\nReconnaissant et confessant l’une et l’autre en cet auguste mystère,\nJe vous demande, Seigneur, ce que vous demanda le larron pénitent.'),
+          texte('Plagas, sicut Thomas, non intúeor,\nDeum tamen meum te confíteor :\nFac me tibi semper magis crédere,\nIn te spem habére, te dilígere.',
+            'Je ne vois pas vos plaies comme Thomas les a vues ;\nNéanmoins, je vous proclame mon Seigneur et mon Dieu.\nFaites que ma foi croisse de plus en plus ;\nFaites que je n’espère qu’en vous et que je n’aime que vous.'),
+          texte('O memoriále mortis Dómini,\nPanis vivus, vitam præstans hómini :\nPræsta meæ menti de te vívere,\nEt te illi semper dulce sápere.',
+            'Pain qui renouvelez la mémoire de la mort du Seigneur,\nPain vivant qui donnez la vie à l’homme,\nFaites à mon âme la grâce de ne vivre que de vous,\nEt de trouver toujours en vous sa joie et ses délices.'),
+          texte('Pie pellicáne, Iesu Dómine,\nMe immúndum munda tuo sánguine :\nCuius una stilla salvum fácere\nTotum mundum quit ab omni scélere.',
+            'Ô pieux pélican, Seigneur Jésus !\nQue mon âme souillée par le péché soit purifiée dans votre sang,\nDont une seule goutte suffit\nPour effacer tous les crimes de la terre.'),
+          texte('Iesu, quem velátum nunc aspício,\nOro, fiat illud quod tam sítio :\nUt te reveláta cernens fácie,\nVisu sim beátus tuæ glóriæ. Amen.',
+            'Ô Jésus, que j’aperçois maintenant sous ces voiles,\nAccordez, je vous prie, à l’ardeur de mes désirs,\nLe bonheur de vous voir un jour à découvert\nEt de contempler votre gloire ineffable. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'o-salutaris',
+        la: 'O salutáris Hóstia',
+        fr: 'O salutaris',
+        origine: {
+          la: 'Enchiridion indulgentiarum (1952), « ex Breviario Romano »',
+          fr: 'version traditionnelle, Paroissiens romains (1864 et 1891)'
+        },
+        elements: [
+          rubrique('Deux dernières strophes de l’hymne *Verbum supérnum*, des laudes de la Fête-Dieu.'),
+          texte('O salutáris Hóstia,\nQuæ cæli pandis óstium :\nBella premunt hostília,\nDa robur, fer auxílium.',
+            'Victime salutaire,\nQui nous ouvrez le ciel,\nL’ennemi nous livre de rudes combats :\nFortifiez-nous contre ses attaques, prêtez-nous votre secours.'),
+          texte('Uni trinóque Dómino\nSit sempitérna glória,\nQui vitam sine término\nNobis donet in pátria. Amen.',
+            'Gloire éternelle\nAu Dieu unique en trois personnes ;\nQu’il daigne nous donner la vie éternelle\nDans la céleste patrie. Ainsi soit-il.')
+        ]
+      },
+      {
+        id: 'tantum-ergo',
+        la: 'Tantum ergo',
+        fr: 'Tantum ergo',
+        origine: {
+          la: 'Enchiridion indulgentiarum (1952), « ex Breviario Romano »',
+          fr: 'hymne, verset et répons : version traditionnelle, Paroissiens romains (1864 et 1891) ; oraison : paroissien canadien du XIXe siècle (Canadiana, CIHM 61531)'
+        },
+        elements: [
+          rubrique('Deux dernières strophes de l’hymne *Pange, lingua*, des vêpres de la Fête-Dieu, avec le verset et l’oraison du Saint-Sacrement.'),
+          texte('Tantum ergo Sacraméntum\nVenerémur cérnui :\nEt antíquum documéntum\nNovo cedat rítui :\nPræstet fides suppleméntum\nSénsuum deféctui.',
+            'Adorons avec un profond respect\nUn Sacrement si digne de nos hommages ;\nQue l’ancien précepte\nCède au nouveau,\nEt que la foi supplée\nÀ la faiblesse de nos sens.'),
+          texte('Genitóri, Genitóque\nLaus et iubilátio,\nSalus, honor, virtus quoque\nSit et benedíctio :\nProcedénti ab utróque\nCompar sit laudátio. Amen.',
+            'Gloire, louange,\nSalut, honneur,\nActions de grâces\nAu Père et au Fils unique ;\nGloire égale à l’Esprit-Saint,\nQui procède de l’un et de l’autre. Ainsi soit-il.'),
+          verset('Panem de cælo præstitísti eis.', 'Vous leur avez donné un pain descendu du ciel.'),
+          repons('Omne delectaméntum in se habéntem.', 'Un pain délicieux.'),
+          rubrique('Au temps pascal, on ajoute *allelúia* au verset et au répons.'),
+          texte('Orémus.\nDeus, qui nobis sub Sacraménto mirábili passiónis tuæ memóriam reliquísti : tríbue, quǽsumus, ita nos Córporis et Sánguinis tui sacra mystéria venerári ; ut redemptiónis tuæ fructum in nobis iúgiter sentiámus : Qui vivis et regnas in sǽcula sæculórum.',
+            'Prions.\nÔ Dieu, qui nous avez laissé dans un admirable Sacrement le mémorial de votre Passion, faites que nous honorions les mystères sacrés de votre Corps et de votre Sang, de manière à éprouver toujours en nous le fruit de votre Rédemption. Vous qui, étant Dieu, vivez et régnez dans les siècles des siècles.'),
+          repons('Amen.', 'Ainsi soit-il.')
+        ]
+      }
+    ]
+  };
+})();
+
+</script>
+  <script>
 /* ---- js/prieres/prieres.js ---- */
 /* =========================================================================
    prieres.js — Liste des rubriques de la page des Prières
@@ -2586,7 +2868,9 @@ var PRIERES_LITANIES = (function () {
 var PRIERES = [
   PRIERES_USUELLES,
   PRIERES_JOUR_ET_ANNEE,
-  PRIERES_LITANIES
+  PRIERES_LITANIES,
+  PRIERES_PENITENCE,
+  PRIERES_COMMUNION
 ];
 
 </script>

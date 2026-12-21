@@ -20,7 +20,7 @@ La page `prieres.html` donne les prières du chrétien et du prêtre en latin et
 | 1 | page, sommaire, contrôles ; Angélus, Regina cæli, Ave Maria | validée le 21/12 |
 | 2 | prières usuelles, Veni Creator, Te Deum | validée le 21/12 |
 | 3 | litanies, dont celle de saint Michel | publiée le 21/12 |
-| 4 | pénitence, communion, prières du prêtre | à venir |
+| 4 | pénitence, communion (4a, livrée le 22/12) ; prières du prêtre (4b) | en cours |
 | 5 | bénédictions | à venir |
 | 6 | rosaire, examen de conscience relu, relecture d'ensemble | à venir |
 
@@ -32,8 +32,8 @@ Une phase par échange, validée par l'utilisateur. Une prière dont le document
 2. Au fil du jour et de l'année : Angélus, Regina cæli, Veni Creator, Te Deum.
 3. Rosaire.
 4. Litanies : Saint Nom de Jésus, Sacré-Cœur, Précieux Sang, Sainte Vierge, saint Michel, saint Joseph, tous les Saints.
-5. Sacrement de pénitence.
-6. Sainte communion.
+5. Sacrement de pénitence : avant la confession, manière de se confesser, absolution (paroles du prêtre seul), après la confession ; l'examen de conscience viendra en phase 6.
+6. Sainte communion : avant la communion et action de grâces de saint Thomas, Ánima Christi, En ego, Adoro te, O salutaris, Tantum ergo (verset et oraison du Saint-Sacrement). Prières du prêtre : renvoi à ces prières plutôt que copie.
 7. Prières du prêtre.
 8. Bénédictions.
 
