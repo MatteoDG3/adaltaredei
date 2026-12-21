@@ -15,6 +15,8 @@ var MISSEL_PROPRE = [
     messes: [].concat(
       MISSEL_PROPRE_TEMPS_AVENT,
       MISSEL_PROPRE_TEMPS_NOEL,
+      MISSEL_PROPRE_TEMPS_APRES_EPIPHANIE,
+      MISSEL_PROPRE_TEMPS_SEPTUAGESIME,
       MISSEL_PROPRE_TEMPS_CAREME
     )
   },
@@ -23,6 +25,7 @@ var MISSEL_PROPRE = [
     titre: 'Propre des saints',
     titre_la: 'Próprium Sanctórum',
     messes: [].concat(
+      MISSEL_PROPRE_SAINTS_DECEMBRE,
       MISSEL_PROPRE_SAINTS_JANVIER
     )
   },

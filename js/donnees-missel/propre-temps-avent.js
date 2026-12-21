@@ -271,7 +271,7 @@ var MISSEL_PROPRE_TEMPS_AVENT = [
       reference: '1 Corinthiens 4, 1-5',
       titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Corínthios.',
       titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Corinthiens.',
-      la: 'Fratres : Sic nos exístimet homo ut minístros Christi, et dispensatóres mysteriórum Dei. Hic iam quǽritur inter dispensatóres, ut fidélis quis inveniátur. Mihi autem pro mínimo est, ut a vobis iúdicer, aut ab humáno die : sed neque meípsum iúdico. Nihil enim mihi cónscius sum : sed non in hoc iustificátus sum : qui autem iúdicat me, Dóminus est. Ítaque nolíte ante tempus iudicáre, quoadúsque véniat Dóminus : qui et illuminábit abscóndita tenebrárum, et manifestábit consília córdium : et tunc laus erit unicúique a Deo.',
+      la: 'Fratres : Sic nos exístimet homo ut minístros Christi, et dispensatóres mysteriórum Dei. Hic iam quǽritur inter dispensatóres, ut fidélis quis inveniátur. Mihi autem pro mínimo est, ut a vobis iúdicer, aut ab humáno die : sed neque meípsum iúdico. Nihil enim mihi cónscius sum : sed non in hoc iustificátus sum : qui autem iúdicat me, Dóminus est. Ítaque nolíte ante tempus iudicáre, quoadúsque véniat Dóminus : qui et illuminábit abscóndita tenebrárum, et manifestábit consília córdium : et tunc laus erit unicuíque a Deo.',
       fr: 'Mes frères, que les hommes nous regardent comme les ministres du Christ et les dispensateurs des mystères de Dieu. Or ce qu’on demande des dispensateurs, c’est qu’ils soient trouvés fidèles. Pour moi, je me mets fort peu en peine d’être jugé par vous, ou par un tribunal humain ; mais je ne me juge pas non plus moi-même. Car ma conscience ne me reproche rien, mais je ne suis pas justifié pour cela ; celui qui me juge, c’est le Seigneur. C’est pourquoi ne jugez point avant le temps, jusqu’à ce que vienne le Seigneur, qui mettra en lumière les choses cachées dans les ténèbres, et qui manifestera les desseins des cœurs ; et alors chacun recevra de Dieu la louange qui lui sera due.',
       origine_texte: 'source',
       origine_fr: 'fillion',
@@ -315,6 +315,100 @@ var MISSEL_PROPRE_TEMPS_AVENT = [
       la: 'Sumptis munéribus, quǽsumus, Dómine : ut cum frequentatióne mystérii, crescat nostræ salútis efféctus.',
       fr: 'Après avoir reçu vos dons, nous vous prions, Seigneur, qu’avec la fréquentation de ce mystère croisse l’effet de notre salut.',
       conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'vigile-noel',
+    titre_la: 'In Vigília Nativitátis Dómini',
+    titre_fr: 'Vigile de Noël',
+    station: 'à Sainte-Marie-Majeure',
+    preface: 'avent',
+    rubrique: 'Si la vigile tombe un dimanche, toute la messe est de la vigile, et l’on dit le *Credo*.',
+    introit: {
+      reference: 'Exode 16, 6-7 ; Psaume 23, 1',
+      la: 'Hódie sciétis, quia véniet Dóminus, et salvábit nos : et mane vidébitis glóriam eius.\nPs. Dómini est terra, et plenitúdo eius : orbis terrárum, et univérsi, qui hábitant in eo.\n℣. Glória Patri.',
+      fr: 'Aujourd’hui vous saurez que le Seigneur viendra, et qu’il nous sauvera ; et au matin vous verrez sa gloire.\nPs. Au Seigneur est la terre, et tout ce qu’elle renferme ; le globe de la terre, et tous ceux qui l’habitent.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, qui nos redemptiónis nostræ ánnua exspectatióne lætíficas : præsta ; ut Unigénitum tuum, quem Redemptórem læti suscípimus, veniéntem quoque iúdicem secúri videámus, Dóminum nostrum Iesum Christum Fílium tuum :',
+      fr: 'Ô Dieu, qui nous réjouissez par l’attente annuelle de notre rédemption, faites que, recevant avec joie votre Fils unique comme Rédempteur, nous le voyions aussi sans crainte venir comme juge, Notre-Seigneur Jésus-Christ, votre Fils.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Romains 1, 1-6',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Romános.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Romains.',
+      la: 'Paulus, servus Iesu Christi, vocátus Apóstolus, segregátus in Evangélium Dei, quod ante promíserat per prophétas suos in Scriptúris sanctis de Fílio suo, qui factus est ei ex sémine David secúndum carnem : qui prædestinátus est Fílius Dei in virtúte secúndum spíritum sanctificatiónis ex resurrectióne mortuórum Iesu Christi Dómini nostri : per quem accépimus grátiam, et apostolátum ad obediéndum fídei in ómnibus géntibus pro nómine eius, in quibus estis et vos vocáti Iesu Christi Dómini nostri.',
+      fr: 'Paul, serviteur de Jésus-Christ, appelé apôtre, mis à part pour l’Évangile de Dieu, que Dieu avait promis auparavant par ses prophètes dans les saintes Écritures touchant son Fils, qui lui est né de la race de David, selon la chair ; qui a été prédestiné comme Fils de Dieu avec puissance, selon l’esprit de sainteté, par sa résurrection d’entre les morts ; Jésus-Christ notre Seigneur ; par qui nous avons reçu la grâce et l’apostolat, pour faire obéir à la foi toutes les nations, en son nom ; au rang desquelles vous êtes aussi, ayant été appelés par Jésus-Christ notre Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Exode 16, 6-7 ; Psaume 79, 2-3',
+      la: 'Hódie sciétis, quia véniet Dóminus, et salvábit nos : et mane vidébitis glóriam eius.\n℣. Qui regis Israël, inténde : qui dedúcis, velut ovem, Ioseph : qui sedes super Chérubim, appáre coram Ephraïm, Béniamin, et Manásse.',
+      fr: 'Aujourd’hui vous saurez que le Seigneur viendra, et qu’il nous sauvera ; et au matin vous verrez sa gloire.\n℣. Vous qui gouvernez Israël, soyez attentif, vous qui conduisez Joseph comme une brebis ; vous qui siégez sur les Chérubins, paraissez devant Éphraïm, Benjamin et Manassé.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      rubrique: 'On ne dit l’*Allelúia* et son verset que si la vigile tombe un dimanche.',
+      la: 'Allelúia, allelúia.\n℣. Crástina die delébitur iníquitas terræ : et regnábit super nos Salvátor mundi. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Demain l’iniquité de la terre sera effacée, et le Sauveur du monde régnera sur nous. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Matthieu 1, 18-21',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Matthǽum.',
+      titre_fr: 'Suite du saint Évangile selon saint Matthieu.',
+      la: 'Cum esset desponsáta mater Iesu María Ioseph, ántequam convenírent, invénta est in útero habens de Spíritu Sancto. Ioseph autem vir eius, cum esset iustus, et nollet eam tradúcere, vóluit occúlte dimíttere eam. Hæc autem eo cogitánte, ecce, Ángelus Dómini appáruit in somnis ei, dicens : Ioseph, fili David, noli timére accípere Maríam cóniugem tuam : quod enim in ea natum est, de Spíritu Sancto est. Páriet autem fílium, et vocábis nomen eius Iesum : ipse enim salvum fáciet pópulum suum a peccátis eórum.',
+      fr: 'Marie, mère de Jésus, étant fiancée à Joseph, avant qu’ils habitassent ensemble, il se trouva qu’elle avait conçu du Saint-Esprit. Mais Joseph, son époux, étant un homme juste, et ne voulant pas la diffamer, résolut de la renvoyer secrètement. Et comme il y pensait, voici qu’un ange du Seigneur lui apparut en songe, disant : Joseph, fils de David, ne crains pas de prendre avec toi Marie, ton épouse ; car ce qui est né en elle vient du Saint-Esprit. Elle enfantera un fils, et tu lui donneras le nom de Jésus ; car il sauvera son peuple de ses péchés.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 23, 7',
+      la: 'Tóllite portas, príncipes, vestras : et elevámini, portæ æternáles, et introíbit Rex glóriæ.',
+      fr: 'Levez vos portes, ô princes ; et vous, portes éternelles, élevez-vous, et le Roi de gloire entrera.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Da nobis, quǽsumus, omnípotens Deus : ut, sicut adoránda Fílii tui natalícia prævenímus, sic eius múnera capiámus sempitérna gaudéntes :',
+      fr: 'Accordez-nous, nous vous en prions, Dieu tout-puissant, que, de même que nous devançons la naissance adorable de votre Fils, ainsi nous recevions dans la joie ses dons éternels.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Isaïe 40, 5',
+      la: 'Revelábitur glória Dómini : et vidébit omnis caro salutáre Dei nostri.',
+      fr: 'La gloire du Seigneur se révélera, et toute chair verra le salut de notre Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Da nobis, quǽsumus, Dómine : unigéniti Fílii tui recensíta nativitáte respiráre ; cuius cælésti mystério páscimur et potámur.',
+      fr: 'Accordez-nous, nous vous en prions, Seigneur, de respirer en célébrant de nouveau la naissance de votre Fils unique, dont le mystère céleste est notre nourriture et notre breuvage.',
+      conclusion: 'per-eundem',
       origine_texte: 'source',
       origine_fr: 'claude',
       niveau: 'rubrique'

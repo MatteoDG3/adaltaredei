@@ -270,18 +270,28 @@ function collationnerPropre() {
       return s.replace(/\(?\{[^}]*\}\)?/g, ' ').replace(/œ/g, 'oe').replace(/[àÀ]/g, 'a').replace(/['ʼ]/g, '’').replace(/\s+/g, ' ').replace(/\s*([:;!?»,.])/g, '$1').replace(/«\s*/g, '«').trim().toLowerCase()
         .replace(/é/g, 'e');   // capitales sans accent de la version numérique (« Epouse »)
     }
-    var FORMULE = /^(En ce temps-là|En ces jours-là|Mes frères|Mon bien-aimé|Mes bien-aimés|Voici ce que dit le Seigneur)\s*[,:]\s*(Jésus dit à ses disciples\s*:\s*)?/;
+    var FORMULE = /^(En ce temps-là|En ces jours-là|Mes frères|Mon bien-aimé|Mes bien-aimés|Voici ce que dit le Seigneur)\s*[,:]\s*(Jésus dit à ses disciples(?: cette parabole)?\s*:\s*)?/;
     var nbFr = 0;
     lectures.forEach(function (x) {
-      var m = /^(.+?) (\d+), (\d+)-(\d+)$/.exec(x.p.reference || '');
-      var livre = m && bible[LIVRES[m[1]]];
-      if (!livre || !livre[m[2]]) { console.log('LECTURE NON COMPARÉE (référence à étendre dans l’outil) : ' + x.code + ' / ' + x.chemin + ' (' + x.p.reference + ')'); return; }
-      var versets = [];
-      for (var v = +m[3]; v <= +m[4]; v++) if (livre[m[2]][v]) versets.push(livre[m[2]][v]);
+      /* Référence : « Luc 2, 21 », « 1 Pierre 5, 1-4 et 10-11 »,
+         « 1 Corinthiens 9, 24-27 ; 10, 1-5 » */
+      var m = /^(.+?) (\d+, \d[\d, ;et-]*)$/.exec(x.p.reference || '');
+      var livre = m && bible[LIVRES[m[1]]], versets = [];
+      var lisible = !!livre && m[2].split(' ; ').every(function (partie) {
+        var c = /^(\d+), (.+)$/.exec(partie);
+        return c && livre[c[1]] && c[2].split(' et ').every(function (suite) {
+          var bornes = /^(\d+)(?:-(\d+))?$/.exec(suite);
+          if (!bornes) return false;
+          for (var v = +bornes[1]; v <= +(bornes[2] || bornes[1]); v++) if (livre[c[1]][v]) versets.push(livre[c[1]][v]);
+          return true;
+        });
+      });
+      if (!lisible) { console.log('LECTURE NON COMPARÉE (référence à étendre dans l’outil) : ' + x.code + ' / ' + x.chemin + ' (' + x.p.reference + ')'); return; }
       var texteFillion = norme(versets.join(' '));
       /* Formule d'ouverture ôtée ; première lettre laissée de côté (majuscule
-         ou minuscule selon la formule) */
-      var t = norme(x.p.fr.replace(FORMULE, '')).slice(1);
+         ou minuscule selon la formule) ; ponctuation finale aussi (le Missel
+         s'arrête parfois au milieu d'un verset) */
+      var t = norme(x.p.fr.replace(FORMULE, '')).slice(1).replace(/[.,;:!?]+$/, '');
       nbFr++;
       if (texteFillion.indexOf(t) === -1) {
         /* Premier mot qui diffère, pour aider à trouver l'écart */

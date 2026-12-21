@@ -275,7 +275,14 @@ module.exports = function (erreur, avertir, codesOrdo) {
    s'ajoutent ici quand ils sont livrés (sources/codes-et-lots.md). */
 var LOTS_LIVRES = {
   pilote: ['dimanche-4-avent', 'quatre-temps-avent-samedi', 'noel-nuit', 'noel-aurore', 'noel-jour',
-    'dimanche-octave-noel', 'careme-1-lundi', '01-14-saint-hilaire', 'commun-docteurs']
+    'dimanche-octave-noel', 'careme-1-lundi', '01-14-saint-hilaire', 'commun-docteurs'],
+  lot1: ['12-21-saint-thomas', 'vigile-noel', '12-26-saint-etienne', '12-28-saints-innocents', 'jours-octave-noel', 'octave-noel',
+    'sainte-marie-samedi-noel', 'nom-de-jesus', 'epiphanie', 'sainte-famille', 'dimanche-1-epiphanie', 'bapteme-de-notre-seigneur',
+    'dimanche-2-epiphanie', 'septuagesime', '01-15-saint-paul-ermite', '01-16-saint-marcel', '01-20-saints-fabien-et-sebastien',
+    '01-21-sainte-agnes', '01-22-saints-vincent-et-anastase', '01-23-saint-raymond-de-penafort', '01-25-conversion-saint-paul',
+    '01-26-saint-polycarpe', '01-27-saint-jean-chrysostome', '01-28-saint-pierre-nolasque', '01-29-saint-francois-de-sales',
+    'commun-souverains-pontifes', 'commun-plusieurs-martyrs-intret', 'commun-confesseur-non-pontife-os-iusti',
+    'commun-confesseur-non-pontife-iustus']
 };
 
 /* Pièces d'une messe, dans l'ordre du missel (même liste que js/missel.js) */
@@ -388,8 +395,10 @@ function verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsP
     var m = messes[code], ou = 'Missel, propre ' + code;
     Object.keys(m).forEach(function (k) { if (CHAMPS_MESSE.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
     if (!m.titre_la || !m.titre_fr) erreur(ou + ' : titre latin ou français manquant');
-    /* Préface : en ligne, ou nommée sans texte tant que son point M est ouvert */
-    if (groupeDe[code] === 'communs') {
+    /* Préface : en ligne, ou nommée sans texte tant que son point M est
+       ouvert. Un commun (code commun-…) n'en fixe pas ; la messe de la Sainte
+       Vierge le samedi, imprimée à la suite des communs, a la sienne. */
+    if (/^commun-/.test(code)) {
       if (m.preface !== undefined) erreur(ou + ' : un commun ne fixe pas de préface (elle dépend de la fête)');
     } else if (!m.preface) erreur(ou + ' : préface manquante');
     else if (!idsPrefaces[m.preface]) {

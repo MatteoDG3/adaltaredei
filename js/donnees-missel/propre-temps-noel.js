@@ -1,5 +1,5 @@
 /* =========================================================================
-   propre-temps-noel.js — Propre de la messe : temps de Noël
+   propre-temps-noel.js — Propre de la messe : temps de Noël et de l’Épiphanie, jusqu’au 13 janvier
    -------------------------------------------------------------------------
    Format des données et règles : .claude/rules/missel.md. Origine des
    textes et corrections du latin : SOURCES-MISSEL.md. Chaque messe porte
@@ -60,7 +60,7 @@ var MISSEL_PROPRE_TEMPS_NOEL = [
       reference: 'Luc 2, 1-14',
       titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
       titre_fr: 'Suite du saint Évangile selon saint Luc.',
-      la: 'In illo témpore : Éxiit edíctum a Cǽsare Augústo, ut describerétur univérsus orbis. Hæc descríptio prima facta est a prǽside Sýriæ Cyríno : et ibant omnes ut profiteréntur sínguli in suam civitátem. Ascéndit autem et Ioseph a Galilǽa de civitáte Názareth, in Iudǽam in civitátem David, quæ vocátur Béthlehem : eo quod esset de domo et família David, ut profiterétur cum María desponsáta sibi uxóre prægnánte. Factum est autem, cum essent ibi, impléti sunt dies ut páreret. Et péperit fílium suum primogénitum, et pannis eum invólvit, et reclinávit eum in præsépio : quia non erat eis locus in diversório. Et pastóres erant in regióne eádem vigilántes, et custodiéntes vigílias noctis super gregem suum. Et ecce, Ángelus Dómini stetit iuxta illos, et cláritas Dei circumfúlsit illos, et timuérunt timóre magno. Et dixit illis Ángelus : Nolíte timére : ecce enim, evangelízo vobis gáudium magnum, quod erit omni pópulo : quia natus est vobis hódie Salvátor, qui est Christus Dóminus, in civitáte David. Et hoc vobis signum : Inveniétis infántem pannis involútum, et pósitum in præsépio. Et súbito facta est cum Ángelo multitúdo milítiæ cæléstis, laudántium Deum, et dicéntium : Glória in altíssimis Deo, et in terra pax hóminibus bonæ voluntátis.',
+      la: 'In illo témpore : Éxiit edíctum a Cǽsare Augústo, ut describerétur univérsus orbis. Hæc descríptio prima facta est a prǽside Sýriæ Cyríno : et ibant omnes ut profiteréntur sínguli in suam civitátem. Ascéndit autem et Ioseph a Galilǽa de civitáte Názareth, in Iudǽam in civitátem David, quæ vocátur Béthlehem : eo quod esset de domo et família David, ut profiterétur cum María desponsáta sibi uxóre prægnánte. Factum est autem, cum essent ibi, impléti sunt dies ut páreret. Et péperit fílium suum primogénitum, et pannis eum invólvit, et reclinávit eum in præsépio : quia non erat eis locus in diversório. Et pastóres erant in regióne eádem vigilántes, et custodiéntes vigílias noctis super gregem suum. Et ecce, Ángelus Dómini stetit iuxta illos, et cláritas Dei circumfúlsit illos, et timuérunt timóre magno. Et dixit illis Ángelus : Nolíte timére : ecce enim, evangelízo vobis gáudium magnum, quod erit omni pópulo : quia natus est vobis hódie Salvátor, qui est Christus Dóminus, in civitáte David. Et hoc vobis signum : Inveniétis infántem pannis involútum, et pósitum in præsépio. Et súbito facta est cum Ángelo multitúdo milítiæ cæléstis, laudántium Deum, et dicéntium : Glória in altíssimis Deo, et in terra pax homínibus bonæ voluntátis.',
       fr: 'En ce temps-là, il parut un édit de César Auguste, ordonnant un recensement de toute la terre. Ce premier recensement fut fait par Cyrinus, gouverneur de Syrie. Et tous allaient se faire enregistrer, chacun dans sa ville. Joseph aussi monta de Nazareth, ville de Galilée, en Judée, dans la ville de David, appelée Bethléem, parce qu’il était de la maison et de la famille de David, pour se faire enregistrer avec Marie son épouse, qui était enceinte. Or il arriva, pendant qu’ils étaient là, que les jours où elle devait enfanter furent accomplis. Et elle enfanta son fils premier-né, et elle l’enveloppa de langes, et le coucha dans une crèche, parce qu’il n’y avait pas de place pour eux dans l’hôtellerie. Et il y avait, dans la même contrée, des bergers qui passaient les veilles de la nuit à la garde de leur troupeau. Et voici qu’un ange du Seigneur leur apparut, et qu’une lumière divine resplendit autour d’eux ; et ils furent saisis d’une grande crainte. Et l’ange leur dit : Ne craignez point ; car voici que je vous annonce une grande joie qui sera pour tout le peuple : c’est qu’il vous est né aujourd’hui, dans la ville de David, un Sauveur, qui est le Christ, le Seigneur. Et vous le reconnaîtrez à ce signe : Vous trouverez un enfant enveloppé de langes, et couché dans une crèche. Au même instant, il se joignit à l’ange une troupe de l’armée céleste, louant Dieu, et disant : Gloire à Dieu au plus haut des cieux, et, sur la terre, paix aux hommes de bonne volonté.',
       origine_texte: 'source',
       origine_fr: 'fillion',
@@ -371,6 +371,682 @@ var MISSEL_PROPRE_TEMPS_NOEL = [
     postcommunion: {
       la: 'Per huius, Dómine, operatiónem mystérii, et vítia nostra purgéntur, et iusta desidéria compleántur.',
       fr: 'Par l’action de ce mystère, Seigneur, que nos vices soient purifiés et nos justes désirs accomplis.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: '12-26-saint-etienne',
+    titre_la: 'S. Stéphani Protomártyris',
+    titre_fr: 'Saint Étienne, premier martyr',
+    station: 'à Saint-Étienne, sur le Célius',
+    preface: 'nativite',
+    introit: {
+      reference: 'Psaume 118, 23, 86 et 23 ; Psaume 118, 1',
+      la: 'Sedérunt príncipes, et advérsum me loquebántur : et iníqui persecúti sunt me : ádiuva me, Dómine Deus meus, quia servus tuus exercebátur in tuis iustificatiónibus.\nPs. Beáti immaculáti in via, qui ámbulant in lege Dómini.\n℣. Glória Patri.',
+      fr: 'Les princes se sont assis, et ils parlaient contre moi ; et les méchants m’ont persécuté : aidez-moi, Seigneur mon Dieu, car votre serviteur s’exerçait dans vos préceptes.\nPs. Heureux ceux qui sont sans tache dans leur voie, qui marchent dans la loi du Seigneur.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Da nobis, quǽsumus, Dómine, imitári quod cólimus : ut discámus et inimícos dilígere ; quia eius natalítia celebrámus, qui novit étiam pro persecutóribus exoráre Dóminum nostrum Iesum Christum Fílium tuum :',
+      fr: 'Accordez-nous, nous vous en prions, Seigneur, d’imiter ce que nous honorons, afin que nous apprenions à aimer même nos ennemis, puisque nous célébrons la naissance au ciel de celui qui sut implorer, pour ses persécuteurs mêmes, Notre-Seigneur Jésus-Christ, votre Fils.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Actes des Apôtres 6, 8-10 ; 7, 54-59',
+      titre_la: 'Léctio Actuum Apostolórum.',
+      titre_fr: 'Lecture des Actes des Apôtres.',
+      la: 'In diébus illis : Stéphanus, plenus grátia et fortitúdine, faciébat prodígia et signa magna in pópulo. Surrexérunt autem quidam de synagóga, quæ appellátur Libertinórum, et Cyrenénsium, et Alexandrinórum, et eórum qui erant a Cilícia, et Ásia, disputántes cum Stéphano : et non póterant resístere sapiéntiæ et Spirítui, qui loquebátur. Audiéntes autem hæc, dissecabántur córdibus suis, et stridébant déntibus in eum. Cum autem esset Stéphanus plenus Spíritu Sancto, inténdens in cælum, vidit glóriam Dei, et Iesum stantem a dextris Dei. Et ait : Ecce, vídeo cælos apértos, et Fílium hóminis stantem a dextris Dei. Exclamántes autem voce magna continuérunt aures suas, et ímpetum fecérunt unanímiter in eum. Et eiciéntes eum extra civitátem, lapidábant : et testes deposuérunt vestiménta sua secus pedes adulescéntis, qui vocabátur Saulus. Et lapidábant Stéphanum invocántem, et dicéntem : Dómine Iesu, súscipe spíritum meum. Pósitis autem génibus clamávit voce magna, dicens : Dómine, ne státuas illis hoc peccátum. Et cum hoc dixísset, obdormívit in Dómino.',
+      fr: 'En ces jours-là, Étienne, plein de grâce et de force, faisait de grands prodiges et de grands miracles parmi le peuple. Mais quelques-uns de la synagogue dite des Affranchis, des Cyrénéens, des Alexandrins, et de ceux qui étaient de Cilicie et d’Asie, se levèrent contre Étienne, et disputaient avec lui ; et ils ne pouvaient résister à la sagesse, et à l’Esprit qui parlait en lui. En entendant ces paroles, ils frémissaient de rage dans leurs cœurs, et ils grinçaient des dents contre lui. Mais comme il était plein du Saint-Esprit, levant les yeux au ciel, il vit la gloire de Dieu, et Jésus qui était debout à la droite de Dieu ; et il dit : Voici que je vois les cieux ouverts, et le Fils de l’homme debout à la droite de Dieu. Alors, poussant de grands cris, ils se bouchèrent les oreilles, et se précipitèrent tous ensemble sur lui. Et l’ayant entraîné hors de la ville, ils le lapidaient ; et les témoins déposèrent leurs vêtements aux pieds d’un jeune homme appelé Saul. Et ils lapidaient Étienne, qui priait et disait : Seigneur Jésus, recevez mon esprit. Et s’étant mis à genoux, il cria à haute voix : Seigneur, ne leur imputez pas ce péché. Et quand il eut dit cela, il s’endormit dans le Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 118, 23 et 86 ; Psaume 6, 5',
+      la: 'Sedérunt príncipes, et advérsum me loquebántur : et iníqui persecúti sunt me.\n℣. Ádiuva me, Dómine Deus meus : salvum me fac propter misericórdiam tuam.',
+      fr: 'Les princes se sont assis, et ils parlaient contre moi ; et les méchants m’ont persécuté.\n℣. Aidez-moi, Seigneur mon Dieu ; sauvez-moi à cause de votre miséricorde.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Actes des Apôtres 7, 56',
+      la: 'Allelúia, allelúia.\n℣. Vídeo cælos apértos, et Iesum stantem a dextris virtútis Dei. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Je vois les cieux ouverts, et Jésus debout à la droite de la puissance de Dieu. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Matthieu 23, 34-39',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Matthǽum.',
+      titre_fr: 'Suite du saint Évangile selon saint Matthieu.',
+      la: 'In illo témpore : Dicébat Iesus scribis et pharisǽis : Ecce, ego mitto ad vos prophétas, et sapiéntes, et scribas, et ex illis occidétis et crucifigétis, et ex eis flagellábitis in synagógis vestris, et persequémini de civitáte in civitátem : ut véniat super vos omnis sanguis iustus, qui effúsus est super terram, a sánguine Abel iusti usque ad sánguinem Zacharíæ, fílii Barachíæ, quem occidístis inter templum et altáre. Amen dico vobis, vénient hæc ómnia super generatiónem istam. Ierúsalem, Ierúsalem, quæ occídis prophétas, et lápidas eos, qui ad te missi sunt, quóties vólui congregáre fílios tuos, quemádmodum gallína cóngregat pullos suos sub alas, et noluísti ? Ecce, relinquétur vobis domus vestra desérta. Dico enim vobis, non me vidébitis ámodo, donec dicátis : Benedíctus, qui venit in nómine Dómini.',
+      fr: 'En ce temps-là, Jésus disait aux scribes et aux pharisiens : Voici que je vous envoie des prophètes, et des sages, et des scribes ; et vous tuerez et crucifierez les uns, et vous flagellerez les autres dans vos synagogues, et vous les persécuterez de ville en ville, afin que retombe sur vous tout le sang innocent qui a été répandu sur la terre, depuis le sang d’Abel le juste, jusqu’au sang de Zacharie, fils de Barachie, que vous avez tué entre le temple et l’autel. En vérité, je vous le dis, toutes ces choses retomberont sur cette génération. Jérusalem, Jérusalem, qui tues les prophètes, et qui lapides ceux qui te sont envoyés, combien de fois ai-je voulu rassembler tes enfants, comme une poule rassemble ses petits sous ses ailes, et tu ne l’as pas voulu ! Voici que votre maison vous sera laissée déserte. Car je vous le dis, vous ne me verrez plus désormais, jusqu’à ce que vous disiez : Béni soit celui qui vient au nom du Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Actes des Apôtres 6, 5 ; 7, 59',
+      la: 'Elegérunt Apóstoli Stéphanum Levítam, plenum fide et Spíritu Sancto : quem lapidavérunt Iudǽi orántem, et dicéntem : Dómine Iesu, áccipe spíritum meum, allelúia.',
+      fr: 'Les Apôtres choisirent Étienne, lévite, plein de foi et du Saint-Esprit ; les Juifs le lapidèrent, tandis qu’il priait et disait : Seigneur Jésus, recevez mon esprit, alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Súscipe, Dómine, múnera pro tuórum commemoratióne Sanctórum : ut, sicut illos pássio gloriósos effécit ; ita nos devótio reddat innócuos.',
+      fr: 'Recevez, Seigneur, ces dons en mémoire de vos Saints ; afin que, de même que leur passion les a rendus glorieux, ainsi notre dévotion nous rende innocents.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communicantes: { renvoi: 'noel-jour' },
+    communion: {
+      reference: 'Actes des Apôtres 7, 56 et 59-60',
+      la: 'Vídeo cælos apértos, et Iesum stantem a dextris virtútis Dei : Dómine Iesu, áccipe spíritum meum, et ne státuas illis hoc peccátum.',
+      fr: 'Je vois les cieux ouverts, et Jésus debout à la droite de la puissance de Dieu : Seigneur Jésus, recevez mon esprit, et ne leur imputez pas ce péché.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Auxiliéntur nobis, Dómine, sumpta mystéria : et, intercedénte beáto Stéphano Mártyre tuo, sempitérna protectióne confírment.',
+      fr: 'Que les mystères que nous avons reçus nous soient en aide, Seigneur ; et que, par l’intercession du bienheureux Étienne, votre Martyr, ils nous affermissent par une protection éternelle.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: '12-28-saints-innocents',
+    titre_la: 'Ss. Innocéntium Mártyrum',
+    titre_fr: 'Saints Innocents, martyrs',
+    station: 'à Saint-Paul',
+    preface: 'nativite',
+    introit: {
+      reference: 'Psaume 8, 3 ; Psaume 8, 2',
+      la: 'Ex ore infántium, Deus, et lacténtium perfecísti laudem propter inimícos tuos.\nPs. Dómine Dóminus noster : quam admirábile est nomen tuum in univérsa terra !\n℣. Glória Patri.',
+      fr: 'De la bouche des petits enfants et de ceux qui sont à la mamelle, ô Dieu, vous avez tiré une louange parfaite, à cause de vos ennemis.\nPs. Seigneur, notre Seigneur, que votre nom est admirable dans toute la terre !\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, cuius hodiérna die præcónium Innocéntes Mártyres non loquéndo, sed moriéndo conféssi sunt : ómnia in nobis vitiórum mala mortífica ; ut fidem tuam, quam lingua nostra lóquitur, étiam móribus vita fateátur.',
+      fr: 'Ô Dieu, dont les Innocents Martyrs ont en ce jour proclamé la louange, non par leurs paroles, mais par leur mort, faites mourir en nous tous les maux des vices, afin que notre vie confesse aussi par ses mœurs votre foi, que notre langue proclame.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Apocalypse 14, 1-5',
+      titre_la: 'Léctio libri Apocalýpsis beáti Ioánnis Apóstoli.',
+      titre_fr: 'Lecture du livre de l’Apocalypse du bienheureux apôtre Jean.',
+      la: 'In diébus illis : Vidi supra montem Sion Agnum stantem, et cum eo centum quadragínta quátuor mília, habéntes nomen eius, et nomen Patris eius scriptum in fróntibus suis. Et audívi vocem de cælo, tamquam vocem aquárum multárum, et tamquam vocem tonítrui magni : et vocem, quam audívi, sicut citharœdórum citharizántium in cítharis suis. Et cantábant quasi cánticum novum ante sedem, et ante quátuor animália, et senióres : et nemo póterat dícere cánticum, nisi illa centum quadragínta quátuor mília, qui empti sunt de terra. Hi sunt, qui cum muliéribus non sunt coinquináti : vírgines enim sunt. Hi sequúntur Agnum, quocúmque íerit. Hi empti sunt ex homínibus primítiæ Deo, et Agno : et in ore eórum non est invéntum mendácium : sine mácula enim sunt ante thronum Dei.',
+      fr: 'En ces jours-là, je regardai, et voici, l’Agneau se tenait sur la montagne de Sion, et avec lui cent quarante-quatre mille personnes, qui avaient son nom et le nom de son Père écrit sur leur front. Et j’entendis une voix qui venait du ciel semblable au bruit de grandes eaux, et semblable au bruit d’un grand tonnerre ; et la voix que j’entendis était comme celle de harpistes qui jouent de leurs harpes. Ils chantaient comme un cantique nouveau devant le trône, et devant les quatre animaux et les vieillards ; et personne ne pouvait chanter ce cantique, si ce n’est ces cent quarante-quatre mille qui ont été rachetés de la terre. Ceux-là ne se sont pas souillés avec des femmes, car ils sont vierges. Ceux-là suivent l’Agneau partout où il va. Ceux-là ont été rachetés d’entre les hommes comme prémices pour Dieu et pour l’Agneau, et dans leur bouche il ne s’est pas trouvé de mensonge, car ils sont sans tache devant le trône de Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 123, 7-8',
+      la: 'Ánima nostra, sicut passer, erépta est de láqueo venántium.\n℣. Láqueus contrítus est, et nos liberáti sumus : adiutórium nostrum in nómine Dómini, qui fecit cælum et terram.',
+      fr: 'Notre âme, comme un passereau, a été arrachée au filet des chasseurs.\n℣. Le filet a été rompu, et nous avons été délivrés ; notre secours est dans le nom du Seigneur, qui a fait le ciel et la terre.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 112, 1',
+      la: 'Allelúia, allelúia.\n℣. Laudáte, púeri, Dóminum, laudáte nomen Dómini. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Louez le Seigneur, enfants, louez le nom du Seigneur. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Matthieu 2, 13-18',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Matthǽum.',
+      titre_fr: 'Suite du saint Évangile selon saint Matthieu.',
+      la: 'In illo témpore : Ángelus Dómini appáruit in somnis Ioseph, dicens : Surge, et áccipe púerum, et matrem eius, et fuge in Ægýptum, et esto ibi usque dum dicam tibi. Futúrum est enim, ut Heródes quærat púerum ad perdéndum eum. Qui consúrgens accépit púerum, et matrem eius nocte, et secéssit in Ægýptum : et erat ibi usque ad óbitum Heródis : ut adimplerétur quod dictum est a Dómino per Prophétam dicéntem : Ex Ægýpto vocávi Fílium meum. Tunc Heródes videns quóniam illúsus esset a Magis, irátus est valde, et mittens occídit omnes púeros, qui erant in Béthlehem, et in ómnibus fínibus eius, a bimátu et infra, secúndum tempus quod exquisíerat a Magis. Tunc adimplétum est quod dictum est per Ieremíam prophétam dicéntem : Vox in Rama audíta est, plorátus, et ululátus multus : Rachel plorans fílios suos, et nóluit consolári, quia non sunt.',
+      fr: 'En ce temps-là, un ange du Seigneur apparut en songe à Joseph, disant : Lève-toi, prends l’enfant et sa mère, et fuis en Égypte, et restes-y jusqu’à ce que je te parle ; car il arrivera qu’Hérode cherchera l’enfant pour le faire mourir. Joseph s’étant levé, prit l’enfant et sa mère durant la nuit, et se retira en Égypte. Et il y resta jusqu’à la mort d’Hérode, afin que s’accomplît ce que le Seigneur avait dit par le prophète, en ces termes : J’ai rappelé mon fils d’Égypte. Alors Hérode, voyant qu’il avait été joué par les Mages, entra dans une grande colère ; et il envoya tuer tous les enfants qui étaient à Bethléem et dans tous ses environs, depuis l’âge de deux ans et au-dessous, selon le temps dont il s’était enquis auprès des Mages. Alors s’accomplit ce qui avait été dit par le prophète Jérémie, en ces termes : Une voix a été entendue à Rama, des pleurs et de grandes lamentations ; c’est Rachel pleurant ses enfants, et elle n’a pas voulu être consolée, parce qu’ils ne sont plus.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 123, 7',
+      la: 'Ánima nostra, sicut passer, erépta est de láqueo venántium : láqueus contrítus est, et nos liberáti sumus.',
+      fr: 'Notre âme, comme un passereau, a été arrachée au filet des chasseurs ; le filet a été rompu, et nous avons été délivrés.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Sanctórum tuórum, Dómine, nobis pia non desit orátio : quæ et múnera nostra concíliet, et tuam nobis indulgéntiam semper obtíneat.',
+      fr: 'Que la pieuse prière de vos Saints ne nous manque pas, Seigneur : qu’elle rende nos dons agréables, et qu’elle nous obtienne toujours votre indulgence.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communicantes: { renvoi: 'noel-jour' },
+    communion: {
+      reference: 'Matthieu 2, 18',
+      la: 'Vox in Rama audíta est, plorátus, et ululátus : Rachel plorans fílios suos, et nóluit consolári, quia non sunt.',
+      fr: 'Une voix a été entendue à Rama, des pleurs et des lamentations : c’est Rachel qui pleure ses fils, et elle n’a pas voulu être consolée, parce qu’ils ne sont plus.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Votíva, Dómine, dona percépimus : quæ Sanctórum nobis précibus, et præséntis, quǽsumus, vitæ páriter et ætérnæ tríbue conférre subsídium.',
+      fr: 'Nous avons reçu, Seigneur, les dons offerts selon nos vœux ; faites, nous vous en prions, que, par les prières des Saints, ils nous procurent un secours pour la vie présente et pour la vie éternelle.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'jours-octave-noel',
+    titre_la: 'Diébus infra octávam Nativitátis Dómini',
+    titre_fr: 'Jours dans l’octave de Noël',
+    preface: 'nativite',
+    introit: { renvoi: 'noel-jour' },
+    collecte: { renvoi: 'noel-jour' },
+    epitre: { renvoi: 'noel-aurore' },
+    graduel: { renvoi: 'noel-jour' },
+    alleluia: { renvoi: 'noel-jour' },
+    evangile: { renvoi: 'noel-aurore' },
+    offertoire: { renvoi: 'noel-jour' },
+    secrete: { renvoi: 'noel-jour' },
+    communicantes: { renvoi: 'noel-jour' },
+    communion: { renvoi: 'noel-jour' },
+    postcommunion: { renvoi: 'noel-jour' }
+  },
+  {
+    code: 'octave-noel',
+    titre_la: 'In Octáva Nativitátis Dómini',
+    titre_fr: 'Octave de Noël (1er janvier)',
+    station: 'à Sainte-Marie-du-Transtévère',
+    preface: 'nativite',
+    rubrique: 'Aux féries du 2 au 5 janvier, on dit la messe comme le 1er janvier, avec le *Glória* et la préface de la Nativité, sans le *Credo* ni le *Communicántes* propre.',
+    introit: { renvoi: 'noel-jour' },
+    collecte: {
+      la: 'Deus, qui salútis ætérnæ beátæ Maríæ Virginitáte fecúnda, humáno géneri prǽmia præstitísti : tríbue, quǽsumus ; ut ipsam pro nobis intercédere sentiámus, per quam merúimus auctórem vitæ suscípere, Dóminum nostrum Iesum Christum Fílium tuum :',
+      fr: 'Ô Dieu, qui, par la virginité féconde de la bienheureuse Marie, avez procuré au genre humain les récompenses du salut éternel, accordez-nous, nous vous en prions, de sentir qu’elle intercède pour nous, elle par qui nous avons mérité de recevoir l’auteur de la vie, Notre-Seigneur Jésus-Christ, votre Fils.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: { renvoi: 'noel-nuit' },
+    graduel: { renvoi: 'noel-jour' },
+    alleluia: {
+      reference: 'Hébreux 1, 1-2',
+      la: 'Allelúia, allelúia.\n℣. Multifárie olim Deus loquens pátribus in prophétis, novíssime diébus istis locútus est nobis in Fílio. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Après avoir autrefois, de bien des manières, parlé à nos pères par les prophètes, Dieu, en ces derniers jours, nous a parlé par son Fils. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Luc 2, 21',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Postquam consummáti sunt dies octo, ut circumciderétur puer : vocátum est nomen eius Iesus, quod vocátum est ab Ángelo priúsquam in útero conciperétur.',
+      fr: 'En ce temps-là, le huitième jour, auquel l’enfant devait être circoncis, étant arrivé, on lui donna le nom de Jésus, que l’ange avait indiqué avant qu’il fût conçu dans le sein de sa mère.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: { renvoi: 'noel-jour' },
+    secrete: {
+      la: 'Munéribus nostris, quǽsumus, Dómine, precibúsque suscéptis : et cæléstibus nos munda mystériis, et cleménter exáudi.',
+      fr: 'Après avoir reçu, nous vous en prions, Seigneur, nos dons et nos prières, purifiez-nous par les mystères célestes, et exaucez-nous avec clémence.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communicantes: { renvoi: 'noel-jour' },
+    communion: { renvoi: 'noel-jour' },
+    postcommunion: {
+      la: 'Hæc nos commúnio, Dómine, purget a crímine : et, intercedénte beáta Vírgine Dei Genetríce María, cæléstis remédii fáciat esse consórtes.',
+      fr: 'Que cette communion, Seigneur, nous purifie de nos fautes ; et que, par l’intercession de la bienheureuse Vierge Marie, Mère de Dieu, elle nous fasse participer au remède céleste.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'nom-de-jesus',
+    titre_la: 'Sanctíssimi Nóminis Iesu',
+    titre_fr: 'Très Saint Nom de Jésus',
+    preface: 'nativite',
+    rubrique: 'Cette fête se célèbre le dimanche qui tombe du 2 au 5 janvier ou, à défaut de ce dimanche, le 2 janvier.',
+    introit: {
+      reference: 'Philippiens 2, 10-11 ; Psaume 8, 2',
+      la: 'In nómine Iesu omne genu flectátur, cæléstium, terréstrium, et infernórum : et omnis lingua confiteátur, quia Dóminus Iesus Christus in glória est Dei Patris.\nPs. Dómine Dóminus noster, quam admirábile est nomen tuum in univérsa terra !\n℣. Glória Patri.',
+      fr: 'Qu’au nom de Jésus tout genou fléchisse, au ciel, sur la terre et dans les enfers ; et que toute langue confesse que le Seigneur Jésus-Christ est dans la gloire de Dieu le Père.\nPs. Seigneur, notre Seigneur, que votre nom est admirable dans toute la terre !\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, qui unigénitum Fílium tuum constituísti humáni géneris Salvatórem, et Iesum vocári iussísti : concéde propítius ; ut, cuius sanctum nomen venerámur in terris, eius quoque aspéctu perfruámur in cælis.',
+      fr: 'Ô Dieu, qui avez établi votre Fils unique Sauveur du genre humain, et avez ordonné qu’il fût appelé Jésus, accordez-nous, dans votre bonté, qu’en vénérant son saint nom sur la terre, nous jouissions aussi de sa vue dans les cieux.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Actes des Apôtres 4, 8-12',
+      titre_la: 'Léctio Actuum Apostolórum.',
+      titre_fr: 'Lecture des Actes des Apôtres.',
+      la: 'In diébus illis : Petrus replétus Spíritu Sancto, dixit : Príncipes pópuli, et senióres, audíte : Si nos hódie diiudicámur in benefácto hóminis infírmi, in quo iste salvus factus est, notum sit ómnibus vobis, et omni plebi Israël : quia in nómine Dómini nostri Iesu Christi Nazaréni, quem vos crucifixístis, quem Deus suscitávit a mórtuis, in hoc iste astat coram vobis sanus. Hic est lapis, qui reprobátus est a vobis ædificántibus : qui factus est in caput ánguli : et non est in álio áliquo salus. Nec enim áliud nomen est sub cælo datum homínibus, in quo opórteat nos salvos fíeri.',
+      fr: 'En ces jours-là, Pierre, rempli du Saint-Esprit, leur dit : Princes du peuple et anciens, écoutez. Puisque aujourd’hui nous sommes jugés pour avoir fait du bien à un homme infirme, et qu’on nous demande comment il a été guéri, qu’il soit connu de vous tous, et de tout le peuple d’Israël, que c’est par le nom de notre Seigneur Jésus-Christ de Nazareth, que vous avez crucifié, et que Dieu a ressuscité des morts ; c’est par lui que cet homme se tient guéri devant vous. C’est lui qui est la pierre rejetée par vous les constructeurs, et qui est devenue la pierre de l’angle, et il n’y a de salut en aucun autre : car aucun autre nom sous le ciel n’a été donné aux hommes, par lequel nous devions être sauvés.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 105, 47 ; Isaïe 63, 16',
+      la: 'Salvos fac nos, Dómine Deus noster, et cóngrega nos de natiónibus : ut confiteámur nómini sancto tuo, et gloriémur in glória tua.\n℣. Tu, Dómine, pater noster, et redémptor noster : a sǽculo nomen tuum.',
+      fr: 'Sauvez-nous, Seigneur notre Dieu, et rassemblez-nous du milieu des nations, afin que nous rendions gloire à votre saint nom, et que nous nous glorifiions dans votre gloire.\n℣. Vous êtes, Seigneur, notre père et notre rédempteur : votre nom est de toute éternité.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 144, 21',
+      la: 'Allelúia, allelúia.\n℣. Laudem Dómini loquétur os meum, et benedícat omnis caro nomen sanctum eius. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Ma bouche dira la louange du Seigneur, et que toute chair bénisse son saint nom. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: { renvoi: 'octave-noel' },
+    offertoire: {
+      reference: 'Psaume 85, 12 et 5',
+      la: 'Confitébor tibi, Dómine Deus meus, in toto corde meo, et glorificábo nomen tuum in ætérnum : quóniam tu, Dómine, suávis et mitis es : et multæ misericórdiæ ómnibus invocántibus te, allelúia.',
+      fr: 'Je vous louerai, Seigneur mon Dieu, de tout mon cœur, et je glorifierai votre nom éternellement ; car vous êtes, Seigneur, suave et doux, et d’une grande miséricorde pour tous ceux qui vous invoquent, alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Benedíctio tua, clementíssime Deus, qua omnis viget creatúra, sanctíficet, quǽsumus, hoc sacrifícium nostrum, quod ad glóriam nóminis Fílii tui, Dómini nostri Iesu Christi, offérimus tibi : ut maiestáti tuæ placére possit ad laudem, et nobis profícere ad salútem.',
+      fr: 'Que votre bénédiction, Dieu très clément, par laquelle vit toute créature, sanctifie, nous vous en prions, notre sacrifice, que nous vous offrons pour la gloire du nom de votre Fils, Notre-Seigneur Jésus-Christ ; afin qu’il puisse plaire à votre majesté pour sa louange, et nous être utile pour notre salut.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 85, 9-10',
+      la: 'Omnes gentes, quascúmque fecísti, vénient, et adorábunt coram te, Dómine, et glorificábunt nomen tuum : quóniam magnus es tu, et fáciens mirabília : tu es Deus solus. Allelúia.',
+      fr: 'Toutes les nations que vous avez faites viendront, et elles adoreront devant vous, Seigneur, et elles glorifieront votre nom ; car vous êtes grand, et vous faites des merveilles ; vous seul êtes Dieu. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Omnípotens ætérne Deus, qui creásti et redemísti nos, réspice propítius vota nostra : et sacrifícium salutáris hóstiæ, quod in honórem nóminis Fílii tui, Dómini nostri Iesu Christi, maiestáti tuæ obtúlimus, plácido et benígno vultu suscípere dignéris ; ut grátia tua nobis infúsa, sub glorióso nómine Iesu, ætérnæ prædestinatiónis título gaudeámus nómina nostra scripta esse in cælis.',
+      fr: 'Dieu tout-puissant et éternel, qui nous avez créés et rachetés, regardez avec bonté nos vœux ; et ce sacrifice de l’hostie salutaire, que nous avons offert à votre majesté en l’honneur du nom de votre Fils, Notre-Seigneur Jésus-Christ, daignez le recevoir d’un visage favorable et bienveillant ; afin que, votre grâce étant répandue en nous, nous nous réjouissions de voir nos noms inscrits dans les cieux, sous le glorieux nom de Jésus, au titre de la prédestination éternelle.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'epiphanie',
+    titre_la: 'In Epiphanía Dómini',
+    titre_fr: 'Épiphanie de Notre-Seigneur',
+    station: 'à Saint-Pierre',
+    preface: 'epiphanie',
+    rubrique: 'Aux féries du 7 au 12 janvier qui précèdent le premier dimanche après l’Épiphanie, on dit la messe de l’Épiphanie ; après ce dimanche, on dit la messe du dimanche, *In excélso throno*, avec le *Glória* et la préface de l’Épiphanie, sans le *Credo* ni le *Communicántes* propre.',
+    introit: {
+      reference: 'Malachie 3, 1 ; 1 Paralipomènes 29, 12 ; Psaume 71, 1',
+      la: 'Ecce, advénit dominátor Dóminus : et regnum in manu eius, et potéstas, et impérium.\nPs. Deus, iudícium tuum Regi da : et iustítiam tuam Fílio Regis.\n℣. Glória Patri.',
+      fr: 'Voici qu’est venu le souverain Seigneur ; et la royauté est dans sa main, et la puissance, et l’empire.\nPs. Ô Dieu, donnez votre jugement au Roi, et votre justice au Fils du Roi.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, qui hodiérna die Unigénitum tuum géntibus stella duce revelásti : concéde propítius ; ut, qui iam te ex fide cognóvimus, usque ad contemplándam spéciem tuæ celsitúdinis perducámur.',
+      fr: 'Ô Dieu, qui avez en ce jour révélé votre Fils unique aux nations par la conduite d’une étoile, accordez-nous, dans votre bonté, à nous qui vous connaissons déjà par la foi, d’être conduits jusqu’à contempler l’éclat de votre majesté.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Isaïe 60, 1-6',
+      titre_la: 'Léctio Isaíæ Prophétæ.',
+      titre_fr: 'Lecture du prophète Isaïe.',
+      la: 'Surge, illumináre, Ierúsalem : quia venit lumen tuum, et glória Dómini super te orta est. Quia ecce, ténebræ opérient terram, et calígo pópulos : super te autem oriétur Dóminus, et glória eius in te vidébitur. Et ambulábunt gentes in lúmine tuo, et reges in splendóre ortus tui. Leva in circúitu óculos tuos, et vide : omnes isti congregáti sunt, venérunt tibi : fílii tui de longe vénient, et fíliæ tuæ de látere surgent. Tunc vidébis, et áfflues, mirábitur et dilatábitur cor tuum, quando convérsa fúerit ad te multitúdo maris, fortitúdo géntium vénerit tibi. Inundátio camelórum opériet te, dromedárii Mádian et Epha : omnes de Saba vénient, aurum et thus deferéntes, et laudem Dómino annuntiántes.',
+      fr: 'Lève-toi, sois éclairée, Jérusalem, car ta lumière est venue, et la gloire du Seigneur s’est levée sur toi. Car les ténèbres couvriront la terre, et l’obscurité les peuples ; mais sur toi se lèvera le Seigneur, et l’on verra sa gloire en toi. Les nations marcheront à ta lumière, et les rois à la splendeur de ton aurore. Lève les yeux et regarde autour de toi : tous ceux-ci sont assemblés, ils viennent à toi ; tes fils viendront de loin, et tes filles surgiront de tous côtés. Alors tu verras et tu seras dans l’abondance, ton cœur s’étonnera et se dilatera, lorsque les richesses de la mer se tourneront vers toi, et que la force des nations viendra à toi. Tu seras couverte d’une foule de chameaux, des dromadaires de Madian et d’Epha ; tous viendront de Saba, apportant de l’or et de l’encens, et publiant les louanges du Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Isaïe 60, 6 et 1',
+      la: 'Omnes de Saba vénient, aurum et thus deferéntes, et laudem Dómino annuntiántes.\n℣. Surge, et illumináre, Ierúsalem : quia glória Dómini super te orta est.',
+      fr: 'Tous viendront de Saba, apportant l’or et l’encens, et publiant la louange du Seigneur.\n℣. Lève-toi, et sois éclairée, Jérusalem, car la gloire du Seigneur s’est levée sur toi.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Matthieu 2, 2',
+      la: 'Allelúia, allelúia.\n℣. Vídimus stellam eius in Oriénte, et vénimus cum munéribus adoráre Dóminum. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Nous avons vu son étoile en Orient, et nous sommes venus avec des présents adorer le Seigneur. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Matthieu 2, 1-12',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Matthǽum.',
+      titre_fr: 'Suite du saint Évangile selon saint Matthieu.',
+      la: 'Cum natus esset Iesus in Béthlehem Iuda in diébus Heródis regis, ecce, Magi ab Oriénte venérunt Ierosólymam, dicéntes : Ubi est qui natus est rex Iudæórum ? Vídimus enim stellam eius in Oriénte, et vénimus adoráre eum. Áudiens autem Heródes rex, turbátus est, et omnis Ierosólyma cum illo. Et cóngregans omnes príncipes sacerdótum, et scribas pópuli, sciscitabátur ab eis, ubi Christus nascerétur. At illi dixérunt ei : In Béthlehem Iudæ : sic enim scriptum est per Prophétam : Et tu, Béthlehem, terra Iuda, nequáquam mínima es in princípibus Iuda : ex te enim éxiet dux, qui regat pópulum meum Israël. Tunc Heródes, clam vocátis Magis, diligénter dídicit ab eis tempus stellæ, quæ appáruit eis : et mittens illos in Béthlehem, dixit : Ite, et interrogáte diligénter de púero : et cum invenéritis, renuntiáte mihi, ut et ego véniens adórem eum. Qui cum audíssent regem, abiérunt. Et ecce, stella, quam víderant in Oriénte, antecedébat eos, usque dum véniens, staret supra, ubi erat puer. Vidéntes autem stellam, gavísi sunt gáudio magno valde. Et intrántes domum, invenérunt púerum cum María matre eius, ({hic genuflectitur}) et procidéntes adoravérunt eum. Et apértis thesáuris suis, obtulérunt ei múnera, aurum, thus, et myrrham. Et respónso accépto in somnis, ne redírent ad Heródem, per áliam viam revérsi sunt in regiónem suam.',
+      fr: 'Jésus étant né à Bethléem de Juda, aux jours du roi Hérode, voici que des Mages d’Orient vinrent à Jérusalem, disant : Où est le roi des Juifs, qui vient de naître ? car nous avons vu son étoile en Orient, et nous sommes venus l’adorer. Or le roi Hérode, l’apprenant, fut troublé, et tout Jérusalem avec lui. Et rassemblant tous les princes des prêtres et les scribes du peuple, il s’enquit d’eux où devait naître le Christ. Et ils lui dirent : À Bethléem de Juda ; car il a été ainsi écrit par le prophète : Et toi, Bethléem, terre de Juda, tu n’es certainement pas le plus petit des chefs-lieux de Juda, car c’est de toi que sortira le chef qui régira Israël, mon peuple. Alors Hérode, ayant appelé secrètement les Mages, s’informa d’eux avec soin du temps où l’étoile leur était apparue. Puis, les envoyant à Bethléem, il dit : Allez, informez-vous avec soin de l’enfant ; et lorsque vous l’aurez trouvé, faites-le-moi savoir, afin que moi aussi j’aille l’adorer. Lorsqu’ils eurent entendu le roi, ils partirent. Et voici que l’étoile qu’ils avaient vue en Orient allait devant eux, jusqu’à ce que, arrivée au-dessus du lieu où était l’enfant, elle s’arrêta. Or, en voyant l’étoile, ils se réjouirent d’une très grande joie. Et, entrant dans la maison, ils trouvèrent l’enfant, avec Marie sa mère, ({On fléchit le genou}) et, se prosternant, ils l’adorèrent ; puis, ayant ouvert leurs trésors, ils lui offrirent pour présents de l’or, de l’encens et de la myrrhe. Et ayant reçu en songe l’avertissement de ne pas retourner auprès d’Hérode, ils revinrent par un autre chemin dans leur pays.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 71, 10-11',
+      la: 'Reges Tharsis, et ínsulæ múnera ófferent : reges Árabum et Saba dona addúcent : et adorábunt eum omnes reges terræ, omnes gentes sérvient ei.',
+      fr: 'Les rois de Tharsis et les îles offriront des présents ; les rois d’Arabie et de Saba apporteront des dons ; et tous les rois de la terre l’adoreront, toutes les nations le serviront.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Ecclésiæ tuæ, quǽsumus, Dómine, dona propítius intuére : quibus non iam aurum, thus, et myrrha profértur ; sed quod eísdem munéribus declarátur, immolátur, et súmitur, Iesus Christus Fílius tuus Dóminus noster :',
+      fr: 'Regardez avec bonté, nous vous en prions, Seigneur, les dons de votre Église, où l’on ne présente plus l’or, l’encens et la myrrhe, mais celui que ces mêmes présents signifient, qui est immolé et reçu en nourriture, Jésus-Christ, votre Fils, Notre-Seigneur.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communicantes: {
+      rubrique: 'Ce *Communicántes* propre ne se dit que le jour même de l’Épiphanie. Le prêtre continue comme à l’Ordinaire, à partir de *sed et beáti Ioseph*.',
+      la: 'Communicántes, et diem sacratíssimum celebrántes, quo Unigénitus tuus in tua tecum glória coætérnus, in veritáte carnis nostræ visibíliter corporális appáruit : sed et memóriam venerántes, in primis gloriósæ semper Vírginis Maríæ, Genetrícis eiúsdem Dei et Dómini nostri Iesu Christi :',
+      fr: 'Unis dans une même communion, et célébrant le jour très saint où votre Fils unique, coéternel avec vous dans votre gloire, est apparu visiblement avec un corps dans la vérité de notre chair, nous vénérons aussi d’abord la mémoire de la glorieuse Marie toujours Vierge, Mère de ce même Jésus-Christ, notre Dieu et Seigneur,',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Matthieu 2, 2',
+      la: 'Vídimus stellam eius in Oriénte, et vénimus cum munéribus adoráre Dóminum.',
+      fr: 'Nous avons vu son étoile en Orient, et nous sommes venus avec des présents adorer le Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Præsta, quǽsumus, omnípotens Deus : ut quæ solémni celebrámus offício, purificátæ mentis intellegéntia consequámur.',
+      fr: 'Faites, nous vous en prions, Dieu tout-puissant, que les mystères que nous célébrons par un office solennel, nous les saisissions par l’intelligence d’une âme purifiée.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'sainte-famille',
+    titre_la: 'Sanctæ Famíliæ Iesu, Maríæ, Ioseph',
+    titre_fr: 'Sainte Famille de Jésus, Marie, Joseph',
+    preface: 'epiphanie',
+    rubrique: 'Cette fête tient la place du premier dimanche après l’Épiphanie, dont on ne fait rien ce jour-là. Si elle tombe le 13 janvier, on dit la messe de la Sainte Famille, et non celle du Baptême de Notre-Seigneur.',
+    introit: {
+      reference: 'Proverbes 23, 24-25 ; Psaume 83, 2-3',
+      la: 'Exsúltat gáudio pater Iusti, gáudeat Pater tuus et Mater tua, et exsúltet quæ génuit te.\nPs. Quam dilécta tabernácula tua, Dómine virtútum ! concupíscit, et déficit ánima mea in átria Dómini.\n℣. Glória Patri.',
+      fr: 'Le père du Juste tressaille d’allégresse ; que votre Père et votre Mère se réjouissent, et que celle qui vous a enfanté tressaille d’allégresse.\nPs. Que vos tabernacles sont aimables, Seigneur des armées ! Mon âme désire, et elle défaille, après les parvis du Seigneur.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Dómine Iesu Christe, qui Maríæ et Ioseph súbditus, domésticam vitam ineffabílibus virtútibus consecrásti : fac nos, utriúsque auxílio, Famíliæ sanctæ tuæ exémplis ínstrui ; et consórtium cónsequi sempitérnum :',
+      fr: 'Seigneur Jésus-Christ, qui, soumis à Marie et à Joseph, avez consacré la vie de famille par des vertus ineffables, faites que, par le secours de l’un et de l’autre, nous soyons instruits par les exemples de votre sainte Famille, et que nous obtenions de partager son bonheur éternel.',
+      conclusion: 'qui-vivis',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Colossiens 3, 12-17',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Colossénses.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Colossiens.',
+      la: 'Fratres : Indúite vos sicut elécti Dei, sancti, et dilécti, víscera misericórdiæ, benignitátem, humilitátem, modéstiam, patiéntiam : supportántes ínvicem, et donántes vobismetípsis si quis advérsus áliquem habet querélam : sicut et Dóminus donávit vobis, ita et vos. Super ómnia autem hæc, caritátem habéte, quod est vínculum perfectiónis : et pax Christi exsúltet in córdibus vestris, in qua et vocáti estis in uno córpore : et grati estóte. Verbum Christi hábitet in vobis abundánter, in omni sapiéntia, docéntes, et commonéntes vosmetípsos, psalmis, hymnis, et cánticis spirituálibus, in grátia cantántes in córdibus vestris Deo. Omne, quodcúmque fácitis in verbo, aut in ópere, ómnia in nómine Dómini Iesu Christi, grátias agéntes Deo et Patri per ipsum.',
+      fr: 'Mes frères, revêtez-vous, comme des élus de Dieu, saints et bien-aimés, d’entrailles de miséricorde, de bonté, d’humilité, de modestie, de patience ; vous supportant les uns les autres, et vous pardonnant mutuellement, si quelqu’un a un sujet de plainte contre un autre ; comme le Seigneur vous a pardonné, pardonnez-vous aussi. Mais, par-dessus tout cela, ayez la charité, qui est le lien de la perfection. Et que la paix du Christ, à laquelle vous avez été appelés pour former un seul corps, règne dans vos cœurs ; et soyez reconnaissants. Que la parole du Christ habite en vous abondamment, en toute sagesse ; instruisez-vous et exhortez-vous les uns les autres par des psaumes, des hymnes et des cantiques spirituels, chantant à Dieu dans vos cœurs, par l’action de la grâce. Quelque chose que vous fassiez, en parole, ou en œuvre, faites tout au nom du Seigneur Jésus-Christ, rendant grâces par lui à Dieu le Père.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 26, 4 ; Psaume 83, 5',
+      la: 'Unam pétii a Dómino, hanc requíram, ut inhábitem in domo Dómini ómnibus diébus vitæ meæ.\n℣. Beáti, qui hábitant in domo tua, Dómine : in sǽcula sæculórum laudábunt te.',
+      fr: 'J’ai demandé une seule chose au Seigneur, et je la rechercherai : habiter dans la maison du Seigneur tous les jours de ma vie.\n℣. Heureux ceux qui habitent dans votre maison, Seigneur ; ils vous loueront dans les siècles des siècles.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Isaïe 45, 15',
+      la: 'Allelúia, allelúia.\n℣. Vere tu es Rex abscónditus, Deus Israël Salvátor. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Vous êtes vraiment un Roi caché, Dieu d’Israël, Sauveur. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Luc 2, 42-52',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'Cum factus esset Iesus annórum duódecim, ascendéntibus illis Ierosólymam secúndum consuetúdinem diéi festi, consummatísque diébus, cum redírent, remánsit puer Iesus in Ierúsalem, et non cognovérunt paréntes eius. Existimántes autem illum esse in comitátu, venérunt iter diéi, et requirébant eum inter cognátos, et notos. Et non inveniéntes, regréssi sunt in Ierúsalem, requiréntes eum. Et factum est, post tríduum invenérunt illum in templo sedéntem in médio doctórum, audiéntem illos, et interrogántem eos. Stupébant autem omnes, qui eum audiébant, super prudéntia, et respónsis eius. Et vidéntes admiráti sunt. Et dixit mater eius ad illum : Fili, quid fecísti nobis sic ? ecce, pater tuus, et ego doléntes quærebámus te. Et ait ad illos : Quid est quod me quærebátis ? nesciebátis quia in his, quæ Patris mei sunt, opórtet me esse ? Et ipsi non intellexérunt verbum quod locútus est ad eos. Et descéndit cum eis, et venit Názareth : et erat súbditus illis. Et mater eius conservábat ómnia verba hæc in corde suo. Et Iesus proficiébat sapiéntia, et ætáte, et grátia apud Deum, et hómines.',
+      fr: 'Lorsque Jésus fut âgé de douze ans, ils montèrent à Jérusalem, selon la coutume de la fête ; puis, les jours de la fête étant passés, lorsqu’ils s’en retournèrent, l’enfant Jésus resta à Jérusalem, et ses parents ne s’en aperçurent pas. Et pensant qu’il était avec ceux de leur compagnie, ils marchèrent durant un jour, et ils le cherchaient parmi leurs parents et leurs connaissances. Mais ne le trouvant pas, ils revinrent à Jérusalem, en le cherchant. Et il arriva qu’après trois jours ils le trouvèrent dans le temple, assis au milieu des docteurs, les écoutant et les interrogeant. Et tous ceux qui l’entendaient étaient ravis de sa sagesse et de ses réponses. En le voyant, ils furent étonnés. Et sa mère lui dit : Mon fils, pourquoi as-tu agi ainsi avec nous ? Voici que ton père et moi nous te cherchions, tout affligés. Il leur dit : Pourquoi me cherchiez-vous ? Ne saviez-vous pas qu’il faut que je sois aux affaires de mon Père ? Mais ils ne comprirent pas ce qu’il leur disait. Et il descendit avec eux, et vint à Nazareth ; et il leur était soumis. Sa mère conservait toutes ces choses dans son cœur. Et Jésus croissait en sagesse, et en âge, et en grâce, devant Dieu et devant les hommes.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Luc 2, 22',
+      la: 'Tulérunt Iesum paréntes eius in Ierúsalem, ut sísterent eum Dómino.',
+      fr: 'Les parents de Jésus le portèrent à Jérusalem, pour le présenter au Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Placatiónis hóstiam offérimus tibi, Dómine, supplíciter deprecántes : ut, per intercessiónem Deíparæ Vírginis cum beáto Ioseph, famílias nostras in pace et grátia tua fírmiter constítuas.',
+      fr: 'Nous vous offrons, Seigneur, l’hostie d’apaisement, vous priant humblement, par l’intercession de la Vierge Mère de Dieu et du bienheureux Joseph, d’établir solidement nos familles dans votre paix et votre grâce.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Luc 2, 51',
+      la: 'Descéndit Iesus cum eis, et venit Názareth, et erat súbditus illis.',
+      fr: 'Jésus descendit avec eux, et vint à Nazareth, et il leur était soumis.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Quos cæléstibus réficis sacraméntis, fac, Dómine Iesu, sanctæ Famíliæ tuæ exémpla iúgiter imitári : ut, in hora mortis nostræ, occurrénte gloriósa Vírgine Matre tua cum beáto Ioseph ; per te in ætérna tabernácula récipi mereámur :',
+      fr: 'Faites, Seigneur Jésus, que ceux que vous refaites par vos sacrements célestes imitent sans cesse les exemples de votre sainte Famille ; afin qu’à l’heure de notre mort, la glorieuse Vierge votre Mère venant à notre rencontre avec le bienheureux Joseph, nous méritions d’être reçus par vous dans les tabernacles éternels.',
+      conclusion: 'qui-vivis',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'dimanche-1-epiphanie',
+    titre_la: 'Domínica prima post Epiphaníam',
+    titre_fr: 'Premier dimanche après l’Épiphanie (messe des féries)',
+    preface: 'epiphanie',
+    rubrique: 'La fête de la Sainte Famille tient la place du dimanche ; cette messe se dit aux féries qui le suivent. On dit le *Glória* et la préface de l’Épiphanie aux féries du temps de l’Épiphanie ; après le 13 janvier, on omet le *Glória*, et l’on dit la préface commune.',
+    introit: {
+      reference: 'Psaume 99, 1-2',
+      la: 'In excélso throno vidi sedére virum, quem adórat multitúdo Angelórum, psalléntes in unum : ecce cuius impérii nomen est in ætérnum.\nPs. Iubiláte Deo, omnis terra : servíte Dómino in lætítia.\n℣. Glória Patri.',
+      fr: 'Sur un trône élevé, je vis siéger un homme qu’adore la multitude des Anges, chantant d’une seule voix : voici celui dont l’empire porte un nom éternel.\nPs. Acclamez Dieu, toute la terre ; servez le Seigneur dans la joie.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Vota, quǽsumus, Dómine, supplicántis pópuli cælésti pietáte proséquere : ut et quæ agénda sunt, vídeant, et ad implénda quæ víderint, convaléscant.',
+      fr: 'Accueillez, nous vous en prions, Seigneur, avec une céleste bonté les vœux de votre peuple suppliant, afin que tous voient ce qu’ils doivent faire, et qu’ils aient la force d’accomplir ce qu’ils auront vu.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Romains 12, 1-5',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Romános.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Romains.',
+      la: 'Fratres : Óbsecro vos per misericórdiam Dei, ut exhibeátis córpora vestra hóstiam vivéntem, sanctam, Deo placéntem, rationábile obséquium vestrum. Et nolíte conformári huic sǽculo, sed reformámini in novitáte sensus vestri : ut probétis, quæ sit volúntas Dei bona, et benéplacens, et perfécta. Dico enim per grátiam, quæ data est mihi, ómnibus qui sunt inter vos : Non plus sápere, quam opórtet sápere, sed sápere ad sobrietátem : et unicuíque sicut Deus divísit mensúram fídei. Sicut enim in uno córpore multa membra habémus, ómnia autem membra non eúndem actum habent : ita multi unum corpus sumus in Christo, sínguli autem alter alteríus membra : in Christo Iesu Dómino nostro.',
+      fr: 'Mes frères, je vous conjure, par la miséricorde de Dieu, d’offrir vos corps comme une hostie vivante, sainte, agréable à Dieu ; ce sera votre culte raisonnable. Ne vous conformez pas à ce siècle ; mais transformez-vous par le renouvellement de votre esprit, afin que vous reconnaissiez quelle est la volonté de Dieu, volonté qui est bonne, agréable et parfaite. Car je dis par la grâce qui m’a été donnée, à tous ceux qui sont parmi vous, de n’avoir pas d’eux-mêmes une meilleure opinion qu’ils ne doivent, mais d’avoir des sentiments modestes, selon la mesure de la foi que Dieu a départie à chacun. Car, comme dans un seul corps nous avons plusieurs membres, et que tous les membres n’ont pas la même fonction, ainsi, quoique nombreux, nous sommes un seul corps dans le Christ, étant tous en particulier les membres les uns des autres, dans le Christ Jésus notre Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 71, 18 et 3',
+      la: 'Benedíctus Dóminus Deus Israël, qui facit mirabília magna solus a sǽculo.\n℣. Suscípiant montes pacem pópulo tuo, et colles iustítiam.',
+      fr: 'Béni soit le Seigneur, le Dieu d’Israël, qui seul fait de grandes merveilles depuis l’éternité.\n℣. Que les montagnes reçoivent la paix pour votre peuple, et les collines la justice.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 99, 1-2',
+      la: 'Allelúia, allelúia.\n℣. Iubiláte Deo, omnis terra : servíte Dómino in lætítia. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Acclamez Dieu, toute la terre ; servez le Seigneur dans la joie. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Luc 2, 42-52',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'Cum factus esset Iesus annórum duódecim, ascendéntibus illis Ierosólymam secúndum consuetúdinem diéi festi, consummatísque diébus, cum redírent, remánsit puer Iesus in Ierúsalem, et non cognovérunt paréntes eius. Existimántes autem illum esse in comitátu, venérunt iter diéi, et requirébant eum inter cognátos, et notos. Et non inveniéntes, regréssi sunt in Ierúsalem, requiréntes eum. Et factum est, post tríduum invenérunt illum in templo, sedéntem in médio doctórum, audiéntem illos, et interrogántem eos. Stupébant autem omnes, qui eum audiébant, super prudéntia et respónsis eius. Et vidéntes admiráti sunt. Et dixit Mater eius ad illum : Fili, quid fecísti nobis sic ? Ecce, pater tuus, et ego doléntes quærebámus te. Et ait ad illos : Quid est quod me quærebátis ? nesciebátis quia in his, quæ Patris mei sunt, opórtet me esse ? Et ipsi non intellexérunt verbum, quod locútus est ad eos. Et descéndit cum eis, et venit Názareth : et erat súbditus illis. Et Mater eius conservábat ómnia verba hæc in corde suo. Et Iesus proficiébat sapiéntia, et ætáte, et grátia apud Deum, et hómines.',
+      fr: 'Lorsque Jésus fut âgé de douze ans, ils montèrent à Jérusalem, selon la coutume de la fête ; puis, les jours de la fête étant passés, lorsqu’ils s’en retournèrent, l’enfant Jésus resta à Jérusalem, et ses parents ne s’en aperçurent pas. Et pensant qu’il était avec ceux de leur compagnie, ils marchèrent durant un jour, et ils le cherchaient parmi leurs parents et leurs connaissances. Mais ne le trouvant pas, ils revinrent à Jérusalem, en le cherchant. Et il arriva qu’après trois jours ils le trouvèrent dans le temple, assis au milieu des docteurs, les écoutant et les interrogeant. Et tous ceux qui l’entendaient étaient ravis de sa sagesse et de ses réponses. En le voyant, ils furent étonnés. Et sa mère lui dit : Mon fils, pourquoi as-tu agi ainsi avec nous ? Voici que ton père et moi nous te cherchions, tout affligés. Il leur dit : Pourquoi me cherchiez-vous ? Ne saviez-vous pas qu’il faut que je sois aux affaires de mon Père ? Mais ils ne comprirent pas ce qu’il leur disait. Et il descendit avec eux, et vint à Nazareth ; et il leur était soumis. Sa mère conservait toutes ces choses dans son cœur. Et Jésus croissait en sagesse, et en âge, et en grâce, devant Dieu et devant les hommes.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 99, 1-3',
+      la: 'Iubiláte Deo, omnis terra, servíte Dómino in lætítia : intráte in conspéctu eius in exsultatióne : quia Dóminus ipse est Deus.',
+      fr: 'Acclamez Dieu, toute la terre, servez le Seigneur dans la joie ; entrez en sa présence avec allégresse, car le Seigneur lui-même est Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Oblátum tibi, Dómine, sacrifícium vivíficet nos semper, et múniat.',
+      fr: 'Que le sacrifice qui vous est offert, Seigneur, nous vivifie toujours et nous protège.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Luc 2, 48-49',
+      la: 'Fili, quid fecísti nobis sic ? ego, et pater tuus doléntes quærebámus te. Et quid est, quod me quærebátis ? nesciebátis, quia in his, quæ Patris mei sunt, opórtet me esse ?',
+      fr: 'Mon fils, pourquoi as-tu agi ainsi avec nous ? Ton père et moi, nous te cherchions, tout affligés. Et pourquoi me cherchiez-vous ? Ne saviez-vous pas qu’il faut que je sois aux affaires de mon Père ?',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Súpplices te rogámus, omnípotens Deus : ut quos tuis réficis sacraméntis, tibi étiam plácitis móribus dignánter deservíre concédas.',
+      fr: 'Nous vous en supplions humblement, Dieu tout-puissant : à ceux que vous refaites par vos sacrements, accordez aussi, dans votre bonté, de vous servir par des mœurs qui vous plaisent.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'bapteme-de-notre-seigneur',
+    titre_la: 'In Commemoratióne Baptísmatis Dómini nostri Iesu Christi',
+    titre_fr: 'Commémoraison du Baptême de Notre-Seigneur Jésus-Christ',
+    preface: 'epiphanie',
+    rubrique: 'Si le premier dimanche après l’Épiphanie tombe ce jour, on dit la messe de la Sainte Famille.',
+    introit: { renvoi: 'epiphanie' },
+    collecte: {
+      la: 'Deus, cuius Unigénitus in substántia nostræ carnis appáruit : præsta, quǽsumus ; ut per eum, quem símilem nobis foris agnóvimus, intus reformári mereámur :',
+      fr: 'Ô Dieu, dont le Fils unique est apparu dans la substance de notre chair, faites, nous vous en prions, que nous méritions d’être réformés au-dedans par celui que nous avons reconnu semblable à nous au-dehors.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: { renvoi: 'epiphanie' },
+    graduel: { renvoi: 'epiphanie' },
+    alleluia: { renvoi: 'epiphanie' },
+    evangile: {
+      reference: 'Jean 1, 29-34',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Ioánnem.',
+      titre_fr: 'Suite du saint Évangile selon saint Jean.',
+      la: 'In illo témpore : Vidit Ioánnes Iesum veniéntem ad se, et ait : Ecce Agnus Dei, ecce qui tollit peccátum mundi. Hic est, de quo dixi : Post me venit vir, qui ante me factus est : quia prior me erat. Et ego nesciébam eum, sed ut manifestétur in Israël, proptérea veni ego in aqua baptízans. Et testimónium perhíbuit Ioánnes, dicens : Quia vidi Spíritum descendéntem quasi colúmbam de cælo, et mansit super eum. Et ego nesciébam eum : sed qui misit me baptizáre in aqua, ille mihi dixit : Super quem víderis Spíritum descendéntem, et manéntem super eum, hic est, qui baptízat in Spíritu Sancto. Et ego vidi : et testimónium perhíbui, quia hic est Fílius Dei.',
+      fr: 'En ce temps-là, Jean vit Jésus qui venait à lui, et il dit : Voici l’Agneau de Dieu, voici celui qui enlève le péché du monde. C’est celui dont j’ai dit : Après moi vient un homme qui a été placé au-dessus de moi, parce qu’il était avant moi. Et moi, je ne le connaissais pas ; mais c’est pour qu’il soit manifesté en Israël que je suis venu baptiser dans l’eau. Et Jean rendit témoignage, en disant : J’ai vu l’Esprit descendre du ciel comme une colombe, et se reposer sur lui. Et moi, je ne le connaissais pas ; mais celui qui m’a envoyé baptiser dans l’eau m’a dit : Celui sur qui tu verras l’Esprit descendre et se reposer, c’est celui qui baptise dans le Saint-Esprit. Et j’ai vu, et j’ai rendu témoignage qu’il est le Fils de Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: { renvoi: 'epiphanie' },
+    secrete: {
+      la: 'Hóstias tibi, Dómine, pro nati Fílii tui apparitióne deférimus, supplíciter exorántes : ut, sicut ipse nostrórum auctor est múnerum, ita sit ipse miséricors et suscéptor, Iesus Christus Dóminus noster :',
+      fr: 'Nous vous apportons des hosties, Seigneur, pour l’apparition de votre Fils né pour nous, vous suppliant humblement que, de même qu’il est l’auteur de nos dons, il les reçoive aussi avec miséricorde, lui, Jésus-Christ, Notre-Seigneur.',
+      conclusion: 'qui-tecum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: { renvoi: 'epiphanie' },
+    postcommunion: {
+      la: 'Cælésti lúmine, quǽsumus, Dómine, semper et ubíque nos prǽveni : ut mystérium, cuius nos partícipes esse voluísti, et puro cernámus intúitu, et digno percipiámus afféctu.',
+      fr: 'Prévenez-nous, nous vous en prions, Seigneur, toujours et partout, de votre lumière céleste, afin que nous contemplions d’un regard pur et recevions avec un digne amour le mystère auquel vous avez voulu que nous ayons part.',
       conclusion: 'per-dominum',
       origine_texte: 'source',
       origine_fr: 'claude',

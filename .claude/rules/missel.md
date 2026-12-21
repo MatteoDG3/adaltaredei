@@ -29,7 +29,7 @@ Deux vues, partagées par un bouton :
 | 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; 3 préfaces sans texte (M12–M14) |
 | 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | validée et publiée le 20/12 |
 
-Propre de la messe (prompt du 20/12) : phase 1, codes de l'Ordo ; phase 2, Ordinaire et préfaces relus sur le Missel de 1962 (publiées le 20/12) ; phase 3, vue Propre, index et liens de l'Ordo, pilote de huit messes et du commun des docteurs (livrée, attend la validation) ; ensuite un lot par phase.
+Propre de la messe (prompt du 20/12) : phase 1, codes de l'Ordo ; phase 2, Ordinaire et préfaces relus sur le Missel de 1962 (publiées le 20/12) ; phase 3, vue Propre, index et liens de l'Ordo, pilote de huit messes et du commun des docteurs (livrée, attend la validation) ; phase 4, lot 1, 25 messes et quatre communs (publiée le 21/12) ; ensuite un lot par phase.
 
 Une phase par échange, validée par l'utilisateur. Section activée en phase 5 : liens dans la navigation de toutes les pages et dans la liste des sections de l'accueil.
 
@@ -122,9 +122,9 @@ Prompt du 20/12/2026 (décisions D1–D10 dans `SUIVI.md`) : environ 350 messes,
 
 | Fichier | Variable | Contenu |
 |---|---|---|
-| `js/donnees-missel/propre-temps-<période>.js` | `MISSEL_PROPRE_TEMPS_<PÉRIODE>` | temps : `avent`, `noel`, `careme`… |
+| `js/donnees-missel/propre-temps-<période>.js` | `MISSEL_PROPRE_TEMPS_<PÉRIODE>` | temps : `avent`, `noel`, `apres-epiphanie`, `septuagesime`, `careme`… |
 | `js/donnees-missel/propre-saints-<mois>.js` | `MISSEL_PROPRE_SAINTS_<MOIS>` | fêtes fixes, un fichier par mois |
-| `js/donnees-missel/propre-communs.js` | `MISSEL_PROPRE_COMMUNS` | communs des saints |
+| `js/donnees-missel/propre-communs.js` | `MISSEL_PROPRE_COMMUNS` | communs des saints, puis la messe de la Sainte Vierge le samedi (`sainte-marie-samedi-noel`, code de l'Ordo) |
 | `js/donnees-missel/propre.js` | `MISSEL_PROPRE` | liste unique des groupes `{ groupe, titre, titre_la, messes }` (`temps`, `saints`, `communs`), qui réunit les fichiers ci-dessus dans l'ordre du missel |
 | `js/donnees-missel/conclusions.js` | `MISSEL_CONCLUSIONS` | conclusions des oraisons, écrites une fois |
 | `js/ordo/index-missel.js` | `MISSEL_INDEX` | produit par `node outils/generer-index-missel.js` : `{ propres: { code: titre_fr }, prefaces: [codes] }`, titres seulement ; chargé par `index.html` avant `ordo.js` |
@@ -132,12 +132,14 @@ Prompt du 20/12/2026 (décisions D1–D10 dans `SUIVI.md`) : environ 350 messes,
 
 Ajouter un fichier : le charger dans `missel.html` avant `propre.js`, l'ajouter à `propre.js`, puis lancer `node outils/generer-index-missel.js`. Chaque fichier est une liste de messes, dans l'ordre du missel.
 
+Les données d'un lot s'écrivent dans `sources/propre/` (hors de git), jamais directement dans `js/donnees-missel/` : corrections du latin (`corrections-<lot>.md`, puis `corriger.js`), français (`fr-<lot>.js`, avec `ordre` par fichier : codes des messes dans l'ordre du missel), puis `assembler-lot.js <lot>`, qui refuse un latin et un français au nombre de lignes différent, puis `accents.js`, qui liste les mots de trois syllabes sans accent et les graphies divergentes, à trancher sur l'image du Missel.
+
 ### Une messe
 
 `{ code, titre_la, titre_fr, station, preface, rubrique, temps_pascal, <pièces> }`
 - `code` : celui de l'Ordo (`.claude/rules/ordo.md`), écrit dans les données, jamais déduit du nom ; il ne change plus une fois publié. Les communs ont un code `commun-…` que l'Ordo ne donne pas.
 - `station` : « à Saint-Pierre » (affiché « Station à Saint-Pierre »). `rubrique` : remarque d'une phrase sur toute la messe.
-- `preface` : code de la préface (`avent`), absent pour un commun. Une préface absente de `MISSEL_PREFACES` (M12–M14, dont `saints`) est nommée sans lien.
+- `preface` : code de la préface (`avent`), absent pour un commun (code `commun-…`), obligatoire pour toute autre messe, y compris celle de la Sainte Vierge le samedi. Une préface absente de `MISSEL_PREFACES` (M12–M14, dont `saints`) est nommée sans lien.
 - Pièces, dans l'ordre du missel : `introit`, `collecte`, `lectures`, `epitre`, `graduel`, `alleluia`, `trait`, `sequence`, `evangile`, `offertoire`, `secrete`, `communicantes`, `hanc_igitur`, `communion`, `postcommunion`, `oraison_sur_peuple`. Obligatoires : introït, collecte, épître, évangile, offertoire, secrète, communion, postcommunion. Une pièce sans objet est absente.
 - `lectures` (Quatre-Temps…) : liste, avant l'épître, de `{ lecon, graduel, hymne, oraison }` ; les samedis des Quatre-Temps en ont cinq, avec `hymne` à la cinquième.
 - `temps_pascal` : `{ <pièce>: … }`, texte qui remplace la pièce au temps pascal (l'alléluia qui remplace graduel et trait est affiché après le trait).
