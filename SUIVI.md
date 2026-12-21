@@ -27,11 +27,11 @@ Application web (PWA) : phases 1 à 4 livrées le 20/12 (manifeste, icônes, sw.
 - Chantée : encens ⇔ thuriféraire ; chandeliers des acolytes ⇔ cérémoniaire ; sans cérémoniaire, 1er acolyte : barrette, banquette, missel, clochette, plateau ; à 3 servants, bénitier au thuriféraire ; voile plié côté Épître comme en basse.
 
 ## Corrections demandées par l'utilisateur
+- 21/12, téléphone : la ligne d'onglets de l'en-tête devient un menu plein écran, ouvert par un bouton à trois traits (js/menu.js, css/commun.css ; en-tête commun contrôlé par verifier.js) ; ordinateur inchangé.
 - 14/12 : nouvelle devise de l'accueil (le Cérémonial n'est plus le seul but) ; Ordo retiré de la navigation et du sommaire ; « fonction » au lieu de « rôle » dans les textes affichés du Cérémonial.
 - 14/12, application, pictogramme : bras sans coudes marqués ; chasuble à la française, en trapèze pour marquer les épaules.
 - 14/12, Ordo, réponses V120–V132 : préface commune (Fête-Dieu, Transfiguration, anges) ; Léon II retiré, Irénée au 3/7 ; vigile de l'Ascension IIe cl. avec Gloria ; Annonciation transférée avant saint Joseph ; Communicantes propre le 6/1 et à l'Ascension seulement.
-- 11/12, réponses V01–V20 : pontificale sans aspersion, porte-croix sous-diacre, flambeaux 4–8,
-  servants 13–21 ; chantée + évêque en mozette sans trône, un chapelain, servants 1–9 ; chantée :
+- 11/12, réponses V01–V20 : pontificale sans aspersion, porte-croix sous-diacre, flambeaux 4–8, servants 13–21 ; chantée + évêque en mozette sans trône, un chapelain, servants 1–9 ; chantée :
   2 flambeaux au plus ; basse + évêque : prie-Dieu côté Épître ; porte-bénitier par type ;
   cas non décrit → geste retenu si messe basse et solennelle s’accordent. et après, main droite, vin repris de la gauche si seul ; *tibi, pater* ; *Per evangelica dicta*
   dit par l’évêque ; prières léonines (cas d’omission) ; voile plié en trois côté Épître, puis

@@ -9,7 +9,7 @@
      1. Polices intégrées (dossier fonts/, licence OFL)
      2. Variables : thème clair, puis thème sombre
      3. Base typographique
-     4. En-tête du site, navigation, bouton de thème
+     4. En-tête du site, navigation, bouton de thème, menu du téléphone
      5. Pied de page
      6. Composants communs (rubrique, titre de partie, bloc bilingue,
         bandeau liturgique, formulaires, notes)
@@ -213,7 +213,13 @@ a:hover { color: var(--rouge); }
 .nom-site:hover { color: var(--encre); }
 .nom-site .croix { color: var(--rouge); margin-right: 0.35em; letter-spacing: 0; }
 
-/* Navigation : une ligne sous le nom sur téléphone, à droite sur ordinateur */
+/* Bloc du menu (navigation et bouton de thème). Fermé ou sur ordinateur, il
+   s'efface : ses deux enfants se placent directement dans l'en-tête. */
+.menu-site { display: contents; }
+.bouton-menu { display: none; }
+
+/* Navigation : à droite sur ordinateur. Sur téléphone, elle est dans le menu
+   plein écran (plus bas) ; sans JavaScript, sur une ligne sous le nom. */
 .nav-site { order: 3; flex: 1 0 100%; }
 .nav-site ul {
   display: flex;
@@ -223,7 +229,7 @@ a:hover { color: var(--rouge); }
   padding: 0;
   list-style: none;
 }
-.nav-site a, .nav-site .a-venir {
+.nav-site a, .nav-site li > span {
   display: inline-flex;
   align-items: center;
   min-height: var(--cible-tactile);
@@ -234,16 +240,10 @@ a:hover { color: var(--rouge); }
 }
 /* Page courante : filet rouge sous le mot (et aria-current pour les lecteurs d'écran) */
 .nav-site a[aria-current="page"] { border-bottom-color: var(--rouge); }
-/* Section à venir : pas de lien, nom en italique, mention « à venir » en toutes lettres.
-   Sur un téléphone étroit, la mention n'est lue que par les lecteurs d'écran
-   (l'italique suffit à distinguer l'entrée inactive ; l'accueil la décrit). */
-.nav-site .a-venir { color: var(--encre-douce); cursor: default; font-style: italic; }
+/* Entrée sans lien, en italique : section à venir (avec la mention « à venir »),
+   ou autre section dans un fichier unique de dist/ */
+.nav-site li > span { color: var(--encre-douce); cursor: default; font-style: italic; }
 .nav-site .a-venir small { font-variant-caps: normal; letter-spacing: 0; font-size: 0.8em; margin-left: 0.3em; }
-@media (max-width: 479px) {
-  .nav-site .a-venir small {
-    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-  }
-}
 
 /* Bouton de thème : un mot, pas d'icône */
 .bouton-theme {
@@ -264,6 +264,93 @@ a:hover { color: var(--rouge); }
   .entete-site { padding: var(--espace-2) var(--espace-4) 0; flex-wrap: nowrap; }
   .nav-site { order: 2; flex: 0 1 auto; }
   .bouton-theme { order: 3; }
+}
+
+/* Menu du téléphone (js/menu.js). La classe « menu-actif », posée sur <html>
+   par le script, remplace la ligne de navigation par un bouton à trois
+   traits ; « menu-ouvert » étend l'en-tête à tout l'écran. */
+@media screen and (max-width: 767px) {
+  .menu-actif .entete-site { padding-bottom: var(--espace-2); }
+  /* Le nom ne s'étend pas jusqu'au bouton : un appui à côté des traits ne
+     doit pas mener à l'accueil */
+  .menu-actif .nom-site { flex: 0 1 auto; justify-self: start; margin-right: auto; }
+  .menu-actif .menu-site { display: none; }
+  .menu-actif .bouton-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--cible-tactile);
+    height: var(--cible-tactile);
+    margin-right: -10px;     /* les traits s'alignent sur la marge de la page */
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--encre);
+    cursor: pointer;
+  }
+
+  /* Trois filets d'encre ; menu ouvert, ils forment une croix */
+  .traits-menu, .traits-menu::before, .traits-menu::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+  }
+  .traits-menu { position: relative; }
+  .traits-menu::before, .traits-menu::after { content: ""; position: absolute; left: 0; }
+  .traits-menu::before { top: -7px; }
+  .traits-menu::after { top: 7px; }
+  .menu-ouvert .traits-menu { background: none; }
+  .menu-ouvert .traits-menu::before { top: 0; background: var(--encre); transform: rotate(45deg); }
+  .menu-ouvert .traits-menu::after { top: 0; background: var(--encre); transform: rotate(-45deg); }
+
+  /* Ouvert : le nom du site et le bouton en haut, les sections en grand,
+     le thème tout en bas. Marges : celles de la page, plus les zones sûres. */
+  .menu-ouvert body { overflow: hidden; }
+  .menu-ouvert .entete-site {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    padding: calc(var(--espace-2) + env(safe-area-inset-top, 0px)) calc(var(--marge-page) + env(safe-area-inset-right, 0px))
+             calc(var(--espace-3) + env(safe-area-inset-bottom, 0px)) calc(var(--marge-page) + env(safe-area-inset-left, 0px));
+    border-bottom: 0;
+    background: var(--papier);
+    overflow-y: auto;
+  }
+  .menu-ouvert .menu-site {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--espace-4);
+    margin-top: var(--espace-2);
+    border-top: 1px solid var(--filet);
+  }
+  .menu-ouvert .nav-site { flex: none; width: 100%; }
+  .menu-ouvert .nav-site ul { display: block; }
+  .menu-ouvert .nav-site li { border-bottom: 1px solid var(--filet); }
+  .menu-ouvert .nav-site a, .menu-ouvert .nav-site li > span {
+    display: flex;
+    min-height: 4.5rem;
+    border-bottom: 0;
+    font-size: 1.7rem;
+  }
+  /* Page courante : filet rouge vertical dans la marge, à la hauteur du mot */
+  .menu-ouvert .nav-site a[aria-current="page"] { position: relative; }
+  .menu-ouvert .nav-site a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: -0.75rem;
+    width: 2px;
+    height: 1.1em;
+    background: var(--rouge);
+  }
+  .menu-ouvert .bouton-theme { order: 4; padding-left: 0; font-size: 1em; }
 }
 
 

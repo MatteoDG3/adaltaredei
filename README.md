@@ -127,6 +127,7 @@ La charte graphique est dans `DESIGN.md`.
 | `css/commun.css` | variables des thèmes clair et sombre, typographie, en-tête, pied de page, composants communs |
 | `css/accueil.css`, `css/ordo.css`, `css/ceremonial.css` | styles propres à chaque page ou bloc (impression comprise) |
 | `js/theme.js` | thème clair ou sombre, choix mémorisé |
+| `js/menu.js` | menu plein écran du téléphone (bouton à trois traits) |
 | `fonts/` | police EB Garamond (licence SIL Open Font License, `fonts/OFL.txt`) |
 | `maquettes/composants.html` | tous les composants communs, y compris ceux préparés pour le Missel et l’Ordo |
 

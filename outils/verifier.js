@@ -4,7 +4,8 @@
    Lancer depuis le dossier du projet :   node outils/verifier.js
 
    Le script charge les fichiers de données et le moteur exactement dans
-   l'ordre de ceremonial.html (sauf js/theme.js, propre au navigateur),
+   l'ordre de ceremonial.html (sauf js/theme.js et js/menu.js, propres au
+   navigateur),
    puis contrôle :
      1. les références : chaque rôle, partie, position, terme du glossaire,
         niveau, voix et point « à vérifier » cité dans les données existe ;
@@ -25,6 +26,9 @@
      8. l'application web (sw.js à jour, manifeste, icônes, balises des
         pages publiques, comportement du service worker, dist/ sans
         référence d'application) : voir outils/verifier-application.js.
+     9. l'en-tête : le même dans toutes les pages de la racine (nom, bouton
+        du menu, navigation, thème), à la page courante près ; js/menu.js
+        chargé juste après js/theme.js.
    Il termine avec le code 1 s'il y a au moins une erreur.
    ========================================================================= */
 
@@ -44,13 +48,14 @@ function lire(relatif) { return fs.readFileSync(path.join(RACINE, relatif), 'utf
 
 /* ---------------------------------------------------------------------
    Chargement des scripts dans l'ordre de ceremonial.html
-   (js/theme.js est écarté : il agit sur la page affichée, pas sur les données)
+   (js/theme.js et js/menu.js sont écartés : ils agissent sur la page
+   affichée, pas sur les données)
    --------------------------------------------------------------------- */
 var PAGE_CEREMONIAL = 'ceremonial.html';
 var index = lire(PAGE_CEREMONIAL);
 var scripts = [];
 index.replace(/<script\s+src="([^"]+)"\s*><\/script>/g, function (tout, src) {
-  if (src !== 'js/theme.js') scripts.push(src);
+  if (src !== 'js/theme.js' && src !== 'js/menu.js') scripts.push(src);
   return tout;
 });
 
@@ -510,6 +515,23 @@ fichiersSite().forEach(function (rel) {
 });
 
 /* 7. Ordo (js/ordo/) : contrôles détaillés dans outils/verifier-ordo.js */
+/* ---------------------------------------------------------------------
+   En-tête commun : même contenu dans toutes les pages de la racine
+   --------------------------------------------------------------------- */
+function enteteDe(page) {
+  var bloc = (lire(page).match(/<header class="entete-site">[\s\S]*?<\/header>/) || [''])[0];
+  return bloc.replace(/ aria-current="page"/g, '').replace(/\s+/g, ' ');
+}
+var enteteReference = enteteDe(PAGE_CEREMONIAL);
+if (!/<button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-site">/.test(enteteReference) ||
+    enteteReference.indexOf('id="menu-site"') === -1) erreur(PAGE_CEREMONIAL + ' : bouton ou bloc du menu absent de l’en-tête');
+fs.readdirSync(RACINE).filter(function (f) { return /\.html$/.test(f); }).forEach(function (page) {
+  if (enteteDe(page) !== enteteReference) erreur(page + ' : en-tête différent de celui de ' + PAGE_CEREMONIAL);
+  if (!/<script src="js\/theme\.js"><\/script>\s*(?:<!--[^>]*-->\s*)?<script src="js\/menu\.js"><\/script>/.test(lire(page))) {
+    erreur(page + ' : js/menu.js doit être chargé juste après js/theme.js');
+  }
+});
+
 var resultatOrdo = require('./verifier-ordo.js')(erreur);
 
 /* 7 bis. Missel (js/donnees-missel/) : contrôles détaillés dans outils/verifier-missel.js */

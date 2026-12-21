@@ -30,12 +30,12 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'c43e81a19946';
+const VERSION = '5f30226df6da';
 const FICHIERS = [
-  ['./ceremonial.html', 'b55ed235f174'],
+  ['./ceremonial.html', '70f9edb7299b'],
   ['./css/accueil.css', 'ea2e2c6e10df'],
   ['./css/ceremonial.css', '01fd0471392d'],
-  ['./css/commun.css', '033941209ecc'],
+  ['./css/commun.css', 'c9a30f8139d0'],
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', '393b1fb39b68'],
   ['./css/ordo.css', '2cd9610eb608'],
@@ -48,8 +48,8 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', 'f80ad3ef973a'],
-  ['./installer.html', '3ad1a4735bda'],
+  ['./index.html', '896804427e79'],
+  ['./installer.html', 'f3531ee69dd4'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
@@ -73,6 +73,7 @@ const FICHIERS = [
   ['./js/donnees/commun.js', '0b30d23ad0de'],
   ['./js/donnees/pontificale.js', 'f84c77521e3b'],
   ['./js/donnees/solennelle.js', 'd7ab89ed3d33'],
+  ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', 'a0e74c871ba7'],
   ['./js/ordo/index-missel.js', '8af66d4a8c85'],
   ['./js/ordo/ordo.js', 'f4feb76c92f7'],
@@ -80,7 +81,7 @@ const FICHIERS = [
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', '08691f3695b9']
+  ['./missel.html', 'e010bcad6e58']
 ];
 // FIN LISTE GENEREE
 

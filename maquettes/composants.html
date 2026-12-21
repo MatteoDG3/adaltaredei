@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Composants — Ad altare Dei</title>
   <script src="../js/theme.js"></script>
+  <script src="../js/menu.js"></script>
   <link rel="stylesheet" href="../css/commun.css">
   <!-- ceremonial.css seulement pour la section « Propres au Cérémonial » -->
   <link rel="stylesheet" href="../css/ceremonial.css">
@@ -28,13 +29,16 @@
 <body>
   <header class="entete-site">
     <a class="nom-site" href="../index.html">Ad altare Dei</a>
-    <nav class="nav-site" aria-label="Sections du site">
-      <ul>
-        <li><a href="../ceremonial.html">Cérémonial</a></li>
-        <li><a href="../missel.html">Missel</a></li>
-      </ul>
-    </nav>
-    <button type="button" class="bouton-theme">Thème sombre</button>
+    <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-site"><span class="visuellement-cache">Menu</span><span class="traits-menu" aria-hidden="true"></span></button>
+    <div class="menu-site" id="menu-site">
+      <nav class="nav-site" aria-label="Sections du site">
+        <ul>
+          <li><a href="../ceremonial.html">Cérémonial</a></li>
+          <li><a href="../missel.html">Missel</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-theme">Thème sombre</button>
+    </div>
   </header>
 
   <main class="demo">

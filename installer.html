@@ -6,6 +6,8 @@
   <title>Installer l’application — Ad altare Dei</title>
   <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
   <script src="js/theme.js"></script>
+  <!-- Menu plein écran du téléphone -->
+  <script src="js/menu.js"></script>
   <link rel="stylesheet" href="css/commun.css">
   <link rel="stylesheet" href="css/installer.css">
   <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
@@ -22,13 +24,16 @@
   <!-- En-tête commun à toutes les pages -->
   <header class="entete-site">
     <a class="nom-site" href="index.html">Ad altare Dei</a>
-    <nav class="nav-site" aria-label="Sections du site">
-      <ul>
-        <li><a href="ceremonial.html">Cérémonial</a></li>
-        <li><a href="missel.html">Missel</a></li>
-      </ul>
-    </nav>
-    <button type="button" class="bouton-theme">Thème sombre</button>
+    <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-site"><span class="visuellement-cache">Menu</span><span class="traits-menu" aria-hidden="true"></span></button>
+    <div class="menu-site" id="menu-site">
+      <nav class="nav-site" aria-label="Sections du site">
+        <ul>
+          <li><a href="ceremonial.html">Cérémonial</a></li>
+          <li><a href="missel.html">Missel</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-theme">Thème sombre</button>
+    </div>
   </header>
 
   <!-- Aide à l'installation. Les noms de menus des navigateurs, marqués ‡,

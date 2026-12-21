@@ -14,10 +14,11 @@ Cette charte s'applique à toutes les sections : accueil (avec l'Ordo du jour), 
 | `css/accueil.css`, `css/ceremonial.css` | ce qui est propre à chaque page | la page concernée |
 | `css/missel.css`, `css/ordo.css` (à créer) | les futurs modules | leur propre prompt |
 | `js/theme.js` | thème clair ou sombre | — |
+| `js/menu.js` | menu plein écran du téléphone | — |
 | `fonts/` | EB Garamond (woff2) et `OFL.txt` | — |
 | `outils/contrastes.js` | calcul des contrastes des deux thèmes | à relancer après tout changement de couleur |
 
-Chaque page charge, dans cet ordre : `js/theme.js` (dans `<head>`, **avant** les styles), `css/commun.css`, puis sa propre feuille.
+Chaque page charge, dans cet ordre : `js/theme.js` et `js/menu.js` (dans `<head>`, **avant** les styles), `css/commun.css`, puis sa propre feuille.
 
 ## 2. Couleurs
 
@@ -57,7 +58,7 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 
 ## 4. Hiérarchie d'une page
 
-1. En-tête du site : nom en petites capitales espacées, navigation, bouton de thème. Un filet fin dessous.
+1. En-tête du site : nom en petites capitales espacées, navigation, bouton de thème ; sur téléphone, le nom et le bouton à trois traits, qui ouvre le menu. Un filet fin dessous.
 2. Titre de page ou de fiche : grand corps (2 rem), romain, sans gras ; nom latin en italique et en encre douce dessous.
 3. Ligne de rappel de configuration : petites capitales, encre douce.
 4. Titres de section : capitales espacées et filet rouge.
@@ -68,7 +69,8 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 
 | Classe | Description |
 |---|---|
-| `.entete-site`, `.nom-site`, `.nav-site`, `.bouton-theme` | En-tête. Page courante : `aria-current="page"` et filet rouge sous le mot. Section à venir : `<span class="a-venir" aria-disabled="true">Nom<small>à venir</small></span>`, en italique, sans lien. Sous 480 px, « à venir » n'est lu que par les lecteurs d'écran. Le nom du site mène à l'accueil (pas d'entrée « Accueil »). |
+| `.entete-site`, `.nom-site`, `.nav-site`, `.bouton-theme` | En-tête. Page courante : `aria-current="page"` et filet rouge sous le mot. Section à venir : `<span class="a-venir" aria-disabled="true">Nom<small>à venir</small></span>`, en italique, sans lien. Le nom du site mène à l'accueil (pas d'entrée « Accueil »). |
+| `.bouton-menu`, `.menu-site` | Menu du téléphone, sous 768 px (demande de l'utilisateur, 21/12). Le bouton à trois traits, à droite du nom, ouvre l'en-tête sur **tout l'écran**, sur le papier du thème, sans voile, ombre ni animation : les traits deviennent une croix, les sections s'affichent en grandes petites capitales (1,7 rem) entre des filets fins, le bouton de thème est en bas. Page courante : filet rouge vertical dans la marge. Fermeture : croix, touche Échap, geste « retour » d'Android. Sans JavaScript, la navigation reste sur une ligne sous le nom. |
 | `.pied-site` | Pied de page : filet fin, petit corps, centré. |
 | `.rubrique` | Consigne en rouge et en italique, dans le texte. |
 | `.rubrique-marque` | Mot « Rubrique » en petites capitales rouges devant une consigne. |
@@ -85,7 +87,7 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 
 - Contraste AA dans les deux thèmes, contrôlé par `outils/contrastes.js`.
 - **Jamais d'information par la couleur seule** : le rouge s'accompagne toujours de petites capitales, d'italique, d'un signe ou d'un mot ; les couleurs liturgiques sont nommées.
-- Zones cliquables d'au moins 44 px ; focus clavier visible (trait d'encre de 2 px) ; boutons libellés par des mots (« Replier », « Fermer », « Thème sombre »).
+- Zones cliquables d'au moins 44 px ; focus clavier visible (trait d'encre de 2 px) ; boutons libellés par des mots (« Replier », « Fermer », « Thème sombre ») ; seule exception, les trois traits du menu, nommés « Menu » pour les lecteurs d'écran.
 - Aucun défilement horizontal sur téléphone.
 
 ## 7. Thèmes

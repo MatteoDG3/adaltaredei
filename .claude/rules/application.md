@@ -130,7 +130,7 @@ iPhone et iPad (Safari) :
 - [ ] Pied de page sans « Installer l'application » ; `installer.html` dit « Vous consultez en ce moment l'application installée ».
 - [ ] Le nom du site ramène à l'accueil depuis le Cérémonial et depuis `installer.html` (aucune impasse sans bouton retour).
 - [ ] Mode avion, application fermée puis rouverte : accueil (Ordo), Cérémonial (type de messe, évêque, nombre de servants, fonction, glossaire), `installer.html`.
-- [ ] Paysage puis portrait : texte, bouton de thème et « Fermer » du glossaire hors de l'encoche et de la barre d'accueil (P06).
+- [ ] Paysage puis portrait : texte, menu ouvert (croix, sections, bouton de thème) et « Fermer » du glossaire hors de l'encoche et de la barre d'accueil (P06).
 - [ ] Le zoom par pincement fonctionne ; aucun défilement horizontal.
 - [ ] Thème et sélection du Cérémonial distincts de ceux de Safari (P08).
 - [ ] Désinstallation : « Supprimer l'app » (P07).
@@ -139,7 +139,7 @@ Android (Chrome) :
 - [ ] Après une visite, `installer.html` montre le bouton « Installer l'application » ; il ouvre la fenêtre du navigateur, puis disparaît (P09).
 - [ ] Nom sous l'icône entier ou tronqué (P01) ; icône adaptative entière dans la forme du lanceur (P02).
 - [ ] Ouverte depuis l'icône : plein écran, barre système de la couleur du papier dans les deux thèmes (P05).
-- [ ] Mode avion : mêmes essais que sur iPhone ; le geste « retour » du système ramène à la page précédente.
+- [ ] Mode avion : mêmes essais que sur iPhone ; le geste « retour » du système ramène à la page précédente ; menu ouvert, il ferme d'abord le menu.
 - [ ] Désinstallation par appui long (P07).
 
 Ordinateur (Chrome ou Edge, puis Safari sur Mac) :
