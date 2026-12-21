@@ -83,11 +83,13 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 
 **Propres au Cérémonial (ceremonial.css)** : niveaux d'action (`.niveau-rubrique` en petites capitales rouges, `.niveau-usage` en italique, `.niveau-verifier` précédé de ‡), actions avec numéro et niveau dans une marge à gauche quand la colonne dépasse 32 rem (requête de conteneur), étape choisie marquée d'un filet rouge vertical, plan du chœur dessiné en traits fins (fonction choisie : disque rouge plus grand et cerclé d'encre, et « — fonction choisie » dans la légende).
 
+**Propre au Missel (missel.css)** : `.fenetre-piece`, fenêtre d'une pièce du jour (demande de l'utilisateur, 21/12) : papier du thème, filet `--filet-fort`, coins de 2 px, sans ombre ; titre de la pièce en capitales espacées sur filet rouge, croix `.croix-fermer` en deux traits d'encre, texte qui défile, bouton `.bouton` « Voir tout le propre » en bas. Largeur 46 rem au plus, hauteur 85 % de l'écran au plus.
+
 ## 6. Accessibilité
 
 - Contraste AA dans les deux thèmes, contrôlé par `outils/contrastes.js`.
 - **Jamais d'information par la couleur seule** : le rouge s'accompagne toujours de petites capitales, d'italique, d'un signe ou d'un mot ; les couleurs liturgiques sont nommées.
-- Zones cliquables d'au moins 44 px ; focus clavier visible (trait d'encre de 2 px) ; boutons libellés par des mots (« Replier », « Fermer », « Thème sombre ») ; seule exception, les trois traits du menu, nommés « Menu » pour les lecteurs d'écran.
+- Zones cliquables d'au moins 44 px ; focus clavier visible (trait d'encre de 2 px) ; boutons libellés par des mots (« Replier », « Fermer », « Thème sombre ») ; exceptions, nommées pour les lecteurs d'écran : les trois traits du menu (« Menu ») et la croix de la fenêtre du Missel (« Fermer »).
 - Aucun défilement horizontal sur téléphone.
 
 ## 7. Thèmes

@@ -175,7 +175,7 @@ Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconn
 
 **Liens depuis l'Ordo** : toujours `missel.html#propre-<code>` pour la messe et `missel.html#ordinaire-preface-<code>` pour la préface, avec les codes des données, d'après `MISSEL_INDEX`. L'Ordo ne recopie aucun texte du Missel. Un lien n'est affiché que si l'entrée existe.
 
-**Depuis l'Ordinaire** : un emplacement « … du jour » mène à la pièce de la dernière messe consultée le jour même, sinon de la première messe du jour en ligne, sinon à `#propre` ; la mention qui suit le lien nomme la messe.
+**Depuis l'Ordinaire** : un emplacement « … du jour » ouvre dans une fenêtre la seule pièce demandée (demande de l'utilisateur, 21/12/2026), prise dans la dernière messe consultée le jour même, sinon dans la première messe du jour en ligne ; la mention qui suit le lien nomme la messe. La fenêtre (`<dialog id="fenetre-piece">`) a une croix en haut et, en bas, « Voir tout le propre », qui ouvre `#propre-<code>` ; le retour du navigateur ramène à la partie de l'Ordinaire quittée. Elle se ferme aussi avec Échap ou d'un clic à côté. Pièce absente : une phrase le dit ; aucune messe en ligne : « Voir les messes en ligne » ; leçons, séquence ou oraison sur le peuple, sans emplacement à l'Ordinaire, sont signalées par une phrase. Le lien garde son adresse vers le propre (nouvel onglet, navigateur sans `<dialog>`).
 
 ## Interface
 

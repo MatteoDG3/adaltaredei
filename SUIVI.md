@@ -27,7 +27,7 @@ Application web (PWA) : phases 1 à 4 livrées le 20/12 (manifeste, icônes, sw.
 - Chantée : encens ⇔ thuriféraire ; chandeliers des acolytes ⇔ cérémoniaire ; sans cérémoniaire, 1er acolyte : barrette, banquette, missel, clochette, plateau ; à 3 servants, bénitier au thuriféraire ; voile plié côté Épître comme en basse.
 
 ## Corrections demandées par l'utilisateur
-- 21/12, téléphone : la ligne d'onglets de l'en-tête devient un menu plein écran, ouvert par un bouton à trois traits (js/menu.js, css/commun.css ; en-tête commun contrôlé par verifier.js) ; ordinateur inchangé.
+- 21/12, téléphone : la ligne d'onglets de l'en-tête devient un menu plein écran, ouvert par un bouton à trois traits (js/menu.js, css/commun.css ; en-tête commun contrôlé par verifier.js) ; ordinateur inchangé. Missel : « Introït du jour » et les autres emplacements ouvrent la seule pièce dans une fenêtre, avec croix et bouton « Voir tout le propre ».
 - 14/12 : nouvelle devise de l'accueil (le Cérémonial n'est plus le seul but) ; Ordo retiré de la navigation et du sommaire ; « fonction » au lieu de « rôle » dans les textes affichés du Cérémonial.
 - 14/12, application, pictogramme : bras sans coudes marqués ; chasuble à la française, en trapèze pour marquer les épaules.
 - 14/12, Ordo, réponses V120–V132 : préface commune (Fête-Dieu, Transfiguration, anges) ; Léon II retiré, Irénée au 3/7 ; vigile de l'Ascension IIe cl. avec Gloria ; Annonciation transférée avant saint Joseph ; Communicantes propre le 6/1 et à l'Ascension seulement.

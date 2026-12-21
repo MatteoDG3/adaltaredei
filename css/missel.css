@@ -176,10 +176,77 @@
 .rubrique i[lang="la"] { font-style: normal; }
 .lien-rubrique { font-style: italic; color: var(--encre-douce); font-size: var(--taille-petite); }
 
-/* Emplacement du propre : mention rouge et soulignée, qui mène à la vue « Propre » */
+/* Emplacement du propre : mention rouge et soulignée, qui ouvre la pièce du jour */
 .lien-propre { font-variant-caps: all-small-caps; letter-spacing: var(--espacement-capitales); font-style: normal; }
 .lien-propre:hover { color: var(--rouge); }
 .propre .discret { font-size: var(--taille-petite); font-style: italic; }
+
+/* Fenêtre d'une pièce du jour, par-dessus l'Ordinaire : titre et croix en
+   haut, texte qui défile, bouton vers le propre en bas. */
+.fenetre-piece {
+  width: min(46rem, calc(100% - 2 * var(--espace-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+}
+/* Valeur de secours : les anciens navigateurs ne transmettent pas les variables au voile */
+.fenetre-piece::backdrop { background: var(--voile, rgba(0, 0, 0, 0.55)); }
+.cadre-piece { display: flex; flex-direction: column; max-height: 85vh; max-height: 85dvh; }
+.tete-piece {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  margin: 0 var(--marge-page);
+  padding: var(--espace-2) 0;
+  border-bottom: 1px solid var(--rouge);
+}
+.tete-piece h2 { font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.12em; }
+.tete-piece .reference { display: inline-block; text-transform: none; letter-spacing: 0; color: var(--encre-douce); margin-left: 0.4em; }
+.croix-fermer {
+  position: relative;
+  flex: none;
+  width: var(--cible-tactile);
+  height: var(--cible-tactile);
+  margin-right: -10px;       /* la croix s'aligne sur la marge du texte */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.croix-fermer::before, .croix-fermer::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 21px;
+  width: 24px;
+  height: 2px;
+  background: var(--encre);
+}
+.croix-fermer::before { transform: rotate(45deg); }
+.croix-fermer::after { transform: rotate(-45deg); }
+.corps-piece {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--espace-3) var(--marge-page);
+}
+.corps-piece:focus-visible { outline-offset: -2px; }
+.corps-piece .bilingue { margin-bottom: var(--espace-2); }
+.messe-piece { font-size: 1.2em; line-height: 1.3; }
+.pied-piece { flex: none; margin: 0 var(--marge-page); padding: var(--espace-3) 0; border-top: 1px solid var(--filet); text-align: center; }
+.pied-piece .bouton { display: inline-flex; align-items: center; padding: var(--espace-1) var(--espace-3); text-decoration: none; }
+.pied-piece .bouton:hover { color: var(--encre); }
+/* La page ne défile pas derrière la fenêtre (téléphone, tablette) */
+@media (max-width: 1023px) {
+  body:has(.fenetre-piece[open]) { overflow: hidden; }
+}
 
 /* Préfaces, à la suite de la partie « Préface » */
 .prefaces { margin-top: var(--espace-4); }
@@ -281,7 +348,7 @@
 @media print {
   @page { size: A4; margin: 15mm 16mm; }
   body { font-size: 10.5pt; }
-  .colonne-missel, .choix-vue, .lien-rubrique, .propre .discret, .liens-propre { display: none !important; }
+  .colonne-missel, .choix-vue, .lien-rubrique, .propre .discret, .liens-propre, .fenetre-piece { display: none !important; }
   .tete-missel { padding: 0 0 var(--espace-2); }
   .texte-missel { padding: 0; max-width: none; }
   /* Toujours le latin et le français en regard */

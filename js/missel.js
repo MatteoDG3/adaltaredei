@@ -11,7 +11,9 @@
      3. construit le sommaire (seulement les parties qui ont du contenu) ;
      4. gère les deux vues, « Ordinaire » et « Propre », d'après l'adresse :
         missel.html#ordinaire, missel.html#propre, missel.html#ordinaire-kyrie ;
-     5. mémorise les réglages (localStorage, dans un try/catch).
+     5. ouvre dans une fenêtre la pièce du propre demandée depuis
+        l'Ordinaire (« Introït du jour ») ;
+     6. mémorise les réglages (localStorage, dans un try/catch).
    Aucun texte liturgique ici : tout vient des fichiers de données.
    ========================================================================= */
 
@@ -143,7 +145,9 @@
 
   /* Emplacement du propre dans l'Ordinaire (« Introït du jour ») : un lien
      vers la pièce de la messe choisie par cibleOrdinaire() ; l'adresse et la
-     mention qui suit le lien sont posées par majLiensPropre(). */
+     mention qui suit le lien sont posées par majLiensPropre(). Un clic ouvre
+     la pièce dans une fenêtre (ouvrirPiece()) ; l'adresse sert à ouvrir le
+     propre dans un nouvel onglet, ou si le navigateur n'a pas <dialog>. */
   function rendrePropre(el) {
     var cle = PIECE_DE_L_ORDINAIRE[el.fr] || '';
     return '<div class="element propre"><p><a class="rubrique lien-propre" href="#propre" data-piece="' + cle + '">' +
@@ -376,10 +380,9 @@
     return m ? '<a href="#propre-' + code + '">' + echapper(m.messe.titre_fr) + '</a>' : '';
   }
 
-  function rendrePiece(messe, def) {
-    var r = resoudre(messe, def.cle);
-    if (!r) return '';
-    var h = '<section class="piece-propre" id="' + idPiece(messe.code, def.cle) + '">' + titrePiece(def.fr, def.la, 3);
+  /* Texte d'une pièce, sans son titre ; r : résultat de resoudre() */
+  function rendreCorpsPiece(messe, def, r) {
+    var h = '';
     if (def.cle === 'lectures') {
       r.piece.forEach(function (lecture, i) {
         h += '<div class="lecture-propre">';
@@ -394,6 +397,14 @@
       h += rendreContenuPiece(r.piece, r.source !== messe);
     }
     if (r.source !== messe) h += '<p class="renvoi-propre discret">Texte de la messe : ' + lienMesse(r.source.code) + '</p>';
+    return h;
+  }
+
+  function rendrePiece(messe, def) {
+    var r = resoudre(messe, def.cle);
+    if (!r) return '';
+    var h = '<section class="piece-propre" id="' + idPiece(messe.code, def.cle) + '">' + titrePiece(def.fr, def.la, 3) +
+      rendreCorpsPiece(messe, def, r);
     if (PARTIE_DE_L_ORDINAIRE[def.cle]) {
       h += '<p class="renvoi-propre discret"><a href="#' + PARTIE_DE_L_ORDINAIRE[def.cle] + '">Suite à l’Ordinaire</a></p>';
     }
@@ -557,6 +568,72 @@
   }
 
   /* ---------------------------------------------------------------------
+     Fenêtre d'une pièce du propre, ouverte depuis l'Ordinaire
+     ---------------------------------------------------------------------
+     Élément <dialog> : le navigateur garde lui-même le focus dans la
+     fenêtre, la ferme avec Échap ou le geste « retour » d'Android, et rend
+     le focus au lien. */
+  var fenetrePiece = $('fenetre-piece');
+
+  /* Textes voisins qui n'ont pas d'emplacement à l'Ordinaire : la fenêtre
+     signale qu'ils existent, le propre les donne. */
+  var VOISINS = {
+    epitre: { cle: 'lectures', texte: 'Des leçons précèdent l’épître : elles sont dans le propre de cette messe.' },
+    evangile: { cle: 'sequence', texte: 'Une séquence précède l’évangile : elle est dans le propre de cette messe.' },
+    postcommunion: { cle: 'oraison_sur_peuple', texte: 'Une oraison sur le peuple suit la postcommunion : elle est dans le propre de cette messe.' }
+  };
+
+  function ouvrirPiece(cle) {
+    var code = cibleOrdinaire();
+    var messe = code && MESSES[code].messe;
+    var def = PIECES.filter(function (d) { return d.cle === cle; })[0];
+    var h = '';
+    if (!messe) {
+      h = '<p>Le propre de la messe de ce jour n’est pas en ligne.</p>';
+    } else {
+      h = '<p class="messe-piece">' + echapper(messe.titre_fr) + '</p>';
+      var r = resoudre(messe, cle);
+      var pascal = messe.temps_pascal && messe.temps_pascal[cle];
+      if (r) h += rendreCorpsPiece(messe, def, r);
+      if (pascal) h += titrePiece(def.fr + ' du temps pascal', '', 3) + rendreContenuPiece(pascal);
+      if (!r && !pascal) h += '<p>Pas de texte à cet endroit dans cette messe.</p>';
+      var voisin = VOISINS[cle];
+      if (voisin && resoudre(messe, voisin.cle)) h += '<p class="note-commune">' + voisin.texte + '</p>';
+    }
+    $('titre-fenetre-piece').innerHTML = echapper(def.fr) + ' <span class="reference" lang="la">' + echapper(def.la) + '</span>';
+    $('corps-piece').innerHTML = h;
+    $('lien-tout-propre').textContent = messe ? 'Voir tout le propre' : 'Voir les messes en ligne';
+    $('lien-tout-propre').setAttribute('href', messe ? '#propre-' + code : '#propre');
+    fenetrePiece.showModal();
+    $('corps-piece').scrollTop = 0;
+  }
+
+  function brancherFenetre() {
+    if (!fenetrePiece.showModal) return;   // navigateur ancien : le lien mène au propre
+    var partie = '';                       // partie de l'Ordinaire d'où l'on vient
+
+    $('contenu-ordinaire').addEventListener('click', function (e) {
+      var lien = e.target.closest('.lien-propre');
+      if (!lien || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      partie = lien.closest('.partie-missel').id;
+      ouvrirPiece(lien.getAttribute('data-piece'));
+    });
+
+    $('fermer-piece').addEventListener('click', function () { fenetrePiece.close(); });
+    fenetrePiece.addEventListener('click', function (e) {
+      if (e.target === fenetrePiece) { fenetrePiece.close(); return; }   // clic à côté
+      /* Un lien quitte l'Ordinaire : le retour du navigateur ramènera à la
+         partie d'où l'on vient, et non au début. */
+      if (e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+        fenetrePiece.close();
+        try { window.history.replaceState(null, '', '#' + partie); } catch (err) { /* ignoré */ }
+      }
+    });
+    window.addEventListener('hashchange', function () { if (fenetrePiece.open) fenetrePiece.close(); });
+  }
+
+  /* ---------------------------------------------------------------------
      Réglages : formulaire, résumé, affichage
      --------------------------------------------------------------------- */
   function appliquerAffichage() {
@@ -654,6 +731,7 @@
   lireReglages();
   rendreOrdinaire();
   brancherReglages();
+  brancherFenetre();
   appliquerAffichage();
   afficherVue();
   window.addEventListener('hashchange', afficherVue);

@@ -30,14 +30,14 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '5f30226df6da';
+const VERSION = '0555c56c2e5a';
 const FICHIERS = [
   ['./ceremonial.html', '70f9edb7299b'],
   ['./css/accueil.css', 'ea2e2c6e10df'],
   ['./css/ceremonial.css', '01fd0471392d'],
   ['./css/commun.css', 'c9a30f8139d0'],
   ['./css/installer.css', 'ee70441d68d5'],
-  ['./css/missel.css', '393b1fb39b68'],
+  ['./css/missel.css', '19f29a281cce'],
   ['./css/ordo.css', '2cd9610eb608'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
@@ -74,14 +74,14 @@ const FICHIERS = [
   ['./js/donnees/pontificale.js', 'f84c77521e3b'],
   ['./js/donnees/solennelle.js', 'd7ab89ed3d33'],
   ['./js/menu.js', 'de74bc2aea58'],
-  ['./js/missel.js', 'a0e74c871ba7'],
+  ['./js/missel.js', '43b9e8cf1bd1'],
   ['./js/ordo/index-missel.js', '8af66d4a8c85'],
   ['./js/ordo/ordo.js', 'f4feb76c92f7'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', 'e010bcad6e58']
+  ['./missel.html', 'a53c752e853c']
 ];
 // FIN LISTE GENEREE
 

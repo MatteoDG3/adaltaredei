@@ -96,6 +96,19 @@
     </main>
   </div>
 
+  <!-- Une pièce du propre (« Introït du jour »), ouverte depuis l'Ordinaire :
+       remplie par js/missel.js -->
+  <dialog id="fenetre-piece" class="fenetre-piece" aria-labelledby="titre-fenetre-piece">
+    <div class="cadre-piece">
+      <header class="tete-piece">
+        <h2 id="titre-fenetre-piece"></h2>
+        <button type="button" id="fermer-piece" class="croix-fermer" aria-label="Fermer"></button>
+      </header>
+      <div id="corps-piece" class="corps-piece" tabindex="0"></div>
+      <p class="pied-piece"><a id="lien-tout-propre" class="bouton" href="#propre"></a></p>
+    </div>
+  </dialog>
+
   <!-- Pied de page commun -->
   <footer class="pied-site">
     <p>Sources : <i lang="la">Missale Romanum</i>, édition typique de 1962 ; Code des rubriques de 1960. Traduction française de l’auteur du site, révisée pour le site ; épîtres et évangiles du propre d’après l’abbé Fillion.</p>

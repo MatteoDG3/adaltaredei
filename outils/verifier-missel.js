@@ -194,6 +194,7 @@ module.exports = function (erreur, avertir, codesOrdo) {
       } else if (el.type === 'propre') {
         if (el.la !== undefined) erreur(oe + ' : un emplacement du propre ne contient pas de latin');
         if (!/^[^.:;]{3,40} du jour$/.test(el.fr || '')) erreur(oe + ' : un emplacement du propre ne contient que son étiquette (« … du jour »)');
+        if (!new RegExp("'" + el.fr + "': '[a-z]+'").test(lire('js/missel.js'))) erreur(oe + ' : « ' + el.fr + ' » n’a pas de pièce dans PIECE_DE_L_ORDINAIRE (js/missel.js)');
         if (el.origine_texte !== undefined || el.revise !== undefined || el.note !== undefined) erreur(oe + ' : un emplacement du propre ne contient pas de texte');
         if (el.qui !== undefined) valeursParForme(el.qui, oe, 'qui', QUI, el.formes);
       }
