@@ -282,7 +282,12 @@ var LOTS_LIVRES = {
     '01-21-sainte-agnes', '01-22-saints-vincent-et-anastase', '01-23-saint-raymond-de-penafort', '01-25-conversion-saint-paul',
     '01-26-saint-polycarpe', '01-27-saint-jean-chrysostome', '01-28-saint-pierre-nolasque', '01-29-saint-francois-de-sales',
     'commun-souverains-pontifes', 'commun-plusieurs-martyrs-intret', 'commun-confesseur-non-pontife-os-iusti',
-    'commun-confesseur-non-pontife-iustus']
+    'commun-confesseur-non-pontife-iustus'],
+  lot2: ['votive-trinite', 'votive-anges', 'votive-saint-joseph', 'votive-saints-pierre-et-paul', 'votive-apotres', 'votive-saint-esprit',
+    'votive-saint-sacrement', 'votive-jesus-christ-pretre', 'votive-sainte-croix', 'votive-passion', 'votive-sacre-coeur', 'votive-epoux',
+    'votive-vocations', 'votive-propagation-de-la-foi', 'votive-unite-de-l-eglise', 'votive-paix', 'votive-remission-des-peches',
+    'votive-voyageurs', 'votive-malades', 'votive-toute-necessite', 'sainte-marie-samedi-septuagesime', 'sainte-marie-samedi-pascal',
+    'sainte-marie-samedi-pentecote', '08-22-coeur-immacule-de-marie', '09-29-saint-michel']
 };
 
 /* Pièces d'une messe, dans l'ordre du missel (même liste que js/missel.js) */
@@ -329,7 +334,7 @@ function verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsP
   /* Codes uniques */
   var messes = {}, groupeDe = {};
   PROPRE.forEach(function (g) {
-    if (['temps', 'saints', 'communs'].indexOf(g.groupe) === -1) erreur('Missel, propre : groupe inconnu « ' + g.groupe + ' »');
+    if (['temps', 'saints', 'communs', 'votives'].indexOf(g.groupe) === -1) erreur('Missel, propre : groupe inconnu « ' + g.groupe + ' »');
     if (!g.titre || !g.titre_la || !Array.isArray(g.messes)) erreur('Missel, propre, groupe ' + g.groupe + ' : titre ou liste des messes manquant');
     (g.messes || []).forEach(function (m) {
       if (!FORME_CODE.test(m.code || '')) erreur('Missel, propre : code invalide « ' + m.code + ' »');
@@ -407,8 +412,11 @@ function verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsP
       else if (!(point in ouverts)) erreur(ou + ' : préface « ' + m.preface + ' » sans texte, alors que ' + point + ' n’est plus ouvert');
       else prefacesEmployees[point] = true;
     }
-    /* Code donné par l'Ordo (les communs n'en ont pas besoin) */
-    if (codesOrdo && groupeDe[code] !== 'communs' && codesOrdo.indexOf(code) === -1) erreur(ou + ' : code que l’Ordo ne donne jamais');
+    /* Messe votive : code « votive-… », dans le groupe « votives » et nulle part ailleurs */
+    if (/^votive-/.test(code) !== (groupeDe[code] === 'votives')) erreur(ou + ' : le groupe « votives » contient les codes « votive-… », et eux seuls');
+    /* Code donné par l'Ordo, sauf les communs et les messes votives, que l'Ordo ne propose jamais */
+    if (codesOrdo && /^votive-/.test(code) && codesOrdo.indexOf(code) !== -1) erreur(ou + ' : l’Ordo ne doit pas proposer une messe votive');
+    if (codesOrdo && !/^(commun|votive)-/.test(code) && codesOrdo.indexOf(code) === -1) erreur(ou + ' : code que l’Ordo ne donne jamais');
 
     PIECES_OBLIGATOIRES.forEach(function (cle) { if (!m[cle]) erreur(ou + ' : pièce obligatoire manquante « ' + cle + ' »'); });
     PIECES_PROPRE.forEach(function (cle) {

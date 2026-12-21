@@ -23,6 +23,16 @@
    « trait » : le chant que la base nomme graduel est un trait.
    « pascal » : section de l'Alléluia du temps pascal.
    « autres » : second texte au choix pour une pièce (communs).
+   « composition » : la messe n'a pas de fichier à elle dans la base (messes
+   votives…). sources/propre/composition-<lot>.json la compose pièce par
+   pièce, ligne par ligne :
+       { "<code>": { "<pièce>": { titre_la, conclusion, lignes: [ … ] } } }
+     - { "base": "Commune/C11:Introitus", "ligne": 1, "tete": "℣. " } : ligne
+       de Divinum Officium qui a le même texte (numéro dans la section) ;
+     - { "missel": "…", "tete": "…", "page": 806 } : la base n'a pas ce texte.
+       Il vient de la couche de texte du Missel de 1962, accentué et relu sur
+       l'image. L'outil compare ses lettres à la couche de texte de cette page
+       (sources/outils-relecture/missel-*.txt) et montre chaque écart.
    ========================================================================= */
 
 'use strict';
@@ -80,6 +90,12 @@ var MESSES = {
   'commun-confesseur-non-pontife-os-iusti': { fichier: 'Commune/C5', pascal: 'Commune/C5:GradualeP' },
   'commun-confesseur-non-pontife-iustus': { fichier: 'Commune/C5-1', commun: 'Commune/C5', pascal: 'Commune/C5-1:GradualeP' }
 };
+/* Lot 2 (phase 5) : messes votives, Sainte Vierge le samedi, 22 août, 29 septembre */
+('sainte-marie-samedi-septuagesime sainte-marie-samedi-pascal sainte-marie-samedi-pentecote votive-trinite votive-anges ' +
+ 'votive-saint-joseph votive-saints-pierre-et-paul votive-apotres votive-saint-esprit votive-saint-sacrement votive-jesus-christ-pretre ' +
+ 'votive-sainte-croix votive-passion votive-sacre-coeur votive-epoux votive-vocations votive-propagation-de-la-foi votive-unite-de-l-eglise ' +
+ 'votive-paix votive-remission-des-peches votive-voyageurs votive-malades votive-toute-necessite 08-22-coeur-immacule-de-marie ' +
+ '09-29-saint-michel').split(' ').forEach(function (code) { MESSES[code] = { composition: 'lot2' }; });
 
 /* Pièce du site → section du fichier latin */
 var SECTIONS = {
@@ -165,9 +181,65 @@ function analyser(brut) {
   return p;
 }
 
+/* ---- Messe composée ligne par ligne (« composition ») ---- */
+var compositions = {}, couche = null;
+/* Lettres seules, pour comparer un extrait à la couche de texte (sans accents ni ponctuation) */
+function lettres(s) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\{[^}]*\}/g, '').replace(/œ/g, 'æ').replace(/Œ/g, 'æ')
+    .toLowerCase().replace(/ae/g, 'æ').replace(/[^a-zæ]/g, '');
+}
+/* Ligne d'une section de la base, dans la graphie du site */
+function ligneBase(reference, numero) {
+  var brut = section(reference.split(':')[0], reference.split(':')[1]);
+  var lignes = brut ? analyser(brut).lignes.filter(function (l) { return l.la; }) : [];
+  if (!lignes[numero - 1]) throw new Error('ligne absente de la base : ' + reference + ' ligne ' + numero);
+  return lignes[numero - 1].la.replace(/^℣\. /, '')
+    .replace(/a[eé](?=[a-z]*)/g, function (d, i, t) { return /[Ii]sra$|[Nn]athána$|[Mm][ií]cha$|[Rr][aá]pha$/.test(t.slice(0, i + 1)) ? d : (d === 'ae' ? 'æ' : 'ǽ'); });
+}
+/* Écarts de lettres entre un extrait et la page du Missel (0 si les lettres y sont toutes) */
+function controlerExtrait(texte, page, ou) {
+  if (!couche) couche = ['gauche', 'droite'].map(function (c) {
+    var f = path.join(RACINE, 'sources/outils-relecture/missel-' + c + '.txt');
+    return fs.existsSync(f) ? lettres(fs.readFileSync(f, 'utf8')) : '';
+  });
+  var t = lettres(texte);
+  if (!couche[0] || couche.some(function (c) { return c.indexOf(t) !== -1; })) return;
+  /* Plus longs morceaux trouvés à la suite : ce qui reste entre eux est à voir sur l'image */
+  var i = 0, manques = [];
+  while (i < t.length) {
+    var g = 0, d = t.length - i;
+    while (g < d) { var m = Math.ceil((g + d) / 2); if (couche.some(function (c) { return c.indexOf(t.substr(i, m)) !== -1; })) g = m; else d = m - 1; }
+    if (i + g >= t.length) break;
+    manques.push(t.slice(Math.max(0, i + g - 12), i + g) + '[' + t.substr(i + g, 6) + ']');
+    i += Math.max(g, 1);
+  }
+  extraitsAVoir.push(ou + ' (p. ' + page + ') : ' + manques.join(' ; '));
+}
+var extraitsAVoir = [];
+function composer(code, lot) {
+  if (!compositions[lot]) compositions[lot] = JSON.parse(fs.readFileSync(path.join(RACINE, 'sources/propre/composition-' + lot + '.json'), 'utf8'));
+  var c = compositions[lot][code], r = {};
+  if (!c) throw new Error('messe absente de composition-' + lot + '.json : ' + code);
+  Object.keys(c).forEach(function (chemin) {
+    var p = c[chemin], o = {};
+    o.la = p.lignes.map(function (l) {
+      if (l.missel) controlerExtrait(l.missel, l.page, code + ' / ' + chemin);
+      return (l.tete || '') + (l.missel || ligneBase(l.base, l.ligne));
+    }).join('\n');
+    if (p.titre_la) o.titre_la = p.titre_la;
+    if (p.conclusion) o.conclusion = p.conclusion;
+    /* « temps_pascal.alleluia », « collecte.autres.0 » : rangement dans la messe */
+    var cles = chemin.split('.'), dans = r;
+    cles.slice(0, -1).forEach(function (k) { dans = dans[k] = dans[k] || (k === 'autres' ? [] : {}); });
+    dans[cles[cles.length - 1]] = o;
+  });
+  return r;
+}
+
 function importer(code) {
   var m = MESSES[code], r = {};
   if (!m) throw new Error('messe inconnue : ' + code + ' (à ajouter dans MESSES)');
+  if (m.composition) { VARIANTE = ''; return composer(code, m.composition); }
   VARIANTE = m.variante || '';
   function lire(piece, sec) {
     var propre = m.pieces && m.pieces[piece];
@@ -274,7 +346,7 @@ function importer(code) {
   return r;
 }
 
-module.exports = { importer: importer, MESSES: MESSES };
+module.exports = { importer: importer, MESSES: MESSES, section: section, analyser: analyser, ligneBase: ligneBase };
 
 if (require.main === module) {
   if (!fs.existsSync(DEPOT)) {
@@ -289,5 +361,6 @@ if (require.main === module) {
   if (!fs.existsSync(path.dirname(SORTIE))) fs.mkdirSync(path.dirname(SORTIE), { recursive: true });
   fs.writeFileSync(SORTIE, JSON.stringify(base, null, 1) + '\n');
   avertissements.filter(function (a, i, t) { return t.indexOf(a) === i; }).forEach(function (a) { console.log('À contrôler : ' + a); });
+  extraitsAVoir.forEach(function (e) { console.log('Extrait du Missel, lettres absentes de la couche de texte (à voir sur l’image) : ' + e); });
   console.log('Écrit : sources/propre/base.json');
 }

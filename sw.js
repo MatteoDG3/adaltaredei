@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'f85c11f9cd29';
+const VERSION = 'c43e81a19946';
 const FICHIERS = [
   ['./ceremonial.html', 'b55ed235f174'],
   ['./css/accueil.css', 'ea2e2c6e10df'],
@@ -52,18 +52,21 @@ const FICHIERS = [
   ['./installer.html', '3ad1a4735bda'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
-  ['./js/donnees-missel/conclusions.js', '79a0b328f162'],
+  ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
   ['./js/donnees-missel/ordinaire.js', '74e1d39dc463'],
   ['./js/donnees-missel/prefaces.js', 'de5c8d1d5edd'],
-  ['./js/donnees-missel/propre-communs.js', '8d2f2b18b29a'],
+  ['./js/donnees-missel/propre-communs.js', '917edc5db2ec'],
+  ['./js/donnees-missel/propre-saints-aout.js', '7e9a31a4c6e0'],
   ['./js/donnees-missel/propre-saints-decembre.js', '7f1290395bf4'],
   ['./js/donnees-missel/propre-saints-janvier.js', '572c10bbfe7d'],
+  ['./js/donnees-missel/propre-saints-septembre.js', 'b37569fa135c'],
   ['./js/donnees-missel/propre-temps-apres-epiphanie.js', '679ad7a853f5'],
   ['./js/donnees-missel/propre-temps-avent.js', '343a09c4c886'],
   ['./js/donnees-missel/propre-temps-careme.js', '0887aea31228'],
   ['./js/donnees-missel/propre-temps-noel.js', '2a290be19208'],
   ['./js/donnees-missel/propre-temps-septuagesime.js', 'f859ef2ec0ea'],
-  ['./js/donnees-missel/propre.js', '0b1643aced24'],
+  ['./js/donnees-missel/propre-votives.js', 'f0e5c586b2c0'],
+  ['./js/donnees-missel/propre.js', '9ababd217a05'],
   ['./js/donnees/aspersion.js', '21b4f3f48f20'],
   ['./js/donnees/basse.js', 'aa097aa63035'],
   ['./js/donnees/chantee.js', 'b3aab1051ed3'],
@@ -71,13 +74,13 @@ const FICHIERS = [
   ['./js/donnees/pontificale.js', 'f84c77521e3b'],
   ['./js/donnees/solennelle.js', 'd7ab89ed3d33'],
   ['./js/missel.js', 'a0e74c871ba7'],
-  ['./js/ordo/index-missel.js', 'cf4189503d3a'],
+  ['./js/ordo/index-missel.js', '8af66d4a8c85'],
   ['./js/ordo/ordo.js', 'f4feb76c92f7'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', 'd87a9bb2e2ac']
+  ['./missel.html', '08691f3695b9']
 ];
 // FIN LISTE GENEREE
 

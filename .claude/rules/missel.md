@@ -29,7 +29,7 @@ Deux vues, partagées par un bouton :
 | 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; 3 préfaces sans texte (M12–M14) |
 | 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | validée et publiée le 20/12 |
 
-Propre de la messe (prompt du 20/12) : phase 1, codes de l'Ordo ; phase 2, Ordinaire et préfaces relus sur le Missel de 1962 (publiées le 20/12) ; phase 3, vue Propre, index et liens de l'Ordo, pilote de huit messes et du commun des docteurs (livrée, attend la validation) ; phase 4, lot 1, 25 messes et quatre communs (publiée le 21/12) ; ensuite un lot par phase.
+Propre de la messe (prompt du 20/12) : phase 1, codes de l'Ordo ; phase 2, Ordinaire et préfaces relus sur le Missel de 1962 (publiées le 20/12) ; phase 3, vue Propre, index et liens de l'Ordo, pilote de huit messes et du commun des docteurs (publiée le 20/12) ; phase 4, lot 1, 25 messes et quatre communs (publiée le 21/12) ; phase 5, lot 2, 25 messes dont les vingt votives (publiée le 21/12) ; ensuite un lot par phase.
 
 Une phase par échange, validée par l'utilisateur. Section activée en phase 5 : liens dans la navigation de toutes les pages et dans la liste des sections de l'accueil.
 
@@ -114,9 +114,11 @@ Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, revise, note, tex
 
 ## Propre de la messe
 
-Prompt du 20/12/2026 (décisions D1–D10 dans `SUIVI.md`) : environ 350 messes, calendrier général, par lots de 25 messes au plus (`sources/codes-et-lots.md`), une session par lot. Sources, méthode, lots livrés et corrections du latin : `SOURCES-MISSEL.md`, partie 12.
+Prompt du 20/12/2026 (décisions D1–D10 dans `SUIVI.md`) : environ 370 messes (calendrier général et vingt messes votives), par lots de 25 messes au plus (`sources/codes-et-lots.md`), une session par lot. Sources, méthode, lots livrés et corrections du latin : `SOURCES-MISSEL.md`, partie 12.
 
-**Exclus** (une rubrique d'une phrase signale le rite omis) : bénédictions et processions, messe chrismale, Vendredi saint, vigile pascale, messes votives, messes de Requiem autres que les trois du 2 novembre, commémoraisons (ni affichées, ni rédigées). Inclus : Rameaux (messe), lundi au mercredi saints, Jeudi saint (messe du soir).
+**Exclus** (une rubrique d'une phrase signale le rite omis) : bénédictions et processions, messe chrismale, Vendredi saint, vigile pascale, messes votives autres que les vingt du lot 2, messes de Requiem autres que les trois du 2 novembre, commémoraisons (ni affichées, ni rédigées). Inclus : Rameaux (messe), lundi au mercredi saints, Jeudi saint (messe du soir) ; vingt messes votives : les onze que le Missel attribue aux jours de la semaine et neuf pour diverses nécessités, époux, malades, paix… (demande de l'utilisateur, 21/12/2026, qui modifie D5).
+
+**Messes votives** : fichier `propre-votives.js` (`MISSEL_PROPRE_VOTIVES`), groupe `votives` (« Messes votives ») de `propre.js`, après les communs. Code `votive-…`, que l'Ordo ne donne pas : elles s'ouvrent depuis la liste de la vue Propre, jamais depuis l'Ordo. `preface` obligatoire ; celle du Saint-Sacrement a la préface de France (`saint-sacrement`, décision de l'utilisateur, 21/12/2026). Leurs titres latins sont ceux du Missel (« Missa de Ángelis », « Pro sponsis »). Le samedi, la messe votive est celle de la Sainte Vierge (`sainte-marie-samedi-…`).
 
 ### Fichiers
 
@@ -124,20 +126,21 @@ Prompt du 20/12/2026 (décisions D1–D10 dans `SUIVI.md`) : environ 350 messes,
 |---|---|---|
 | `js/donnees-missel/propre-temps-<période>.js` | `MISSEL_PROPRE_TEMPS_<PÉRIODE>` | temps : `avent`, `noel`, `apres-epiphanie`, `septuagesime`, `careme`… |
 | `js/donnees-missel/propre-saints-<mois>.js` | `MISSEL_PROPRE_SAINTS_<MOIS>` | fêtes fixes, un fichier par mois |
-| `js/donnees-missel/propre-communs.js` | `MISSEL_PROPRE_COMMUNS` | communs des saints, puis la messe de la Sainte Vierge le samedi (`sainte-marie-samedi-noel`, code de l'Ordo) |
-| `js/donnees-missel/propre.js` | `MISSEL_PROPRE` | liste unique des groupes `{ groupe, titre, titre_la, messes }` (`temps`, `saints`, `communs`), qui réunit les fichiers ci-dessus dans l'ordre du missel |
+| `js/donnees-missel/propre-communs.js` | `MISSEL_PROPRE_COMMUNS` | communs des saints, puis la messe de la Sainte Vierge le samedi (quatre messes `sainte-marie-samedi-…`, codes de l'Ordo) |
+| `js/donnees-missel/propre-votives.js` | `MISSEL_PROPRE_VOTIVES` | les vingt messes votives |
+| `js/donnees-missel/propre.js` | `MISSEL_PROPRE` | liste unique des groupes `{ groupe, titre, titre_la, messes }` (`temps`, `saints`, `communs`, `votives`), qui réunit les fichiers ci-dessus dans l'ordre du missel |
 | `js/donnees-missel/conclusions.js` | `MISSEL_CONCLUSIONS` | conclusions des oraisons, écrites une fois |
 | `js/ordo/index-missel.js` | `MISSEL_INDEX` | produit par `node outils/generer-index-missel.js` : `{ propres: { code: titre_fr }, prefaces: [codes] }`, titres seulement ; chargé par `index.html` avant `ordo.js` |
 | `outils/importer-propre.js` | — | importe le latin de Divinum Officium dans `sources/propre/base.json` (sans la base, s'arrête sans erreur) |
 
 Ajouter un fichier : le charger dans `missel.html` avant `propre.js`, l'ajouter à `propre.js`, puis lancer `node outils/generer-index-missel.js`. Chaque fichier est une liste de messes, dans l'ordre du missel.
 
-Les données d'un lot s'écrivent dans `sources/propre/` (hors de git), jamais directement dans `js/donnees-missel/` : corrections du latin (`corrections-<lot>.md`, puis `corriger.js`), français (`fr-<lot>.js`, avec `ordre` par fichier : codes des messes dans l'ordre du missel), puis `assembler-lot.js <lot>`, qui refuse un latin et un français au nombre de lignes différent, puis `accents.js`, qui liste les mots de trois syllabes sans accent et les graphies divergentes, à trancher sur l'image du Missel.
+Les données d'un lot s'écrivent dans `sources/propre/` (hors de git), jamais directement dans `js/donnees-missel/` : latin absent de Divinum Officium, extrait de la couche de texte du Missel, relu sur l'image et versé dans `base.json` par `outils/importer-propre.js` ; corrections du latin (`corrections-<lot>.md`, puis `corriger.js`), français (`fr-<lot>.js`, avec `ordre` par fichier : codes des messes dans l'ordre du missel), puis `assembler-lot.js <lot>`, qui refuse un latin et un français au nombre de lignes différent, puis `accents.js`, qui liste les mots de trois syllabes sans accent et les graphies divergentes, à trancher sur l'image du Missel.
 
 ### Une messe
 
 `{ code, titre_la, titre_fr, station, preface, rubrique, temps_pascal, <pièces> }`
-- `code` : celui de l'Ordo (`.claude/rules/ordo.md`), écrit dans les données, jamais déduit du nom ; il ne change plus une fois publié. Les communs ont un code `commun-…` que l'Ordo ne donne pas.
+- `code` : celui de l'Ordo (`.claude/rules/ordo.md`), écrit dans les données, jamais déduit du nom ; il ne change plus une fois publié. Les communs ont un code `commun-…` et les messes votives un code `votive-…`, que l'Ordo ne donne pas.
 - `station` : « à Saint-Pierre » (affiché « Station à Saint-Pierre »). `rubrique` : remarque d'une phrase sur toute la messe.
 - `preface` : code de la préface (`avent`), absent pour un commun (code `commun-…`), obligatoire pour toute autre messe, y compris celle de la Sainte Vierge le samedi. Une préface absente de `MISSEL_PREFACES` (M12–M14, dont `saints`) est nommée sans lien.
 - Pièces, dans l'ordre du missel : `introit`, `collecte`, `lectures`, `epitre`, `graduel`, `alleluia`, `trait`, `sequence`, `evangile`, `offertoire`, `secrete`, `communicantes`, `hanc_igitur`, `communion`, `postcommunion`, `oraison_sur_peuple`. Obligatoires : introït, collecte, épître, évangile, offertoire, secrète, communion, postcommunion. Une pièce sans objet est absente.
@@ -150,7 +153,7 @@ Les données d'un lot s'écrivent dans `sources/propre/` (hors de git), jamais d
 - `la`, `fr` : « \n » sépare les lignes, affichées en regard une à une (même nombre de lignes dans les deux langues). En tête de ligne, `Ps.`, `℣.`, `℟.` sont en rouge ; `{…}` entoure une rubrique dans le texte (`{T. P.}`, `{Hic genuflectitur}`).
 - `reference` : nom complet du livre, « 1 Pierre 5, 6-11 », jamais « 1 P. 5 » (refusé par `verifier-missel.js`).
 - `titre_la`, `titre_fr` : titre de la lecture (« Léctio Isaíæ Prophétæ. »), obligatoires avec la référence pour `epitre`, `evangile`, `lecon`.
-- `conclusion` : obligatoire pour une oraison (`collecte`, `secrete`, `postcommunion`, `oraison_sur_peuple`, `oraison` des leçons) : `per-dominum`, `per-eundem`, `qui-tecum`, `qui-vivis`. Le latin de l'oraison finit par « : » ou « . », le français par un point ; la conclusion suit sur la même ligne.
+- `conclusion` : obligatoire pour une oraison (`collecte`, `secrete`, `postcommunion`, `oraison_sur_peuple`, `oraison` des leçons) : `per-dominum`, `per-dominum-eiusdem` (l'oraison a nommé le Saint-Esprit), `per-eundem`, `qui-tecum`, `qui-vivis`, `passion` (collecte de la messe votive de la Passion). Le latin de l'oraison finit par « : » ou « . », le français par un point ; la conclusion suit sur la même ligne.
 - `origine_texte` : `source` (latin importé puis relu sur le Missel) ; `origine_fr` : `fillion` (lectures), `claude` (traduction du site), `utilisateur`.
 - `revise: true` : lecture de Fillion ajustée au-delà de la formule d'ouverture (voir `SOURCES-MISSEL.md`, partie 12).
 - `autres` : autres textes permis (autre épître, oraison « pour un docteur non pontife »…), même forme, chacun avec sa rubrique ; non affichés quand la pièce est reprise par renvoi.
@@ -189,7 +192,7 @@ Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconn
 - Paroles de la consécration en capitales, comme dans la source.
 - Au rechargement, la page va elle-même à l'ancre de l'adresse (le contenu est construit par le script), puis y retourne une fois la police chargée.
 - Impression A4 : textes en regard, rubriques en rouge avec un signe lisible en noir et blanc, sans réglages ni sommaire.
-- Vue Propre : réglages dans la même colonne, sans la forme de messe (sans effet sur le propre) ; sommaire des pièces de la messe, ou des groupes de la liste. Titre de la messe (français, latin en dessous), station, avis sur les traductions, rubrique générale, puis les pièces sous leur titre (français et latin), référence en italique, titre de la lecture, texte en regard ; préface : lien vers son texte à l'Ordinaire ; *Communicantes* : lien « Suite à l'Ordinaire » ; liens vers l'Ordinaire et la liste en fin de messe. Liste : messe du jour (date, nom, liens ; « pas encore en ligne » sinon), puis les trois groupes.
+- Vue Propre : réglages dans la même colonne, sans la forme de messe (sans effet sur le propre) ; sommaire des pièces de la messe, ou des groupes de la liste. Titre de la messe (français, latin en dessous), station, avis sur les traductions, rubrique générale, puis les pièces sous leur titre (français et latin), référence en italique, titre de la lecture, texte en regard ; préface : lien vers son texte à l'Ordinaire ; *Communicantes* : lien « Suite à l'Ordinaire » ; liens vers l'Ordinaire et la liste en fin de messe. Liste : messe du jour (date, nom, liens ; « pas encore en ligne » sinon), puis les quatre groupes.
 
 ## Points « à vérifier »
 
@@ -206,7 +209,7 @@ Numérotés M01, M02… dans `A_VERIFIER.md` (V : Cérémonial et Ordo ; P : app
 - que chaque préface de France a son point M, ouvert ou résolu ;
 - qu'aucun élément `propre` ne contient de texte ;
 - qu'aucun fichier de `sources/` n'est suivi par git ;
-- pour le propre : chaque fichier chargé par `missel.html` et réuni dans `propre.js` ; codes uniques, et donnés par l'Ordo (sauf les communs) ; champs et valeurs permis ; latin et français, même nombre de lignes, rubriques `{ }` équilibrées ; renvois vers une messe et une pièce existantes, sans boucle ; conclusion connue pour chaque oraison ; référence au nom complet ; préface en ligne ou nommée sous un point M ouvert ; pièces obligatoires ; messes des lots livrés (`LOTS_LIVRES`) toutes présentes (erreur), codes de l'Ordo pas encore en ligne (avertissement, avec leur nombre) ; `index-missel.js` à jour et chargé avant `ordo.js` ; aucun texte du Missel chargé par `index.html`.
+- pour le propre : chaque fichier chargé par `missel.html` et réuni dans `propre.js` ; codes uniques, et donnés par l'Ordo (sauf les communs et les messes votives, que l'Ordo ne doit jamais proposer) ; codes `votive-…` dans le groupe `votives`, et eux seuls ; champs et valeurs permis ; latin et français, même nombre de lignes, rubriques `{ }` équilibrées ; renvois vers une messe et une pièce existantes, sans boucle ; conclusion connue pour chaque oraison ; référence au nom complet ; préface en ligne ou nommée sous un point M ouvert ; pièces obligatoires ; messes des lots livrés (`LOTS_LIVRES`) toutes présentes (erreur), codes de l'Ordo pas encore en ligne (avertissement, avec leur nombre) ; `index-missel.js` à jour et chargé avant `ordo.js` ; aucun texte du Missel chargé par `index.html`.
 
 `node outils/collationner-missel.js` compare le latin `source` au fichier source, en tenant compte du tableau des corrections, et liste les autres écarts. Pour le français, un élément `source` non révisé doit reprendre la traduction de la source telle quelle, et chaque révision du tableau doit avoir son « avant » dans la source et son « après » dans l'élément. Le fichier source n'étant pas publié, l'outil le dit et s'arrête sans erreur s'il est absent.
 

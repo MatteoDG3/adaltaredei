@@ -15,6 +15,11 @@ var MISSEL_CONCLUSIONS = {
     la: 'Per Dóminum nostrum Iesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.',
     fr: 'Par Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.'
   },
+  /* Quand l'oraison a nommé le Saint-Esprit */
+  'per-dominum-eiusdem': {
+    la: 'Per Dóminum nostrum Iesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte eiúsdem Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.',
+    fr: 'Par Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du même Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.'
+  },
   'per-eundem': {
     la: 'Per eúndem Dóminum nostrum Iesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.',
     fr: 'Par le même Jésus-Christ, votre Fils, notre Seigneur, qui, étant Dieu, vit et règne avec vous dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.'
@@ -26,5 +31,10 @@ var MISSEL_CONCLUSIONS = {
   'qui-vivis': {
     la: 'Qui vivis et regnas cum Deo Patre in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.',
     fr: 'Vous qui, étant Dieu, vivez et régnez avec Dieu le Père dans l’unité du Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.'
+  },
+  /* Collecte de la messe votive de la Passion, seule de sa forme */
+  'passion': {
+    la: 'Qui cum eódem Deo Patre et Spíritu Sancto vivis et regnas Deus, per ómnia sǽcula sæculórum. Amen.',
+    fr: 'Vous qui, étant Dieu, vivez et régnez avec le même Dieu le Père et le Saint-Esprit, dans tous les siècles des siècles. Ainsi soit-il.'
   }
 };

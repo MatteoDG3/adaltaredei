@@ -1,5 +1,5 @@
 /* =========================================================================
-   propre-communs.js — Propre de la messe : communs des saints
+   propre-communs.js — Propre de la messe : communs des saints, et messe de la Sainte Vierge le samedi
    -------------------------------------------------------------------------
    Format des données et règles : .claude/rules/missel.md. Origine des
    textes et corrections du latin : SOURCES-MISSEL.md. Chaque messe porte
@@ -666,6 +666,273 @@ var MISSEL_PROPRE_COMMUNS = [
       la: 'Hæc nos commúnio, Dómine, purget a crímine : et, intercedénte beáta Vírgine Dei Genetríce María, cæléstis remédii fáciat esse consórtes.',
       fr: 'Que cette communion, Seigneur, nous purifie de nos fautes ; et que, par l’intercession de la bienheureuse Vierge Marie, Mère de Dieu, elle nous fasse participer au remède céleste.',
       conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'sainte-marie-samedi-septuagesime',
+    titre_la: 'Missa de S. María in Sábbato, a die 3 Februárii usque ad fériam IV Hebdómadæ sanctæ',
+    titre_fr: 'Messe de la Sainte Vierge le samedi, du 3 février au Mercredi saint',
+    preface: 'vierge',
+    rubrique: 'Le samedi, on dit le *Glória*.',
+    introit: {
+      reference: 'Psaume 44, 2',
+      la: 'Salve, sancta parens, eníxa puérpera Regem : qui cælum terrámque regit in sǽcula sæculórum.\nPs. Eructávit cor meum verbum bonum : dico ego ópera mea Regi.\n℣. Glória Patri.',
+      fr: 'Salut, sainte Mère, qui avez mis au monde le Roi qui régit le ciel et la terre dans les siècles des siècles.\nPs. De mon cœur a jailli une bonne parole ; je dis mes œuvres au Roi.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Concéde nos fámulos tuos, quǽsumus, Dómine Deus, perpétua mentis et córporis sanitáte gaudére : et, gloriósa beátæ Maríæ semper Vírginis intercessióne, a præsénti liberári tristítia, et ætérna pérfrui lætítia.',
+      fr: 'Accordez-nous, nous vous en prions, Seigneur Dieu, à nous vos serviteurs, de jouir d’une perpétuelle santé de l’âme et du corps ; et, par la glorieuse intercession de la bienheureuse Marie toujours Vierge, d’être délivrés de la tristesse présente, et de goûter pleinement l’éternelle joie.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Ecclésiastique 24, 14-16',
+      titre_la: 'Léctio libri Sapiéntiæ.',
+      titre_fr: 'Lecture du livre de la Sagesse.',
+      la: 'Ab inítio, et ante sǽcula creáta sum, et usque ad futúrum sǽculum non désinam, et in habitatióne sancta coram ipso ministrávi. Et sic in Sion firmáta sum, et in civitáte sanctificáta simíliter requiévi, et in Ierúsalem potéstas mea. Et radicávi in pópulo honorificáto, et in parte Dei mei heréditas illíus, et in plenitúdine sanctórum deténtio mea.',
+      fr: 'J’ai été créée dès le commencement et avant les siècles, et je ne cesserai point d’être dans la suite des âges ; et j’ai exercé devant lui mon ministère dans la maison sainte. J’ai été ainsi affermie dans Sion ; j’ai trouvé mon repos dans la cité sainte, et ma puissance est établie dans Jérusalem. J’ai pris racine au milieu du peuple glorifié, dont l’héritage est le partage de mon Dieu, et j’ai établi ma demeure dans l’assemblée des saints.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      la: 'Benedícta et venerábilis es, Virgo María : quæ sine tactu pudóris invénta es mater Salvatóris.\n℣. Virgo Dei Génetrix, quem totus non capit orbis, in tua se clausit víscera factus homo.',
+      fr: 'Vous êtes bénie et digne de vénération, Vierge Marie, vous qui, sans atteinte à votre pureté, avez été trouvée mère du Sauveur.\n℣. Vierge, Mère de Dieu, celui que le monde entier ne contient pas s’est enfermé dans vos entrailles, en se faisant homme.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Nombres 17, 8',
+      la: 'Allelúia, allelúia.\n℣. Virga Iesse flóruit : Virgo Deum et hóminem génuit : pacem Deus réddidit, in se reconcílians ima summis. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. La tige de Jessé a fleuri ; une Vierge a enfanté celui qui est Dieu et homme ; Dieu a rendu la paix, réconciliant en lui-même le plus bas avec le plus haut. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      la: 'Gaude, María Virgo, cunctas hǽreses sola interemísti.\n℣. Quæ Gabriélis Archángeli dictis credidísti.\n℣. Dum Virgo Deum et hóminem genuísti : et post partum, Virgo, invioláta permansísti.\n℣. Dei Génetrix, intercéde pro nobis.',
+      fr: 'Réjouissez-vous, Vierge Marie : vous seule avez détruit toutes les hérésies.\n℣. Vous avez cru aux paroles de l’Archange Gabriel.\n℣. Demeurant Vierge, vous avez enfanté celui qui est Dieu et homme ; et après l’enfantement, ô Vierge, vous êtes demeurée sans tache.\n℣. Mère de Dieu, intercédez pour nous.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Luc 11, 27-28',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Loquénte Iesu ad turbas, extóllens vocem quædam múlier de turba, dixit illi : Beátus venter, qui te portávit, et úbera, quæ suxísti. At ille dixit : Quinímmo beáti, qui áudiunt verbum Dei, et custódiunt illud.',
+      fr: 'En ce temps-là, tandis que Jésus parlait aux foules, une femme, élevant la voix du milieu de la foule, lui dit : Heureux le sein qui vous a porté, et les mamelles qui vous ont allaité. Mais il dit : Heureux plutôt ceux qui écoutent la parole de Dieu et qui la gardent.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      la: 'Felix namque es, sacra Virgo María, et omni laude digníssima : quia ex te ortus est sol iustítiæ, Christus Deus noster.',
+      fr: 'Vous êtes heureuse, sainte Vierge Marie, et très digne de toute louange ; car de vous s’est levé le soleil de justice, le Christ notre Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Tua, Dómine, propitiatióne, et beátæ Maríæ semper Vírginis intercessióne, ad perpétuam atque præséntem hæc oblátio nobis profíciat prosperitátem et pacem.',
+      fr: 'Par votre miséricorde, Seigneur, et par l’intercession de la bienheureuse Marie toujours Vierge, que cette offrande nous procure la prospérité et la paix, pour toujours et dans le présent.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      la: 'Beáta víscera Maríæ Vírginis, quæ portavérunt ætérni Patris Fílium.',
+      fr: 'Heureuses les entrailles de la Vierge Marie, qui ont porté le Fils du Père éternel.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Sumptis, Dómine, salútis nostræ subsídiis : da, quǽsumus, beátæ Maríæ semper Vírginis patrocíniis nos ubíque prótegi ; in cuius veneratióne hæc tuæ obtúlimus maiestáti.',
+      fr: 'Après avoir reçu, Seigneur, les secours de notre salut, accordez-nous, nous vous en prions, d’être protégés en tout lieu par le patronage de la bienheureuse Marie toujours Vierge, en l’honneur de laquelle nous avons présenté ces offrandes à votre majesté.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'sainte-marie-samedi-pascal',
+    titre_la: 'Missa de S. María in Sábbato, témpore pascháli',
+    titre_fr: 'Messe de la Sainte Vierge le samedi, au temps pascal',
+    preface: 'vierge',
+    rubrique: 'Le samedi, on dit le *Glória*.',
+    introit: {
+      reference: 'Psaume 44, 2',
+      la: 'Salve, sancta parens, eníxa puérpera Regem : qui cælum, terrámque regit in sǽcula sæculórum, allelúia, allelúia.\nPs. Eructávit cor meum verbum bonum : dico ego ópera mea Regi.\n℣. Glória Patri.',
+      fr: 'Salut, sainte Mère, qui avez mis au monde le Roi qui régit le ciel et la terre dans les siècles des siècles, alléluia, alléluia.\nPs. De mon cœur a jailli une bonne parole ; je dis mes œuvres au Roi.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Concéde nos fámulos tuos, quǽsumus, Dómine Deus, perpétua mentis et córporis sanitáte gaudére : et, gloriósa beátæ Maríæ semper Vírginis intercessióne, a præsénti liberári tristítia, et ætérna pérfrui lætítia.',
+      fr: 'Accordez-nous, nous vous en prions, Seigneur Dieu, à nous vos serviteurs, de jouir d’une perpétuelle santé de l’âme et du corps ; et, par la glorieuse intercession de la bienheureuse Marie toujours Vierge, d’être délivrés de la tristesse présente, et de goûter pleinement l’éternelle joie.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Ecclésiastique 24, 14-16',
+      titre_la: 'Léctio libri Sapiéntiæ.',
+      titre_fr: 'Lecture du livre de la Sagesse.',
+      la: 'Ab inítio, et ante sǽcula creáta sum, et usque ad futúrum sǽculum non désinam, et in habitatióne sancta coram ipso ministrávi. Et sic in Sion firmáta sum, et in civitáte sanctificáta simíliter requiévi, et in Ierúsalem potéstas mea. Et radicávi in pópulo honorificáto, et in parte Dei mei heréditas illíus, et in plenitúdine sanctórum deténtio mea.',
+      fr: 'J’ai été créée dès le commencement et avant les siècles, et je ne cesserai point d’être dans la suite des âges ; et j’ai exercé devant lui mon ministère dans la maison sainte. J’ai été ainsi affermie dans Sion ; j’ai trouvé mon repos dans la cité sainte, et ma puissance est établie dans Jérusalem. J’ai pris racine au milieu du peuple glorifié, dont l’héritage est le partage de mon Dieu, et j’ai établi ma demeure dans l’assemblée des saints.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Nombres 17, 8 ; Luc 1, 28',
+      la: 'Allelúia, allelúia.\n℣. Virga Iesse flóruit : Virgo Deum et hóminem génuit : pacem Deus réddidit, in se reconcílians ima summis. Allelúia.\n℣. Ave, María, grátia plena : Dóminus tecum : benedícta tu in muliéribus. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. La tige de Jessé a fleuri ; une Vierge a enfanté celui qui est Dieu et homme ; Dieu a rendu la paix, réconciliant en lui-même le plus bas avec le plus haut. Alléluia.\n℣. Je vous salue, Marie, pleine de grâce : le Seigneur est avec vous ; vous êtes bénie entre les femmes. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Jean 19, 25-27',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Ioánnem.',
+      titre_fr: 'Suite du saint Évangile selon saint Jean.',
+      la: 'In illo témpore : Stabant iuxta crucem Iesu mater eius, et soror matris eius María Cléophæ, et María Magdaléne. Cum vidísset ergo Iesus matrem, et discípulum stantem, quem diligébat, dicit matri suæ : Múlier, ecce fílius tuus. Deínde dicit discípulo : Ecce mater tua. Et ex illa hora accépit eam discípulus in sua.',
+      fr: 'En ce temps-là, près de la croix de Jésus se tenaient sa mère, et la sœur de sa mère, Marie, femme de Cléophas, et Marie-Madeleine. Ayant donc vu sa mère, et, auprès d’elle, le disciple qu’il aimait, Jésus dit à sa mère : Femme, voilà votre fils. Puis il dit au disciple : Voilà ta mère. Et, à partir de cette heure, le disciple la prit chez lui.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      la: 'Beáta es, Virgo María, quæ ómnium portásti Creatórem : genuísti qui te fecit, et in ætérnum pérmanes Virgo, allelúia.',
+      fr: 'Vous êtes bienheureuse, Vierge Marie, vous qui avez porté le Créateur de toutes choses ; vous avez enfanté celui qui vous a faite, et vous demeurez Vierge éternellement, alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Tua, Dómine, propitiatióne, et beátæ Maríæ semper Vírginis intercessióne, ad perpétuam atque præséntem hæc oblátio nobis profíciat prosperitátem et pacem.',
+      fr: 'Par votre miséricorde, Seigneur, et par l’intercession de la bienheureuse Marie toujours Vierge, que cette offrande nous procure la prospérité et la paix, pour toujours et dans le présent.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      la: 'Beáta víscera Maríæ Vírginis, quæ portavérunt ætérni Patris Fílium, allelúia.',
+      fr: 'Heureuses les entrailles de la Vierge Marie, qui ont porté le Fils du Père éternel, alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Sumptis, Dómine, salútis nostræ subsídiis : da, quǽsumus, beátæ Maríæ semper Vírginis patrocíniis nos ubíque prótegi ; in cuius veneratióne hæc tuæ obtúlimus maiestáti.',
+      fr: 'Après avoir reçu, Seigneur, les secours de notre salut, accordez-nous, nous vous en prions, d’être protégés en tout lieu par le patronage de la bienheureuse Marie toujours Vierge, en l’honneur de laquelle nous avons présenté ces offrandes à votre majesté.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'sainte-marie-samedi-pentecote',
+    titre_la: 'Missa de S. María in Sábbato, a festo sanctíssimæ Trinitátis usque ad sábbatum ante Domínicam primam Advéntus',
+    titre_fr: 'Messe de la Sainte Vierge le samedi, de la Trinité à l’Avent',
+    preface: 'vierge',
+    rubrique: 'Le samedi, on dit le *Glória*.',
+    introit: {
+      reference: 'Psaume 44, 2',
+      la: 'Salve, sancta parens, eníxa puérpera Regem : qui cælum, terrámque regit in sǽcula sæculórum.\nPs. Eructávit cor meum verbum bonum : dico ego ópera mea Regi.\n℣. Glória Patri.',
+      fr: 'Salut, sainte Mère, qui avez mis au monde le Roi qui régit le ciel et la terre dans les siècles des siècles.\nPs. De mon cœur a jailli une bonne parole ; je dis mes œuvres au Roi.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Concéde nos fámulos tuos, quǽsumus, Dómine Deus, perpétua mentis et córporis sanitáte gaudére : et, gloriósa beátæ Maríæ semper Vírginis intercessióne, a præsénti liberári tristítia, et ætérna pérfrui lætítia.',
+      fr: 'Accordez-nous, nous vous en prions, Seigneur Dieu, à nous vos serviteurs, de jouir d’une perpétuelle santé de l’âme et du corps ; et, par la glorieuse intercession de la bienheureuse Marie toujours Vierge, d’être délivrés de la tristesse présente, et de goûter pleinement l’éternelle joie.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Ecclésiastique 24, 14-16',
+      titre_la: 'Léctio libri Sapiéntiæ.',
+      titre_fr: 'Lecture du livre de la Sagesse.',
+      la: 'Ab inítio, et ante sǽcula creáta sum, et usque ad futúrum sǽculum non désinam, et in habitatióne sancta coram ipso ministrávi. Et sic in Sion firmáta sum, et in civitáte sanctificáta simíliter requiévi, et in Ierúsalem potéstas mea. Et radicávi in pópulo honorificáto, et in parte Dei mei heréditas illíus, et in plenitúdine sanctórum deténtio mea.',
+      fr: 'J’ai été créée dès le commencement et avant les siècles, et je ne cesserai point d’être dans la suite des âges ; et j’ai exercé devant lui mon ministère dans la maison sainte. J’ai été ainsi affermie dans Sion ; j’ai trouvé mon repos dans la cité sainte, et ma puissance est établie dans Jérusalem. J’ai pris racine au milieu du peuple glorifié, dont l’héritage est le partage de mon Dieu, et j’ai établi ma demeure dans l’assemblée des saints.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      la: 'Benedícta et venerábilis es, Virgo María : quæ sine tactu pudóris invénta es mater Salvatóris.\n℣. Virgo Dei Génetrix, quem totus non capit orbis, in tua se clausit víscera factus homo.',
+      fr: 'Vous êtes bénie et digne de vénération, Vierge Marie, vous qui, sans atteinte à votre pureté, avez été trouvée mère du Sauveur.\n℣. Vierge, Mère de Dieu, celui que le monde entier ne contient pas s’est enfermé dans vos entrailles, en se faisant homme.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      la: 'Allelúia, allelúia.\n℣. Post partum, Virgo, invioláta permansísti : Dei Génetrix, intercéde pro nobis. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Après l’enfantement, ô Vierge, vous êtes demeurée sans tache ; Mère de Dieu, intercédez pour nous. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    evangile: {
+      reference: 'Luc 11, 27-28',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Loquénte Iesu ad turbas, extóllens vocem quædam múlier de turba, dixit illi : Beátus venter, qui te portávit, et úbera, quæ suxísti. At ille dixit : Quinímmo beáti, qui áudiunt verbum Dei, et custódiunt illud.',
+      fr: 'En ce temps-là, tandis que Jésus parlait aux foules, une femme, élevant la voix du milieu de la foule, lui dit : Heureux le sein qui vous a porté, et les mamelles qui vous ont allaité. Mais il dit : Heureux plutôt ceux qui écoutent la parole de Dieu et qui la gardent.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Luc 1, 28 et 42',
+      la: 'Ave, María, grátia plena : Dóminus tecum : benedícta tu in muliéribus, et benedíctus fructus ventris tui.',
+      fr: 'Je vous salue, Marie, pleine de grâce : le Seigneur est avec vous ; vous êtes bénie entre les femmes, et le fruit de vos entrailles est béni.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Tua, Dómine, propitiatióne, et beátæ Maríæ semper Vírginis intercessióne, ad perpétuam atque præséntem hæc oblátio nobis profíciat prosperitátem et pacem.',
+      fr: 'Par votre miséricorde, Seigneur, et par l’intercession de la bienheureuse Marie toujours Vierge, que cette offrande nous procure la prospérité et la paix, pour toujours et dans le présent.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      la: 'Beáta víscera Maríæ Vírginis, quæ portavérunt ætérni Patris Fílium.',
+      fr: 'Heureuses les entrailles de la Vierge Marie, qui ont porté le Fils du Père éternel.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Sumptis, Dómine, salútis nostræ subsídiis : da, quǽsumus, beátæ Maríæ semper Vírginis patrocíniis nos ubíque prótegi ; in cuius veneratióne hæc tuæ obtúlimus maiestáti.',
+      fr: 'Après avoir reçu, Seigneur, les secours de notre salut, accordez-nous, nous vous en prions, d’être protégés en tout lieu par le patronage de la bienheureuse Marie toujours Vierge, en l’honneur de laquelle nous avons présenté ces offrandes à votre majesté.',
+      conclusion: 'per-dominum',
       origine_texte: 'source',
       origine_fr: 'claude',
       niveau: 'rubrique'

@@ -12,7 +12,7 @@ Le site est statique et fonctionne hors ligne : aucun serveur, aucune connexion,
 |---|---|---|---|
 | Accueil | `index.html` | en ligne | présentation du site et des sections, ordo du jour |
 | Cérémonial | `ceremonial.html` | en ligne | pour chaque fonction de la messe, du servant au célébrant : quoi faire, à quel moment, où et comment |
-| Missel | `missel.html` | en ligne | l’Ordinaire de la messe en latin et en français, avec ses rubriques et les préfaces ; le propre du jour viendra avec l’Ordo |
+| Missel | `missel.html` | en ligne | l’Ordinaire de la messe en latin et en français, avec ses rubriques et les préfaces ; le propre de la messe, mis en ligne par lots et lié à l’Ordo |
 | Ordo | `index.html` (bloc « Ordo du jour ») | en ligne | pour chaque jour : fête, classe, couleur, Gloria, Credo et préface, calculés dans le navigateur |
 
 ### Le Cérémonial
@@ -31,11 +31,11 @@ Hors périmètre : messes de Requiem, Semaine sainte, ordinations, exposition du
 
 ### Le Missel
 
-Vue « Ordinaire » : tout l’Ordinaire de 1962, de l’aspersion aux prières léonines, selon la forme choisie (messe basse, chantée ou solennelle), en latin et en français, latin seul ou français seul, et les préfaces. Le latin vient du Missel romain de 1962 ; la traduction française est révisée ou rédigée pour le site. Vue « Propre » : à venir. Sources, corrections et révisions : `SOURCES-MISSEL.md`.
+Vue « Ordinaire » : tout l’Ordinaire de 1962, de l’aspersion aux prières léonines, selon la forme choisie (messe basse, chantée ou solennelle), en latin et en français, latin seul ou français seul, et les préfaces. Le latin vient du Missel romain de 1962 ; la traduction française est révisée ou rédigée pour le site. Vue « Propre » : la messe du jour, d’après l’Ordo, et la liste des messes en ligne (temps, saints, communs, messes votives), complétée par lots ; épîtres et évangiles d’après l’abbé Fillion, oraisons et chants traduits pour le site. Sources, corrections et révisions : `SOURCES-MISSEL.md`.
 
 ### L’Ordo
 
-Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défaut, avec veille, lendemain ou toute autre date), il donne la fête ou la férie, sa classe, la couleur des ornements, le Gloria, le Credo, la préface et le *Communicantes* (commun ou propre, avec le *Hanc igitur* propre le cas échéant). Il suit le calendrier général du Missel romain de 1962 et le code des rubriques de 1960 ; les préfaces de l’Avent, des Saints et du Saint-Sacrement (Fête-Dieu) suivent l’usage de France. Chaque jour porte aussi le code de sa messe (`Ordo.jour(…).messes`), le même que dans le propre du Missel, à venir. Tout est calculé dans le navigateur (`js/ordo/ordo.js`), à partir des fêtes fixes de `js/ordo/sanctoral.js`.
+Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défaut, avec veille, lendemain ou toute autre date), il donne la fête ou la férie, sa classe, la couleur des ornements, le Gloria, le Credo, la préface et le *Communicantes* (commun ou propre, avec le *Hanc igitur* propre le cas échéant). Il suit le calendrier général du Missel romain de 1962 et le code des rubriques de 1960 ; les préfaces de l’Avent, des Saints et du Saint-Sacrement (Fête-Dieu) suivent l’usage de France. Chaque jour porte aussi le code de sa messe (`Ordo.jour(…).messes`), le même que dans le propre du Missel ; quand cette messe est en ligne, l’Ordo y mène par un lien. Tout est calculé dans le navigateur (`js/ordo/ordo.js`), à partir des fêtes fixes de `js/ordo/sanctoral.js`.
 
 ## Sources et droits
 
