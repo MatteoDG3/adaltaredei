@@ -1,6 +1,6 @@
 # Points à vérifier auprès d'un cérémoniaire
 
-Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel ; P : application) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
+Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel ; P : application ; Q : Prières) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
 
 ## Points ouverts
 

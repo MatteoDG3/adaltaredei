@@ -1,0 +1,219 @@
+/* =========================================================================
+   verifier-prieres.js — Contrôles des Prières (js/prieres/)
+   -------------------------------------------------------------------------
+   Appelé par outils/verifier.js ; peut aussi se lancer seul :
+       node outils/verifier-prieres.js
+
+   Contrôle :
+     1. les fichiers de js/prieres/ : tous chargés par prieres.html, et toutes
+        les rubriques réunies dans PRIERES ;
+     2. les ancres : valables et uniques dans toute la page ;
+     3. le sommaire : chaque entrée a son texte, chaque texte a son entrée
+        (la page est construite par js/prieres.js dans un document factice) ;
+     4. chaque prière : titres, origine du latin et du français ; éléments :
+        champs, valeurs, latin et français présents et de même nombre de
+        lignes, renvois et liens internes existants ;
+     5. le latin : accents toniques présents, un seul par mot ; graphie en i ;
+     6. les textes abrégés (« etc. », points de suspension) sont refusés ;
+     7. les litanies : aucune invocation ajoutée après 1962 ;
+     8. les points « à vérifier » : chaque élément a_verifier renvoie à un
+        point Q ouvert de A_VERIFIER.md, et chaque point Q ouvert est employé
+        (sinon avertissement).
+   ========================================================================= */
+
+'use strict';
+
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+
+var CHAMPS_RUBRIQUE = ['id', 'fr', 'prieres'];
+var CHAMPS_PRIERE = ['id', 'la', 'fr', 'origine', 'elements'];
+var CHAMPS_ELEMENT = {
+  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note'],
+  rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
+  renvoi: ['type', 'cible', 'la', 'fr']
+};
+var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
+var SIGNES = ['versicule', 'repons'];
+
+/* Invocations entrées après 1962 (comparées sans accents ni majuscules).
+   Seulement dans la rubrique des litanies : « Mater misericordiæ » est aussi
+   dans le Salve Regina. */
+var INVOCATIONS_EXCLUES = [
+  'mater ecclesiae', 'regina familiae', 'mater misericordiae', 'mater spei', 'solacium migrantium',
+  'custos redemptoris', 'serve christi', 'minister salutis', 'fulcimen in difficultatibus',
+  'patrone exsulum', 'patrone afflictorum', 'patrone pauperum'
+];
+
+function sansAccents(s) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/æ/g, 'ae').replace(/œ/g, 'oe');
+}
+
+/* Nombre de syllabes d'un mot latin sans accents : le i devant une voyelle,
+   au début du mot ou entre deux voyelles, est une consonne (Iesus, eius) */
+function syllabes(mot) {
+  var m = mot.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/^i(?=[aeouæœ])/, 'j').replace(/([aeouæœ])i(?=[aeouæœ])/g, '$1j')
+    .replace(/qu/g, 'q').replace(/ngu(?=[aeiouæœ])/g, 'ng').replace(/au/g, 'a').replace(/^eu/, 'e');
+  return (m.match(/[aeiouyæœ]/g) || []).length;
+}
+
+module.exports = function (erreur, avertir) {
+  avertir = avertir || function () {};
+  var RACINE = path.join(__dirname, '..');
+  function lire(rel) { return fs.readFileSync(path.join(RACINE, rel), 'utf8').replace(/\r\n/g, '\n'); }
+  var bilan = { rubriques: 0, prieres: 0, textes: 0 };
+
+  /* ---- 1. Chargement, comme dans la page ---- */
+  var page = lire('prieres.html');
+  var scripts = [];
+  page.replace(/<script src="(js\/[^"]+)"/g, function (t, s) { scripts.push(s); return t; });
+  var donnees = scripts.filter(function (s) { return /^js\/prieres\//.test(s); });
+  fs.readdirSync(path.join(RACINE, 'js/prieres')).forEach(function (f) {
+    if (donnees.indexOf('js/prieres/' + f) === -1) erreur('Prières : js/prieres/' + f + ' n’est pas chargé par prieres.html');
+  });
+
+  /* Document factice : assez pour que js/prieres.js construise la page */
+  var elements = {};
+  function element(id) {
+    if (!elements[id]) {
+      elements[id] = {
+        innerHTML: '', textContent: '', elements: [], classList: { toggle: function () {} },
+        setAttribute: function () {}, getAttribute: function () { return null; },
+        addEventListener: function () {}, scrollIntoView: function () {}
+      };
+    }
+    return elements[id];
+  }
+  var ctx = {
+    document: {
+      documentElement: { hasAttribute: function () { return false; } },
+      body: element('body'),
+      getElementById: function (id) { return id ? element(id) : null; }
+    },
+    window: { location: { hash: '' }, history: {}, addEventListener: function () {}, matchMedia: function () { return { matches: true }; } }
+  };
+  vm.createContext(ctx);
+  scripts.filter(function (s) { return /^js\/(prieres|textes)/.test(s); }).forEach(function (f) {
+    try { vm.runInContext(lire(f), ctx, { filename: f }); }
+    catch (e) { erreur('Prières : exécution de ' + f + ' : ' + e.message); }
+  });
+  var PRIERES = ctx.PRIERES;
+  if (!Array.isArray(PRIERES)) { erreur('Prières : PRIERES doit être une liste'); return bilan; }
+  Object.keys(ctx).forEach(function (nom) {
+    if (/^PRIERES_/.test(nom) && PRIERES.indexOf(ctx[nom]) === -1) erreur('Prières : ' + nom + ' n’est pas dans PRIERES (js/prieres/prieres.js)');
+  });
+
+  /* ---- 2. Ancres : celles de la page, des rubriques et des prières ---- */
+  var ancres = {};
+  function declarer(id, ou) {
+    if (!/^[a-z][a-z0-9-]*$/.test(id || '')) erreur(ou + ' : ancre invalide « ' + id + ' »');
+    if (ancres[id]) erreur(ou + ' : ancre en double « ' + id + ' » (' + ancres[id] + ')');
+    ancres[id] = ou;
+  }
+  page.replace(/\sid="([^"]+)"/g, function (t, id) { declarer(id, 'prieres.html'); return t; });
+  PRIERES.forEach(function (r) {
+    declarer(r.id, 'Prières, rubrique ' + r.id);
+    r.prieres.forEach(function (p) { declarer(p.id, 'Prières, ' + p.id); declarer('titre-' + p.id, 'titre de ' + p.id); });
+  });
+
+  /* ---- 3. Sommaire et textes affichés ---- */
+  function releve(html, motif) {
+    var liste = [];
+    html.replace(motif, function (t, id) { liste.push(id); return t; });
+    return liste.join(' ');
+  }
+  var attendu = PRIERES.map(function (r) { return r.prieres.map(function (p) { return p.id; }).join(' '); }).join(' ');
+  if (releve(element('sommaire').innerHTML, /<a href="#([^"]+)"/g) !== attendu) erreur('Prières : le sommaire ne correspond pas aux prières');
+  if (releve(element('contenu-prieres').innerHTML, /<section class="partie-missel priere" id="([^"]+)"/g) !== attendu) erreur('Prières : les textes affichés ne correspondent pas aux prières');
+
+  /* ---- 8. Points Q ouverts ---- */
+  var ouverts = {};
+  (lire('A_VERIFIER.md').split(/^## Points résolus/m)[0].match(/^\| (Q\d{2}) \|/gm) || []).forEach(function (s) {
+    ouverts[s.replace(/[|\s]/g, '')] = false;
+  });
+
+  function champs(objet, permis, ou) {
+    Object.keys(objet).forEach(function (k) { if (permis.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
+  }
+
+  /* ---- 5. Accents du latin ---- */
+  function controlerLatin(texte, ou) {
+    (texte.normalize('NFC').match(/[\p{L}\u0301]+/gu) || []).forEach(function (mot) {
+      var accents = (mot.normalize('NFD').match(/\u0301/g) || []).length;
+      if (accents > 1) erreur(ou + ' : deux accents dans « ' + mot + ' »');
+      if (accents === 0 && syllabes(mot) >= 3) erreur(ou + ' : accent tonique manquant dans « ' + mot + ' »');
+      if (/j/i.test(mot)) erreur(ou + ' : graphie en i attendue dans « ' + mot + ' »');
+    });
+  }
+
+  /* ---- 4, 6 et 7. Prières ---- */
+  PRIERES.forEach(function (r) {
+    bilan.rubriques++;
+    champs(r, CHAMPS_RUBRIQUE, 'Prières, rubrique ' + r.id);
+    if (!r.fr) erreur('Prières, rubrique ' + r.id + ' : titre manquant');
+    if (!r.prieres.length) erreur('Prières, rubrique ' + r.id + ' : aucune prière');
+    r.prieres.forEach(function (p) {
+      var ou = 'Prières, ' + p.id;
+      bilan.prieres++;
+      champs(p, CHAMPS_PRIERE, ou);
+      if (!p.la || !p.fr) erreur(ou + ' : titre latin ou français manquant');
+      else controlerLatin(p.la, ou + ', titre');
+      if (!p.origine || !p.origine.la || !p.origine.fr) erreur(ou + ' : origine du latin ou du français non renseignée');
+      if (!p.elements || !p.elements.some(function (el) { return el.type === 'texte'; })) { erreur(ou + ' : aucun texte'); return; }
+
+      p.elements.forEach(function (el, i) {
+        var oe = ou + ', élément ' + (i + 1);
+        if (!CHAMPS_ELEMENT[el.type]) { erreur(oe + ' : type invalide « ' + el.type + ' »'); return; }
+        champs(el, CHAMPS_ELEMENT[el.type], oe);
+        if (!el.fr || !String(el.fr).trim()) { erreur(oe + ' : français vide'); return; }
+        if (/\betc\b|…|\.\.\./i.test((el.la || '') + ' ' + el.fr)) erreur(oe + ' : texte abrégé');
+        if (/[✠✛]/.test((el.la || '') + el.fr)) erreur(oe + ' : croix à écrire « + » (la police n’a pas ce signe)');
+        if (el.niveau !== undefined && NIVEAUX.indexOf(el.niveau) === -1) erreur(oe + ' : niveau invalide « ' + el.niveau + ' »');
+        if (el.niveau === 'a_verifier') {
+          if (!(el.ref in ouverts)) erreur(oe + ' : point « ' + el.ref + ' » absent des points ouverts de A_VERIFIER.md');
+          else ouverts[el.ref] = true;
+        } else if (el.ref !== undefined) erreur(oe + ' : ref sans niveau a_verifier');
+
+        if (el.type === 'rubrique') {
+          if (!el.niveau) erreur(oe + ' : niveau manquant');
+          if (el.lien) {
+            var href = String(el.lien.href || '');
+            if (!el.lien.texte) erreur(oe + ' : lien sans texte');
+            if (href.charAt(0) === '#' ? !ancres[href.slice(1)] : !fs.existsSync(path.join(RACINE, href.split('#')[0]))) erreur(oe + ' : lien invalide « ' + href + ' »');
+          }
+          return;
+        }
+
+        bilan.textes++;
+        if (!el.la || !String(el.la).trim()) { erreur(oe + ' : latin vide'); return; }
+        if (el.la.split('\n').length !== el.fr.split('\n').length) erreur(oe + ' : nombre de lignes différent en latin et en français');
+        if (el.signe !== undefined && SIGNES.indexOf(el.signe) === -1) erreur(oe + ' : signe invalide « ' + el.signe + ' »');
+        controlerLatin(el.la, oe);
+        if (el.type === 'renvoi' && !PRIERES.some(function (x) { return x.prieres.some(function (y) { return y.id === el.cible; }); })) {
+          erreur(oe + ' : renvoi vers une prière absente « ' + el.cible + ' »');
+        }
+        if (r.id === 'litanies') {
+          INVOCATIONS_EXCLUES.forEach(function (inv) {
+            if (sansAccents(el.la).indexOf(inv) !== -1) erreur(oe + ' : invocation postérieure à 1962 « ' + inv + ' »');
+          });
+        }
+      });
+    });
+  });
+
+  Object.keys(ouverts).forEach(function (q) {
+    if (!ouverts[q]) avertir('Point ouvert ' + q + ' : aucune prière n’y renvoie (il peut concerner une phase à venir).');
+  });
+  return bilan;
+};
+
+/* Lancé seul */
+if (require.main === module) {
+  var nb = 0;
+  var r = module.exports(function (m) { nb++; console.log('ERREUR : ' + m); }, function (m) { console.log('Avertissement : ' + m); });
+  console.log('Prières : ' + r.rubriques + ' rubriques, ' + r.prieres + ' prières, ' + r.textes + ' textes.');
+  console.log(nb ? nb + ' erreur(s).' : 'Aucune erreur.');
+  process.exit(nb ? 1 : 0);
+}

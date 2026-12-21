@@ -7,6 +7,7 @@
    téléphone et l'ouvrir sans connexion :
      dist/messe-tridentine.html   le Cérémonial (ceremonial.html)
      dist/missel.html             le Missel (missel.html)
+     dist/prieres.html            les Prières (prieres.html)
    ========================================================================= */
 
 'use strict';
@@ -20,7 +21,8 @@ function lire(relatif) { return fs.readFileSync(path.join(RACINE, relatif), 'utf
 /* Page du site → fichier produit dans dist/ */
 var PAGES = [
   { page: 'ceremonial.html', sortie: 'messe-tridentine.html' },
-  { page: 'missel.html', sortie: 'missel.html' }
+  { page: 'missel.html', sortie: 'missel.html' },
+  { page: 'prieres.html', sortie: 'prieres.html' }
 ];
 
 var dossier = path.join(RACINE, 'dist');
@@ -30,7 +32,7 @@ PAGES.forEach(function (p) { assembler(p.page, p.sortie); });
 function assembler(PAGE, nomSortie) {
 var html = lire(PAGE);
 
-// Repère lu par les scripts de la page (js/missel.js) : les liens qu'ils
+// Repère lu par les scripts de la page (js/textes.js) : les liens qu'ils
 // construisent vers une autre page du site deviennent du texte simple.
 html = html.replace(/<html\b/, '<html data-fichier-unique');
 

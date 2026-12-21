@@ -40,7 +40,7 @@
   margin: 0 0 var(--espace-5);
 }
 
-/* Les trois sections : numéro romain en rouge, nom en petites capitales */
+/* Les sections : numéro romain en rouge, nom en petites capitales */
 .sections { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
 .section-site {
   display: grid;

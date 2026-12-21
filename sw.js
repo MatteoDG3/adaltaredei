@@ -30,15 +30,16 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'de4f114f2ccb';
+const VERSION = 'f3bf9eb14b9e';
 const FICHIERS = [
-  ['./ceremonial.html', '70f9edb7299b'],
-  ['./css/accueil.css', 'ea2e2c6e10df'],
+  ['./ceremonial.html', '57642b8d93f8'],
+  ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '01fd0471392d'],
   ['./css/commun.css', 'c9a30f8139d0'],
   ['./css/installer.css', 'ee70441d68d5'],
-  ['./css/missel.css', '19f29a281cce'],
+  ['./css/missel.css', '0a8bdd788d9d'],
   ['./css/ordo.css', '2cd9610eb608'],
+  ['./css/prieres.css', 'c0e15a575872'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
   ['./fonts/eb-garamond-romain.woff2', 'd92a036bd165'],
@@ -48,8 +49,8 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '896804427e79'],
-  ['./installer.html', 'f3531ee69dd4'],
+  ['./index.html', '5319196e582a'],
+  ['./installer.html', 'd3f54d56b7f2'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
@@ -74,14 +75,20 @@ const FICHIERS = [
   ['./js/donnees/pontificale.js', 'df0a968f24a3'],
   ['./js/donnees/solennelle.js', '37bc83607c32'],
   ['./js/menu.js', 'de74bc2aea58'],
-  ['./js/missel.js', '43b9e8cf1bd1'],
+  ['./js/missel.js', '175cb249599f'],
   ['./js/ordo/index-missel.js', '8af66d4a8c85'],
   ['./js/ordo/ordo.js', 'f4feb76c92f7'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
+  ['./js/prieres.js', '692d21168267'],
+  ['./js/prieres/jour-et-annee.js', 'b0d12d5ce98c'],
+  ['./js/prieres/prieres.js', '216a4a614afc'],
+  ['./js/prieres/usuelles.js', 'ff0c2959a8d3'],
+  ['./js/textes.js', 'f42bb825938d'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', 'a53c752e853c']
+  ['./missel.html', '60a3233dffa7'],
+  ['./prieres.html', '5b458a5d03f6']
 ];
 // FIN LISTE GENEREE
 

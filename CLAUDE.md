@@ -14,6 +14,7 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
 | Ordo du jour, sur l'accueil | `index.html` (bloc `#ordo`) | en ligne | `.claude/rules/ordo.md` |
 | Cérémonial (chaque rôle de la messe, geste par geste) | `ceremonial.html` | terminé | `.claude/rules/ceremonial.md` |
 | Missel (textes de la messe, latin et français) | `missel.html` | Ordinaire et préfaces en ligne ; propre en ligne par lots | `.claude/rules/missel.md` |
+| Prières (prières du chrétien et du prêtre, latin et français) | `prieres.html` | en cours, par phases | `.claude/rules/prieres.md` |
 
 - Le site est aussi une application web, installable depuis le navigateur et utilisable hors ligne après une première visite (règles : `.claude/rules/application.md`). Il reste entièrement utilisable sans elle, en ligne comme par double-clic.
 - L'Ordo n'a pas de page propre : il s'affiche sur l'accueil. Pour le jour choisi (aujourd'hui par défaut), il présente la date, la fête, son rang, la couleur liturgique, la présence ou l'absence du *Gloria* et du *Credo*, la préface et le *Communicantes*, avec un lien vers la messe et la préface dans le Missel quand leur texte est en ligne.

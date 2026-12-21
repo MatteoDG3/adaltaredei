@@ -4,7 +4,8 @@
    -------------------------------------------------------------------------
    S'appuie sur les variables et les composants de commun.css (.bilingue,
    .rubrique, .titre-partie-messe, signes ℣ ℟ +), sans les modifier.
-   Les classes sont celles que produit js/missel.js.
+   Les classes sont celles que produisent js/missel.js et js/textes.js ;
+   prieres.html emploie aussi cette feuille (voir css/prieres.css).
 
    Téléphone d'abord, puis tablette (768 px : texte en regard),
    puis ordinateur (1024 px : colonne de gauche), puis impression A4.

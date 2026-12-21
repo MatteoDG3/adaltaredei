@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prières — Ad altare Dei</title>
+  <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
+  <script src="js/theme.js"></script>
+  <!-- Menu plein écran du téléphone -->
+  <script src="js/menu.js"></script>
+  <link rel="stylesheet" href="css/commun.css">
+  <!-- Composants partagés avec le Missel, puis ce qui est propre à la page -->
+  <link rel="stylesheet" href="css/missel.css">
+  <link rel="stylesheet" href="css/prieres.css">
+  <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Ad altare Dei">
+  <script src="js/application.js" defer></script>
+  <!-- FIN APPLICATION -->
+</head>
+<body>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="entete-site">
+    <a class="nom-site" href="index.html">Ad altare Dei</a>
+    <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-site"><span class="visuellement-cache">Menu</span><span class="traits-menu" aria-hidden="true"></span></button>
+    <div class="menu-site" id="menu-site">
+      <nav class="nav-site" aria-label="Sections du site">
+        <ul>
+          <li><a href="ceremonial.html">Cérémonial</a></li>
+          <li><a href="missel.html">Missel</a></li>
+          <li><a href="prieres.html" aria-current="page">Prières</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-theme">Thème sombre</button>
+    </div>
+  </header>
+
+  <!-- En-tête imprimé seulement -->
+  <p class="seulement-impression">Ad altare Dei · Prières — <span id="resume-impression"></span></p>
+
+  <div class="tete-missel">
+    <h1 class="titre-missel">Prières<small lang="la">Preces</small></h1>
+  </div>
+
+  <div class="mise-en-page-missel">
+
+    <!-- Réglages et sommaire : colonne de gauche (ordinateur), en tête (téléphone) -->
+    <aside class="colonne-missel">
+      <button type="button" id="bouton-reglages" class="bouton-reglages" aria-controls="reglages" aria-expanded="false">
+        <span class="intitule">Réglages</span>
+        <span id="resume-reglages" class="resume-reglages"></span>
+      </button>
+
+      <form id="reglages" class="reglages" onsubmit="return false;">
+        <fieldset>
+          <legend>Affichage</legend>
+          <label class="case"><input type="radio" name="affichage" value="bilingue" checked> Latin et français</label>
+          <label class="case"><input type="radio" name="affichage" value="la"> Latin seul</label>
+          <label class="case"><input type="radio" name="affichage" value="fr"> Français seul</label>
+        </fieldset>
+      </form>
+
+      <nav id="sommaire" class="sommaire-missel sommaire-prieres" aria-label="Sommaire des prières"></nav>
+    </aside>
+
+    <!-- Rempli par js/prieres.js -->
+    <main class="texte-missel">
+      <p class="avis-traduction discret">Textes latins en usage en 1962. Français : versions traditionnelles du domaine public ou traductions rédigées pour le site. Rubriques en rouge, rédigées pour le site.</p>
+      <div id="contenu-prieres"></div>
+      <noscript><p>L’affichage des prières demande JavaScript.</p></noscript>
+    </main>
+  </div>
+
+  <!-- Une prière appelée par une autre (l'Ave Maria de l'Angélus) : remplie par js/prieres.js -->
+  <dialog id="fenetre-priere" class="fenetre-piece" aria-labelledby="titre-fenetre-priere">
+    <div class="cadre-piece">
+      <header class="tete-piece">
+        <h2 id="titre-fenetre-priere"></h2>
+        <button type="button" id="fermer-priere" class="croix-fermer" aria-label="Fermer"></button>
+      </header>
+      <div id="corps-priere" class="corps-piece" tabindex="0"></div>
+    </div>
+  </dialog>
+
+  <!-- Pied de page commun -->
+  <footer class="pied-site">
+    <p>Sources du latin : <i lang="la">Enchiridion indulgentiarum</i> de 1952, bréviaire et Missel romains, <i lang="la">Catechismus catholicus</i> du cardinal Gasparri.</p>
+    <!-- DEBUT APPLICATION (lien vers installer.html ; outils/assembler.js le retire du fichier unique) -->
+    <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
+    <!-- FIN APPLICATION -->
+  </footer>
+
+  <!-- Données : une rubrique par fichier, puis leur liste ; puis affichage -->
+  <script src="js/prieres/usuelles.js"></script>
+  <script src="js/prieres/jour-et-annee.js"></script>
+  <script src="js/prieres/prieres.js"></script>
+  <script src="js/textes.js"></script>
+  <script src="js/prieres.js"></script>
+</body>
+</html>

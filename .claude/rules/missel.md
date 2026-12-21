@@ -38,6 +38,7 @@ Une phase par échange, validée par l'utilisateur. Section activée en phase 5 
 | Fichier | Contenu |
 |---|---|
 | `missel.html`, `css/missel.css`, `js/missel.js` | page, styles propres, affichage et réglages |
+| `js/textes.js` | mise en forme des textes, partagée avec les Prières (`.claude/rules/prieres.md`) |
 | `js/donnees-missel/ordinaire.js` | `MISSEL_ORDINAIRE` : les parties, dans l'ordre |
 | `js/donnees-missel/prefaces.js` | `MISSEL_PREFACES` |
 | `js/donnees-missel/propre*.js`, `conclusions.js` | propre de la messe (voir « Propre de la messe ») |

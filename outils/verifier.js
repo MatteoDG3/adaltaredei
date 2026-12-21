@@ -537,6 +537,9 @@ var resultatOrdo = require('./verifier-ordo.js')(erreur);
 /* 7 bis. Missel (js/donnees-missel/) : contrôles détaillés dans outils/verifier-missel.js */
 var resultatMissel = require('./verifier-missel.js')(erreur, avertir, resultatOrdo.codes);
 
+/* 7 ter. Prières (js/prieres/) : contrôles détaillés dans outils/verifier-prieres.js */
+var resultatPrieres = require('./verifier-prieres.js')(erreur, avertir);
+
 /* 8. Application web : contrôles détaillés dans outils/verifier-application.js
    (asynchrone : la simulation du service worker calcule des empreintes) */
 var resultatApplication;
@@ -559,6 +562,9 @@ function terminer() {
   }
   if (typeof resultatMissel !== 'undefined') {
     console.log('Missel : ' + resultatMissel.parties + ' parties, ' + resultatMissel.elements + ' éléments, ' + resultatMissel.prefaces + ' préfaces ; propre : ' + resultatMissel.messes + ' messes, ' + resultatMissel.pieces + ' pièces.');
+  }
+  if (typeof resultatPrieres !== 'undefined') {
+    console.log('Prières : ' + resultatPrieres.rubriques + ' rubriques, ' + resultatPrieres.prieres + ' prières, ' + resultatPrieres.textes + ' textes.');
   }
   if (typeof resultatApplication !== 'undefined') {
     console.log('Application : ' + resultatApplication.fichiers + ' fichiers en cache (' + (resultatApplication.poids / 1048576).toFixed(2) + ' Mo) ; simulation du service worker : ' + resultatApplication.simulation + '.');

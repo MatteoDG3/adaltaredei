@@ -1,0 +1,77 @@
+---
+paths:
+  - "prieres.html"
+  - "css/prieres.css"
+  - "js/prieres.js"
+  - "js/textes.js"
+  - "js/prieres/**"
+  - "outils/verifier-prieres.js"
+---
+
+# Règles propres aux Prières
+
+La page `prieres.html` donne les prières du chrétien et du prêtre en latin et en français, en usage en 1962. Ces règles complètent `CLAUDE.md`, qui reste valable. Latin (graphie en i, accents toniques) et français (vouvoiement, « Ainsi soit-il ») : conventions de `.claude/rules/missel.md`.
+
+## État
+
+| Phase | Contenu | État |
+|---|---|---|
+| 0 | sources et architecture | validée le 21/12 |
+| 1 | page, sommaire, contrôles ; Angélus, Regina cæli, Ave Maria | livrée le 21/12 |
+| 2 | prières usuelles, Veni Creator, Te Deum | à venir |
+| 3 | litanies | à venir |
+| 4 | pénitence, communion, prières du prêtre | à venir |
+| 5 | bénédictions | à venir |
+| 6 | rosaire, textes relus (litanie de saint Michel, examen de conscience), relecture d'ensemble | à venir |
+
+Une phase par échange, validée par l'utilisateur. Une prière dont le document ou la relecture manque est sautée, sans entrée vide ni « à venir » sur la page, et notée dans `SUIVI.md`.
+
+## Rubriques du sommaire, dans cet ordre
+
+1. Prières usuelles : signe de croix, Pater, Ave, Gloria Patri, Symbole des Apôtres, actes de foi, d'espérance, de charité et de contrition, Angele Dei, Sub tuum, Memorare, Salve Regina, De profundis, avant et après le repas.
+2. Au fil du jour et de l'année : Angélus, Regina cæli, Veni Creator, Te Deum.
+3. Rosaire.
+4. Litanies : Saint Nom de Jésus, Sacré-Cœur, Précieux Sang, Sainte Vierge, saint Michel, saint Joseph, tous les Saints.
+5. Sacrement de pénitence.
+6. Sainte communion.
+7. Prières du prêtre.
+8. Bénédictions.
+
+Aucune prière hors de cette liste sans l'accord de l'utilisateur. Le Missel n'est pas recopié : on y renvoie par un lien, sauf le Pater, l'Ave et le Salve Regina, donnés en entier.
+
+## Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| `prieres.html`, `css/prieres.css`, `js/prieres.js` | page, styles propres, affichage ; `css/missel.css` fournit les composants partagés |
+| `js/textes.js` | `Textes` : mise en forme commune au Missel et aux Prières |
+| `js/prieres/<rubrique>.js` | une rubrique, dans une variable `PRIERES_…` |
+| `js/prieres/prieres.js` | `PRIERES`, la liste des rubriques, et la description du format |
+| `outils/verifier-prieres.js` | contrôles, appelés par `outils/verifier.js` |
+| `dist/prieres.html` | fichier unique, produit par `node outils/assembler.js` |
+
+Une nouvelle rubrique : son fichier, sa balise `<script>` dans `prieres.html`, sa ligne dans `prieres.js`.
+
+## Textes
+
+- Chaque prière porte `origine: { la, fr }` : le livre d'où vient chaque texte, ou « rédigé pour le site ». L'origine n'est pas affichée. Les livres et leurs emplacements sont dans `sources/prieres/inventaire.md` (non publié).
+- Jamais de latin écrit de mémoire ou retraduit du français, sauf la litanie de saint Michel. Doute : niveau `a_verifier`, point Q01 et suivants dans `A_VERIFIER.md`.
+- Français : version traditionnelle du domaine public pour les prières sues par cœur ; sinon traduction rédigée pour le site.
+- Une ligne latine a sa ligne française (`\n` dans les deux, en même nombre). Jamais de « etc. ».
+- Une prière qui en appelle une autre emploie `type: 'renvoi'` : la prière appelée s'ouvre dans une fenêtre.
+- Une prière dont le titre latin et le titre français ne diffèrent que par les accents n'affiche que le latin.
+
+## Décisions de l'utilisateur (21/12)
+
+- **Litanies** : le répons (*ora pro nobis*, « priez pour nous ») n'est pas répété après chaque invocation. Il est écrit en entier à la première invocation de chaque série, et une rubrique dit qu'on le répète après chacune.
+- **Litanie de saint Michel** : latin rédigé d'après les titres de la litanie française transmise et appuyé sur la liturgie de ses fêtes ; français traduit de ce latin pour le site. Le français transmis n'est pas publié. Brouillon approuvé, sans changement (`sources/prieres/brouillon-A-litanie-saint-michel.md`).
+- **Scapulaire de saint Michel** : ouverture et fin du document transmis, gardées telles quelles ; pas de mention supplémentaire sur le ministre. Pluriels du document gardés.
+- **Rosaire** : le document transmis se modifie librement. Latin et français corrigés. Le Pater, l'Ave et les autres prières s'ouvrent dans une fenêtre. Mystères choisis par des menus déroulants. Jours d'avant 2002 : joyeux lundi et jeudi, douloureux mardi et vendredi, glorieux mercredi, samedi et dimanche. Mystères lumineux proposés en option, signalés comme ajoutés en 2002. Ni « temps ordinaire », ni invocations à la Vierge et aux saints, sauf *O María concépta sine peccáto* et son répons, dits trois fois à la conclusion.
+- **Examen de conscience** : brouillon approuvé dans son contenu, péchés capitaux à part, accord au masculin, intitulés simples des commandements (« Adorer Dieu seul et l'aimer »), jeûne et abstinence « aux jours prescrits ».
+- États de 1962 : Lorette sans *Mater Ecclésiæ*, *Regína famíliæ*, *Mater misericórdiæ*, *Mater spei*, *Solácium migrántium* ; saint Joseph sans les invocations de 2021. `verifier-prieres.js` les refuse.
+
+## Interface
+
+- Réglage : latin et français, latin seul, français seul ; mémorisé (`ad-altare-dei-prieres`), distinct de celui du Missel.
+- Sommaire toujours ouvert en tête (téléphone) ou dans la colonne de gauche (ordinateur) : chaque prière à une touche. Lien « Sommaire » après chaque prière sur téléphone et tablette.
+- Les ancres publiées ne changent plus.

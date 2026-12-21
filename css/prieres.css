@@ -1,0 +1,42 @@
+/* =========================================================================
+   prieres.css — Page des Prières
+   -------------------------------------------------------------------------
+   La page emploie les composants de commun.css et de missel.css (titres,
+   réglages, sommaire, texte en regard, fenêtre) ; cette feuille n'ajoute que
+   ce qui lui est propre. À charger après missel.css.
+   ========================================================================= */
+
+/* Sommaire toujours ouvert en tête de page : une prière est à une touche */
+.sommaire-prieres {
+  display: block;
+  padding-top: var(--espace-1);
+  scroll-margin-top: var(--espace-3);
+}
+.sommaire-prieres a { display: flex; align-items: center; min-height: var(--cible-tactile); }
+
+.rubrique-prieres > .section-missel { scroll-margin-top: var(--espace-3); }
+.rubrique-prieres:first-child > .section-missel { margin-top: var(--espace-3); }
+
+/* Titre donné en latin seulement (Regína cæli) : en romain, comme les autres titres */
+.titre-latin { font-style: normal; }
+
+/* Une prière dite de suite : lignes plus rapprochées que dans l'Ordinaire */
+.priere .element { margin-bottom: var(--espace-2); }
+
+/* Prière appelée par une autre : lien vers son texte */
+.lien-priere { display: inline-block; padding: 0.3em 0; }
+
+.retour-sommaire { margin: var(--espace-1) 0 0; font-size: var(--taille-petite); font-style: italic; }
+.retour-sommaire a { display: inline-block; min-height: var(--cible-tactile); line-height: var(--cible-tactile); color: var(--encre-douce); }
+
+/* Ordinateur : le sommaire est dans la colonne de gauche, toujours visible */
+@media (min-width: 1024px) {
+  .sommaire-prieres { padding-top: 0; }
+  .sommaire-prieres a { min-height: 0; }
+  .retour-sommaire { display: none; }
+}
+
+@media print {
+  .retour-sommaire { display: none; }
+  .lien-priere { padding: 0; }
+}
