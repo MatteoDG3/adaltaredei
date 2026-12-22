@@ -26,8 +26,8 @@ Affichage : latin et français, latin seul, français seul, grégorien, comme le
 | Phase | Contenu | État |
 |---|---|---|
 | 1 | page, moteur, sommaire, navigation, règles, contrôles ; aspersion (*Asperges me* mode VII, *ad libitum* I mode VII et II mode IV : les trois, choix de l'utilisateur ; *Vidi aquam*, seule mélodie) ; messe I (*Lux et órigo*) | livrée le 22/12 |
-| 2 | messes II à IX (une seule mélodie par pièce dans le livre) ; *Ite* IIa et IIb aux messes II et III, *Benedicámus Dómino* là où le livre le note (II, III, IV, VIII, IX), fin de la messe III répétée de la II (choix de l'utilisateur, 22/12) | à valider |
-| 3 | messes X à XVIII | à venir |
+| 2 | messes II à IX (une seule mélodie par pièce dans le livre) ; *Ite* IIa et IIb aux messes II et III, *Benedicámus Dómino* là où le livre le note (II, III, IV, VIII, IX), fin de la messe III répétée de la II (choix de l'utilisateur, 22/12) | livrée le 22/12 |
+| 3 | messes X à XVIII ; Kyrie XVII en deux mélodies (la seconde après « Ou : ») et *Benedicámus* de la messe XVIII en deux mélodies (celui de la messe II, puis l'*ad libitum* imprimé à la XVIII), choix de l'utilisateur (22/12) ; renvois du livre écrits en entier (X : fin de la IX ; XVI à XVIII : *Ite* de la XV) ; messes XVI et XVII sans nom dans le livre : titre latin « Missa XVI », « Missa XVII » ; « autre chant » *ad libitum* signalé aux messes X et XVII : lien à ajouter en phase 5 | à valider |
 | 4 | *Credo* I à VI | à venir |
 | 5 | chants *ad libitum* | à venir |
 | 6 | antiennes mariales (ton demandé pièce par pièce) | à venir |

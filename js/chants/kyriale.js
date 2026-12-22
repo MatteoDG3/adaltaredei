@@ -362,6 +362,237 @@ var CHANTS_KYRIALE = {
         { type: 'texte', missel: ['benedicamus-domino'] },
         { type: 'texte', missel: ['deo-gratias-benedicamus'] }
       ]
+    },
+
+    {
+      id: 'messe-10',
+      groupe: 'Messes',
+      la: 'Alme Pater',
+      fr: 'Messe X',
+      usage: 'Fêtes de la Sainte Vierge',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Gloria' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Quand une procession suit la messe, on chante à la place :' },
+        { type: 'texte', missel: ['benedicamus-domino'] },
+        { type: 'texte', missel: ['deo-gratias-benedicamus'] }
+      ]
+    },
+
+    {
+      id: 'messe-11',
+      groupe: 'Messes',
+      la: 'Orbis factor',
+      fr: 'Messe XI',
+      usage: 'Dimanches de l’année',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Gloria' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Quand une procession suit la messe, on chante à la place :' },
+        { type: 'texte', missel: ['benedicamus-domino'] },
+        { type: 'texte', missel: ['deo-gratias-benedicamus'] }
+      ]
+    },
+
+    {
+      id: 'messe-12',
+      groupe: 'Messes',
+      la: 'Pater cuncta',
+      fr: 'Messe XII',
+      usage: 'Fêtes de IIIe classe',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Gloria' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] }
+      ]
+    },
+
+    {
+      id: 'messe-13',
+      groupe: 'Messes',
+      la: 'Stellíferi Cónditor orbis',
+      fr: 'Messe XIII',
+      usage: 'Fêtes de IIIe classe',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Gloria' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Quand une procession suit la messe, on chante à la place :' },
+        { type: 'texte', missel: ['benedicamus-domino'] },
+        { type: 'texte', missel: ['deo-gratias-benedicamus'] }
+      ]
+    },
+
+    {
+      id: 'messe-14',
+      groupe: 'Messes',
+      la: 'Iesu Redémptor',
+      fr: 'Messe XIV',
+      usage: 'Fêtes de IIIe classe',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Gloria' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] }
+      ]
+    },
+
+    {
+      id: 'messe-15',
+      groupe: 'Messes',
+      la: 'Dominátor Deus',
+      fr: 'Messe XV',
+      usage: 'Commémoraisons',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Gloria' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Ce ton peut se chanter, au choix, à toutes les messes où l’*Ite, missa est* se chante sans *allelúia*.' }
+      ]
+    },
+
+    {
+      id: 'messe-16',
+      groupe: 'Messes',
+      la: 'Missa XVI',
+      fr: 'Messe XVI',
+      usage: 'Féries de l’année',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] }
+      ]
+    },
+
+    {
+      id: 'messe-17',
+      groupe: 'Messes',
+      la: 'Missa XVII',
+      fr: 'Messe XVII',
+      usage: 'Dimanches de l’Avent et du Carême',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Ou :' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] }
+      ]
+    },
+
+    {
+      id: 'messe-18',
+      groupe: 'Messes',
+      la: 'Deus Génitor alme',
+      fr: 'Messe XVIII',
+      usage: 'Féries de l’Avent et du Carême, vigiles, Quatre-Temps et Rogations',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Quand une procession suit la messe, on chante à la place :' },
+        { type: 'texte', missel: ['benedicamus-domino'] },
+        { type: 'texte', missel: ['deo-gratias-benedicamus'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Ou :' },
+        { type: 'texte', missel: ['benedicamus-domino'] },
+        { type: 'texte', missel: ['deo-gratias-benedicamus'] }
+      ]
     }
   ]
 };

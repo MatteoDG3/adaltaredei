@@ -1044,5 +1044,867 @@ transcriber: Veronica Brandt;`,
       { element: 14, gabc: String.raw`BE(df!gh)ne(g')di(f)cá(e.)mus(d.) Dó(fvDC'd//cd!fg)mi(f)no.(e[ll:1]d..) (::) (Z-)` },
       { element: 15, gabc: String.raw`~~~~~<sp>R/</sp>. De(df!ghG'F)o(e[ll:1]d..fvDC'd//cd) grá(fg)ti(f)as.(e[ll:1]d..) (::)` }
     ]
+  },
+  {
+    ancre: 'messe-10',
+    titre: 'Messe X (Alme Pater) : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 795, livre: 'Liber Usualis, 1961', fichier: 'gregobase-795.gabc' },
+    entete: String.raw`name: Kyrie X;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(df/hg)ri(fe)e(d.) *() e(evDC'd)lé(f_)i(d)son.(d.) (::)
+Ký([ull:1{1]a)ri(cb[ull:}])e(cd) e(evDC'd)lé(f_)i(d)son.(d.) (::)
+Ký(df/hg)ri(fe)e(d.) e(evDC'd)lé(f_)i(d)son.(d.) (::)
+Chri(h)ste(hg) e(hvGF)lé(g_[oh:h])i(h)son.(h.) (::)
+Chri(hhg)ste(fvED.) e(evDC'd)lé(f_)i(d)son.(d.) (::)
+Chri(h)ste(hg) e(hvGF)lé(g_[oh:h])i(h)son.(h.) (::)
+Ký(j')ri(k)e(jkhhg) e(hvGF)lé(g_[oh:h])i(h)son.(h.) (::)
+Ký(hhg)ri(fe)e(d.) e(evDC'd)lé(f_)i(d)son.(d.) (::)
+Ký(j')ri(k)e(jkhhg//hvGFghh) <clear>*(,) (jk/jkhhg//hvGFghh) <clear>**(,) (hvGF'ED.) e(evDC'd)lé(f_)i(d)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-10',
+    titre: 'Messe X : Glória',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1204, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1204.gabc' },
+    entete: String.raw`name: Gloria X;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XV. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`GLó(j)ri(hg)a(g') in(e) ex(f')cél(g)sis(hi) De(hg)o.(g.) (::) Et(e') in(f) ter(g)ra(hih') pax(g) ho(ge)mí(f')ni(e)bus(d.) (,) bo(g')nae(g) vo(f')lun(h)tá(h.)tis.(g.) (::) Lau(j)dá(h')mus(j) te.(g.) (::) Be(g)ne(f')dí(e)ci(f')mus(g) te.(g.) (::) Ad(g)o(f')rá(e)mus(fg) te.(g.) (::) Glo(g)ri(f')fi(e)cá(f')mus(g) te.(g.) (::) Grá(g)ti(fe)as(d') á(e)gi(d')mus(e) ti(c.)bi(c.) (,) pro(g)pter(hi) ma(ji)gnam(h) gló(ij)ri(hg)am(fg~) tu(g.)am.(g.) (::) Dó(g)mi(fe)ne(d') De(e)us,(dec.) (,) Rex(fe) cae(f)lé(h)stis,(g.) (;) De(g)us(hi) Pa(i)ter(ih) o(ji~)mní(hg)pot(fg)ens.(g.) (::) Dó(g)mi(hi)ne(i.) Fi(i')li(i) u(h')ni(j)gé(i')ni(h)te(g.) (,) Je(e')su(f) Chri(g.)ste.(g.) (::) Dó(g)mi(fe)ne(d') De(e)us,(d.) A(e)gnus(de) De(c.)i,(c.) (,) Fí(f')li(e)us(f') Pa(h)tris.(g.) (::) Qui(g) tol(dg~)lis(g') pec(g)cá(h')ta(g) mun(gfh)di,(h.) (,) mi(h)se(hg)ré(fe)re(fgf) no(g.)bis.(g.) (::) Qui(g) tol(dg~)lis(g') pec(g)cá(h')ta(g) mun(gfh)di,(h.) (,) sús(hi/ji)ci(h)pe(h.) de(h)pre(h)ca(h')ti(h)ó(h)nem(fg~) no(g.)stram.(g.) (::) Qui(gji) se(jk)des(k') ad(i) déx(k')te(j)ram(i') Pa(h)tris,(g.) (,) mi(g')se(h)ré(e')re(f) no(g.)bis.(g.) (::) Quó(gh)ni(gf)am(g.) tu(hj) so(ji)lus(h) san(jk~)ctus.(k.) (::) Tu(i) so(k')lus(j) Dó(ji)mi(hj)nus.(jg..) (::) Tu(g) so(hi)lus(i) Al(ih~)tís(j')si(h)mus,(ghg.) (,) Je(e')su(f) Chri(g.)ste.(g.) (::) Cum(g') San(h)cto(g') Spí(h)ri(gf)tu,(f.) (,) in(hj~) gló(jji)ri(hg)a(g') De(g)i(h) Pa(efg)tris.(g.) (::) A(gefvED.g/hihh)men.(hg..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-10',
+    titre: 'Messe X : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2770, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2770.gabc' },
+    entete: String.raw`name: Sanctus X;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 7, gabc: String.raw`SAn(eeg)ctus,(e.) *(,) San(fff)ctus,(dc) (,) San(dfd)ctus(e.) (;) Dó(g')mi(f)nus(g') De(g)us(gf) Sá(g)ba(fe)oth.(e.) (:) Ple(g')ni(f) sunt(dc) cae(d)li(f') et(d) ter(de)ra(e.) (,) gló(g')ri(f)a(g) tu(fe)a.(e.) (:) Ho(g)sán(gh~)na(h') in(g) ex(f)cél(gg)sis.(e.) (:) Be(g)ne(e')dí(f)ctus(dc) qui(d) ve(dfd)nit(e.) (,) in(g) nó(g')mi(g)ne(f') Dó(g)mi(fe)ni.(e.) (:) Ho(g)sán(gh~)na(h') in(g) ex(f)cél(gg)sis.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-10',
+    titre: 'Messe X : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2981, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2981.gabc' },
+    entete: String.raw`name: Agnus Dei X;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XII. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 9, gabc: String.raw`A(g)gnus(fe) De(fg)i,(g.) *(,) qui(g) tol(i')lis(j) pec(ih)cá(i)ta(ih) mun(g.)di :(g.) (;) mi(g)se(gf)ré(h)re(fg) no(g.)bis.(g.) (::)
+A(i)gnus(i') De(j)i,(i.) *(,) qui(h) tol(i')lis(j) pec(ih)cá(i)ta(ih) mun(g.)di :(g.) (;) mi(hg)se(hi)ré(hhg)re(fe) no(fg)bis.(g.) (::)
+A(g)gnus(fe) De(fg)i,(g.) *(,) qui(g) tol(i')lis(j) pec(ih)cá(i)ta(ih) mun(g.)di :(g.) (;) do(g)na(gf) no(h)bis(fg) pa(g.)cem.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-10',
+    titre: 'Messe X : Ite, missa est',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2989, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2989.gabc' },
+    entete: String.raw`name: Ite IX;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`I(df!ghG'F)te,(e[ll:1]d..fvDC'd//cd) mis(fg)sa(f) est.(e[ll:1]d..) (::) (Z-)` },
+      { element: 12, gabc: String.raw`~~<sp>R/</sp>. De(df!ghG'F)o(e[ll:1]d..fvDC'd//cd) grá(fg)ti(f)as.(e[ll:1]d..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-10',
+    titre: 'Messe X : Benedicámus Dómino',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2902, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2902.gabc' },
+    entete: String.raw`name: Benedicamus IX;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Veronica Brandt;`,
+    cle: 'c4',
+    pieces: [
+      { element: 14, gabc: String.raw`BE(df!gh)ne(g')di(f)cá(e.)mus(d.) Dó(fvDC'd//cd!fg)mi(f)no.(e[ll:1]d..) (::) (Z-)` },
+      { element: 15, gabc: String.raw`~~~~~<sp>R/</sp>. De(df!ghG'F)o(e[ll:1]d..fvDC'd//cd) grá(fg)ti(f)as.(e[ll:1]d..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-11',
+    titre: 'Messe XI (Orbis factor) : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2982, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2982.gabc' },
+    entete: String.raw`name: Kyrie XI;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(ixhi)ri(hg)e(hd..) *(,) e(ixfgh!ivHGfvED)lé(c')i(d)son.(d.) <i>iij.</i>(::)
+Chri(hg)ste(kv.jkJH'Gh.) (,) e(ixfgh!ivHGfvED)lé(c')i(d)son.(d.) <i>iij.</i>(::)
+Ký(ixhi)ri(hg)e(hd..) (,) e(ixfgh!ivHGfvED)lé(c')i(d)son.(d.) <i>ij.</i>(::)
+Ký(dfd)ri(cd)e(d.gv.fgFD'Cd.) <clear>*(,) e(ixfgh!ivHGfvED)lé(c')i(d)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-11',
+    titre: 'Messe XI : Glória',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 303, livre: 'Liber Usualis, 1961', fichier: 'gregobase-303.gabc' },
+    entete: String.raw`name: Gloria XI;
+office-part: Kyriale;
+mode: 2;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 4, gabc: String.raw`GLó(fi)ri(hg)a(hi) in(hg) ex(f')cél(g)sis(h) De(g.)o.(f.) (::) Et(e') in(f) ter(g)ra(hg) pax(f) ho(fi)mí(i)ni(hg)bus(hi) (,) bo(hg)nae(f') vo(g)lun(h)tá(g.)tis.(f.) (::) Lau(fe~)dá(g)mus(hg) te.(f.) (::) Be(f)ne(fg)dí(g_[oh:h]f)ci(e')mus(f) te.(e.) (::) Ad(e')o(f)rá(g)mus(hg) te.(f.) (::) Glo(f')ri(g)fi(h)cá(i')mus(h) te.(ghG'Fggf.0) (::) Grá(e')ti(f)as(g) á(h')gi(g)mus(f') ti(g)bi(f.) (,) pro(e)pter(ef~) ma(f')gnam(f) gló(fe)ri(g)am(hg) tu(f.)am.(f.) (::) Dó(fi)mi(hg)ne(hi) De(hg)us,(f.) (,) Rex(g') cae(h)lé(g.)stis,(f.) (,) De(e)us(fg) Pa(g')ter(g) o(fh)mní(hg)pot(ef)ens.(f.) (::) Dó(fi)mi(hg)ne(hi) Fi(hg)li(f.) (,) u(g')ni(h)gé(g')ni(f)te(e.) (,) Je(fe)su(ghg) Chri(f.)ste.(f.) (::) Dó(fi)mi(hg)ne(hi) De(hg)us,(f.) (,) A(g')gnus(h) De(g.)i,(f.) (,) Fí(fe)li(g)us(hg) Pa(f.)tris.(f.) (::) Qui(g) tol(ef)lis(f) pec(fe)cá(g)ta(h') mun(gff)di,(e.) (,) mi(f)se(fe)ré(g)re(hg) no(f.)bis.(f.) (::) Qui(g) tol(ef)lis(f) pec(fe)cá(g)ta(h') mun(gff)di,(e.) (,) sús(g)ci(ef)pe(f') de(f)pre(f)ca(f')ti(e)ó(g)nem(hg) no(f.)stram.(f.) (::) Qui(fi) se(hg)des(hi) ad(h) déx(hvGF')te(g)ram(h) Pa(g.)tris,(f.) (,) mi(f)se(fe)ré(g)re(hg) no(f.)bis.(f.) (::) Quó(fi)ni(hg)am(hi) tu(hvGF') so(g)lus(h) san(g.)ctus.(f.) (::) Tu(fe) so(g')lus(h) Dó(g')mi(f)nus.(e.) (::) Tu(f) so(fe)lus(g') Al(h)tís(g')si(f)mus,(e.) (,) Je(fe)su(ghg) Chri(f.)ste.(f.) (::) Cum(g) San(ef)cto(fg) Spí(e')ri(f)tu,(e.) (,) in(g) gló(i')ri(i)a(ij) De(ivHG)i(g.) Pa(giivHFE'fw!gh)tris.(gf..) (::) A(eg/hf)men.(ef..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-11',
+    titre: 'Messe XI : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1106, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1106.gabc' },
+    entete: String.raw`name: Sanctus XI;
+office-part: Kyriale;
+mode: 2;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 7, gabc: String.raw`SAn(fc/ef~)ctus,(f.) *(,) San(feggf~)ctus,(f.) (,) San(fg!hi)ctus(iji) Dó(hg)mi(fg)nus(g.) (,) De(gf)us(fgh) Sá(gf)ba(ef)oth.(f.) (:) Ple(ji)ni(hvGF) sunt(fi) cae(iji)li(hg) et(ef~) ter(fgff)ra(e.) (,) gló(ghi)ri(ih)a(ghg) tu(f.)a.(f.) (:) Ho(fj)sán(ij~)na(jvIH'GF.) in(e) ex(gfhhf)cél(ef~)sis.(f.) (:) Be(e)ne(ef)dí(fg)ctus(f.) qui(ghi) ve(i_[oh:h]h)nit(g.) (,) in(fjji) nó(kxjkj')mi(i)ne(iji) Dó(hg)mi(fg)ni.(ghiG'Fgef.) (:) Ho(fj)sán(ij~)na(jvIH'GF.) in(e) ex(gfhhf)cél(ef~)sis.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-11',
+    titre: 'Messe XI : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1243, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1243.gabc' },
+    entete: String.raw`name: Agnus Dei XI;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XIV. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 9, gabc: String.raw`A(de/fd)gnus(dc) De(cd)i,(d.) *(,) qui(e) tol(gh)lis(gvFE) pec(efg)cá(gvFE)ta(dc) mun(de~)di :(e.) (;) mi(e)se(gh)ré(g_[oh:h]d)re(fvED) no(cd)bis.(d.) (::)
+A(de)gnus(gh) De(ixhi)i,(h.) *(,) qui(ghG'F) tol(ede)lis(e.) pec(f)cá(g')ta(d) mun(fvE~D~)di :(c.) (;) mi(e)se(gh)ré(gf)re(e[ll:1]d) no(cd)bis.(d.) (::)
+A(de)gnus(gvFE') De(g)i,(h.) *(,) qui(hg) tol(j')lis(k) pec(jvIH)cá(ghf')ta(e) mun(de~)di :(evDC.) (;) do(e)na(gh) no(fg)bis(fvED) pa(cd)cem.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-11',
+    titre: 'Messe XI : Ite, missa est',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 856, livre: 'Liber Usualis, 1961', fichier: 'gregobase-856.gabc' },
+    entete: String.raw`name: Ite XI;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`I(ixhi)te,(hg/hd..) (,) mis(ixfgh!ivHGfvED)sa(cd) est.(d.) (::) (Z-)` },
+      { element: 12, gabc: String.raw`~~~~<sp>R/</sp>. De(ixhi)o(hg/hd..) (,) grá(ixfgh!ivHGfvED)ti(cd)as.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-11',
+    titre: 'Messe XI : Benedicámus Dómino',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2920, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2920.gabc' },
+    entete: String.raw`name: Benedicamus XI;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956;`,
+    cle: 'c4',
+    pieces: [
+      { element: 14, gabc: String.raw`BE(ixhi)ne(h')di(g)cá(h.)mus(d.) (,) Dó(ixfgh!ivHGfvED)mi(cd)no.(d.) (::) (Z-)` },
+      { element: 15, gabc: String.raw`~~~~~<sp>R/</sp>. De(ixhi)o(hg/hd..) (,) grá(ixfgh!ivHGfvED)ti(cd)as.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-12',
+    titre: 'Messe XII (Pater cuncta) : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2068, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2068.gabc' },
+    entete: String.raw`name: Kyrie XII;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(g')ri(h)e(igkvJI'HG.) <clear>*(,) e(hg)lé(hih')i(h)son.(g.) <i>iij.</i>(::)
+Chri(g)ste(gegvFED.) e(f)lé(e')i(f)son.(g.) <i>iij.</i>(::)
+Ký(g')ri(h)e(igkvJI'HG.) (,) e(hg)lé(hih')i(h)son.(g.) <i>ij.</i>(::)
+Ký(g')ri(h)e(igkvJI'HG'gegvFED.) ~~~~~~~~~~~~~~~~~~*() e(f)lé(e')i(f)son.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-12',
+    titre: 'Messe XII : Glória',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2114, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2114.gabc' },
+    entete: String.raw`name: Gloria XII;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`GLó(dh)ri(h)a(gvFE) in(d') ex(e)cél(f')sis(g) De(hv_GF'E)o.(e.) (::) Et(d') in(e) ter(f')ra(g) pax(h') ho(h)mí(g')ni(f)bus(g.) (,) bo(h')nae(g) vo(ef)lun(g)tá(e.)tis.(e.) (::) Lau(d)dá(fe)mus(d) te.(e.) (::) Be(d)ne(ef)dí(g')ci(g)mus(fe) te.(e.) (::) Ad(g)o(f')rá(g)mus(fe) te.(e.) (::) Glo(h')ri(g)fi(f')cá(g)mus(fe) te.(e.) (::) Grá(e')ti(g)as(h') á(h)gi(g')mus(h) ti(ij)bi(h.) (,) pro(h')pter(h) ma(h')gnam(g) gló(f')ri(g)am(gh) tu(g.)am.(e.) (::) Dó(f')mi(e)ne(d') De(e)us,(f.) Rex(g) cae(f')lé(g)stis,(g.) (,) De(h')us(h) Pa(g')ter(f) o(h')mní(g)pot(fe)ens.(e.) (::) Dó(f')mi(e)ne(d') Fi(e)li(f.) u(g')ni(f)gé(g')ni(g)te(f.) (,) Je(h')su(g) Chri(fe)ste.(e.) (::) Dó(h)mi(g')ne(h) De(ij)us,(h.) (,) A(g')gnus(d) De(ef)i,(g.) (,) Fí(g)li(fe)us(d) Pa(e.)tris.(e.) (::) Qui(g) tol(f')lis(g) pec(h')cá(g)ta(f') mun(g)di,(h.) (,) mi(g')se(f)ré(gh)re(gf) no(e.)bis.(e.) (::) Qui(c) tol(d')lis(e) pec(f')cá(g)ta(f') mun(g)di,(g.) (,) sús(h')ci(g)pe(f') de(g)pre(f')ca(g)ti(h)ó(f')nem(g) no(e.)stram.(e.) (::) Qui(h') se(g)des(h') ad(h) déx(h)te(g')ram(h) Pa(ij)tris,(h.) (,) mi(g)se(fd)ré(e)re(fg) no(e.)bis.(e.) (::) Quó(c)ni(cd)am(d') tu(d) so(fe)lus(d') san(e)ctus.(f.) (::) Tu(g) so(g')lus(f) Dó(g')mi(g)nus.(g.) (::) Tu(h) so(g')lus(f) Al(h')tís(g)si(fe)mus,(e.) (,) Je(h)su(gh) Chri(ij)ste.(h.) (::) Cum(g) San(g')cto(d) Spí(efg)ri(fe)tu,(e.) (,) in(e) gló(f')ri(e)a(d') De(e)i(f') Pa(g)tris.(h.) (::) A(g.f!gwhGFgvFE)men.(de..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-12',
+    titre: 'Messe XII : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1062, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1062.gabc' },
+    entete: String.raw`name: Sanctus XII;
+office-part: Kyriale;
+mode: 2;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 7, gabc: String.raw`SAn(fhGF'Ef)ctus,(f.) <clear>*(,) San(kxfh!jjk)ctus,(j.) (,) San(jh/i_[oh:h]fhvGF'Ef)ctus(f.) (;) Dó(c)mi(ef)nus(f) <nlba>De(hg)us</nlba>(f') Sá(e)ba(ef)oth.(f.) (:) Ple(f)ni(hj) sunt(j.) cae(j)li(i') et(g) ter(hg)ra(f.) (,) gló(e)ri(gf)a(ghg) tu(f.)a.(f.) (:) Ho(c)sán(ef~)na(f.) in(j) ex(ih)cél(i_[oh:h]fhvGF'Ef)sis.(f.) (:) Be(f)ne(hj)dí(j)ctus(i') qui(g) ve(hg)nit(f.) (,) in(e) nó(gf)mi(g)ne(hg) Dó(f)mi(ef)ni.(f.) (:) Ho(c)sán(ef~)na(f.) in(j) ex(ih)cél(i_[oh:h]fhvGF'Ef)sis.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-12',
+    titre: 'Messe XII : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 759, livre: 'Liber Usualis, 1961', fichier: 'gregobase-759.gabc' },
+    entete: String.raw`name: Agnus XII;
+office-part: Kyriale;
+mode: 2;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 9, gabc: String.raw`A(ce)gnus(fh) De(ghG'F)i,(f.) *(,) qui(g) tol(ihi)lis(hg) pec(fj)cá(jji)ta(hg) mun(fg~)di :(g.) (;) mi(g)se(gfh)ré(hg)re(ef) no(f.)bis.(f.) (::)
+A(c')gnus(e) De(fe)i,(f.) *(,) qui(f) tol(fg)lis(f) pec(fe)cá(eg)ta(g) mun(ff)di :(e.) (;) mi(f)se(fe)ré(fg)re(g) no(f.)bis.(f.) (::)
+A(ce)gnus(fh) De(ghG'F)i,(f.) *(,) qui(g) tol(ihi)lis(hg) pec(fj)cá(jji)ta(hg) mun(fg~)di :(g.) (;) do(g)na(gfh) no(hg)bis(ef) pa(f.)cem.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-12',
+    titre: 'Messe XII : Ite, missa est',
+    lecture: 'separee',
+    note: 'Le livre écrit Deo grátias sous les notes de l’Ite (texte entre crochets du GABC) : le répons reste en texte.',
+    origine: { type: 'gregobase', numero: 37, livre: 'Liber Usualis, 1961', fichier: 'gregobase-37.gabc' },
+    entete: String.raw`name: Ite XII;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`I-[De-](gh)te,[o](igkvJI'HG.hg) mis[grá-](hih')sa[ti-](h) est.[as.](g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-13',
+    titre: 'Messe XIII (Stellíferi Cónditor orbis) : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 137, livre: 'Liber Usualis, 1961', fichier: 'gregobase-137.gabc' },
+    entete: String.raw`name: Kyrie XIII;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(d)ri(dc)e(dfEC.) ()*() e(e[ll:1]d/ffd)lé(c')i(d)son.(d.) <i>iij.</i>(::)
+Chri(g)ste(gvFED.gvFEC.) e(e[ll:1]d/ffd)lé(c')i(d)son.(d.) <i>iij.</i>(::)
+Ký(dh)ri(hg)e(hkJ'IG.) e(ih/jjh)lé(g')i(h)son.(h.) <i>ij.</i>(::)
+Ký(dh)ri(hg)e(hkJ'IG.ih/!jjvH'Ghh) <clear>*(,) (dhg/hkJ'IG.ih/jjvH'Ghh) <clear>**(,) (hvGF'ED.) e(ecd)lé(ff)i(d)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-13',
+    titre: 'Messe XIII : Glória',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2107, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2107.gabc' },
+    entete: String.raw`name: Gloria XIII;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`GLó(h)ri(gf)a(gh) in(g) ex(e')cél(f)sis(de) De(fvED)o.(d.) (::) Et(d) in(dh~) ter(h)ra(gh) pax(h') ho(h)mí(jj)ni(gh)bus(h.) (,) bo(h)nae(g') vo(f)lun(gh~)tá(h.)tis.(h.) (::) Lau(hg~)dá(g)mus(fe) te.(d.) (::) Be(c)ne(df)dí(f')ci(d)mus(cd) te.(d.) (::) Ad(h)o(gf)rá(g)mus(gh) te.(h.) (::) Glo(h')ri(j)fi(jk)cá(k)mus(ji) te.(h.) (::) Grá(h')ti(g)as(f) á(gh)gi(f')mus(g) ti(f.)bi(d.) (,) pro(c)pter(df~) ma(fg~)gnam(f) gló(fe)ri(d)am(cd~) tu(d.)am.(d.) (::) Dó(h')mi(g)ne(f) De(gh)us,(h.) (,) Rex(h) cae(gf)lé(gg)stis,(d.) (,) De(c)us(df) Pa(fg)ter(f) o(fe)mní(d)pot(cd)ens.(d.) (::) Dó(h')mi(g)ne(f) Fi(gh)li(h.) (,) u(h)ni(gf)gé(g)ni(fe)te(d.) (,) Je(ffe)su(cd) Chri(d.)ste.(d.) (::) Dó(h')mi(g)ne(f) De(gh)us,(h.) (,) A(hg~)gnus(f) De(gh)i,(h.) (,) Fí(h')li(g)us(f) Pa(gh)tris.(h.) (::) Qui(dhg) tol(ixhi)lis(h') pec(h)cá(g')ta(f) mun(gh~)di,(h.) (,) mi(f)se(gh)ré(hvGF')re(g) no(gf)bis.(d.) (::) Qui(dhg) tol(ixhi)lis(h') pec(h)cá(g')ta(f) mun(gh~)di,(h.) (,) sús(f)ci(gh)pe(h.) de(h')pre(f)ca(g')ti(e)ó(fg)nem(fe) no(d.)stram.(d.) (::) Qui(c) se(cd)des(d') ad(d) déx(f)te(fe)ram(de) Pa(dd)tris,(c.) (,) mi(e)se(fg)ré(fe)re(df) no(e[ll:1]d)bis.(d.) (::) Quó(c)ni(cd)am(dh) tu(h') so(g)lus(f) san(gh~)ctus.(h.) (::) Tu(dh) so(g)lus(f') Dó(g)mi(gh)nus.(h.) (::) Tu(dh) so(h')lus(g) Al(gh)tís(g)si(fe)mus,(d.) (,) Je(ffe)su(cd) Chri(d.)ste.(d.) (::) Cum(dh) San(g)cto(f') Spí(g)ri(gh)tu,(h.) (,) in(f) gló(gh)ri(h')a(h) De(hvGF')i(g) Pa(gf)tris.(d.) (::) A(ffvEC'd)men.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-13',
+    titre: 'Messe XIII : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1067, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1067.gabc' },
+    entete: String.raw`name: Sanctus XIII;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 7, gabc: String.raw`SAn(gh)ctus,(g.) *(,) San(ef)ctus,(d.) (,) San(e')ctus(g) (,) Dó(g')mi(h)nus(i') De(j)us(h') Sá(g)ba(fg)oth.(g.) (:) Ple(g')ni(i) sunt(j) cae(k')li(l) et(j') ter(k)ra(i.) (,) gló(j')ri(h)a(h) tu(g.)a.(g.) (:) Ho(h)sán(ge~)na(g) in(hi) ex(ivHG')cél(h)sis.(g.) (:) Be(g)ne(g')dí(h)ctus(g') qui(f) ve(fe)nit(d.) in(e) nó(eg)mi(e')ne(d) Dó(e')mi(g)ni.(g.) (:) Ho(g)sán(hj~)na(jvHGF') in(h) ex(hih)cél(g.)sis.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-13',
+    titre: 'Messe XIII : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2886, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2886.gabc' },
+    entete: String.raw`name: Agnus XIII;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 9, gabc: String.raw`A(de)gnus(dc) De(f)i,(e[ll:1]d..) <clear>*(,) qui(e) tol(g')lis(h) pec(ixhih')cá(g)ta(fvED') mun(c!efED'C)di :(d.) (;) mi(e)se(g')ré(h)re(dfE'DC') no(f)bis.(e[ll:1]d..) (::) 
+A(h)gnus(jk) De(jvIH'G)i,(h.) *(,) qui(ixhiH'G) tol(fvED'e)lis(d.) pec(e)cá(gh)ta(d) mun(ef)di :(evDC.) (;) mi(e')se(f)ré(evDC)re(d.) no(e/ghd'fvE'DC'f)bis.(e[ll:1]d..) (::) 
+A(de)gnus(dc) De(f)i,(e[ll:1]d..) <clear>*(,) qui(e) tol(g')lis(h) pec(ixhih')cá(g)ta(fvED') mun(c!efED'C)di :(d.) (;) do(e)na(g') no(h)bis(dfE'DC') pa(f)cem.(e[ll:1]d..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-13',
+    titre: 'Messe XIII : Ite, missa est',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 878, livre: 'Liber Usualis, 1961', fichier: 'gregobase-878.gabc' },
+    entete: String.raw`name: Ite XIII;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`I(d)te,(dc/dfEC.) () mis(e[ll:1]d/ffd)sa(cd) est.(d.) (::) (Z-)` },
+      { element: 12, gabc: String.raw`<sp>R/</sp>.() De(d)o(dc/dfEC.) () grá(e[ll:1]d/ffd)ti(cd)as.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-13',
+    titre: 'Messe XIII : Benedicámus Dómino',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2952, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2952.gabc' },
+    entete: String.raw`name: Benedicamus XIII;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: The Liber Usualis, 1961;`,
+    cle: 'c4',
+    pieces: [
+      { element: 14, gabc: String.raw`BE(d)ne(d)di(d)cá(dc)mus(dfEC.) Dó(e[ll:1]d/ffd)mi(cd)no.(d.) (::) (Z-)` },
+      { element: 15, gabc: String.raw`<sp>R/</sp>.() De(d)o(dc/dfEC.) grá(e[ll:1]d/ffd)ti(cd)as.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-14',
+    titre: 'Messe XIV (Iesu Redémptor) : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 441, livre: 'Liber Usualis, 1961', fichier: 'gregobase-441.gabc' },
+    entete: String.raw`name: Kyrie XIV;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(ghg/hgg)ri(d)e(dg../fgF'ED.) <clear>*(,) e(de!fg!hvhg)lé(f')i(g)son.(g.) <i>iij.</i>(::)
+Chri(hjji)ste(h!jj/hji//ghGF'ED.) (,) e(de!fg!hvhg)lé(f')i(g)son.(g.) <i>iij.</i>(::)
+Ký(g_[hl:1]k_[hl:1]j_[hl:1]/klKJ'j)ri(i)e(h/jkk//jkJH'hf.) (,) e(hjIH'Ghf)lé(h')i(h)son.(g.) <i>ij.</i>(::)
+Ký(g_[hl:1]k_[hl:1]j_[hl:1]/klKJ'j)ri(i)e(h/jkk) (,) (jkJH'h/jkk//jkJH'hf.) <clear>*(,) e(hjIH'Ghf)lé(h')i(h)son.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-14',
+    titre: 'Messe XIV : Glória',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 908, livre: 'Liber Usualis, 1961', fichier: 'gregobase-908.gabc' },
+    entete: String.raw`name: Gloria XIV;
+office-part: Kyriale;
+mode: 3;
+annotation: 3.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`GLó(jj)ri(h)a(h') in(g) ex(h)cél(ij)sis(h) De(hg)o.(gh..) (::) Et(g') in(h) ter(i!jwk)ra(j_i) pax(i) ho(ih)mí(j')ni(h)bus(g.) (,) bo(j)nae(hg) vo(h')lun(h)tá(gg)tis.(e.) (::) Lau(gh~)dá(hj)mus(hg) te.(gh..) (::) Be(g')ne(h)dí(ji)ci(jk)mus(j_i) te.(i.) (::) Ad(g')o(h)rá(hj)mus(hg) te.(gh..) (::) Glo(g')ri(h)fi(ji)cá(jk)mus(j_i) te.(i.) (::) Grá(i')ti(i)as(i_[oh:h]h) á(j)gi(h')mus(g) ti(hjh)bi(i.) (,) pro(e)pter(e[ll:1]d~) ma(g')gnam(h) gló(j')ri(h)am(g') tu(h)am.(g.) (::) Dó(j)mi(h')ne(g) De(hjh)us,(i.) (,) Rex(ei) cae(ivHG)lé(hjh)stis,(i.) (,) De(ik)us(i') Pa(i)ter(hi) o(ji)mní(hg)pot(h)ens.(g.) (::) Dó(e)mi(e[ll:1]d)ne(g) Fi(hi)li(i.) u(ik)ni(i')gé(i)ni(ih)te(h_i) (,) Je(gh)su(hj) Chri(hh)ste.(g.) (::) Dó(j)mi(h')ne(g) De(hjh)us,(i.) (,) A(ei)gnus(ivHG) De(hjh)i,(i.) (,) Fí(ei)li(i)us(ivHG) Pa(hjh)tris.(i.) (::) Qui(hih') tol(h)lis(h') pec(g)cá(hi)ta(i) mun(hh)di,(g.) (,) mi(i)se(ivHG)ré(i_[oh:h]h)re(jghvGF) no(de)bis.(e.) (::) Qui(hih') tol(h)lis(h') pec(g)cá(hi)ta(i) mun(hh)di,(g.) (,) sús(jj)ci(h)pe(h.) de(g')pre(h)ca(j')ti(h)ó(h')nem(g) no(hjh)stram.(i.) (::) Qui(i) se(ik)des(i') ad(h) déx(j)te(hg)ram(hi) Pa(hh)tris,(g.) (,) mi(i)se(ivHG)ré(i_[oh:h]h)re(jghvGF) no(de)bis.(e.) (::) Quó(j')ni(h)am(h') tu(i) so(h')lus(g) san(hjh)ctus.(i.) (::) Tu(ik) so(i)lus(h') Dó(j)mi(hg)nus.(i.) (::) Tu(i) so(ik)lus(i') Al(h)tís(j)si(hg)mus,(i.) (,) Je(g')su(h) Chri(gg)ste.(e.) (::) Cum(h) San(hi)cto(hg) Spí(hi)ri(h)tu,(h.) (,) in(e) gló(eh)ri(h)a(h') De(g)i(hi) Pa(gg)tris.(e.) (::) A(ehg/hjHG'gvFE)men.(de..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-14',
+    titre: 'Messe XIV : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2979, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2979.gabc' },
+    entete: String.raw`name: Sanctus XIV;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 7, gabc: String.raw`SAn(d!ew!fvECff)ctus,(e[ll:1]d..) *(,) San(fg!hvGFgg)ctus,(fe..) (,) San(d!ew!fvECff)ctus(e[ll:1]d..) (,) Dó(e')mi(g)nus(h) De(hvGF)us(e_[oh:h][ll:1]d) Sá(ege/fd)ba(ec)oth.(d.) (:) Ple(h')ni(g) sunt(h) cae(kvJIjk)li(h.) et(ixhiH'G) ter(fe)ra(d.) (,) gló(c')ri(e)a(g) tu(hvGF)a.(e[ll:1]d..) (:) Ho(ege/fd)sán(ec~)na(d.) (,) in(ce) ex(gh)cél(d!ew!fvECff)sis.(e[ll:1]d..) (:) Be(kvJIjk)ne(h)dí(h!iw!jvIGjj)ctus(ih..) (,) qui(ixhiH'G) ve(fe)nit(d.) (` + '`' + String.raw`) in(c') nó(e)mi(g')ne(h) Dó(hvGF)mi(e[ll:1]d)ni.(d.) (:) Ho(ege/fd)sán(ec~)na(d.) (,) in(ce) ex(gh)cél(d!ew!fvECff)sis.(e[ll:1]d..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-14',
+    titre: 'Messe XIV : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2076, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2076.gabc' },
+    entete: String.raw`name: Agnus XIV;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 9, gabc: String.raw`A(ggh)gnus(g) De(fe)i,(df!gv.) *(,) qui(gh) tol(hgg)lis(f) pec(hj)cá(ihj)ta(hg) mun(fg~)di :(g.) (;) mi(g)se(fg)ré(hf)re(ef) no(g.)bis.(g.) (::)
+A(h)gnus(gh) De(gf)i,(f.) *(,) qui(f) tol(hj)lis(j') pec(k)cá(ji)ta(h) mun(jj)di :(hg..) (;) mi(g)se(fg)ré(hf)re(ef) no(g.)bis.(g.) (::)
+A(ggh)gnus(g) De(fe)i,(df!gv.) *(,) qui(gh) tol(hgg)lis(f) pec(hj)cá(ihj)ta(hg) mun(fg~)di :(g.) (;) do(g)na(fg) no(hf)bis(ef) pa(g.)cem.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-14',
+    titre: 'Messe XIV : Ite, missa est',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2986, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2986.gabc' },
+    entete: String.raw`name: Ite XIV;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`I(ghg/hgg)te,(dg../fgF'ED.) (,) mis(de!fg!hvhg)sa(fg) est.(g.) (::) (Z-)` },
+      { element: 12, gabc: String.raw`~~~~~~~De(ghg/hgg)o(dg../fgF'ED.) (,) grá(de!fg!hvhg)ti(fg)as.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-15',
+    titre: 'Messe XV (Dominátor Deus) : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 393, livre: 'Liber Usualis, 1961', fichier: 'gregobase-393.gabc' },
+    entete: String.raw`name: Kyrie XV;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XI-XIII. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(gh)ri(g)e(gf) *() e(gvFE)lé(f_)i(g)son.(g.) (::)
+Ký(ce)ri(ef)e(fggf) e(gvFE)lé(f_)i(g)son.(g.) (::)
+Ký(gh)ri(g)e(gf) e(gvFE)lé(f_)i(g)son.(g.) (::)
+Chri(i')ste(h/iig/hf) e(gvFE)lé(f_)i(g)son.(g.) (::)
+Chri(f!gwhg)ste(g.) e(fge)lé(f_)i(g)son.(g.) (::)
+Chri(i')ste(h/iig/hf) e(gvFE)lé(f_)i(g)son.(g.) (::)
+Ký(i)ri(ij)e(jvIHiig/hf) e(gvFE)lé(f_)i(g)son.(g.) (::)
+Ký(e)ri(fg)e(g_[oh:h]f) e(hvGF'Efh)lé(f_0)i(g)son.(g.) (::)
+Ký(i)ri(hg)e(fe) *() e(i.h!iw!jvIH)lé(i')i(i)son.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-15',
+    titre: 'Messe XV : Glória',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2975, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2975.gabc' },
+    entete: String.raw`name: Gloria XV;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`GLó(e')ri(g)a(gh) in(h) ex(h')cél(g)sis(h') De(g)o.(e.) (::) Et(e') in(g) ter(h')ra(h) pax(g') ho(h)mí(i')ni(h)bus(h.) (,) bo(h)nae(h') vo(g)lun(h')tá(g)tis.(e.) (::) Lau(g)dá(h')mus(g) te.(e.) (::) Be(g)ne(gh)dí(h')ci(g)mus(g) te.(e.) (::) Ad(g)o(gh)rá(h')mus(g) te.(e.) (::) Glo(g)ri(h')fi(g)cá(h')mus(g) te.(e.) (::) Grá(e')ti(g)as(h') á(h)gi(g)mus(h') ti(i)bi(h.) (,) pro(h)pter(h') ma(h)gnam(h) gló(h')ri(g)am(h') tu(g)am.(e.) (::) Dó(e')mi(g)ne(h') De(h)us,(h') Rex(g) cae(h')lé(g)stis,(e.) (,) De(e)us(g') Pa(h)ter(g') o(h)mní(g')pot(e)ens.(e.) (::) Dó(e')mi(g)ne(h') Fi(h)li(h') u(g)ni(h)gé(i')ni(h)te(h.) (,) Je(g)su(h') Chri(g)ste.(e.) (::) Dó(e')mi(g)ne(h') De(g)us,(e.) (,) A(g)gnus(h') De(i)i,(h.) (,) Fí(h')li(g)us(h') Pa(g)tris.(e.) (::) Qui(e') tol(g)lis(h') pec(h)cá(g)ta(h') mun(i)di,(h.) (,) mi(h)se(h')ré(g)re(h') no(g)bis.(e.) (::) Qui(e') tol(g)lis(h') pec(h)cá(g)ta(h') mun(i)di,(h.) (,) sús(i')ci(h)pe(h') de(h)pre(h')ca(h)ti(h')ó(g)nem(h') no(g)stram.(e.) (::) Qui(e') se(g)des(h') ad(h) déx(h')te(g)ram(h') Pa(i)tris,(h.) (,) mi(h)se(h')ré(g)re(h') no(g)bis.(e.) (::) Quó(e')ni(g)am(h') tu(h) so(g)lus(h') san(g)ctus.(e.) (::) Tu(h) so(g')lus(h) Dó(g')mi(e)nus.(e.) (::) Tu(e') so(g)lus(h') Al(h)tís(g')si(e)mus,(e.) (,) Je(e')su(g) Chri(h_[oh:h]i_[oh:h]h_[oh:h])ste.(h.) (::) Cum(e) San(g')cto(h) Spí(i')ri(h)tu,(h.) (,) in(h) gló(h')ri(h)a(h) De(h')i(g) Pa(higge)tris.(e.) (::) A(e!fw!gvFE)men.(de..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-15',
+    titre: 'Messe XV : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 386, livre: 'Liber Usualis, 1961', fichier: 'gregobase-386.gabc' },
+    entete: String.raw`name: Sanctus XV;
+office-part: Kyriale;
+mode: 2;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 7, gabc: String.raw`SAn(eef~)ctus,(f.) *(,) San(gh)ctus,(f.) (,) San(g')ctus(i) (,) Dó(i')mi(g)nus(h') De(g)us(f) Sá(gf)ba(ef)oth.(f.) (:) Ple(e)ni(ef) sunt(f) cae(fe)li(g) et(hg) ter(ff)ra(e.) (,) gló(gf)ri(fe)a(ef) tu(f.)a.(f.) (:) Ho(f.g!hw!ij)sán(ii)na(fg!hvGF.) in(f) ex(fe)cél(ghf~)sis.(f.) (:) Be(e)ne(ef)dí(fg)ctus(f.) qui(h) ve(gf)nit(e.) (,) in(g) nó(i')mi(g)ne(h) Dó(gf)mi(ef)ni.(f.) (:) Ho(f.g!hw!ij)sán(ii)na(fg!hvGF.) in(f) ex(fe)cél(ghf~)sis.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-15',
+    titre: 'Messe XV : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 959, livre: 'Liber Usualis, 1961', fichier: 'gregobase-959.gabc' },
+    entete: String.raw`name: Agnus XV;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: (XII) XIV. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 9, gabc: String.raw`A(d')gnus(f) De(dce)i,(e.) *(,) qui(e) tol(dg~)lis(g') pec(h)cá(g)ta(fvED) mun(ef)di :(e.) (;) mi(g')se(f)ré(fe)re(cd) no(d!ewfd)bis.(d.) (::) 
+A(dh)gnus(hg) De(h)i,(d.) *(,) qui(f) tol(evD~C~)lis(d.) pec(eg)cá(gh)ta(dc) mun(efd~)di :(d.) (;) mi(h)se(gh)ré(hjI'Gijh)re(h.) no(def!hvGE'fd)bis.(d.) (::) 
+A(d')gnus(f) De(dce)i,(e.) *(,) qui(e) tol(dg~)lis(g') pec(h)cá(g)ta(fvED) mun(ef)di :(e.) (;) do(g')na(f) no(fe)bis(cd) pa(d!ewfd)cem.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-15',
+    titre: 'Messe XV : Ite, missa est',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 620, livre: 'Liber Usualis, 1961', fichier: 'gregobase-620.gabc' },
+    entete: String.raw`name: Ite XV/XVI;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'f3',
+    pieces: [
+      { element: 11, gabc: String.raw`I(e)te,(fh) mis(hg)sa(f) est.(g.) (::)` },
+      { element: 12, gabc: String.raw`<sp>R/</sp>. De(e)o(fh) grá(hg)ti(f)as.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-16',
+    titre: 'Messe XVI : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 545, livre: 'Liber Usualis, 1961', fichier: 'gregobase-545.gabc' },
+    entete: String.raw`name: Kyrie XVI;
+office-part: Kyriale;
+mode: 3;
+annotation: 3.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XI-XIII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(g)ri(hi)e(ii) *() e(g)lé(h_)i(i)son.(i.) <i>iij.</i>(::)
+Chri(k)ste(ij) e(h)lé(h_)i(i)son.(i.) <i>iij.</i>(::)
+Ký(g)ri(hi)e(ii) e(g)lé(h_)i(i)son.(i.) <i>ij.</i>(::)
+Ký(g)ri(hi)e(ii) *() e(g)lé(hj)i(h)son.(ighvGFE.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-16',
+    titre: 'Messe XVI : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2990, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2990.gabc' },
+    entete: String.raw`name: Sanctus XVI;
+office-part: Kyriale;
+mode: 2;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 4, gabc: String.raw`SAn(h)ctus,(fe) *(,) San(f)ctus,(hg) (,) San(f')ctus(e) (,) Dó(fh)mi(h)nus(h.) De(hg)us(f') Sá(g)ba(hi)oth.(i.) (:) Ple(i')ni(i) sunt(j') cae(i)li(h') et(h) ter(hg)ra(f.)  gló(g')ri(f)a(e) tu(fg)a.(g.) (:) Ho(i')sán(i)na(iivHG') in(g) ex(gf)cél(ghi)sis.(hg..) (:) Be(g')ne(i)dí(ij)ctus(i') qui(h) ve(hg)nit(f.) (,) in(h) nó(ghi)mi(hg)ne(fe) Dó(fg)mi(g)ni.(g.) (:) Ho(i')sán(i)na(iivHG') in(g) ex(gf)cél(e.f!gwh)sis.(gf..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-16',
+    titre: 'Messe XVI : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1336, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1336.gabc' },
+    entete: String.raw`name: Agnus XVI;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: X-XI. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 6, gabc: String.raw`A(eg)gnus(f) De(fe)i,(cd!eve[ll:1]d.0) (,) * qui(e') tol(g)lis(gh) pec(h')cá(h)ta(hg) mun(higg)di :(e.) (;) mi(g')se(f)ré(fe)re(dc) no(efd)bis.(d.) (::)
+A(e')gnus(g) De(gh)i,(h.) (,) * qui(h) tol(h')lis(h) pec(hg)cá(gi)ta(i) mun(hi)di :(h.) (;) mi(h)se(hg)ré(h)re(hih) no(gf)bis.(e.) (::)
+A(eg)gnus(f) De(fe)i,(cd!eve[ll:1]d.0) (,) * qui(e') tol(g)lis(gh) pec(h')cá(h)ta(hg) mun(higg)di :(e.) (;) do(g')na(f) no(fe)bis(dc) pa(efd)cem.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-16',
+    titre: 'Messe XVI : Ite, missa est',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 620, livre: 'Liber Usualis, 1961', fichier: 'gregobase-620.gabc' },
+    entete: String.raw`name: Ite XV/XVI;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'f3',
+    pieces: [
+      { element: 8, gabc: String.raw`I(e)te,(fh) mis(hg)sa(f) est.(g.) (::)` },
+      { element: 9, gabc: String.raw`<sp>R/</sp>. De(e)o(fh) grá(hg)ti(f)as.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-17',
+    titre: 'Messe XVII : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 272, livre: 'Liber Usualis, 1961', fichier: 'gregobase-272.gabc' },
+    entete: String.raw`name: Kyrie XVII;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: (X) XV-XVII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(c)ri(df)e(evDCdfdev.) <clear>*(,) e(ef!gvFE'Dcde)lé(f')i(e)son.(d.) <i>iij.</i>(::)
+Chri(fg!hvGF)ste(e[ll:1]d..) (,) e(ef!gvFE'Dcde)lé(f')i(e)son.(d.) <i>iij.</i>(::)
+Ký(h)ri(gh)e(h.0/[-0.5]jkJ'IH.) e(jvIHghi)lé(j')i(i)son.(h.) <i>ij.</i>(::) 
+Ký(h)ri(gh)e(h.0/[-0.5]jkJ'IH.jvIH'g/ijh.1) <clear>*(;) (hgh./jkJ'IH.jvIH'g/ijh.1) <clear>**(;) e(ixhg/hiHG'gv//efE'Dcde)lé(f')i(e)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-17',
+    titre: 'Messe XVII : Kýrie (autre mélodie)',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 168, livre: 'Liber Usualis, 1961', fichier: 'gregobase-168.gabc' },
+    entete: String.raw`name: Kyrie XVII C;
+office-part: Kyriale;
+mode: 6;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XIV. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 3, gabc: String.raw`KY(f)ri(gfg)e(h.) * e(ixjvIH'GhvF'E)lé(ghg')i(g)son.(f.) <i>iij.</i>(::)
+Chri(ixj)ste(jv.hi!jv.) e(ixjvIH'GhvF'E)lé(ghg')i(g)son.(f.) <i>iij.</i>(::)
+Ký(f)ri(hj)e(ixjjkij.) e(ixjvIH'GhvF'E)lé(ghg')i(g)son.(f.) <i>ij.</i>(::)
+Ký(f)ri(hj)e(ixjjkij.) <clear>*(,) (ixf!hjjkij.) e(ixjvIH'GhvF'E)lé(ghg')i(g)son.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-17',
+    titre: 'Messe XVII : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 871, livre: 'Liber Usualis, 1961', fichier: 'gregobase-871.gabc' },
+    entete: String.raw`name: Sanctus XVII;
+office-part: Kyriale;
+mode: 5;
+annotation: 5.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 6, gabc: String.raw`SAn(hhffe~)ctus,(d.) <clear>*(,) San(df/hhi)ctus,(h.) (,) San(hhffe~)ctus(d.) (,) Dó(f)mi(d')nus(f) De(hhi)us(h.) Sá(h!iw!jkI'H)ba(ih)oth.(h.) (:) Ple(h')ni(gxg) sunt(gxfgh) cae(gxhvGE')li(f) et(ef) ter(d_[oh:h]e_[oh:h]d_[oh:h])ra(d.) (,) gló(d)ri(fe)a(eh) tu(h_[oh:h]i_[oh:h]h_[oh:h])a.(h.) (:) Ho(h!iw!jkI'H)sán(ih~)na(gxfg!hvvGE') in(f) ex(ef)cél(d_[oh:h]e_[oh:h]d_[oh:h])sis.(d.) (:) Be(d)ne(fe)dí(eh)ctus(h') qui(h) ve(hi)nit(h.) (,) in(d) nó(fe)mi(eh)ne(h) Dó(hi)mi(h)ni.(h.) (:) Ho(h!iw!jkI'H)sán(ih~)na(gxfg!hvvGE') in(f) ex(ef)cél(d_[oh:h]e_[oh:h]d_[oh:h])sis.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-17',
+    titre: 'Messe XVII : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1137, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1137.gabc' },
+    entete: String.raw`name: Agnus XVII;
+office-part: Kyriale;
+mode: 5;
+annotation: 5.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 8, gabc: String.raw`A(hh)gnus(f) De(d_[oh:h]e_[oh:h]d_[oh:h])i,(d.) *(,) qui(df) tol(hhi)lis(h.) pec(ik)cá(kj)ta(ih) mun(i)di :(h.) (;) mi(h)se(f')ré(d)re(ef) no(d_[oh:h]e_[oh:h]d_[oh:h])bis.(d.) (::)
+A(ab)gnus(d) De(d_[oh:h]e_[oh:h]d_[oh:h])i,(d.) *(,) qui(df) tol(hhi)lis(h.) pec(ik)cá(kj)ta(ih) mun(i)di :(h.) (;) mi(h)se(f')ré(d)re(ef) no(d_[oh:h]e_[oh:h]d_[oh:h])bis.(d.) (::)
+A(hh)gnus(f) De(d_[oh:h]e_[oh:h]d_[oh:h])i,(d.) *(,) qui(df) tol(hhi)lis(h.) pec(ik)cá(kj)ta(ih) mun(i)di :(h.) (;) do(h)na(f') no(d)bis(ef) pa(d_[oh:h]e_[oh:h]d_[oh:h])cem.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-17',
+    titre: 'Messe XVII : Ite, missa est',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 620, livre: 'Liber Usualis, 1961', fichier: 'gregobase-620.gabc' },
+    entete: String.raw`name: Ite XV/XVI;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'f3',
+    pieces: [
+      { element: 10, gabc: String.raw`I(e)te,(fh) mis(hg)sa(f) est.(g.) (::)` },
+      { element: 11, gabc: String.raw`<sp>R/</sp>. De(e)o(fh) grá(hg)ti(f)as.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-18',
+    titre: 'Messe XVIII (Deus Génitor alme) : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2522, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2522.gabc' },
+    entete: String.raw`name: Kyrie XVIII;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(hhg)ri(fg)e(f') *() e(e)lé(f_)i(g)son.(g.) <i>iij.</i>(::)
+Chri(i)ste(ij) e(ih)lé(i')i(i)son.(g.) <i>iij.</i>(::)
+Ký(hhg)ri(fg)e(f') e(e)lé(f_)i(g)son.(g.) <i>ij.</i>(::)
+Ký(g!hwi)ri(fg)e(fe) *() e(ih/ijIH)lé(i')i(i)son.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-18',
+    titre: 'Messe XVIII : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 298, livre: 'Liber Usualis, 1961', fichier: 'gregobase-298.gabc' },
+    entete: String.raw`name: Sanctus XVIII;
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 4, gabc: String.raw`SAn(g)ctus,(gf..) *(,) San(g)ctus,(gf..) (,) San(e')ctus(f) Dó(g')mi(g)nus(g') De(g)us(g') Sá(g)ba(f)oth.(g.) (:) Ple(e')ni(f) sunt(g') cae(g)li(g') et(g) ter(g)ra(f.) gló(h')ri(g)a(g') tu(f)a.(e.) (:) Ho(e')sán(f)na(g') in(g) ex(g')cél(f)sis.(g.) (:) Be(e')ne(f)dí(g)ctus(g.) qui(g) ve(g)nit(g') in(f) nó(h')mi(g)ne(f') Dó(g)mi(f)ni.(e.) (:) Ho(c)sán(ef~)na(f') in(f) ex(g)cél(fe~)sis.(ef..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-18',
+    titre: 'Messe XVIII : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2412, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2412.gabc' },
+    entete: String.raw`name: Agnus XVIII;
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 6, gabc: String.raw`A(g')gnus(g) De(gh)i,(h.) *(,) qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) mi(g')se(h)ré(i')re(g) no(hg)bis.(g.) (::)
+A(g')gnus(g) De(gh)i,(h.) *(,) qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) mi(g')se(h)ré(i')re(g) no(hg)bis.(g.) (::)
+A(g')gnus(g) De(gh)i,(h.) *(,) qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) no(i')bis(g) pa(hg)cem.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-18',
+    titre: 'Messe XVIII : Ite, missa est',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 620, livre: 'Liber Usualis, 1961', fichier: 'gregobase-620.gabc' },
+    entete: String.raw`name: Ite XV/XVI;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'f3',
+    pieces: [
+      { element: 8, gabc: String.raw`I(e)te,(fh) mis(hg)sa(f) est.(g.) (::)` },
+      { element: 9, gabc: String.raw`<sp>R/</sp>. De(e)o(fh) grá(hg)ti(f)as.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-18',
+    titre: 'Messe XVIII : Benedicámus Dómino',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 16096, livre: 'Liber Usualis, 1961', fichier: 'gregobase-16096.gabc' },
+    entete: String.raw`name: Benedicamus II;
+office-part: Kyriale;
+mode: 5;
+annotation: 5.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`BE(j')ne(i)di(g')cá(h)mus(g.) Dó(ef!gvv//deDC.)(,)(jvIG'hg.//ef!gvv//deDC.)(,)(cdefe)mi(dc)no.(c.) (::) (z-)` },
+      { element: 12, gabc: String.raw`<sp>R/</sp>. De(jvIG'h)o(gv.//ef!gvv//deDC.) (,) (jvIG'hg.//ef!gvv//deDC.) (,) grá(cdefe)ti(dc)as.(c.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-18',
+    titre: 'Messe XVIII : Benedicámus Dómino (ad libitum)',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2227, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2227.gabc' },
+    entete: String.raw`name: Benedicamus (ad lib.);
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 14, gabc: String.raw`BE(h')ne(h)di(h)cá(fh)mus(h.) Dó(gh)mi(g)no.(gvFE.) (::)` },
+      { element: 15, gabc: String.raw`<sp>R/</sp>. De(h')o(h) grá(gh)ti(g)as.(gvFE.) (::)` }
+    ]
   }
 ];

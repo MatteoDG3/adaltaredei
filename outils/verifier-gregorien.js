@@ -224,9 +224,14 @@ module.exports = function (erreur, avertir) {
      en italique (« secreto », « ij. » : italique suivi d'un groupe sans note,
      vide ou barre), l'astérisque et la croix. Une syllabe en italique qui
      porte une note (formule des litanies : « o<i>ra</i> ») reste une parole.
-     Un texte au-dessus de la portée (<alt>…</alt>) n'est pas une parole. */
+     Un texte au-dessus de la portée (<alt>…</alt>), du code LaTeX (<v>…</v>)
+     et une seconde ligne de paroles entre crochets ([De-], Ite XII) ne sont
+     pas des paroles. */
   function paroles(gabc) {
-    return gabc.replace(/<alt>[^<]*<\/alt>/g, '').replace(/<i>[^<]*<\/i>(?=\s*\((?:[^)a-mA-M]*)\))/g, '')
+    return gabc.replace(/<alt>[^<]*<\/alt>/g, '')
+      .replace(/<v>[^<]*<\/v>/g, '')          // code LaTeX (espacement), sans texte
+      .replace(/\[[^\]]*\](?=[^(]*\()/g, '')   // [texte] avant les notes : seconde ligne de paroles (Deo grátias de l'Ite XII)
+      .replace(/<i>[^<]*<\/i>(?=\s*\((?:[^)a-mA-M]*)\))/g, '')
       .replace(/<i>[^<]*<\/i>(?=\s)/g, '')   // mention isolée devant le texte (« Ps. 50. »)
       .replace(/\([^)]*\)/g, '').replace(/<sp>[^<]*<\/sp>/g, '').replace(/<[^>]+>/g, '');
   }
@@ -322,9 +327,11 @@ module.exports = function (erreur, avertir) {
   }
   /* Seules harmonisations permises du texte : i pour j ; retrait d'un texte
      au-dessus de la portée écrit en anglais par le Liber Usualis
-     (<alt>All kneel…</alt> du Te Deum : la rubrique du site le dit en français) */
+     (<alt>All kneel…</alt> du Te Deum : la rubrique du site le dit en français) ;
+     retrait du code LaTeX <v>…</v>, consigne de mise en page de Gregorio sans
+     texte du livre, qu'exsurge afficherait (« \kern 6mm » de l'Ite XII) */
   function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
-  function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' '); }
+  function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' ').replace(/<v>[^<]*<\/v>/g, ''); }
 
   function comparer(p, ou, fichier) {
     var src = decouper(lire(fichier));
