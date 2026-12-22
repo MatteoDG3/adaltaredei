@@ -1,0 +1,30 @@
+exsurge — bibliothèque de rendu du chant grégorien (GABC vers SVG)
+=================================================================
+
+Seule bibliothèque du site, embarquée avec l'accord de l'utilisateur
+(22 décembre 2026). Règles : .claude/rules/gregorien.md.
+
+Dépôt d'origine : github.com/bbloomf/exsurge (paquet « exsurge-ts »)
+Version         : 2.8.7
+Commit          : 40a2f0188c3fcec956c5e74916899068df1b0f35 (20 novembre 2026)
+Fichier repris  : dist/exsurge.min.js (paquet UMD, variable globale exsurge),
+                  tel qu'il est enregistré dans ce commit, sans modification
+Objet git       : faf7f2c78862c86c424169d7515d0562a85de086
+SHA-256 (en LF) : bad3530c2be572cff57428b3a715c6cd45bbf2387ebaa57aa97d64240590385c
+                  (contrôlé par outils/verifier-gregorien.js)
+
+Licences :
+- LICENSE : licence MIT d'exsurge (Fr. Matthew Spencer, OSJ, 2016), qui
+  couvre exsurge.min.js, glyphes des notes carrées compris ;
+- LICENSE-OFL.txt : licence SIL OFL des glyphes NABC (neumes de Saint-Gall
+  et de Laon), copiée telle quelle avec le dépôt ; ces glyphes sont dans
+  des fichiers à part, que le site n'embarque pas.
+
+Le fichier exsurge.min.js finit par une ligne « sourceMappingURL » : les
+outils de développement du navigateur peuvent demander au site
+exsurge.min.js.map, qui n'est pas embarqué. Aucune autre requête : ni
+police, ni image, ni adresse extérieure (essai du 22 décembre 2026).
+
+Ne jamais modifier exsurge.min.js. Une nouvelle version se décide avec
+l'utilisateur : nouveau fichier du dépôt d'origine, nouveau commit et
+nouvelle empreinte ici et dans outils/verifier-gregorien.js.

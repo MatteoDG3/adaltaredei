@@ -85,6 +85,8 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 
 **Propre au Missel (missel.css)** : `.fenetre-piece`, fenêtre d'une pièce du jour (demande de l'utilisateur, 21/12) : papier du thème, filet `--filet-fort`, coins de 2 px, sans ombre ; titre de la pièce en capitales espacées sur filet rouge, croix `.croix-fermer` en deux traits d'encre, texte qui défile, bouton `.bouton` « Voir tout le propre » en bas. Largeur 46 rem au plus, hauteur 85 % de l'écran au plus.
 
+**Partition grégorienne (gregorien.css)** : bloc `.gregorien` sous le passage, filet fin au-dessus ; bouton `.bouton-gregorien` « Grégorien » en petites capitales et encre douce, signe « + » ou « − » à droite (`aria-expanded`), 44 px de haut, rouge au survol ; ouvert, légende en italique et en encre douce, puis la partition rendue par exsurge (seule bibliothèque du site) : police du texte au corps du texte, portée de 2,85 corps, neumes, portée et paroles en `--encre`, astérisques et signes ℣ ℟ en `--rouge`, trous des notes en `--papier`. Elle suit le thème sans être recalculée. Règles : `.claude/rules/gregorien.md`.
+
 ## 6. Accessibilité
 
 - Contraste AA dans les deux thèmes, contrôlé par `outils/contrastes.js`.

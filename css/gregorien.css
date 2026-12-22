@@ -1,0 +1,80 @@
+/* =========================================================================
+   gregorien.css — Partitions grégoriennes (js/gregorien.js)
+   -------------------------------------------------------------------------
+   Chargée seulement sur une page qui a des partitions, après la feuille de
+   la page. Règles : .claude/rules/gregorien.md ; charte : DESIGN.md.
+   ========================================================================= */
+
+/* Bloc sous le passage : un filet fin au-dessus, comme une partie dépliable */
+.gregorien {
+  margin: var(--espace-2) 0 var(--espace-3);
+  border-top: 1px solid var(--filet);
+}
+
+/* Bouton « Grégorien » : petites capitales, signe + ou − à droite pour
+   l'état (aria-expanded) ; ni cadre, ni aplat */
+.bouton-gregorien {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  width: 100%;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-1) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--encre-douce);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.intitule-gregorien {
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+.bouton-gregorien::after {
+  content: "+";
+  flex: none;
+  width: 1.2em;
+  text-align: center;
+  font-size: 1.2em;
+  line-height: 1;
+}
+.bouton-gregorien[aria-expanded="true"]::after { content: "\2212"; }
+.bouton-gregorien:hover .intitule-gregorien { color: var(--rouge); }
+.bouton-gregorien[aria-expanded="true"] { color: var(--encre); }
+
+/* Légende (nom de la pièce), en italique et en encre douce */
+.legende-gregorien {
+  margin: 0 0 var(--espace-2);
+  font-size: var(--taille-petite);
+  font-style: italic;
+  color: var(--encre-douce);
+}
+
+/* Partition : une ligne de portée par SVG, réduite à la colonne si besoin */
+.partition-gregorienne { padding-bottom: var(--espace-2); }
+.partition-gregorienne svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: var(--encre);          /* neumes (formes sans couleur propre) */
+}
+/* Couleurs repères données à exsurge (js/gregorien.js), remplacées par
+   celles du thème : la partition suit le thème et s'imprime en clair */
+.partition-gregorienne [fill="#010101"] { fill: var(--encre); }
+.partition-gregorienne [stroke="#010101"] { stroke: var(--encre); }
+.partition-gregorienne [fill="#030303"] { fill: var(--papier); }
+
+.echec-gregorien { font-style: italic; color: var(--encre-douce); }
+
+/* Impression : une partition ouverte s'imprime, sans son bouton ; une
+   partition repliée ne s'imprime pas (elle n'est pas calculée) */
+@media print {
+  .gregorien { border-top: 0; }
+  .bouton-gregorien { display: none; }
+  .partition-gregorienne svg { break-inside: avoid; }
+  .legende-gregorien { break-after: avoid; }
+}

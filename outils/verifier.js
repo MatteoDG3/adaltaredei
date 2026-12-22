@@ -26,6 +26,8 @@
      8. l'application web (sw.js à jour, manifeste, icônes, balises des
         pages publiques, comportement du service worker, dist/ sans
         référence d'application) : voir outils/verifier-application.js.
+     8 bis. les partitions grégoriennes et la bibliothèque exsurge : voir
+        outils/verifier-gregorien.js.
      9. l'en-tête : le même dans toutes les pages de la racine (nom, bouton
         du menu, navigation, thème), à la page courante près ; js/menu.js
         chargé juste après js/theme.js.
@@ -502,8 +504,16 @@ var INTERDITS = [
 ];
 var CITATIONS = /\b(?:[Pp]p?\.|[Pp]ages?|[Cc]hap\.|[Cc]hapitres?)(?:\s*\d+|\s+[IVXL]+\b)|§\s*\d|\bn°\s*\d/;
 
+/* Seule bibliothèque du site (exception de CLAUDE.md, § 4) : exsurge, dont le
+   code nomme les espaces de noms XML du SVG. Ce ne sont pas des adresses
+   contactées ; on les retire avant les contrôles. Son intégrité est
+   contrôlée par outils/verifier-gregorien.js. */
+var BIBLIOTHEQUE_EXSURGE = 'js/exsurge/exsurge.min.js';
+var ESPACES_DE_NOMS_SVG = /http:\/\/www\.w3\.org\/(2000\/svg|2000\/xmlns\/|1999\/xlink)/g;
+
 fichiersSite().forEach(function (rel) {
   var texte = lire(rel);
+  if (rel === BIBLIOTHEQUE_EXSURGE) texte = texte.replace(ESPACES_DE_NOMS_SVG, '');
   INTERDITS.forEach(function (i) {
     if (i.sauf && i.sauf.indexOf(rel) !== -1) return;
     if (i.motif.test(texte)) erreur(rel + ' : ' + i.message + ' interdit(e)');
@@ -540,6 +550,9 @@ var resultatMissel = require('./verifier-missel.js')(erreur, avertir, resultatOr
 /* 7 ter. Prières (js/prieres/) : contrôles détaillés dans outils/verifier-prieres.js */
 var resultatPrieres = require('./verifier-prieres.js')(erreur, avertir);
 
+/* 7 quater. Partitions grégoriennes : contrôles détaillés dans outils/verifier-gregorien.js */
+var resultatGregorien = require('./verifier-gregorien.js')(erreur, avertir);
+
 /* 8. Application web : contrôles détaillés dans outils/verifier-application.js
    (asynchrone : la simulation du service worker calcule des empreintes) */
 var resultatApplication;
@@ -565,6 +578,9 @@ function terminer() {
   }
   if (typeof resultatPrieres !== 'undefined') {
     console.log('Prières : ' + resultatPrieres.rubriques + ' rubriques, ' + resultatPrieres.prieres + ' prières, ' + resultatPrieres.textes + ' textes.');
+  }
+  if (typeof resultatGregorien !== 'undefined') {
+    console.log('Grégorien : ' + resultatGregorien.partitions + ' partition(s) ; ' + resultatGregorien.pages + ' page(s) chargent exsurge.');
   }
   if (typeof resultatApplication !== 'undefined') {
     console.log('Application : ' + resultatApplication.fichiers + ' fichiers en cache (' + (resultatApplication.poids / 1048576).toFixed(2) + ' Mo) ; simulation du service worker : ' + resultatApplication.simulation + '.');

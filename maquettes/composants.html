@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="../css/commun.css">
   <!-- ceremonial.css seulement pour la section « Propres au Cérémonial » -->
   <link rel="stylesheet" href="../css/ceremonial.css">
+  <!-- gregorien.css seulement pour la section « Partition grégorienne » -->
+  <link rel="stylesheet" href="../css/gregorien.css">
   <style>
     /* Mise en page de cette page de démonstration uniquement */
     .demo { max-width: 52rem; margin: 0 auto; padding: var(--espace-4) var(--marge-page) var(--espace-5); }
@@ -149,6 +151,19 @@
         </li>
       </ol>
       <p class="preparation">Contenu en préparation.</p>
+    </section>
+
+    <!-- 9. Partition grégorienne -->
+    <section class="demo-section">
+      <h2>Partition grégorienne (gregorien.css)</h2>
+      <div class="gregorien">
+        <button type="button" class="bouton-gregorien" aria-expanded="false"><span class="intitule-gregorien">Grégorien</span></button>
+      </div>
+      <div class="gregorien">
+        <button type="button" class="bouton-gregorien" aria-expanded="true"><span class="intitule-gregorien">Grégorien</span></button>
+        <p class="legende-gregorien">Nom de la pièce</p>
+      </div>
+      <p class="demo-classe">Classes : <code>.gregorien</code>, <code>.bouton-gregorien</code> (<code>aria-expanded</code> : signe + ou −), <code>.legende-gregorien</code>, <code>.partition-gregorienne</code>. Bloc placé par <code>js/gregorien.js</code> sous le passage, replié à l’ouverture de la page ; la partition, rendue par exsurge, n’est pas montrée ici (aucune partition d’essai publiée).</p>
     </section>
   </main>
 

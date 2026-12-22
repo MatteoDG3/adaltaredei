@@ -1,0 +1,306 @@
+/* =========================================================================
+   verifier-gregorien.js — Contrôles des partitions grégoriennes
+   -------------------------------------------------------------------------
+   Appelé par outils/verifier.js ; peut aussi se lancer seul :
+       node outils/verifier-gregorien.js
+   Règles : .claude/rules/gregorien.md.
+
+   Contrôle :
+     1. la bibliothèque js/exsurge/exsurge.min.js : identique au fichier du
+        commit d'origine (empreinte SHA-256), licences et provenance à côté ;
+     2. les fichiers de données js/gregorien/<section>.js : une variable
+        GREGORIEN_<SECTION> par fichier, connue de js/gregorien.js, chargée
+        par la page de sa section et par elle seule ;
+     3. les pages : une page charge exsurge si et seulement si elle a des
+        partitions ; ordre des balises (exsurge, données, js/gregorien.js,
+        après le script de la page) et feuille css/gregorien.css ;
+     4. chaque partition : champs permis, ancre existante dans sa page et
+        unique (aucune partition orpheline), origine complète (GregoBase :
+        numéro et livre ; photo : livre, photo et date de validation), livre
+        de 1962 au plus, périmètre (ni oraison, ni préface hors photo),
+        point G existant ;
+     5. les notes : identiques à celles du fichier de sources/gregorien/ ;
+        le texte chanté ne diffère que par la graphie i pour j ;
+     6. chaque GABC s'analyse avec exsurge, sous Node, sans erreur.
+   ========================================================================= */
+
+'use strict';
+
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+var crypto = require('crypto');
+
+/* Bibliothèque embarquée : bbloomf/exsurge, version 2.8.7, fichier
+   dist/exsurge.min.js du commit ci-dessous, non modifié (objet git
+   faf7f2c78862c86c424169d7515d0562a85de086) ; empreinte SHA-256 en LF */
+var EXSURGE = 'js/exsurge/exsurge.min.js';
+var EMPREINTE_EXSURGE = 'bad3530c2be572cff57428b3a715c6cd45bbf2387ebaa57aa97d64240590385c';
+var COMMIT_EXSURGE = '40a2f0188c3fcec956c5e74916899068df1b0f35';
+var FICHIERS_EXSURGE = ['js/exsurge/LICENSE', 'js/exsurge/LICENSE-OFL.txt', 'js/exsurge/PROVENANCE.txt'];
+
+/* Sections prises en charge : fichier de données, variable, page */
+var SECTIONS = {
+  missel: { fichier: 'js/gregorien/missel.js', variable: 'GREGORIEN_MISSEL', page: 'missel.html' },
+  prieres: { fichier: 'js/gregorien/prieres.js', variable: 'GREGORIEN_PRIERES', page: 'prieres.html' }
+};
+
+var CHAMPS_PARTITION = ['ancre', 'titre', 'origine', 'gabc', 'ref', 'note'];
+var CHAMPS_ORIGINE = {
+  gregobase: ['type', 'numero', 'livre', 'fichier'],
+  photo: ['type', 'livre', 'photo', 'fichier', 'validation']
+};
+/* Livres refusés : éditions postérieures à 1962 */
+var LIVRES_REFUSES = /triplex|novum|gregorian missal|liber cantualis|graduale simplex|1974|ordo cantus missae/i;
+/* Ancres hors périmètre : oraisons (exclues pour le moment) */
+var ORAISONS = /(^ordinaire-(collecte|secrete|postcommunion)$)|(-(collecte|secrete|postcommunion|oraison-sur-peuple)$)/;
+/* Préfaces : seulement d'après une photo validée */
+var PREFACES = /(^ordinaire-preface(-|$))|(-preface$)/;
+
+module.exports = function (erreur, avertir) {
+  avertir = avertir || function () {};
+  var RACINE = path.join(__dirname, '..');
+  function existe(rel) { return fs.existsSync(path.join(RACINE, rel)); }
+  function lire(rel) { return fs.readFileSync(path.join(RACINE, rel), 'utf8').replace(/\r\n/g, '\n'); }
+  var bilan = { partitions: 0, pages: 0 };
+
+  /* ---------- 1. Bibliothèque ---------- */
+  if (!existe(EXSURGE)) { erreur(EXSURGE + ' absent'); return bilan; }
+  // Empreinte calculée en LF, comme le fichier enregistré par git (la copie de
+  // travail peut être en CRLF sous Windows)
+  var empreinte = crypto.createHash('sha256').update(lire(EXSURGE), 'utf8').digest('hex');
+  if (empreinte !== EMPREINTE_EXSURGE) {
+    erreur(EXSURGE + ' : empreinte différente de celle du commit d’origine (le fichier ne se modifie jamais ; une nouvelle version se décide avec l’utilisateur)');
+  }
+  FICHIERS_EXSURGE.forEach(function (f) { if (!existe(f)) erreur(f + ' absent (licence ou provenance de la bibliothèque)'); });
+  if (existe('js/exsurge/PROVENANCE.txt') && lire('js/exsurge/PROVENANCE.txt').indexOf(COMMIT_EXSURGE) === -1) {
+    erreur('js/exsurge/PROVENANCE.txt : numéro du commit d’origine absent');
+  }
+  var autres = fs.readdirSync(path.join(RACINE, 'js/exsurge')).filter(function (n) {
+    return FICHIERS_EXSURGE.concat(EXSURGE).indexOf('js/exsurge/' + n) === -1;
+  });
+  if (autres.length) erreur('js/exsurge/ : fichier en trop (' + autres.join(', ') + ') : seul exsurge.min.js est embarqué');
+
+  /* exsurge sous Node, pour analyser les GABC (sans document : pas de mise en page) */
+  var ex = null;
+  try {
+    var bac = vm.createContext({ console: { log: function () {}, warn: function () {}, error: function () {} } });
+    vm.runInContext(lire(EXSURGE), bac, { filename: EXSURGE });
+    ex = bac.exsurge;
+  } catch (e) { erreur(EXSURGE + ' : ne se charge pas sous Node (' + e.message + ')'); }
+
+  /* ---------- 2. Fichiers de données ---------- */
+  var codeAffichage = existe('js/gregorien.js') ? lire('js/gregorien.js') : '';
+  if (!codeAffichage) erreur('js/gregorien.js absent');
+  if (!existe('css/gregorien.css')) erreur('css/gregorien.css absent');
+
+  var fichiersDonnees = existe('js/gregorien')
+    ? fs.readdirSync(path.join(RACINE, 'js/gregorien')).filter(function (n) { return /\.js$/.test(n); }).map(function (n) { return 'js/gregorien/' + n; })
+    : [];
+  var donneesParSection = {};
+  fichiersDonnees.forEach(function (f) {
+    var section = Object.keys(SECTIONS).filter(function (s) { return SECTIONS[s].fichier === f; })[0];
+    if (!section) { erreur(f + ' : section non prise en charge (ajouter sa page et la recherche de ses ancres à verifier-gregorien.js et à .claude/rules/gregorien.md)'); return; }
+    var def = SECTIONS[section];
+    var bac = vm.createContext({});
+    try { vm.runInContext(lire(f), bac, { filename: f }); } catch (e) { erreur(f + ' : ' + e.message); return; }
+    var noms = Object.keys(bac);
+    if (noms.length !== 1 || noms[0] !== def.variable) erreur(f + ' : une seule variable globale attendue, ' + def.variable + ' (trouvé : ' + noms.join(', ') + ')');
+    if (!Array.isArray(bac[def.variable])) { erreur(f + ' : ' + def.variable + ' doit être une liste de partitions'); return; }
+    if (codeAffichage.indexOf("'" + def.variable + "'") === -1) erreur('js/gregorien.js : variable ' + def.variable + ' absente de la liste DONNEES');
+    donneesParSection[section] = bac[def.variable];
+  });
+
+  /* ---------- 3. Pages ---------- */
+  var pages = fs.readdirSync(RACINE).filter(function (n) { return /\.html$/.test(n); });
+  pages.forEach(function (page) {
+    var html = lire(page);
+    var scripts = [];
+    html.replace(/<script\s+src="([^"]+)"[^>]*><\/script>/g, function (t, s) { scripts.push(s); return t; });
+    var chargeExsurge = scripts.indexOf(EXSURGE) !== -1;
+    var sectionsDeLaPage = Object.keys(SECTIONS).filter(function (s) { return SECTIONS[s].page === page; });
+    var donneesChargees = scripts.filter(function (s) { return /^js\/gregorien\//.test(s); });
+    var nbPartitions = 0;
+    donneesChargees.forEach(function (s) {
+      var section = Object.keys(SECTIONS).filter(function (k) { return SECTIONS[k].fichier === s; })[0];
+      if (!section || sectionsDeLaPage.indexOf(section) === -1) erreur(page + ' : charge ' + s + ', qui n’est pas le fichier de sa section');
+      else nbPartitions += (donneesParSection[section] || []).length;
+    });
+    if (!chargeExsurge && (donneesChargees.length || scripts.indexOf('js/gregorien.js') !== -1 || /css\/gregorien\.css/.test(html))) {
+      erreur(page + ' : partitions ou js/gregorien.js chargés sans ' + EXSURGE);
+    }
+    if (chargeExsurge) {
+      bilan.pages++;
+      if (!nbPartitions) erreur(page + ' : charge ' + EXSURGE + ' sans aucune partition (la bibliothèque ne se charge que sur les pages qui en ont)');
+      // Ordre : exsurge, puis les données, puis js/gregorien.js, en dernier
+      var attendu = [EXSURGE].concat(donneesChargees, ['js/gregorien.js']);
+      var fin = scripts.slice(scripts.length - attendu.length);
+      if (fin.join(' ') !== attendu.join(' ')) erreur(page + ' : les dernières balises <script> doivent être, dans l’ordre : ' + attendu.join(', '));
+      if (!/<link rel="stylesheet" href="css\/gregorien\.css">/.test(html)) erreur(page + ' : feuille css/gregorien.css absente');
+    }
+    sectionsDeLaPage.forEach(function (s) {
+      if ((donneesParSection[s] || []).length && donneesChargees.indexOf(SECTIONS[s].fichier) === -1) {
+        erreur(SECTIONS[s].fichier + ' : non chargé par ' + page + ' (partitions orphelines)');
+      }
+    });
+  });
+
+  /* ---------- 4. Ancres de chaque section ---------- */
+  function charger(page, filtre) {
+    var bac = vm.createContext({ console: console });
+    lire(page).replace(/<script\s+src="([^"]+)"[^>]*><\/script>/g, function (t, s) {
+      if (filtre.test(s)) vm.runInContext(lire(s), bac, { filename: s });
+      return t;
+    });
+    return bac;
+  }
+  var ANCRES = {};
+  if (donneesParSection.missel) {
+    var M = charger('missel.html', /^js\/donnees-missel\//);
+    var a = ANCRES.missel = {};
+    (M.MISSEL_ORDINAIRE || []).forEach(function (p) { a[p.id] = true; });
+    (M.MISSEL_PREFACES || []).forEach(function (p) { a['ordinaire-preface-' + p.id] = true; });
+    var CLES = ['introit', 'collecte', 'lectures', 'epitre', 'graduel', 'alleluia', 'trait', 'sequence', 'evangile',
+      'offertoire', 'secrete', 'preface', 'communicantes', 'hanc_igitur', 'communion', 'postcommunion', 'oraison_sur_peuple'];
+    (M.MISSEL_PROPRE || []).forEach(function (g) {
+      g.messes.forEach(function (m) {
+        CLES.forEach(function (c) { if (m[c]) a['propre-' + m.code + '-' + c.replace(/_/g, '-')] = true; });
+        Object.keys(m.temps_pascal || {}).forEach(function (c) { a['propre-' + m.code + '-temps-pascal-' + c.replace(/_/g, '-')] = true; });
+      });
+    });
+  }
+  if (donneesParSection.prieres) {
+    var P = charger('prieres.html', /^js\/prieres\//);
+    var b = ANCRES.prieres = {};
+    (P.PRIERES || []).forEach(function (r) { (r.prieres || []).forEach(function (p) { b[p.id] = true; }); });
+  }
+
+  /* Points G de A_VERIFIER.md */
+  var aVerifier = existe('A_VERIFIER.md') ? lire('A_VERIFIER.md') : '';
+  var pointsG = {};
+  aVerifier.replace(/\|\s*(G\d{2,})\s*\|/g, function (t, g) { pointsG[g] = true; return t; });
+
+  /* ---------- 5. Notes et texte, comparés au fichier source ---------- */
+  var dossierSources = 'sources/gregorien';
+  var sourcesPresentes = existe(dossierSources);
+  if (!sourcesPresentes && Object.keys(donneesParSection).some(function (s) { return donneesParSection[s].length; })) {
+    avertir(dossierSources + '/ absent (dossier hors de git) : notes non comparées aux fichiers sources');
+  }
+
+  /* Découpe un GABC : en-tête, puis suite des groupes de notes « (…) » et des
+     textes entre eux */
+  function decouper(gabc) {
+    var t = gabc.replace(/\r\n/g, '\n').replace(/^\uFEFF/, '').replace(/[ \t]+$/gm, '').replace(/\s+$/, '');
+    var m = t.match(/^([\s\S]*?\n)?%%[ \t]*\n/);
+    var entete = m ? (m[1] || '') : '';
+    var corps = m ? t.slice(m[0].length) : t;
+    var notes = [], textes = [];
+    var reste = corps.replace(/\(([^)]*)\)/g, function (tout, n) { notes.push(n); return '\u0000'; });
+    textes = reste.split('\u0000');
+    return { entete: entete, notes: notes, textes: textes };
+  }
+  /* Seule harmonisation permise du texte : i pour j */
+  function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
+
+  function comparer(p, ou, fichier) {
+    var src = decouper(lire(fichier));
+    var dat = decouper(p.gabc);
+    if (src.notes.length !== dat.notes.length) {
+      erreur(ou + ' : ' + dat.notes.length + ' groupes de notes au lieu de ' + src.notes.length + ' dans ' + fichier);
+      return;
+    }
+    for (var i = 0; i < src.notes.length; i++) {
+      if (src.notes[i] !== dat.notes[i]) {
+        erreur(ou + ' : notes différentes du fichier source au groupe ' + (i + 1) + ' (« ' + dat.notes[i] + ' » au lieu de « ' + src.notes[i] + ' »)');
+        return;
+      }
+    }
+    for (var j = 0; j < src.textes.length; j++) {
+      if (dat.textes[j] !== src.textes[j] && dat.textes[j] !== harmoniser(src.textes[j])) {
+        erreur(ou + ' : texte chanté modifié au-delà de la graphie i/j (« ' + dat.textes[j].trim() + ' » au lieu de « ' + src.textes[j].trim() + ' »)');
+        return;
+      }
+    }
+    if (dat.entete !== src.entete && dat.entete !== harmoniser(src.entete)) {
+      erreur(ou + ' : en-tête GABC différent de celui du fichier source');
+    }
+  }
+
+  function annee(livre) {
+    var m = String(livre).match(/\b(1[5-9]\d\d|20\d\d)\b/g);
+    return m ? Math.max.apply(null, m.map(Number)) : null;
+  }
+
+  Object.keys(donneesParSection).forEach(function (section) {
+    var vues = {};
+    donneesParSection[section].forEach(function (p, i) {
+      var ou = SECTIONS[section].fichier + ' [' + i + ']' + (p && p.ancre ? ' (' + p.ancre + ')' : '');
+      bilan.partitions++;
+      if (!p || typeof p !== 'object') { erreur(ou + ' : partition invalide'); return; }
+      Object.keys(p).forEach(function (k) { if (CHAMPS_PARTITION.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
+      ['ancre', 'titre', 'origine', 'gabc'].forEach(function (k) { if (!p[k]) erreur(ou + ' : champ « ' + k + ' » manquant'); });
+
+      // Ancre : existante, unique, dans le périmètre
+      if (p.ancre) {
+        if (!/^[a-z0-9-]+$/.test(p.ancre)) erreur(ou + ' : ancre mal formée');
+        if (!(ANCRES[section] || {})[p.ancre]) erreur(ou + ' : ancre inexistante dans ' + SECTIONS[section].page + ' (partition orpheline)');
+        if (vues[p.ancre]) erreur(ou + ' : deux partitions sous la même ancre');
+        vues[p.ancre] = true;
+        if (ORAISONS.test(p.ancre)) erreur(ou + ' : oraison chantée, hors du périmètre actuel');
+        if (PREFACES.test(p.ancre) && !(p.origine && p.origine.type === 'photo')) erreur(ou + ' : une préface ne vient que d’une photo validée, jamais de GregoBase');
+      }
+
+      // Origine
+      var o = p.origine;
+      if (o) {
+        var champs = CHAMPS_ORIGINE[o.type];
+        if (!champs) erreur(ou + ' : origine.type vaut « gregobase » ou « photo »');
+        else {
+          Object.keys(o).forEach(function (k) { if (champs.indexOf(k) === -1) erreur(ou + ' : champ d’origine inconnu « ' + k + ' »'); });
+          champs.forEach(function (k) { if (!o[k]) erreur(ou + ' : origine.' + k + ' manquant'); });
+          var an = annee(o.livre);
+          if (!an) erreur(ou + ' : année du livre absente de origine.livre');
+          else if (an > 1962) erreur(ou + ' : livre postérieur à 1962');
+          if (LIVRES_REFUSES.test(o.livre || '')) erreur(ou + ' : livre postérieur à 1962 (« ' + o.livre + ' »)');
+          if (o.type === 'gregobase') {
+            if (!(Number.isInteger(o.numero) && o.numero > 0)) erreur(ou + ' : origine.numero doit être le numéro GregoBase (entier)');
+            if (o.fichier && o.fichier !== 'gregobase-' + o.numero + '.gabc') erreur(ou + ' : origine.fichier doit s’appeler « gregobase-' + o.numero + '.gabc »');
+          }
+          if (o.type === 'photo') {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(o.validation || '')) erreur(ou + ' : origine.validation est la date de validation, AAAA-MM-JJ');
+            (Array.isArray(o.photo) ? o.photo : [o.photo]).forEach(function (ph) {
+              if (sourcesPresentes && ph && !existe(dossierSources + '/' + ph)) erreur(ou + ' : photo absente de ' + dossierSources + '/ (« ' + ph + ' »)');
+            });
+          }
+          if (o.fichier && sourcesPresentes) {
+            var fichier = dossierSources + '/' + o.fichier;
+            if (!existe(fichier)) erreur(ou + ' : fichier source absent (« ' + fichier + ' »)');
+            else if (p.gabc) comparer(p, ou, fichier);
+          }
+        }
+      }
+
+      if (p.ref && !pointsG[p.ref]) erreur(ou + ' : point ' + p.ref + ' absent de A_VERIFIER.md');
+
+      // Analyse par exsurge
+      if (ex && p.gabc) {
+        try {
+          var ctxt = new ex.ChantContext();
+          var m = ex.Gabc.createMappingsFromSource(ctxt, p.gabc);
+          if (!m.length) erreur(ou + ' : GABC vide pour exsurge');
+        } catch (e) { erreur(ou + ' : exsurge n’analyse pas le GABC (' + e.message + ')'); }
+      }
+    });
+  });
+
+  return bilan;
+};
+
+/* Lancé seul */
+if (require.main === module) {
+  var nb = 0;
+  var r = module.exports(function (m) { nb++; console.log('ERREUR : ' + m); }, function (m) { console.log('Avertissement : ' + m); });
+  console.log('Grégorien : ' + r.partitions + ' partition(s), ' + r.pages + ' page(s) qui chargent exsurge.');
+  console.log(nb ? nb + ' erreur(s).' : 'Aucune erreur.');
+  process.exit(nb ? 1 : 0);
+}
