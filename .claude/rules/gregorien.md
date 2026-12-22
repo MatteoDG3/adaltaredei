@@ -16,7 +16,8 @@ Des partitions en notation carrée, rendues par la bibliothèque exsurge (GABC v
 
 | Phase | Contenu | État |
 |---|---|---|
-| 0 | installation : bibliothèque, affichage, format des données, contrôles ; aucune partition | livrée le 22/12, à valider |
+| 0 | installation : bibliothèque, affichage, format des données, contrôles ; aucune partition | validée le 22/12 (choix de présentation gardés, voir « Affichage ») |
+| 1 | Prières, bénédiction de la table (`benediction-de-la-table`) : pièces du texte du site, d'après le document de Nursie (2008), transcription validée le 22/12 ; G01 ; affichage « Grégorien » dans les réglages (demande de l'utilisateur, 22/12) ; repas du soir ajouté (demande de l'utilisateur, transcription validée le 22/12 : *Memóriam* coupé à l'astérisque entre ℣ et ℟, *Glória Patri* en intonation seule comme imprimé, *Retribúere* à *Fidélium* repris de la forme de midi, à quoi le document renvoie) | livrée le 22/12 |
 | intermédiaires | une phase par demande de l'utilisateur (tout sauf préfaces et oraisons) | à venir |
 | dernière | préfaces chantées, transcrites des photos de l'utilisateur | quand l'utilisateur annonce qu'il a le livre |
 
@@ -34,11 +35,11 @@ Préfaces demandées avant la dernière phase : inscrites dans `SUIVI.md` sous �
 | Fichier | Rôle |
 |---|---|
 | `js/exsurge/` | la bibliothèque, ses licences, sa provenance |
-| `js/gregorien.js` | affichage : place les blocs, bouton, rendu à la première ouverture, recalcul à la largeur |
-| `css/gregorien.css` | bouton, légende, partition ; couleurs du thème ; impression |
+| `js/gregorien.js` | affichage « Grégorien » : place les zones des pièces dans les éléments marqués, dessin quand elles deviennent visibles, recalcul à la largeur |
+| `css/gregorien.css` | zones des pièces, texte masqué à l'œil ; couleurs du thème ; impression |
 | `js/gregorien/<section>.js` | données d'une section : `GREGORIEN_MISSEL` (`missel.js`), `GREGORIEN_PRIERES` (`prieres.js`) |
 | `outils/verifier-gregorien.js` | contrôles, appelés par `outils/verifier.js` |
-| `sources/gregorien/` | hors de git : fichiers GABC de GregoBase tels que téléchargés, photos, transcriptions ; jamais publiés |
+| `sources/gregorien/` | hors de git : fichiers GABC de GregoBase tels que téléchargés, photos, documents accordés, transcriptions ; jamais publiés |
 
 ## Chargement dans une page
 
@@ -51,47 +52,61 @@ Seulement sur une page qui a au moins une partition (contrôlé) :
 ## Format des données
 
 ```js
-var GREGORIEN_MISSEL = [
+var GREGORIEN_PRIERES = [
   {
-    ancre: 'ordinaire-kyrie',         // ancre existante du passage (voir « Place »)
-    titre: 'Kyrie IX, Cum iubilo',    // légende sous le bouton ouvert, et nom pour les lecteurs d'écran
-    origine: {                        // une des deux formes
+    ancre: 'benediction-de-la-table', // ancre existante du passage (voir « Place »)
+    titre: 'Benedíctio mensæ',        // nom de la partition (documentation)
+    origine: {                        // une des trois formes
       type: 'gregobase', numero: 1234, livre: 'Liber Usualis, 1961',
       fichier: 'gregobase-1234.gabc'  // dans sources/gregorien/
       // ou : type: 'photo', livre: 'Titre, année, éditeur', photo: 'nom.jpg' (ou liste),
       //      fichier: 'nom.gabc', validation: 'AAAA-MM-JJ'
+      // ou : type: 'document', livre: 'Titre, éditeur, année', document: 'nom.pdf',
+      //      pages: '3 à 10', fichier: 'nom.gabc', validation: 'AAAA-MM-JJ'
     },
     ref: 'G01',                       // facultatif : point « à vérifier »
     note: '…',                        // facultatif : écart de mots signalé, non affiché
-    gabc: String.raw`name: …;
-%%
-(c4) …`                               // fichier source entier, en-tête compris
+    entete: String.raw`name: …;
+initial-style: 1;`,                   // en-tête du fichier source, jusqu'avant « %% »
+    cle: 'c3',                        // clé du fichier source, sans parenthèses
+    pieces: [                         // dans l'ordre du texte
+      { element: 3, gabc: String.raw`Be(h)ne(h)dí(h')ci(f)te.(f.) (::)` },
+      …
+    ]
   }
 ];
 ```
 
-- `gabc` : contenu du fichier de `sources/gregorien/`, en-tête compris (mode, `initial-style`, lignes de portée, lus par exsurge). `String.raw` garde les barres obliques inverses telles quelles. Seule harmonisation permise, hors des parenthèses : *i* pour *j*. Les notes restent identiques (contrôlé groupe par groupe).
+- `pieces` : le corps du fichier de `sources/gregorien/`, découpé en pièces, une par élément du texte du site qui se chante. `element` : numéro de l'élément dans la liste `elements` de la prière (ou de la partie du Missel), compté à partir de 0 ; ni rubrique, ni intertitre ; chaque élément une fois, dans l'ordre. En-tête, clé et pièces mises bout à bout redonnent le fichier source : notes identiques groupe par groupe, texte modifié seulement de *j* en *i* (et blancs), contrôlé. `String.raw` garde les barres obliques inverses.
+- Paroles d'une pièce = latin de son élément, aux accents, à la ponctuation, à la casse et aux graphies *i/j*, *æ/ae* près (contrôlé) ; pour un renvoi (*Glória Patri*, *Pater noster*), elles commencent par son texte et suivent la prière appelée. Un écart de mots se signale à l'utilisateur et s'écrit dans `note` ; la pièce n'est pas intégrée sur un élément dont le texte diffère.
+- Un élément du texte sans mélodie dans la source (réponse non notée, prière dite en secret) n'a pas de pièce : il reste en latin dans l'affichage « Grégorien ».
+- ℣ et ℟ s'écrivent `<sp>V/</sp>` et `<sp>R/</sp>` (exsurge les rend « V. » et « R. » en rouge) ; une mention imprimée en italique (*secreto*) : `<i>…</i>()`.
 - Livre de 1962 au plus (année lue dans `livre`) ; refusés : Graduale de 1974, *Triplex*, *Novum*, *Gregorian Missal*, *Liber cantualis*, *Graduale simplex*.
 - Préface : `origine.type` vaut `photo` (contrôlé). Oraison : refusée (contrôlé).
+- Origine `document` : partition imprimée dans un document que l'utilisateur fournit (PDF), transcrite en GABC telle qu'imprimée et validée ligne par ligne comme une photo (rendu présenté sous chaque ligne du document). Accordée document par document par l'utilisateur, même postérieur à 1962, quand aucune édition de 1962 au plus ne donne la pièce : liste `DOCUMENTS_ACCORDES` de `verifier-gregorien.js`, avec la date de l'accord ; le document est copié dans `sources/gregorien/`. Accordé : `benedictiones-mensae.pdf` (*Benedictiones mensæ*, monastère Saint-Benoît de Nursie, 2008, composé avec Gregorio ; même fichier que `sources/prieres/benedictiones-mensae.pdf`), le 22/12, pour la bénédiction de la table, absente de GregoBase.
 
-## Place du bouton dans chaque onglet
+## Affichage « Grégorien » (demande de l'utilisateur, 22/12)
 
-Le bloc se place **à la fin** de l'élément du contenu principal (`<main>`) qui porte l'ancre, donc sous le passage :
+- Un réglage de la page, comme le latin seul ou le français seul : **Prières**, Affichage : « Latin et français », « Latin seul », « Français seul », « Grégorien » ; mémorisé avec les autres réglages (`ad-altare-dei-prieres`). La page met la classe `affichage-gregorien` sur `<body>` (avec `affichage-la`) et marque chaque élément de la prière de sa vue seule `data-element="<numéro>"` (`js/prieres.js`).
+- Chaque pièce prend la place du texte de son élément, à sa place : les rubriques restent entre les pièces, en rouge ; un élément sans pièce reste en latin ; une prière sans partition affiche en tête « Pas de partition grégorienne pour cette prière : texte latin. » (italique, encre douce). Rien dans le sommaire ni dans la fenêtre d'une prière appelée (latin seul).
+- Accessibilité : le texte d'un élément qui a sa pièce est masqué à l'œil seulement (lu par les lecteurs d'écran) ; zone `role="img"` « Partition grégorienne », SVG masqués aux lecteurs d'écran.
+- Dessin d'une pièce quand sa zone devient visible (choix du réglage), puis quand la largeur de la colonne change (`ResizeObserver`, 150 ms) ; une seule mise en page à la fois. La page reconstruit son contenu (autre prière) : un `MutationObserver` remet les zones.
+- Sans grande initiale (une pièce se lit comme le texte qu'elle remplace) ; portée sur toute la largeur de la colonne.
+- Police : celle du texte qui entoure la partition (EB Garamond), au corps du texte ; portée de 2,85 corps (intervalle d'environ 9 px).
+- Couleurs : exsurge reçoit des couleurs repères (`#010101` encre, `#030303` papier) que `css/gregorien.css` remplace par `--encre` et `--papier` ; texte en `var(--encre)` et rouge (astérisques, signes ℣ ℟, mentions) en `var(--rouge)` dans la feuille interne du SVG. La partition suit le thème sans recalcul et s'imprime en clair.
+- Impression : l'affichage « Grégorien » s'imprime tel quel, coupure possible entre deux lignes de portée.
+- Ni lecture audio, ni image, PDF ou SVG copiés : le GABC seul, rendu par exsurge.
+- Choix gardés de la phase 0 : portée de 2,85 corps ; encre pour portée, neumes et paroles, rouge pour astérisques, ℣ et ℟. Le bouton « Grégorien » replié sous le passage (phase 0) est remplacé par ce réglage (22/12).
+- **Missel** : à la première partition demandée, même réglage (quatrième choix de l'affichage) et éléments marqués `data-element` dans `js/missel.js` ; `elementsDe` de `verifier-gregorien.js` trouve déjà les éléments d'une partie de l'Ordinaire (pièces du propre : à ajouter).
+
+## Place des partitions dans chaque onglet
+
+La partition se rattache à l'élément du contenu principal (`<main>`) qui porte l'ancre ; ses pièces, aux éléments de ce passage :
 - **Missel, Ordinaire** : la partie (`ordinaire-<partie>` : Kyrie, Gloria, Credo, Sanctus, Agnus Dei, dialogues…) ; préface : `ordinaire-preface-<code>` (photo seulement).
 - **Missel, Propre** : la pièce (`propre-<code>-<pièce>` : introït, graduel, alléluia, trait, séquence, offertoire, communion ; `propre-<code>-temps-pascal-<pièce>`). Rien dans la fenêtre des pièces du jour, ni dans la liste.
-- **Prières** : la prière, dans sa vue seule (`<article data-priere="<ancre>">`) ; rien dans le sommaire ni dans la fenêtre d'une prière appelée.
+- **Prières** : la prière, dans sa vue seule (`<article data-priere="<ancre>">`).
 - **Cérémonial** : non pris en charge (pas de texte chanté en entier) ; à ajouter à la première demande (recherche des ancres dans `verifier-gregorien.js`, entrée dans `SECTIONS`, variable dans `js/gregorien.js`).
 - **Accueil (Ordo)** : jamais de partition ni de texte du Missel ; le lien de l'Ordo mène au passage dans sa page.
-
-## Affichage
-
-- Bouton `<button class="bouton-gregorien" aria-expanded aria-controls>` : « Grégorien » en petites capitales, signe + ou − à droite, filet fin au-dessus, 44 px de haut ; replié à l'ouverture de la page ; clavier natif (Entrée, Espace) ; le même bouton replie.
-- Ouvert : légende (`titre`) en italique et en encre douce, puis la partition, un SVG par ligne de portée (`role="img"` et `aria-label` sur la zone, SVG masqués aux lecteurs d'écran : le texte est déjà sur la page).
-- Calcul à la première ouverture ; recalcul quand la largeur de la colonne change (`ResizeObserver`, 150 ms) ; une seule mise en page à la fois. La page reconstruit son contenu (vue, réglage) : un `MutationObserver` remet le bloc, rouvert s'il l'était.
-- Police : celle du texte qui entoure la partition (EB Garamond), au corps du texte (19 px, 18 px dès 768 px) ; portée de 2,85 corps (intervalle d'environ 9 px).
-- Couleurs : exsurge reçoit des couleurs repères (`#010101` encre, `#030303` papier) que `css/gregorien.css` remplace par `--encre` et `--papier` ; texte en `var(--encre)` et rouge (astérisques, signes ℣ ℟, mentions) en `var(--rouge)` dans la feuille interne du SVG. La partition suit le thème sans recalcul et s'imprime en clair.
-- Impression : une partition ouverte s'imprime sans son bouton, coupure possible entre deux lignes de portée ; une partition repliée ne s'imprime pas.
-- Ni lecture audio, ni image, PDF ou SVG copiés : le GABC seul, rendu par exsurge.
 
 ## Déroulement d'une demande (phases intermédiaires)
 
@@ -99,7 +114,7 @@ Le bloc se place **à la fin** de l'élément du contenu principal (`<main>`) qu
 2. Demander chaque fois la mélodie ou le ton voulu, en listant ceux qui existent (même si l'utilisateur a choisi pour une autre pièce) ; s'il n'y en a qu'un, l'annoncer.
 3. Récupérer le GABC sur GregoBase (transcriptions CC0, version du *Graduale Romanum* ou du *Liber Usualis* de 1961, ou antérieure) ; noter son numéro et le livre ; enregistrer le fichier tel quel dans `sources/gregorien/gregobase-<numéro>.gabc`. Site inaccessible : donner le lien de la pièce et attendre que l'utilisateur dépose le fichier.
 4. Comparer le texte chanté au texte du site, signaler tout écart de mots (champ `note`), harmoniser seulement *i* pour *j*.
-5. Intégrer ; `generer-sw.js`, `assembler.js`, `verifier.js` ; captures à 375 et 1280 px, deux thèmes, repliée puis ouverte.
+5. Intégrer (une pièce par élément du texte) ; `generer-sw.js`, `assembler.js`, `verifier.js` ; captures à 375 et 1280 px, deux thèmes, affichage « Grégorien » et un autre affichage.
 6. Montrer, proposer un commit, attendre la validation ; aucun push sans accord.
 
 ## Dernière phase : préfaces sur photo
@@ -121,4 +136,4 @@ Numérotés G01, G02… dans `A_VERIFIER.md` ; une partition qui en dépend port
 
 ## Contrôles (`node outils/verifier-gregorien.js`, appelé par `verifier.js`)
 
-Bibliothèque intacte (empreinte, licences, provenance, aucun fichier en trop) ; une variable par fichier de données, connue de `js/gregorien.js`, chargée par sa page seule ; exsurge chargé si et seulement si la page a des partitions, balises dans l'ordre, feuille présente ; chaque partition : champs permis, ancre existante et unique (aucune orpheline), origine complète, livre de 1962 au plus, ni oraison ni préface hors photo, point G existant ; notes identiques au fichier de `sources/gregorien/` et texte modifié seulement de *j* en *i* (sans ce dossier, avertissement) ; GABC analysé par exsurge sous Node sans erreur.
+Bibliothèque intacte (empreinte, licences, provenance, aucun fichier en trop) ; une variable par fichier de données, connue de `js/gregorien.js`, chargée par sa page seule ; exsurge chargé si et seulement si la page a des partitions, balises dans l'ordre, feuille présente ; chaque partition : champs permis, ancre existante et unique (aucune orpheline), origine complète (document présent dans `sources/gregorien/`), livre de 1962 au plus sauf document accordé, ni oraison ni préface hors photo, point G existant ; pièces sur des éléments existants qui ont un latin, dans l'ordre, une fois chacun, paroles égales au latin de l'élément (renvoi : son début, puis la prière appelée) ; en-tête, clé et pièces bout à bout : notes identiques au fichier de `sources/gregorien/` et texte modifié seulement de *j* en *i* (sans ce dossier, avertissement) ; chaque pièce analysée par exsurge sous Node sans erreur.

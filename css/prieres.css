@@ -152,6 +152,16 @@
 .questions ul { margin: 0; padding-left: 1.2em; list-style-type: '– '; }
 .questions li { margin-bottom: 0.3em; }
 
+/* Affichage « Grégorien » : une prière sans partition le dit, en encre
+   douce, sous son titre (le texte reste en latin) */
+.sans-partition { display: none; }
+.affichage-gregorien .priere:not(:has(.piece-gregorienne)) .sans-partition {
+  display: block;
+  margin: 0 0 var(--espace-3);
+  font-style: italic;
+  color: var(--encre-douce);
+}
+
 /* Prière appelée par une autre : lien vers son texte */
 .lien-priere { display: inline-block; padding: 0.3em 0; }
 

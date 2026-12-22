@@ -12,6 +12,7 @@
   <!-- Composants partagés avec le Missel, puis ce qui est propre à la page -->
   <link rel="stylesheet" href="css/missel.css">
   <link rel="stylesheet" href="css/prieres.css">
+  <link rel="stylesheet" href="css/gregorien.css">
   <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
   <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
   <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
@@ -62,6 +63,7 @@
           <label class="case"><input type="radio" name="affichage" value="bilingue" checked> Latin et français</label>
           <label class="case"><input type="radio" name="affichage" value="la"> Latin seul</label>
           <label class="case"><input type="radio" name="affichage" value="fr"> Français seul</label>
+          <label class="case"><input type="radio" name="affichage" value="gregorien"> Grégorien</label>
         </fieldset>
       </form>
 
@@ -113,5 +115,8 @@
   <script src="js/prieres/prieres.js"></script>
   <script src="js/textes.js"></script>
   <script src="js/prieres.js"></script>
+  <script src="js/exsurge/exsurge.min.js"></script>
+  <script src="js/gregorien/prieres.js"></script>
+  <script src="js/gregorien.js"></script>
 </body>
 </html>

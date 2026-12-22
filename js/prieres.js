@@ -9,7 +9,11 @@
         et suivante ; dans la colonne de gauche, les prières de sa rubrique.
         Le bouton « retour » du navigateur ramène au sommaire ;
      3. applique l'affichage choisi (latin et français, latin seul, français
-        seul) et le mémorise (localStorage, dans un try/catch) ;
+        seul, grégorien) et le mémorise (localStorage, dans un try/catch).
+        « Grégorien » : le latin seul, plus la classe affichage-gregorien sur
+        <body> ; js/gregorien.js met alors les partitions à la place du texte
+        des éléments qui en ont une (éléments de la prière marqués
+        data-element="<numéro>") ;
      4. ouvre dans une fenêtre une prière appelée par une autre (l'Ave Maria
         de l'Angélus) ;
      5. rosaire : affiche le mystère choisi dans les deux menus (série du jour
@@ -25,6 +29,11 @@
   var reglages = { affichage: 'bilingue' };
   var echapper = Textes.echapper;
 
+  /* Les trois affichages de Textes, plus « Grégorien », propre aux Prières */
+  var AFFICHAGES = Textes.AFFICHAGES.concat('gregorien');
+  var NOMS_AFFICHAGES = { gregorien: 'grégorien' };
+  Textes.AFFICHAGES.forEach(function (a) { NOMS_AFFICHAGES[a] = Textes.NOMS_AFFICHAGES[a]; });
+
   function $(id) { return document.getElementById(id); }
 
   /* Ancre → prière */
@@ -39,7 +48,7 @@
   function lireReglages() {
     try {
       var r = JSON.parse(window.localStorage.getItem(CLE_REGLAGES) || '{}');
-      if (Textes.AFFICHAGES.indexOf(r.affichage) !== -1) reglages.affichage = r.affichage;
+      if (AFFICHAGES.indexOf(r.affichage) !== -1) reglages.affichage = r.affichage;
     } catch (err) { /* stockage refusé ou illisible : réglages par défaut */ }
   }
   function ecrireReglages() {
@@ -174,19 +183,27 @@
       '<ul>' + el.lignes.map(ligne).join('') + '</ul></div>';
   }
 
-  function rendreListe(elements) {
-    return elements.map(function (el) {
-      if (el.type === 'rubrique') return Textes.rendreRubrique(el);
-      if (el.type === 'renvoi') return rendreRenvoi(el);
-      if (el.type === 'invocations') return rendreInvocations(el);
-      if (el.type === 'mysteres') return rendreMysteres(el);
-      if (el.type === 'intertitre') return '<h4 class="intertitre-prieres">' + echapper(el.fr) + '</h4>';
-      if (el.type === 'questions') return rendreQuestions(el);
-      return Textes.rendreTexte(el, '');
-    }).join('');
+  function rendreElement(el) {
+    if (el.type === 'rubrique') return Textes.rendreRubrique(el);
+    if (el.type === 'renvoi') return rendreRenvoi(el);
+    if (el.type === 'invocations') return rendreInvocations(el);
+    if (el.type === 'mysteres') return rendreMysteres(el);
+    if (el.type === 'intertitre') return '<h4 class="intertitre-prieres">' + echapper(el.fr) + '</h4>';
+    if (el.type === 'questions') return rendreQuestions(el);
+    return Textes.rendreTexte(el, '');
   }
 
-  function rendreElements(priere) { return rendreListe(priere.elements); }
+  function rendreListe(elements) { return elements.map(rendreElement).join(''); }
+
+  /* Éléments d'une prière. Dans sa vue seule (numeroter), chacun porte son
+     numéro dans la liste, data-element="<numéro>" : js/gregorien.js y place
+     la partition de l'élément. */
+  function rendreElements(priere, numeroter) {
+    if (!numeroter) return rendreListe(priere.elements);
+    return priere.elements.map(function (el, i) {
+      return rendreElement(el).replace(/^<([a-z0-9]+)/, '<$1 data-element="' + i + '"');
+    }).join('');
+  }
 
   /* Titre français suivi du titre latin, sauf s'ils ne diffèrent que par les
      accents (« Regina cæli ») */
@@ -243,7 +260,10 @@
          page jusqu'à lui ; elle s'ouvre en haut */
       '<article class="partie-missel priere" data-priere="' + p.id + '" aria-labelledby="titre-' + p.id + '">' +
         '<h1 class="titre-priere" id="titre-' + p.id + '">' + titre + '</h1>' +
-        rendreElements(p) +
+        /* Affichage « Grégorien » d'une prière sans partition : cette phrase
+           seule s'affiche en plus (css/prieres.css) */
+        '<p class="sans-partition">Pas de partition grégorienne pour cette prière : texte latin.</p>' +
+        rendreElements(p, true) +
       '</article>' +
       '<nav class="suite-prieres" aria-label="Prière précédente et suivante">' +
         lienVoisine(ORDRE[i - 1], 'Précédente', 'precedente') +
@@ -314,9 +334,11 @@
      Réglages : formulaire, résumé, affichage
      --------------------------------------------------------------------- */
   function appliquerAffichage() {
-    Textes.appliquerAffichage(reglages.affichage);
-    $('resume-reglages').textContent = 'Affichage : ' + Textes.NOMS_AFFICHAGES[reglages.affichage];
-    $('resume-impression').textContent = Textes.NOMS_AFFICHAGES[reglages.affichage];
+    var gregorien = reglages.affichage === 'gregorien';
+    Textes.appliquerAffichage(gregorien ? 'la' : reglages.affichage);
+    document.body.classList.toggle('affichage-gregorien', gregorien);
+    $('resume-reglages').textContent = 'Affichage : ' + NOMS_AFFICHAGES[reglages.affichage];
+    $('resume-impression').textContent = NOMS_AFFICHAGES[reglages.affichage];
   }
 
   function brancherReglages() {

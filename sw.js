@@ -30,16 +30,17 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'd1e19ac9a306';
+const VERSION = '66352c8d9cdb';
 const FICHIERS = [
   ['./ceremonial.html', '57642b8d93f8'],
   ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '01fd0471392d'],
   ['./css/commun.css', 'c9a30f8139d0'],
+  ['./css/gregorien.css', '405837eb13e6'],
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', '0a8bdd788d9d'],
   ['./css/ordo.css', '0c5d83311cac'],
-  ['./css/prieres.css', '47bb63e674f6'],
+  ['./css/prieres.css', '23a062ec339a'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
   ['./fonts/eb-garamond-romain.woff2', 'd92a036bd165'],
@@ -74,13 +75,16 @@ const FICHIERS = [
   ['./js/donnees/commun.js', '448322996031'],
   ['./js/donnees/pontificale.js', 'df0a968f24a3'],
   ['./js/donnees/solennelle.js', '37bc83607c32'],
+  ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
+  ['./js/gregorien.js', 'bf7df2c4875b'],
+  ['./js/gregorien/prieres.js', '07f25987a054'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '175cb249599f'],
   ['./js/ordo/index-missel.js', '8af66d4a8c85'],
   ['./js/ordo/ordo.js', '4340db953108'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
-  ['./js/prieres.js', 'ef2a3584aa43'],
+  ['./js/prieres.js', '9ff73b96f393'],
   ['./js/prieres/benedictions.js', '80d8b3a84c26'],
   ['./js/prieres/communion.js', '53bb9faa0732'],
   ['./js/prieres/jour-et-annee.js', '128215ba78e3'],
@@ -89,12 +93,12 @@ const FICHIERS = [
   ['./js/prieres/pretre.js', 'db61b76b46be'],
   ['./js/prieres/prieres.js', '86358052d256'],
   ['./js/prieres/rosaire.js', '0ed3753607f1'],
-  ['./js/prieres/usuelles.js', '7e3a83cc4101'],
+  ['./js/prieres/usuelles.js', '842ca56c8473'],
   ['./js/textes.js', 'f42bb825938d'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
   ['./missel.html', '60a3233dffa7'],
-  ['./prieres.html', 'fc2f79a85585']
+  ['./prieres.html', 'ec46ce35cb33']
 ];
 // FIN LISTE GENEREE
 

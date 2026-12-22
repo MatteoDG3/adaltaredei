@@ -16,12 +16,18 @@
         après le script de la page) et feuille css/gregorien.css ;
      4. chaque partition : champs permis, ancre existante dans sa page et
         unique (aucune partition orpheline), origine complète (GregoBase :
-        numéro et livre ; photo : livre, photo et date de validation), livre
-        de 1962 au plus, périmètre (ni oraison, ni préface hors photo),
-        point G existant ;
-     5. les notes : identiques à celles du fichier de sources/gregorien/ ;
-        le texte chanté ne diffère que par la graphie i pour j ;
-     6. chaque GABC s'analyse avec exsurge, sous Node, sans erreur.
+        numéro et livre ; photo : livre, photo et date de validation ;
+        document : livre, fichier du document, pages et date de validation),
+        livre de 1962 au plus (sauf document accordé par l'utilisateur, liste
+        DOCUMENTS_ACCORDES), périmètre (ni oraison, ni préface hors photo),
+        point G existant ; pièces : chacune sur un élément existant du texte
+        (ni rubrique, ni intertitre), dans l'ordre, une seule fois, et son
+        texte chanté est celui de l'élément (accents, ponctuation, casse et
+        graphie i/j, æ/ae mis à part ; un renvoi : son début) ;
+     5. les notes : en-tête, clé et pièces mises bout à bout redonnent le
+        fichier de sources/gregorien/, groupe par groupe ; le texte chanté ne
+        diffère que par la graphie i pour j (et les blancs) ;
+     6. chaque pièce s'analyse avec exsurge, sous Node, sans erreur.
    ========================================================================= */
 
 'use strict';
@@ -45,10 +51,16 @@ var SECTIONS = {
   prieres: { fichier: 'js/gregorien/prieres.js', variable: 'GREGORIEN_PRIERES', page: 'prieres.html' }
 };
 
-var CHAMPS_PARTITION = ['ancre', 'titre', 'origine', 'gabc', 'ref', 'note'];
+var CHAMPS_PARTITION = ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces', 'ref', 'note'];
 var CHAMPS_ORIGINE = {
   gregobase: ['type', 'numero', 'livre', 'fichier'],
-  photo: ['type', 'livre', 'photo', 'fichier', 'validation']
+  photo: ['type', 'livre', 'photo', 'fichier', 'validation'],
+  document: ['type', 'livre', 'document', 'pages', 'fichier', 'validation']
+};
+/* Documents postérieurs à 1962 accordés un par un par l'utilisateur, avec la
+   date de son accord ; aucun autre n'échappe à la règle « 1962 au plus » */
+var DOCUMENTS_ACCORDES = {
+  'benedictiones-mensae.pdf': '2026-12-22'   // Benedictiones mensæ, Nursie, 2008 : bénédiction de la table
 };
 /* Livres refusés : éditions postérieures à 1962 */
 var LIVRES_REFUSES = /triplex|novum|gregorian missal|liber cantualis|graduale simplex|1974|ordo cantus missae/i;
@@ -158,7 +170,7 @@ module.exports = function (erreur, avertir) {
   if (donneesParSection.missel) {
     var M = charger('missel.html', /^js\/donnees-missel\//);
     var a = ANCRES.missel = {};
-    (M.MISSEL_ORDINAIRE || []).forEach(function (p) { a[p.id] = true; });
+    (M.MISSEL_ORDINAIRE || []).forEach(function (p) { a[p.id] = p; });
     (M.MISSEL_PREFACES || []).forEach(function (p) { a['ordinaire-preface-' + p.id] = true; });
     var CLES = ['introit', 'collecte', 'lectures', 'epitre', 'graduel', 'alleluia', 'trait', 'sequence', 'evangile',
       'offertoire', 'secrete', 'preface', 'communicantes', 'hanc_igitur', 'communion', 'postcommunion', 'oraison_sur_peuple'];
@@ -172,7 +184,29 @@ module.exports = function (erreur, avertir) {
   if (donneesParSection.prieres) {
     var P = charger('prieres.html', /^js\/prieres\//);
     var b = ANCRES.prieres = {};
-    (P.PRIERES || []).forEach(function (r) { (r.prieres || []).forEach(function (p) { b[p.id] = true; }); });
+    (P.PRIERES || []).forEach(function (r) { (r.prieres || []).forEach(function (p) { b[p.id] = p; }); });
+  }
+
+  /* Éléments du texte sous une ancre (Prières : la prière ; Missel : une
+     partie de l'Ordinaire), et texte latin d'une prière appelée par renvoi */
+  function elementsDe(section, ancre) {
+    var x = (ANCRES[section] || {})[ancre];
+    return x && Array.isArray(x.elements) ? x.elements : null;
+  }
+  function latinDeLaPriere(id) {
+    var p = (ANCRES.prieres || {})[id];
+    if (!p) return '';
+    return p.elements.filter(function (e) { return e.la; }).map(function (e) { return e.la; }).join(' ');
+  }
+  /* Comparaison des paroles : lettres seules, sans accents ni casse, i pour j */
+  function lettres(s) {
+    return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/j/g, 'i').replace(/[^a-z]/g, '');
+  }
+  /* Paroles d'une pièce GABC : sans les notes, les signes ℣ ℟, les mentions
+     en italique (« secreto »), l'astérisque et la croix */
+  function paroles(gabc) {
+    return gabc.replace(/\([^)]*\)/g, '').replace(/<sp>[^<]*<\/sp>/g, '').replace(/<i>[^<]*<\/i>/g, '').replace(/<[^>]+>/g, '');
   }
 
   /* Points G de A_VERIFIER.md */
@@ -196,15 +230,21 @@ module.exports = function (erreur, avertir) {
     var corps = m ? t.slice(m[0].length) : t;
     var notes = [], textes = [];
     var reste = corps.replace(/\(([^)]*)\)/g, function (tout, n) { notes.push(n); return '\u0000'; });
-    textes = reste.split('\u0000');
+    // Un blanc vaut un autre (les pièces sont remises bout à bout)
+    textes = reste.split('\u0000').map(function (x) { return x.replace(/\s+/g, ' '); });
     return { entete: entete, notes: notes, textes: textes };
+  }
+  /* GABC entier d'une partition : en-tête, clé, puis les pièces à la suite */
+  function gabcEntier(p) {
+    return String(p.entete || '') + '\n%%\n(' + p.cle + ') ' +
+      (Array.isArray(p.pieces) ? p.pieces : []).map(function (x) { return x && x.gabc || ''; }).join('\n');
   }
   /* Seule harmonisation permise du texte : i pour j */
   function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
 
   function comparer(p, ou, fichier) {
     var src = decouper(lire(fichier));
-    var dat = decouper(p.gabc);
+    var dat = decouper(gabcEntier(p));
     if (src.notes.length !== dat.notes.length) {
       erreur(ou + ' : ' + dat.notes.length + ' groupes de notes au lieu de ' + src.notes.length + ' dans ' + fichier);
       return;
@@ -238,7 +278,41 @@ module.exports = function (erreur, avertir) {
       bilan.partitions++;
       if (!p || typeof p !== 'object') { erreur(ou + ' : partition invalide'); return; }
       Object.keys(p).forEach(function (k) { if (CHAMPS_PARTITION.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
-      ['ancre', 'titre', 'origine', 'gabc'].forEach(function (k) { if (!p[k]) erreur(ou + ' : champ « ' + k + ' » manquant'); });
+      ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces'].forEach(function (k) { if (!p[k]) erreur(ou + ' : champ « ' + k + ' » manquant'); });
+      if (p.cle && !/^[cf]b?[1-4]$/.test(p.cle)) erreur(ou + ' : cle doit être une clé GABC (c3, f4…), sans parenthèses');
+      if (p.entete && /%%/.test(p.entete)) erreur(ou + ' : entete s’arrête avant « %% »');
+
+      // Pièces : sur des éléments du texte, dans l'ordre, paroles identiques
+      var elements = p.ancre ? elementsDe(section, p.ancre) : null;
+      if (p.pieces && !Array.isArray(p.pieces)) erreur(ou + ' : pieces doit être une liste');
+      if (Array.isArray(p.pieces)) {
+        if (!p.pieces.length) erreur(ou + ' : aucune pièce');
+        if (p.ancre && !elements) erreur(ou + ' : pas de liste d’éléments sous cette ancre (pièces non placées)');
+        var precedent = -1;
+        p.pieces.forEach(function (x, k) {
+          var ouP = ou + ', pièce ' + (k + 1);
+          if (!x || typeof x !== 'object') { erreur(ouP + ' : pièce invalide'); return; }
+          Object.keys(x).forEach(function (c) { if (['element', 'gabc'].indexOf(c) === -1) erreur(ouP + ' : champ inconnu « ' + c + ' »'); });
+          if (!x.gabc) erreur(ouP + ' : gabc manquant');
+          if (x.gabc && /%%|\((?:[cf]b?[1-4])\)/.test(x.gabc)) erreur(ouP + ' : la pièce ne contient ni en-tête ni clé (champs entete et cle)');
+          if (!Number.isInteger(x.element) || x.element < 0) { erreur(ouP + ' : element doit être le numéro d’un élément (entier, à partir de 0)'); return; }
+          if (x.element <= precedent) erreur(ouP + ' : éléments dans l’ordre du texte, chacun une seule fois');
+          precedent = x.element;
+          if (!elements) return;
+          var el = elements[x.element];
+          if (!el) { erreur(ouP + ' : élément ' + x.element + ' inexistant'); return; }
+          if (!el.la || el.type === 'rubrique' || el.type === 'intertitre') { erreur(ouP + ' : l’élément ' + x.element + ' n’a pas de texte latin à chanter'); return; }
+          if (!x.gabc) return;
+          var chante = lettres(paroles(x.gabc));
+          if (el.type === 'renvoi') {
+            var attendu = lettres(el.la), entier = lettres(latinDeLaPriere(el.cible));
+            if (chante.indexOf(attendu) !== 0) erreur(ouP + ' : le texte chanté ne commence pas par celui du renvoi (« ' + el.la + ' »)');
+            else if (entier && chante.length > attendu.length && entier.indexOf(chante) !== 0 && chante !== entier) erreur(ouP + ' : texte chanté différent de la prière appelée (' + el.cible + ')');
+          } else if (chante !== lettres(el.la)) {
+            erreur(ouP + ' : texte chanté différent du latin de l’élément ' + x.element + ' (« ' + el.la.slice(0, 40) + '… »)');
+          }
+        });
+      }
 
       // Ancre : existante, unique, dans le périmètre
       if (p.ancre) {
@@ -254,13 +328,14 @@ module.exports = function (erreur, avertir) {
       var o = p.origine;
       if (o) {
         var champs = CHAMPS_ORIGINE[o.type];
-        if (!champs) erreur(ou + ' : origine.type vaut « gregobase » ou « photo »');
+        if (!champs) erreur(ou + ' : origine.type vaut « gregobase », « photo » ou « document »');
         else {
           Object.keys(o).forEach(function (k) { if (champs.indexOf(k) === -1) erreur(ou + ' : champ d’origine inconnu « ' + k + ' »'); });
           champs.forEach(function (k) { if (!o[k]) erreur(ou + ' : origine.' + k + ' manquant'); });
           var an = annee(o.livre);
+          var accorde = o.type === 'document' && DOCUMENTS_ACCORDES[o.document];
           if (!an) erreur(ou + ' : année du livre absente de origine.livre');
-          else if (an > 1962) erreur(ou + ' : livre postérieur à 1962');
+          else if (an > 1962 && !accorde) erreur(ou + ' : livre postérieur à 1962' + (o.type === 'document' ? ' (document non accordé par l’utilisateur : DOCUMENTS_ACCORDES)' : ''));
           if (LIVRES_REFUSES.test(o.livre || '')) erreur(ou + ' : livre postérieur à 1962 (« ' + o.livre + ' »)');
           if (o.type === 'gregobase') {
             if (!(Number.isInteger(o.numero) && o.numero > 0)) erreur(ou + ' : origine.numero doit être le numéro GregoBase (entier)');
@@ -272,10 +347,14 @@ module.exports = function (erreur, avertir) {
               if (sourcesPresentes && ph && !existe(dossierSources + '/' + ph)) erreur(ou + ' : photo absente de ' + dossierSources + '/ (« ' + ph + ' »)');
             });
           }
+          if (o.type === 'document') {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(o.validation || '')) erreur(ou + ' : origine.validation est la date de validation, AAAA-MM-JJ');
+            if (sourcesPresentes && o.document && !existe(dossierSources + '/' + o.document)) erreur(ou + ' : document absent de ' + dossierSources + '/ (« ' + o.document + ' »)');
+          }
           if (o.fichier && sourcesPresentes) {
             var fichier = dossierSources + '/' + o.fichier;
             if (!existe(fichier)) erreur(ou + ' : fichier source absent (« ' + fichier + ' »)');
-            else if (p.gabc) comparer(p, ou, fichier);
+            else if (Array.isArray(p.pieces)) comparer(p, ou, fichier);
           }
         }
       }
@@ -283,12 +362,15 @@ module.exports = function (erreur, avertir) {
       if (p.ref && !pointsG[p.ref]) erreur(ou + ' : point ' + p.ref + ' absent de A_VERIFIER.md');
 
       // Analyse par exsurge
-      if (ex && p.gabc) {
-        try {
-          var ctxt = new ex.ChantContext();
-          var m = ex.Gabc.createMappingsFromSource(ctxt, p.gabc);
-          if (!m.length) erreur(ou + ' : GABC vide pour exsurge');
-        } catch (e) { erreur(ou + ' : exsurge n’analyse pas le GABC (' + e.message + ')'); }
+      if (ex && Array.isArray(p.pieces) && p.cle) {
+        p.pieces.forEach(function (x, k) {
+          if (!x || !x.gabc) return;
+          try {
+            var ctxt = new ex.ChantContext();
+            var m = ex.Gabc.createMappingsFromSource(ctxt, String(p.entete) + '\n%%\n(' + p.cle + ') ' + x.gabc);
+            if (!m.length) erreur(ou + ', pièce ' + (k + 1) + ' : GABC vide pour exsurge');
+          } catch (e) { erreur(ou + ', pièce ' + (k + 1) + ' : exsurge n’analyse pas le GABC (' + e.message + ')'); }
+        });
       }
     });
   });

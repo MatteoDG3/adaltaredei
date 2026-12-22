@@ -49,6 +49,7 @@ Aucune prière hors de cette liste sans l'accord de l'utilisateur. Le Missel n'e
 | `js/prieres/prieres.js` | `PRIERES`, la liste des rubriques, et la description du format |
 | `outils/verifier-prieres.js` | contrôles, appelés par `outils/verifier.js` |
 | `dist/prieres.html` | fichier unique, produit par `node outils/assembler.js` |
+| `js/gregorien/prieres.js`, `css/gregorien.css`, `js/exsurge/`, `js/gregorien.js` | partitions grégoriennes des prières demandées, montrées par l'affichage « Grégorien » ; règles : `.claude/rules/gregorien.md` |
 
 Une nouvelle rubrique : son fichier, sa balise `<script>` dans `prieres.html`, sa ligne dans `prieres.js`.
 
@@ -72,7 +73,7 @@ Une nouvelle rubrique : son fichier, sa balise `<script>` dans `prieres.html`, s
 - **Scapulaire de saint Michel** : ouverture et fin du document transmis, gardées telles quelles ; pas de mention supplémentaire sur le ministre. Pluriels du document gardés.
 - **Rosaire** : le document transmis se modifie librement. Latin et français corrigés. Le Pater, l'Ave et les autres prières s'ouvrent dans une fenêtre. Mystères choisis par des menus déroulants. Jours d'avant 2002 : joyeux lundi et jeudi, douloureux mardi et vendredi, glorieux mercredi, samedi et dimanche. Mystères lumineux proposés en option, signalés comme ajoutés en 2002. Ni « temps ordinaire », ni invocations à la Vierge et aux saints, sauf *O María concépta sine peccáto* et son répons, dits trois fois à la conclusion.
 - **Examen de conscience** : brouillon approuvé dans son contenu, péchés capitaux à part, accord au masculin, intitulés simples des commandements (« Adorer Dieu seul et l'aimer »), jeûne et abstinence « aux jours prescrits ».
-- **Bénédiction de la table** : forme du Rituel romain pour le repas de midi (versets, *Bénedic*, *Mensæ cæléstis* ; après le repas, *Confiteántur*, *Ágimus*, *Retribúere*, *Benedicámus*, *Fidélium ánimæ*, *Deus det nobis*), sans ce qui est propre aux communautés (*Iube, domne*, *Tu autem*, psaumes et versets ajoutés). Les prières courtes « Avant le repas » et « Après le repas » restent.
+- **Bénédiction de la table** : forme du Rituel romain, sous deux intertitres. « Repas de midi » : versets, *Bénedic*, *Mensæ cæléstis* ; après le repas, *Confiteántur*, *Ágimus*, *Retribúere*, *Benedicámus*, *Fidélium ánimæ*, *Deus det nobis*. « Repas du soir » (demande de l'utilisateur, 22/12 ; Weller, recoupé avec Divinum Officium et le document de Nursie) : *Edent páuperes*, *Ad cœnam vitæ ætérnæ* ; après le repas, *Memóriam fecit* (℣ et ℟ comme dans le Rituel), *Benedíctus Deus in donis suis*, psaume 116 omis, puis la même fin ; rubrique : forme dite quand on ne prend qu'un repas. Les deux formes sont ce qui est propre aux communautés (*Iube, domne*, *Tu autem*, psaumes et versets ajoutés). Les prières courtes « Avant le repas » et « Après le repas » restent. Partition grégorienne (22/12, demande de l'utilisateur) : les pièces de ce texte, d'après le document de Nursie, une par élément, dans l'affichage « Grégorien » ; texte du site inchangé.
 - **De profundis** : intitulé « Prière pour les défunts », suivi des versets et de l'oraison *Fidélium, Deus* de l'Enchiridion de 1952. Ancre `de-profundis` inchangée.
 - **Psaumes (22/12)** : l'astérisque de la médiante est gardé, en latin comme en français (psaumes du prêtre d'après le Missel, De profundis d'après le bréviaire).
 - **Vêture (22/12)** : les gestes du *Ritus servandus* (baisers, manière de revêtir chaque ornement) sont donnés en rubriques avant ou après chaque prière.
@@ -80,6 +81,6 @@ Une nouvelle rubrique : son fichier, sa balise `<script>` dans `prieres.html`, s
 
 ## Interface
 
-- Réglage : latin et français, latin seul, français seul ; mémorisé (`ad-altare-dei-prieres`), distinct de celui du Missel.
+- Réglage : latin et français, latin seul, français seul, grégorien (demande de l'utilisateur, 22/12) ; mémorisé (`ad-altare-dei-prieres`), distinct de celui du Missel. « Grégorien » : les pièces chantées à la place de leur texte, entre les rubriques, le reste en latin ; une prière sans partition le dit en une phrase (`.claude/rules/gregorien.md`). Dans la vue d'une prière, chaque élément porte `data-element="<numéro>"`.
 - Deux vues dans `prieres.html`, choisies par l'ancre de l'adresse (demande de l'utilisateur, 22/12) : sans ancre (ou `#sommaire`, ou l'ancre d'une rubrique), le sommaire, page d'accueil des Prières, rubriques sur deux colonnes dès 768 px, chaque prière avec son titre latin ; avec l'ancre d'une prière, cette prière seule : fil d'Ariane, grand titre, texte, prière précédente et suivante, et sur ordinateur la colonne de gauche (réglages, prières de la rubrique). Le bouton « retour » ramène au sommaire, à sa place. Une prière à une touche depuis le sommaire.
 - Les ancres publiées ne changent plus.

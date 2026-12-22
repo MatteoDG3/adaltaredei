@@ -1,6 +1,6 @@
 # Points à vérifier auprès d'un cérémoniaire
 
-Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel ; P : application ; Q : Prières) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
+Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel ; P : application ; Q : Prières ; G : partitions grégoriennes) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
 
 ## Points ouverts
 
@@ -38,6 +38,12 @@ Points de l'application web (`.claude/rules/application.md`), à confirmer sur u
 | P08 | `installer.html` (iPhone : données séparées, copie effacée) | Sur iPhone, l'application installée garde-t-elle un thème et une sélection du Cérémonial distincts de Safari, et effacer les données de Safari laisse-t-il intacte sa copie hors ligne ? Dans Safari seul, la copie hors ligne disparaît-elle après quelques semaines sans visite ? | iPhone, Safari et application installée |
 | P09 | `installer.html`, `js/application.js` (bouton d'installation) | Sur Android avec Chrome, le bouton « Installer l'application » d'`installer.html` apparaît-il après une visite, ouvre-t-il la fenêtre d'installation du navigateur, et disparaît-il une fois l'application installée ? | Android (Chrome), ordinateur (Chrome, Edge) |
 | P03 | `outils/icones.js` (version simplifiée) | Dans la barre d'onglets, l'icône de 32 px et le SVG (prêtre seul, hostie, chasuble à croix) se lisent-ils, sur barre claire et sur barre sombre ? | Chrome et Safari, ordinateur et téléphone |
+
+### Partitions grégoriennes (G…)
+
+| N° | Fichier | Question précise | Retenu en attendant |
+|---|---|---|---|
+| G01 | `js/gregorien/prieres.js` (bénédiction de la table) ; `js/prieres/usuelles.js` | Le document de Nursie (2008) note l'intonation *Pater noster* chantée par celui qui préside, puis *secreto* ; la rubrique du site, d'après le Rituel, dit le *Pater* en secret jusqu'à *Et ne nos indúcas in tentatiónem*. Dans la bénédiction de la table du Rituel romain, le *Pater noster* s'entonne-t-il à haute voix, ou est-ce un usage monastique ? | intonation chantée comme dans le document (choix de l'utilisateur, 22/12) ; rubrique du site inchangée |
 
 ## Points résolus du Missel (réponses du 20 décembre 2026)
 
