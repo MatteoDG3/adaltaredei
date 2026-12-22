@@ -19,7 +19,8 @@
         numéro et livre ; photo : livre, photo et date de validation ;
         document : livre, fichier du document, pages et date de validation),
         livre de 1962 au plus (sauf document accordé par l'utilisateur, liste
-        DOCUMENTS_ACCORDES), périmètre (ni oraison, ni préface hors photo),
+        DOCUMENTS_ACCORDES, ou transcription GregoBase sans livre accordée,
+        liste GREGOBASE_ACCORDES), périmètre (ni oraison, ni préface hors photo),
         point G existant ; pièces : chacune sur un élément existant du texte
         (ni rubrique, ni intertitre), dans l'ordre, une seule fois, et son
         texte chanté est celui de l'élément (accents, ponctuation, casse et
@@ -70,6 +71,13 @@ var ADAPTATIONS_PERMISES = { 'lu1961-litanies-saints.gabc': /^litanies-/ };
    date de son accord ; aucun autre n'échappe à la règle « 1962 au plus » */
 var DOCUMENTS_ACCORDES = {
   'benedictiones-mensae.pdf': '2026-12-22'   // Benedictiones mensæ, Nursie, 2008 : bénédiction de la table
+};
+/* Transcriptions GregoBase sans livre vérifiable de 1962 au plus, accordées
+   une par une par l'utilisateur, avec la date de son accord : leur
+   origine.livre le dit (« sans livre vérifié ») et n'a pas d'année */
+var GREGOBASE_ACCORDES = {
+  // Messe royale de Henry Du Mont, série de Joanna M. Kaczor (choix de l'utilisateur)
+  7921: '2026-12-22', 7936: '2026-12-22', 7917: '2026-12-22', 7945: '2026-12-22', 7937: '2026-12-22', 7916: '2026-12-22'
 };
 /* Livres refusés : éditions postérieures à 1962 */
 var LIVRES_REFUSES = /triplex|novum|gregorian missal|liber cantualis|graduale simplex|1974|ordo cantus missae/i;
@@ -460,7 +468,11 @@ module.exports = function (erreur, avertir) {
           champs.forEach(function (k) { if (!o[k]) erreur(ou + ' : origine.' + k + ' manquant'); });
           var an = annee(o.livre);
           var accorde = o.type === 'document' && DOCUMENTS_ACCORDES[o.document];
-          if (!an) erreur(ou + ' : année du livre absente de origine.livre');
+          var sansLivre = o.type === 'gregobase' && GREGOBASE_ACCORDES[o.numero];
+          if (sansLivre && !/sans livre vérifié/.test(o.livre || '')) erreur(ou + ' : transcription accordée sans livre : origine.livre doit le dire (« sans livre vérifié »)');
+          if (sansLivre && an) erreur(ou + ' : transcription accordée sans livre : origine.livre ne nomme pas d’année');
+          if (sansLivre && !p.ref) erreur(ou + ' : transcription accordée sans livre : point « à vérifier » obligatoire (ref)');
+          if (!an && !sansLivre) erreur(ou + ' : année du livre absente de origine.livre');
           else if (an > 1962 && !accorde) erreur(ou + ' : livre postérieur à 1962' + (o.type === 'document' ? ' (document non accordé par l’utilisateur : DOCUMENTS_ACCORDES)' : ''));
           if (LIVRES_REFUSES.test(o.livre || '')) erreur(ou + ' : livre postérieur à 1962 (« ' + o.livre + ' »)');
           if (o.type === 'gregobase') {

@@ -401,6 +401,8 @@ var CHANTS_KYRIALE = {
       elements: [
         { type: 'intertitre', fr: 'Kyrie' },
         { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Autre chant, au choix :',
+          lien: { href: '#kyrie-ad-libitum-10', texte: 'Kyrie ad libitum X, Orbis factor' } },
         { type: 'intertitre', fr: 'Gloria' },
         { type: 'rubrique', niveau: 'rubrique',
           fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
@@ -556,6 +558,8 @@ var CHANTS_KYRIALE = {
         { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
         { type: 'rubrique', niveau: 'rubrique', fr: 'Ou :' },
         { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Autre chant, au choix :',
+          lien: { href: '#kyrie-ad-libitum-11', texte: 'Kyrie ad libitum XI, Kýrie Salve' } },
         { type: 'intertitre', fr: 'Sanctus et Benedictus' },
         { type: 'rubrique', niveau: 'rubrique',
           fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
@@ -700,6 +704,319 @@ var CHANTS_KYRIALE = {
           fr: 'On fléchit le genou à ces paroles. Quand le chœur les chante, le célébrant, s’il est assis, se découvre et s’incline ; les assistants debout s’agenouillent.' },
         { type: 'texte', missel: ['credo-5'] },
         { type: 'texte', missel: ['credo-6', 'credo-7', 'credo-8'] }
+      ]
+    },
+
+    /* ======================= CHANTS AD LIBITUM ======================= */
+
+    {
+      id: 'kyrie-ad-libitum-1',
+      groupe: 'Chants ad libitum',
+      la: 'Clemens Rector',
+      fr: 'Kyrie ad libitum I',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-2',
+      groupe: 'Chants ad libitum',
+      la: 'Summe Deus',
+      fr: 'Kyrie ad libitum II',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-3',
+      groupe: 'Chants ad libitum',
+      la: 'Rector cosmi pie',
+      fr: 'Kyrie ad libitum III',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-4',
+      groupe: 'Chants ad libitum',
+      la: 'Kýrie altíssime',
+      fr: 'Kyrie ad libitum IV',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-5',
+      groupe: 'Chants ad libitum',
+      la: 'Cónditor Kýrie ómnium',
+      fr: 'Kyrie ad libitum V',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-6',
+      groupe: 'Chants ad libitum',
+      la: 'Te Christe Rex súpplices',
+      fr: 'Kyrie ad libitum VI',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-7',
+      groupe: 'Chants ad libitum',
+      la: 'Splendor ætérne',
+      fr: 'Kyrie ad libitum VII',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-8',
+      groupe: 'Chants ad libitum',
+      la: 'Firmátor sancte',
+      fr: 'Kyrie ad libitum VIII',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-9',
+      groupe: 'Chants ad libitum',
+      la: 'O Pater excélse',
+      fr: 'Kyrie ad libitum IX',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-10',
+      groupe: 'Chants ad libitum',
+      la: 'Orbis factor',
+      fr: 'Kyrie ad libitum X',
+      usage: 'Dimanches de l’année, au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'kyrie-ad-libitum-11',
+      groupe: 'Chants ad libitum',
+      la: 'Kýrie Salve',
+      fr: 'Kyrie ad libitum XI',
+      usage: 'Dimanches de l’Avent et du Carême, au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] }
+      ]
+    },
+
+    {
+      id: 'gloria-ad-libitum-1',
+      groupe: 'Chants ad libitum',
+      la: 'Glória ad líbitum I',
+      fr: 'Gloria ad libitum I',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] }
+      ]
+    },
+
+    {
+      id: 'gloria-ad-libitum-2',
+      groupe: 'Chants ad libitum',
+      la: 'Glória ad líbitum II',
+      fr: 'Gloria ad libitum II',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] }
+      ]
+    },
+
+    {
+      id: 'gloria-ad-libitum-3',
+      groupe: 'Chants ad libitum',
+      la: 'Glória ad líbitum III',
+      fr: 'Gloria ad libitum III',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] }
+      ]
+    },
+
+    {
+      id: 'gloria-ad-libitum-4',
+      groupe: 'Chants ad libitum',
+      la: 'Glória ad líbitum IV',
+      fr: 'Gloria ad libitum IV',
+      usage: 'Chant ambrosien, au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] }
+      ]
+    },
+
+    {
+      id: 'sanctus-ad-libitum-1',
+      groupe: 'Chants ad libitum',
+      la: 'Sanctus ad líbitum I',
+      fr: 'Sanctus ad libitum I',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] }
+      ]
+    },
+
+    {
+      id: 'sanctus-ad-libitum-2',
+      groupe: 'Chants ad libitum',
+      la: 'Sanctus ad líbitum II',
+      fr: 'Sanctus ad libitum II',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] }
+      ]
+    },
+
+    {
+      id: 'sanctus-ad-libitum-3',
+      groupe: 'Chants ad libitum',
+      la: 'Sanctus ad líbitum III',
+      fr: 'Sanctus ad libitum III',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] }
+      ]
+    },
+
+    {
+      id: 'agnus-ad-libitum-1',
+      groupe: 'Chants ad libitum',
+      la: 'Agnus Dei ad líbitum I',
+      fr: 'Agnus Dei ad libitum I',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['agnus-dei'] }
+      ]
+    },
+
+    {
+      id: 'agnus-ad-libitum-2',
+      groupe: 'Chants ad libitum',
+      la: 'Agnus Dei ad líbitum II',
+      fr: 'Agnus Dei ad libitum II',
+      usage: 'Au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
+        { type: 'texte', missel: ['agnus-dei'] }
+      ]
+    },
+
+    /* ========================= MESSE ROYALE ========================= */
+
+    {
+      id: 'messe-royale',
+      groupe: 'Messe royale',
+      la: 'Missa régia',
+      fr: 'Messe royale',
+      usage: 'Henry Du Mont, premier ton ; au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'usage_courant',
+          fr: 'Plain-chant composé par Henry Du Mont au XVIIe siècle, chanté en France ; il peut remplacer les chants d’une messe du Kyriale. Partition transcrite sur GregoBase, non relue sur un livre imprimé.' },
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Gloria' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] },
+        { type: 'intertitre', fr: 'Credo' },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Aux messes où le Credo est prescrit, le célébrant entonne *Credo in unum Deum* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['credo-1'] },
+        { type: 'texte', missel: ['credo-2', 'credo-3', 'credo-4'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On fléchit le genou à ces paroles. Quand le chœur les chante, le célébrant, s’il est assis, se découvre et s’incline ; les assistants debout s’agenouillent.' },
+        { type: 'texte', missel: ['credo-5'] },
+        { type: 'texte', missel: ['credo-6', 'credo-7', 'credo-8'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] }
       ]
     }
   ]

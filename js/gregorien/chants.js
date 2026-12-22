@@ -1189,7 +1189,7 @@ transcriber: Andrew Hinkley;
 commentary: X. s.;`,
     cle: 'f3',
     pieces: [
-      { element: 4, gabc: String.raw`GLó(fi)ri(hg)a(hi) in(hg) ex(f')cél(g)sis(h) De(g.)o.(f.) (::) Et(e') in(f) ter(g)ra(hg) pax(f) ho(fi)mí(i)ni(hg)bus(hi) (,) bo(hg)nae(f') vo(g)lun(h)tá(g.)tis.(f.) (::) Lau(fe~)dá(g)mus(hg) te.(f.) (::) Be(f)ne(fg)dí(g_[oh:h]f)ci(e')mus(f) te.(e.) (::) Ad(e')o(f)rá(g)mus(hg) te.(f.) (::) Glo(f')ri(g)fi(h)cá(i')mus(h) te.(ghG'Fggf.0) (::) Grá(e')ti(f)as(g) á(h')gi(g)mus(f') ti(g)bi(f.) (,) pro(e)pter(ef~) ma(f')gnam(f) gló(fe)ri(g)am(hg) tu(f.)am.(f.) (::) Dó(fi)mi(hg)ne(hi) De(hg)us,(f.) (,) Rex(g') cae(h)lé(g.)stis,(f.) (,) De(e)us(fg) Pa(g')ter(g) o(fh)mní(hg)pot(ef)ens.(f.) (::) Dó(fi)mi(hg)ne(hi) Fi(hg)li(f.) (,) u(g')ni(h)gé(g')ni(f)te(e.) (,) Je(fe)su(ghg) Chri(f.)ste.(f.) (::) Dó(fi)mi(hg)ne(hi) De(hg)us,(f.) (,) A(g')gnus(h) De(g.)i,(f.) (,) Fí(fe)li(g)us(hg) Pa(f.)tris.(f.) (::) Qui(g) tol(ef)lis(f) pec(fe)cá(g)ta(h') mun(gff)di,(e.) (,) mi(f)se(fe)ré(g)re(hg) no(f.)bis.(f.) (::) Qui(g) tol(ef)lis(f) pec(fe)cá(g)ta(h') mun(gff)di,(e.) (,) sús(g)ci(ef)pe(f') de(f)pre(f)ca(f')ti(e)ó(g)nem(hg) no(f.)stram.(f.) (::) Qui(fi) se(hg)des(hi) ad(h) déx(hvGF')te(g)ram(h) Pa(g.)tris,(f.) (,) mi(f)se(fe)ré(g)re(hg) no(f.)bis.(f.) (::) Quó(fi)ni(hg)am(hi) tu(hvGF') so(g)lus(h) san(g.)ctus.(f.) (::) Tu(fe) so(g')lus(h) Dó(g')mi(f)nus.(e.) (::) Tu(f) so(fe)lus(g') Al(h)tís(g')si(f)mus,(e.) (,) Je(fe)su(ghg) Chri(f.)ste.(f.) (::) Cum(g) San(ef)cto(fg) Spí(e')ri(f)tu,(e.) (,) in(g) gló(i')ri(i)a(ij) De(ivHG)i(g.) Pa(giivHFE'fw!gh)tris.(gf..) (::) A(eg/hf)men.(ef..) (::)` }
+      { element: 5, gabc: String.raw`GLó(fi)ri(hg)a(hi) in(hg) ex(f')cél(g)sis(h) De(g.)o.(f.) (::) Et(e') in(f) ter(g)ra(hg) pax(f) ho(fi)mí(i)ni(hg)bus(hi) (,) bo(hg)nae(f') vo(g)lun(h)tá(g.)tis.(f.) (::) Lau(fe~)dá(g)mus(hg) te.(f.) (::) Be(f)ne(fg)dí(g_[oh:h]f)ci(e')mus(f) te.(e.) (::) Ad(e')o(f)rá(g)mus(hg) te.(f.) (::) Glo(f')ri(g)fi(h)cá(i')mus(h) te.(ghG'Fggf.0) (::) Grá(e')ti(f)as(g) á(h')gi(g)mus(f') ti(g)bi(f.) (,) pro(e)pter(ef~) ma(f')gnam(f) gló(fe)ri(g)am(hg) tu(f.)am.(f.) (::) Dó(fi)mi(hg)ne(hi) De(hg)us,(f.) (,) Rex(g') cae(h)lé(g.)stis,(f.) (,) De(e)us(fg) Pa(g')ter(g) o(fh)mní(hg)pot(ef)ens.(f.) (::) Dó(fi)mi(hg)ne(hi) Fi(hg)li(f.) (,) u(g')ni(h)gé(g')ni(f)te(e.) (,) Je(fe)su(ghg) Chri(f.)ste.(f.) (::) Dó(fi)mi(hg)ne(hi) De(hg)us,(f.) (,) A(g')gnus(h) De(g.)i,(f.) (,) Fí(fe)li(g)us(hg) Pa(f.)tris.(f.) (::) Qui(g) tol(ef)lis(f) pec(fe)cá(g)ta(h') mun(gff)di,(e.) (,) mi(f)se(fe)ré(g)re(hg) no(f.)bis.(f.) (::) Qui(g) tol(ef)lis(f) pec(fe)cá(g)ta(h') mun(gff)di,(e.) (,) sús(g)ci(ef)pe(f') de(f)pre(f)ca(f')ti(e)ó(g)nem(hg) no(f.)stram.(f.) (::) Qui(fi) se(hg)des(hi) ad(h) déx(hvGF')te(g)ram(h) Pa(g.)tris,(f.) (,) mi(f)se(fe)ré(g)re(hg) no(f.)bis.(f.) (::) Quó(fi)ni(hg)am(hi) tu(hvGF') so(g)lus(h) san(g.)ctus.(f.) (::) Tu(fe) so(g')lus(h) Dó(g')mi(f)nus.(e.) (::) Tu(f) so(fe)lus(g') Al(h)tís(g')si(f)mus,(e.) (,) Je(fe)su(ghg) Chri(f.)ste.(f.) (::) Cum(g) San(ef)cto(fg) Spí(e')ri(f)tu,(e.) (,) in(g) gló(i')ri(i)a(ij) De(ivHG)i(g.) Pa(giivHFE'fw!gh)tris.(gf..) (::) A(eg/hf)men.(ef..) (::)` }
     ]
   },
   {
@@ -1206,7 +1206,7 @@ transcriber: Andrew Hinkley;
 commentary: XI. s.;`,
     cle: 'f3',
     pieces: [
-      { element: 7, gabc: String.raw`SAn(fc/ef~)ctus,(f.) *(,) San(feggf~)ctus,(f.) (,) San(fg!hi)ctus(iji) Dó(hg)mi(fg)nus(g.) (,) De(gf)us(fgh) Sá(gf)ba(ef)oth.(f.) (:) Ple(ji)ni(hvGF) sunt(fi) cae(iji)li(hg) et(ef~) ter(fgff)ra(e.) (,) gló(ghi)ri(ih)a(ghg) tu(f.)a.(f.) (:) Ho(fj)sán(ij~)na(jvIH'GF.) in(e) ex(gfhhf)cél(ef~)sis.(f.) (:) Be(e)ne(ef)dí(fg)ctus(f.) qui(ghi) ve(i_[oh:h]h)nit(g.) (,) in(fjji) nó(kxjkj')mi(i)ne(iji) Dó(hg)mi(fg)ni.(ghiG'Fgef.) (:) Ho(fj)sán(ij~)na(jvIH'GF.) in(e) ex(gfhhf)cél(ef~)sis.(f.) (::)` }
+      { element: 8, gabc: String.raw`SAn(fc/ef~)ctus,(f.) *(,) San(feggf~)ctus,(f.) (,) San(fg!hi)ctus(iji) Dó(hg)mi(fg)nus(g.) (,) De(gf)us(fgh) Sá(gf)ba(ef)oth.(f.) (:) Ple(ji)ni(hvGF) sunt(fi) cae(iji)li(hg) et(ef~) ter(fgff)ra(e.) (,) gló(ghi)ri(ih)a(ghg) tu(f.)a.(f.) (:) Ho(fj)sán(ij~)na(jvIH'GF.) in(e) ex(gfhhf)cél(ef~)sis.(f.) (:) Be(e)ne(ef)dí(fg)ctus(f.) qui(ghi) ve(i_[oh:h]h)nit(g.) (,) in(fjji) nó(kxjkj')mi(i)ne(iji) Dó(hg)mi(fg)ni.(ghiG'Fgef.) (:) Ho(fj)sán(ij~)na(jvIH'GF.) in(e) ex(gfhhf)cél(ef~)sis.(f.) (::)` }
     ]
   },
   {
@@ -1223,7 +1223,7 @@ transcriber: Andrew Hinkley;
 commentary: XIV. s.;`,
     cle: 'c4',
     pieces: [
-      { element: 9, gabc: String.raw`A(de/fd)gnus(dc) De(cd)i,(d.) *(,) qui(e) tol(gh)lis(gvFE) pec(efg)cá(gvFE)ta(dc) mun(de~)di :(e.) (;) mi(e)se(gh)ré(g_[oh:h]d)re(fvED) no(cd)bis.(d.) (::)
+      { element: 10, gabc: String.raw`A(de/fd)gnus(dc) De(cd)i,(d.) *(,) qui(e) tol(gh)lis(gvFE) pec(efg)cá(gvFE)ta(dc) mun(de~)di :(e.) (;) mi(e)se(gh)ré(g_[oh:h]d)re(fvED) no(cd)bis.(d.) (::)
 A(de)gnus(gh) De(ixhi)i,(h.) *(,) qui(ghG'F) tol(ede)lis(e.) pec(f)cá(g')ta(d) mun(fvE~D~)di :(c.) (;) mi(e)se(gh)ré(gf)re(e[ll:1]d) no(cd)bis.(d.) (::)
 A(de)gnus(gvFE') De(g)i,(h.) *(,) qui(hg) tol(j')lis(k) pec(jvIH)cá(ghf')ta(e) mun(de~)di :(evDC.) (;) do(e)na(gh) no(fg)bis(fvED) pa(cd)cem.(d.) (::)` }
     ]
@@ -1241,8 +1241,8 @@ book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1
 transcriber: Andrew Hinkley;`,
     cle: 'c4',
     pieces: [
-      { element: 11, gabc: String.raw`I(ixhi)te,(hg/hd..) (,) mis(ixfgh!ivHGfvED)sa(cd) est.(d.) (::) (Z-)` },
-      { element: 12, gabc: String.raw`~~~~<sp>R/</sp>. De(ixhi)o(hg/hd..) (,) grá(ixfgh!ivHGfvED)ti(cd)as.(d.) (::)` }
+      { element: 12, gabc: String.raw`I(ixhi)te,(hg/hd..) (,) mis(ixfgh!ivHGfvED)sa(cd) est.(d.) (::) (Z-)` },
+      { element: 13, gabc: String.raw`~~~~<sp>R/</sp>. De(ixhi)o(hg/hd..) (,) grá(ixfgh!ivHGfvED)ti(cd)as.(d.) (::)` }
     ]
   },
   {
@@ -1257,8 +1257,8 @@ annotation: 1.;
 book: The Liber Usualis, 1961 & Chants of the Church, 1956;`,
     cle: 'c4',
     pieces: [
-      { element: 14, gabc: String.raw`BE(ixhi)ne(h')di(g)cá(h.)mus(d.) (,) Dó(ixfgh!ivHGfvED)mi(cd)no.(d.) (::) (Z-)` },
-      { element: 15, gabc: String.raw`~~~~~<sp>R/</sp>. De(ixhi)o(hg/hd..) (,) grá(ixfgh!ivHGfvED)ti(cd)as.(d.) (::)` }
+      { element: 15, gabc: String.raw`BE(ixhi)ne(h')di(g)cá(h.)mus(d.) (,) Dó(ixfgh!ivHGfvED)mi(cd)no.(d.) (::) (Z-)` },
+      { element: 16, gabc: String.raw`~~~~~<sp>R/</sp>. De(ixhi)o(hg/hd..) (,) grá(ixfgh!ivHGfvED)ti(cd)as.(d.) (::)` }
     ]
   },
   {
@@ -1768,7 +1768,7 @@ transcriber: Andrew Hinkley;
 commentary: XI. s.;`,
     cle: 'c3',
     pieces: [
-      { element: 6, gabc: String.raw`SAn(hhffe~)ctus,(d.) <clear>*(,) San(df/hhi)ctus,(h.) (,) San(hhffe~)ctus(d.) (,) Dó(f)mi(d')nus(f) De(hhi)us(h.) Sá(h!iw!jkI'H)ba(ih)oth.(h.) (:) Ple(h')ni(gxg) sunt(gxfgh) cae(gxhvGE')li(f) et(ef) ter(d_[oh:h]e_[oh:h]d_[oh:h])ra(d.) (,) gló(d)ri(fe)a(eh) tu(h_[oh:h]i_[oh:h]h_[oh:h])a.(h.) (:) Ho(h!iw!jkI'H)sán(ih~)na(gxfg!hvvGE') in(f) ex(ef)cél(d_[oh:h]e_[oh:h]d_[oh:h])sis.(d.) (:) Be(d)ne(fe)dí(eh)ctus(h') qui(h) ve(hi)nit(h.) (,) in(d) nó(fe)mi(eh)ne(h) Dó(hi)mi(h)ni.(h.) (:) Ho(h!iw!jkI'H)sán(ih~)na(gxfg!hvvGE') in(f) ex(ef)cél(d_[oh:h]e_[oh:h]d_[oh:h])sis.(d.) (::)` }
+      { element: 7, gabc: String.raw`SAn(hhffe~)ctus,(d.) <clear>*(,) San(df/hhi)ctus,(h.) (,) San(hhffe~)ctus(d.) (,) Dó(f)mi(d')nus(f) De(hhi)us(h.) Sá(h!iw!jkI'H)ba(ih)oth.(h.) (:) Ple(h')ni(gxg) sunt(gxfgh) cae(gxhvGE')li(f) et(ef) ter(d_[oh:h]e_[oh:h]d_[oh:h])ra(d.) (,) gló(d)ri(fe)a(eh) tu(h_[oh:h]i_[oh:h]h_[oh:h])a.(h.) (:) Ho(h!iw!jkI'H)sán(ih~)na(gxfg!hvvGE') in(f) ex(ef)cél(d_[oh:h]e_[oh:h]d_[oh:h])sis.(d.) (:) Be(d)ne(fe)dí(eh)ctus(h') qui(h) ve(hi)nit(h.) (,) in(d) nó(fe)mi(eh)ne(h) Dó(hi)mi(h)ni.(h.) (:) Ho(h!iw!jkI'H)sán(ih~)na(gxfg!hvvGE') in(f) ex(ef)cél(d_[oh:h]e_[oh:h]d_[oh:h])sis.(d.) (::)` }
     ]
   },
   {
@@ -1785,7 +1785,7 @@ transcriber: Andrew Hinkley;
 commentary: XIII. s.;`,
     cle: 'c3',
     pieces: [
-      { element: 8, gabc: String.raw`A(hh)gnus(f) De(d_[oh:h]e_[oh:h]d_[oh:h])i,(d.) *(,) qui(df) tol(hhi)lis(h.) pec(ik)cá(kj)ta(ih) mun(i)di :(h.) (;) mi(h)se(f')ré(d)re(ef) no(d_[oh:h]e_[oh:h]d_[oh:h])bis.(d.) (::)
+      { element: 9, gabc: String.raw`A(hh)gnus(f) De(d_[oh:h]e_[oh:h]d_[oh:h])i,(d.) *(,) qui(df) tol(hhi)lis(h.) pec(ik)cá(kj)ta(ih) mun(i)di :(h.) (;) mi(h)se(f')ré(d)re(ef) no(d_[oh:h]e_[oh:h]d_[oh:h])bis.(d.) (::)
 A(ab)gnus(d) De(d_[oh:h]e_[oh:h]d_[oh:h])i,(d.) *(,) qui(df) tol(hhi)lis(h.) pec(ik)cá(kj)ta(ih) mun(i)di :(h.) (;) mi(h)se(f')ré(d)re(ef) no(d_[oh:h]e_[oh:h]d_[oh:h])bis.(d.) (::)
 A(hh)gnus(f) De(d_[oh:h]e_[oh:h]d_[oh:h])i,(d.) *(,) qui(df) tol(hhi)lis(h.) pec(ik)cá(kj)ta(ih) mun(i)di :(h.) (;) do(h)na(f') no(d)bis(ef) pa(d_[oh:h]e_[oh:h]d_[oh:h])cem.(d.) (::)` }
     ]
@@ -1803,8 +1803,8 @@ book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 
 transcriber: Andrew Hinkley;`,
     cle: 'f3',
     pieces: [
-      { element: 10, gabc: String.raw`I(e)te,(fh) mis(hg)sa(f) est.(g.) (::)` },
-      { element: 11, gabc: String.raw`<sp>R/</sp>. De(e)o(fh) grá(hg)ti(f)as.(g.) (::)` }
+      { element: 11, gabc: String.raw`I(e)te,(fh) mis(hg)sa(f) est.(g.) (::)` },
+      { element: 12, gabc: String.raw`<sp>R/</sp>. De(e)o(fh) grá(hg)ti(f)as.(g.) (::)` }
     ]
   },
   {
@@ -2065,6 +2065,531 @@ Et(d) in(ef) Spí(g')ri(f)tum(ef) San(gf~)ctum,(ef) Dó(g')mi(f)num,(e_[uh:l]f) 
 Et(ef) u(gf)nam(ef) san(gf)ctam(e') ca(f)thó(g')li(f)cam(e_[oh:h][ll:1]d_[oh:h]) (,) et(dh) a(h)po(h)stó(h')li(h)cam(h') Ec(h)clé(gh)si(gf)am.(efED.) (::) 
 Con(ef)fí(g')te(f)or(ef) u(gf)num(e') ba(f)ptí(gf)sma(e.) in(f) re(d)mis(e')si(f)ó(gf)nem(e_[oh:h][ll:1]d_[oh:h]) pec(dh)ca(h)tó(ghGF)rum.(efED.) (::) Et(d) ex(ef)spé(gf)cto(e.) re(f)sur(d)re(e')cti(f)ó(gf)nem(e_[oh:h][ll:1]d_[oh:h]) mor(dh)tu(h)ó(ghGF)rum.(efED.) (::) Et(ef) vi(gf)tam(e') ven(f)tú(g)ri(e') saé(f)cu(e)li.(d.) 
 (::) A(dh)men.(hggf!gwhggvFE.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-1',
+    titre: 'Kyrie ad libitum I (Clemens Rector)',
+    origine: { type: 'gregobase', numero: 2993, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2993.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) I. - Clemens Rector;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(ixfg!hi)ri(h)e(hv.//ghFD.1) <clear>*(,) (ixfg!hih.ghFD.1) e(fvED'd)lé(c')i(d)son.(d.) (::) 
+Ký(dc)ri(dv[ll:1]/CA')e(cdd cf//egFE.) (,) e(de[ll:1]/C'A)lé(cc)i(d)son.(d.) (::) 
+Ký(ixfg!hi)ri(h)e(hv.//ghFD.1) (,) (ixfg!hih.ghFD.1) e(fvED'd)lé(c')i(d)son.(d.) (::) 
+
+Chri(hih)ste(hgkkkh.//ijh'/igh.) (,) e(gjI'GhhvGF'ED'd)lé(c')i(d)son.(d.) (::) 
+Chri(dc)ste(dv[ll:1]/CA'cdd cf//egFE.) (,) e(de[ll:1]/C'A)lé(cc)i(d)son.(d.) (::) 
+Chri(hih)ste(hgkkkh.//ijh'/igh.) (,) e(gjI'GhhvGF'ED'd)lé(c')i(d)son.(d.) (::) 
+
+Ký(dc/[1]{/[-4]ix}fg!hi)ri(h)e(hv.//ghFD'cdd) (,) (dc/[1]{/[-4]ix}fg!hih.ghFD.1//hhg/hhf/ghFD.1) (,) (fvEDC.e[ll:1]d/fgFE.) e(de[ll:1]/C'A)lé(cc)i(d)son.(d.) (::) 
+Ký(d!ew!fvED'd)ri(cd)e(dv.cf//egFE.) (,) e(de[ll:1]/C'A)lé(cc)i(d)son.(d.) (::) 
+Ký(dc/[1]{/[-4]ix}fg!hi)ri(h)e(hv.//ghFD'cdd) <clear>*(,) (dc/[1]{/[-4]ix}fg!hih.//ghFD'cdd) <clear>*(,) (hhg/hhf/ghFD.1) <clear>*(,) (hhg/hhf/ghFD.1) <clear>**(,) (fvEDC.e[ll:1]d/fgFE.) e(de[ll:1]/C'A)lé(cc)i(d)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-2',
+    titre: 'Kyrie ad libitum II (Summe Deus)',
+    origine: { type: 'gregobase', numero: 2021, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2021.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) II. - Summe Deus;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(dh)ri(h)e(jvHGhv.//fgFDC.) <clear>*(,) e(fgf)lé(g')i(h)son.(h.) (::)
+Ký(hj)ri(jk)e(kjk.ixhi/ghf.1) (,) e(hjIG'F)lé(g')i(h)son.(h.) (::)
+Ký(dh)ri(h)e(jvHGhv.//fgFDC.) (,) e(fgf)lé(g')i(h)son.(h.) (::)
+Chri(hj)ste(jkkjk.ixhiGF.) (,) e(hjIG'F)lé(g')i(h)son.(h.) (::)
+Chri(h)ste(jk!mvmjjvIG.) e(kvJIG'F)lé(g')i(h)son.(h.) (::)
+Chri(hj)ste(jkkjk.ixhiGF.) (,) e(hjIG'F)lé(g')i(h)son.(h.) (::)
+Ký(hg)ri(f')e(gffvEDfg!hvhd.) e(fgf/gh!jvIG'F)lé(g')i(h)son.(h.) (::)
+Ký(h')ri(j)e(kvJIkvJIGh.) (,) e(kvJIG'F)lé(g')i(h)son.(h.) (::)
+Ký(hg)ri(f')e(gffvEDfg!hvhd.) <clear>*(,) (hvGF'gffvEDfg!hvhd.) <clear>**(,) e(fgf/gh!jvIG'F)lé(g')i(h)son.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-3',
+    titre: 'Kyrie ad libitum III (Rector cosmi pie)',
+    origine: { type: 'gregobase', numero: 2237, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2237.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) III / III A;
+office-part: Kyriale;
+mode: 2;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(f)ri(fe)e(eef.) ~~*() (fhG'FE.) (,) e(giHF'E)lé(g')i(g)son.(f.) (::) 
+Ký(f)ri(fe)e(effc.) e(bc!evec)lé(e')i(f)son.(f.) (::) 
+Ký(f)ri(fe)e(eef. fhG'FE.) (,) e(giHF'E)lé(g')i(g)son.(f.) (::) 
+Chri(f!gwh)ste(hg/hjihhe.) (,) e(giHF'E)lé(g')i(g)son.(f.) (::) 
+Chri(f)ste(fvEC) e(efe/fhg)lé(e')i(f)son.(f.) (::) 
+Chri(f!gwh)ste(hg/hjihhe.) (,) e(giHF'E)lé(g')i(g)son.(f.) (::) 
+Ký(fj)ri(ji)e(ijjh.) (,) e(jjihhf)lé(ef)i(g)son.(f.) (::) 
+Ký(f)ri(fe)e(i.) e(h!iw!jvIHiif)lé(ef)i(g)son.(f.) (::) 
+Ký(fj)ri(ji)e(ijjh.) (,) (jjvIHiih//fhG'Ef.) <clear>*(;) (efg!hi!jvjh.) (,) e(jjihhf)lé(ef)i(g)son.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-4',
+    titre: 'Kyrie ad libitum IV (Kýrie altíssime)',
+    origine: { type: 'gregobase', numero: 2254, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2254.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) IV. - Kyrie altissime;
+office-part: Kyriale;
+mode: 5;
+annotation: 5.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(d)ri(fh)e(hf/hiih) *{ }(jvIH'if.) e(gxhvG'FE'fd)lé(efe')i(e)son.(d.) (::) 
+Ký(d)ri(ef)e(gxfegvFD.1) e(gxd'!fh!ivvHF'E//gvFE'fd)lé(efe')i(e)son.(d.) (::) 
+Ký(d)ri(fh)e(hf/hiih//jvIH'if.) e(gxhvG'FE'fd)lé(efe')i(e)son.(d.) (::) 
+Chri(h)ste(gxhiH'GhvGFE'fgh.ivHGh.) (,) e(ijIH'h)lé(gxg')i(h)son.(h.) (::) 
+Chri(h)ste(gxf.hvG'FE'fd.) (,) e(gxd'!fh!ivvHF'E//gvFE'fd)lé(efe')i(e)son.(d.) (::) 
+Chri(h)ste(gxhiH'GhvGFE'fgh.ivHGh.) (,) e(ijIH'h)lé(gxg')i(h)son.(h.) (::) 
+Ký(hih)ri(gxgh)e(h./kj/klKJ'IH.0ijh//fghih.) (,) e(gxfhG'FE'fd)lé(efe')i(e)son.(d.) (::) 
+Ký(kj)ri(kl)e(lvKJ'IH.) (,) e(gxijhhg//ikJ'IH'h)lé(g')i(h)son.(h.) (::) 
+Ký(hih)ri(gxgh)e(h./kj/klKJ'IH.ijh//fghih.0) <clear>*(;) (gxkj/klKJ'IH.ijh//fghih.0) <clear>**(,) e(gxfhG'FE'fd)lé(efe')i(e)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-5',
+    titre: 'Kyrie ad libitum V (Cónditor Kýrie ómnium)',
+    origine: { type: 'gregobase', numero: 2261, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2261.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) V / I B;
+office-part: Kyriale;
+mode: 7;
+annotation: 7.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(efe)ri(de)e(ev.df!hvGF.) <clear>*(,) (hiH'GE.) e(fvED)lé(f')i(f)son.(e.) (::) 
+Ký(bc)ri(de)e(efEDf.) (,) e(fhhvGFE'e)lé(d')i(e)son.(e.) (::) 
+Ký(efe)ri(de)e(ev.df!hvGF.) (,) (hiH'GE.) e(fvED)lé(f')i(f)son.(e.) (::) 
+Chri(iji)ste(hvvGF.) (,) (fi!jvIH'hvGE.) e(fvED)lé(f')i(f)son.(e.) (::) 
+Chri(bc!de)ste(efEDf.) (,) e(fhhvGFE'e)lé(d')i(e)son.(e.) (::) 
+Chri(iji)ste(hvvGF.) (,) (fi!jvIH'hvGE.) e(fvED)lé(f')i(f)son.(e.) (::) 
+Ký(iji)ri(hi)e(iv.hj!kvJI.) e(jvIH)lé(jk)i(i)son.(i.) (::) 
+Ký(iji)ri(hhg)e(f.) (,) (fi!jvIH'hvGE.) e(fvED)lé(f')i(f)son.(e.) (::) 
+Ký(iji)ri(hi)e(iv.hj!kvJI.jvIHjki.) <clear>*(,) (ijIHii//hj!kvJI.jvIHjki.) <clear>**(,) (ijIH'hvGF'f//ijIH'GE.) e(fvED)lé(f')i(f)son.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-6',
+    titre: 'Kyrie ad libitum VI (Te Christe Rex súpplices)',
+    origine: { type: 'gregobase', numero: 2269, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2269.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) VI;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(g!hw!ij)ri(ih)e(hi/jiig) *{ }(hvGEfvEDe.) (,) e(ghjH'GF)lé(g')i(g)son.(e.) (::) 
+Ký(c!dw!ef)ri(e[ll:1]d)e(de/fe/!e[ll:1]d//evDCdee) (,) e(c!dw!efee[ll:1]d//evDC)lé(d')i(e)son.(e.) (::) 
+Ký(g!hw!ij)ri(ih)e(hi/jiig//hvGEfvEDe.) (,) e(ghjH'GF)lé(g')i(g)son.(e.) (::) 
+Chri(j_[hl:1]k_[hl:1]j_[hl:1])ste(ihj./hjigfh.) (,) e(hjI'HG'h)lé(e)i(f)son.(g.) (::) 
+Chri(ghe)ste(fgg ghe/fgg) (,) e(dggvF'ED)lé(e')i(f)son.(g.) (::) 
+Chri(j_[hl:1]k_[hl:1]j_[hl:1])ste(ihj./hjigfh.) (,) e(hjI'HG'h)lé(e')i(f)son.(g.) (z0::c3) 
+Ký([oll:0{1]i.j!kwll)ri(j)e(lv[oll:}]/KJ.) e(ikJI'jh)lé(j')i(i)son.(i.) (::) 
+Ký(iij)ri(ih)e(hv.fhG'E) e(fdf)lé(fg)i(e)son.(e.) (::) 
+Ký([oll:0{1]i.j!kwll)ri(j)e(lv[oll:}]/KJ.ikJI'jh/jji.) <clear>*(,) ([oll:0{1]i.j!kwllvKJ//lv[oll:}]/KJI'kvJI'jh/jji.) <clear>**(,) (i_[oh:h]h/ijIH.fhG'E) e(fdf)lé(fg)i(e)son.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-7',
+    titre: 'Kyrie ad libitum VII (Splendor ætérne)',
+    origine: { type: 'gregobase', numero: 2363, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2363.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) VII. - Splendor aeterne;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(d')ri(d)e(dcca/cd.) <clear>*() e(dg/hffvED'C)lé(ef)i(d)son.(d.) <i>iij.</i>(::) 
+Chri(h)ste(ghGF.gefED.) (,) e(ce!gvgefvED'e[ll:1]dd)lé(cd!ev)i(e)son.(d.) <i>iij.</i>(::) 
+Ký(h')ri(h)e(hg/jkJ'IHjjh.) (,) e(ivHG'E)lé(gh!iv)i(i)son.(h.) <i>ij.</i>(::) 
+Ký(h')ri(h)e(hg/jkJ'IHjjh.ivHG'Egh!ivih.0) <clear>*(;) (jkJ'IHjjh.ivHG'Eghh) (,) (hiHG'hvGEe[ll:1]d.0) <clear>**(,) e(ce!gvgefvED'e[ll:1]dd)lé(cd!ev)i(e)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-8',
+    titre: 'Kyrie ad libitum VIII (Firmátor sancte)',
+    origine: { type: 'gregobase', numero: 2468, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2468.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) VIII. - Firmator sancte;
+office-part: Kyriale;
+mode: 6;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(f)ri(df)e(ixf./gh!ivHGF') () * e(f)lé(d')i(e)son.(f.) <i>iij.</i>(::) 
+Chri(fj)ste(ixjvIHij/kjjhivHGF') e(f)lé(d')i(e)son.(f.) <i>iij.</i>(::) 
+Ký(fj)ri(j)e(kj//mvLKJ.ixij/kjjhivHGF') e(f)lé(d')i(e)son.(f.) <i>ij.</i>(::) 
+Ký(fj)ri(j)e(kj//mvLKJ.ixij/kjjh.) <clear>*(,) (ixji/jkjjhivHGF') e(f)lé(d')i(e)son.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-9',
+    titre: 'Kyrie ad libitum IX (O Pater excélse)',
+    origine: { type: 'gregobase', numero: 2599, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2599.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) IX. - O Pater excelse;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(e')ri(e)e(evDB'd/efe.) <clear>*(,) (ehhvGE) e(fe)lé(d')i(e)son.(e.) <i>iij.</i>(::) 
+Chri(f)ste(ehGE'edf.) (,) (fhhvGF'E) e(fgeevDC)lé(d')i(e)son.(e.) <i>iij.</i>(::) 
+Ký(ei)ri(hi)e(iv.kiihj.klJ'IkvJI.) <clear>*(,) e(ihhvGF'E)lé(fgf')i(f)son.(e.) <i>iij.</i>(::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-10',
+    titre: 'Kyrie ad libitum X (Orbis factor)',
+    origine: { type: 'gregobase', numero: 2604, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2604.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) X;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(ixhi)ri(hg)e(hd..) <clear>*(,) e(fhGE'D)lé(c')i(d)son.(d.) <i>iij.</i>(::) 
+Chri(hg)ste(kv.jkJH'Gh.) (,) e(hgfvED)lé(c')i(d)son.(d.) <i>iij.</i>(::) 
+Ký(h')ri(g)e(hghd.) (,) e(fhGE'D)lé(c')i(d)son.(d.) <i>ij.</i>(::) 
+Ký(dfd)ri(cd)e(d.gvvF'ED.) <clear>*(,) e(ce!fvED)lé(c')i(d)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'kyrie-ad-libitum-11',
+    titre: 'Kyrie ad libitum XI (Kýrie Salve)',
+    origine: { type: 'gregobase', numero: 2614, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2614.gabc' },
+    entete: String.raw`name: Kyrie (ad lib.) XI. - Kyrie Salve;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: X. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(c)ri(df)e(evDCdfe.) <clear>*(,) e(fgF'ED)lé(ef)i(d)son.(d.) <i>iij.</i>(::) 
+Chri(dhGFE'e)ste(d.) (,) e(fgF'EDevDC)lé(ef)i(d)son.(d.) <i>iij.</i>(::) 
+Ký(h)ri(gh)e(h./jkJ'IHjjh.) (,) e(hvGF'ED)lé(ef)i(d)son.(d.) <i>ij.</i>(::) 
+Ký(h)ri(gh)e(h./jkJ'IHjjh.) <clear>*(,) (hghh//jkJ'IHjjh.) <clear>**(,) e(hvGF'ED)lé(ef)i(d)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'gloria-ad-libitum-1',
+    titre: 'Gloria ad libitum I',
+    origine: { type: 'gregobase', numero: 2659, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2659.gabc' },
+    entete: String.raw`name: Gloria (ad lib.) I.;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 2, gabc: String.raw`GLó(e)ri(ce)a(e') in(e) ex(fg)cél(hvFE'ef~)sis(e) De(cde)o.(e.) (::)
+Et(e') in(h) ter(ghi~)ra(i') pax(i) ho(hg)mí(hi)ni(hg)bus(g.) (,) bo(hi)nae(ivHG) vo(fe)lun(fh)tá(e.)tis.(e.) (::)
+Lau(bce~)dá(f')mus(c) te.(bce.) (::)
+Be(e')ne(g)dí(hiH'GF'E)ci(fhf')mus(f) te.(e.) (::)
+Ad(f')o(b)rá(cde)mus(fe) te.(cde.) (::)
+Glo(d)ri(fhG'F)fi(efb)cá(cde)mus(fe) te.(cde.) (::)
+Grá(ehg)ti(hi)as(i) á(ji)gi(h')mus(g) ti(hi)bi(i.) (;) pro(i')pter(e) ma(fh)gnam(e[ll:1]d~) gló(bd)ri(c)am(de~) tu(e.)am.(e.) (::)
+Dó(h')mi(g)ne(f) De(hi)us,(i.) (,) Rex(ji) cae(hg)lé(hi)stis,(e.) (;) De(f)us(h') Pa(i)ter(hvGE) o(fhee)mní(b)pot(de)ens.(e.) (::)
+Dó(i')mi(h)ne(i') Fi(i)li(h') u(i)ni(k')gé(l)ni(kj)te(h.) (,) Je(hg)su(fh) Chri(e.)ste.(e.) (::)
+Dó(i')mi(h)ne(i') De(i)us,(i.) (,) A(i')gnus(l[oll:1{1]) De(kl)i,(l.) (,0) Fí(m')li(l)us(kl) Pa([oll:}]l.)tris.(h.) (::)
+Qui(i') tol(k)lis(l') pec(i)cá(hi)ta(f) mun(hi~)di,(i.) (;) mi(efg)se(fh)ré(e)re(dv[ll:1]/CB) no(de)bis.(e.) (::)
+Qui(i') tol(k)lis(l') pec(i)cá(hi)ta(f) mun(hi~)di,(i.) (;) <nlba>sús(il[oll:1{1]!mv)ci(l)pe(l') de(l)pre(k')ca([oll:}]l)ti(hg)ó(f)nem</nlba>(hi~) no(i.)stram.(i.) (::)
+Qui(ef) se(e)des(dv[ll:1]/CB') ad(e) déx(fhg)te(f')ram(e) Pa(hi)tris,(i.) (;) mi(efg)se(fh)ré(e)re(dv[ll:1]/CB) no(de)bis.(e.) (::)
+Quó(h')ni(g)am(f) tu(hi) so(kj)lus(i) san(hi~)ctus.(i.) (::)
+Tu(ei) so(h')lus(k) Dó(ji)mi(hi)nus.(i.) (::)
+Tu(il[oll:1{1]) so(k')lus(l) Al([oll:}]ml)tís(k')si(j)mus,(i.) (,) Je(hg)su(fh) Chri(e.)ste.(e.) (::)
+Cum(b) San(de~)cto(e) Spí(ehg)ri(hih)tu,(i.) (,) in(ij) gló(i)ri(hg)a(fe) De(fh)i(fe) Pa(cde)tris.(dv[ll:1]/CB.) (::)
+A(ef!hvGF'he.cd/efe)men.(de..) (::)` }
+    ]
+  },
+  {
+    ancre: 'gloria-ad-libitum-2',
+    titre: 'Gloria ad libitum II',
+    origine: { type: 'gregobase', numero: 2685, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2685.gabc' },
+    entete: String.raw`name: Gloria (ad lib.) II.;
+office-part: Kyriale;
+mode: 2;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 2, gabc: String.raw`GLó(c)ri(ef)a(f') in(g) ex(fe)cél(eg)sis(g) De(f_[oh:h]g_[oh:h]f_[oh:h])o.(f.) (::) Et(b) in(c') ter(d)ra(ef) pax(fe) ho(f')mí(g)ni(ef)bus(f.) (,) bo(f)nae(fe) vo(fg)lun(g)tá(f_[oh:h]g_[oh:h]f_[oh:h])tis.(f.) (::) Lau(fe~)dá(eg)mus(ghG'F) te.(f_[oh:h]g_[oh:h]f._[oh:h]) (::) Be(f')ne(f)dí(fe)ci(eg)mus(ghG'F) te.(f_[oh:h]g_[oh:h]f._[oh:h]) (::) Ad(f)o(fe)rá(eg)mus(ghG'F) te.(f_[oh:h]g_[oh:h]f._[oh:h]) (::) Glo(f')ri(g)fi(hi)cá(h)mus(hvGF'g) te.(efg!hvGFgfghhg.) (::) Grá(g)ti(gf)as(ef!gvgf) á(g)gi(fg)mus(fe) ti(efg!hvGF)bi(f./gfghhg.) (;) pro(g)pter(ij) ma(j)gnam(ivH~G~) gló(ghi)ri(hg)am(fg) tu(efg!hvGF)am.(fg!hvhg.) (::) Dó(g)mi(gi)ne(h) De(hg)us,(f_e) (,) Rex(f') cae(h)lé(fg)stis,(ghhg.) (;) De(g)us(fe) Pa(fgf)ter(f.) o(ghi)mní(h)pot(hg)ens.(fg!hvhg.) (::) Dó(g')mi(i)ne(j') Fi(j)li(i') u(h)ni(g')gé(f)ni(gh)te(g.) (,) Je(fe)su(fg) Chri(f)ste.(fg/hihhg.) (::) Dó(g)mi(gi)ne(h) De(hg)us,(f_e) (,) A(f')gnus(h) De(fg)i,(ghhg.) (;) Fí(fe)li(fg)us(g) Pa(f_[oh:h]g_[oh:h]f_[oh:h])tris.(f.) (::) Qui(f) tol(efg)lis(f.) pec(fe)cá(fg)ta(g) mun(fg)di,(fg/hihhg.) (;) mi(g)se(fe)ré(fg)re(g) no(f_[oh:h]g_[oh:h]f_[oh:h])bis.(f.) (::) Qui(f) tol(efg)lis(f.) pec(fe)cá(fg)ta(g) mun(fg)di,(fg/hihhg.) (;) sús(g')ci(i)pe(j') de(j)pre(i')ca(h)ti(g')ó(f)nem(gh) no(f.)stram.(f.) (::) Qui(efg!hvGFE'fggf.0) se(g)des(gi) ad(h) déx(hg)te(fg)ram(fe) Pa(fg)tris,(f.) (;) mi(f)se(fe)ré(fg)re(g) no(f_[oh:h]g_[oh:h]f_[oh:h])bis.(f.) (::) Quó(e)ni(fg)am(g) tu(fe) so(f')lus(h) san(fg~)ctus.(g.) (::) Tu(f) so(g')lus(f) Dó(gf)mi(ef)nus.(f.) (::) Tu(f) so(g')lus(h) Al(gf~)tís(gf)si(ef)mus,(fg/hihhg.) (;) Je(fe)su(fg) Chri(f)ste.(fg/hihhg.) (::) Cum(g) San(ef!gh)cto(g') Spí(h)ri(fg)tu,(fe..) (;) in(e) gló(fg)ri(g')a(g) De(hvGF'E)i(e) Pa(f_[oh:h]g_[oh:h]f_[oh:h])tris.(f.) (::) A(fi!jvIH'G)men.(giG'FE'fggf.0) (::)` }
+    ]
+  },
+  {
+    ancre: 'gloria-ad-libitum-3',
+    titre: 'Gloria ad libitum III',
+    origine: { type: 'gregobase', numero: 2707, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2707.gabc' },
+    entete: String.raw`name: Gloria (ad lib.) III / III B;
+office-part: Kyriale;
+mode: 2;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: X-XI. s.;`,
+    cle: 'f3',
+    pieces: [
+      { element: 2, gabc: String.raw`GLó(fg)ri(gf)a(ef) in(hg) ex(hi)cél(ivH~'G~)sis(fg) De(e_[uh:l]f)o.(f.) (::) Et(f) in(f!gwh) ter(g_[oh:h]f~)ra(f.) pax(giH'G) ho(hi)mí(gh)ni(gf)bus(f.) (,) bo(f)nae(feec) vo(e[ll:1]d)lun(ef~)tá(fv.ef!hvGF'Ef)tis.(f.) (::) Lau(fi~)dá(i)mus(hg) te.(f./[-0.5]iihivHGF'ghffef.) (::) Be(f)ne(fi)dí(iji')ci(h)mus(hg) te.(f./[-0.5]iihivHGF'ghffef.) (::) Ad(e)o(fg)rá(gfh)mus(gf) te.(f./[-0.5]iihivHGF'ghffef.) (::) Glo(ef)ri(e)fi(fg)cá(gfh)mus(gf) te.(f./[-0.5]iihivHGF'ghffef.) (::) Grá(fg)ti(gf)as(ef) á(g_0[uh:l]hi)gi(hg)mus(fgF'E) ti(fg)bi(g.) (;) pro(gfh)pter(fgF'E) ma(fg~)gnam(g.) gló(gfh)ri(hg)am(gf~) tu(ef!gvgf)am.(f.) (::) Dó(fg)mi(gf)ne(fg!hi) De(gh)us,(gf..) (,) Rex(fh) cae(fe)lé(fg)stis,(g.) (;) De(gfhhg)us(g.) Pa(gvFEfg)ter(f.) (` + '`' + String.raw`) o(fe~)mní(ffvEC.ef/gf)pot(ef)ens.(f.) (::) Dó(kxfjji/jkJI'ivHG)mi(fg)ne(g.) (,) Fi(iji)li(hvGF) u(g')ni(i)gé(g')ni(f)te(giG'Fg.) (,) Je(gf)su(hg) Chri(ef!gvgf)ste.(f.) (::) Dó(kxfjji/jkJ'IivHG)mi(fg)ne(g) De(ef)us,(f.) (,) A(h)gnus(hg) De(fg)i,(g.) (,) Fí(iji)li(hvGF)us(giG'Fg) Pa(e_[uh:l]f)tris.(f.) (::) Qui(h) tol(g_[oh:h]f~)lis(f') pec(g)cá(ijI'H)ta(gf) mun(i_[oh:h]h)di,(fg..) (;) mi(e)se(ef)ré(f_e)re(ghg) no(f.)bis.(f.) (::) Qui(h) tol(g_[oh:h]f~)lis(f') pec(g)cá(ijI'H)ta(gf) mun(i_[oh:h]h)di,(fg..) (;) sús(e)ci(ef)pe(fgFE.) (,) de(g)pre(fe)ca(f)ti(hg)ó(hi!jvIG'F)nem(hg~) no(e_[uh:l]f)stram.(f.) (::) Qui(h) se(gvFEfg)des(f.) (` + '`' + String.raw`) ad(g') déx(i)te(ij)ram(kxj_i/jkJI'ivHG) Pa(fg)tris,(g.) (;) mi(e)se(ef)ré(f_e)re(ghg) no(f.)bis.(f.) (::) Quó(fg)ni(gf)am(ef) tu(g') so(h)lus(fe) san(fg)ctus.(f.) (::) Tu(h') so(i)lus(hvGF'g) Dó(e)mi(ef)nus.(f.) (::) Tu(g') so(i)lus(kxj_i/jkJ'Ij.) Al(fg!hi)tís(ivHG)si(fg)mus,(g.) (,) Je(gf)su(hg) Chri(ef!gvgf)ste.(f.) (::) Cum(h) San(gvFEfg)cto(f.) Spí(h_givGFh_f)ri(ef)tu,(f.) (;) in(fe~) gló(ffvEC./[-0.5]ef/gf)ri(ef)a(f.) (,) De(e')i(g) Pa(kxiv.jkJI'ivH'GEf.hvGFgvFEf.)(` + '`' + String.raw`)(eg!ijIG'h)tris.(gf..) (::) A(ffvEC./[-0.5]ef/gf)men.(ef..) (::)` }
+    ]
+  },
+  {
+    ancre: 'gloria-ad-libitum-4',
+    titre: 'Gloria ad libitum IV',
+    origine: { type: 'gregobase', numero: 2749, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2749.gabc' },
+    entete: String.raw`name: Gloria (Ambrosian);
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XII. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`GLó(h)ri(h)a(h) in(h) ex(h)cél(h)sis(h) De(h.)o.(g.) (::) Et(g) in(g) ter(h)ra(h) pax(h) ho(h)mí(i')ni(h)bus(h.) bo(h)nae(h) vo(h)lun(h)tá(h.)tis.(g.) (::) Lau(h)dá(h')mus(h) te.(g.) (::) Be(h)ne(h)dí(h')ci(h)mus(h) te.(g.) (::) Ad(h)o(h)rá(h')mus(h) te.(g.) (::) Glo(h)ri(h)fi(h)cá(h')mus(h) te.(g.) (::) Grá(g)ti(g)as(g') á(g)gi(g)mus(g') ti(g)bi(ivHGjjkJI'j//hiHG.) (,) pro(h)pter(h) ma(h)gnam(h) gló(i)ri(h)am(h) tu(h.)am.(g.) (::) Dó(h)mi(h)ne(h) De(h)us,(g.) Rex(h) cae(h)lé(h)stis,(g.) (,) De(h)us(h) Pa(h)ter(h) o(h)mní(h')pot(h)ens.(g.) (::) Dó(h)mi(h)ne(h) Fi(h)li(h) u(h)ni(h)gé(h')ni(h)te(g.) Je(i)su(i') Chri(j)ste.(hiH'GjjkJI'j//hiHG.) (::) Dó(h)mi(h)ne(h) De(h)us,(g.) A(h)gnus(h) De(h)i,(g.) Fí(h)li(h)us(h) Pa(h.)tris.(g.) (::) Qui(h) tol(h)lis(h) pec(h)cá(i)ta(h') mun(g)di,(ivHGjjkJI'j//hiHG.) (,) mi(h)se(h)ré(h)re(h) no(h.)bis.(g.) (::) Qui(h) tol(h)lis(h) pec(h)cá(i)ta(h') mun(g)di,(ivHGjjkJI'j//hiHG.) (,) sús(h)ci(h)pe(h) de(h)pre(h)ca(h)ti(h)ó(h)nem(h) no(h.)stram.(g.) (::) Qui(g) se(h)des(h) ad(h) déx(h)te(h)ram(h) Pa(h)tris,(g.) mi(h)se(h)ré(h)re(h) no(h.)bis.(g.) (::) Quó(h)ni(h)am(h) tu(h) so(h)lus(h) san(h.)ctus.(g.) (::) Tu(h) so(h)lus(h) Dó(h')mi(h)nus.(g.) (::) Tu(h) so(h)lus(h) Al(h)tís(h')si(h)mus,(g.) Je(i)su(i) Chri(j)ste.(hiH'GjjkJI'j//hiHG.) (::) Cum(h) San(h)cto(h) Spí(h)ri(h)tu,(h.) in(h) gló([oh:m{]i_h_)ri(g_)a(h'_) De(i_)i(h'_) Pa(h_)tris.(h.) <clear>**(,) A(h)men.(ghg/hiHG'hvG'F_E'_fg_2//g'1_g_2//gv'1_F_E_e[oh}]) (::)` }
+    ]
+  },
+  {
+    ancre: 'sanctus-ad-libitum-1',
+    titre: 'Sanctus ad libitum I',
+    origine: { type: 'gregobase', numero: 2816, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2816.gabc' },
+    entete: String.raw`name: Sanctus (ad lib.) I.;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`SAn(ccd~)ctus,(d.) *(,) San(ecd)ctus,(d.) (,) San(fg)ctus(d.) (,) Dó(e')mi(g)nus(g) De(g')us(e) Sá(g')ba(g)oth.(h.) (:) Ple(h')ni(h) sunt(hg~) cae(hj)li(g') et(h) ter(ef)ra(e.) (,) gló(evDC')ri(d)a(dfe) tu(d.)a.(d.) (:) Ho(d)sán(e')na(f) in(g') ex(f)cél(dccd~)sis.(d.) (:) Be(e')ne(e)dí(e[ll:1]d)ctus(c') qui(e) ve(gh)nit(h.) (,) in(g) nó(hj)mi(g)ne(eg) Dó(fe)mi(de)ni.(e.) (:) Ho(d)sán(de)na(ca) in(c) ex(dfe)cél(dccd~)sis.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'sanctus-ad-libitum-2',
+    titre: 'Sanctus ad libitum II',
+    origine: { type: 'gregobase', numero: 2820, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2820.gabc' },
+    entete: String.raw`name: Sanctus (ad lib.) II.;
+office-part: Kyriale;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;
+commentary: XI. s.;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`SAn(cdf~)ctus,(ffvED.) <clear>*(,) San(gfg)ctus,(g.) (,) San(edf)ctus(ffvEDe.) (,) Dó(d')mi(e)nus(g) De(f')us(g) Sá(e[ll:1]d)ba(ffe)oth.(e.) (:) Ple(d')ni(e) sunt(ghj) cae(hvGF')li(g) et(gh) ter(gvFE)ra(e.) (,) gló(gf)ri(e)a(fg) tu(fvED)a.(d.) (:) Ho(e)sán(fg~)na(g') in(f) ex(g)cél(e[ll:1]d/ffe)sis.(e.) (:) Be(d')ne(e)dí(ghj)ctus(h.) qui(h) ve(hg)nit(h_j) (,) in(g) nó(gf)mi(e)ne(fg) Dó(f)mi(fvED)ni.(d.) (:) Ho(e)sán(fg~)na(g') in(f) ex(g)cél(e[ll:1]d/ffe)sis.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'sanctus-ad-libitum-3',
+    titre: 'Sanctus ad libitum III',
+    origine: { type: 'gregobase', numero: 2849, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2849.gabc' },
+    entete: String.raw`name: Sanctus (ad lib.) III.;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 2, gabc: String.raw`SAn(ee/fehvGF)ctus,(g.) *(,) San(efe)ctus,(e.) (,) San(e)ctus(gi) Dó(i)mi(hvGF)nus(g.) (,) De(e)us(fg) Sá(giGE.hvGF'Efg)ba(fe)oth.(e.) (:) Ple(ef)ni(e) sunt(fg) cae(efe)li(e.) (,) et(e!gi) ter(hvGF)ra(g.) gló(e')ri(f)a(fg) tu(fe)a.(e.) (:) Ho(e)sán(gi~)na(ivGE.) in(h) ex(fgf)cél(e.)sis.(e.) (:) Be(iji')ne(g)dí(hi)ctus(i.) (,) qui(ivHF'g) ve(efe)nit(e.) (;) in(ef) nó(e)mi(fg)ne(g') Dó(i)mi(jvIH)ni.(i.) (:) Ho(i')sán(g)na(e.) in(h) ex(fgf)cél(e.)sis.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'agnus-ad-libitum-1',
+    titre: 'Agnus Dei ad libitum I',
+    origine: { type: 'gregobase', numero: 2850, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2850.gabc' },
+    entete: String.raw`name: Agnus (ad lib.) I.;
+office-part: Kyriale;
+mode: 8;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Robert DeVet;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`A(gg/ijhh)gnus(g) De(gihhg)i,(g.) *(,) qui(edghi) tol(ijhh)lis(g.) pec(g')cá(j)ta(kl) mun(l)di :(kvJI.) (;) mi(i')se(j)ré(ki)re(jiivHG) no(hihhg)bis.(g.) (::) 
+A(gg/ijhh)gnus(g) De(gihhg)i,(g.) *(,) qui(edghi) tol(ijhh)lis(g.) pec(g')cá(j)ta(kl) mun(l)di :(kvJI.) (;) mi(i')se(j)ré(ki)re(jiivHG) no(hihhg)bis.(g.) (::) 
+A(gg/ijhh)gnus(g) De(gihhg)i,(g.) *(,) qui(edghi) tol(ijhh)lis(g.) pec(g')cá(j)ta(kl) mun(l)di :(kvJI.) (;) do(i')na(j) no(ki)bis(jiivHG) pa(hihhg)cem.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'agnus-ad-libitum-2',
+    titre: 'Agnus Dei ad libitum II',
+    origine: { type: 'gregobase', numero: 2851, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2851.gabc' },
+    entete: String.raw`name: Agnus (ad lib.) II.;
+office-part: Kyriale;
+mode: 6;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Robert DeVet;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`A(ixi)gnus(hg) De(h)i,(f.) *(,) qui(e) tol(f')lis(g) pec(g')cá(f)ta(d') mun(e)di :(c.) (;) mi(f')se(d)ré(e')re(f) no(g.)bis.(f.) (::) 
+A(ixi)gnus(hg) De(h)i,(f.) *(,) qui(e) tol(f')lis(g) pec(g')cá(f)ta(d') mun(e)di :(c.) (;) mi(f')se(d)ré(e')re(f) no(g.)bis.(f.) (::) 
+A(ixi)gnus(hg) De(h)i,(f.) *(,) qui(e) tol(f')lis(g) pec(g')cá(f)ta(d') mun(e)di :(c.) (;) do(f')na(d) no(e')bis(f) pa(g.)cem.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-royale',
+    titre: 'Messe royale (Du Mont) : Kýrie',
+    ref: 'G06',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 7921, livre: 'GregoBase, série de Joanna M. Kaczor, sans livre vérifié', fichier: 'gregobase-7921.gabc' },
+    entete: String.raw`name: Kyrie Missa Regia;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+transcriber: Joanna M. Kaczor;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`KY(d.0f!gh)ri(h)e(h.) (;) (kv.jkh.jvIHGh.) <clear>*(,) e(hvGFEfd/gf)lé(e.)i(d)son.(d.) <i>iij.</i>(::)
+Chri(h)ste(h.ghv.fg/hd..) (,) e(fe!fg/hg.jvIH)lé(g.)i(h)son.(h.) <i>iij.</i>(::)
+Ký(k)ri(j)e(ixh.ivHGh./fgh.) (,) e(dc!fv.ghGF)lé(e.)i(d)son.(d.) <i>ij.</i>(::)
+Ký(k)ri(j)e(ixh.ivHGh./fgh.) <clear>*(,) e(dcfv.de!fg.//ef!gh.GF)lé(e.)i(d)son.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-royale',
+    titre: 'Messe royale : Glória',
+    ref: 'G06',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 7936, livre: 'GregoBase, série de Joanna M. Kaczor, sans livre vérifié', fichier: 'gregobase-7936.gabc' },
+    entete: String.raw`name: Gloria Missa Regia;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: The Liber Usualis, 1961;
+transcriber: Joanna M. Kaczor;`,
+    cle: 'c4',
+    pieces: [
+      { element: 5, gabc: String.raw`GLó(d.0f!gh)ri(h)a(h.) (,) in(h) ex(k)cél(j)sis(k) De(ixi.)o.(h.) (::) Et(h) in(h) ter(f)ra(d) pax(h.) ho(f)mí(ixi)ni(i)bus(h.) (,) bo(f)nae(g) vo(h)lun(g)tá(fe)tis.(d.) (::) Lau(dc)dá(f.)mus(e.) te.(d.) (::) Be(f)ne(g)dí(h)ci(f)mus(ixi.) te.(h.) (::) Ad(d)o(c)rá(f.)mus(g.) te.(h.) (::) Glo(d)ri(e)fi(f)cá(e[ll:1]d)mus(c) te.(d.) (::) Grá(k)ti(j)as(h.) á(ixi)gi(h)mus(f) ti(g.)bi(h.) (,) pro(d)pter(c) ma(f)gnam(g) gló(h)ri(g)am(j.) tu(i.)am.(h.) (::) Dó(h)mi(h)ne(h.) De(k.)us,(j.) Rex(h) cae(ixi)lé(g.)stis,(f.) (,) De(f)us(g) Pa(h)ter(g) o(f)mní(e.)pot(d)ens.(d.) (::) Dó(h)mi(h)ne(h.) Fi(k.)li(j.) u(h)ni(ixi)gé(g.)ni(f)te(f.) (,) Je(g.)su(h) Chri(ixi.)ste.(h.) (::) Dó(d)mi(d)ne(d.) De(f)us,(g.) (,) A(h)gnus(f) De(d)i,(h.) (,) Fí(d)li(e)us(f) Pa(e.)tris.(d.) (::) Qui(d) tol(h)lis(h.) pec(f)cá(j)ta(h) mun(k.)di,(j.) (,) mi(h)se(k)ré(j)re(k) no(ixi.)bis.(h.) (::) Qui(d) tol(h)lis(h.) pec(f)cá(j)ta(h) mun(k.)di,(j.) (,) sús(h)ci(h)pe(h.) de(g)pre(e)ca(f)ti(d)ó(g)nem(f) no(e.)stram.(d.) (::) Qui(d) se(c)des(f.) ad(g) déx(h)te(h)ram(g.) Pa(ji..)tris,(h.') (,) mi(h)se(g)ré(f)re(g) no(e.)bis.(d.) (::) Quó(h)ni(h)am(h.) tu(f) so(d)lus(e) san(fg)ctus.(h.) (::) Tu(h) so(f)lus(ixi.) Dó(g.)mi(f)nus.(f.) (::) Tu(d) so(fg)lus(h.) Al(h)tís(k)si(k)mus,(j.) (,) Je(h.)su(f) Chri(ixi.)ste.(h.) (::) Cum(d) San(c)cto(f) Spí(e[ll:1]d)ri(c)tu,(d.) (,) in(d) gló(h)ri(h)a(h.) De(g)i(e) Pa(fg)tris.(h.) (::) A(kvJH.ixivHGh./fgF.Ddc.)(,)(f.vghGFEe)men.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-royale',
+    titre: 'Messe royale : Credo',
+    ref: 'G06',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 7917, livre: 'GregoBase, série de Joanna M. Kaczor, sans livre vérifié', fichier: 'gregobase-7917.gabc' },
+    entete: String.raw`name: Credo Missa Regia;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: The Liber Usualis, 1961;
+transcriber: Joanna M. Kaczor;`,
+    cle: 'c4',
+    pieces: [
+      { element: 8, gabc: String.raw`CRe(d.f!gh)do(h.) in(k) u(j)num(k) De(ixi.)um,(h.) (::)` },
+      { element: 9, gabc: String.raw`Pa(d)trem(h.)  o(f)mni(g)pot(h)én(ixi.)tem,(h.) (;) fa(h)ctó(h)rem(k.) cae(j)li(h) et(ixi) ter(g.)rae,(f.) (;) vi(f)si(g)bí(h)li(h)um(h.) ó(g)mni(f)um,(e.) (,) et(f) in(d)vi(g)si(f)bí(e.)li(d)um.(d.) (::)
+Et(d) in(e) u(f)num(d) Dó(f)mi(g)num(h.) Je(d)sum(e) Chri(f.)stum,(e.) (;) Fí(h)li(h)um(h.) De(g)i(j.) u(i)ni(h)gé(g)ni(h)tum.(h.) (::)
+Et(h) ex(k) Pa(j)tre(h) na(k.)tum(j.) (,) an(h)te(f) ó(ixi)mni(i)a(h.) saé(k.)cu(j.)la.(k.) (::)
+De(k)um(j) de(k) De(ixi.)o,(h.) (,) lu(j)men(h) de(f) lú(g)mi(f)ne,(f.) (;) De(h)um(h) ve(g)rum(g.) de(h) De(f)o(g) ve(e.)ro.(d.) (::)
+Gé(d)ni(d)tum,(f.) non(f) fa(g.)ctum,(h.) (,) con(f)sub(e)stan(f)ti(d)á(c)lem(d) Pa(ef)tri :(e.) (;) per(e) quem(g) ó(h)mni(g)a(f) fa(e.)cta(d) sunt.(d.) (::)
+Qui(d) pro(f)pter(e) nos(d) hó(e)mi(f)nes(g.) (,) et(e) pro(f)pter(g) no(h)stram(g) sa(j.)lú(i.)tem(h.) (;) de(k)scén(i)dit(g.) de(j) cae(hvGFixi.)lis.(h.) (::)` },
+      { element: 11, gabc: String.raw`Et(h) in(h)car(h)ná(fe)tus(d) est(e.) de(e) Spí(f)ri(f)tu(f) San(g.)cto(h.) (,) ex(h) Ma(k)rí(j)a(h) Vír(g.)gi(f)ne :(f.) (;) Et(h.) ho(g.)mo(f.) fa(e.)ctus(d) est.(d.) (::)` },
+      { element: 12, gabc: String.raw`Cru(d)ci(d)fí(h.)xus(h.) ét(g)i(e)am(f) pro(f) no(g.)bis :(h.) (,) sub(d) Pón(e)ti(f)o(g) Pi(h)lá(f.)to(e.) (;) pas(h)sus,(g) et(j.) se(i)púl(h)tus(g) est.(h.) (::)
+Et(h) re(k)sur(k)ré(j)xit(f.) tér(g)ti(g)a(h) di(ixi)e,(h.) (,) se(k)cún(i)dum(j) Scri(h)ptú(k)ras.(jk..) (::)
+Et(d) a(e)scén(f)dit(d) in(f) cae(g.)lum :(h.) (;) se(f)det(g) ad(h) déx(g)te(f)ram(e) Pa(h.g.)tris.(h.) (::)
+Et(h) í(h)te(h)rum(h) ven(h)tú(f)rus(d) est(h.) cum(g) gló(j.)ri(j)a,(h.) (,) ju(k)di(k)cá(j)re(h.) vi(ixi)vos(h) et(f) mór(g.)tu(f)os :(f.) (;) cu(h)jus(h) re(g)gni(g.) non(h) e(f)rit(g) fi(e.)nis.(d.) (::)
+Et(h) in(h) Spí(f)ri(d)tum(h.) San(g)ctum,(g.) Dó(h)mi(i)num,(j.) et(h) vi(h)vi(i)fi(k)cán(j.)tem :(k.) (;) qui(h) ex(h) Pa(k.)tre(j.) Fi(h)li(f)ó(ixi.)que(h.) pro(f)cé(g.)dit.(f.) (::)
+Qui(f) cum(d) Pa(ixi.)tre(h.) et(k) Fí(j)li(k)o(l.) si(h)mul(h) ad(i)o(k)rá(j.)tur,(k.) (,) et(h) con(ixi)glo(h)ri(g)fi(f)cá(g.)tur :(f.) (;) qui(h) lo(h)cú(g)tus(f) est(e.) per(f) Pro(d)phé(fg)tas.(h.) (::)
+Et(h) u(h)nam(h.) san(k.)ctam(j.) ca(f)thó(g)li(h)cam(h.) (,) et(d) a(e)po(f)stó(g)li(g)cam(h.) Ec(f)clé(e.)si(d)am.(d.) (::)
+Con(d)fí(f)te(g)or(h.) u(k)num(j) ba(k)ptí(ixi.)sma(h.) (;) in(h) re(h)mis(k)si(k)ó(j)nem(h.) pec(ixi)ca(h)tó(g.)rum.(f.) (::)
+Et(h) ex(f)spé(e)cto(d.) (,) re(h)sur(k)re(j)cti(k)ó(l)nem(h.) mor(i)tu(j)ó(i.)rum.(h.) (::)
+Et(k) vi(j)tam(h.) ven(ixi)tú(h)ri(f) saé(g)cu(g)li.(h.) (::) A(dc/f./ghGFEe.)men.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-royale',
+    titre: 'Messe royale : Sanctus et Benedíctus',
+    ref: 'G06',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 7945, livre: 'GregoBase, série de Joanna M. Kaczor, sans livre vérifié', fichier: 'gregobase-7945.gabc' },
+    entete: String.raw`name: Sanctus Missa Regia;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+transcriber: Joanna M. Kaczor;`,
+    cle: 'c4',
+    pieces: [
+      { element: 15, gabc: String.raw`SAn(ixd.0f!gwh!iv)ctus,(h.) (;) San(kvJH.ixivHGhv.fg)ctus,(h.) (;) San(dcfv.ghGFEe)ctus(d.) (;) Dó(h)mi(h)nus(h.) De(g)us(f) Sá(ixi.)ba(h)oth.(h.) (:) Ple(k)ni(j) sunt(h.) cae(ixi)li(h) et(f) ter(g)ra(f.) (,) gló(j)ri(h)a(k) tu(j.)a.(k.) (;) Ho(h)sán(ixi)na(h) in(g) ex(f)cél(e.)sis.(d.) (:) Be(h)ne(h)dí(h)ctus(d.) (,) qui(e) ve(f)nit(e.) in(e) nó(f)mi(f)ne(f) Dó(g)mi(g)ni.(h.) (:) Ho(d)sán(e)na(f) in(g) ex(f)cél(e.)sis.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-royale',
+    titre: 'Messe royale : Agnus Dei',
+    ref: 'G06',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 7937, livre: 'GregoBase, série de Joanna M. Kaczor, sans livre vérifié', fichier: 'gregobase-7937.gabc' },
+    entete: String.raw`name: Agnus Dei Missa Regia;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: The Liber Usualis, 1961, p.;
+transcriber: Joanna M. Kaczor;`,
+    cle: 'c4',
+    pieces: [
+      { element: 17, gabc: String.raw`A(dh)gnus(f) De(g)i,(h.) *(,) qui(h) tol(k)lis(j) pec(h)cá(ixi)ta(h) mun(k.)di :(j.) (;) mi(f)se(g)ré(h)re(g) no(fe)bis.(d.) (::) 
+A(k)gnus(j) De(k)i,(h.) *(,) qui(k) tol(i)lis(j) pec(h)cá(g)ta(h) mun(ji)di :(h.) (;) mi(h)se(g)ré(f)re(g) no(e.)bis.(d.) (::)
+A(dh)gnus(f) De(g)i,(h.) *(,) qui(h) tol(k)lis(j) pec(h)cá(ixi)ta(h) mun(k.)di :(j.) (;) do(f)na(g) no(h)bis(g) pa(fe)cem.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-royale',
+    titre: 'Messe royale : Ite, missa est',
+    ref: 'G06',
+    lecture: 'separee',
+    note: 'Le fichier écrit Deo grátias sous les notes de l’Ite (texte entre crochets du GABC) : le répons reste en texte.',
+    origine: { type: 'gregobase', numero: 7916, livre: 'GregoBase, série de Joanna M. Kaczor, sans livre vérifié', fichier: 'gregobase-7916.gabc' },
+    entete: String.raw`name: Ite Missa Regia;
+office-part: Kyriale;
+mode: 1;
+annotation: 1.;
+book: The Liber Usualis, 1961;
+transcriber: Joanna M. Kaczor;`,
+    cle: 'c4',
+    pieces: [
+      { element: 19, gabc: String.raw`I-[De-](d.0f!gh)te,[o](h.) (,) (kv.jkh.jvIHGh.) (,) (hvGFEfd/gf) mis-[grá-](e)sa[ti-](d) est.[as.](d.) (::)` }
     ]
   }
 ];

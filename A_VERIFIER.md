@@ -32,7 +32,11 @@ Points de l'application web (`.claude/rules/application.md`), à confirmer sur u
 
 ### Partitions grégoriennes (G…)
 
-Aucun point ouvert après les réponses G01–G05 (22/12) ; voir « Points résolus des partitions grégoriennes ».
+| N° | Fichier | Question |
+|---|---|---|
+| G06 | `js/gregorien/chants.js`, `js/chants/kyriale.js` (`messe-royale`) | La Messe royale de Henry Du Mont (Kyrie, Gloria, Credo, Sanctus, Agnus Dei, *Ite*) est transcrite d'après GregoBase (série de Joanna M. Kaczor, n° 7921, 7936, 7917, 7945, 7937, 7916), sans livre imprimé vérifié : les notes concordent-elles avec une édition de 1962 au plus (*Paroissien romain* de Solesmes, *Kyriale* de Desclée, recueil des messes de Du Mont) ? Les quatre transcriptions de GregoBase diffèrent par quelques notes (Kyrie, Gloria, *Ite*). |
+
+Points antérieurs (G01–G05) résolus le 22/12 ; voir « Points résolus des partitions grégoriennes ».
 
 ## Points résolus du Missel (réponses du 20 décembre 2026)
 

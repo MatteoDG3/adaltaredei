@@ -494,7 +494,9 @@ fichiersSite().forEach(function (rel) {
 
 var INTERDITS = [
   { motif: /https?:\/\//i, message: 'adresse Internet' },
-  { motif: /\/\/[a-z0-9-]+\.[a-z]{2,}\//i, message: 'adresse Internet sans protocole' },
+  // Dans les partitions (js/gregorien/), les groupes de notes du GABC sont ôtés
+  // avant ce contrôle : « (kj//mvLKJ.ixij/kj) » n'est pas une adresse
+  { motif: /\/\/[a-z0-9-]+\.[a-z]{2,}\//i, message: 'adresse Internet sans protocole', sansNotesGabc: true },
   // fetch() : seul sw.js y a droit, pour demander au site les fichiers de sa liste
   { motif: /\bfetch\s*\(/, message: 'appel fetch()', sauf: ['sw.js'] },
   { motif: /^\s*import[\s{*]/m, message: 'import de module' },
@@ -518,7 +520,8 @@ fichiersSite().forEach(function (rel) {
   if (rel === BIBLIOTHEQUE_EXSURGE) texte = texte.replace(ESPACES_DE_NOMS_SVG, '');
   INTERDITS.forEach(function (i) {
     if (i.sauf && i.sauf.indexOf(rel) !== -1) return;
-    if (i.motif.test(texte)) erreur(rel + ' : ' + i.message + ' interdit(e)');
+    var t = (i.sansNotesGabc && /^js\/gregorien\/.+\.js$/.test(rel)) ? texte.replace(/\([^()\n]*\)/g, '()') : texte;
+    if (i.motif.test(t)) erreur(rel + ' : ' + i.message + ' interdit(e)');
   });
   var lignes = texte.split('\n');
   lignes.forEach(function (ligne, i) {
