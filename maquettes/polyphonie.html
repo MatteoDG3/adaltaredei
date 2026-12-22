@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essai du lecteur polyphonique — Ad altare Dei</title>
+  <script src="../js/theme.js"></script>
+  <script src="../js/menu.js"></script>
+  <link rel="stylesheet" href="../css/commun.css">
+  <link rel="stylesheet" href="../css/polyphonie.css">
+  <style>
+    /* Mise en page de cette page d'essai uniquement */
+    .demo { max-width: 52rem; margin: 0 auto; padding: var(--espace-4) var(--marge-page) var(--espace-5); }
+    .demo > h1 { font-size: 1.6em; font-variant-caps: all-small-caps; letter-spacing: 0.12em; margin: var(--espace-3) 0 var(--espace-2); }
+    .demo-section { margin-top: var(--espace-5); }
+    .demo-section > h2 { margin-bottom: var(--espace-1); }
+    .demo-auteur { font-style: italic; color: var(--encre-douce); margin: 0; }
+  </style>
+</head>
+<body>
+  <header class="entete-site">
+    <a class="nom-site" href="../index.html">Ad altare Dei</a>
+    <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-site"><span class="visuellement-cache">Menu</span><span class="traits-menu" aria-hidden="true"></span></button>
+    <div class="menu-site" id="menu-site">
+      <nav class="nav-site" aria-label="Sections du site">
+        <ul>
+          <li><a href="../ceremonial.html">Cérémonial</a></li>
+          <li><a href="../missel.html">Missel</a></li>
+          <li><a href="../prieres.html">Prières</a></li>
+          <li><a href="../chants.html">Chants</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-theme">Thème sombre</button>
+    </div>
+  </header>
+
+  <main class="demo">
+    <h1>Essai du lecteur polyphonique</h1>
+    <p>Page de travail, non publiée : deux exercices rédigés pour l’essai de <code>js/polyphonie.js</code> et de <code>js/lecteur-polyphonique.js</code> (abcjs). Les pièces du répertoire iront dans la rubrique « Autres chants » des Chants.</p>
+
+    <section class="demo-section">
+      <h2>Gamme à deux voix</h2>
+      <p class="demo-auteur">exercice rédigé pour l’essai du lecteur</p>
+      <div data-polyphonie="essai-deux-voix"></div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Cadence à quatre voix</h2>
+      <p class="demo-auteur">exercice rédigé pour l’essai du lecteur</p>
+      <div data-polyphonie="essai-quatre-voix"></div>
+    </section>
+  </main>
+
+  <footer class="pied-site">
+    <p><i lang="la">Ad altare Dei</i> · page d’essai du lecteur polyphonique</p>
+  </footer>
+  <script src="../js/abcjs/abcjs-basic-min.js"></script>
+  <script src="../js/polyphonie/essais.js"></script>
+  <script src="../js/lecteur-polyphonique.js"></script>
+  <script src="../js/polyphonie.js"></script>
+</body>
+</html>

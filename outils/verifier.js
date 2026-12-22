@@ -29,7 +29,8 @@
         pages publiques, comportement du service worker, dist/ sans
         référence d'application) : voir outils/verifier-application.js.
      8 bis. les partitions grégoriennes et la bibliothèque exsurge : voir
-        outils/verifier-gregorien.js.
+        outils/verifier-gregorien.js ; les partitions polyphoniques et la
+        bibliothèque abcjs : voir outils/verifier-polyphonie.js.
      9. l'en-tête : le même dans toutes les pages de la racine (nom, bouton
         du menu, navigation, thème), à la page courante près ; js/menu.js
         chargé juste après js/theme.js.
@@ -508,22 +509,32 @@ var INTERDITS = [
   { motif: /\bimport\s*\(/, message: 'import() dynamique' },
   { motif: /^\s*export\s/m, message: 'export de module' },
   { motif: /\brequire\s*\(/, message: 'require()' },
-  { motif: /XMLHttpRequest/, message: 'requête réseau', sauf: [FICHIER_ENVOI] },
+  // abcjs : son code de chargement des sons reste dans le fichier sans être
+  // appelé (CLAUDE.md, § 4) ; outils/verifier-polyphonie.js contrôle qu'aucun
+  // fichier du site n'appelle le son d'abcjs
+  { motif: /XMLHttpRequest/, message: 'requête réseau', sauf: [FICHIER_ENVOI, 'js/abcjs/abcjs-basic-min.js'] },
   { motif: /WebSocket|sendBeacon|EventSource/, message: 'requête réseau' },
   { motif: /type\s*=\s*["']module["']/, message: 'script de type module' }
 ];
 var CITATIONS = /\b(?:[Pp]p?\.|[Pp]ages?|[Cc]hap\.|[Cc]hapitres?)(?:\s*\d+|\s+[IVXL]+\b)|§\s*\d|\bn°\s*\d/;
 
-/* Seule bibliothèque du site (exception de CLAUDE.md, § 4) : exsurge, dont le
-   code nomme les espaces de noms XML du SVG. Ce ne sont pas des adresses
+/* Première bibliothèque du site (exception de CLAUDE.md, § 4) : exsurge, dont
+   le code nomme les espaces de noms XML du SVG. Ce ne sont pas des adresses
    contactées ; on les retire avant les contrôles. Son intégrité est
    contrôlée par outils/verifier-gregorien.js. */
 var BIBLIOTHEQUE_EXSURGE = 'js/exsurge/exsurge.min.js';
 var ESPACES_DE_NOMS_SVG = /http:\/\/www\.w3\.org\/(2000\/svg|2000\/xmlns\/|1999\/xlink)/g;
+/* Seconde bibliothèque (CLAUDE.md, § 4) : abcjs. Outre les espaces de noms
+   du SVG, son code nomme son site (avis de licence) et les adresses de ses
+   banques de sons, que le site n'appelle jamais (contrôlé par
+   outils/verifier-polyphonie.js) : ces adresses-là seules sont retirées. */
+var BIBLIOTHEQUE_ABCJS = 'js/abcjs/abcjs-basic-min.js';
+var ADRESSES_ABCJS = /https:\/\/abcjs\.net|https:\/\/paulrosen\.github\.io\/midi-js-soundfonts\/(FluidR3_GM|MusyngKite|abcjs)\//g;
 
 fichiersSite().forEach(function (rel) {
   var texte = lire(rel);
   if (rel === BIBLIOTHEQUE_EXSURGE) texte = texte.replace(ESPACES_DE_NOMS_SVG, '');
+  if (rel === BIBLIOTHEQUE_ABCJS) texte = texte.replace(ESPACES_DE_NOMS_SVG, '').replace(ADRESSES_ABCJS, '');
   INTERDITS.forEach(function (i) {
     if (i.sauf && i.sauf.indexOf(rel) !== -1) return;
     var t = (i.sansNotesGabc && /^js\/gregorien\/.+\.js$/.test(rel)) ? texte.replace(/\([^()\n]*\)/g, '()') : texte;
@@ -584,6 +595,9 @@ var resultatChants = require('./verifier-chants.js')(erreur, avertir);
 /* 7 quater. Partitions grégoriennes : contrôles détaillés dans outils/verifier-gregorien.js */
 var resultatGregorien = require('./verifier-gregorien.js')(erreur, avertir);
 
+/* 7 quinquies. Partitions polyphoniques (abcjs) : contrôles détaillés dans outils/verifier-polyphonie.js */
+var resultatPolyphonie = require('./verifier-polyphonie.js')(erreur, avertir);
+
 /* 8. Application web : contrôles détaillés dans outils/verifier-application.js
    (asynchrone : la simulation du service worker calcule des empreintes) */
 var resultatApplication;
@@ -615,6 +629,9 @@ function terminer() {
   }
   if (typeof resultatGregorien !== 'undefined') {
     console.log('Grégorien : ' + resultatGregorien.partitions + ' partition(s) ; ' + resultatGregorien.pages + ' page(s) chargent exsurge.');
+  }
+  if (typeof resultatPolyphonie !== 'undefined') {
+    console.log('Polyphonie : ' + resultatPolyphonie.pieces + ' pièce(s) ; ' + resultatPolyphonie.pages + ' page(s) chargent abcjs.');
   }
   if (typeof resultatApplication !== 'undefined') {
     console.log('Application : ' + resultatApplication.fichiers + ' fichiers en cache (' + (resultatApplication.poids / 1048576).toFixed(2) + ' Mo) ; simulation du service worker : ' + resultatApplication.simulation + '.');

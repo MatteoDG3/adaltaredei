@@ -1,0 +1,72 @@
+---
+paths:
+  - "js/polyphonie.js"
+  - "js/lecteur-polyphonique.js"
+  - "js/polyphonie/**"
+  - "js/abcjs/**"
+  - "css/polyphonie.css"
+  - "maquettes/polyphonie.html"
+  - "outils/verifier-polyphonie.js"
+---
+
+# Règles propres aux partitions polyphoniques
+
+Des partitions à plusieurs voix en notation moderne (messes, motets, hymnes), écrites en ABC et dessinées par la bibliothèque abcjs, avec une lecture audio qui se comporte comme celle du grégorien. Demande de l'utilisateur du 22/12/2026. Ces règles complètent `CLAUDE.md` (abcjs y est la seconde exception à « aucune bibliothèque », § 4) et les règles de la section touchée. Le grégorien (GABC, exsurge, `js/chant-player.js`, `js/gregorien.js`) n'est pas touché : aucun code commun aux deux systèmes.
+
+## État
+
+| Étape | Contenu | État |
+|---|---|---|
+| a | abcjs examiné, exception écrite dans `CLAUDE.md` | validée le 22/12 |
+| b | bibliothèque, lecteur, dessin, choix de la voix, réglages, contrôles ; page d'essai `maquettes/polyphonie.html` avec deux exercices (2 et 4 voix, paroles) | à valider |
+| c | pièces du répertoire (éditions de CPDL, choix de l'utilisateur, 22/12) dans la rubrique « Autres chants » des Chants | à faire |
+
+## Choix de l'utilisateur (22/12)
+
+- abcjs en local (`js/abcjs/abcjs-basic-min.js`, 6.7.3, MIT), fichier repris sans modification, avec `LICENSE` et `PROVENANCE.txt` (empreinte contrôlée).
+- Son synthétisé par le site en Web Audio, timbre d'orgue (celui du lecteur grégorien) : la banque de sons d'abcjs (fichiers mp3 sur un autre hôte) n'est jamais appelée ; une banque pourra s'ajouter plus tard (`TIMBRES` dans `js/lecteur-polyphonique.js`). La ligne `%%MIDI program` n'a donc pas d'effet ; elle n'est pas écrite.
+- Pièces de CPDL (éditions libres de diffusion), montrées à l'utilisateur avant d'être publiées.
+- Place : rubrique « Autres chants » des Chants.
+- Sur la page d'une pièce, choix « Voir tout », puis chaque voix (« Soprano », « Alto », « Ténor », « Basse ») : une voix choisie montre sa seule portée et fait entendre sa seule partie.
+
+## Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| `js/abcjs/` | bibliothèque, licence, provenance ; ne se modifie jamais |
+| `js/polyphonie/<section>.js` | données : `POLYPHONIE_<SECTION>`, liste de pièces ; `essais.js` : exercices de la page d'essai, jamais sur une page publique |
+| `js/lecteur-polyphonique.js` | `LecteurPolyphonique` : son, surlignage, toucher, clavier |
+| `js/polyphonie.js` | dessin (abcjs), choix de la voix, réglages, mémoire ; liste `DONNEES` des variables connues |
+| `css/polyphonie.css` | partition aux couleurs du thème, note jouée en rouge, réglages |
+| `maquettes/polyphonie.html` | page d'essai, hors cache et hors navigation |
+| `outils/verifier-polyphonie.js` | contrôles, appelés par `outils/verifier.js` |
+
+Ordre de chargement : `css/polyphonie.css` dans `<head>` ; à la fin de `<body>`, `js/abcjs/abcjs-basic-min.js`, les données, `js/lecteur-polyphonique.js`, `js/polyphonie.js`. La page marque la place d'une pièce par `<div data-polyphonie="<id>"></div>` ; `js/polyphonie.js` la construit, y compris dans un contenu reconstruit par la page (MutationObserver).
+
+## Données
+
+- Une pièce : `id` (minuscules, chiffres, tirets ; unique), `titre`, `compositeur`, `source` (édition d'où vient la musique, ou « rédigé pour le site »), `abc`.
+- ABC : en-tête `X:1`, `T:` (= `titre`), `C:` (= `compositeur`), `M:`, `L:`, `Q:` (« 1/4=80 », valeur de départ du tempo), `%%score` qui nomme toutes les voix s'il y en a plusieurs (`[S A T B]` : une portée par voix), `K:`. Puis chaque voix en blocs ouverts par une ligne `V:<id>` ; la première ligne d'une voix porte `clef=` et `name="…"` (nom affiché devant la portée et sur le bouton de la voix). Paroles dans des lignes `w:` sous les notes de chaque voix. Ni voix en ligne (`[V:…]`), ni ligne `V:` dans l'en-tête. Titre et compositeur ne sont pas dessinés : la page les donne.
+- Notes, paroles, nuances : celles de l'édition source, sans ajout ; un doute est un point « à vérifier ».
+
+## Affichage
+
+- Au-dessus de la partition : mode d'emploi (même phrase que le grégorien), boutons des voix (`aria-pressed`), réglages de lecture repliés sous un bouton qui en donne le résumé (même motif que le grégorien).
+- Transposition : menu de 6 demi-tons plus bas à 6 demi-tons plus haut ; la partition est redessinée transposée (`visualTranspose`) et le son suit (`midiTranspose` : abcjs 6.7.3 ne transpose pas toutes les voix du son avec la seule `visualTranspose`, essai du 22/12).
+- Tempo : curseur de la moitié au double de `Q:`, en battements de l'unité de `Q:` (« 72 à la noire »), bouton « Tempo de la partition » ; changer le tempo vaut dès la note suivante, sans arrêter.
+- Voix, transposition et tempo gardés pour chaque pièce sur l'appareil (`ad-altare-dei-polyphonie`, dans un `try/catch`) ; une valeur par défaut n'est pas gardée.
+- Dessin à la largeur de la colonne (abcjs `responsive`, `staffwidth`, `wrap` : 2 mesures par ligne au plus sous 480 px, 3 sous 760 px, 4 au-delà), redessiné quand la largeur change ; un redessin arrête la lecture. Police des paroles : EB Garamond. Couleur : `currentColor`, l'encre du thème.
+- Impression : réglages masqués, partition en noir.
+
+## Lecture audio
+
+- Même comportement que le grégorien pour le visiteur : toucher une note lance la lecture depuis elle ; pendant la lecture, tout toucher sur une partition arrête tout (son coupé en 30 ms, minuteries annulées, rouge effacé, retour au début) ; de même à la fin de la pièce. Clavier : la zone se focalise, Entrée ou Espace lit depuis le début ou arrête. Une seule lecture à la fois sur la page ; lancer une pièce arrête une lecture grégorienne en cours.
+- Notes : événements d'abcjs (`setUpAudio`, puis `setTiming`) : instant, notes qui commencent (hauteur MIDI, durée), éléments SVG à surligner (notes et syllabes de toutes les voix de l'instant), ligne. Reprises déroulées par abcjs ; une note touchée dans une reprise part de sa première occurrence.
+- Note touchée : l'événement dont les notes sont les plus proches du doigt (30 px en largeur, 44 px en hauteur, paroles comprises).
+- Surlignage en rouge ; la page défile quand la ligne jouée sort de l'écran (sans animation si le visiteur l'a demandé).
+- Son : contexte audio créé ou repris au premier toucher ; volume partagé entre les voix qui sonnent ensemble.
+- Interface du lecteur (la même que le grégorien) : `play(depuis)`, `stop()`, `isPlaying()`, `setTransposition(n)`, `getTransposition()`, et `setTempo(n)`, `getTempo()` ; pour la page : `LecteurPolyphonique.stop()`, `.isPlaying()`, `.lecteurDe(zone)`.
+
+## Contrôles (`node outils/verifier-polyphonie.js`)
+
+Empreinte d'abcjs, licence et provenance, aucun autre fichier dans `js/abcjs/` ; aucun fichier du site n'appelle le son d'abcjs (`ABCJS.synth`, `CreateSynth`, `SynthController`, `soundFontUrl`…) ; interface du lecteur ; données (variable connue de `js/polyphonie.js`, champs, id unique) ; écriture ABC ci-dessus ; analyse par abcjs sous Node sans avertissement, pièce entière et chaque voix seule ; pages (ordre des scripts, feuille, chaque `data-polyphonie` connu des données chargées). `outils/verifier.js` admet dans `js/abcjs/abcjs-basic-min.js` seul `XMLHttpRequest` et les adresses de son site et de ses banques de sons.

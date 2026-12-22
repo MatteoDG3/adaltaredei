@@ -1,0 +1,19 @@
+abcjs — provenance du fichier embarqué
+======================================
+
+Fichier : abcjs-basic-min.js
+Origine : paquet npm « abcjs », version 6.7.3 (licence MIT),
+          https://registry.npmjs.org/abcjs/-/abcjs-6.7.3.tgz
+          intégrité npm : sha512-yAf6kPrhwJuH4Amy1ZynX01rH74wWXJRULPpn4KpBur5aUr+NzZP9OZCNsN6thfH83NXJS00WB2mrg9hXNesbQ==
+          commit du dépôt paulrosen/abcjs : dfdc22340217bac4504e6f00dd9e0c1635727a4b
+Chemin dans le paquet : package/dist/abcjs-basic-min.js, repris sans modification.
+SHA-256 : 3fcddd048a86ee4c6c7bcaf8b07f959429022e6c3c10dabe8ea31e99087d2a7f
+Licence : LICENSE (package/LICENSE.md du même paquet), © 2009-2026 Paul Rosen et Gregory Dyke.
+
+Emploi sur le site (exception de CLAUDE.md, § 4, accordée le 22/12/2026) :
+le dessin des partitions polyphoniques (ABCJS.renderAbc), le calcul des
+notes (setUpAudio, setTiming) et la transposition (visualTranspose). Le son
+est synthétisé par le site (js/lecteur-polyphonique.js, Web Audio) : la
+banque de sons d'abcjs et son code de chargement (XMLHttpRequest vers
+paulrosen.github.io) ne sont jamais appelés ; outils/verifier-polyphonie.js
+le contrôle.
