@@ -223,13 +223,13 @@
   }
 
   /* Mélodie adaptée (litanies sans mélodie propre) : la page le dit une
-     fois, sous le titre de la prière */
+     fois, sous le titre de la prière (et sous le bouton des favoris) */
   function signalerAdaptation(cible) {
     if (cible.querySelector('.avis-adaptation-gregorienne')) return;
     var avis = document.createElement('p');
     avis.className = 'avis-adaptation-gregorienne';
     avis.textContent = 'Mélodie des litanies des Saints, adaptée à ce texte : ces litanies n’ont pas de mélodie propre dans les livres de chant de 1962 ou d’avant.';
-    var titre = cible.querySelector('h1, h2');
+    var titre = cible.querySelector('.ligne-favori') || cible.querySelector('h1, h2');
     if (titre) titre.parentNode.insertBefore(avis, titre.nextSibling);
     else cible.insertBefore(avis, cible.firstChild);
   }

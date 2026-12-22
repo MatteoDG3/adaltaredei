@@ -1110,7 +1110,8 @@ div.fenetre {
    réglages, texte en regard, fenêtre) ; cette feuille n'ajoute que ce qui
    lui est propre. À charger après missel.css.
 
-   Deux vues (js/prieres.js) : le sommaire, page d'accueil des Prières, puis
+   Deux vues (js/prieres.js) : le sommaire, page d'accueil des Prières
+   (recherche, favoris, rubriques), puis
    une prière seule, avec la colonne de gauche (réglages, prières de la
    rubrique) sur ordinateur.
    ========================================================================= */
@@ -1150,7 +1151,106 @@ div.fenetre {
 }
 
 
+/* ---------- Recherche et favoris (js/favoris-recherche.js) ---------- */
+
+/* Champ de recherche : intitulé en petites capitales, champ au filet fort,
+   coins de 2 px, 44 px de haut, sur le papier du thème */
+.recherche-sommaire { display: flex; flex-direction: column; gap: var(--espace-1); max-width: 28rem; margin: var(--espace-4) 0 0; }
+.intitule-recherche {
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  color: var(--encre-douce);
+}
+.recherche-sommaire input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-1) var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+}
+/* Nombre de résultats, ou « Aucun… ne correspond », en italique */
+.etat-recherche { margin: var(--espace-2) 0 0; font-style: italic; color: var(--encre-douce); }
+.etat-recherche:empty { margin: 0; }
+.resultats-recherche { margin-top: var(--espace-2); }
+/* Rubrique d'une prière dans les résultats et les favoris */
+.liste-sommaire .detail-rubrique { font-size: var(--taille-petite); color: var(--encre-douce); }
+
+/* Vos favoris : en tête du sommaire, titre sur filet rouge comme une
+   rubrique ; « Retirer » au bout de chaque ligne */
+.favoris { margin: var(--espace-4) 0 var(--espace-5); }
+.favoris .titre-partie-messe { margin: 0 0 var(--espace-1); }
+.liste-favoris li { display: flex; align-items: center; gap: var(--espace-2); }
+.liste-favoris a { flex: 1 1 auto; min-width: 0; }
+
+/* Boutons des favoris : des mots en petites capitales, sans cadre, comme le
+   bouton du thème ; l'étoile pleine, en rouge, double « Retirer » */
+.bouton-favori, .retirer-favori {
+  min-height: var(--cible-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  cursor: pointer;
+}
+.retirer-favori { flex: none; padding: 0 var(--espace-1); }
+.bouton-favori:hover, .retirer-favori:hover {
+  color: var(--encre);
+  text-decoration: underline;
+  text-decoration-color: var(--rouge);
+}
+.ligne-favori { margin: 0 0 var(--espace-2); }
+.etoile-favori { color: var(--rouge); font-variant-caps: normal; }
+
+
 /* ---------- Vue 2 : une prière ---------- */
+
+/* Parties repliables (js/textes.js, enParties) : chaque intertitre ouvre
+   une partie, comme les parties du Cérémonial : titre en petites capitales,
+   signe + ou − à droite, filets fins ; aucune carte, aucun cadre */
+details.partie-texte { margin-top: var(--espace-4); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+details.partie-texte + details.partie-texte { margin-top: 0; border-top: 0; }
+details.partie-texte > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  min-height: 48px;
+  padding: var(--espace-1) 0;
+  cursor: pointer;
+  list-style: none;
+}
+details.partie-texte > summary::-webkit-details-marker { display: none; }
+.titre-partie-texte {
+  margin: 0;
+  font-size: 1.08em;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+}
+details.partie-texte > summary::after {
+  content: "+";
+  flex: none;
+  width: 1.2em;
+  text-align: center;
+  color: var(--encre-douce);
+  font-size: 1.2em;
+  line-height: 1;
+}
+details.partie-texte[open] > summary::after { content: "\2212"; }
+details.partie-texte > summary:hover .titre-partie-texte { color: var(--rouge); }
+.corps-partie-texte { padding: 0 0 var(--espace-3); }
+/* Partie dont seul le titre est propre au grégorien (ton solennel d'une
+   antienne) : hors de l'affichage « Grégorien », ni titre ni filets ; elle
+   reste ouverte (js/textes.js, ouvrirParties) */
+body:not(.affichage-gregorien) details.partie-gregorienne { margin-top: 0; border: 0; }
+body:not(.affichage-gregorien) details.partie-gregorienne > summary { display: none; }
+body:not(.affichage-gregorien) details.partie-gregorienne > .corps-partie-texte { padding: 0; }
+
 
 /* Le titre de la page (« Prières ») cède la place au titre de la prière */
 .vue-une-priere .tete-missel { display: none; }
@@ -1293,6 +1393,8 @@ body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
   .lien-priere { padding: 0; }
   .suite-mysteres, .lien-traduction, .suite-prieres, .toutes-prieres, .fil-prieres { display: none; }
   .sommaire-prieres { columns: 2; }
+  details.partie-texte > summary::after { content: none; }
+  .recherche-sommaire, .etat-recherche, .resultats-recherche, .favoris, .ligne-favori { display: none; }
 }
 
 </style>
@@ -1505,6 +1607,15 @@ body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
     <main class="texte-missel">
       <div id="vue-sommaire">
         <p class="avis-traduction discret">Textes latins en usage en 1962. Français : versions traditionnelles du domaine public ou traductions rédigées pour le site. Rubriques en rouge, rédigées pour le site.</p>
+        <!-- Recherche et favoris (js/prieres.js, js/favoris-recherche.js) :
+             les résultats prennent la place du sommaire -->
+        <div class="recherche-sommaire" role="search">
+          <label class="intitule-recherche" for="recherche">Rechercher une prière</label>
+          <input type="search" id="recherche" autocomplete="off" spellcheck="false" aria-describedby="etat-recherche">
+        </div>
+        <p id="etat-recherche" class="etat-recherche" role="status"></p>
+        <div id="resultats" class="resultats-recherche" hidden></div>
+        <section id="favoris" class="favoris" aria-labelledby="titre-favoris" hidden></section>
         <nav id="sommaire" class="sommaire-prieres" aria-label="Sommaire des prières"></nav>
       </div>
       <div id="vue-priere" hidden>
@@ -2300,17 +2411,23 @@ var PRIERES_ROSAIRE = (function () {
   return {
     id: 'rosaire',
     fr: 'Rosaire',
+    /* Une seule page (demande de l'utilisateur, 22/12) : début, mystères et
+       fin en trois parties repliables. Les anciennes adresses des trois
+       pages (#rosaire-debut, #rosaire-mysteres, #rosaire-fin), déjà
+       publiées, restent valables : chacune est l'ancre (champ ancre) de
+       l'intertitre de sa partie, et ouvre la page à cette partie. */
     prieres: [
       {
-        id: 'rosaire-debut',
-        la: 'Inítium Rosárii',
-        fr: 'Début du rosaire',
+        id: 'saint-rosaire',
+        la: 'Rosárium beátæ Maríæ Vírginis',
+        fr: 'Le rosaire',
         origine: {
-          la: 'versets : bréviaire romain (ordinaire de l’office) ; intentions : document transmis, corrigé',
-          fr: 'versets : version traditionnelle ; intentions : rédigé pour le site'
+          la: 'début : versets du bréviaire romain (ordinaire de l’office), intentions du document transmis, corrigé ; mystères : énoncés, fruits, formule d’annonce et O Iesu du document transmis, corrigé (mystères recoupés avec le Catechismus de Gasparri, 1930) ; fin : O María du document transmis, accentué (invocation indulgenciée en 1884, donnée en italien par l’Enchiridion de 1952), oraison du Missel romain de 1962 au 7 octobre (relevée sur l’image de la page), versets, Sancte Míchaël et Cor Iesu des prières après la messe basse (Ordinaire du site), Fidélium ánimæ du Rituel (bénédiction de la table du site)',
+          fr: 'versets du début : version traditionnelle ; O Marie : version traditionnelle ; versets, Sancte Míchaël, Cor Iesu, Fidélium : français du site ; le reste rédigé pour le site'
         },
         elements: [
           rubrique('Le rosaire compte quinze dizaines, en trois chapelets de cinq : mystères joyeux, douloureux et glorieux. On dit le plus souvent un chapelet, en commençant par les prières qui suivent.', 'usage_courant'),
+          { type: 'intertitre', fr: 'Début du rosaire', ancre: 'rosaire-debut' },
           verset('+ Deus, in adiutórium meum inténde.', '+ Ô Dieu, venez à mon aide.'),
           repons('Dómine, ad adiuvándum me festína.', 'Seigneur, hâtez-vous de me secourir.'),
           GLORIA,
@@ -2323,18 +2440,8 @@ var PRIERES_ROSAIRE = (function () {
           renvoi('ave-maria', 'Pro fide fidélium : Ave María.', 'Pour la foi des fidèles : Je vous salue, Marie.'),
           renvoi('ave-maria', 'Pro spe fidélium : Ave María.', 'Pour l’espérance des fidèles : Je vous salue, Marie.'),
           renvoi('ave-maria', 'Pro caritáte fidélium : Ave María.', 'Pour la charité des fidèles : Je vous salue, Marie.'),
-          GLORIA
-        ]
-      },
-      {
-        id: 'rosaire-mysteres',
-        la: 'Mystéria Rosárii',
-        fr: 'Les mystères',
-        origine: {
-          la: 'énoncés des mystères, fruits, formule d’annonce et O Iesu : document transmis, corrigé (mystères recoupés avec le Catechismus de Gasparri, 1930)',
-          fr: 'rédigé pour le site'
-        },
-        elements: [
+          GLORIA,
+          { type: 'intertitre', fr: 'Les mystères', ancre: 'rosaire-mysteres' },
           rubrique('À chaque dizaine, on annonce le mystère, puis on dit un *Pater*, dix *Ave* et un *Glória Patri*, en méditant le mystère.'),
           rubrique('Mystères selon le jour : joyeux le lundi et le jeudi, douloureux le mardi et le vendredi, glorieux le mercredi, le samedi et le dimanche. La page propose ceux du jour, d’après la date de l’appareil ; les menus permettent d’en choisir d’autres. Les mystères lumineux, ajoutés en 2002, ne font pas partie du rosaire de 1962 : ils sont proposés en option. Le fruit de chaque mystère est celui que donne l’usage.', 'usage_courant'),
           {
@@ -2405,18 +2512,8 @@ var PRIERES_ROSAIRE = (function () {
               texte('O Iesu, dimítte nobis débita nostra, líbera nos ab igne inférni, deduc in cælum omnes ánimas, præsértim illas quæ máxime índigent misericórdia tua.',
                 'Ô Jésus, pardonnez-nous nos péchés, préservez-nous du feu de l’enfer, conduisez au ciel toutes les âmes, surtout celles qui ont le plus besoin de votre miséricorde.')
             ]
-          }
-        ]
-      },
-      {
-        id: 'rosaire-fin',
-        la: 'Conclúsio Rosárii',
-        fr: 'Fin du rosaire',
-        origine: {
-          la: 'O María : document transmis, accentué (invocation indulgenciée en 1884, donnée en italien par l’Enchiridion de 1952) ; oraison : Missel romain de 1962, 7 octobre (relevé sur l’image de la page) ; versets, Sancte Míchaël, Cor Iesu : prières après la messe basse, Missel de 1962 (Ordinaire du site) ; Fidélium ánimæ : Rituel (bénédiction de la table du site)',
-          fr: 'O Marie : version traditionnelle ; versets, Sancte Míchaël, Cor Iesu, Fidélium : français du site ; oraison : rédigé pour le site'
-        },
-        elements: [
+          },
+          { type: 'intertitre', fr: 'Fin du rosaire', ancre: 'rosaire-fin' },
           rubrique('Après la dernière dizaine, trois fois :', 'usage_courant'),
           verset('O María, concépta sine peccáto.', 'Ô Marie, conçue sans péché.'),
           repons('Ora pro nobis, qui ad te confúgimus.', 'Priez pour nous qui avons recours à vous.'),
@@ -3297,6 +3394,13 @@ var PRIERES_PENITENCE = (function () {
           { type: 'texte',
             la: 'Bénedic, mihi pater, quia peccávi.',
             fr: 'Bénissez-moi, mon Père, parce que j’ai péché.' },
+          /* Réponse du prêtre : demande de l'utilisateur (22/12) ; forme des
+             livrets de confession français, choisie par l'utilisateur parmi
+             celles des sources (« ut rite confiteáris ómnia peccáta tua ») ;
+             usage, non prescrit par le Rituel */
+          usage('Le confesseur le bénit :'),
+          texte('Dóminus sit in corde tuo et in lábiis tuis, ut rite confiteáris ómnia peccáta tua. In nómine Patris, et Fílii, + et Spíritus Sancti. Amen.',
+            'Que le Seigneur soit dans votre cœur et sur vos lèvres, afin que vous confessiez comme il faut tous vos péchés. Au nom du Père, et du Fils, + et du Saint-Esprit. Ainsi soit-il.'),
           rubrique('Il dit le *Confíteor*, en latin ou en français, ou au moins ses premiers mots :'),
           { type: 'renvoi', cible: 'confiteor', la: 'Confíteor Deo omnipoténti, et tibi, pater.', fr: 'Je confesse à Dieu tout-puissant, et à vous, mon Père.' },
           rubrique('Le confesseur lui demande au besoin son état, depuis quand il ne s’est pas confessé et s’il a accompli la pénitence reçue.'),
@@ -4540,7 +4644,8 @@ var PRIERES = [
    -------------------------------------------------------------------------
    Fonctions partagées par le Missel (js/missel.js) et les Prières
    (js/prieres.js) : typographie, signes ℣ ℟ et croix, rubriques, latin et
-   français en regard, réglage d'affichage, panneaux repliables.
+   français en regard, réglage d'affichage, panneaux repliables, parties
+   repliables des Prières et des Chants.
    Définit la variable globale Textes. À charger avant le script de la page.
    Aucun texte liturgique ici. Les classes produites sont celles de
    css/commun.css et de css/missel.css.
@@ -4649,8 +4754,53 @@ var Textes = (function () {
     });
   }
 
+  /* ---------------------------------------------------------------------
+     Parties repliables (Prières et Chants ; demande de l'utilisateur,
+     22/12) : chaque intertitre d'une prière ou d'un chant ouvre une partie
+     <details>, ouverte au départ, qui va jusqu'à l'intertitre suivant,
+     comme les parties du Cérémonial : titre en petites capitales, signe
+     + ou − à droite (css/prieres.css, css/chants.css). Le navigateur la
+     replie ou la rouvre d'un clic ou au clavier.
+       elements   éléments de la prière ou du chant
+       rendreUn   function (el, i) : HTML d'un élément, avec ses attributs
+       balise     balise du titre de partie (h2, h4…)
+     La partie porte le numéro de son intertitre (data-element) et, s'il en
+     a une, son ancre (data-ancre : ancienne adresse d'une page réunie à
+     une autre, rosaire). Intertitre propre au grégorien (gregorien: true) :
+     si toute la partie l'est aussi, elle porte data-gregorien-seul (masquée
+     hors de l'affichage « Grégorien ») ; sinon elle reçoit la classe
+     partie-gregorienne : hors de cet affichage, son titre est masqué et
+     elle reste ouverte (ouvrirParties), car son texte se lit partout.
+     --------------------------------------------------------------------- */
+  function enParties(elements, rendreUn, balise) {
+    var html = '', ouverte = false;
+    elements.forEach(function (el, i) {
+      if (el.type !== 'intertitre') { html += rendreUn(el, i); return; }
+      if (ouverte) html += '</div></details>';
+      var suite = [];
+      for (var j = i + 1; j < elements.length && elements[j].type !== 'intertitre'; j++) suite.push(elements[j]);
+      var toutGregorien = el.gregorien && suite.every(function (e) { return e.gregorien; });
+      html += '<details class="partie-texte' + (el.gregorien && !toutGregorien ? ' partie-gregorienne' : '') + '" open' +
+        ' data-element="' + i + '"' + (toutGregorien ? ' data-gregorien-seul' : '') +
+        (el.ancre ? ' data-ancre="' + echapper(el.ancre) + '"' : '') + '>' +
+        '<summary><' + balise + ' class="titre-partie-texte">' + echapper(el.fr) + '</' + balise + '></summary>' +
+        '<div class="corps-partie-texte">';
+      ouverte = true;
+    });
+    return html + (ouverte ? '</div></details>' : '');
+  }
+
+  /* Ouvre les parties choisies par le sélecteur (toutes à l'impression ;
+     parties grégoriennes hors de l'affichage « Grégorien ») */
+  function ouvrirParties(selecteur) {
+    if (!document.querySelectorAll) return;   // document factice des contrôles
+    Array.prototype.forEach.call(document.querySelectorAll(selecteur), function (d) { d.open = true; });
+  }
+
   return {
     AFFICHAGES: AFFICHAGES,
+    enParties: enParties,
+    ouvrirParties: ouvrirParties,
     NOMS_AFFICHAGES: NOMS_AFFICHAGES,
     FICHIER_UNIQUE: FICHIER_UNIQUE,
     echapper: echapper,
@@ -4668,15 +4818,112 @@ var Textes = (function () {
 
 </script>
   <script>
+/* ---- js/favoris-recherche.js ---- */
+/* =========================================================================
+   favoris-recherche.js — Recherche et favoris des Chants et des Prières
+   -------------------------------------------------------------------------
+   Outils communs à js/chants.js et js/prieres.js, chargés avant eux.
+   Définit la variable globale FavorisRecherche :
+
+     normaliser(texte)       texte comparable : minuscules, sans accents,
+                             æ → ae, œ → oe, j → i, ponctuation → espace
+                             (« Salve Regína », « salve regina » et
+                             « SALVE REGINA » donnent le même texte)
+     correspond(requete, textes)
+                             vrai si chaque mot de la requête se trouve dans
+                             l'un des textes (titre latin, titre français…)
+     Favoris(cle)            liste de favoris gardée sur l'appareil
+                             (localStorage, toujours dans un try/catch) :
+                             contient(id), basculer(id), retirer(id), liste()
+     bouton(id, actif)       bouton « Ajouter aux favoris » ou « Retirer des
+                             favoris », placé sous le titre d'une page
+     libelle(bouton, actif)  met à jour le libellé de ce bouton
+
+   Rien n'est envoyé : la recherche se fait dans la page, avec les données
+   déjà chargées, et les favoris restent sur l'appareil du visiteur.
+   ========================================================================= */
+
+var FavorisRecherche = (function () {
+  'use strict';
+
+  /* Texte comparable. La décomposition NFD sépare chaque lettre de son
+     accent (« á » → « a » + accent aigu) ; « ǽ » devient « æ » + accent, puis
+     « ae ». Le j des livres liturgiques (« Jesu ») vaut le i du site. */
+  function normaliser(texte) {
+    return String(texte || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/j/g, 'i')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  /* Chaque mot de la requête doit apparaître (début, milieu ou fin d'un mot)
+     dans l'ensemble des textes donnés */
+  function correspond(requete, textes) {
+    var mots = normaliser(requete).split(' ').filter(Boolean);
+    if (!mots.length) return false;
+    var botte = ' ' + textes.map(normaliser).join(' ') + ' ';
+    return mots.every(function (mot) { return botte.indexOf(mot) !== -1; });
+  }
+
+  /* Favoris : liste d'ancres, dans l'ordre où ils ont été ajoutés (les pages
+     les affichent dans l'ordre de leur sommaire) */
+  function Favoris(cle) {
+    var ids = [];
+    try {
+      var lu = JSON.parse(window.localStorage.getItem(cle) || '[]');
+      if (Array.isArray(lu)) ids = lu.filter(function (id) { return typeof id === 'string'; });
+    } catch (err) { /* stockage refusé ou illisible : aucun favori */ }
+
+    function ecrire() {
+      try { window.localStorage.setItem(cle, JSON.stringify(ids)); } catch (err) { /* ignoré */ }
+    }
+    return {
+      contient: function (id) { return ids.indexOf(id) !== -1; },
+      liste: function () { return ids.slice(); },
+      basculer: function (id) {
+        var i = ids.indexOf(id);
+        if (i === -1) ids.push(id); else ids.splice(i, 1);
+        ecrire();
+        return i === -1;   // vrai : le favori vient d'être ajouté
+      },
+      retirer: function (id) {
+        var i = ids.indexOf(id);
+        if (i !== -1) { ids.splice(i, 1); ecrire(); }
+      }
+    };
+  }
+
+  /* Bouton sous le titre. Son libellé dit l'action (« Ajouter », « Retirer ») ;
+     l'étoile pleine, en rouge, double le mot « Retirer » : l'état ne repose
+     jamais sur la couleur ni sur le signe seuls. */
+  function contenuBouton(actif) {
+    return actif
+      ? '<span class="etoile-favori" aria-hidden="true">★</span> Retirer des favoris'
+      : 'Ajouter aux favoris';
+  }
+  function bouton(id, actif) {
+    return '<p class="ligne-favori"><button type="button" class="bouton-favori" data-favori="' + id + '">' +
+      contenuBouton(actif) + '</button></p>';
+  }
+  function libelle(element, actif) { element.innerHTML = contenuBouton(actif); }
+
+  return { normaliser: normaliser, correspond: correspond, Favoris: Favoris, bouton: bouton, libelle: libelle };
+})();
+
+</script>
+  <script>
 /* ---- js/prieres.js ---- */
 /* =========================================================================
    prieres.js — Affichage des Prières (prieres.html)
    -------------------------------------------------------------------------
    Lit PRIERES (js/prieres/prieres.js), puis :
-     1. construit le sommaire, page d'accueil des Prières : les rubriques et
-        leurs prières, titre français et titre latin ;
+     1. construit le sommaire, page d'accueil des Prières : les favoris du
+        visiteur, puis les rubriques et leurs prières, titre français et titre
+        latin ; le champ de recherche (js/favoris-recherche.js) met ses
+        résultats à la place du sommaire ;
      2. affiche une seule prière quand l'adresse porte son ancre
-        (prieres.html#angelus) : fil d'Ariane, titre, texte, prière précédente
+        (prieres.html#angelus) : fil d'Ariane, titre, bouton des favoris
+        (localStorage, dans un try/catch), texte, prière précédente
         et suivante ; dans la colonne de gauche, les prières de sa rubrique.
         Le bouton « retour » du navigateur ramène au sommaire ;
      3. applique l'affichage choisi (latin et français, latin seul, français
@@ -4707,10 +4954,17 @@ var Textes = (function () {
 
   function $(id) { return document.getElementById(id); }
 
-  /* Ancre → prière */
-  var PAR_ID = {};
+  /* Ancre → prière. L'ancre d'un intertitre (champ ancre : ancienne adresse
+     d'une page réunie à une autre, #rosaire-fin) ouvre la prière à cette
+     partie (PARTIES). */
+  var PAR_ID = {}, PARTIES = {};
   PRIERES.forEach(function (r) {
-    r.prieres.forEach(function (p) { PAR_ID[p.id] = p; });
+    r.prieres.forEach(function (p) {
+      PAR_ID[p.id] = p;
+      p.elements.forEach(function (el) {
+        if (el.type === 'intertitre' && el.ancre) { PAR_ID[el.ancre] = p; PARTIES[el.ancre] = true; }
+      });
+    });
   });
 
   /* ---------------------------------------------------------------------
@@ -4895,11 +5149,13 @@ var Textes = (function () {
      que css/prieres.css masque hors de l'affichage « Grégorien ». */
   function rendreElements(priere, numeroter) {
     if (!numeroter) return rendreListe(priere.elements);
-    return priere.elements.map(function (el, i) {
+    /* Chaque intertitre ouvre une partie repliable (js/textes.js) */
+    return Textes.enParties(priere.elements, function (el, i) {
       var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
       return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
-    }).join('');
+    }, 'h4');
   }
+
 
   /* Titre français suivi du titre latin, sauf s'ils ne diffèrent que par les
      accents (« Regina cæli ») */
@@ -4921,17 +5177,80 @@ var Textes = (function () {
   /* ---------------------------------------------------------------------
      Vue 1 : le sommaire, page d'accueil des Prières
      --------------------------------------------------------------------- */
+  /* Lien vers une prière : titre français, puis latin ; la rubrique en
+     dessous si on la demande (recherche, favoris) */
+  function lienPriere(p, avecRubrique, id) {
+    var noms = memeTitre(p)
+      ? '<span class="nom-priere" lang="la">' + echapper(p.la) + '</span>'
+      : '<span class="nom-priere">' + echapper(p.fr) + '</span><span class="nom-latin" lang="la">' + echapper(p.la) + '</span>';
+    if (avecRubrique) noms += '<span class="detail-rubrique">' + echapper(RUBRIQUE_DE[p.id].fr) + '</span>';
+    return '<a' + (id ? ' id="' + id + '"' : '') + ' href="#' + p.id + '">' + noms + '</a>';
+  }
+
   function rendreSommaire() {
     $('sommaire').innerHTML = PRIERES.map(function (r) {
       return '<section class="rubrique-sommaire" aria-labelledby="' + r.id + '">' +
         '<h2 class="titre-partie-messe" id="' + r.id + '">' + echapper(r.fr) + '</h2>' +
         '<ol class="liste-sommaire">' + r.prieres.map(function (p) {
-          var noms = memeTitre(p)
-            ? '<span class="nom-priere" lang="la">' + echapper(p.la) + '</span>'
-            : '<span class="nom-priere">' + echapper(p.fr) + '</span><span class="nom-latin" lang="la">' + echapper(p.la) + '</span>';
-          return '<li><a id="lien-' + p.id + '" href="#' + p.id + '">' + noms + '</a></li>';
+          return '<li>' + lienPriere(p, false, 'lien-' + p.id) + '</li>';
         }).join('') + '</ol></section>';
     }).join('');
+  }
+
+  /* ---------------------------------------------------------------------
+     Favoris : bouton sous le titre d'une prière, liste en tête du sommaire
+     (js/favoris-recherche.js ; localStorage, dans un try/catch)
+     --------------------------------------------------------------------- */
+  var favoris = FavorisRecherche.Favoris('ad-altare-dei-favoris-prieres');
+
+  function rendreFavoris() {
+    var liste = ORDRE.filter(function (p) { return favoris.contient(p.id); });
+    $('favoris').hidden = !liste.length;
+    $('favoris').innerHTML = !liste.length ? '' :
+      '<h2 class="titre-partie-messe" id="titre-favoris">Vos favoris</h2><ol class="liste-sommaire liste-favoris">' +
+      liste.map(function (p) {
+        return '<li>' + lienPriere(p, true) +
+          '<button type="button" class="retirer-favori" data-retirer="' + p.id + '" aria-label="Retirer « ' +
+          echapper(memeTitre(p) ? p.la : p.fr) + ' » des favoris">Retirer</button></li>';
+      }).join('') + '</ol>';
+  }
+
+  function brancherFavoris() {
+    $('contenu-prieres').addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-favori]');
+      if (!b) return;
+      FavorisRecherche.libelle(b, favoris.basculer(b.getAttribute('data-favori')));
+    });
+    $('favoris').addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-retirer]');
+      if (!b) return;
+      favoris.retirer(b.getAttribute('data-retirer'));
+      rechercher();
+      if (!$('favoris').hidden) $('favoris').querySelector('a').focus();   // le focus ne se perd pas
+      else $('recherche').focus();
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Recherche : titres latin et français et nom de la rubrique ; les
+     résultats prennent la place du sommaire
+     --------------------------------------------------------------------- */
+  function rechercher() {
+    var requete = ($('recherche').value || '').trim();
+    var active = !!FavorisRecherche.normaliser(requete);
+    $('resultats').hidden = !active;
+    $('sommaire').hidden = active;
+    rendreFavoris();
+    if (active) $('favoris').hidden = true;
+    if (!active) { $('resultats').innerHTML = ''; $('etat-recherche').textContent = ''; return; }
+    var trouvees = ORDRE.filter(function (p) {
+      return FavorisRecherche.correspond(requete, [p.la, p.fr, RUBRIQUE_DE[p.id].fr]);
+    });
+    $('etat-recherche').textContent = !trouvees.length
+      ? 'Aucune prière ne correspond à « ' + requete + ' ».'
+      : trouvees.length + (trouvees.length > 1 ? ' prières trouvées.' : ' prière trouvée.');
+    $('resultats').innerHTML = !trouvees.length ? '' : '<ol class="liste-sommaire">' +
+      trouvees.map(function (p) { return '<li>' + lienPriere(p, true) + '</li>'; }).join('') + '</ol>';
   }
 
   /* ---------------------------------------------------------------------
@@ -4956,6 +5275,7 @@ var Textes = (function () {
          page jusqu'à lui ; elle s'ouvre en haut */
       '<article class="partie-missel priere" data-priere="' + p.id + '" aria-labelledby="titre-' + p.id + '">' +
         '<h1 class="titre-priere" id="titre-' + p.id + '">' + titre + '</h1>' +
+        FavorisRecherche.bouton(p.id, favoris.contient(p.id)) +
         /* Affichage « Grégorien » d'une prière sans partition : cette phrase
            seule s'affiche en plus (css/prieres.css) */
         '<p class="sans-partition">Pas de partition grégorienne pour cette prière : texte latin.</p>' +
@@ -4977,6 +5297,7 @@ var Textes = (function () {
      Choix de la vue d'après l'ancre de l'adresse
      --------------------------------------------------------------------- */
   var dernierePriere = null;   // pour revenir à sa place dans le sommaire
+  var priereAffichee = null;   // prière de la vue seule, déjà construite
 
   function afficherVue() {
     var id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
@@ -4987,13 +5308,21 @@ var Textes = (function () {
     $('colonne-prieres').hidden = !vuePriere;
     document.body.classList.toggle('vue-une-priere', vuePriere);
     if (vuePriere) {
-      rendrePriere(p);
+      /* Ancre d'une partie de la prière déjà affichée (« Fin du rosaire »
+         sous la dernière dizaine) : la page n'est pas refaite, le mystère
+         choisi reste ; on va à la partie, ouverte */
+      if (!(PARTIES[id] && priereAffichee === p.id)) rendrePriere(p);
+      priereAffichee = p.id;
       document.title = (memeTitre(p) ? p.la : p.fr) + ' — Prières — Ad altare Dei';
-      dernierePriere = id;
-      window.scrollTo(0, 0);
+      dernierePriere = p.id;
+      var partie = PARTIES[id] && $('contenu-prieres').querySelector ? $('contenu-prieres').querySelector('[data-ancre="' + id + '"]') : null;
+      if (partie) { partie.open = true; partie.scrollIntoView(); }
+      else window.scrollTo(0, 0);
       return;
     }
+    priereAffichee = null;
     document.title = 'Prières — Ad altare Dei';
+    rechercher();
     var cible = id && id !== 'sommaire' ? $(id) : null;
     var lien = dernierePriere ? $('lien-' + dernierePriere) : null;
     if (cible) cible.scrollIntoView();
@@ -5052,6 +5381,8 @@ var Textes = (function () {
     var gregorien = reglages.affichage === 'gregorien';
     Textes.appliquerAffichage(gregorien ? 'la' : reglages.affichage);
     document.body.classList.toggle('affichage-gregorien', gregorien);
+    // Hors du grégorien, une partie grégorienne (titre masqué) reste ouverte
+    if (!gregorien) Textes.ouvrirParties('.partie-gregorienne');
     $('resume-reglages').textContent = 'Affichage : ' + NOMS_AFFICHAGES[reglages.affichage];
     $('resume-impression').textContent = NOMS_AFFICHAGES[reglages.affichage];
   }
@@ -5078,8 +5409,13 @@ var Textes = (function () {
   lireReglages();
   rendreSommaire();
   brancherReglages();
+  brancherFavoris();
+  $('recherche').addEventListener('input', rechercher);
   brancherFenetre();
   brancherMysteres();
+  /* À l'impression, les parties repliées s'ouvrent : la page imprimée donne
+     tout le texte */
+  window.addEventListener('beforeprint', function () { Textes.ouvrirParties('details.partie-texte'); });
   appliquerAffichage();
   afficherVue();
   window.addEventListener('hashchange', afficherVue);
@@ -5805,10 +6141,11 @@ var ChantPlayer = (function () {
     return notes;
   }
 
-  /* Zones dessinées d'un groupe ou d'une prière, dans l'ordre de la page */
+  /* Zones dessinées et visibles d'un groupe ou d'une prière, dans l'ordre
+     de la page (une zone d'une partie repliée est sautée) */
   function zonesOu(condition) {
     return Array.prototype.filter.call(document.querySelectorAll('.piece-gregorienne'), function (z) {
-      return z.scoreGregorien && condition(z);
+      return z.scoreGregorien && z.getClientRects().length && condition(z);
     });
   }
 
@@ -6247,8 +6584,9 @@ var ChantPlayer = (function () {
     bloc.appendChild(bouton);
     bloc.appendChild(panneau);
     // Sous le titre, ou sous la ligne qui le suit (avis d'adaptation des
-    // litanies, usage d'un chant de la page des Chants)
-    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('.usage-chant') || article.querySelector('h1, h2');
+    // litanies, bouton des favoris, usage d'un chant de la page des Chants)
+    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('.ligne-favori') ||
+      article.querySelector('.usage-chant') || article.querySelector('h1, h2');
     if (apres) apres.parentNode.insertBefore(bloc, apres.nextSibling);
     else article.insertBefore(bloc, article.firstChild);
   }
@@ -6522,13 +6860,13 @@ var ChantPlayer = (function () {
   }
 
   /* Mélodie adaptée (litanies sans mélodie propre) : la page le dit une
-     fois, sous le titre de la prière */
+     fois, sous le titre de la prière (et sous le bouton des favoris) */
   function signalerAdaptation(cible) {
     if (cible.querySelector('.avis-adaptation-gregorienne')) return;
     var avis = document.createElement('p');
     avis.className = 'avis-adaptation-gregorienne';
     avis.textContent = 'Mélodie des litanies des Saints, adaptée à ce texte : ces litanies n’ont pas de mélodie propre dans les livres de chant de 1962 ou d’avant.';
-    var titre = cible.querySelector('h1, h2');
+    var titre = cible.querySelector('.ligne-favori') || cible.querySelector('h1, h2');
     if (titre) titre.parentNode.insertBefore(avis, titre.nextSibling);
     else cible.insertBefore(avis, cible.firstChild);
   }

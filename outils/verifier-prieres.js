@@ -8,7 +8,9 @@
      1. les fichiers de js/prieres/ : tous chargés par prieres.html, et toutes
         les rubriques réunies dans PRIERES ;
      2. les ancres : valables et uniques dans toute la page ;
-     3. le sommaire : une entrée par prière, dans l'ordre ; chaque ancre de
+     3. le sommaire : une entrée par prière, dans l'ordre ; la recherche
+        trouve une prière connue et dit qu'un mot absent ne trouve rien ;
+        chaque prière a son bouton des favoris ; chaque ancre de
         prière affiche cette prière seule (la page est construite par
         js/prieres.js dans un document factice, l'ancre changée tour à tour) ;
      4. chaque prière : titres, origine du latin et du français ; éléments :
@@ -40,7 +42,7 @@ var CHAMPS_ELEMENT = {
   renvoi: ['type', 'cible', 'la', 'fr'],
   invocations: ['type', 'lignes', 'repons'],
   mysteres: ['type', 'formule', 'ordinaux', 'series', 'dizaine'],
-  intertitre: ['type', 'fr', 'gregorien'],
+  intertitre: ['type', 'fr', 'gregorien', 'ancre'],
   questions: ['type', 'titre', 'lignes']
 };
 var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
@@ -99,10 +101,13 @@ module.exports = function (erreur, avertir) {
   var elements = {};
   function element(id) {
     if (!elements[id]) {
+      var ecoute = {};
       elements[id] = {
-        innerHTML: '', textContent: '', elements: [], classList: { toggle: function () {} },
+        innerHTML: '', textContent: '', value: '', elements: [], classList: { toggle: function () {} },
         setAttribute: function () {}, getAttribute: function () { return null; },
-        addEventListener: function () {}, scrollIntoView: function () {}
+        addEventListener: function (type, f) { (ecoute[type] = ecoute[type] || []).push(f); },
+        declencher: function (type) { (ecoute[type] || []).forEach(function (f) { f({ target: {} }); }); },
+        scrollIntoView: function () {}, focus: function () {}
       };
     }
     return elements[id];
@@ -121,7 +126,7 @@ module.exports = function (erreur, avertir) {
   };
   var ecouteurs = {};
   vm.createContext(ctx);
-  scripts.filter(function (s) { return /^js\/(prieres|textes)/.test(s); }).forEach(function (f) {
+  scripts.filter(function (s) { return /^js\/(prieres|textes|favoris-recherche)/.test(s); }).forEach(function (f) {
     try { vm.runInContext(lire(f), ctx, { filename: f }); }
     catch (e) { erreur('Prières : exécution de ' + f + ' : ' + e.message); }
   });
@@ -139,9 +144,14 @@ module.exports = function (erreur, avertir) {
     ancres[id] = ou;
   }
   page.replace(/\sid="([^"]+)"/g, function (t, id) { declarer(id, 'prieres.html'); return t; });
+  declarer('titre-favoris', 'js/prieres.js');   // titre de la liste des favoris
   PRIERES.forEach(function (r) {
     declarer(r.id, 'Prières, rubrique ' + r.id);
-    r.prieres.forEach(function (p) { declarer(p.id, 'Prières, ' + p.id); declarer('titre-' + p.id, 'titre de ' + p.id); });
+    r.prieres.forEach(function (p) {
+      declarer(p.id, 'Prières, ' + p.id); declarer('titre-' + p.id, 'titre de ' + p.id);
+      // Ancre d'un intertitre : ancienne adresse d'une page réunie (rosaire)
+      p.elements.forEach(function (el) { if (el.type === 'intertitre' && el.ancre) declarer(el.ancre, 'Prières, ' + p.id + ', partie'); });
+    });
   });
 
   /* ---- 3. Sommaire et textes affichés ---- */
@@ -153,13 +163,43 @@ module.exports = function (erreur, avertir) {
   var attendu = PRIERES.map(function (r) { return r.prieres.map(function (p) { return p.id; }).join(' '); }).join(' ');
   if (releve(element('sommaire').innerHTML, /<a [^>]*href="#([^"]+)"/g) !== attendu) erreur('Prières : le sommaire ne correspond pas aux prières');
   if (!element('vue-priere').hidden || element('vue-sommaire').hidden) erreur('Prières : sans ancre, la page doit afficher le sommaire');
+  // Recherche : sans accents ; une prière connue est trouvée, un mot absent ne trouve rien
+  var exemple = PRIERES[0] && PRIERES[0].prieres[0];
+  if (exemple) {
+    element('recherche').value = exemple.la.toUpperCase();
+    element('recherche').declencher('input');
+    if (element('resultats').hidden || element('resultats').innerHTML.indexOf('href="#' + exemple.id + '"') === -1) erreur('Prières : la recherche « ' + exemple.la.toUpperCase() + ' » ne trouve pas ' + exemple.id);
+    element('recherche').value = 'qqqzzz';
+    element('recherche').declencher('input');
+    if (element('etat-recherche').textContent.indexOf('Aucune prière') !== 0) erreur('Prières : une recherche sans résultat doit le dire');
+    element('recherche').value = '';
+    element('recherche').declencher('input');
+    if (!element('resultats').hidden || element('sommaire').hidden) erreur('Prières : recherche vide : le sommaire doit revenir');
+  }
   PRIERES.forEach(function (r) {
     r.prieres.forEach(function (p) {
       ctx.window.location.hash = '#' + p.id;
       (ecouteurs.hashchange || []).forEach(function (f) { f(); });
+      if (element('contenu-prieres').innerHTML.indexOf('data-favori="' + p.id + '"') === -1) erreur('Prières : ' + p.id + ' : bouton des favoris absent');
+      // Chaque intertitre ouvre une partie repliable, ouverte au départ
+      var nbIntertitres = p.elements.filter(function (e) { return e.type === 'intertitre'; }).length;
+      if ((element('contenu-prieres').innerHTML.match(/<details class="partie-texte[^"]*" open/g) || []).length !== nbIntertitres) erreur('Prières : ' + p.id + ' : une partie repliable par intertitre');
       if (releve(element('contenu-prieres').innerHTML, /<article class="partie-missel priere" data-priere="([^"]+)"/g) !== p.id || element('vue-priere').hidden) {
         erreur('Prières : l’ancre #' + p.id + ' n’affiche pas cette prière seule');
       }
+    });
+  });
+
+  // Ancienne adresse d'une partie : ouvre la prière qui la contient
+  PRIERES.forEach(function (r) {
+    r.prieres.forEach(function (p) {
+      p.elements.forEach(function (el) {
+        if (el.type !== 'intertitre' || !el.ancre) return;
+        ctx.window.location.hash = '#' + el.ancre;
+        (ecouteurs.hashchange || []).forEach(function (f) { f(); });
+        if (element('contenu-prieres').innerHTML.indexOf('data-priere="' + p.id + '"') === -1 || element('vue-priere').hidden) erreur('Prières : l’ancre #' + el.ancre + ' n’ouvre pas ' + p.id);
+        if (element('contenu-prieres').innerHTML.indexOf('data-ancre="' + el.ancre + '"') === -1) erreur('Prières : #' + el.ancre + ' : partie sans data-ancre');
+      });
     });
   });
 

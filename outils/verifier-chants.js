@@ -9,8 +9,11 @@
         js/donnees-missel/ordinaire.js, et toutes les rubriques réunies dans
         CHANTS ;
      2. les ancres : valables et uniques dans toute la page ;
-     3. le sommaire : une entrée par chant, dans l'ordre, et la phrase
-        « Aucun chant pour le moment. » pour une rubrique vide ; chaque ancre
+     3. l'accueil : un lien par rubrique, dans l'ordre ; chaque rubrique
+        (#kyriale) liste ses chants dans l'ordre, et la phrase « Aucun chant
+        pour le moment. » si elle est vide ; la recherche trouve un chant
+        connu et dit qu'un mot absent ne trouve rien ; chaque chant a son
+        bouton des favoris ; chaque ancre
         de chant affiche ce chant seul (page construite par js/chants.js dans
         un document factice, l'ancre changée tour à tour) ;
      4. chaque chant : champs, titres ; éléments : champs, valeurs ; un texte
@@ -29,7 +32,7 @@ var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
 
-var CHAMPS_RUBRIQUE = ['id', 'fr', 'chants'];
+var CHAMPS_RUBRIQUE = ['id', 'fr', 'description', 'chants'];
 var CHAMPS_CHANT = ['id', 'groupe', 'la', 'fr', 'usage', 'elements'];
 var CHAMPS_ELEMENT = {
   texte: ['type', 'missel', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'gregorien', 'reprise'],
@@ -64,10 +67,13 @@ module.exports = function (erreur, avertir) {
   var elements = {};
   function element(id) {
     if (!elements[id]) {
+      var ecoute = {};
       elements[id] = {
-        innerHTML: '', textContent: '', elements: [], classList: { toggle: function () {} },
+        innerHTML: '', textContent: '', value: '', elements: [], classList: { toggle: function () {} },
         setAttribute: function () {}, getAttribute: function () { return null; },
-        addEventListener: function () {}, scrollIntoView: function () {}
+        addEventListener: function (type, f) { (ecoute[type] = ecoute[type] || []).push(f); },
+        declencher: function (type) { (ecoute[type] || []).forEach(function (f) { f({ target: {} }); }); },
+        scrollIntoView: function () {}, focus: function () {}
       };
     }
     return elements[id];
@@ -86,7 +92,7 @@ module.exports = function (erreur, avertir) {
     }
   };
   vm.createContext(ctx);
-  scripts.filter(function (s) { return /^js\/(chants|textes|donnees-missel\/ordinaire)/.test(s); }).forEach(function (f) {
+  scripts.filter(function (s) { return /^js\/(chants|textes|favoris-recherche|donnees-missel\/ordinaire)/.test(s); }).forEach(function (f) {
     try { vm.runInContext(lire(f), ctx, { filename: f }); }
     catch (e) { erreur('Chants : exécution de ' + f + ' : ' + e.message); }
   });
@@ -111,6 +117,9 @@ module.exports = function (erreur, avertir) {
     ancres[id] = ou;
   }
   page.replace(/\sid="([^"]+)"/g, function (t, id) { declarer(id, 'chants.html'); return t; });
+  // Identifiants posés par js/chants.js (titre d'une rubrique, des favoris)
+  declarer('titre-rubrique', 'js/chants.js');
+  declarer('titre-favoris', 'js/chants.js');
   CHANTS.forEach(function (r) {
     declarer(r.id, 'Chants, rubrique ' + r.id);
     (r.chants || []).forEach(function (c) {
@@ -126,17 +135,46 @@ module.exports = function (erreur, avertir) {
     html.replace(motif, function (t, id) { liste.push(id); return t; });
     return liste.join(' ');
   }
+  function allerA(ancre) {
+    ctx.window.location.hash = ancre;
+    (ecouteurs.hashchange || []).forEach(function (f) { f(); });
+  }
+  // Accueil : les rubriques, dans l'ordre ; une rubrique vide le dit
   var sommaire = element('sommaire').innerHTML;
-  var attendu = CHANTS.map(function (r) { return (r.chants || []).map(function (c) { return c.id; }).join(' '); }).filter(Boolean).join(' ');
-  if (releve(sommaire, /<a [^>]*href="#([^"]+)"/g) !== attendu) erreur('Chants : le sommaire ne correspond pas aux chants');
+  if (releve(sommaire, /<a [^>]*href="#([^"]+)"/g) !== CHANTS.map(function (r) { return r.id; }).join(' ')) erreur('Chants : l’accueil doit lier les rubriques, dans l’ordre');
   var vides = CHANTS.filter(function (r) { return !(r.chants || []).length; }).length;
-  if ((sommaire.split(PHRASE_VIDE).length - 1) !== vides) erreur('Chants : chaque rubrique vide doit dire « ' + PHRASE_VIDE + ' »');
-  if (!element('vue-chant').hidden || element('vue-sommaire').hidden) erreur('Chants : sans ancre, la page doit afficher le sommaire');
+  if ((sommaire.split(PHRASE_VIDE).length - 1) !== vides) erreur('Chants : chaque rubrique vide doit dire « ' + PHRASE_VIDE + ' » sur l’accueil');
+  if (!element('vue-chant').hidden || element('vue-sommaire').hidden) erreur('Chants : sans ancre, la page doit afficher l’accueil');
+  // Chaque rubrique (chants.html#kyriale) : lien vers l'accueil, puis ses chants
+  CHANTS.forEach(function (r) {
+    allerA('#' + r.id);
+    var html = element('sommaire').innerHTML;
+    var liens = ['sommaire'].concat((r.chants || []).map(function (c) { return c.id; })).join(' ');
+    if (releve(html, /<a [^>]*href="#([^"]+)"/g) !== liens) erreur('Chants : la rubrique #' + r.id + ' ne liste pas ses chants');
+    if (!(r.chants || []).length && html.indexOf(PHRASE_VIDE) === -1) erreur('Chants : la rubrique vide #' + r.id + ' doit dire « ' + PHRASE_VIDE + ' »');
+  });
+  allerA('');
+  // Recherche : sans accents ; un chant connu est trouvé, un mot absent ne trouve rien
+  var exemple = CHANTS.reduce(function (a, r) { return a || (r.chants || [])[0]; }, null);
+  if (exemple) {
+    element('recherche').value = exemple.la.toUpperCase();
+    element('recherche').declencher('input');
+    if (element('resultats').hidden || element('resultats').innerHTML.indexOf('href="#' + exemple.id + '"') === -1) erreur('Chants : la recherche « ' + exemple.la.toUpperCase() + ' » ne trouve pas ' + exemple.id);
+    element('recherche').value = 'qqqzzz';
+    element('recherche').declencher('input');
+    if (element('etat-recherche').textContent.indexOf('Aucun chant') !== 0) erreur('Chants : une recherche sans résultat doit le dire');
+    element('recherche').value = '';
+    element('recherche').declencher('input');
+    if (!element('resultats').hidden || element('sommaire').hidden) erreur('Chants : recherche vide : le sommaire doit revenir');
+  }
   CHANTS.forEach(function (r) {
     (r.chants || []).forEach(function (c) {
-      ctx.window.location.hash = '#' + c.id;
-      (ecouteurs.hashchange || []).forEach(function (f) { f(); });
+      allerA('#' + c.id);
       var html = element('contenu-chants').innerHTML;
+      if (html.indexOf('data-favori="' + c.id + '"') === -1) erreur('Chants : ' + c.id + ' : bouton des favoris absent');
+      // Chaque intertitre ouvre une partie repliable, ouverte au départ
+      var nbIntertitres = c.elements.filter(function (e) { return e.type === 'intertitre'; }).length;
+      if ((html.match(/<details class="partie-texte[^"]*" open/g) || []).length !== nbIntertitres) erreur('Chants : ' + c.id + ' : une partie repliable par intertitre');
       if (releve(html, /<article class="partie-missel chant" data-chant="([^"]+)"/g) !== c.id || element('vue-chant').hidden) {
         erreur('Chants : l’ancre #' + c.id + ' n’affiche pas ce chant seul');
       }

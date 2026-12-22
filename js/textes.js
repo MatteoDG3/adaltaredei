@@ -3,7 +3,8 @@
    -------------------------------------------------------------------------
    Fonctions partagées par le Missel (js/missel.js) et les Prières
    (js/prieres.js) : typographie, signes ℣ ℟ et croix, rubriques, latin et
-   français en regard, réglage d'affichage, panneaux repliables.
+   français en regard, réglage d'affichage, panneaux repliables, parties
+   repliables des Prières et des Chants.
    Définit la variable globale Textes. À charger avant le script de la page.
    Aucun texte liturgique ici. Les classes produites sont celles de
    css/commun.css et de css/missel.css.
@@ -112,8 +113,53 @@ var Textes = (function () {
     });
   }
 
+  /* ---------------------------------------------------------------------
+     Parties repliables (Prières et Chants ; demande de l'utilisateur,
+     22/12) : chaque intertitre d'une prière ou d'un chant ouvre une partie
+     <details>, ouverte au départ, qui va jusqu'à l'intertitre suivant,
+     comme les parties du Cérémonial : titre en petites capitales, signe
+     + ou − à droite (css/prieres.css, css/chants.css). Le navigateur la
+     replie ou la rouvre d'un clic ou au clavier.
+       elements   éléments de la prière ou du chant
+       rendreUn   function (el, i) : HTML d'un élément, avec ses attributs
+       balise     balise du titre de partie (h2, h4…)
+     La partie porte le numéro de son intertitre (data-element) et, s'il en
+     a une, son ancre (data-ancre : ancienne adresse d'une page réunie à
+     une autre, rosaire). Intertitre propre au grégorien (gregorien: true) :
+     si toute la partie l'est aussi, elle porte data-gregorien-seul (masquée
+     hors de l'affichage « Grégorien ») ; sinon elle reçoit la classe
+     partie-gregorienne : hors de cet affichage, son titre est masqué et
+     elle reste ouverte (ouvrirParties), car son texte se lit partout.
+     --------------------------------------------------------------------- */
+  function enParties(elements, rendreUn, balise) {
+    var html = '', ouverte = false;
+    elements.forEach(function (el, i) {
+      if (el.type !== 'intertitre') { html += rendreUn(el, i); return; }
+      if (ouverte) html += '</div></details>';
+      var suite = [];
+      for (var j = i + 1; j < elements.length && elements[j].type !== 'intertitre'; j++) suite.push(elements[j]);
+      var toutGregorien = el.gregorien && suite.every(function (e) { return e.gregorien; });
+      html += '<details class="partie-texte' + (el.gregorien && !toutGregorien ? ' partie-gregorienne' : '') + '" open' +
+        ' data-element="' + i + '"' + (toutGregorien ? ' data-gregorien-seul' : '') +
+        (el.ancre ? ' data-ancre="' + echapper(el.ancre) + '"' : '') + '>' +
+        '<summary><' + balise + ' class="titre-partie-texte">' + echapper(el.fr) + '</' + balise + '></summary>' +
+        '<div class="corps-partie-texte">';
+      ouverte = true;
+    });
+    return html + (ouverte ? '</div></details>' : '');
+  }
+
+  /* Ouvre les parties choisies par le sélecteur (toutes à l'impression ;
+     parties grégoriennes hors de l'affichage « Grégorien ») */
+  function ouvrirParties(selecteur) {
+    if (!document.querySelectorAll) return;   // document factice des contrôles
+    Array.prototype.forEach.call(document.querySelectorAll(selecteur), function (d) { d.open = true; });
+  }
+
   return {
     AFFICHAGES: AFFICHAGES,
+    enParties: enParties,
+    ouvrirParties: ouvrirParties,
     NOMS_AFFICHAGES: NOMS_AFFICHAGES,
     FICHIER_UNIQUE: FICHIER_UNIQUE,
     echapper: echapper,

@@ -3,6 +3,7 @@ paths:
   - "chants.html"
   - "css/chants.css"
   - "js/chants.js"
+  - "js/favoris-recherche.js"
   - "js/chants/**"
   - "js/gregorien/chants.js"
   - "outils/verifier-chants.js"
@@ -17,9 +18,17 @@ La page des Chants (`chants.html`, demande de l'utilisateur, 22/12/2026) réunit
 Une page, trois rubriques, dans cet ordre :
 1. **Kyriale** : tout le Kyriale du *Liber Usualis* de 1961, aspersion comprise (*Asperges me* et ses deux chants *ad libitum*, *Vidi aquam*), puis les messes I à XVIII, les *Credo* I à VI et les chants *ad libitum*.
 2. **Chants grégoriens** : antiennes et chants à la Sainte Vierge, chants au Saint-Sacrement et de la Fête-Dieu, chants de l'Avent, du Carême, du temps pascal, de l'office, prières chantées.
-3. **Autres chants** : vide pour le moment ; le sommaire dit « Aucun chant pour le moment. ».
+3. **Autres chants** : vide pour le moment ; l'accueil et la rubrique disent « Aucun chant pour le moment. ».
 
 Affichage : latin et français, latin seul, français seul, grégorien, comme les Prières.
+
+## Accueil, recherche et favoris (demande de l'utilisateur, 22/12)
+
+- Accueil (`chants.html`, `#sommaire`) : « Vos favoris » s'il y en a, puis les trois rubriques comme la liste des sections de l'accueil du site : chiffre romain, nom (lien vers la rubrique), `description` de la rubrique (facultative, une phrase), nombre de chants ou « Aucun chant pour le moment. ».
+- Rubrique (`#kyriale`, `#chants-gregoriens`, `#autres-chants`, ancres inchangées) : fil « Chants », titre, chants sous leurs intertitres, sur deux colonnes dès 768 px ; le retour depuis un chant ramène à sa place.
+- Recherche : champ « Rechercher un chant » au-dessus de l'accueil et de chaque rubrique, dans tous les chants ; titre latin, titre français, usage et intertitre (`groupe`), sans tenir compte des accents, des majuscules ni de æ/ae, œ/oe, j/i ; résultats (titre, rubrique, latin, usage) à la place de la liste pendant la frappe, nombre ou « Aucun chant ne correspond à « … ». » annoncé (`role="status"`). Rien n'est envoyé.
+- Parties repliables (demande de l'utilisateur, 22/12) : chaque intertitre d'un chant (Kyrie, Gloria…, Ton solennel, Ton simple) ouvre une partie repliable, ouverte au départ, comme dans les Prières (`Textes.enParties`, `js/textes.js` ; règles dans `prieres.md`) ; hors du grégorien, la partie « Ton solennel » perd son titre et reste ouverte (son texte se lit partout), la partie « Ton simple », toute grégorienne, est masquée ; contrôlé (une partie par intertitre).
+- Favoris : bouton « Ajouter aux favoris » / « ★ Retirer des favoris » sous l'usage de chaque chant, au-dessus du lecteur des partitions ; liste dans l'ordre du sommaire ; sur l'appareil seulement (`ad-altare-dei-favoris-chants`, dans un `try/catch`). Code commun aux Prières : `js/favoris-recherche.js`, chargé avant `js/chants.js`.
 
 ## Avancement
 
@@ -39,7 +48,7 @@ Affichage : latin et français, latin seul, français seul, grégorien, comme le
 
 | Fichier | Contenu |
 |---|---|
-| `chants.html` | page : en-tête commun, réglages, sommaire, vue d'un chant ; charge `js/donnees-missel/ordinaire.js` avant les données |
+| `chants.html` | page : en-tête commun, réglages, recherche, favoris, sommaire, vue d'un chant ; charge `js/donnees-missel/ordinaire.js` avant les données |
 | `css/chants.css` | mise en page propre (celle des Prières, avec ses propres classes) ; à charger après `css/missel.css` |
 | `js/chants.js` | moteur (modèle : `js/prieres.js`) : sommaire, vue d'un chant (`<article data-chant="<ancre>">`, éléments marqués `data-element`), réglages (`ad-altare-dei-chants`, dans un `try/catch`) |
 | `js/chants/kyriale.js`, `gregoriens.js`, `autres.js` | une rubrique par fichier (`CHANTS_KYRIALE`, `CHANTS_GREGORIENS`, `CHANTS_AUTRES`) |
@@ -61,4 +70,4 @@ Affichage : latin et français, latin seul, français seul, grégorien, comme le
 
 ## Contrôles (`node outils/verifier-chants.js`)
 
-Fichiers de `js/chants/` tous chargés, après l'Ordinaire ; `gregorien` vaut `true` s'il est présent ; rubriques dans `CHANTS` ; ancres valables et uniques ; sommaire conforme et phrase des rubriques vides ; chaque ancre affiche son chant seul, éléments numérotés dans l'ordre ; champs et valeurs ; éléments du Missel existants et pourvus d'un texte ; latin et français de même nombre de lignes ; liens internes existants ; `a_verifier` avec un point G ouvert.
+Fichiers de `js/chants/` tous chargés, après l'Ordinaire ; `gregorien` vaut `true` s'il est présent ; rubriques dans `CHANTS` ; ancres valables et uniques ; accueil (une entrée par rubrique) et liste de chaque rubrique conformes, phrase des rubriques vides ; recherche (chant connu trouvé, mot absent signalé) ; bouton des favoris sur chaque chant ; chaque ancre affiche son chant seul, éléments numérotés dans l'ordre ; champs et valeurs ; éléments du Missel existants et pourvus d'un texte ; latin et français de même nombre de lignes ; liens internes existants ; `a_verifier` avec un point G ouvert.

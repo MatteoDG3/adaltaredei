@@ -6,14 +6,16 @@
    propre. À charger après missel.css. Même mise en page que les Prières
    (css/prieres.css), avec ses propres classes.
 
-   Deux vues (js/chants.js) : le sommaire, page d'accueil des Chants, puis
-   un chant seul, avec la colonne de gauche (réglages, chants de la
+   Deux vues (js/chants.js) : le sommaire (accueil des Chants : favoris,
+   puis les trois rubriques ; ou la liste d'une rubrique), avec la recherche,
+   puis un chant seul, avec la colonne de gauche (réglages, chants de la
    rubrique) sur ordinateur.
    ========================================================================= */
 
 /* ---------- Vue 1 : le sommaire ---------- */
 
 .sommaire-chants { margin-top: var(--espace-4); }
+.sommaire-chants > .fil-chants { margin-top: calc(-1 * var(--espace-2)); }
 
 /* Une rubrique : titre en capitales espacées sur filet rouge, puis ses
    chants, regroupés sous des intertitres, séparés par des filets fins */
@@ -49,14 +51,151 @@
 .detail-chant [lang="la"] { font-style: italic; }
 .rubrique-vide { margin: var(--espace-2) 0 0; font-style: italic; color: var(--encre-douce); }
 
-/* Tablette et ordinateur : les rubriques sur deux colonnes, comme la table
-   d'un livre */
+/* Accueil : les trois rubriques, comme la liste des sections de l'accueil
+   du site (chiffre romain en rouge, nom en petites capitales, flèche) */
+.categories-chants { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+.categorie-chants {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  column-gap: var(--espace-2);
+  padding: var(--espace-3) 0;
+  border-bottom: 1px solid var(--filet);
+}
+.numero-categorie {
+  color: var(--rouge);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  padding-top: 0.1em;
+}
+.nom-categorie {
+  font-size: 1.15em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  margin: 0;
+}
+.nom-categorie a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-tactile);
+  margin: -0.5rem 0;  /* zone cliquable de 44 px sans élargir l'interligne */
+}
+.nom-categorie a::after { content: "\2009→"; color: var(--rouge); }
+.description-categorie { margin: var(--espace-1) 0 0; }
+.nombre-chants { margin: var(--espace-1) 0 0; font-size: var(--taille-petite); font-style: italic; color: var(--encre-douce); }
+.categorie-chants .rubrique-vide { margin-top: var(--espace-1); font-size: var(--taille-petite); }
+
+/* Une rubrique (chants.html#kyriale) : sur tablette et ordinateur, ses
+   chants sur deux colonnes, comme la table d'un livre ; le titre au-dessus
+   des deux */
 @media (min-width: 768px) {
-  .sommaire-chants { columns: 2; column-gap: var(--espace-5); }
+  .vue-une-rubrique .rubrique-sommaire { columns: 2; column-gap: var(--espace-5); break-inside: auto; }
+  .vue-une-rubrique .rubrique-sommaire .titre-partie-messe { column-span: all; }
+  .vue-une-rubrique .groupe-sommaire { break-after: avoid; }
+  .vue-une-rubrique .liste-sommaire li { break-inside: avoid; }
 }
 
 
+/* ---------- Recherche et favoris (js/favoris-recherche.js) ---------- */
+
+/* Champ de recherche : intitulé en petites capitales, champ au filet fort,
+   coins de 2 px, 44 px de haut, sur le papier du thème */
+.recherche-sommaire { display: flex; flex-direction: column; gap: var(--espace-1); max-width: 28rem; margin: var(--espace-4) 0 0; }
+.intitule-recherche {
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  color: var(--encre-douce);
+}
+.recherche-sommaire input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-1) var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+}
+/* Nombre de résultats, ou « Aucun… ne correspond », en italique */
+.etat-recherche { margin: var(--espace-2) 0 0; font-style: italic; color: var(--encre-douce); }
+.etat-recherche:empty { margin: 0; }
+.resultats-recherche { margin-top: var(--espace-2); }
+/* Rubrique d'une chant dans les résultats et les favoris */
+.liste-sommaire .detail-rubrique { font-size: var(--taille-petite); color: var(--encre-douce); }
+
+/* Vos favoris : en tête du sommaire, titre sur filet rouge comme une
+   rubrique ; « Retirer » au bout de chaque ligne */
+.favoris { margin: var(--espace-4) 0 var(--espace-5); }
+.favoris .titre-partie-messe { margin: 0 0 var(--espace-1); }
+.liste-favoris li { display: flex; align-items: center; gap: var(--espace-2); }
+.liste-favoris a { flex: 1 1 auto; min-width: 0; }
+
+/* Boutons des favoris : des mots en petites capitales, sans cadre, comme le
+   bouton du thème ; l'étoile pleine, en rouge, double « Retirer » */
+.bouton-favori, .retirer-favori {
+  min-height: var(--cible-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  cursor: pointer;
+}
+.retirer-favori { flex: none; padding: 0 var(--espace-1); }
+.bouton-favori:hover, .retirer-favori:hover {
+  color: var(--encre);
+  text-decoration: underline;
+  text-decoration-color: var(--rouge);
+}
+.ligne-favori { margin: 0 0 var(--espace-2); }
+.etoile-favori { color: var(--rouge); font-variant-caps: normal; }
+
+
 /* ---------- Vue 2 : un chant ---------- */
+
+/* Parties repliables (js/textes.js, enParties) : chaque intertitre ouvre
+   une partie, comme les parties du Cérémonial : titre en petites capitales,
+   signe + ou − à droite, filets fins ; aucune carte, aucun cadre */
+details.partie-texte { margin-top: var(--espace-4); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+details.partie-texte + details.partie-texte { margin-top: 0; border-top: 0; }
+details.partie-texte > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  min-height: 48px;
+  padding: var(--espace-1) 0;
+  cursor: pointer;
+  list-style: none;
+}
+details.partie-texte > summary::-webkit-details-marker { display: none; }
+.titre-partie-texte {
+  margin: 0;
+  font-size: 1.08em;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+}
+details.partie-texte > summary::after {
+  content: "+";
+  flex: none;
+  width: 1.2em;
+  text-align: center;
+  color: var(--encre-douce);
+  font-size: 1.2em;
+  line-height: 1;
+}
+details.partie-texte[open] > summary::after { content: "\2212"; }
+details.partie-texte > summary:hover .titre-partie-texte { color: var(--rouge); }
+.corps-partie-texte { padding: 0 0 var(--espace-3); }
+/* Partie dont seul le titre est propre au grégorien (ton solennel d'une
+   antienne) : hors de l'affichage « Grégorien », ni titre ni filets ; elle
+   reste ouverte (js/textes.js, ouvrirParties) */
+body:not(.affichage-gregorien) details.partie-gregorienne { margin-top: 0; border: 0; }
+body:not(.affichage-gregorien) details.partie-gregorienne > summary { display: none; }
+body:not(.affichage-gregorien) details.partie-gregorienne > .corps-partie-texte { padding: 0; }
+
 
 /* Le titre de la page (« Chants ») cède la place au titre du chant */
 .vue-un-chant .tete-missel { display: none; }
@@ -168,5 +307,7 @@ body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
 
 @media print {
   .suite-chants, .tous-chants, .fil-chants { display: none; }
-  .sommaire-chants { columns: 2; }
+  details.partie-texte > summary::after { content: none; }
+  .recherche-sommaire, .etat-recherche, .resultats-recherche, .favoris, .ligne-favori { display: none; }
+  .vue-une-rubrique .rubrique-sommaire { columns: 2; }
 }

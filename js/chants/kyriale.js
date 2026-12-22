@@ -16,6 +16,7 @@
 var CHANTS_KYRIALE = {
   id: 'kyriale',
   fr: 'Kyriale',
+  description: 'L’aspersion, les dix-huit messes, les Credo, les chants ad libitum et la Messe royale de Du Mont.',
   chants: [
 
     /* ========================== ASPERSION ========================== */

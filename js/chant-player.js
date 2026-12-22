@@ -140,10 +140,11 @@ var ChantPlayer = (function () {
     return notes;
   }
 
-  /* Zones dessinées d'un groupe ou d'une prière, dans l'ordre de la page */
+  /* Zones dessinées et visibles d'un groupe ou d'une prière, dans l'ordre
+     de la page (une zone d'une partie repliée est sautée) */
   function zonesOu(condition) {
     return Array.prototype.filter.call(document.querySelectorAll('.piece-gregorienne'), function (z) {
-      return z.scoreGregorien && condition(z);
+      return z.scoreGregorien && z.getClientRects().length && condition(z);
     });
   }
 
@@ -582,8 +583,9 @@ var ChantPlayer = (function () {
     bloc.appendChild(bouton);
     bloc.appendChild(panneau);
     // Sous le titre, ou sous la ligne qui le suit (avis d'adaptation des
-    // litanies, usage d'un chant de la page des Chants)
-    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('.usage-chant') || article.querySelector('h1, h2');
+    // litanies, bouton des favoris, usage d'un chant de la page des Chants)
+    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('.ligne-favori') ||
+      article.querySelector('.usage-chant') || article.querySelector('h1, h2');
     if (apres) apres.parentNode.insertBefore(bloc, apres.nextSibling);
     else article.insertBefore(bloc, article.firstChild);
   }

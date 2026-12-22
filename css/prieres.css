@@ -5,7 +5,8 @@
    réglages, texte en regard, fenêtre) ; cette feuille n'ajoute que ce qui
    lui est propre. À charger après missel.css.
 
-   Deux vues (js/prieres.js) : le sommaire, page d'accueil des Prières, puis
+   Deux vues (js/prieres.js) : le sommaire, page d'accueil des Prières
+   (recherche, favoris, rubriques), puis
    une prière seule, avec la colonne de gauche (réglages, prières de la
    rubrique) sur ordinateur.
    ========================================================================= */
@@ -45,7 +46,106 @@
 }
 
 
+/* ---------- Recherche et favoris (js/favoris-recherche.js) ---------- */
+
+/* Champ de recherche : intitulé en petites capitales, champ au filet fort,
+   coins de 2 px, 44 px de haut, sur le papier du thème */
+.recherche-sommaire { display: flex; flex-direction: column; gap: var(--espace-1); max-width: 28rem; margin: var(--espace-4) 0 0; }
+.intitule-recherche {
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  color: var(--encre-douce);
+}
+.recherche-sommaire input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-1) var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+}
+/* Nombre de résultats, ou « Aucun… ne correspond », en italique */
+.etat-recherche { margin: var(--espace-2) 0 0; font-style: italic; color: var(--encre-douce); }
+.etat-recherche:empty { margin: 0; }
+.resultats-recherche { margin-top: var(--espace-2); }
+/* Rubrique d'une prière dans les résultats et les favoris */
+.liste-sommaire .detail-rubrique { font-size: var(--taille-petite); color: var(--encre-douce); }
+
+/* Vos favoris : en tête du sommaire, titre sur filet rouge comme une
+   rubrique ; « Retirer » au bout de chaque ligne */
+.favoris { margin: var(--espace-4) 0 var(--espace-5); }
+.favoris .titre-partie-messe { margin: 0 0 var(--espace-1); }
+.liste-favoris li { display: flex; align-items: center; gap: var(--espace-2); }
+.liste-favoris a { flex: 1 1 auto; min-width: 0; }
+
+/* Boutons des favoris : des mots en petites capitales, sans cadre, comme le
+   bouton du thème ; l'étoile pleine, en rouge, double « Retirer » */
+.bouton-favori, .retirer-favori {
+  min-height: var(--cible-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  cursor: pointer;
+}
+.retirer-favori { flex: none; padding: 0 var(--espace-1); }
+.bouton-favori:hover, .retirer-favori:hover {
+  color: var(--encre);
+  text-decoration: underline;
+  text-decoration-color: var(--rouge);
+}
+.ligne-favori { margin: 0 0 var(--espace-2); }
+.etoile-favori { color: var(--rouge); font-variant-caps: normal; }
+
+
 /* ---------- Vue 2 : une prière ---------- */
+
+/* Parties repliables (js/textes.js, enParties) : chaque intertitre ouvre
+   une partie, comme les parties du Cérémonial : titre en petites capitales,
+   signe + ou − à droite, filets fins ; aucune carte, aucun cadre */
+details.partie-texte { margin-top: var(--espace-4); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+details.partie-texte + details.partie-texte { margin-top: 0; border-top: 0; }
+details.partie-texte > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  min-height: 48px;
+  padding: var(--espace-1) 0;
+  cursor: pointer;
+  list-style: none;
+}
+details.partie-texte > summary::-webkit-details-marker { display: none; }
+.titre-partie-texte {
+  margin: 0;
+  font-size: 1.08em;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+}
+details.partie-texte > summary::after {
+  content: "+";
+  flex: none;
+  width: 1.2em;
+  text-align: center;
+  color: var(--encre-douce);
+  font-size: 1.2em;
+  line-height: 1;
+}
+details.partie-texte[open] > summary::after { content: "\2212"; }
+details.partie-texte > summary:hover .titre-partie-texte { color: var(--rouge); }
+.corps-partie-texte { padding: 0 0 var(--espace-3); }
+/* Partie dont seul le titre est propre au grégorien (ton solennel d'une
+   antienne) : hors de l'affichage « Grégorien », ni titre ni filets ; elle
+   reste ouverte (js/textes.js, ouvrirParties) */
+body:not(.affichage-gregorien) details.partie-gregorienne { margin-top: 0; border: 0; }
+body:not(.affichage-gregorien) details.partie-gregorienne > summary { display: none; }
+body:not(.affichage-gregorien) details.partie-gregorienne > .corps-partie-texte { padding: 0; }
+
 
 /* Le titre de la page (« Prières ») cède la place au titre de la prière */
 .vue-une-priere .tete-missel { display: none; }
@@ -188,4 +288,6 @@ body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
   .lien-priere { padding: 0; }
   .suite-mysteres, .lien-traduction, .suite-prieres, .toutes-prieres, .fil-prieres { display: none; }
   .sommaire-prieres { columns: 2; }
+  details.partie-texte > summary::after { content: none; }
+  .recherche-sommaire, .etat-recherche, .resultats-recherche, .favoris, .ligne-favori { display: none; }
 }

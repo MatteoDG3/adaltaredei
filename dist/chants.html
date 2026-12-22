@@ -1111,14 +1111,16 @@ div.fenetre {
    propre. À charger après missel.css. Même mise en page que les Prières
    (css/prieres.css), avec ses propres classes.
 
-   Deux vues (js/chants.js) : le sommaire, page d'accueil des Chants, puis
-   un chant seul, avec la colonne de gauche (réglages, chants de la
+   Deux vues (js/chants.js) : le sommaire (accueil des Chants : favoris,
+   puis les trois rubriques ; ou la liste d'une rubrique), avec la recherche,
+   puis un chant seul, avec la colonne de gauche (réglages, chants de la
    rubrique) sur ordinateur.
    ========================================================================= */
 
 /* ---------- Vue 1 : le sommaire ---------- */
 
 .sommaire-chants { margin-top: var(--espace-4); }
+.sommaire-chants > .fil-chants { margin-top: calc(-1 * var(--espace-2)); }
 
 /* Une rubrique : titre en capitales espacées sur filet rouge, puis ses
    chants, regroupés sous des intertitres, séparés par des filets fins */
@@ -1154,14 +1156,151 @@ div.fenetre {
 .detail-chant [lang="la"] { font-style: italic; }
 .rubrique-vide { margin: var(--espace-2) 0 0; font-style: italic; color: var(--encre-douce); }
 
-/* Tablette et ordinateur : les rubriques sur deux colonnes, comme la table
-   d'un livre */
+/* Accueil : les trois rubriques, comme la liste des sections de l'accueil
+   du site (chiffre romain en rouge, nom en petites capitales, flèche) */
+.categories-chants { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+.categorie-chants {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  column-gap: var(--espace-2);
+  padding: var(--espace-3) 0;
+  border-bottom: 1px solid var(--filet);
+}
+.numero-categorie {
+  color: var(--rouge);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  padding-top: 0.1em;
+}
+.nom-categorie {
+  font-size: 1.15em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  margin: 0;
+}
+.nom-categorie a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-tactile);
+  margin: -0.5rem 0;  /* zone cliquable de 44 px sans élargir l'interligne */
+}
+.nom-categorie a::after { content: "\2009→"; color: var(--rouge); }
+.description-categorie { margin: var(--espace-1) 0 0; }
+.nombre-chants { margin: var(--espace-1) 0 0; font-size: var(--taille-petite); font-style: italic; color: var(--encre-douce); }
+.categorie-chants .rubrique-vide { margin-top: var(--espace-1); font-size: var(--taille-petite); }
+
+/* Une rubrique (chants.html#kyriale) : sur tablette et ordinateur, ses
+   chants sur deux colonnes, comme la table d'un livre ; le titre au-dessus
+   des deux */
 @media (min-width: 768px) {
-  .sommaire-chants { columns: 2; column-gap: var(--espace-5); }
+  .vue-une-rubrique .rubrique-sommaire { columns: 2; column-gap: var(--espace-5); break-inside: auto; }
+  .vue-une-rubrique .rubrique-sommaire .titre-partie-messe { column-span: all; }
+  .vue-une-rubrique .groupe-sommaire { break-after: avoid; }
+  .vue-une-rubrique .liste-sommaire li { break-inside: avoid; }
 }
 
 
+/* ---------- Recherche et favoris (js/favoris-recherche.js) ---------- */
+
+/* Champ de recherche : intitulé en petites capitales, champ au filet fort,
+   coins de 2 px, 44 px de haut, sur le papier du thème */
+.recherche-sommaire { display: flex; flex-direction: column; gap: var(--espace-1); max-width: 28rem; margin: var(--espace-4) 0 0; }
+.intitule-recherche {
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  color: var(--encre-douce);
+}
+.recherche-sommaire input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-1) var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+}
+/* Nombre de résultats, ou « Aucun… ne correspond », en italique */
+.etat-recherche { margin: var(--espace-2) 0 0; font-style: italic; color: var(--encre-douce); }
+.etat-recherche:empty { margin: 0; }
+.resultats-recherche { margin-top: var(--espace-2); }
+/* Rubrique d'une chant dans les résultats et les favoris */
+.liste-sommaire .detail-rubrique { font-size: var(--taille-petite); color: var(--encre-douce); }
+
+/* Vos favoris : en tête du sommaire, titre sur filet rouge comme une
+   rubrique ; « Retirer » au bout de chaque ligne */
+.favoris { margin: var(--espace-4) 0 var(--espace-5); }
+.favoris .titre-partie-messe { margin: 0 0 var(--espace-1); }
+.liste-favoris li { display: flex; align-items: center; gap: var(--espace-2); }
+.liste-favoris a { flex: 1 1 auto; min-width: 0; }
+
+/* Boutons des favoris : des mots en petites capitales, sans cadre, comme le
+   bouton du thème ; l'étoile pleine, en rouge, double « Retirer » */
+.bouton-favori, .retirer-favori {
+  min-height: var(--cible-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  cursor: pointer;
+}
+.retirer-favori { flex: none; padding: 0 var(--espace-1); }
+.bouton-favori:hover, .retirer-favori:hover {
+  color: var(--encre);
+  text-decoration: underline;
+  text-decoration-color: var(--rouge);
+}
+.ligne-favori { margin: 0 0 var(--espace-2); }
+.etoile-favori { color: var(--rouge); font-variant-caps: normal; }
+
+
 /* ---------- Vue 2 : un chant ---------- */
+
+/* Parties repliables (js/textes.js, enParties) : chaque intertitre ouvre
+   une partie, comme les parties du Cérémonial : titre en petites capitales,
+   signe + ou − à droite, filets fins ; aucune carte, aucun cadre */
+details.partie-texte { margin-top: var(--espace-4); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+details.partie-texte + details.partie-texte { margin-top: 0; border-top: 0; }
+details.partie-texte > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  min-height: 48px;
+  padding: var(--espace-1) 0;
+  cursor: pointer;
+  list-style: none;
+}
+details.partie-texte > summary::-webkit-details-marker { display: none; }
+.titre-partie-texte {
+  margin: 0;
+  font-size: 1.08em;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+}
+details.partie-texte > summary::after {
+  content: "+";
+  flex: none;
+  width: 1.2em;
+  text-align: center;
+  color: var(--encre-douce);
+  font-size: 1.2em;
+  line-height: 1;
+}
+details.partie-texte[open] > summary::after { content: "\2212"; }
+details.partie-texte > summary:hover .titre-partie-texte { color: var(--rouge); }
+.corps-partie-texte { padding: 0 0 var(--espace-3); }
+/* Partie dont seul le titre est propre au grégorien (ton solennel d'une
+   antienne) : hors de l'affichage « Grégorien », ni titre ni filets ; elle
+   reste ouverte (js/textes.js, ouvrirParties) */
+body:not(.affichage-gregorien) details.partie-gregorienne { margin-top: 0; border: 0; }
+body:not(.affichage-gregorien) details.partie-gregorienne > summary { display: none; }
+body:not(.affichage-gregorien) details.partie-gregorienne > .corps-partie-texte { padding: 0; }
+
 
 /* Le titre de la page (« Chants ») cède la place au titre du chant */
 .vue-un-chant .tete-missel { display: none; }
@@ -1273,7 +1412,9 @@ body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
 
 @media print {
   .suite-chants, .tous-chants, .fil-chants { display: none; }
-  .sommaire-chants { columns: 2; }
+  details.partie-texte > summary::after { content: none; }
+  .recherche-sommaire, .etat-recherche, .resultats-recherche, .favoris, .ligne-favori { display: none; }
+  .vue-une-rubrique .rubrique-sommaire { columns: 2; }
 }
 
 </style>
@@ -1486,6 +1627,15 @@ body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
     <main class="texte-missel">
       <div id="vue-sommaire">
         <p class="avis-traduction discret">Kyriale : textes latins et français de l’Ordinaire du Missel. Chants grégoriens : latin du <i lang="la">Liber Usualis</i> de 1961, français traditionnel ou rédigé pour le site. Partitions du <i lang="la">Liber Usualis</i> de 1961 et de <i lang="en">Chants of the Church</i> (1956) ; Messe royale : transcription non relue sur un livre. Rubriques en rouge, rédigées pour le site.</p>
+        <!-- Recherche et favoris (js/chants.js, js/favoris-recherche.js) :
+             les résultats prennent la place du sommaire -->
+        <div class="recherche-sommaire" role="search">
+          <label class="intitule-recherche" for="recherche">Rechercher un chant</label>
+          <input type="search" id="recherche" autocomplete="off" spellcheck="false" aria-describedby="etat-recherche">
+        </div>
+        <p id="etat-recherche" class="etat-recherche" role="status"></p>
+        <div id="resultats" class="resultats-recherche" hidden></div>
+        <section id="favoris" class="favoris" aria-labelledby="titre-favoris" hidden></section>
         <nav id="sommaire" class="sommaire-chants" aria-label="Sommaire des chants"></nav>
       </div>
       <div id="vue-chant" hidden>
@@ -3204,6 +3354,7 @@ var MISSEL_ORDINAIRE = (function () {
 var CHANTS_KYRIALE = {
   id: 'kyriale',
   fr: 'Kyriale',
+  description: 'L’aspersion, les dix-huit messes, les Credo, les chants ad libitum et la Messe royale de Du Mont.',
   chants: [
 
     /* ========================== ASPERSION ========================== */
@@ -4756,6 +4907,7 @@ var CHANTS_GREGORIENS = (function () {
 
   return {
     id: 'chants-gregoriens',
+    description: 'Antiennes et chants à la Sainte Vierge, chants au Saint-Sacrement, chants de l’Avent, du Carême et du temps pascal, office divin, prières chantées.',
     fr: 'Chants grégoriens',
     chants: [
       antienne('alma-redemptoris-mater', 'Alma Redemptóris Mater', 'Alma Redemptoris Mater',
@@ -4983,6 +5135,7 @@ var CHANTS_AUTRES = {
    Une rubrique :
      id       identifiant, qui sert d'ancre
      fr       titre
+     description  facultatif : une phrase sous le nom, sur l'accueil
      chants   liste ordonnée (vide : le sommaire l'annonce)
 
    Un chant :
@@ -5058,7 +5211,8 @@ var CHANTS = (function () {
    -------------------------------------------------------------------------
    Fonctions partagées par le Missel (js/missel.js) et les Prières
    (js/prieres.js) : typographie, signes ℣ ℟ et croix, rubriques, latin et
-   français en regard, réglage d'affichage, panneaux repliables.
+   français en regard, réglage d'affichage, panneaux repliables, parties
+   repliables des Prières et des Chants.
    Définit la variable globale Textes. À charger avant le script de la page.
    Aucun texte liturgique ici. Les classes produites sont celles de
    css/commun.css et de css/missel.css.
@@ -5167,8 +5321,53 @@ var Textes = (function () {
     });
   }
 
+  /* ---------------------------------------------------------------------
+     Parties repliables (Prières et Chants ; demande de l'utilisateur,
+     22/12) : chaque intertitre d'une prière ou d'un chant ouvre une partie
+     <details>, ouverte au départ, qui va jusqu'à l'intertitre suivant,
+     comme les parties du Cérémonial : titre en petites capitales, signe
+     + ou − à droite (css/prieres.css, css/chants.css). Le navigateur la
+     replie ou la rouvre d'un clic ou au clavier.
+       elements   éléments de la prière ou du chant
+       rendreUn   function (el, i) : HTML d'un élément, avec ses attributs
+       balise     balise du titre de partie (h2, h4…)
+     La partie porte le numéro de son intertitre (data-element) et, s'il en
+     a une, son ancre (data-ancre : ancienne adresse d'une page réunie à
+     une autre, rosaire). Intertitre propre au grégorien (gregorien: true) :
+     si toute la partie l'est aussi, elle porte data-gregorien-seul (masquée
+     hors de l'affichage « Grégorien ») ; sinon elle reçoit la classe
+     partie-gregorienne : hors de cet affichage, son titre est masqué et
+     elle reste ouverte (ouvrirParties), car son texte se lit partout.
+     --------------------------------------------------------------------- */
+  function enParties(elements, rendreUn, balise) {
+    var html = '', ouverte = false;
+    elements.forEach(function (el, i) {
+      if (el.type !== 'intertitre') { html += rendreUn(el, i); return; }
+      if (ouverte) html += '</div></details>';
+      var suite = [];
+      for (var j = i + 1; j < elements.length && elements[j].type !== 'intertitre'; j++) suite.push(elements[j]);
+      var toutGregorien = el.gregorien && suite.every(function (e) { return e.gregorien; });
+      html += '<details class="partie-texte' + (el.gregorien && !toutGregorien ? ' partie-gregorienne' : '') + '" open' +
+        ' data-element="' + i + '"' + (toutGregorien ? ' data-gregorien-seul' : '') +
+        (el.ancre ? ' data-ancre="' + echapper(el.ancre) + '"' : '') + '>' +
+        '<summary><' + balise + ' class="titre-partie-texte">' + echapper(el.fr) + '</' + balise + '></summary>' +
+        '<div class="corps-partie-texte">';
+      ouverte = true;
+    });
+    return html + (ouverte ? '</div></details>' : '');
+  }
+
+  /* Ouvre les parties choisies par le sélecteur (toutes à l'impression ;
+     parties grégoriennes hors de l'affichage « Grégorien ») */
+  function ouvrirParties(selecteur) {
+    if (!document.querySelectorAll) return;   // document factice des contrôles
+    Array.prototype.forEach.call(document.querySelectorAll(selecteur), function (d) { d.open = true; });
+  }
+
   return {
     AFFICHAGES: AFFICHAGES,
+    enParties: enParties,
+    ouvrirParties: ouvrirParties,
     NOMS_AFFICHAGES: NOMS_AFFICHAGES,
     FICHIER_UNIQUE: FICHIER_UNIQUE,
     echapper: echapper,
@@ -5186,16 +5385,114 @@ var Textes = (function () {
 
 </script>
   <script>
+/* ---- js/favoris-recherche.js ---- */
+/* =========================================================================
+   favoris-recherche.js — Recherche et favoris des Chants et des Prières
+   -------------------------------------------------------------------------
+   Outils communs à js/chants.js et js/prieres.js, chargés avant eux.
+   Définit la variable globale FavorisRecherche :
+
+     normaliser(texte)       texte comparable : minuscules, sans accents,
+                             æ → ae, œ → oe, j → i, ponctuation → espace
+                             (« Salve Regína », « salve regina » et
+                             « SALVE REGINA » donnent le même texte)
+     correspond(requete, textes)
+                             vrai si chaque mot de la requête se trouve dans
+                             l'un des textes (titre latin, titre français…)
+     Favoris(cle)            liste de favoris gardée sur l'appareil
+                             (localStorage, toujours dans un try/catch) :
+                             contient(id), basculer(id), retirer(id), liste()
+     bouton(id, actif)       bouton « Ajouter aux favoris » ou « Retirer des
+                             favoris », placé sous le titre d'une page
+     libelle(bouton, actif)  met à jour le libellé de ce bouton
+
+   Rien n'est envoyé : la recherche se fait dans la page, avec les données
+   déjà chargées, et les favoris restent sur l'appareil du visiteur.
+   ========================================================================= */
+
+var FavorisRecherche = (function () {
+  'use strict';
+
+  /* Texte comparable. La décomposition NFD sépare chaque lettre de son
+     accent (« á » → « a » + accent aigu) ; « ǽ » devient « æ » + accent, puis
+     « ae ». Le j des livres liturgiques (« Jesu ») vaut le i du site. */
+  function normaliser(texte) {
+    return String(texte || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/j/g, 'i')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  /* Chaque mot de la requête doit apparaître (début, milieu ou fin d'un mot)
+     dans l'ensemble des textes donnés */
+  function correspond(requete, textes) {
+    var mots = normaliser(requete).split(' ').filter(Boolean);
+    if (!mots.length) return false;
+    var botte = ' ' + textes.map(normaliser).join(' ') + ' ';
+    return mots.every(function (mot) { return botte.indexOf(mot) !== -1; });
+  }
+
+  /* Favoris : liste d'ancres, dans l'ordre où ils ont été ajoutés (les pages
+     les affichent dans l'ordre de leur sommaire) */
+  function Favoris(cle) {
+    var ids = [];
+    try {
+      var lu = JSON.parse(window.localStorage.getItem(cle) || '[]');
+      if (Array.isArray(lu)) ids = lu.filter(function (id) { return typeof id === 'string'; });
+    } catch (err) { /* stockage refusé ou illisible : aucun favori */ }
+
+    function ecrire() {
+      try { window.localStorage.setItem(cle, JSON.stringify(ids)); } catch (err) { /* ignoré */ }
+    }
+    return {
+      contient: function (id) { return ids.indexOf(id) !== -1; },
+      liste: function () { return ids.slice(); },
+      basculer: function (id) {
+        var i = ids.indexOf(id);
+        if (i === -1) ids.push(id); else ids.splice(i, 1);
+        ecrire();
+        return i === -1;   // vrai : le favori vient d'être ajouté
+      },
+      retirer: function (id) {
+        var i = ids.indexOf(id);
+        if (i !== -1) { ids.splice(i, 1); ecrire(); }
+      }
+    };
+  }
+
+  /* Bouton sous le titre. Son libellé dit l'action (« Ajouter », « Retirer ») ;
+     l'étoile pleine, en rouge, double le mot « Retirer » : l'état ne repose
+     jamais sur la couleur ni sur le signe seuls. */
+  function contenuBouton(actif) {
+    return actif
+      ? '<span class="etoile-favori" aria-hidden="true">★</span> Retirer des favoris'
+      : 'Ajouter aux favoris';
+  }
+  function bouton(id, actif) {
+    return '<p class="ligne-favori"><button type="button" class="bouton-favori" data-favori="' + id + '">' +
+      contenuBouton(actif) + '</button></p>';
+  }
+  function libelle(element, actif) { element.innerHTML = contenuBouton(actif); }
+
+  return { normaliser: normaliser, correspond: correspond, Favoris: Favoris, bouton: bouton, libelle: libelle };
+})();
+
+</script>
+  <script>
 /* ---- js/chants.js ---- */
 /* =========================================================================
    chants.js — Affichage des Chants (chants.html)
    -------------------------------------------------------------------------
    Lit CHANTS (js/chants/chants.js), puis :
-     1. construit le sommaire, page d'accueil des Chants : les trois
-        rubriques, leurs chants (titre, latin, usage), regroupés sous des
-        intertitres ; une rubrique vide l'annonce en une phrase ;
+     1. construit l'accueil des Chants : les favoris du visiteur, puis les
+        trois rubriques (nom, description, nombre de chants) ; chaque
+        rubrique (chants.html#kyriale) a sa liste, chants regroupés sous des
+        intertitres ; une rubrique vide l'annonce en une phrase. Le champ de
+        recherche cherche dans tous les chants (js/favoris-recherche.js) :
+        ses résultats prennent la place de la liste ;
      2. affiche un seul chant quand l'adresse porte son ancre
-        (chants.html#messe-1) : fil d'Ariane, titre, usage, texte, chant
+        (chants.html#messe-1) : fil d'Ariane, titre, usage, bouton des
+        favoris (localStorage, dans un try/catch), texte, chant
         précédent et suivant ; dans la colonne de gauche, les chants de sa
         rubrique. Le bouton « retour » du navigateur ramène au sommaire ;
      3. applique l'affichage choisi (latin et français, latin seul, français
@@ -5224,8 +5521,9 @@ var Textes = (function () {
   function $(id) { return document.getElementById(id); }
 
   /* Ancre → chant ; ordre de lecture, avec la rubrique de chaque chant */
-  var PAR_ID = {}, ORDRE = [], RUBRIQUE_DE = {};
+  var PAR_ID = {}, ORDRE = [], RUBRIQUE_DE = {}, RUBRIQUE_PAR_ID = {};
   CHANTS.forEach(function (r) {
+    RUBRIQUE_PAR_ID[r.id] = r;
     r.chants.forEach(function (c) { PAR_ID[c.id] = c; ORDRE.push(c); RUBRIQUE_DE[c.id] = r; });
   });
 
@@ -5273,35 +5571,119 @@ var Textes = (function () {
      porte aussi data-gregorien-seul : css/chants.css le masque dans les
      autres affichages. */
   function rendreElements(chant) {
-    return chant.elements.map(function (el, i) {
+    /* Chaque intertitre (Kyrie, Gloria…, Ton solennel, Ton simple) ouvre une
+       partie repliable (js/textes.js) */
+    return Textes.enParties(chant.elements, function (el, i) {
       var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
       return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
-    }).join('');
+    }, 'h2');
   }
 
   /* ---------------------------------------------------------------------
      Vue 1 : le sommaire, page d'accueil des Chants
      --------------------------------------------------------------------- */
-  function rendreSommaire() {
-    $('sommaire').innerHTML = CHANTS.map(function (r) {
-      var h = '<section class="rubrique-sommaire" aria-labelledby="' + r.id + '">' +
-        '<h2 class="titre-partie-messe" id="' + r.id + '">' + echapper(r.fr) + '</h2>';
-      if (!r.chants.length) return h + '<p class="rubrique-vide">Aucun chant pour le moment.</p></section>';
-      var groupe = null, liste = '';
-      r.chants.forEach(function (c) {
-        if (c.groupe && c.groupe !== groupe) {
-          if (groupe !== null || liste) liste += '</ol>';
-          liste += '<h3 class="groupe-sommaire">' + echapper(c.groupe) + '</h3><ol class="liste-sommaire">';
-          groupe = c.groupe;
-        } else if (!liste) {
-          liste += '<ol class="liste-sommaire">';
-        }
-        liste += '<li><a id="lien-' + c.id + '" href="#' + c.id + '">' +
-          '<span class="nom-chant"' + (memeTitre(c) ? ' lang="la"' : '') + '>' + echapper(nomCourt(c)) + '</span>' +
-          '<span class="detail-chant">' + sousTitre(c) + '</span></a></li>';
-      });
-      return h + liste + '</ol></section>';
-    }).join('');
+  var VIDE = '<p class="rubrique-vide">Aucun chant pour le moment.</p>';
+  var CHIFFRES = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
+
+  /* Lien vers un chant, dans une liste du sommaire : titre, puis le latin et
+     l'usage ; avant eux, la rubrique, si on la demande (recherche, favoris) */
+  function lienChant(c, avecRubrique, id) {
+    var detail = sousTitre(c);
+    if (avecRubrique) detail = echapper(RUBRIQUE_DE[c.id].fr) + (detail ? '<span aria-hidden="true"> · </span>' + detail : '');
+    return '<a' + (id ? ' id="' + id + '"' : '') + ' href="#' + c.id + '">' +
+      '<span class="nom-chant"' + (memeTitre(c) ? ' lang="la"' : '') + '>' + echapper(nomCourt(c)) + '</span>' +
+      '<span class="detail-chant">' + detail + '</span></a>';
+  }
+
+  /* Accueil : les trois rubriques, comme la liste des sections de l'accueil
+     du site (chiffre romain, nom, description, nombre de chants) */
+  function rendreAccueil() {
+    $('sommaire').innerHTML = '<ol class="categories-chants">' + CHANTS.map(function (r, i) {
+      var nombre = r.chants.length
+        ? '<p class="nombre-chants">' + r.chants.length + (r.chants.length > 1 ? ' chants' : ' chant') + '</p>'
+        : VIDE;
+      return '<li class="categorie-chants">' +
+        '<span class="numero-categorie" aria-hidden="true">' + CHIFFRES[i] + '</span>' +
+        '<div><h2 class="nom-categorie"><a href="#' + r.id + '">' + echapper(r.fr) + '</a></h2>' +
+        (r.description ? '<p class="description-categorie">' + echapper(r.description) + '</p>' : '') +
+        nombre + '</div></li>';
+    }).join('') + '</ol>';
+  }
+
+  /* Une rubrique : ses chants, regroupés sous des intertitres */
+  function rendreRubrique(r) {
+    var h = '<p class="fil-chants"><a href="#sommaire">Chants</a></p>' +
+      '<section class="rubrique-sommaire" aria-labelledby="titre-rubrique">' +
+      '<h2 class="titre-partie-messe" id="titre-rubrique">' + echapper(r.fr) + '</h2>';
+    if (!r.chants.length) { $('sommaire').innerHTML = h + VIDE + '</section>'; return; }
+    var groupe = null, liste = '';
+    r.chants.forEach(function (c) {
+      if (c.groupe && c.groupe !== groupe) {
+        if (groupe !== null || liste) liste += '</ol>';
+        liste += '<h3 class="groupe-sommaire">' + echapper(c.groupe) + '</h3><ol class="liste-sommaire">';
+        groupe = c.groupe;
+      } else if (!liste) {
+        liste += '<ol class="liste-sommaire">';
+      }
+      liste += '<li>' + lienChant(c, false, 'lien-' + c.id) + '</li>';
+    });
+    $('sommaire').innerHTML = h + liste + '</ol></section>';
+  }
+
+  /* ---------------------------------------------------------------------
+     Favoris : bouton sous le titre d'un chant, liste en tête de l'accueil
+     --------------------------------------------------------------------- */
+  var favoris = FavorisRecherche.Favoris('ad-altare-dei-favoris-chants');
+
+  function rendreFavoris() {
+    var liste = ORDRE.filter(function (c) { return favoris.contient(c.id); });
+    $('favoris').hidden = !liste.length;
+    $('favoris').innerHTML = !liste.length ? '' :
+      '<h2 class="titre-partie-messe" id="titre-favoris">Vos favoris</h2><ol class="liste-sommaire liste-favoris">' +
+      liste.map(function (c) {
+        return '<li>' + lienChant(c, true) +
+          '<button type="button" class="retirer-favori" data-retirer="' + c.id + '" aria-label="Retirer « ' +
+          echapper(nomCourt(c)) + ' » des favoris">Retirer</button></li>';
+      }).join('') + '</ol>';
+  }
+
+  function brancherFavoris() {
+    $('contenu-chants').addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-favori]');
+      if (!b) return;
+      FavorisRecherche.libelle(b, favoris.basculer(b.getAttribute('data-favori')));
+    });
+    $('favoris').addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-retirer]');
+      if (!b) return;
+      favoris.retirer(b.getAttribute('data-retirer'));
+      rechercher();
+      if (!$('favoris').hidden) $('favoris').querySelector('a').focus();   // le focus ne se perd pas
+      else $('recherche').focus();
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Recherche : titres latin et français, usage et intertitre du chant ;
+     les résultats prennent la place du sommaire
+     --------------------------------------------------------------------- */
+  function rechercher() {
+    var requete = ($('recherche').value || '').trim();
+    var active = !!FavorisRecherche.normaliser(requete);
+    $('resultats').hidden = !active;
+    $('sommaire').hidden = active;
+    /* Les favoris : sur l'accueil seulement, hors recherche */
+    rendreFavoris();
+    if (active || rubriqueAffichee) $('favoris').hidden = true;
+    if (!active) { $('resultats').innerHTML = ''; $('etat-recherche').textContent = ''; return; }
+    var trouves = ORDRE.filter(function (c) {
+      return FavorisRecherche.correspond(requete, [c.la, c.fr, c.usage, c.groupe]);
+    });
+    $('etat-recherche').textContent = !trouves.length
+      ? 'Aucun chant ne correspond à « ' + requete + ' ».'
+      : trouves.length + (trouves.length > 1 ? ' chants trouvés.' : ' chant trouvé.');
+    $('resultats').innerHTML = !trouves.length ? '' : '<ol class="liste-sommaire">' +
+      trouves.map(function (c) { return '<li>' + lienChant(c, true) + '</li>'; }).join('') + '</ol>';
   }
 
   /* ---------------------------------------------------------------------
@@ -5325,6 +5707,7 @@ var Textes = (function () {
       '<article class="partie-missel chant" data-chant="' + c.id + '" aria-labelledby="titre-' + c.id + '">' +
         '<h1 class="titre-chant" id="titre-' + c.id + '">' + titre + '</h1>' +
         (c.usage ? '<p class="usage-chant">' + echapper(c.usage) + '</p>' : '') +
+        FavorisRecherche.bouton(c.id, favoris.contient(c.id)) +
         /* Affichage « Grégorien » d'un chant sans partition : cette phrase
            seule s'affiche en plus (css/chants.css) */
         '<p class="sans-partition">Pas de partition grégorienne pour ce chant : texte latin.</p>' +
@@ -5346,6 +5729,7 @@ var Textes = (function () {
      Choix de la vue d'après l'ancre de l'adresse
      --------------------------------------------------------------------- */
   var dernierChant = null;   // pour revenir à sa place dans le sommaire
+  var rubriqueAffichee = false;   // vrai : liste d'une rubrique, sans les favoris
 
   function afficherVue() {
     var id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
@@ -5362,11 +5746,16 @@ var Textes = (function () {
       window.scrollTo(0, 0);
       return;
     }
-    document.title = 'Chants — Ad altare Dei';
-    var cible = id && id !== 'sommaire' ? $(id) : null;
+    /* Une rubrique (chants.html#kyriale), ou l'accueil ; on revient au
+       chant d'où l'on vient, s'il est dans la liste affichée */
+    var r = RUBRIQUE_PAR_ID[id];
+    rubriqueAffichee = !!r;
+    document.body.classList.toggle('vue-une-rubrique', !!r);
+    if (r) rendreRubrique(r); else rendreAccueil();
+    document.title = (r ? r.fr + ' — ' : '') + 'Chants — Ad altare Dei';
+    rechercher();
     var lien = dernierChant ? $('lien-' + dernierChant) : null;
-    if (cible) cible.scrollIntoView();
-    else if (lien) lien.scrollIntoView({ block: 'center' });
+    if (lien && lien.scrollIntoView) lien.scrollIntoView({ block: 'center' });
     else window.scrollTo(0, 0);
   }
 
@@ -5377,6 +5766,8 @@ var Textes = (function () {
     var gregorien = reglages.affichage === 'gregorien';
     Textes.appliquerAffichage(gregorien ? 'la' : reglages.affichage);
     document.body.classList.toggle('affichage-gregorien', gregorien);
+    // Hors du grégorien, une partie grégorienne (titre masqué) reste ouverte
+    if (!gregorien) Textes.ouvrirParties('.partie-gregorienne');
     $('resume-reglages').textContent = 'Affichage : ' + NOMS_AFFICHAGES[reglages.affichage];
     $('resume-impression').textContent = NOMS_AFFICHAGES[reglages.affichage];
   }
@@ -5401,8 +5792,11 @@ var Textes = (function () {
   if ('scrollRestoration' in window.history && window.location.hash) window.history.scrollRestoration = 'manual';
 
   lireReglages();
-  rendreSommaire();
   brancherReglages();
+  brancherFavoris();
+  $('recherche').addEventListener('input', rechercher);
+  /* À l'impression, les parties repliées s'ouvrent */
+  window.addEventListener('beforeprint', function () { Textes.ouvrirParties('details.partie-texte'); });
   appliquerAffichage();
   afficherVue();
   window.addEventListener('hashchange', afficherVue);
@@ -9206,10 +9600,11 @@ var ChantPlayer = (function () {
     return notes;
   }
 
-  /* Zones dessinées d'un groupe ou d'une prière, dans l'ordre de la page */
+  /* Zones dessinées et visibles d'un groupe ou d'une prière, dans l'ordre
+     de la page (une zone d'une partie repliée est sautée) */
   function zonesOu(condition) {
     return Array.prototype.filter.call(document.querySelectorAll('.piece-gregorienne'), function (z) {
-      return z.scoreGregorien && condition(z);
+      return z.scoreGregorien && z.getClientRects().length && condition(z);
     });
   }
 
@@ -9648,8 +10043,9 @@ var ChantPlayer = (function () {
     bloc.appendChild(bouton);
     bloc.appendChild(panneau);
     // Sous le titre, ou sous la ligne qui le suit (avis d'adaptation des
-    // litanies, usage d'un chant de la page des Chants)
-    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('.usage-chant') || article.querySelector('h1, h2');
+    // litanies, bouton des favoris, usage d'un chant de la page des Chants)
+    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('.ligne-favori') ||
+      article.querySelector('.usage-chant') || article.querySelector('h1, h2');
     if (apres) apres.parentNode.insertBefore(bloc, apres.nextSibling);
     else article.insertBefore(bloc, article.firstChild);
   }
@@ -9923,13 +10319,13 @@ var ChantPlayer = (function () {
   }
 
   /* Mélodie adaptée (litanies sans mélodie propre) : la page le dit une
-     fois, sous le titre de la prière */
+     fois, sous le titre de la prière (et sous le bouton des favoris) */
   function signalerAdaptation(cible) {
     if (cible.querySelector('.avis-adaptation-gregorienne')) return;
     var avis = document.createElement('p');
     avis.className = 'avis-adaptation-gregorienne';
     avis.textContent = 'Mélodie des litanies des Saints, adaptée à ce texte : ces litanies n’ont pas de mélodie propre dans les livres de chant de 1962 ou d’avant.';
-    var titre = cible.querySelector('h1, h2');
+    var titre = cible.querySelector('.ligne-favori') || cible.querySelector('h1, h2');
     if (titre) titre.parentNode.insertBefore(avis, titre.nextSibling);
     else cible.insertBefore(avis, cible.firstChild);
   }

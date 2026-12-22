@@ -8,6 +8,7 @@
    Une rubrique :
      id       identifiant, qui sert d'ancre
      fr       titre
+     description  facultatif : une phrase sous le nom, sur l'accueil
      chants   liste ordonnée (vide : le sommaire l'annonce)
 
    Un chant :

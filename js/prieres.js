@@ -2,10 +2,13 @@
    prieres.js — Affichage des Prières (prieres.html)
    -------------------------------------------------------------------------
    Lit PRIERES (js/prieres/prieres.js), puis :
-     1. construit le sommaire, page d'accueil des Prières : les rubriques et
-        leurs prières, titre français et titre latin ;
+     1. construit le sommaire, page d'accueil des Prières : les favoris du
+        visiteur, puis les rubriques et leurs prières, titre français et titre
+        latin ; le champ de recherche (js/favoris-recherche.js) met ses
+        résultats à la place du sommaire ;
      2. affiche une seule prière quand l'adresse porte son ancre
-        (prieres.html#angelus) : fil d'Ariane, titre, texte, prière précédente
+        (prieres.html#angelus) : fil d'Ariane, titre, bouton des favoris
+        (localStorage, dans un try/catch), texte, prière précédente
         et suivante ; dans la colonne de gauche, les prières de sa rubrique.
         Le bouton « retour » du navigateur ramène au sommaire ;
      3. applique l'affichage choisi (latin et français, latin seul, français
@@ -36,10 +39,17 @@
 
   function $(id) { return document.getElementById(id); }
 
-  /* Ancre → prière */
-  var PAR_ID = {};
+  /* Ancre → prière. L'ancre d'un intertitre (champ ancre : ancienne adresse
+     d'une page réunie à une autre, #rosaire-fin) ouvre la prière à cette
+     partie (PARTIES). */
+  var PAR_ID = {}, PARTIES = {};
   PRIERES.forEach(function (r) {
-    r.prieres.forEach(function (p) { PAR_ID[p.id] = p; });
+    r.prieres.forEach(function (p) {
+      PAR_ID[p.id] = p;
+      p.elements.forEach(function (el) {
+        if (el.type === 'intertitre' && el.ancre) { PAR_ID[el.ancre] = p; PARTIES[el.ancre] = true; }
+      });
+    });
   });
 
   /* ---------------------------------------------------------------------
@@ -224,11 +234,13 @@
      que css/prieres.css masque hors de l'affichage « Grégorien ». */
   function rendreElements(priere, numeroter) {
     if (!numeroter) return rendreListe(priere.elements);
-    return priere.elements.map(function (el, i) {
+    /* Chaque intertitre ouvre une partie repliable (js/textes.js) */
+    return Textes.enParties(priere.elements, function (el, i) {
       var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
       return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
-    }).join('');
+    }, 'h4');
   }
+
 
   /* Titre français suivi du titre latin, sauf s'ils ne diffèrent que par les
      accents (« Regina cæli ») */
@@ -250,17 +262,80 @@
   /* ---------------------------------------------------------------------
      Vue 1 : le sommaire, page d'accueil des Prières
      --------------------------------------------------------------------- */
+  /* Lien vers une prière : titre français, puis latin ; la rubrique en
+     dessous si on la demande (recherche, favoris) */
+  function lienPriere(p, avecRubrique, id) {
+    var noms = memeTitre(p)
+      ? '<span class="nom-priere" lang="la">' + echapper(p.la) + '</span>'
+      : '<span class="nom-priere">' + echapper(p.fr) + '</span><span class="nom-latin" lang="la">' + echapper(p.la) + '</span>';
+    if (avecRubrique) noms += '<span class="detail-rubrique">' + echapper(RUBRIQUE_DE[p.id].fr) + '</span>';
+    return '<a' + (id ? ' id="' + id + '"' : '') + ' href="#' + p.id + '">' + noms + '</a>';
+  }
+
   function rendreSommaire() {
     $('sommaire').innerHTML = PRIERES.map(function (r) {
       return '<section class="rubrique-sommaire" aria-labelledby="' + r.id + '">' +
         '<h2 class="titre-partie-messe" id="' + r.id + '">' + echapper(r.fr) + '</h2>' +
         '<ol class="liste-sommaire">' + r.prieres.map(function (p) {
-          var noms = memeTitre(p)
-            ? '<span class="nom-priere" lang="la">' + echapper(p.la) + '</span>'
-            : '<span class="nom-priere">' + echapper(p.fr) + '</span><span class="nom-latin" lang="la">' + echapper(p.la) + '</span>';
-          return '<li><a id="lien-' + p.id + '" href="#' + p.id + '">' + noms + '</a></li>';
+          return '<li>' + lienPriere(p, false, 'lien-' + p.id) + '</li>';
         }).join('') + '</ol></section>';
     }).join('');
+  }
+
+  /* ---------------------------------------------------------------------
+     Favoris : bouton sous le titre d'une prière, liste en tête du sommaire
+     (js/favoris-recherche.js ; localStorage, dans un try/catch)
+     --------------------------------------------------------------------- */
+  var favoris = FavorisRecherche.Favoris('ad-altare-dei-favoris-prieres');
+
+  function rendreFavoris() {
+    var liste = ORDRE.filter(function (p) { return favoris.contient(p.id); });
+    $('favoris').hidden = !liste.length;
+    $('favoris').innerHTML = !liste.length ? '' :
+      '<h2 class="titre-partie-messe" id="titre-favoris">Vos favoris</h2><ol class="liste-sommaire liste-favoris">' +
+      liste.map(function (p) {
+        return '<li>' + lienPriere(p, true) +
+          '<button type="button" class="retirer-favori" data-retirer="' + p.id + '" aria-label="Retirer « ' +
+          echapper(memeTitre(p) ? p.la : p.fr) + ' » des favoris">Retirer</button></li>';
+      }).join('') + '</ol>';
+  }
+
+  function brancherFavoris() {
+    $('contenu-prieres').addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-favori]');
+      if (!b) return;
+      FavorisRecherche.libelle(b, favoris.basculer(b.getAttribute('data-favori')));
+    });
+    $('favoris').addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-retirer]');
+      if (!b) return;
+      favoris.retirer(b.getAttribute('data-retirer'));
+      rechercher();
+      if (!$('favoris').hidden) $('favoris').querySelector('a').focus();   // le focus ne se perd pas
+      else $('recherche').focus();
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Recherche : titres latin et français et nom de la rubrique ; les
+     résultats prennent la place du sommaire
+     --------------------------------------------------------------------- */
+  function rechercher() {
+    var requete = ($('recherche').value || '').trim();
+    var active = !!FavorisRecherche.normaliser(requete);
+    $('resultats').hidden = !active;
+    $('sommaire').hidden = active;
+    rendreFavoris();
+    if (active) $('favoris').hidden = true;
+    if (!active) { $('resultats').innerHTML = ''; $('etat-recherche').textContent = ''; return; }
+    var trouvees = ORDRE.filter(function (p) {
+      return FavorisRecherche.correspond(requete, [p.la, p.fr, RUBRIQUE_DE[p.id].fr]);
+    });
+    $('etat-recherche').textContent = !trouvees.length
+      ? 'Aucune prière ne correspond à « ' + requete + ' ».'
+      : trouvees.length + (trouvees.length > 1 ? ' prières trouvées.' : ' prière trouvée.');
+    $('resultats').innerHTML = !trouvees.length ? '' : '<ol class="liste-sommaire">' +
+      trouvees.map(function (p) { return '<li>' + lienPriere(p, true) + '</li>'; }).join('') + '</ol>';
   }
 
   /* ---------------------------------------------------------------------
@@ -285,6 +360,7 @@
          page jusqu'à lui ; elle s'ouvre en haut */
       '<article class="partie-missel priere" data-priere="' + p.id + '" aria-labelledby="titre-' + p.id + '">' +
         '<h1 class="titre-priere" id="titre-' + p.id + '">' + titre + '</h1>' +
+        FavorisRecherche.bouton(p.id, favoris.contient(p.id)) +
         /* Affichage « Grégorien » d'une prière sans partition : cette phrase
            seule s'affiche en plus (css/prieres.css) */
         '<p class="sans-partition">Pas de partition grégorienne pour cette prière : texte latin.</p>' +
@@ -306,6 +382,7 @@
      Choix de la vue d'après l'ancre de l'adresse
      --------------------------------------------------------------------- */
   var dernierePriere = null;   // pour revenir à sa place dans le sommaire
+  var priereAffichee = null;   // prière de la vue seule, déjà construite
 
   function afficherVue() {
     var id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
@@ -316,13 +393,21 @@
     $('colonne-prieres').hidden = !vuePriere;
     document.body.classList.toggle('vue-une-priere', vuePriere);
     if (vuePriere) {
-      rendrePriere(p);
+      /* Ancre d'une partie de la prière déjà affichée (« Fin du rosaire »
+         sous la dernière dizaine) : la page n'est pas refaite, le mystère
+         choisi reste ; on va à la partie, ouverte */
+      if (!(PARTIES[id] && priereAffichee === p.id)) rendrePriere(p);
+      priereAffichee = p.id;
       document.title = (memeTitre(p) ? p.la : p.fr) + ' — Prières — Ad altare Dei';
-      dernierePriere = id;
-      window.scrollTo(0, 0);
+      dernierePriere = p.id;
+      var partie = PARTIES[id] && $('contenu-prieres').querySelector ? $('contenu-prieres').querySelector('[data-ancre="' + id + '"]') : null;
+      if (partie) { partie.open = true; partie.scrollIntoView(); }
+      else window.scrollTo(0, 0);
       return;
     }
+    priereAffichee = null;
     document.title = 'Prières — Ad altare Dei';
+    rechercher();
     var cible = id && id !== 'sommaire' ? $(id) : null;
     var lien = dernierePriere ? $('lien-' + dernierePriere) : null;
     if (cible) cible.scrollIntoView();
@@ -381,6 +466,8 @@
     var gregorien = reglages.affichage === 'gregorien';
     Textes.appliquerAffichage(gregorien ? 'la' : reglages.affichage);
     document.body.classList.toggle('affichage-gregorien', gregorien);
+    // Hors du grégorien, une partie grégorienne (titre masqué) reste ouverte
+    if (!gregorien) Textes.ouvrirParties('.partie-gregorienne');
     $('resume-reglages').textContent = 'Affichage : ' + NOMS_AFFICHAGES[reglages.affichage];
     $('resume-impression').textContent = NOMS_AFFICHAGES[reglages.affichage];
   }
@@ -407,8 +494,13 @@
   lireReglages();
   rendreSommaire();
   brancherReglages();
+  brancherFavoris();
+  $('recherche').addEventListener('input', rechercher);
   brancherFenetre();
   brancherMysteres();
+  /* À l'impression, les parties repliées s'ouvrent : la page imprimée donne
+     tout le texte */
+  window.addEventListener('beforeprint', function () { Textes.ouvrirParties('details.partie-texte'); });
   appliquerAffichage();
   afficherVue();
   window.addEventListener('hashchange', afficherVue);

@@ -77,6 +77,15 @@
     <main class="texte-missel">
       <div id="vue-sommaire">
         <p class="avis-traduction discret">Textes latins en usage en 1962. Français : versions traditionnelles du domaine public ou traductions rédigées pour le site. Rubriques en rouge, rédigées pour le site.</p>
+        <!-- Recherche et favoris (js/prieres.js, js/favoris-recherche.js) :
+             les résultats prennent la place du sommaire -->
+        <div class="recherche-sommaire" role="search">
+          <label class="intitule-recherche" for="recherche">Rechercher une prière</label>
+          <input type="search" id="recherche" autocomplete="off" spellcheck="false" aria-describedby="etat-recherche">
+        </div>
+        <p id="etat-recherche" class="etat-recherche" role="status"></p>
+        <div id="resultats" class="resultats-recherche" hidden></div>
+        <section id="favoris" class="favoris" aria-labelledby="titre-favoris" hidden></section>
         <nav id="sommaire" class="sommaire-prieres" aria-label="Sommaire des prières"></nav>
       </div>
       <div id="vue-priere" hidden>
@@ -117,6 +126,7 @@
   <script src="js/prieres/benedictions.js"></script>
   <script src="js/prieres/prieres.js"></script>
   <script src="js/textes.js"></script>
+  <script src="js/favoris-recherche.js"></script>
   <script src="js/prieres.js"></script>
   <script src="js/exsurge/exsurge.min.js"></script>
   <script src="js/gregorien/prieres.js"></script>

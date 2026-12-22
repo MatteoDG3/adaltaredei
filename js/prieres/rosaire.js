@@ -32,17 +32,23 @@ var PRIERES_ROSAIRE = (function () {
   return {
     id: 'rosaire',
     fr: 'Rosaire',
+    /* Une seule page (demande de l'utilisateur, 22/12) : début, mystères et
+       fin en trois parties repliables. Les anciennes adresses des trois
+       pages (#rosaire-debut, #rosaire-mysteres, #rosaire-fin), déjà
+       publiées, restent valables : chacune est l'ancre (champ ancre) de
+       l'intertitre de sa partie, et ouvre la page à cette partie. */
     prieres: [
       {
-        id: 'rosaire-debut',
-        la: 'Inítium Rosárii',
-        fr: 'Début du rosaire',
+        id: 'saint-rosaire',
+        la: 'Rosárium beátæ Maríæ Vírginis',
+        fr: 'Le rosaire',
         origine: {
-          la: 'versets : bréviaire romain (ordinaire de l’office) ; intentions : document transmis, corrigé',
-          fr: 'versets : version traditionnelle ; intentions : rédigé pour le site'
+          la: 'début : versets du bréviaire romain (ordinaire de l’office), intentions du document transmis, corrigé ; mystères : énoncés, fruits, formule d’annonce et O Iesu du document transmis, corrigé (mystères recoupés avec le Catechismus de Gasparri, 1930) ; fin : O María du document transmis, accentué (invocation indulgenciée en 1884, donnée en italien par l’Enchiridion de 1952), oraison du Missel romain de 1962 au 7 octobre (relevée sur l’image de la page), versets, Sancte Míchaël et Cor Iesu des prières après la messe basse (Ordinaire du site), Fidélium ánimæ du Rituel (bénédiction de la table du site)',
+          fr: 'versets du début : version traditionnelle ; O Marie : version traditionnelle ; versets, Sancte Míchaël, Cor Iesu, Fidélium : français du site ; le reste rédigé pour le site'
         },
         elements: [
           rubrique('Le rosaire compte quinze dizaines, en trois chapelets de cinq : mystères joyeux, douloureux et glorieux. On dit le plus souvent un chapelet, en commençant par les prières qui suivent.', 'usage_courant'),
+          { type: 'intertitre', fr: 'Début du rosaire', ancre: 'rosaire-debut' },
           verset('+ Deus, in adiutórium meum inténde.', '+ Ô Dieu, venez à mon aide.'),
           repons('Dómine, ad adiuvándum me festína.', 'Seigneur, hâtez-vous de me secourir.'),
           GLORIA,
@@ -55,18 +61,8 @@ var PRIERES_ROSAIRE = (function () {
           renvoi('ave-maria', 'Pro fide fidélium : Ave María.', 'Pour la foi des fidèles : Je vous salue, Marie.'),
           renvoi('ave-maria', 'Pro spe fidélium : Ave María.', 'Pour l’espérance des fidèles : Je vous salue, Marie.'),
           renvoi('ave-maria', 'Pro caritáte fidélium : Ave María.', 'Pour la charité des fidèles : Je vous salue, Marie.'),
-          GLORIA
-        ]
-      },
-      {
-        id: 'rosaire-mysteres',
-        la: 'Mystéria Rosárii',
-        fr: 'Les mystères',
-        origine: {
-          la: 'énoncés des mystères, fruits, formule d’annonce et O Iesu : document transmis, corrigé (mystères recoupés avec le Catechismus de Gasparri, 1930)',
-          fr: 'rédigé pour le site'
-        },
-        elements: [
+          GLORIA,
+          { type: 'intertitre', fr: 'Les mystères', ancre: 'rosaire-mysteres' },
           rubrique('À chaque dizaine, on annonce le mystère, puis on dit un *Pater*, dix *Ave* et un *Glória Patri*, en méditant le mystère.'),
           rubrique('Mystères selon le jour : joyeux le lundi et le jeudi, douloureux le mardi et le vendredi, glorieux le mercredi, le samedi et le dimanche. La page propose ceux du jour, d’après la date de l’appareil ; les menus permettent d’en choisir d’autres. Les mystères lumineux, ajoutés en 2002, ne font pas partie du rosaire de 1962 : ils sont proposés en option. Le fruit de chaque mystère est celui que donne l’usage.', 'usage_courant'),
           {
@@ -137,18 +133,8 @@ var PRIERES_ROSAIRE = (function () {
               texte('O Iesu, dimítte nobis débita nostra, líbera nos ab igne inférni, deduc in cælum omnes ánimas, præsértim illas quæ máxime índigent misericórdia tua.',
                 'Ô Jésus, pardonnez-nous nos péchés, préservez-nous du feu de l’enfer, conduisez au ciel toutes les âmes, surtout celles qui ont le plus besoin de votre miséricorde.')
             ]
-          }
-        ]
-      },
-      {
-        id: 'rosaire-fin',
-        la: 'Conclúsio Rosárii',
-        fr: 'Fin du rosaire',
-        origine: {
-          la: 'O María : document transmis, accentué (invocation indulgenciée en 1884, donnée en italien par l’Enchiridion de 1952) ; oraison : Missel romain de 1962, 7 octobre (relevé sur l’image de la page) ; versets, Sancte Míchaël, Cor Iesu : prières après la messe basse, Missel de 1962 (Ordinaire du site) ; Fidélium ánimæ : Rituel (bénédiction de la table du site)',
-          fr: 'O Marie : version traditionnelle ; versets, Sancte Míchaël, Cor Iesu, Fidélium : français du site ; oraison : rédigé pour le site'
-        },
-        elements: [
+          },
+          { type: 'intertitre', fr: 'Fin du rosaire', ancre: 'rosaire-fin' },
           rubrique('Après la dernière dizaine, trois fois :', 'usage_courant'),
           verset('O María, concépta sine peccáto.', 'Ô Marie, conçue sans péché.'),
           repons('Ora pro nobis, qui ad te confúgimus.', 'Priez pour nous qui avons recours à vous.'),

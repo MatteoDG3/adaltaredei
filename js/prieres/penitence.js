@@ -178,6 +178,13 @@ var PRIERES_PENITENCE = (function () {
           { type: 'texte',
             la: 'Bénedic, mihi pater, quia peccávi.',
             fr: 'Bénissez-moi, mon Père, parce que j’ai péché.' },
+          /* Réponse du prêtre : demande de l'utilisateur (22/12) ; forme des
+             livrets de confession français, choisie par l'utilisateur parmi
+             celles des sources (« ut rite confiteáris ómnia peccáta tua ») ;
+             usage, non prescrit par le Rituel */
+          usage('Le confesseur le bénit :'),
+          texte('Dóminus sit in corde tuo et in lábiis tuis, ut rite confiteáris ómnia peccáta tua. In nómine Patris, et Fílii, + et Spíritus Sancti. Amen.',
+            'Que le Seigneur soit dans votre cœur et sur vos lèvres, afin que vous confessiez comme il faut tous vos péchés. Au nom du Père, et du Fils, + et du Saint-Esprit. Ainsi soit-il.'),
           rubrique('Il dit le *Confíteor*, en latin ou en français, ou au moins ses premiers mots :'),
           { type: 'renvoi', cible: 'confiteor', la: 'Confíteor Deo omnipoténti, et tibi, pater.', fr: 'Je confesse à Dieu tout-puissant, et à vous, mon Père.' },
           rubrique('Le confesseur lui demande au besoin son état, depuis quand il ne s’est pas confessé et s’il a accompli la pénitence reçue.'),

@@ -541,6 +541,7 @@ var CHANTS_GREGORIENS = (function () {
 
   return {
     id: 'chants-gregoriens',
+    description: 'Antiennes et chants à la Sainte Vierge, chants au Saint-Sacrement, chants de l’Avent, du Carême et du temps pascal, office divin, prières chantées.',
     fr: 'Chants grégoriens',
     chants: [
       antienne('alma-redemptoris-mater', 'Alma Redemptóris Mater', 'Alma Redemptoris Mater',
