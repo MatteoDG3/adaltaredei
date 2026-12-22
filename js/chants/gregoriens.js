@@ -1,8 +1,10 @@
 /* =========================================================================
    gregoriens.js — Rubrique « Chants grégoriens » de la page des Chants
    -------------------------------------------------------------------------
-   Antiennes à la Sainte Vierge (phase 6) ; chants au Saint-Sacrement : à
-   venir (phase 7). Format : js/chants/chants.js.
+   Antiennes à la Sainte Vierge (phase 6) ; chants au Saint-Sacrement et de
+   la Fête-Dieu (phase 7) ; chants à la Sainte Vierge, chants des temps
+   liturgiques, de l'office et prières chantées (phase 8). Format :
+   js/chants/chants.js.
 
    Antiennes : texte latin du Liber Usualis de 1961 (graphies du site : æ,
    i pour j). Français : Salve Regína et Regína cæli, version traditionnelle
@@ -212,6 +214,331 @@ var CHANTS_GREGORIENS = (function () {
       ['Vous qui savez tout et pouvez tout,', 'qui nous nourrissez ici-bas, mortels que nous sommes,', 'faites de nous là-haut vos convives,', 'les cohéritiers et les compagnons', 'des saints citoyens du ciel.'])
   ];
 
+  /* ---------------------------------------------------------------------
+     Phase 8 (demande de l'utilisateur du 22/12) : autres chants grégoriens,
+     une mélodie chacun (la plus répandue, choix de l'utilisateur). Latin
+     des fichiers sources (Liber Usualis de 1961, sauf mention), graphies du
+     site ; français rédigé pour le site, sauf Veni, Creátor (Prières),
+     prière à saint Michel (Ordinaire du Missel) et Glória Patri (Prières).
+     --------------------------------------------------------------------- */
+  var MARIE = 'Chants à la Sainte Vierge';
+  var AVENT = 'Avent';
+  var CAREME = 'Carême et Passion';
+  var PAQUES = 'Temps pascal et Pentecôte';
+  var OFFICE = 'Office divin';
+  var PRIERES = 'Prières chantées';
+  var AMEN_ALLELUIA = { la: ' Amen. Allelúia.', fr: ' Ainsi soit-il. Alléluia.' };
+
+  /* Reprise d'un refrain : écrite en entier, la partition n'en note que le
+     début (reprise: true, contrôlé) */
+  function reprise(s) { return { type: 'texte', reprise: true, la: s.la, fr: s.fr }; }
+  /* Refrain, repris après lui-même et après chaque strophe ou verset */
+  function refrainEtStrophes(refrain, liste) {
+    var e = [texte(refrain)];
+    liste.forEach(function (s) { e.push(reprise(refrain), texte(s)); });
+    e.push(reprise(refrain));
+    return e;
+  }
+  /* Liste de strophes en éléments, l'Amen (ou autre fin) au dernier */
+  function strophes(liste, fin) {
+    return liste.map(function (s, i) { return texte(s, i === liste.length - 1 ? fin : null); });
+  }
+
+  var AVE_MARIS_STELLA = [
+    strophe(['Ave, maris stella,', 'Dei Mater alma,', 'Atque semper Virgo,', 'Felix cæli porta.'],
+      ['Salut, étoile de la mer,', 'Mère nourricière de Dieu,', 'Et toujours vierge,', 'Heureuse porte du ciel.']),
+    strophe(['Sumens illud Ave', 'Gabriélis ore,', 'Funda nos in pace,', 'Mutans Hevæ nomen.'],
+      ['Vous qui avez reçu cet Ave', 'De la bouche de Gabriel,', 'Établissez-nous dans la paix,', 'En changeant le nom d’Ève.']),
+    strophe(['Solve vincla reis,', 'Profer lumen cæcis :', 'Mala nostra pelle,', 'Bona cuncta posce.'],
+      ['Brisez les liens des coupables,', 'Rendez la lumière aux aveugles,', 'Chassez nos maux,', 'Obtenez-nous tous les biens.']),
+    strophe(['Monstra te esse matrem :', 'Sumat per te preces,', 'Qui pro nobis natus,', 'Tulit esse tuus.'],
+      ['Montrez que vous êtes mère :', 'Qu’il reçoive par vous nos prières,', 'Celui qui, né pour nous,', 'A voulu être votre Fils.']),
+    strophe(['Virgo singuláris,', 'Inter omnes mitis,', 'Nos culpis solútos,', 'Mites fac et castos.'],
+      ['Vierge sans égale,', 'Douce entre toutes,', 'Délivrez-nous de nos fautes,', 'Rendez-nous doux et chastes.']),
+    strophe(['Vitam præsta puram,', 'Iter para tutum :', 'Ut vidéntes Iesum,', 'Semper collætémur.'],
+      ['Accordez-nous une vie pure,', 'Préparez-nous un chemin sûr,', 'Afin que, voyant Jésus,', 'Nous nous réjouissions avec vous à jamais.']),
+    strophe(['Sit laus Deo Patri,', 'Summo Christo decus,', 'Spirítui Sancto,', 'Tribus honor unus.'],
+      ['Louange à Dieu le Père,', 'Gloire au Christ souverain', 'Et au Saint-Esprit,', 'Aux trois un même honneur.'])
+  ];
+
+  var INVIOLATA = [
+    strophe(['Invioláta, íntegra, et casta es, María :', 'Quæ es effécta fúlgida cæli porta.'],
+      ['Vous êtes inviolée, intacte et chaste, ô Marie,', 'Vous qui êtes devenue la porte éclatante du ciel.']),
+    strophe(['O Mater alma Christi caríssima :', 'Súscipe pia laudum præcónia.'],
+      ['Ô Mère très chère, qui avez nourri le Christ,', 'Recevez nos pieuses louanges.']),
+    strophe(['Te nunc flágitant devóta corda et ora :', 'Nostra ut pura péctora sint et córpora.'],
+      ['Les cœurs et les lèvres dévotes vous supplient maintenant', 'Que nos âmes et nos corps soient purs.']),
+    strophe(['Tua per precáta dulcísona :', 'Nobis concédas véniam per sǽcula.'],
+      ['Par vos prières si douces,', 'Obtenez-nous le pardon pour les siècles.']),
+    strophe(['O benígna !', 'O Regína !', 'O María !', 'Quæ sola invioláta permansísti.'],
+      ['Ô bienveillante !', 'Ô Reine !', 'Ô Marie !', 'Vous qui seule êtes demeurée inviolée.'])
+  ];
+
+  var MARIA_MATER = [
+    strophe(['María, Mater grátiæ,', 'Dulcis Parens cleméntiæ,', 'Tu nos ab hoste prótege,', 'Et mortis hora súscipe.'],
+      ['Marie, Mère de la grâce,', 'Douce Mère de la clémence,', 'Protégez-nous contre l’ennemi', 'Et recevez-nous à l’heure de la mort.']),
+    strophe(['Iesu, tibi sit glória,', 'Qui natus es de Vírgine,', 'Cum Patre et almo Spíritu,', 'In sempitérna sǽcula.'],
+      ['Gloire à vous, Jésus,', 'Qui êtes né de la Vierge,', 'Avec le Père et l’Esprit qui donne la vie,', 'Dans les siècles éternels.'])
+  ];
+
+  /* Salve, Mater misericórdiæ : refrain, puis six strophes, chacune suivie
+     du refrain (le livre n'en note que le début) */
+  var SALVE_MATER = strophe(
+    ['Salve, Mater misericórdiæ,', 'Mater Dei et Mater véniæ,', 'Mater spei et Mater grátiæ,', 'Mater plena sanctæ lætítiæ,', 'O María.'],
+    ['Salut, Mère de miséricorde,', 'Mère de Dieu et Mère du pardon,', 'Mère de l’espérance et Mère de la grâce,', 'Mère pleine d’une sainte joie,', 'Ô Marie.']);
+  var SALVE_MATER_STROPHES = [
+    strophe(['Salve, decus humáni géneris,', 'Salve, Virgo dígnior cæteris,', 'Quæ vírgines omnes transgréderis,', 'Et áltius sedes in súperis,', 'O María.'],
+      ['Salut, honneur du genre humain,', 'Salut, Vierge plus digne que toutes les autres,', 'Vous qui surpassez toutes les vierges', 'Et siégez plus haut dans les cieux,', 'Ô Marie.']),
+    strophe(['Salve, felix Virgo puérpera :', 'Nam qui sedet in Patris déxtera,', 'Cælum regens, terram et æthera,', 'Intra tua se clausit víscera,', 'O María.'],
+      ['Salut, heureuse Vierge mère :', 'Car celui qui siège à la droite du Père', 'Et gouverne le ciel, la terre et les airs', 'S’est enfermé dans votre sein,', 'Ô Marie.']),
+    strophe(['Te creávit Pater ingénitus,', 'Obumbrávit te Unigénitus,', 'Fecundávit te Sanctus Spíritus,', 'Tu es facta tota divínitus,', 'O María.'],
+      ['Le Père non engendré vous a créée,', 'Le Fils unique vous a couverte de son ombre,', 'L’Esprit-Saint vous a rendue féconde :', 'Vous êtes tout entière l’œuvre de Dieu,', 'Ô Marie.']),
+    strophe(['Te creávit Deus mirábilem,', 'Te respéxit ancíllam húmilem,', 'Te quæsívit sponsam amábilem,', 'Tibi nunquam fecit consímilem,', 'O María.'],
+      ['Dieu vous a créée admirable,', 'Il a regardé son humble servante,', 'Il vous a recherchée comme une épouse aimable,', 'Il n’a jamais rien fait de semblable à vous,', 'Ô Marie.']),
+    strophe(['Te beátam laudáre cúpiunt', 'Omnes iusti, sed non suffíciunt ;', 'Multas laudes de te concípiunt,', 'Sed in illis prorsus defíciunt,', 'O María.'],
+      ['Tous les justes désirent vous louer, ô bienheureuse,', 'Mais ils n’y suffisent pas ;', 'Ils conçoivent pour vous bien des louanges,', 'Mais toutes restent en deçà,', 'Ô Marie.']),
+    strophe(['Esto, Mater, nostrum solátium ;', 'Nostrum esto, tu Virgo, gáudium ;', 'Et nos tandem post hoc exsílium', 'Lætos iunge choris cæléstium,', 'O María.'],
+      ['Soyez, ô Mère, notre consolation ;', 'Soyez, ô Vierge, notre joie ;', 'Et, après cet exil,', 'Unissez-nous, joyeux, aux chœurs du ciel,', 'Ô Marie.'])
+  ];
+
+  var GAUDE = strophe(
+    ['Gaude, Dei Génitrix, Virgo immaculáta ;', 'gaude, quæ gáudium ab Angelo suscepísti ;', 'gaude, quæ genuísti ætérni lúminis claritátem ;', 'gaude, Mater ; gaude, sancta Dei Génitrix Virgo :', 'tu sola mater innúpta ;', 'te laudat omnis factúra Genitrícem lucis :', 'sis pro nobis, quǽsumus, perpétua intervéntrix.'],
+    ['Réjouissez-vous, Mère de Dieu, Vierge immaculée ;', 'réjouissez-vous, vous qui avez reçu la joie de l’Ange ;', 'réjouissez-vous, vous qui avez enfanté la splendeur de la lumière éternelle ;', 'réjouissez-vous, ô Mère ; réjouissez-vous, sainte Vierge Mère de Dieu :', 'vous seule êtes mère sans avoir connu d’époux ;', 'toute créature vous loue, Mère de la lumière :', 'soyez à jamais, nous vous en prions, notre avocate.']);
+
+  var STABAT_MATER = [
+    strophe(['Stabat Mater dolorósa', 'Iuxta crucem lacrimósa,', 'Dum pendébat Fílius.'],
+      ['Debout, la Mère douloureuse', 'Se tenait en larmes près de la croix', 'Où pendait son Fils.']),
+    strophe(['Cuius ánimam geméntem,', 'Contristátam et doléntem,', 'Pertransívit gládius.'],
+      ['Son âme gémissante,', 'Accablée et souffrante,', 'Un glaive l’a transpercée.']),
+    strophe(['O quam tristis et afflícta', 'Fuit illa benedícta', 'Mater Unigéniti !'],
+      ['Oh ! combien triste et affligée', 'Fut cette femme bénie,', 'La Mère du Fils unique !']),
+    strophe(['Quæ mærébat et dolébat,', 'Pia Mater, dum vidébat', 'Nati pœnas ínclyti.'],
+      ['Elle s’affligeait et souffrait,', 'La tendre Mère, en voyant', 'Les tourments de son Fils glorieux.']),
+    strophe(['Quis est homo qui non fleret,', 'Matrem Christi si vidéret', 'In tanto supplício ?'],
+      ['Quel homme ne pleurerait pas', 'S’il voyait la Mère du Christ', 'Dans un si grand supplice ?']),
+    strophe(['Quis non posset contristári,', 'Christi Matrem contemplári', 'Doléntem cum Fílio ?'],
+      ['Qui pourrait, sans s’attrister,', 'Contempler la Mère du Christ', 'Souffrant avec son Fils ?']),
+    strophe(['Pro peccátis suæ gentis', 'Vidit Iesum in torméntis,', 'Et flagéllis súbditum.'],
+      ['Pour les péchés de son peuple,', 'Elle vit Jésus dans les tourments', 'Et livré aux fouets.']),
+    strophe(['Vidit suum dulcem natum', 'Moriéndo desolátum,', 'Dum emísit spíritum.'],
+      ['Elle vit son doux Fils', 'Mourir abandonné,', 'Quand il rendit l’esprit.']),
+    strophe(['Eia, Mater, fons amóris,', 'Me sentíre vim dolóris', 'Fac, ut tecum lúgeam.'],
+      ['Ô Mère, source d’amour,', 'Faites-moi sentir la violence de votre douleur,', 'Afin que je pleure avec vous.']),
+    strophe(['Fac ut árdeat cor meum', 'In amándo Christum Deum,', 'Ut sibi compláceam.'],
+      ['Faites que mon cœur brûle', 'D’amour pour le Christ, mon Dieu,', 'Afin que je lui plaise.']),
+    strophe(['Sancta Mater, istud agas,', 'Crucifíxi fige plagas', 'Cordi meo válide.'],
+      ['Sainte Mère, faites ceci :', 'Gravez les plaies du Crucifié', 'Profondément dans mon cœur.']),
+    strophe(['Tui nati vulneráti,', 'Tam dignáti pro me pati,', 'Pœnas mecum dívide.'],
+      ['De votre Fils couvert de blessures,', 'Qui a daigné tant souffrir pour moi,', 'Partagez avec moi les souffrances.']),
+    strophe(['Fac me tecum pie flere,', 'Crucifíxo condolére,', 'Donec ego víxero.'],
+      ['Faites que je pleure pieusement avec vous,', 'Que je compatisse au Crucifié', 'Tant que je vivrai.']),
+    strophe(['Iuxta crucem tecum stare,', 'Et me tibi sociáre', 'In planctu desídero.'],
+      ['Me tenir avec vous près de la croix', 'Et m’unir à vous', 'Dans vos pleurs, voilà mon désir.']),
+    strophe(['Virgo vírginum præclára,', 'Mihi iam non sis amára :', 'Fac me tecum plángere.'],
+      ['Vierge illustre entre les vierges,', 'Ne me soyez pas amère :', 'Faites que je pleure avec vous.']),
+    strophe(['Fac ut portem Christi mortem,', 'Passiónis fac consórtem,', 'Et plagas recólere.'],
+      ['Faites que je porte la mort du Christ,', 'Que je partage sa Passion', 'Et que je médite ses plaies.']),
+    strophe(['Fac me plagis vulnerári,', 'Fac me cruce inebriári,', 'Et cruóre Fílii.'],
+      ['Faites que ses plaies me blessent,', 'Que je m’enivre de la croix', 'Et du sang de votre Fils.']),
+    strophe(['Flammis ne urar succénsus,', 'Per te, Virgo, sim defénsus', 'In die iudícii.'],
+      ['Pour que je ne brûle pas dans les flammes,', 'Soyez, ô Vierge, ma défense', 'Au jour du jugement.']),
+    strophe(['Christe, cum sit hinc exíre,', 'Da per Matrem me veníre', 'Ad palmam victóriæ.'],
+      ['Ô Christ, quand il faudra quitter ce monde,', 'Accordez-moi, par votre Mère,', 'De parvenir à la palme de la victoire.']),
+    strophe(['Quando corpus moriétur,', 'Fac ut ánimæ donétur', 'Paradísi glória.'],
+      ['Quand mon corps mourra,', 'Faites qu’à mon âme soit donnée', 'La gloire du paradis.'])
+  ];
+
+  var O_PANIS = [
+    strophe(['O panis dulcíssime,', 'O fidélis ánimæ', 'Vitális reféctio !'],
+      ['Ô pain très doux,', 'De l’âme fidèle', 'Nourriture de vie !']),
+    strophe(['O Paschális víctimæ', 'Agne mansuetíssime,', 'Legális oblátio !'],
+      ['Ô Agneau très doux', 'De la victime pascale,', 'Offrande annoncée par la Loi !']),
+    strophe(['Iesu dilectíssime,', 'Quæ sub panis spécie', 'Veláris divínitus !'],
+      ['Ô Jésus bien-aimé,', 'Qui sous l’apparence du pain', 'Êtes voilé par la puissance divine !']),
+    strophe(['Victu multifárie', 'Récrea nos grátiæ', 'Septifórmis Spíritus !'],
+      ['Par cette nourriture,', 'Ranimez-nous de toutes manières par la grâce', 'De l’Esprit aux sept dons !']),
+    strophe(['Suméntem, cum súmeris,', 'Quia non consúmeris,', 'Ætérne vivíficas.'],
+      ['Quand on vous reçoit,', 'Comme vous n’êtes pas consumé,', 'Vous donnez à jamais la vie à qui vous reçoit.']),
+    strophe(['Nam reátum scéleris', 'Dono tanti múneris', 'Cleménter puríficas.'],
+      ['Car la faute du péché,', 'Par le don d’un si grand bienfait,', 'Vous l’effacez avec bonté.']),
+    strophe(['In te nos ut únias,', 'Et virtúte múnias,', 'Da te digne súmere.'],
+      ['Pour nous unir à vous', 'Et nous fortifier de votre force,', 'Donnez-nous de vous recevoir dignement.']),
+    strophe(['Ut carnáles fúrias', 'Propéllens, nos fácias', 'Tecum pie vívere.'],
+      ['Afin que, repoussant', 'Les fureurs de la chair, vous nous fassiez', 'Vivre saintement avec vous.']),
+    strophe(['Sic refécti póculis', 'Sánguinis, et épulis', 'Tuæ carnis óptimis,'],
+      ['Ainsi nourris du breuvage', 'De votre sang et du festin', 'Excellent de votre chair,']),
+    strophe(['Sæculórum sǽculis', 'Epulémur sédulis', 'Invitáti ázymis.'],
+      ['Puissions-nous, conviés pour les siècles des siècles,', 'Prendre part sans fin', 'Au festin des pains sans levain.'])
+  ];
+
+  var RORATE = { la: 'Roráte, cæli, désuper, et nubes pluant iustum.',
+    fr: 'Cieux, répandez d’en haut votre rosée, et que les nuées fassent pleuvoir le Juste.' };
+  var RORATE_VERSETS = [
+    { la: 'Ne irascáris, Dómine, ne ultra memíneris iniquitátis : ecce cívitas Sancti facta est desérta : Sion desérta facta est : Ierúsalem desoláta est : domus sanctificatiónis tuæ et glóriæ tuæ, ubi laudavérunt te patres nostri.',
+      fr: 'Ne vous irritez pas, Seigneur, ne vous souvenez plus de notre iniquité : voici que la cité du Saint est devenue déserte ; Sion est devenue un désert, Jérusalem est désolée, la maison de votre sanctification et de votre gloire, où nos pères vous ont loué.' },
+    { la: 'Peccávimus, et facti sumus tamquam immúndus nos, et cecídimus quasi fólium univérsi : et iniquitátes nostræ quasi ventus abstulérunt nos : abscondísti fáciem tuam a nobis, et allisísti nos in manu iniquitátis nostræ.',
+      fr: 'Nous avons péché, et nous sommes devenus comme un homme impur ; nous sommes tous tombés comme la feuille, et nos iniquités nous ont emportés comme le vent ; vous nous avez caché votre face, et vous nous avez brisés sous le poids de notre iniquité.' },
+    { la: 'Vide, Dómine, afflictiónem pópuli tui, et mitte quem missúrus es : emítte Agnum dominatórem terræ, de petra desérti ad montem fíliæ Sion : ut áuferat ipse iugum captivitátis nostræ.',
+      fr: 'Voyez, Seigneur, l’affliction de votre peuple, et envoyez celui que vous devez envoyer ; envoyez l’Agneau, dominateur de la terre, de la pierre du désert à la montagne de la fille de Sion, afin qu’il ôte lui-même le joug de notre captivité.' },
+    { la: 'Consolámini, consolámini, pópule meus : cito véniet salus tua : quare mœróre consúmeris, quia innovávit te dolor ? Salvábo te, noli timére : ego enim sum Dóminus Deus tuus, Sanctus Israël, Redémptor tuus.',
+      fr: 'Consolez-vous, consolez-vous, mon peuple : bientôt viendra votre salut. Pourquoi vous consumer dans la tristesse, parce que la douleur s’est renouvelée en vous ? Je vous sauverai, ne craignez pas : car je suis le Seigneur votre Dieu, le Saint d’Israël, votre Rédempteur.' }
+  ];
+
+  var EMMANUEL_REFRAIN = { la: '\nGaude, gaude : Emmánuel\nNascétur pro te, Israel.', fr: '\nRéjouis-toi, réjouis-toi : Emmanuel\nNaîtra pour toi, Israël.' };
+  var EMMANUEL = [
+    strophe(['Veni, veni, Emmánuel,', 'Captívum solve Israel,', 'Qui gemit in exsílio', 'Privátus Dei Fílio.'],
+      ['Venez, venez, Emmanuel,', 'Délivrez Israël captif,', 'Qui gémit en exil,', 'Privé du Fils de Dieu.']),
+    strophe(['Veni, veni, Rex géntium,', 'Veni, Redémptor ómnium :', 'Ut salves tuos fámulos', 'Peccáti sibi cónscios.'],
+      ['Venez, venez, Roi des nations,', 'Venez, Rédempteur de tous,', 'Sauver vos serviteurs', 'Qui se savent pécheurs.']),
+    strophe(['Veni, veni, O Oriens,', 'Soláre nos advéniens :', 'Noctis depélle nébulas,', 'Dirásque noctis ténebras.'],
+      ['Venez, venez, ô Orient,', 'Consolez-nous par votre venue ;', 'Dissipez les nuées de la nuit', 'Et ses sombres ténèbres.']),
+    strophe(['Veni, Clavis Davídica,', 'Regna reclúde cǽlica ;', 'Fac iter tutum súperum,', 'Et claude vias ínferum.'],
+      ['Venez, Clef de David,', 'Ouvrez le royaume des cieux ;', 'Rendez sûr le chemin d’en haut', 'Et fermez les voies de l’enfer.']),
+    strophe(['Veni, O Iesse Vírgula :', 'Ex hostis tuos úngula,', 'De specu tuos tártari', 'Educ, et antro bárathri.'],
+      ['Venez, ô Rejeton de Jessé :', 'Arrachez les vôtres aux griffes de l’ennemi,', 'Tirez-les de la caverne de l’enfer', 'Et du gouffre de l’abîme.']),
+    strophe(['Veni, veni, Adonái,', 'Qui pópulo in Sínai', 'Legem dedísti vértice,', 'In maiestáte glóriæ.'],
+      ['Venez, venez, Adonaï,', 'Qui, au sommet du Sinaï,', 'Avez donné la Loi à votre peuple', 'Dans la majesté de la gloire.']),
+    strophe(['Veni, O Sapiéntia,', 'Quæ hic dispónis ómnia :', 'Veni, viam prudéntiæ', 'Ut dóceas et glóriæ.'],
+      ['Venez, ô Sagesse,', 'Qui disposez ici toutes choses ;', 'Venez nous enseigner le chemin', 'De la prudence et de la gloire.'])
+  ];
+
+  var ATTENDE = { la: 'Atténde, Dómine, et miserére, quia peccávimus tibi.',
+    fr: 'Regardez, Seigneur, et ayez pitié, car nous avons péché contre vous.' };
+  var ATTENDE_VERSETS = [
+    strophe(['Ad te, Rex summe, ómnium Redémptor,', 'óculos nostros sublevámus flentes :', 'exáudi, Christe, supplicántum preces.'],
+      ['Vers vous, Roi suprême, Rédempteur de tous,', 'nous levons nos yeux en pleurant :', 'exaucez, ô Christ, les prières des suppliants.']),
+    strophe(['Déxtera Patris, lapis anguláris,', 'via salútis, iánua cæléstis,', 'áblue nostri máculas delícti.'],
+      ['Droite du Père, pierre angulaire,', 'chemin du salut, porte du ciel,', 'lavez les taches de notre péché.']),
+    strophe(['Rogámus, Deus, tuam maiestátem :', 'áuribus sacris gémitus exáudi :', 'crímina nostra plácidus indúlge.'],
+      ['Nous implorons, ô Dieu, votre majesté :', 'prêtez votre oreille sainte à nos gémissements,', 'pardonnez avec bonté nos crimes.']),
+    strophe(['Tibi fatémur crímina admíssa :', 'contríto corde pándimus occúlta :', 'tua, Redémptor, píetas ignóscat.'],
+      ['Nous vous avouons les fautes commises ;', 'd’un cœur brisé, nous découvrons ce qui était caché :', 'que votre bonté, ô Rédempteur, nous pardonne.']),
+    strophe(['Innocens captus, nec repúgnans ductus,', 'téstibus falsis pro ímpiis damnátus :', 'quos redemísti, tu consérva, Christe.'],
+      ['Saisi, vous l’innocent, emmené sans résistance,', 'condamné pour les impies sur de faux témoignages,', 'gardez, ô Christ, ceux que vous avez rachetés.'])
+  ];
+
+  var UBI_CARITAS = { la: 'Ubi cáritas et amor, Deus ibi est.', fr: 'Là où sont la charité et l’amour, Dieu est présent.' };
+  var UBI_CARITAS_VERSETS = [
+    strophe(['Congregávit nos in unum Christi amor.', 'Exsultémus, et in ipso iucundémur.', 'Timeámus, et amémus Deum vivum.', 'Et ex corde diligámus nos sincéro.'],
+      ['L’amour du Christ nous a rassemblés.', 'Exultons, et réjouissons-nous en lui.', 'Craignons et aimons le Dieu vivant,', 'Et aimons-nous d’un cœur sincère.']),
+    strophe(['Simul ergo cum in unum congregámur :', 'Ne nos mente dividámur, caveámus.', 'Cessent iúrgia malígna, cessent lites.', 'Et in médio nostri sit Christus Deus.'],
+      ['Lors donc que nous sommes rassemblés,', 'Prenons garde de nous diviser en esprit.', 'Cessent les querelles mauvaises, cessent les disputes,', 'Et qu’au milieu de nous soit le Christ, notre Dieu.']),
+    strophe(['Simul quoque cum beátis videámus', 'Gloriánter vultum tuum, Christe Deus :', 'Gáudium, quod est imménsum, atque probum,', 'Sǽcula per infiníta sæculórum.'],
+      ['Puissions-nous aussi voir avec les bienheureux', 'Votre visage dans la gloire, ô Christ notre Dieu :', 'Joie immense et parfaite,', 'Pour les siècles des siècles sans fin.'])
+  ];
+
+  var VEXILLA_REGIS = [
+    strophe(['Vexílla Regis pródeunt :', 'Fulget Crucis mystérium,', 'Qua vita mortem pértulit,', 'Et morte vitam prótulit.'],
+      ['Les étendards du Roi s’avancent ;', 'Le mystère de la Croix resplendit,', 'Où la Vie a souffert la mort', 'Et, par la mort, a donné la vie.']),
+    strophe(['Quæ vulneráta lánceæ', 'Mucróne diro, críminum', 'Ut nos laváret sórdibus,', 'Manávit unda et sánguine.'],
+      ['Blessée par la pointe cruelle', 'De la lance, pour nous laver', 'De la souillure de nos crimes,', 'Elle laissa couler l’eau et le sang.']),
+    strophe(['Impléta sunt quæ cóncinit', 'David fidéli cármine,', 'Dicéndo natiónibus :', 'Regnávit a ligno Deus.'],
+      ['Ils sont accomplis, les oracles', 'Que chanta David en son poème fidèle,', 'Quand il disait aux nations :', 'Dieu a régné par le bois.']),
+    strophe(['Arbor decóra et fúlgida,', 'Ornáta Regis púrpura,', 'Elécta digno stípite', 'Tam sancta membra tángere.'],
+      ['Arbre beau et resplendissant,', 'Orné de la pourpre du Roi,', 'Tronc choisi et digne', 'De toucher des membres si saints.']),
+    strophe(['Beáta, cuius bráchiis', 'Prétium pepéndit sǽculi :', 'Statéra facta córporis,', 'Tulítque prædam tártari.'],
+      ['Arbre bienheureux, à tes bras', 'Fut suspendue la rançon du monde :', 'Tu devins la balance de ce corps', 'Et tu arrachas à l’enfer sa proie.']),
+    strophe(['O Crux, ave, spes única,', 'Hoc Passiónis témpore', 'Piis adáuge grátiam,', 'Reísque dele crímina.'],
+      ['Salut, ô Croix, unique espérance !', 'En ce temps de la Passion,', 'Accrois la grâce dans les justes', 'Et efface les crimes des coupables.']),
+    strophe(['Te, fons salútis, Trínitas,', 'Colláudet omnis spíritus :', 'Quibus Crucis victóriam', 'Largíris, adde prǽmium.'],
+      ['Ô Trinité, source du salut,', 'Que tout esprit vous loue :', 'À ceux à qui vous donnez la victoire de la Croix,', 'Ajoutez la récompense.'])
+  ];
+
+  var VICTIMAE = [
+    { la: 'Víctimæ pascháli laudes ímmolent Christiáni.', fr: 'À la victime pascale, que les chrétiens offrent le sacrifice de louange.' },
+    { la: 'Agnus redémit oves : Christus ínnocens Patri reconciliávit peccatóres.', fr: 'L’Agneau a racheté les brebis ; le Christ innocent a réconcilié les pécheurs avec le Père.' },
+    { la: 'Mors et vita duéllo conflixére mirándo : dux vitæ mórtuus, regnat vivus.', fr: 'La mort et la vie se sont affrontées en un duel prodigieux : le Maître de la vie était mort ; vivant, il règne.' },
+    { la: 'Dic nobis, María, quid vidísti in via ?', fr: 'Dites-nous, Marie, qu’avez-vous vu en chemin ?' },
+    { la: 'Sepúlcrum Christi vivéntis, et glóriam vidi resurgéntis :', fr: 'J’ai vu le sépulcre du Christ vivant, et la gloire du Ressuscité,' },
+    { la: 'Angélicos testes, sudárium, et vestes.', fr: 'les anges, ses témoins, le suaire et les linges.' },
+    { la: 'Surréxit Christus spes mea : præcédet suos in Galilǽam.', fr: 'Le Christ, mon espérance, est ressuscité : il précédera les siens en Galilée.' },
+    { la: 'Scimus Christum surrexísse a mórtuis vere : tu nobis, victor Rex, miserére.', fr: 'Nous le savons : le Christ est vraiment ressuscité des morts. Ô vous, Roi vainqueur, ayez pitié de nous.' }
+  ];
+
+  /* Veni, Creátor : texte et français des Prières (Paroissiens romains,
+     1869 et 1893), dont la partition a déjà été comparée au livre */
+  var VENI_CREATOR = [
+    strophe(['Veni, Creátor Spíritus,', 'Mentes tuórum vísita,', 'Imple supérna grátia', 'Quæ tu creásti péctora.'],
+      ['Venez, Esprit créateur,', 'Visitez les âmes de ceux qui sont à vous,', 'Et remplissez de votre grâce céleste', 'Les cœurs que vous avez créés.']),
+    strophe(['Qui díceris Paráclitus,', 'Altíssimi donum Dei,', 'Fons vivus, ignis, cáritas,', 'Et spiritális únctio.'],
+      ['Vous êtes notre consolateur,', 'Le don du Dieu très-haut,', 'La fontaine de vie, le feu sacré de la charité,', 'Et l’onction spirituelle de nos âmes.']),
+    strophe(['Tu septifórmis múnere,', 'Dígitus patérnæ déxteræ,', 'Tu rite promíssum Patris,', 'Sermóne ditans gúttura.'],
+      ['C’est vous qui répandez sur nous vos sept dons ;', 'Vous êtes le doigt de Dieu,', 'L’objet par excellence de la promesse du Père ;', 'Vous mettez sa parole sur nos lèvres.']),
+    strophe(['Accénde lumen sénsibus,', 'Infúnde amórem córdibus,', 'Infírma nostri córporis', 'Virtúte firmans pérpeti.'],
+      ['Faites briller votre lumière dans nos âmes,', 'Versez votre amour dans nos cœurs,', 'Et fortifiez à tous les instants', 'Notre chair infirme et défaillante.']),
+    strophe(['Hostem repéllas lóngius,', 'Pacémque dones prótinus ;', 'Ductóre sic te prǽvio', 'Vitémus omne nóxium.'],
+      ['Éloignez de nous l’esprit tentateur,', 'Accordez-nous une paix durable,', 'Et que, sous votre conduite,', 'Nous évitions tout ce qui serait nuisible à notre salut.']),
+    strophe(['Per te sciámus da Patrem,', 'Noscámus atque Fílium,', 'Teque utriúsque Spíritum', 'Credámus omni témpore.'],
+      ['Apprenez-nous à connaître le Père,', 'Apprenez-nous à connaître le Fils ;', 'Et vous, Esprit du Père et du Fils,', 'Soyez à jamais l’objet de notre foi.']),
+    strophe(['Deo Patri sit glória,', 'Et Fílio, qui a mórtuis', 'Surréxit, ac Paráclito,', 'In sæculórum sǽcula.'],
+      ['Gloire à Dieu le Père,', 'Et au Fils ressuscité d’entre les morts,', 'Et au Saint-Esprit,', 'Dans tous les siècles.'])
+  ];
+
+  var CONFIRMA = { la: 'Confírma hoc, Deus, quod operátus es in nobis, a templo sancto tuo, quod est in Ierúsalem.',
+    fr: 'Affermissez, ô Dieu, ce que vous avez opéré en nous, depuis votre saint temple, qui est à Jérusalem.' };
+  /* Glória Patri : texte et français des Prières */
+  var GLORIA_PATRI = { la: 'Glória Patri, et Fílio, et Spirítui Sancto.', fr: 'Gloire au Père, et au Fils, et au Saint-Esprit.' };
+  var SICUT_ERAT = { la: 'Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.',
+    fr: 'Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.' };
+
+  var LUCIS_CREATOR = [
+    strophe(['Lucis Creátor óptime,', 'Lucem diérum próferens,', 'Primórdiis lucis novæ', 'Mundi parans oríginem :'],
+      ['Ô très bon Créateur de la lumière,', 'Qui faites paraître la lumière des jours', 'Et qui, par les débuts d’une lumière nouvelle,', 'Avez préparé l’origine du monde ;']),
+    strophe(['Qui mane iunctum vésperi', 'Diem vocári prǽcipis :', 'Illábitur tetrum chaos,', 'Audi preces cum flétibus.'],
+      ['Vous qui voulez que le matin joint au soir', 'Porte le nom de jour :', 'Voici que tombe la nuit obscure ;', 'Écoutez nos prières et nos larmes.']),
+    strophe(['Ne mens graváta crímine,', 'Vitæ sit exsul múnere,', 'Dum nil perénne cógitat,', 'Seséque culpis ílligat.'],
+      ['Que notre âme, chargée de fautes,', 'Ne soit pas exilée du don de la vie,', 'Elle qui ne pense à rien d’éternel', 'Et s’enchaîne au péché.']),
+    strophe(['Cæléste pulset óstium,', 'Vitále tollat prǽmium :', 'Vitémus omne nóxium,', 'Purgémus omne péssimum.'],
+      ['Qu’elle frappe à la porte du ciel,', 'Qu’elle remporte le prix de la vie ;', 'Évitons tout ce qui nuit,', 'Purifions-nous de tout mal.']),
+    strophe(['Præsta, Pater piíssime,', 'Patríque compar Unice,', 'Cum Spíritu Paráclito', 'Regnans per omne sǽculum.'],
+      ['Exaucez-nous, Père très bon,', 'Et vous, Fils unique égal au Père,', 'Qui, avec l’Esprit consolateur,', 'Régnez dans tous les siècles.'])
+  ];
+
+  var IAM_SOL = [
+    strophe(['Iam sol recédit ígneus :', 'Tu lux perénnis Unitas,', 'Nostris, beáta Trínitas,', 'Infúnde lumen córdibus.'],
+      ['Déjà le soleil de feu se retire :', 'Ô Unité, lumière éternelle,', 'Ô bienheureuse Trinité,', 'Répandez la lumière dans nos cœurs.']),
+    strophe(['Te mane laudum cármine,', 'Te deprecámur véspere :', 'Dignéris ut te súpplices', 'Laudémus inter cǽlites.'],
+      ['Le matin par nos chants de louange,', 'Le soir, nous vous supplions :', 'Daignez nous accorder de vous louer humblement', 'Parmi les habitants du ciel.']),
+    strophe(['Patri simúlque Fílio,', 'Tibíque, Sancte Spíritus,', 'Sicut fuit, sit iúgiter', 'Sæclum per omne glória.'],
+      ['Au Père et au Fils,', 'Et à vous, Esprit-Saint,', 'Gloire, comme elle fut, soit sans cesse', 'Dans tous les siècles.'])
+  ];
+
+  var IESU_DECUS = [
+    strophe(['Iesu, decus angélicum,', 'In aure dulce cánticum,', 'In ore mel miríficum,', 'In corde nectar cǽlicum.'],
+      ['Jésus, gloire des anges,', 'Doux cantique à l’oreille,', 'Miel merveilleux à la bouche,', 'Nectar céleste au cœur.']),
+    strophe(['Qui te gustant, esúriunt ;', 'Qui bibunt, adhuc sítiunt ;', 'Desideráre nésciunt,', 'Nisi Iesum, quem díligunt.'],
+      ['Ceux qui vous goûtent ont encore faim ;', 'Ceux qui boivent ont encore soif ;', 'Ils ne savent désirer', 'Que Jésus, qu’ils aiment.']),
+    strophe(['O Iesu mi dulcíssime,', 'Spes suspirántis ánimæ :', 'Te quærunt piæ lácrimæ,', 'Te clamor mentis íntimæ.'],
+      ['Ô mon très doux Jésus,', 'Espérance de l’âme qui soupire,', 'Les larmes pieuses vous cherchent,', 'Et le cri du fond de l’âme.']),
+    strophe(['Mane nobíscum, Dómine,', 'Et nos illústra lúmine :', 'Pulsa mentis calígine,', 'Mundum reple dulcédine.'],
+      ['Restez avec nous, Seigneur,', 'Et éclairez-nous de votre lumière ;', 'Chassez les ténèbres de l’âme,', 'Remplissez le monde de douceur.']),
+    strophe(['Iesu, flos Matris Vírginis,', 'Amor nostræ dulcédinis,', 'Tibi laus, honor nóminis,', 'Regnum beatitúdinis.'],
+      ['Jésus, fleur de la Vierge Mère,', 'Amour qui fait notre douceur,', 'À vous la louange, l’honneur de votre nom', 'Et le royaume de la béatitude.'])
+  ];
+
+  /* Magníficat : les deux premiers versets sont notés dans la source ; les
+     autres restent en texte */
+  var MAGNIFICAT = [
+    { la: 'Magníficat ánima mea Dóminum.', fr: 'Mon âme glorifie le Seigneur,' },
+    { la: 'Et exsultávit spíritus meus in Deo salutári meo.', fr: 'Et mon esprit tressaille de joie en Dieu, mon Sauveur.' },
+    { la: 'Quia respéxit humilitátem ancíllæ suæ : ecce enim ex hoc beátam me dicent omnes generatiónes.', fr: 'Parce qu’il a regardé la bassesse de sa servante : voici que désormais toutes les générations me diront bienheureuse.' },
+    { la: 'Quia fecit mihi magna qui potens est : et sanctum nomen eius.', fr: 'Parce que le Tout-Puissant a fait pour moi de grandes choses, et son nom est saint.' },
+    { la: 'Et misericórdia eius a progénie in progénies timéntibus eum.', fr: 'Et sa miséricorde s’étend d’âge en âge sur ceux qui le craignent.' },
+    { la: 'Fecit poténtiam in bráchio suo : dispérsit supérbos mente cordis sui.', fr: 'Il a déployé la force de son bras ; il a dispersé les orgueilleux dans les pensées de leur cœur.' },
+    { la: 'Depósuit poténtes de sede, et exaltávit húmiles.', fr: 'Il a renversé les puissants de leur trône, et il a élevé les humbles.' },
+    { la: 'Esuriéntes implévit bonis : et dívites dimísit inánes.', fr: 'Il a rassasié de biens les affamés, et renvoyé les riches les mains vides.' },
+    { la: 'Suscépit Israël púerum suum, recordátus misericórdiæ suæ.', fr: 'Il a pris soin d’Israël, son serviteur, se souvenant de sa miséricorde,' },
+    { la: 'Sicut locútus est ad patres nostros, Abraham et sémini eius in sǽcula.', fr: 'selon qu’il l’avait promis à nos pères, à Abraham et à sa descendance pour toujours.' },
+    GLORIA_PATRI,
+    { la: 'Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.', fr: SICUT_ERAT.fr }
+  ];
+
+  var SANCTE_MICHAEL = { la: 'Sancte Míchael Archángele, defénde nos in prǽlio ; contra nequítiam et insídias diáboli esto præsídium. Ímperet illi Deus, súpplices deprecámur : tuque, Princeps milítiæ cœléstis, Sátanam aliósque spíritus malígnos, qui ad perditiónem animárum pervagántur in mundo, divína virtúte in inférnum detrúde.',
+    fr: 'Saint Michel archange, défendez-nous dans le combat ; soyez notre secours contre la malice et les embûches du démon. Que Dieu lui commande, nous vous en supplions ; et vous, Prince de la milice céleste, par la puissance divine, repoussez en enfer Satan et les autres esprits mauvais qui rôdent dans le monde pour la perte des âmes.' };
+
+  var DA_PACEM = { la: 'Da pacem, Dómine, in diébus nostris : quia non est álius qui pugnet pro nobis, nisi tu, Deus noster.',
+    fr: 'Donnez la paix, Seigneur, en nos jours, car il n’en est pas d’autre qui combatte pour nous, sinon vous, notre Dieu.' };
+
   return {
     id: 'chants-gregoriens',
     fr: 'Chants grégoriens',
@@ -265,6 +592,29 @@ var CHANTS_GREGORIENS = (function () {
               'Ô clémente, ô miséricordieuse, ô douce Vierge Marie.'
         }),
 
+      /* ---------------- Chants à la Sainte Vierge (phase 8) ---------------- */
+      chant('ave-maris-stella', MARIE, 'Ave, maris stella', 'Ave, maris stella',
+        'Fêtes de la Sainte Vierge, hymne des vêpres',
+        strophes(AVE_MARIS_STELLA, AMEN)),
+      chant('inviolata', MARIE, 'Invioláta', 'Inviolata',
+        'Séquence à la Sainte Vierge ; salut du Saint-Sacrement',
+        strophes(INVIOLATA)),
+      chant('maria-mater-gratiae', MARIE, 'María, Mater grátiæ', 'Maria, Mater gratiæ',
+        'Hymne à la Sainte Vierge ; salut du Saint-Sacrement',
+        strophes(MARIA_MATER, AMEN)),
+      chant('salve-mater-misericordiae', MARIE, 'Salve, Mater misericórdiæ', 'Salve, Mater misericordiæ',
+        'Cantique à la Sainte Vierge',
+        refrainEtStrophes(SALVE_MATER, SALVE_MATER_STROPHES)),
+      chant('gaude-dei-genitrix', MARIE, 'Gaude, Dei Génitrix', 'Gaude, Dei Genitrix',
+        'Antienne à la Sainte Vierge',
+        [texte(GAUDE)]),
+      chant('stabat-mater', MARIE, 'Stabat Mater', 'Stabat Mater',
+        'Notre-Dame des Sept Douleurs (15 septembre), séquence de la messe',
+        strophes(STABAT_MATER).concat([
+          { type: 'rubrique', niveau: 'rubrique', fr: 'À la messe, la séquence s’achève par *Amen. Allelúia.*' },
+          texte({ la: 'Amen. Allelúia.', fr: 'Ainsi soit-il. Alléluia.' })
+        ])),
+
       /* ---------------- Chants au Saint-Sacrement (phase 7) ---------------- */
       chant('o-salutaris', SALUT, 'O salutáris Hóstia', 'O salutaris Hostia',
         'Salut du Saint-Sacrement ; deux dernières strophes de l’hymne Verbum supérnum',
@@ -302,6 +652,9 @@ var CHANTS_GREGORIENS = (function () {
                   fr: 'Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.' }),
           REPRISE
         ]),
+      chant('o-panis-dulcissime', SALUT, 'O panis dulcíssime', 'O panis dulcissime',
+        'Séquence au Saint-Sacrement ; salut du Saint-Sacrement',
+        strophes(O_PANIS, AMEN)),
       chant('pange-lingua', FETE_DIEU, 'Pange lingua', 'Pange lingua',
         'Fête-Dieu, vêpres et procession ; Jeudi saint, translation du Saint-Sacrement au reposoir',
         PANGE_LINGUA.concat([TANTUM_ERGO, GENITORI]).map(function (s, i, liste) { return texte(s, i === liste.length - 1 ? AMEN : null); })),
@@ -316,7 +669,72 @@ var CHANTS_GREGORIENS = (function () {
         LAUDA_SION.map(function (s) { return texte(s); }).concat([
           { type: 'rubrique', niveau: 'rubrique', fr: 'À la messe seulement, la séquence s’achève par *Amen. Allelúia.*' },
           texte({ la: 'Amen. Allelúia.', fr: 'Ainsi soit-il. Alléluia.' })
-        ]))
+        ])),
+
+      /* ---------------- Avent (phase 8) ---------------- */
+      chant('rorate-caeli', AVENT, 'Roráte, cæli', 'Rorate, cæli',
+        'Avent ; salut du Saint-Sacrement',
+        [{ type: 'rubrique', niveau: 'rubrique', fr: 'Le chœur reprend le refrain, puis le chante après chaque verset.' }]
+          .concat(refrainEtStrophes(RORATE, RORATE_VERSETS))),
+      chant('veni-veni-emmanuel', AVENT, 'Veni, veni, Emmánuel', 'Veni, veni, Emmanuel',
+        'Avent',
+        [{ type: 'rubrique', niveau: 'usage_courant',
+           fr: 'Cantique latin de l’Avent, chanté hors de la liturgie, qui paraphrase les grandes antiennes « Ô » du Magnificat. Partition transcrite sur GregoBase, non relue sur un livre imprimé.' }]
+          .concat(EMMANUEL.map(function (s) { return texte(s, EMMANUEL_REFRAIN); }))),
+
+      /* ---------------- Carême et Passion (phase 8) ---------------- */
+      chant('attende-domine', CAREME, 'Atténde, Dómine', 'Attende, Domine',
+        'Carême ; salut du Saint-Sacrement',
+        refrainEtStrophes(ATTENDE, ATTENDE_VERSETS)),
+      chant('ubi-caritas', CAREME, 'Ubi cáritas', 'Ubi caritas',
+        'Jeudi saint, au lavement des pieds',
+        [texte(UBI_CARITAS), texte(UBI_CARITAS_VERSETS[0]), reprise(UBI_CARITAS),
+         texte(UBI_CARITAS_VERSETS[1]), reprise(UBI_CARITAS), texte(UBI_CARITAS_VERSETS[2], AMEN)]),
+      chant('vexilla-regis', CAREME, 'Vexílla Regis', 'Vexilla Regis',
+        'Temps de la Passion, hymne des vêpres',
+        strophes(VEXILLA_REGIS, AMEN)),
+      chant('o-vos-omnes', CAREME, 'O vos omnes', 'O vos omnes',
+        'Samedi saint, répons de l’office des Ténèbres',
+        [texte({ la: 'O vos omnes, qui transítis per viam, atténdite, et vidéte : Si est dolor símilis sicut dolor meus.',
+                 fr: 'Ô vous tous qui passez par le chemin, regardez et voyez s’il est une douleur semblable à ma douleur.' }),
+         { type: 'texte', signe: 'versicule', la: 'Atténdite, univérsi pópuli, et vidéte dolórem meum.', fr: 'Regardez, vous tous, peuples, et voyez ma douleur.' },
+         reprise({ la: 'Si est dolor símilis sicut dolor meus.', fr: 'S’il est une douleur semblable à ma douleur.' })]),
+
+      /* ---------------- Temps pascal et Pentecôte (phase 8) ---------------- */
+      chant('victimae-paschali', PAQUES, 'Víctimæ pascháli laudes', 'Victimæ paschali laudes',
+        'Pâques et son octave, séquence de la messe',
+        strophes(VICTIMAE, AMEN_ALLELUIA)),
+      chant('veni-creator', PAQUES, 'Veni, Creátor', 'Veni, Creator',
+        'Pentecôte, vêpres et tierce',
+        [{ type: 'rubrique', niveau: 'rubrique', fr: 'On se met à genoux pendant la première strophe.' }]
+          .concat(strophes(VENI_CREATOR, AMEN))),
+      chant('confirma-hoc', PAQUES, 'Confírma hoc, Deus', 'Confirma hoc, Deus',
+        'Confirmation, après l’onction du saint chrême',
+        [texte(CONFIRMA), texte(GLORIA_PATRI), texte(SICUT_ERAT), reprise(CONFIRMA)]),
+
+      /* ---------------- Office divin (phase 8) ---------------- */
+      chant('magnificat', OFFICE, 'Magníficat', 'Magnificat',
+        'Vêpres, cantique de la Sainte Vierge ; huitième ton, terminaison G',
+        [{ type: 'rubrique', niveau: 'rubrique',
+           fr: 'On le chante debout, entre l’antienne du jour et sa reprise, et l’on se signe au premier verset. Les deux premiers versets sont notés ; les autres se chantent sur la mélodie du second.' }]
+          .concat(MAGNIFICAT.map(function (s) { return texte(s); }))),
+      chant('lucis-creator', OFFICE, 'Lucis Creátor óptime', 'Lucis Creator optime',
+        'Dimanche, hymne des vêpres',
+        strophes(LUCIS_CREATOR, AMEN)),
+      chant('iam-sol-recedit', OFFICE, 'Iam sol recédit ígneus', 'Iam sol recedit igneus',
+        'Samedi, hymne des vêpres',
+        strophes(IAM_SOL, AMEN)),
+      chant('iesu-decus-angelicum', OFFICE, 'Iesu, decus angélicum', 'Iesu, decus angelicum',
+        'Saint Nom de Jésus, hymne des laudes',
+        strophes(IESU_DECUS, AMEN)),
+
+      /* ---------------- Prières chantées (phase 8) ---------------- */
+      chant('sancte-michael', PRIERES, 'Sancte Míchael Archángele', 'Sancte Michael Archangele',
+        'Prière de Léon XIII, dite après la messe basse ; mélodie des Cantus varii franciscains (1902)',
+        [texte(SANCTE_MICHAEL)]),
+      chant('da-pacem', PRIERES, 'Da pacem, Dómine', 'Da pacem, Domine',
+        'Pour la paix ; salut du Saint-Sacrement',
+        [texte(DA_PACEM)])
     ]
   };
 })();

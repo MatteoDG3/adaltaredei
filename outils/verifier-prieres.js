@@ -35,12 +35,12 @@ var vm = require('vm');
 var CHAMPS_RUBRIQUE = ['id', 'fr', 'prieres'];
 var CHAMPS_PRIERE = ['id', 'la', 'fr', 'origine', 'elements'];
 var CHAMPS_ELEMENT = {
-  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction'],
+  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction', 'gregorien'],
   rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
   renvoi: ['type', 'cible', 'la', 'fr'],
   invocations: ['type', 'lignes', 'repons'],
   mysteres: ['type', 'formule', 'ordinaux', 'series', 'dizaine'],
-  intertitre: ['type', 'fr'],
+  intertitre: ['type', 'fr', 'gregorien'],
   questions: ['type', 'titre', 'lignes']
 };
 var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
@@ -220,6 +220,7 @@ module.exports = function (erreur, avertir) {
   function controlerElement(el, oe) {
       if (!CHAMPS_ELEMENT[el.type]) { erreur(oe + ' : type invalide « ' + el.type + ' »'); return; }
       champs(el, CHAMPS_ELEMENT[el.type], oe);
+      if ('gregorien' in el && el.gregorien !== true) erreur(oe + ' : gregorien vaut true (élément affiché seulement en grégorien)');
       if (el.type === 'invocations') { controlerInvocations(el, oe); return; }
       if (el.type === 'mysteres') { controlerMysteres(el, oe); return; }
       if (el.type === 'questions') {

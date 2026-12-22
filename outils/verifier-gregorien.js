@@ -53,7 +53,13 @@ var SECTIONS = {
   chants: { fichier: 'js/gregorien/chants.js', variable: 'GREGORIEN_CHANTS', page: 'chants.html' }
 };
 
-var CHAMPS_PARTITION = ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces', 'ref', 'note', 'lecture', 'hauteurDo'];
+var CHAMPS_PARTITION = ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces', 'ref', 'note', 'lecture', 'hauteurDo', 'omis'];
+/* Début du fichier source omis (champ omis : recopié pour la comparaison,
+   jamais affiché), accordé ancre par ancre par l'utilisateur, avec la date */
+var OMISSIONS_ACCORDEES = {
+  // Pater noster du Missel : sans Per ómnia… audémus dícere (demande du 22/12)
+  'pater-noster': '2026-12-22'
+};
 /* Lecture audio (js/chant-player.js) : note du do imposée, et pièces lues
    séparément ; même valeur pour toutes les partitions d'une ancre */
 var NOMS_DO = ['do', 'ré♭', 'ré', 'mi♭', 'mi', 'fa', 'fa♯', 'sol', 'la♭', 'la', 'si♭', 'si'];
@@ -77,7 +83,9 @@ var DOCUMENTS_ACCORDES = {
    origine.livre le dit (« sans livre vérifié ») et n'a pas d'année */
 var GREGOBASE_ACCORDES = {
   // Messe royale de Henry Du Mont, série de Joanna M. Kaczor (choix de l'utilisateur)
-  7921: '2026-12-22', 7936: '2026-12-22', 7917: '2026-12-22', 7945: '2026-12-22', 7937: '2026-12-22', 7916: '2026-12-22'
+  7921: '2026-12-22', 7936: '2026-12-22', 7917: '2026-12-22', 7945: '2026-12-22', 7937: '2026-12-22', 7916: '2026-12-22',
+  // Veni, veni, Emmánuel (demande de l'utilisateur : « ne limite pas tes sources »)
+  7426: '2026-12-22'
 };
 /* Livres refusés : éditions postérieures à 1962 */
 var LIVRES_REFUSES = /triplex|novum|gregorian missal|liber cantualis|graduale simplex|1974|ordo cantus missae/i;
@@ -236,7 +244,9 @@ module.exports = function (erreur, avertir) {
      et une seconde ligne de paroles entre crochets ([De-], Ite XII) ne sont
      pas des paroles. */
   function paroles(gabc) {
-    return gabc.replace(/<alt>[^<]*<\/alt>/g, '')
+    return gabc.replace(/<sp>'?([ao]e|[æœaeiouy])<\/sp>/gi, '$1')   // voyelle spéciale (<sp>'ae</sp> : ǽ), qu'exsurge affiche
+      .replace(/<alt>[^<]*<\/alt>/g, '')
+      .replace(/(^|\s)[ARV]\/\.?(?=\s|\()/g, '$1')   // signe « R/. » écrit en clair (Pater du Missel), qu'exsurge rend ℟
       .replace(/<eu>[\s\S]*?<\/eu>/g, '')        // terminaison du ton psalmodique (E u o u a e de l'O sacrum) : pas une parole
       .replace(/<v>[^<]*<\/v>/g, '')          // code LaTeX (espacement), sans texte
       .replace(/\[[^\]]*\](?=[^(]*\()/g, '')   // [texte] avant les notes : seconde ligne de paroles (Deo grátias de l'Ite XII)
@@ -316,6 +326,7 @@ module.exports = function (erreur, avertir) {
   /* GABC entier d'une partition : en-tête, clé, puis les pièces à la suite */
   function gabcEntier(p) {
     return String(p.entete || '') + '\n%%\n(' + p.cle + ') ' +
+      (p.omis ? p.omis + '\n' : '') +
       (Array.isArray(p.pieces) ? p.pieces : []).map(function (x) { return x && x.gabc || ''; }).join('\n');
   }
   /* En-tête comparé sans les lignes de commentaire GABC (« % » : adresse de
@@ -340,9 +351,10 @@ module.exports = function (erreur, avertir) {
      retrait du code LaTeX <v>…</v>, consigne de mise en page de Gregorio sans
      texte du livre, qu'exsurge afficherait (« \kern 6mm » de l'Ite XII) ; retrait de
      la mention anglaise « at Mass only. » du Lauda Sion (une rubrique française
-     la dit) */
+     la dit) ; « Repeat the Ant. » du Confírma hoc (la reprise est écrite en
+     entier) */
   function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
-  function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' ').replace(/<v>[^<]*<\/v>/g, '').replace(/<i>at Mass only\.<\/i>/g, ''); }
+  function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' ').replace(/<v>[^<]*<\/v>/g, '').replace(/<i>at Mass only\.<\/i>/g, '').replace(/<i>Repeat the Ant\. *<\/i> */g, ''); }
 
   function comparer(p, ou, fichier) {
     // Code LaTeX <v>…</v> ôté avant la découpe : il peut contenir une parenthèse
@@ -385,6 +397,7 @@ module.exports = function (erreur, avertir) {
       bilan.partitions++;
       if (!p || typeof p !== 'object') { erreur(ou + ' : partition invalide'); return; }
       Object.keys(p).forEach(function (k) { if (CHAMPS_PARTITION.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
+      if ('omis' in p && (typeof p.omis !== 'string' || !p.omis.trim() || !OMISSIONS_ACCORDEES[p.ancre])) erreur(ou + ' : omis (début du fichier source non affiché) seulement là où l’utilisateur l’a accordé (OMISSIONS_ACCORDEES)');
       ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces'].forEach(function (k) { if (!p[k]) erreur(ou + ' : champ « ' + k + ' » manquant'); });
       if (p.cle && !/^[cf]b?[1-4]$/.test(p.cle)) erreur(ou + ' : cle doit être une clé GABC (c3, f4…), sans parenthèses');
       if (p.entete && /%%/.test(p.entete)) erreur(ou + ' : entete s’arrête avant « %% »');
@@ -485,7 +498,8 @@ module.exports = function (erreur, avertir) {
           if (LIVRES_REFUSES.test(o.livre || '')) erreur(ou + ' : livre postérieur à 1962 (« ' + o.livre + ' »)');
           if (o.type === 'gregobase') {
             if (!(Number.isInteger(o.numero) && o.numero > 0)) erreur(ou + ' : origine.numero doit être le numéro GregoBase (entier)');
-            if (o.fichier && o.fichier !== 'gregobase-' + o.numero + '.gabc') erreur(ou + ' : origine.fichier doit s’appeler « gregobase-' + o.numero + '.gabc »');
+            // Chant GregoBase en plusieurs éléments (versets du Roráte) : gregobase-<numéro>-<élément>.gabc
+            if (o.fichier && o.fichier !== 'gregobase-' + o.numero + '.gabc' && !(o.fichier.indexOf('gregobase-' + o.numero + '-') === 0 && /-\d+\.gabc$/.test(o.fichier))) erreur(ou + ' : origine.fichier doit s’appeler « gregobase-' + o.numero + '.gabc » (ou « gregobase-' + o.numero + '-<élément>.gabc »)');
           }
           if (o.type === 'photo') {
             if (!/^\d{4}-\d{2}-\d{2}$/.test(o.validation || '')) erreur(ou + ' : origine.validation est la date de validation, AAAA-MM-JJ');

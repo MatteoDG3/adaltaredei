@@ -1263,6 +1263,9 @@ div.fenetre {
   font-style: italic;
   color: var(--encre-douce);
 }
+/* Éléments propres au grégorien (data-gregorien-seul : Pater noster de la
+   messe chantée) : masqués hors de l'affichage « Grégorien » */
+body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
 
 /* Actes : lien « Traduction du latin » sous le texte, en rubrique comme
    « Introït du jour » dans l'Ordinaire du Missel (seulement si le navigateur
@@ -1584,7 +1587,19 @@ var PRIERES_USUELLES = (function () {
             fr: 'Notre Père, qui êtes aux cieux, que votre Nom soit sanctifié, que votre règne arrive, que votre volonté soit faite, sur la terre comme au ciel.' },
           { type: 'texte',
             la: 'Panem nostrum quotidiánum da nobis hódie ; et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris ; et ne nos indúcas in tentatiónem, sed líbera nos a malo. Amen.',
-            fr: 'Donnez-nous aujourd’hui notre pain de chaque jour ; pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés ; et ne nous laissez pas succomber à la tentation, mais délivrez-nous du mal. Ainsi soit-il.' }
+            fr: 'Donnez-nous aujourd’hui notre pain de chaque jour ; pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés ; et ne nous laissez pas succomber à la tentation, mais délivrez-nous du mal. Ainsi soit-il.' },
+          /* Affichage « Grégorien » seul (gregorien: true) : le Pater de la
+             messe chantée, ton solennel du Missel de 1962, à partir de Pater
+             noster (demande de l'utilisateur, 22/12) ; textes et
+             français de l'Ordinaire du Missel (demande de l'utilisateur,
+             22/12/2026) */
+          { type: 'intertitre', fr: 'À la messe chantée, ton solennel', gregorien: true },
+          { type: 'texte', gregorien: true,
+            la: 'Pater noster, qui es in cælis : Sanctificétur nomen tuum : Advéniat regnum tuum : Fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum quotidiánum da nobis hódie : Et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris. Et ne nos indúcas in tentatiónem.',
+            fr: 'Notre Père, qui êtes aux cieux, que votre Nom soit sanctifié, que votre règne arrive, que votre volonté soit faite, sur la terre comme au ciel. Donnez-nous aujourd’hui notre pain de chaque jour, pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés, et ne nous laissez pas succomber à la tentation.' },
+          { type: 'texte', signe: 'repons', gregorien: true,
+            la: 'Sed líbera nos a malo.',
+            fr: 'Mais délivrez-nous du mal.' }
         ]
       },
       {
@@ -4864,15 +4879,22 @@ var Textes = (function () {
     return Textes.rendreTexte(el, '');
   }
 
-  function rendreListe(elements) { return elements.map(rendreElement).join(''); }
+  /* Hors de la vue seule (prière appelée par une autre), les éléments
+     propres au grégorien (gregorien: true) ne paraissent pas */
+  function rendreListe(elements) {
+    return elements.filter(function (el) { return !el.gregorien; }).map(rendreElement).join('');
+  }
 
   /* Éléments d'une prière. Dans sa vue seule (numeroter), chacun porte son
      numéro dans la liste, data-element="<numéro>" : js/gregorien.js y place
-     la partition de l'élément. */
+     la partition de l'élément. Un élément propre au grégorien (gregorien:
+     true : Pater noster de la messe chantée) porte aussi data-gregorien-seul,
+     que css/prieres.css masque hors de l'affichage « Grégorien ». */
   function rendreElements(priere, numeroter) {
     if (!numeroter) return rendreListe(priere.elements);
     return priere.elements.map(function (el, i) {
-      return rendreElement(el).replace(/^<([a-z0-9]+)/, '<$1 data-element="' + i + '"');
+      var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
+      return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
     }).join('');
   }
 
@@ -5611,6 +5633,26 @@ book: The Liber Usualis, 1961;`,
     cle: 'c3',
     pieces: [
       { element: 1, gabc: String.raw`1. De(i) pro(hi)fún(i)dis(i) cla(i)má(i)vi(i) <i>ad</i>(h) <i>te</i>(i) <b>Dó</b>(j)mi(ir)ne :(i.) *(:) Dó(i)mi(i)ne(i) ex(i)áu(i)<i>di</i>(h) <i>vo</i>(i)<i>cem</i>(j) <b>me</b>(h fr)am.(fg..) (::)` }
+    ]
+  },
+  {
+    ancre: 'pater-noster',
+    titre: 'Pater noster, ton solennel du Missel',
+    origine: { type: 'gregobase', numero: 18383, livre: 'Missale Romanum, 1962', fichier: 'gregobase-18383.gabc' },
+    entete: String.raw`name: Pater Noster;
+office-part: Toni Communes;
+book: Missale Romanum, 1962;
+transcriber: Leonardo Kimura;`,
+    cle: 'c3',
+    // Début du fichier non affiché : Per ómnia… audémus dícere (demande de l’utilisateur, 22/12)
+    omis: String.raw`Per(c) óm(e)ni(f)a(f) sǽ(g)cu(f)la(f) sæ(e)cu(f)ló(fe)rum.(e)   R/.(::)
+
+A(e)men.(ef) (::)
+
+O(f)ré(ef)mus:(f) (:) Præ(f)cép(f)tis(f) sa(f)lu(f)tá(f)ri(f)bus(f) mó(f)ni(e)ti,(e) (;) et(e) di(f)ví(g)na(g) in(g)sti(g)tu(g)ti(g)ó(g)ne(f) for(g)má(f)ti,(e) (;) au(f)dé(ef)mus(g) dí(fg)ce(f)re:(f) (::z)`,
+    pieces: [
+      { element: 3, gabc: String.raw`Pa(e)ter(f) no(g)ster,(g) (,) qui(f) es(h) in(g) cæ(f)lis:(e) (;) San(f)cti(e)fi(f)cé(g)tur(fe) no(ef)men(g) tu(fg)um:(f) (:) Ad(g)vé(h)ni(g)at(g) re(f)gnum(g) tu(f)um:(e) (:) Fi(g)at(g) vo(f)lún(g)tas(f) tu(f)a,(e) (;) si(f)cut(e) in(f) cæ(g)lo,(fe) (,) et(ef) in(g) ter(fg)ra.(f) (:) Pa(e)nem(f) no(g)strum(g) quo(g)ti(f)di(g)á(h)num(g) (,) da(g) no(f)bis(g) hó(f)di(e)e:(e) (:) Et(f) di(e)mít(f)te(g) no(h)bis(g) dé(g)bi(f)ta(g) no(f)stra,(e) (;) si(f)cut(e) et(f) nos(g) di(f)mít(g)ti(f)mus(f) de(e)bi(f)tó(g)ri(f)bus(e) no(f)stris.(f) (:) Et(e) ne(f) nos(g) in(g)dú(h)cas(g) in(g) ten(g)ta(f)ti(g)ó(gf)nem.(f)   R/.(::)` },
+      { element: 4, gabc: String.raw`Sed(e) lí(f)be(f)ra(f) nos(f) a(g) ma(fe)lo.(e) (::)` }
     ]
   }
 ];

@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '55bfc951dfd4';
+const VERSION = '996ec510655d';
 const FICHIERS = [
   ['./ceremonial.html', '22480a32da72'],
   ['./chants.html', '624fec1c2445'],
@@ -42,7 +42,7 @@ const FICHIERS = [
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', '0a8bdd788d9d'],
   ['./css/ordo.css', '0c5d83311cac'],
-  ['./css/prieres.css', 'b9ce9b7312df'],
+  ['./css/prieres.css', '7ea8473f8785'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
   ['./fonts/eb-garamond-romain.woff2', 'd92a036bd165'],
@@ -60,7 +60,7 @@ const FICHIERS = [
   ['./js/chants.js', '061c713d7ff1'],
   ['./js/chants/autres.js', '1748c542c876'],
   ['./js/chants/chants.js', '75fe5f10798a'],
-  ['./js/chants/gregoriens.js', '039352771dc0'],
+  ['./js/chants/gregoriens.js', '51a9bd294871'],
   ['./js/chants/kyriale.js', 'cec8d3bc91d5'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
   ['./js/donnees-missel/ordinaire.js', '1e0ba691abd3'],
@@ -85,15 +85,15 @@ const FICHIERS = [
   ['./js/donnees/solennelle.js', '37bc83607c32'],
   ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
   ['./js/gregorien.js', '8a539bf4ff02'],
-  ['./js/gregorien/chants.js', '2415d71d73c0'],
-  ['./js/gregorien/prieres.js', '4dbeb3f418c1'],
+  ['./js/gregorien/chants.js', '9b8efd3d1cd1'],
+  ['./js/gregorien/prieres.js', 'aeb4d7e5c766'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '175cb249599f'],
   ['./js/ordo/index-missel.js', '62da68cac7a7'],
   ['./js/ordo/ordo.js', '4340db953108'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
-  ['./js/prieres.js', 'b90f6c27b3aa'],
+  ['./js/prieres.js', '96a2511c8c2a'],
   ['./js/prieres/benedictions.js', '80d8b3a84c26'],
   ['./js/prieres/communion.js', '53bb9faa0732'],
   ['./js/prieres/jour-et-annee.js', '128215ba78e3'],
@@ -102,7 +102,7 @@ const FICHIERS = [
   ['./js/prieres/pretre.js', 'db61b76b46be'],
   ['./js/prieres/prieres.js', '90e618b178c7'],
   ['./js/prieres/rosaire.js', '0ed3753607f1'],
-  ['./js/prieres/usuelles.js', 'f07e698eda35'],
+  ['./js/prieres/usuelles.js', '6869807a7925'],
   ['./js/textes.js', 'f42bb825938d'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],

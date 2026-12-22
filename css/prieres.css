@@ -161,6 +161,9 @@
   font-style: italic;
   color: var(--encre-douce);
 }
+/* Éléments propres au grégorien (data-gregorien-seul : Pater noster de la
+   messe chantée) : masqués hors de l'affichage « Grégorien » */
+body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
 
 /* Actes : lien « Traduction du latin » sous le texte, en rubrique comme
    « Introït du jour » dans l'Ordinaire du Missel (seulement si le navigateur

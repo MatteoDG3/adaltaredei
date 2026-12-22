@@ -211,15 +211,22 @@
     return Textes.rendreTexte(el, '');
   }
 
-  function rendreListe(elements) { return elements.map(rendreElement).join(''); }
+  /* Hors de la vue seule (prière appelée par une autre), les éléments
+     propres au grégorien (gregorien: true) ne paraissent pas */
+  function rendreListe(elements) {
+    return elements.filter(function (el) { return !el.gregorien; }).map(rendreElement).join('');
+  }
 
   /* Éléments d'une prière. Dans sa vue seule (numeroter), chacun porte son
      numéro dans la liste, data-element="<numéro>" : js/gregorien.js y place
-     la partition de l'élément. */
+     la partition de l'élément. Un élément propre au grégorien (gregorien:
+     true : Pater noster de la messe chantée) porte aussi data-gregorien-seul,
+     que css/prieres.css masque hors de l'affichage « Grégorien ». */
   function rendreElements(priere, numeroter) {
     if (!numeroter) return rendreListe(priere.elements);
     return priere.elements.map(function (el, i) {
-      return rendreElement(el).replace(/^<([a-z0-9]+)/, '<$1 data-element="' + i + '"');
+      var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
+      return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
     }).join('');
   }
 

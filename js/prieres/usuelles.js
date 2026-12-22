@@ -55,7 +55,19 @@ var PRIERES_USUELLES = (function () {
             fr: 'Notre Père, qui êtes aux cieux, que votre Nom soit sanctifié, que votre règne arrive, que votre volonté soit faite, sur la terre comme au ciel.' },
           { type: 'texte',
             la: 'Panem nostrum quotidiánum da nobis hódie ; et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris ; et ne nos indúcas in tentatiónem, sed líbera nos a malo. Amen.',
-            fr: 'Donnez-nous aujourd’hui notre pain de chaque jour ; pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés ; et ne nous laissez pas succomber à la tentation, mais délivrez-nous du mal. Ainsi soit-il.' }
+            fr: 'Donnez-nous aujourd’hui notre pain de chaque jour ; pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés ; et ne nous laissez pas succomber à la tentation, mais délivrez-nous du mal. Ainsi soit-il.' },
+          /* Affichage « Grégorien » seul (gregorien: true) : le Pater de la
+             messe chantée, ton solennel du Missel de 1962, à partir de Pater
+             noster (demande de l'utilisateur, 22/12) ; textes et
+             français de l'Ordinaire du Missel (demande de l'utilisateur,
+             22/12/2026) */
+          { type: 'intertitre', fr: 'À la messe chantée, ton solennel', gregorien: true },
+          { type: 'texte', gregorien: true,
+            la: 'Pater noster, qui es in cælis : Sanctificétur nomen tuum : Advéniat regnum tuum : Fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum quotidiánum da nobis hódie : Et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris. Et ne nos indúcas in tentatiónem.',
+            fr: 'Notre Père, qui êtes aux cieux, que votre Nom soit sanctifié, que votre règne arrive, que votre volonté soit faite, sur la terre comme au ciel. Donnez-nous aujourd’hui notre pain de chaque jour, pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés, et ne nous laissez pas succomber à la tentation.' },
+          { type: 'texte', signe: 'repons', gregorien: true,
+            la: 'Sed líbera nos a malo.',
+            fr: 'Mais délivrez-nous du mal.' }
         ]
       },
       {
