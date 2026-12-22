@@ -30,13 +30,13 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '10e4f5ff64f0';
+const VERSION = 'ed4224b9909c';
 const FICHIERS = [
   ['./ceremonial.html', '22480a32da72'],
   ['./chants.html', 'da9d450a9f7a'],
   ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '01fd0471392d'],
-  ['./css/chants.css', '8475926f5206'],
+  ['./css/chants.css', '7d31e03bc779'],
   ['./css/commun.css', 'c9a30f8139d0'],
   ['./css/gregorien.css', 'e40a7ef75777'],
   ['./css/installer.css', 'ee70441d68d5'],
@@ -57,10 +57,10 @@ const FICHIERS = [
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/chant-player.js', 'ac5100ee3956'],
-  ['./js/chants.js', 'df1b1b485420'],
+  ['./js/chants.js', '061c713d7ff1'],
   ['./js/chants/autres.js', '1748c542c876'],
-  ['./js/chants/chants.js', '40d3cf2b753c'],
-  ['./js/chants/gregoriens.js', 'e7866650ef16'],
+  ['./js/chants/chants.js', '9e4c19d8f27c'],
+  ['./js/chants/gregoriens.js', '75a7de0c92bd'],
   ['./js/chants/kyriale.js', 'cec8d3bc91d5'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
   ['./js/donnees-missel/ordinaire.js', '1e0ba691abd3'],
@@ -85,7 +85,7 @@ const FICHIERS = [
   ['./js/donnees/solennelle.js', '37bc83607c32'],
   ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
   ['./js/gregorien.js', '8a539bf4ff02'],
-  ['./js/gregorien/chants.js', 'e1ff4123c426'],
+  ['./js/gregorien/chants.js', '9cfa08340702'],
   ['./js/gregorien/prieres.js', '4dbeb3f418c1'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '175cb249599f'],

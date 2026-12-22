@@ -2591,5 +2591,141 @@ transcriber: Joanna M. Kaczor;`,
     pieces: [
       { element: 19, gabc: String.raw`I-[De-](d.0f!gh)te,[o](h.) (,) (kv.jkh.jvIHGh.) (,) (hvGFEfd/gf) mis-[grá-](e)sa[ti-](d) est.[as.](d.) (::)` }
     ]
+  },
+  {
+    ancre: 'alma-redemptoris-mater',
+    titre: 'Alma Redemptóris Mater, ton solennel, mode V',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2238, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2238.gabc' },
+    entete: String.raw`name: Alma Redemptoris;
+office-part: Antiphona;
+mode: 5;
+annotation: Ant.;
+annotation: 5.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'cb3',
+    pieces: [
+      { element: 2, gabc: String.raw`AL(d.0f!gwhhv//ikkvJ'IH'Ghih'h)ma(fef.) <clear>*(,) Red(h)em(h')ptó(d)ris(ef) Ma(gvED)ter,(d.) (;) quae(h) pér(jk)vi(ih)a(gh) cae(h)li(h.) (,) por(de!fg)ta(f) ma(h.d!ewf'!gv)nes,(f.) (::) Et(k) stel(jki'ih~)la(g) ma(hif)ris,(f.) (;) suc(d)cúr(eg)re(g') ca(g)dén(fge'e[ll:1]d~)ti(d.) (,) súr(h')ge(h)re(h') qui(g) cu(hih)rat(gf) pó(e')pu(f)lo :(f.) (::) Tu(kvIH) quae(k') ge(j)nu(kl)í(kj)sti,(i_[oh:h]h_[oh:h]) (,) na(gh)tú(hvGF)ra(f') mi(g)rán(fge'e[ll:1]d~)te,(d.) (;) tu(d)um(ef) san(f)ctum(fe~) Ge(gf)ni(e[ll:1]d)tó(e)rem :(d.) (::) Vir(kvIG'h)go(h.) pri(hfgvE'D)us(d.) (,) ac(h) po(jk)sté(ih)ri(gh)us,(h.) (;) Ga(h')bri(h)é(hg)lis(f) ab(gh) o(hg)re(e_[oh:h][ll:1]d_[oh:h]) (,) su(d)mens(ef) il(g)lud(e[ll:1]d) A(ef)ve,(f.) *(,) pec(h)ca(g')tó(h)rum(de) mi(f')se(e)ré(d.)re.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'alma-redemptoris-mater',
+    titre: 'Alma Redemptóris Mater, ton simple, mode V',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1851, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1851.gabc' },
+    entete: String.raw`name: Alma Redemptoris (simple tone);
+office-part: Antiphona;
+mode: 5;
+annotation: Ant.;
+annotation: 5.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`A<sc>l</sc>(c_0!ef/gh)ma(g.) *() Red(g)em(g')ptó(h)ris(i') Ma(j)ter,(g.) (;) quae(e) pér(e')vi(e)a(f') cae(e)li(d') por(e)ta(f') ma(h)nes,(g.) (;) Et(h) stel(j)la(i') ma(h)ris,(g.) (;) suc(e)cúr(f')re(e) ca(d')dén(e)ti(g.) (;) súr(e)ge(f)re(g') qui(h) cu(j')rat(i) pó(k')pu(j)lo :(j.) (:) Tu(j) quae(i') ge(j)nu(j')í(k)sti,(g'_[oh:h]) (;) na(j)tú(i')ra(h) mi(g')rán(f)te,(e.) (;) tu(e)um(e) san(h')ctum(g) Ge(f')ni(e)tó(de)rem :(fe..) (:) Vir(j)go(i') pri(h)us(g'_[oh:h]) ac(h) po(g)sté(e')ri(f)us,(g.) (;) Ga(h)bri(h)é(j')lis(h) ab(g') o(f)re(e'_[oh:h]) (;) su(f)mens(e') il(g)lud(g') A(h)ve,(g.) (;) pec(j)ca(i')tó(j)rum(hg) mi(h)se(f)ré(e[ll:1]d)re.(c.) (::)` }
+    ]
+  },
+  {
+    ancre: 'ave-regina-caelorum',
+    titre: 'Ave Regína cælórum, ton solennel, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2602, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2602.gabc' },
+    entete: String.raw`name: Ave Regina caelorum;
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c2',
+    pieces: [
+      { element: 2, gabc: String.raw`A(exfvED'e)ve(cdf.) *(,) Re(f)gí(gh)na(hgi) cae(hvGF)ló(ghf)rum,(f.) (;) A(exfvED'e)ve(cdf.) (,) Dó(f)mi(gh)na(hgi) An(hg~)ge(f)ló(ghf)rum :(f.) (::) Sal(f!gwh'!iv)ve(h) ra(ji)dix,(hvGF) sal(g')ve(h) por(gf~)ta,(f.) (;) Ex(f) qua(eyef) mun(fvDC'f)do(f'_) (,) lux(f) est(gh) or(ivHG'g)ta :(f.) (::) Gau(f)de(hj) Vir(ji)go(hvGF) glo(g')ri(h)ó(gf)sa,(f.) (;) Su(f)per(eyef) o(fvDC'f)mnes(f'_) (,) spe(f)ci(gh)ó(ivHG'g)sa :(f.) (::) Va(fh/jijIH)le,(h.) (,) o(j) val(ih)de(hg) de(f)có(gh)ra,(h.) (;) Et(ih~) pro(g) no(ghf)bis(f.) (,) Chri(gvFD'C)stum(f'_) *() ex(f)ó(ghf/ggf)ra.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'ave-regina-caelorum',
+    titre: 'Ave Regína cælórum, ton simple, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2153, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2153.gabc' },
+    entete: String.raw`name: Ave Regina caelorum (simple tone);
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`A(f)ve(e') Re(d)gí(c')na(d) cae(f')ló(g)rum,(f.) *(;) A(h')ve(j) Dó(ixi')mi(g)na(h') An(g)ge(f')ló(h)rum :(g.) (;) Sal(f)ve(e') ra(d)dix,(c') sal(d)ve(f') por(g)ta,(f'_) (;) Ex(h) qua(g') mun(ixi)do(h') lux(g) est(d') or(g)ta :(f.) (:) Gau(f)de(g') Vir(h)go(h') glo(g)ri(h')ó(ixi)sa,(h'_) (;) Su(j)per(ixi') o(h)mnes(g') spe(f)ci(d')ó(g)sa :(f.) (:) Va(ixi)le,(h') o(g) val(ixi)de(h') de(g)có(f!gwh)ra,(h.) (;) Et(j) pro(ixi) no(ixijk)bis(h'_) Chri(h)stum(g') ex(f)ó(gg)ra.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'regina-caeli',
+    titre: 'Regína cæli, ton solennel, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1976, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1976.gabc' },
+    entete: String.raw`name: Regina caeli;
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'cb4',
+    pieces: [
+      { element: 2, gabc: String.raw`RE(f)gí(g')na(f) cae(gh)li(h.) *(,) lae(i)tá(hgivHF'gf.0/hg/hf/ggf)re,(f'_) (,) al(i)le(gf)lú(gh){ia} :(f.) (::) Qui(f)a(j'_) quem(jkkj) me(ih)ru(gf)í(gh)sti(h.) (,) por(iii'1g//ijf'/gf.0)(,)(iii'1g//ijf'/gf.0/ghgh)tá(f_[oh:h]g_[oh:h]f_[oh:h])re,(f.) (,) al(ih~)le(gf/gh//fhG'F)lú(ef){ia} :(f.) (::) Re(i)sur(j')ré(kj'ji)xit,(j'_) (,) sic(j)ut(f') di(g)xit,(f.) (,) al(ih~)le(gi!jvjf)lú(gf~){ia} :(f.) (::) O(jj)ra(f) pro(gh) no(ih)bis(gvFE) De(gf)um,(f.) (;) al(f)le(fh!jkj'jvIGh.jvIHF'gf.0)<clear>*(;)(fh!jkj'jvIGh.jvIHF'gf.0)<clear>**(,)(giH'Gh)lú(f_[oh:h]g_[oh:h]f_[oh:h]){ia}.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'regina-caeli',
+    titre: 'Regína cæli, ton simple, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2290, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2290.gabc' },
+    entete: String.raw`name: Regina caeli (simple tone);
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`RE(f)gí(g)na(f') cae(g)li(h.) *() lae(ixi)tá(h)re,(g'_[oh:h]) al(ixi)le(h')lú(g){ia} :(f.) (;) Qui(f)a(j'_) quem(j) me(k')ru(j)í(ixi')sti(h) por(f')tá(g)re,(h'_) al(ixi)le(h')lú(g){ia} :(f.) (:) Re(j)sur(j')ré(k)xit,(j'_) sic(j)ut(f') di(g)xit,(f'_) <nlba>al(g)le(h')lú(ixi){ia} :</nlba>(j.) (;) O(j)ra(f) pro(g') no(ixi)bis(h') De(g)um,(f.) al(e)le(g)lú(gg){ia}.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'salve-regina',
+    titre: 'Salve Regína, ton solennel, mode I',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2715, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2715.gabc' },
+    entete: String.raw`name: Salve Regina;
+office-part: Antiphona;
+mode: 1;
+annotation: Ant.;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`SAl(hhgh)ve,(d.) *(,) Re(hg)gí(fe/fgf)na,(e[ll:1]d..) (;) ma(c)ter(d) mi(dc)se(d)ri(ef)cór(g)di(dec)ae :(d.) (::) Vi(hhgh)ta,(d.) (,) dul(hg)cé(fe/fgf)do,(e[ll:1]d..) (;) et(c) spes(d) no(ef)stra,(g.) (,) sal(dec)ve.(d.) (::) Ad(df) te(h') cla(g)má(gfh)mus,(e.) (;) éx(g)su(f)les,(edg.) (,) fí(c)li(d)i(edg) He(fe)vae.(d.) (::) Ad(df) te(h') su(j)spi(g)rá(gfg)mus,(h.) (;) ge(d)mén(fg~)tes(g') et(d) flen(fvED)tes(c.) (;) in(d) hac(dcf) la(gh)cri(g)má(fe)rum(g) val(fe~)le.(dcd.) (::) E(ffg){ia}(f) er(gh~)go,(h'_) (,) Ad(j)vo(g)cá(hvGF)ta(d') no(g)stra,(h.) (;) il(k)los(k) tu(ji/jk)os(h'_) (,) mi(k)se(j')ri(h)cór(gfh')des(g) ó(de)cu(f)los(evDC.) (;) ad(cd) nos(f) con(gf~)vér(dcd)te.(d.) (::) Et(d) Je(a)sum,(c_[ll:1]d) (,) be(d)ne(de)dí(e[ll:1]dd)ctum(c') fru(g)ctum(f) ven(e[ll:1]d~)tris(g) tu(fe)i,(dcd.) (;) no(ixdh'!iv)bis(h.) (,) post(hvGF) hoc(g') ex(d)sí(f)li(fe)um(dc__) (,) os(efe)tén(d.)de.(d.) (::) O(hhg/h!iwj) cle(ivHG)mens :(h.) (::) O(g.h!iwjji) pi(hg)a :(gh..) (::) O(hd__fvEDC'd) (,) (de!fg) dul(gf~)cis(g_[uh:l]h) *() Vir(d)go(c') Ma(d)rí(dgff)a.(e[ll:1]d..) (::)` }
+    ]
+  },
+  {
+    ancre: 'salve-regina',
+    titre: 'Salve Regína, ton simple, mode V',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2435, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2435.gabc' },
+    entete: String.raw`name: Salve Regina (simple tone);
+office-part: Antiphona;
+mode: 5;
+annotation: Ant.;
+annotation: 5.;
+book: The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`SAl(c)ve,(e) Re(g')gí(h)na,(g.) *() ma(h)ter(j') mi(i)se(h)ri(g)cór(h')di(g)ae :(g.) (;) Vi(j)ta,(g') dul(h)cé(ff)do,(d.) (;) et(e) spes(f) no(g')stra,(e) sal(e[ll:1]d)ve.(c.) (::) Ad(g) te(h) cla(i')má(j)mus,(g.) (;) éx(h)su(i)les,(j) fí(i')li(h)i(g') He(h)vae.(g.) (::) Ad(j) te(g') sus(h)pi(f')rá(d)mus,(e'_[oh:h]) (;) ge(e)mén(g')tes(h) et(j') flen(h)tes(g'_[oh:h]) (;) in(h) hac(g') la(f)cri(e')má(d)rum(e') val(d)le.(c.) (::) E(g){ia}(h') er(i)go,(j'_) Ad(g)vo(h')cá(j)ta(i') no(h)stra,(g.) (;) il(j)los(g') tu(h)os(f'_) mi(d)se(e')ri(f)cór(g')des(f) ó(h')cu(g)los(g'_[oh:h]) (` + '`' + String.raw`) ad(f) nos(e') con(d)vér(e[ll:1]d)te.(c.) (::) Et(g) Je(hi)sum,(jj) be(i)ne(g')dí(h)ctum(g') fru(g)ctum(h') ven(j)tris(i') tu(h)i,(g.) (;) no(c)bis(g'_[oh:h]) post(h) hoc(j') ex(i)sí(h')li(g)um(e'_[oh:h]) os(f)tén(e[ll:1]d)de.(c.) (::) O(e!fwg) cle(ee)mens :(c.) (::) O(g!hwi/ji) pi(hg)a :(g.) (::) O(jjj//ghf'fd) dul(ef)cis(g'_[oh:h]) *(;) Vir(c)go(f') Ma(e)rí(dc)a.(c.) (::)` }
+    ]
   }
 ];

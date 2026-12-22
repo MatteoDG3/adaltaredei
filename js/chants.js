@@ -79,10 +79,14 @@
   }
 
   /* Chaque élément porte son numéro dans la liste, data-element="<numéro>" :
-     js/gregorien.js y place la partition de l'élément. */
+     js/gregorien.js y place la partition de l'élément. Un élément propre au
+     grégorien (gregorien: true, par exemple le second ton d'une antienne)
+     porte aussi data-gregorien-seul : css/chants.css le masque dans les
+     autres affichages. */
   function rendreElements(chant) {
     return chant.elements.map(function (el, i) {
-      return rendreElement(el).replace(/^<([a-z0-9]+)/, '<$1 data-element="' + i + '"');
+      var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
+      return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
     }).join('');
   }
 

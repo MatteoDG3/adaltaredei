@@ -1253,6 +1253,11 @@ div.fenetre {
   }
 }
 
+/* Éléments propres au grégorien (data-gregorien-seul : intertitres des deux
+   tons d'une antienne, texte répété sous le second ton) : masqués dans les
+   affichages latin et français, latin seul, français seul */
+body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
+
 /* Affichage « Grégorien » : un chant sans partition le dit, en encre
    douce, sous son titre (le texte reste en latin) */
 .sans-partition { display: none; }
@@ -4208,15 +4213,101 @@ var CHANTS_KYRIALE = {
 /* =========================================================================
    gregoriens.js — Rubrique « Chants grégoriens » de la page des Chants
    -------------------------------------------------------------------------
-   Antiennes mariales et chants au Saint-Sacrement : à venir (phases 6 et 7).
-   Format : js/chants/chants.js.
+   Antiennes à la Sainte Vierge (phase 6) ; chants au Saint-Sacrement : à
+   venir (phase 7). Format : js/chants/chants.js.
+
+   Antiennes : texte latin du Liber Usualis de 1961 (graphies du site : æ,
+   i pour j). Français : Salve Regína et Regína cæli, version traditionnelle
+   (Beringer, Les Indulgences, 1905), comme dans les Prières ; Alma
+   Redemptóris Mater et Ave Regína cælórum, traduction rédigée pour le site.
+   Chaque antienne a ses deux mélodies du livre, ton solennel puis ton simple
+   (choix de l'utilisateur, 22/12/2026). Les intertitres des deux tons et le
+   texte répété sous le second ne paraissent que dans l'affichage « Grégorien »
+   (gregorien: true) : ailleurs, le texte se lit une fois.
    ========================================================================= */
 
-var CHANTS_GREGORIENS = {
-  id: 'chants-gregoriens',
-  fr: 'Chants grégoriens',
-  chants: []
-};
+var CHANTS_GREGORIENS = (function () {
+  'use strict';
+
+  /* Rubrique commune, d'après le Liber Usualis de 1961 */
+  var RUBRIQUE = {
+    type: 'rubrique', niveau: 'rubrique',
+    fr: 'Antienne à la Sainte Vierge selon le temps : elle conclut l’office du jour, après Complies, sauf aux trois derniers jours de la Semaine sainte et à l’office des morts.'
+  };
+
+  /* Une antienne : rubrique, puis le même texte sous ses deux tons */
+  function antienne(id, la, fr, usage, texte) {
+    return {
+      id: id,
+      groupe: 'Antiennes à la Sainte Vierge',
+      la: la,
+      fr: fr,
+      usage: usage,
+      elements: [
+        RUBRIQUE,
+        { type: 'intertitre', fr: 'Ton solennel', gregorien: true },
+        { type: 'texte', la: texte.la, fr: texte.fr },
+        { type: 'intertitre', fr: 'Ton simple', gregorien: true },
+        { type: 'texte', la: texte.la, fr: texte.fr, gregorien: true }
+      ]
+    };
+  }
+
+  return {
+    id: 'chants-gregoriens',
+    fr: 'Chants grégoriens',
+    chants: [
+      antienne('alma-redemptoris-mater', 'Alma Redemptóris Mater', 'Alma Redemptoris Mater',
+        'Des vêpres du samedi avant le premier dimanche de l’Avent aux secondes vêpres de la Purification (2 février)',
+        {
+          la: 'Alma Redemptóris Mater, quæ pérvia cæli porta manes,\n' +
+              'et stella maris, succúrre cadénti, súrgere qui curat, pópulo :\n' +
+              'tu quæ genuísti, natúra miránte, tuum sanctum Genitórem,\n' +
+              'Virgo prius ac postérius, Gabriélis ab ore sumens illud Ave, peccatórum miserére.',
+          fr: 'Sainte Mère du Rédempteur, porte du ciel toujours ouverte,\n' +
+              'étoile de la mer, venez au secours du peuple qui tombe et qui cherche à se relever ;\n' +
+              'vous qui avez enfanté, à l’émerveillement de la nature, votre saint Créateur,\n' +
+              'Vierge avant comme après, vous qui avez reçu de la bouche de Gabriel cet Ave, ayez pitié des pécheurs.'
+        }),
+      antienne('ave-regina-caelorum', 'Ave Regína cælórum', 'Ave Regina cælorum',
+        'Des complies du 2 février aux complies du mercredi saint',
+        {
+          la: 'Ave, Regína cælórum, ave, Dómina Angelórum :\n' +
+              'salve, radix, salve, porta, ex qua mundo lux est orta :\n' +
+              'gaude, Virgo gloriósa, super omnes speciósa :\n' +
+              'vale, o valde decóra, et pro nobis Christum exóra.',
+          fr: 'Salut, Reine des cieux ; salut, Souveraine des anges ;\n' +
+              'salut, racine ; salut, porte par qui la lumière s’est levée sur le monde.\n' +
+              'Réjouissez-vous, Vierge glorieuse, belle entre toutes ;\n' +
+              'salut, ô toute belle, et priez le Christ pour nous.'
+        }),
+      antienne('regina-caeli', 'Regína cæli', 'Regina cæli',
+        'Des complies du dimanche de Pâques aux complies du vendredi après la Pentecôte',
+        {
+          la: 'Regína cæli, lætáre, allelúia :\n' +
+              'quia quem meruísti portáre, allelúia,\n' +
+              'resurréxit, sicut dixit, allelúia.\n' +
+              'Ora pro nobis Deum, allelúia.',
+          fr: 'Reine du ciel, réjouissez-vous, alléluia ;\n' +
+              'parce que celui que vous avez mérité de porter dans votre sein, alléluia,\n' +
+              'est ressuscité comme il l’avait dit, alléluia.\n' +
+              'Priez Dieu pour nous, alléluia.'
+        }),
+      antienne('salve-regina', 'Salve Regína', 'Salve Regina',
+        'Des premières vêpres de la Sainte-Trinité à none du samedi avant le premier dimanche de l’Avent',
+        {
+          la: 'Salve, Regína, mater misericórdiæ, vita, dulcédo et spes nostra, salve.\n' +
+              'Ad te clamámus, éxsules fílii Hevæ ; ad te suspirámus, geméntes et flentes in hac lacrimárum valle.\n' +
+              'Éia ergo, advocáta nostra, illos tuos misericórdes óculos ad nos convérte. Et Iesum, benedíctum fructum ventris tui, nobis post hoc exsílium osténde.\n' +
+              'O clemens, o pia, o dulcis Virgo María.',
+          fr: 'Salut, ô notre Reine, Mère de miséricorde, notre vie, notre douceur et notre espérance, salut.\n' +
+              'Nous élevons nos cris vers vous, pauvres exilés, malheureux enfants d’Ève ; nous soupirons vers vous, gémissants et pleurants dans cette vallée de larmes.\n' +
+              'Allons donc, ô notre avocate, tournez vers nous vos yeux compatissants, et, après cet exil, montrez-nous Jésus, le fruit béni de votre sein,\n' +
+              'Ô clémente, ô miséricordieuse, ô douce Vierge Marie.'
+        })
+    ]
+  };
+})();
 
 </script>
   <script>
@@ -4267,6 +4358,8 @@ var CHANTS_AUTRES = {
                croix du prêtre ; le signe (℣ ou ℟) d'un élément seul est repris
      la, fr    texte seulement, sans champ missel : texte propre à la page
      signe     versicule (℣) ou repons (℟)
+     gregorien texte et intertitre : true pour un élément affiché seulement
+               dans l'affichage « Grégorien » (second ton d'une antienne)
      fr        rubrique et intertitre
      niveau    rubrique, usage_courant, a_verifier (avec ref : point G)
      ref, note, lien   comme dans le Missel (.claude/rules/missel.md)
@@ -4528,10 +4621,14 @@ var Textes = (function () {
   }
 
   /* Chaque élément porte son numéro dans la liste, data-element="<numéro>" :
-     js/gregorien.js y place la partition de l'élément. */
+     js/gregorien.js y place la partition de l'élément. Un élément propre au
+     grégorien (gregorien: true, par exemple le second ton d'une antienne)
+     porte aussi data-gregorien-seul : css/chants.css le masque dans les
+     autres affichages. */
   function rendreElements(chant) {
     return chant.elements.map(function (el, i) {
-      return rendreElement(el).replace(/^<([a-z0-9]+)/, '<$1 data-element="' + i + '"');
+      var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
+      return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
     }).join('');
   }
 
@@ -7274,6 +7371,142 @@ transcriber: Joanna M. Kaczor;`,
     cle: 'c4',
     pieces: [
       { element: 19, gabc: String.raw`I-[De-](d.0f!gh)te,[o](h.) (,) (kv.jkh.jvIHGh.) (,) (hvGFEfd/gf) mis-[grá-](e)sa[ti-](d) est.[as.](d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'alma-redemptoris-mater',
+    titre: 'Alma Redemptóris Mater, ton solennel, mode V',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2238, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2238.gabc' },
+    entete: String.raw`name: Alma Redemptoris;
+office-part: Antiphona;
+mode: 5;
+annotation: Ant.;
+annotation: 5.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'cb3',
+    pieces: [
+      { element: 2, gabc: String.raw`AL(d.0f!gwhhv//ikkvJ'IH'Ghih'h)ma(fef.) <clear>*(,) Red(h)em(h')ptó(d)ris(ef) Ma(gvED)ter,(d.) (;) quae(h) pér(jk)vi(ih)a(gh) cae(h)li(h.) (,) por(de!fg)ta(f) ma(h.d!ewf'!gv)nes,(f.) (::) Et(k) stel(jki'ih~)la(g) ma(hif)ris,(f.) (;) suc(d)cúr(eg)re(g') ca(g)dén(fge'e[ll:1]d~)ti(d.) (,) súr(h')ge(h)re(h') qui(g) cu(hih)rat(gf) pó(e')pu(f)lo :(f.) (::) Tu(kvIH) quae(k') ge(j)nu(kl)í(kj)sti,(i_[oh:h]h_[oh:h]) (,) na(gh)tú(hvGF)ra(f') mi(g)rán(fge'e[ll:1]d~)te,(d.) (;) tu(d)um(ef) san(f)ctum(fe~) Ge(gf)ni(e[ll:1]d)tó(e)rem :(d.) (::) Vir(kvIG'h)go(h.) pri(hfgvE'D)us(d.) (,) ac(h) po(jk)sté(ih)ri(gh)us,(h.) (;) Ga(h')bri(h)é(hg)lis(f) ab(gh) o(hg)re(e_[oh:h][ll:1]d_[oh:h]) (,) su(d)mens(ef) il(g)lud(e[ll:1]d) A(ef)ve,(f.) *(,) pec(h)ca(g')tó(h)rum(de) mi(f')se(e)ré(d.)re.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'alma-redemptoris-mater',
+    titre: 'Alma Redemptóris Mater, ton simple, mode V',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1851, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1851.gabc' },
+    entete: String.raw`name: Alma Redemptoris (simple tone);
+office-part: Antiphona;
+mode: 5;
+annotation: Ant.;
+annotation: 5.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`A<sc>l</sc>(c_0!ef/gh)ma(g.) *() Red(g)em(g')ptó(h)ris(i') Ma(j)ter,(g.) (;) quae(e) pér(e')vi(e)a(f') cae(e)li(d') por(e)ta(f') ma(h)nes,(g.) (;) Et(h) stel(j)la(i') ma(h)ris,(g.) (;) suc(e)cúr(f')re(e) ca(d')dén(e)ti(g.) (;) súr(e)ge(f)re(g') qui(h) cu(j')rat(i) pó(k')pu(j)lo :(j.) (:) Tu(j) quae(i') ge(j)nu(j')í(k)sti,(g'_[oh:h]) (;) na(j)tú(i')ra(h) mi(g')rán(f)te,(e.) (;) tu(e)um(e) san(h')ctum(g) Ge(f')ni(e)tó(de)rem :(fe..) (:) Vir(j)go(i') pri(h)us(g'_[oh:h]) ac(h) po(g)sté(e')ri(f)us,(g.) (;) Ga(h)bri(h)é(j')lis(h) ab(g') o(f)re(e'_[oh:h]) (;) su(f)mens(e') il(g)lud(g') A(h)ve,(g.) (;) pec(j)ca(i')tó(j)rum(hg) mi(h)se(f)ré(e[ll:1]d)re.(c.) (::)` }
+    ]
+  },
+  {
+    ancre: 'ave-regina-caelorum',
+    titre: 'Ave Regína cælórum, ton solennel, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2602, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2602.gabc' },
+    entete: String.raw`name: Ave Regina caelorum;
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c2',
+    pieces: [
+      { element: 2, gabc: String.raw`A(exfvED'e)ve(cdf.) *(,) Re(f)gí(gh)na(hgi) cae(hvGF)ló(ghf)rum,(f.) (;) A(exfvED'e)ve(cdf.) (,) Dó(f)mi(gh)na(hgi) An(hg~)ge(f)ló(ghf)rum :(f.) (::) Sal(f!gwh'!iv)ve(h) ra(ji)dix,(hvGF) sal(g')ve(h) por(gf~)ta,(f.) (;) Ex(f) qua(eyef) mun(fvDC'f)do(f'_) (,) lux(f) est(gh) or(ivHG'g)ta :(f.) (::) Gau(f)de(hj) Vir(ji)go(hvGF) glo(g')ri(h)ó(gf)sa,(f.) (;) Su(f)per(eyef) o(fvDC'f)mnes(f'_) (,) spe(f)ci(gh)ó(ivHG'g)sa :(f.) (::) Va(fh/jijIH)le,(h.) (,) o(j) val(ih)de(hg) de(f)có(gh)ra,(h.) (;) Et(ih~) pro(g) no(ghf)bis(f.) (,) Chri(gvFD'C)stum(f'_) *() ex(f)ó(ghf/ggf)ra.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'ave-regina-caelorum',
+    titre: 'Ave Regína cælórum, ton simple, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2153, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2153.gabc' },
+    entete: String.raw`name: Ave Regina caelorum (simple tone);
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`A(f)ve(e') Re(d)gí(c')na(d) cae(f')ló(g)rum,(f.) *(;) A(h')ve(j) Dó(ixi')mi(g)na(h') An(g)ge(f')ló(h)rum :(g.) (;) Sal(f)ve(e') ra(d)dix,(c') sal(d)ve(f') por(g)ta,(f'_) (;) Ex(h) qua(g') mun(ixi)do(h') lux(g) est(d') or(g)ta :(f.) (:) Gau(f)de(g') Vir(h)go(h') glo(g)ri(h')ó(ixi)sa,(h'_) (;) Su(j)per(ixi') o(h)mnes(g') spe(f)ci(d')ó(g)sa :(f.) (:) Va(ixi)le,(h') o(g) val(ixi)de(h') de(g)có(f!gwh)ra,(h.) (;) Et(j) pro(ixi) no(ixijk)bis(h'_) Chri(h)stum(g') ex(f)ó(gg)ra.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'regina-caeli',
+    titre: 'Regína cæli, ton solennel, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1976, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1976.gabc' },
+    entete: String.raw`name: Regina caeli;
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'cb4',
+    pieces: [
+      { element: 2, gabc: String.raw`RE(f)gí(g')na(f) cae(gh)li(h.) *(,) lae(i)tá(hgivHF'gf.0/hg/hf/ggf)re,(f'_) (,) al(i)le(gf)lú(gh){ia} :(f.) (::) Qui(f)a(j'_) quem(jkkj) me(ih)ru(gf)í(gh)sti(h.) (,) por(iii'1g//ijf'/gf.0)(,)(iii'1g//ijf'/gf.0/ghgh)tá(f_[oh:h]g_[oh:h]f_[oh:h])re,(f.) (,) al(ih~)le(gf/gh//fhG'F)lú(ef){ia} :(f.) (::) Re(i)sur(j')ré(kj'ji)xit,(j'_) (,) sic(j)ut(f') di(g)xit,(f.) (,) al(ih~)le(gi!jvjf)lú(gf~){ia} :(f.) (::) O(jj)ra(f) pro(gh) no(ih)bis(gvFE) De(gf)um,(f.) (;) al(f)le(fh!jkj'jvIGh.jvIHF'gf.0)<clear>*(;)(fh!jkj'jvIGh.jvIHF'gf.0)<clear>**(,)(giH'Gh)lú(f_[oh:h]g_[oh:h]f_[oh:h]){ia}.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'regina-caeli',
+    titre: 'Regína cæli, ton simple, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2290, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2290.gabc' },
+    entete: String.raw`name: Regina caeli (simple tone);
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`RE(f)gí(g)na(f') cae(g)li(h.) *() lae(ixi)tá(h)re,(g'_[oh:h]) al(ixi)le(h')lú(g){ia} :(f.) (;) Qui(f)a(j'_) quem(j) me(k')ru(j)í(ixi')sti(h) por(f')tá(g)re,(h'_) al(ixi)le(h')lú(g){ia} :(f.) (:) Re(j)sur(j')ré(k)xit,(j'_) sic(j)ut(f') di(g)xit,(f'_) <nlba>al(g)le(h')lú(ixi){ia} :</nlba>(j.) (;) O(j)ra(f) pro(g') no(ixi)bis(h') De(g)um,(f.) al(e)le(g)lú(gg){ia}.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'salve-regina',
+    titre: 'Salve Regína, ton solennel, mode I',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2715, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2715.gabc' },
+    entete: String.raw`name: Salve Regina;
+office-part: Antiphona;
+mode: 1;
+annotation: Ant.;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`SAl(hhgh)ve,(d.) *(,) Re(hg)gí(fe/fgf)na,(e[ll:1]d..) (;) ma(c)ter(d) mi(dc)se(d)ri(ef)cór(g)di(dec)ae :(d.) (::) Vi(hhgh)ta,(d.) (,) dul(hg)cé(fe/fgf)do,(e[ll:1]d..) (;) et(c) spes(d) no(ef)stra,(g.) (,) sal(dec)ve.(d.) (::) Ad(df) te(h') cla(g)má(gfh)mus,(e.) (;) éx(g)su(f)les,(edg.) (,) fí(c)li(d)i(edg) He(fe)vae.(d.) (::) Ad(df) te(h') su(j)spi(g)rá(gfg)mus,(h.) (;) ge(d)mén(fg~)tes(g') et(d) flen(fvED)tes(c.) (;) in(d) hac(dcf) la(gh)cri(g)má(fe)rum(g) val(fe~)le.(dcd.) (::) E(ffg){ia}(f) er(gh~)go,(h'_) (,) Ad(j)vo(g)cá(hvGF)ta(d') no(g)stra,(h.) (;) il(k)los(k) tu(ji/jk)os(h'_) (,) mi(k)se(j')ri(h)cór(gfh')des(g) ó(de)cu(f)los(evDC.) (;) ad(cd) nos(f) con(gf~)vér(dcd)te.(d.) (::) Et(d) Je(a)sum,(c_[ll:1]d) (,) be(d)ne(de)dí(e[ll:1]dd)ctum(c') fru(g)ctum(f) ven(e[ll:1]d~)tris(g) tu(fe)i,(dcd.) (;) no(ixdh'!iv)bis(h.) (,) post(hvGF) hoc(g') ex(d)sí(f)li(fe)um(dc__) (,) os(efe)tén(d.)de.(d.) (::) O(hhg/h!iwj) cle(ivHG)mens :(h.) (::) O(g.h!iwjji) pi(hg)a :(gh..) (::) O(hd__fvEDC'd) (,) (de!fg) dul(gf~)cis(g_[uh:l]h) *() Vir(d)go(c') Ma(d)rí(dgff)a.(e[ll:1]d..) (::)` }
+    ]
+  },
+  {
+    ancre: 'salve-regina',
+    titre: 'Salve Regína, ton simple, mode V',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2435, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2435.gabc' },
+    entete: String.raw`name: Salve Regina (simple tone);
+office-part: Antiphona;
+mode: 5;
+annotation: Ant.;
+annotation: 5.;
+book: The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`SAl(c)ve,(e) Re(g')gí(h)na,(g.) *() ma(h)ter(j') mi(i)se(h)ri(g)cór(h')di(g)ae :(g.) (;) Vi(j)ta,(g') dul(h)cé(ff)do,(d.) (;) et(e) spes(f) no(g')stra,(e) sal(e[ll:1]d)ve.(c.) (::) Ad(g) te(h) cla(i')má(j)mus,(g.) (;) éx(h)su(i)les,(j) fí(i')li(h)i(g') He(h)vae.(g.) (::) Ad(j) te(g') sus(h)pi(f')rá(d)mus,(e'_[oh:h]) (;) ge(e)mén(g')tes(h) et(j') flen(h)tes(g'_[oh:h]) (;) in(h) hac(g') la(f)cri(e')má(d)rum(e') val(d)le.(c.) (::) E(g){ia}(h') er(i)go,(j'_) Ad(g)vo(h')cá(j)ta(i') no(h)stra,(g.) (;) il(j)los(g') tu(h)os(f'_) mi(d)se(e')ri(f)cór(g')des(f) ó(h')cu(g)los(g'_[oh:h]) (` + '`' + String.raw`) ad(f) nos(e') con(d)vér(e[ll:1]d)te.(c.) (::) Et(g) Je(hi)sum,(jj) be(i)ne(g')dí(h)ctum(g') fru(g)ctum(h') ven(j)tris(i') tu(h)i,(g.) (;) no(c)bis(g'_[oh:h]) post(h) hoc(j') ex(i)sí(h')li(g)um(e'_[oh:h]) os(f)tén(e[ll:1]d)de.(c.) (::) O(e!fwg) cle(ee)mens :(c.) (::) O(g!hwi/ji) pi(hg)a :(g.) (::) O(jjj//ghf'fd) dul(ef)cis(g'_[oh:h]) *(;) Vir(c)go(f') Ma(e)rí(dc)a.(c.) (::)` }
     ]
   }
 ];

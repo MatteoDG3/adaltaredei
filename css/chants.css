@@ -151,6 +151,11 @@
   }
 }
 
+/* Éléments propres au grégorien (data-gregorien-seul : intertitres des deux
+   tons d'une antienne, texte répété sous le second ton) : masqués dans les
+   affichages latin et français, latin seul, français seul */
+body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
+
 /* Affichage « Grégorien » : un chant sans partition le dit, en encre
    douce, sous son titre (le texte reste en latin) */
 .sans-partition { display: none; }
