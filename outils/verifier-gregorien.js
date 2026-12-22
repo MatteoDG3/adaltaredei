@@ -204,9 +204,41 @@ module.exports = function (erreur, avertir) {
       .replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/j/g, 'i').replace(/[^a-z]/g, '');
   }
   /* Paroles d'une pièce GABC : sans les notes, les signes ℣ ℟, les mentions
-     en italique (« secreto »), l'astérisque et la croix */
+     en italique (« secreto », « ij. » : italique suivi d'un groupe sans note,
+     vide ou barre), l'astérisque et la croix. Une syllabe en italique qui
+     porte une note (formule des litanies : « o<i>ra</i> ») reste une parole. */
   function paroles(gabc) {
-    return gabc.replace(/\([^)]*\)/g, '').replace(/<sp>[^<]*<\/sp>/g, '').replace(/<i>[^<]*<\/i>/g, '').replace(/<[^>]+>/g, '');
+    return gabc.replace(/<i>[^<]*<\/i>(?=\s*\((?:[^)a-mA-M]*)\))/g, '')
+      .replace(/\([^)]*\)/g, '').replace(/<sp>[^<]*<\/sp>/g, '').replace(/<[^>]+>/g, '');
+  }
+  /* Lignes chantées d'une série d'invocations (litanies) : chaque invocation
+     suivie de son répons. Une ligne qui a le sien n'a que lui ; sinon, celui
+     de la série ou l'un de ceux que d'autres lignes de la série écrivent
+     (« oráte pro nobis » : la page ne l'écrit qu'à la première invocation
+     au pluriel, une rubrique dit qu'on le répond à toutes) */
+  function lignesChantees(el) {
+    var autres = [];
+    el.lignes.forEach(function (l) { if (l[2] && autres.indexOf(l[2].la) === -1) autres.push(l[2].la); });
+    return el.lignes.map(function (l) {
+      var reps = l[2] ? [l[2].la] : (el.repons ? [el.repons.la] : ['']).concat(autres);
+      return reps.map(function (r) { return lettres(l[0] + ' ' + r); });
+    });
+  }
+  /* Suite d'invocations chantée : numéros des lignes prises dans l'ordre
+     (toutes, et à partir de la première, si entiere), ou null */
+  function suiteDInvocations(chante, lignes, entiere) {
+    var reste = chante, depuis = 0, prises = [];
+    while (reste) {
+      var trouve = -1, longueur = 0;
+      for (var n = depuis; n < lignes.length && trouve < 0; n++) {
+        lignes[n].forEach(function (c) { if (trouve < 0 && c && reste.indexOf(c) === 0) { trouve = n; longueur = c.length; } });
+        if (entiere) break;
+      }
+      if (trouve < 0) return null;
+      prises.push(trouve); reste = reste.slice(longueur); depuis = trouve + 1;
+    }
+    if (entiere && prises.length !== lignes.length) return null;
+    return prises.length ? prises : null;
   }
 
   /* Points G de A_VERIFIER.md */
@@ -239,6 +271,12 @@ module.exports = function (erreur, avertir) {
     return String(p.entete || '') + '\n%%\n(' + p.cle + ') ' +
       (Array.isArray(p.pieces) ? p.pieces : []).map(function (x) { return x && x.gabc || ''; }).join('\n');
   }
+  /* En-tête comparé sans les lignes de commentaire GABC (« % » : adresse de
+     GregoBase) ni les numéros de page du livre (« , p. 1857 ») : le site
+     n'écrit ni adresse Internet ni citation de page (outils/verifier.js) */
+  function enteteComparable(e) {
+    return String(e).replace(/^%.*(\n|$)/gm, '').replace(/,\s*p\.\s*[\d\[\]]+[A-Z]?\*?/g, '').replace(/\s+$/, '');
+  }
   /* Seule harmonisation permise du texte : i pour j */
   function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
 
@@ -255,13 +293,15 @@ module.exports = function (erreur, avertir) {
         return;
       }
     }
+    // Texte juste après la clé : « (c4)Ky » vaut « (c4) Ky »
+    if (src.textes[1] !== undefined) { src.textes[1] = src.textes[1].replace(/^ /, ''); dat.textes[1] = dat.textes[1].replace(/^ /, ''); }
     for (var j = 0; j < src.textes.length; j++) {
       if (dat.textes[j] !== src.textes[j] && dat.textes[j] !== harmoniser(src.textes[j])) {
         erreur(ou + ' : texte chanté modifié au-delà de la graphie i/j (« ' + dat.textes[j].trim() + ' » au lieu de « ' + src.textes[j].trim() + ' »)');
         return;
       }
     }
-    if (dat.entete !== src.entete && dat.entete !== harmoniser(src.entete)) {
+    if (enteteComparable(dat.entete) !== enteteComparable(src.entete) && enteteComparable(dat.entete) !== enteteComparable(harmoniser(src.entete))) {
       erreur(ou + ' : en-tête GABC différent de celui du fichier source');
     }
   }
@@ -272,7 +312,7 @@ module.exports = function (erreur, avertir) {
   }
 
   Object.keys(donneesParSection).forEach(function (section) {
-    var vues = {};
+    var vues = {}, elementsVus = {};
     donneesParSection[section].forEach(function (p, i) {
       var ou = SECTIONS[section].fichier + ' [' + i + ']' + (p && p.ancre ? ' (' + p.ancre + ')' : '');
       bilan.partitions++;
@@ -292,7 +332,8 @@ module.exports = function (erreur, avertir) {
         p.pieces.forEach(function (x, k) {
           var ouP = ou + ', pièce ' + (k + 1);
           if (!x || typeof x !== 'object') { erreur(ouP + ' : pièce invalide'); return; }
-          Object.keys(x).forEach(function (c) { if (['element', 'gabc'].indexOf(c) === -1) erreur(ouP + ' : champ inconnu « ' + c + ' »'); });
+          Object.keys(x).forEach(function (c) { if (['element', 'gabc', 'modele'].indexOf(c) === -1) erreur(ouP + ' : champ inconnu « ' + c + ' »'); });
+          if (x.modele !== undefined && x.modele !== true) erreur(ouP + ' : modele vaut true ou est absent');
           if (!x.gabc) erreur(ouP + ' : gabc manquant');
           if (x.gabc && /%%|\((?:[cf]b?[1-4])\)/.test(x.gabc)) erreur(ouP + ' : la pièce ne contient ni en-tête ni clé (champs entete et cle)');
           if (!Number.isInteger(x.element) || x.element < 0) { erreur(ouP + ' : element doit être le numéro d’un élément (entier, à partir de 0)'); return; }
@@ -301,9 +342,31 @@ module.exports = function (erreur, avertir) {
           if (!elements) return;
           var el = elements[x.element];
           if (!el) { erreur(ouP + ' : élément ' + x.element + ' inexistant'); return; }
-          if (!el.la || el.type === 'rubrique' || el.type === 'intertitre') { erreur(ouP + ' : l’élément ' + x.element + ' n’a pas de texte latin à chanter'); return; }
+          var serie = el.type === 'invocations' && Array.isArray(el.lignes);
+          if ((!el.la && !serie) || el.type === 'rubrique' || el.type === 'intertitre') { erreur(ouP + ' : l’élément ' + x.element + ' n’a pas de texte latin à chanter'); return; }
+          if (x.modele && !serie) { erreur(ouP + ' : modele seulement sur une série d’invocations'); return; }
+          // Un élément : une pièce entière, ou des pièces modèles (plusieurs fichiers), jamais les deux
+          var dejaVu = elementsVus[p.ancre + '/' + x.element];
+          if (dejaVu && (dejaVu.entiere || !x.modele)) erreur(ouP + ' : élément ' + x.element + ' déjà pris par une autre pièce');
+          if (!dejaVu) dejaVu = elementsVus[p.ancre + '/' + x.element] = { entiere: false, lignes: {} };
+          if (!x.modele) dejaVu.entiere = true;
           if (!x.gabc) return;
           var chante = lettres(paroles(x.gabc));
+          if (serie) {
+            var lignes = lignesChantees(el);
+            var prises = suiteDInvocations(chante, lignes, !x.modele);
+            if (!x.modele) {
+              if (!prises) erreur(ouP + ' : texte chanté différent des invocations de l’élément ' + x.element + ' (pour une partie seulement : modele: true)');
+              return;
+            }
+            // Modèle : quelques invocations de la série, dans l'ordre, chacune une fois
+            if (!prises) { erreur(ouP + ' : texte chanté qui n’est pas une suite d’invocations de l’élément ' + x.element); return; }
+            prises.forEach(function (n) {
+              if (dejaVu.lignes[n]) erreur(ouP + ' : invocation ' + (n + 1) + ' de l’élément ' + x.element + ' déjà notée par une autre pièce');
+              dejaVu.lignes[n] = true;
+            });
+            return;
+          }
           if (el.type === 'renvoi') {
             var attendu = lettres(el.la), entier = lettres(latinDeLaPriere(el.cible));
             if (chante.indexOf(attendu) !== 0) erreur(ouP + ' : le texte chanté ne commence pas par celui du renvoi (« ' + el.la + ' »)');
@@ -318,8 +381,9 @@ module.exports = function (erreur, avertir) {
       if (p.ancre) {
         if (!/^[a-z0-9-]+$/.test(p.ancre)) erreur(ou + ' : ancre mal formée');
         if (!(ANCRES[section] || {})[p.ancre]) erreur(ou + ' : ancre inexistante dans ' + SECTIONS[section].page + ' (partition orpheline)');
-        if (vues[p.ancre]) erreur(ou + ' : deux partitions sous la même ancre');
-        vues[p.ancre] = true;
+        // Plusieurs partitions sous une ancre : une par fichier source, sur des éléments distincts
+        if (vues[p.ancre] && vues[p.ancre].indexOf(p.origine && p.origine.fichier) !== -1) erreur(ou + ' : même fichier source deux fois sous cette ancre');
+        (vues[p.ancre] = vues[p.ancre] || []).push(p.origine && p.origine.fichier);
         if (ORAISONS.test(p.ancre)) erreur(ou + ' : oraison chantée, hors du périmètre actuel');
         if (PREFACES.test(p.ancre) && !(p.origine && p.origine.type === 'photo')) erreur(ou + ' : une préface ne vient que d’une photo validée, jamais de GregoBase');
       }

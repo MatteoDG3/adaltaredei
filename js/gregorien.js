@@ -15,6 +15,10 @@
    l'ancre de la partition (id="<ancre>", ou data-priere="<ancre>" pour une
    prière), l'élément marqué data-element="<numéro>" par le script de la
    page. La zone de la pièce est ajoutée à la fin de cet élément.
+   Une pièce « modèle » (modele: true) ne note que quelques invocations
+   d'une série de litanies : sa zone se place en tête de l'élément, sous une
+   courte légende, et le texte de la série reste visible. Plusieurs fichiers
+   sources peuvent donner chacun une partition sous la même ancre.
 
    L'affichage « Grégorien » est un réglage de la page : elle met alors la
    classe affichage-gregorien sur <body>. css/gregorien.css montre les zones
@@ -60,11 +64,17 @@
   /* Les pièces, chacune avec son GABC complet et son état (gardé quand la
      page reconstruit son contenu) */
   var pieces = {};
+  var modeles = {};   // nombre de pièces modèles déjà vues par élément
   partitions.forEach(function (p) {
     p.pieces.forEach(function (piece) {
       var cle = p.ancre + '/' + piece.element;
+      if (piece.modele) {
+        modeles[cle] = (modeles[cle] || 0) + 1;
+        cle += '/modele-' + modeles[cle];
+      }
       pieces[cle] = {
         cle: cle, ancre: p.ancre, element: piece.element, titre: p.titre,
+        modele: !!piece.modele,
         gabc: gabcDeLaPiece(p, piece),
         score: null, corps: 0, largeur: 0, minuterie: 0
       };
@@ -187,11 +197,31 @@
       zone.setAttribute('data-piece', cle);
       zone.setAttribute('role', 'img');
       zone.setAttribute('aria-label', 'Partition grégorienne');
-      element.classList.add('a-piece-gregorienne');
-      element.appendChild(zone);
+      if (piece.modele) placerModele(element, zone);
+      else {
+        element.classList.add('a-piece-gregorienne');
+        element.appendChild(zone);
+      }
       piece.largeur = 0;   // nouvelle zone, vide : à dessiner
       surveillerLargeur(zone);
     });
+  }
+
+  /* Pièce modèle : en tête de l'élément, sous la légende (posée une fois),
+     après les modèles déjà placés ; le texte de la série reste visible */
+  function placerModele(element, zone) {
+    zone.classList.add('modele-gregorien');
+    element.classList.add('a-modele-gregorien');
+    var legende = element.querySelector(':scope > .legende-modele-gregorien');
+    if (!legende) {
+      legende = document.createElement('p');
+      legende.className = 'legende-modele-gregorien';
+      legende.textContent = 'Seules ces invocations sont notées ; la série suit en texte.';
+      element.insertBefore(legende, element.firstChild);
+    }
+    var derniers = element.querySelectorAll(':scope > .modele-gregorien');
+    var apres = derniers.length ? derniers[derniers.length - 1] : legende;
+    element.insertBefore(zone, apres.nextSibling);
   }
 
   /* ---------------------------------------------------------------------

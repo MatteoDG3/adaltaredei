@@ -77,5 +77,220 @@ initial-style: 1;`,
       { element: 65, gabc: String.raw`<sp>V/</sp> Fi(d)dé(d)li(d)um(d) á(d)ni(d)mæ(d) per(d) mi(d)se(d)ri(d)cór(d)di(d)am(d) De(d)i(d) re(d)qui(d)és(d)cant(d) in(d) pa(d)ce.(d.) (::)` },
       { element: 66, gabc: String.raw`<sp>R/</sp> A(d)men.(d.) (::)` }
     ]
+  },
+  {
+    ancre: 'litanies-sainte-vierge',
+    titre: 'Litániæ Lauretánæ : Kýrie, Christe audi nos',
+    origine: { type: 'gregobase', numero: 15538, livre: 'Liber Usualis, 1961', fichier: 'gregobase-15538.gabc' },
+    entete: String.raw`name: Litaniae Lauretanae;
+office-part: Supplicatio;
+book: The Liber Usualis, 1961;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`KY(ixhi)ri(g)e(g') e(f)lé(g')i(h)son.(h.) <i>ij.</i>(::) Chri(ixhi)ste(g') e(f)lé(g')i(h)son.(h.) <i>ij.</i>(::) Ký(ixhi)ri(g)e(g') e(f)lé(g')i(h)son.(h.) <i>ij.</i>(::)` },
+      { element: 3, gabc: String.raw`Chri(f)ste(gh) au(f')di(g) nos.(f.) <i>ij.</i>(::) Chri(f)ste(g') ex(h)áu(f')di(g) nos.(f.) <i>ij.</i>(::) (h+)` }
+    ]
+  },
+  {
+    ancre: 'litanies-sacre-coeur',
+    titre: 'Litániæ sacratíssimi Cordis Iesu : Kýrie, Christe, Pater de cælis, deux invocations',
+    origine: { type: 'gregobase', numero: 9699, livre: 'Liber Usualis, 1961', fichier: 'gregobase-9699.gabc' },
+    entete: String.raw`name: Litaniae SS. Cordis Jesu;
+office-part: Supplicatio;
+book: The Liber Usualis, 1961 & Antiphonale Monasticum, 1934 & Cantus selecti, 1957;
+transcriber: Br Michael;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`Ky(e)ri(e)e(e) e(eg)lé(g)i(f)son.(e.) <i>ij</i>(::s) Chri(e)ste(e) e(eg)lé(g)i(f)son.(e.) <i>ij</i>(::) Ký(e)ri(e)e(e) e(eg)lé(g)i(f)son.(e.) <i>ij</i>(::)` },
+      { element: 2, gabc: String.raw`Chri(eg)ste(gh) au(h)di(h) nos.(e.) <i>ij</i>(::) Chri(eg)ste(g) e(h)xáu(h)di(h) nos.(e.) <i>ij</i>(::)` },
+      { element: 3, modele: true, gabc: String.raw`Pa(ef)ter(e) de(e) cæ(e)lis(g) De(gvFE)us,(e.) (;) mi(h)se(g)ré(i)re(h) no(e.)bis.(e.)` },
+      { element: 4, modele: true, gabc: String.raw`1.(::) Cor(e) Je(ef)su,(e.) Fí(e)li(e)i(e) Pa(e)tris(e) æ(g)tér(gvFE)ni,(e.) (;)  mi(h)se(g)ré(i)re(h) no(e.)bis.(e.) (::) (Z)  2. Cor(e) Je(ef)su,(e.) in(e) si(e)nu(e) Vír(e)gi(e)nis(e) Má(e)tris(e) a(e) Spí(e)ri(e)tu(e) San(e)cto(e) (:) <i>for-</i>(g) (:)  (gr[ocba:1{]) <b>má-</b>(gv[ocba:0}]FE) (:?) tum,(e.) (;) mi(h)se(g)ré(i)re(h) no(e.)bis.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-sacre-coeur',
+    titre: 'Litániæ sacratíssimi Cordis Iesu : Agnus Dei',
+    origine: { type: 'gregobase', numero: 19726, livre: 'Liber Usualis, 1961', fichier: 'gregobase-19726.gabc' },
+    entete: String.raw`name: Litaniae SS. Cordis Jesu Agnus Dei;
+office-part: Supplicatio;
+book: The Liber Usualis, 1961 & Antiphonale Monasticum, 1934 & Cantus selecti, 1957;
+transcriber: Nguyễn Thiện Tuấn Hoàng;;`,
+    cle: 'c4',
+    pieces: [
+      { element: 5, gabc: String.raw`A(e)gnus(g) De(gvFE)i,(e.) (,) qui(e) tol(f)lis(d) pec(e)cá(f)ta(g) mun(gvFE)di,(e.) (;) par(eh)ce(hg) no(i)bis,(h) Dó(e)mi(e)ne.(e.) (::)  A(e)gnus(g) De(gvFE)i,(e.) (,) qui(e) tol(f)lis(d) pec(e)cá(f)ta(g) mun(gvFE)di,(e.) (;) e(eh)xáu(hg)di(i) nos,(h) Dó(e)mi(e)ne.(e.) (::)  A(e)gnus(g) De(gvFE)i,(e.) (,) qui(e) tol(f)lis(d) pec(e)cá(f)ta(g) mun(gvFE)di,(e.) (;) mi(eh)se(hg)ré(i)re(h) no(e.)bis.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-saint-joseph',
+    titre: 'Litániæ sancti Ioseph : Kýrie, Christe, Pater de cælis',
+    origine: { type: 'gregobase', numero: 16565, livre: 'Liber Usualis, 1961', fichier: 'gregobase-16565.gabc' },
+    entete: String.raw`name: Litaniae Sancti Joseph;
+office-part: Supplicatio;
+book: The Liber Usualis, 1961 & Cantus selecti, 1957;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`KY(h')ri(h)e(h') e(g)lé(i')i(h)son.(h.) <i>ij.</i>(::) Chri(h)ste(h') e(g)lé(i')i(h)son.(h.) <i>ij.</i>(::) Ký(h')ri(h)e(h') e(g)lé(i')i(h)son.(h.) <i>ij.</i>(::)` },
+      { element: 2, gabc: String.raw`Chri(i)ste(ji) au(k')di(j) nos.(h.) <i>ij.</i>(::) Chri(i)ste(j') ex(i)áu(k')di(j) nos.(h.) <i>ij.</i>(::)` },
+      { element: 3, modele: true, gabc: String.raw`Pa(h)ter(h) de(h) cae(h)lis(hgh) De(ji)us,(h.) mi(h)se(h')ré(i)re(g') no(i)bis.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-saint-joseph',
+    titre: 'Litániæ sancti Ioseph : Agnus Dei',
+    origine: { type: 'gregobase', numero: 19745, livre: 'Liber Usualis, 1961', fichier: 'gregobase-19745.gabc' },
+    entete: String.raw`name: Litaniae Sancti Joseph Agnus Dei;
+office-part: Supplicatio;
+book: The Liber Usualis, 1961 & Cantus selecti, 1957;
+transcriber: Matthew Roth;`,
+    cle: 'c4',
+    pieces: [
+      { element: 5, gabc: String.raw`A(h)gnus(g') De(i)i,(h.) (,) qui(h') tol(h)lis(h') pec(i)cá(j')ta(i) mun(kj)di,(h.) (;) par(h)ce(h') no(h)bis(hgh) Dó(j)mi(ji)ne.(h.) (::) A(h)gnus(g') De(i)i,(h.) (,) qui(h') tol(h)lis(h') pec(i)cá(j')ta(i) mun(kj)di,(h.) (;) ex(h)áu(h')di(h) nos(hgh) Dó(j)mi(ji)ne.(h.) (::) A(h)gnus(g') De(i)i,(h.) (,) qui(h') tol(h)lis(h') pec(i)cá(j')ta(i) mun(kj)di,(h.) (;) mi(h)se(h')ré(h)re(hgh) no(ji)bis.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Kýrie, Christe audi nos',
+    origine: { type: 'gregobase', numero: 8756, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8756.gabc' },
+    entete: String.raw`name: Litania 01 Kyrie Eleison;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 2, gabc: String.raw`KY(h)ri(f)e,(f) e(f)lé(f)i(e)son.(f.) (::)  Chri(h)ste,(f) e(f)lé(f)i(e)son.(f.) (::)  Ký(h)ri(f)e,(f) e(f)lé(f)i(e)son.(f.) (::)` },
+      { element: 3, gabc: String.raw`Chri(h)ste,(gh) aud(f)i(g) nos.(h.) (::)  Chri(h)ste,(g) ex(h)áu(f)di(g) nos.(h.) (::) (h+)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Pater de cælis',
+    origine: { type: 'gregobase', numero: 8757, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8757.gabc' },
+    entete: String.raw`name: Litania 02 Pater de caelis;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961;`,
+    cle: 'c3',
+    pieces: [
+      { element: 4, modele: true, gabc: String.raw`Pa(h)ter(h) de(h) caé(h)lis,(h) (h) (h) <b>De</b>(i)us,(g.) (,) mi(g)se(g)<i>ré</i>(f)<i>re</i>(g) no(h)bis.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Sancta María',
+    origine: { type: 'gregobase', numero: 8758, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8758.gabc' },
+    entete: String.raw`name: Litania 03 Sancta Maria;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 6, modele: true, gabc: String.raw`San(h)cta(h) Ma(h)rí(i)a,(g.) (,) o(g)<i>ra</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Sancta Dei Génitrix',
+    origine: { type: 'gregobase', numero: 8759, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8759.gabc' },
+    entete: String.raw`name: Litania 04 Sancta Dei Genitrix;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 6, modele: true, gabc: String.raw`San(h)cta(h) De(h)i(h) Gé(i)ni(g)trix,(g.) (,) o(g)<i>ra</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Omnes sancti Ángeli',
+    origine: { type: 'gregobase', numero: 8760, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8760.gabc' },
+    entete: String.raw`name: Litania 05 Omnes sancti;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 6, modele: true, gabc: String.raw`O(h)mnes(h) san(h)cti(h) An(h)ge(h)li(h) et(h) Ar(h)ch<b>án</b>(i)ge(g)li,(g.) (,) o(g)rá(g)<i>te</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::) (z)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Sancte Ioánnes Baptísta',
+    origine: { type: 'gregobase', numero: 8761, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8761.gabc' },
+    entete: String.raw`name: Litania 06 Sancte Joannes;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 6, modele: true, gabc: String.raw`San(h)cte(h) Jo(h)án(h)nes(h) Ba(h)p<b>tí</b>(i)<b>s</b>ta,(g.) (,) o(g)<i>ra</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Omnes sancti Patriárchæ',
+    origine: { type: 'gregobase', numero: 8763, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8763.gabc' },
+    entete: String.raw`name: Litania 07 Omnes Sancti Patriarchae;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 6, modele: true, gabc: String.raw`O(h)mnes(h) san(h)cti(h) Pa(h)tri(h)ár(h)chae(h) et(h) Pro(h)<b>phé</b>(i)tae,(g.) (,) o(g)rá(g)<i>te</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::) (z)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Sancte Petre',
+    origine: { type: 'gregobase', numero: 8762, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8762.gabc' },
+    entete: String.raw`name: Litania 08 Sancte Petre;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 6, modele: true, gabc: String.raw`San(h)cte(h) <b>Pe</b>(i gr)tre,(g.) (,) o(g)<i>ra</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Propítius esto',
+    origine: { type: 'gregobase', numero: 8764, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8764.gabc' },
+    entete: String.raw`name: Litania 09 Propitius esto;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 7, modele: true, gabc: String.raw`Pro(h)pí(h)<i>ti</i>(g)<i>us</i>(f) <b>es</b>(h ir)to,(i.) (,) par(g)ce(h) no(f)bis(e) Dó(f)mi(e)ne.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Peccatóres',
+    origine: { type: 'gregobase', numero: 8765, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8765.gabc' },
+    entete: String.raw`name: Litania 10 Peccatores;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 9, modele: true, gabc: String.raw`Pec(h)<i>ca</i>(g)<b>tó</b>(i jr)res,(j.) (,) te(h) ro(g)gá(f)mus(e) au(f)di(g) nos.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-des-saints',
+    titre: 'Litániæ Sanctórum : Kýrie final, Pater noster, Et ne nos',
+    origine: { type: 'gregobase', numero: 8766, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8766.gabc' },
+    entete: String.raw`name: Litania 12 Kyrie Eleison;
+office-part: Supplicatio;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'c3',
+    pieces: [
+      { element: 13, gabc: String.raw`Ký(h)ri(f)e,(f) e(f)lé(f)i(e)son.(f.) (::)  Chri(h)ste,(f) e(f)lé(f)i(e)son.(f.) (::)  Ký(f)ri(e)e,(df) e(gxge)lé(f)i(e)son.(evDC.) (::)` },
+      { element: 15, gabc: String.raw`Pa(h)ter(h) no(h)ster.(f.) <i>secreto.</i>(::)` },
+      { element: 16, gabc: String.raw`<sp>V/</sp>. Et(h) ne(h) nos(h) in(h)dú(h)cas(h) in(h) ten(h)ta(h)ti(h)ó(h)nem.(f.) (::)` },
+      { element: 17, gabc: String.raw`<sp>R/</sp>. Sed(h) lí(h)be(h)ra(h) nos(h) a(h) ma(h)lo.(f.) (::)` }
+    ]
   }
 ];
