@@ -35,7 +35,7 @@ var vm = require('vm');
 var CHAMPS_RUBRIQUE = ['id', 'fr', 'prieres'];
 var CHAMPS_PRIERE = ['id', 'la', 'fr', 'origine', 'elements'];
 var CHAMPS_ELEMENT = {
-  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note'],
+  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction'],
   rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
   renvoi: ['type', 'cible', 'la', 'fr'],
   invocations: ['type', 'lignes', 'repons'],
@@ -256,6 +256,12 @@ module.exports = function (erreur, avertir) {
       if (el.la.split('\n').length !== el.fr.split('\n').length) erreur(oe + ' : nombre de lignes différent en latin et en français');
       if (el.signe !== undefined && SIGNES.indexOf(el.signe) === -1) erreur(oe + ' : signe invalide « ' + el.signe + ' »');
       controlerLatin(el.la, oe);
+      if (el.traduction !== undefined) {
+        var tr = String(el.traduction);
+        if (!tr.trim() || /\betc\b|…|\.\.\./i.test(tr)) erreur(oe + ' : traduction vide ou abrégée');
+        if (tr.split('\n').length !== el.la.split('\n').length) erreur(oe + ' : nombre de lignes différent en latin et dans la traduction');
+        if (tr === el.fr) erreur(oe + ' : traduction identique au français (champ inutile)');
+      }
       if (el.type === 'renvoi' && !PRIERES.some(function (x) { return x.prieres.some(function (y) { return y.id === el.cible; }); })) {
         erreur(oe + ' : renvoi vers une prière absente « ' + el.cible + ' »');
       }

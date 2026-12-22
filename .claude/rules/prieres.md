@@ -59,7 +59,7 @@ Une nouvelle rubrique : son fichier, sa balise `<script>` dans `prieres.html`, s
 - Jamais de latin écrit de mémoire ou retraduit du français, sauf la litanie de saint Michel. Doute : niveau `a_verifier`, point Q01 et suivants dans `A_VERIFIER.md`.
 - Français : version traditionnelle du domaine public pour les prières sues par cœur ; sinon traduction rédigée pour le site.
 - Le signe de croix, le Pater et le Gloria Patri ont le même français que l’Ordinaire de la messe (Missel) ; une correction se fait des deux côtés.
-- Actes de foi, d’espérance, de charité, de contrition : le français est l’acte récité, non la traduction du latin ; une rubrique le dit.
+- Actes de foi, d’espérance, de charité, de contrition : le français est l’acte récité, non la traduction du latin ; une rubrique le dit. La traduction du latin, rédigée pour le site, est dans le champ `traduction` du texte ; un lien en rubrique « Traduction du latin », comme « Introït du jour » dans l’Ordinaire du Missel, ouvre la fenêtre, qui donne la traduction seule, quel que soit l’affichage (demande de l’utilisateur, 22/12).
 - Une ligne latine a sa ligne française (`\n` dans les deux, en même nombre). Jamais de « etc. ».
 - Une prière qui en appelle une autre emploie `type: 'renvoi'` : la prière appelée s'ouvre dans une fenêtre.
 - Litanies : une série est un élément `type: 'invocations'` (`lignes`, `repons` ; format dans `js/prieres/prieres.js`). La page n'écrit le répons qu'à la première ligne. Le nombre d'invocations de chaque série est fixé dans `verifier-prieres.js`.

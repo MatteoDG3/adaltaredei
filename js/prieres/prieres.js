@@ -34,6 +34,10 @@
                dans une fenêtre
      niveau    rubrique, usage_courant, a_verifier (avec ref : point Q)
      note      facultative
+     traduction  texte seulement, facultatif : traduction du latin, quand le
+               français donné est une autre version (actes de foi,
+               d'espérance, de charité, de contrition) ; un lien
+               « Traduction du latin » l'ouvre dans une fenêtre
      lien      facultatif, pour une rubrique : { href, texte }
 
    L'élément « mysteres » (rosaire) : deux menus choisissent la série et le

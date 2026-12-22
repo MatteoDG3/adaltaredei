@@ -162,11 +162,27 @@
   color: var(--encre-douce);
 }
 
+/* Actes : lien « Traduction du latin » sous le texte, en rubrique comme
+   « Introït du jour » dans l'Ordinaire du Missel (seulement si le navigateur
+   a la fenêtre <dialog>) ; la fenêtre donne la traduction seule */
+.lien-traduction { display: none; margin: var(--espace-1) 0 0; }
+.avec-fenetre .lien-traduction { display: block; }
+.bouton-traduction {
+  min-height: var(--cible-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rouge);
+  text-align: left;
+  cursor: pointer;
+}
+.traduction-latin { margin: var(--espace-2) 0 0; }
+
 /* Prière appelée par une autre : lien vers son texte */
 .lien-priere { display: inline-block; padding: 0.3em 0; }
 
 @media print {
   .lien-priere { padding: 0; }
-  .suite-mysteres, .suite-prieres, .toutes-prieres, .fil-prieres { display: none; }
+  .suite-mysteres, .lien-traduction, .suite-prieres, .toutes-prieres, .fil-prieres { display: none; }
   .sommaire-prieres { columns: 2; }
 }

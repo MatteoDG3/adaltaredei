@@ -183,7 +183,25 @@
       '<ul>' + el.lignes.map(ligne).join('') + '</ul></div>';
   }
 
+  /* Texte dont le français est une autre version que le latin (les actes) :
+     un lien en rubrique, comme « Introït du jour » dans l'Ordinaire du
+     Missel, ouvre la traduction du latin dans la fenêtre. Il porte le numéro
+     du texte dans TEXTES_TRADUITS. */
+  var TEXTES_TRADUITS = [], PRIERE_DU_TEXTE = [];
+  PRIERES.forEach(function (r) {
+    r.prieres.forEach(function (p) {
+      p.elements.forEach(function (el) {
+        if (el.traduction) { TEXTES_TRADUITS.push(el); PRIERE_DU_TEXTE.push(p); }
+      });
+    });
+  });
+  function boutonTraduction(el) {
+    return '<p class="lien-traduction"><button type="button" class="rubrique lien-propre bouton-traduction" data-traduction="' +
+      TEXTES_TRADUITS.indexOf(el) + '">Traduction du latin</button></p>';
+  }
+
   function rendreElement(el) {
+    if (el.traduction) return Textes.rendreTexte(el, '').replace(/<\/div>$/, boutonTraduction(el) + '</div>');
     if (el.type === 'rubrique') return Textes.rendreRubrique(el);
     if (el.type === 'renvoi') return rendreRenvoi(el);
     if (el.type === 'invocations') return rendreInvocations(el);
@@ -312,6 +330,25 @@
   function brancherFenetre() {
     var fenetre = $('fenetre-priere');
     if (!fenetre.showModal) return;
+
+    document.body.classList.add('avec-fenetre');   // les boutons « Traduction du latin » ont besoin de la fenêtre
+
+    /* Traduction du latin : la traduction seule, quel que soit l'affichage
+       choisi ; en titre, comme pour une pièce du Missel, le nom et le latin */
+    function ouvrirTraduction(e) {
+      var bouton = e.target.closest('.bouton-traduction');
+      if (!bouton) return;
+      var n = Number(bouton.getAttribute('data-traduction'));
+      var el = TEXTES_TRADUITS[n];
+      var p = PRIERE_DU_TEXTE[n];
+      $('titre-fenetre-priere').innerHTML = 'Traduction <span class="reference" lang="la">' + echapper(p.la) + '</span>';
+      $('corps-priere').innerHTML = '<p class="messe-piece">' + echapper(p.fr) + ', traduit du latin</p>' +
+        '<p class="traduction-latin" lang="fr">' + Textes.formaterTexte(el.traduction) + '</p>';
+      if (!fenetre.open) fenetre.showModal();
+      $('corps-priere').scrollTop = 0;
+    }
+    $('contenu-prieres').addEventListener('click', ouvrirTraduction);
+    $('corps-priere').addEventListener('click', ouvrirTraduction);
 
     $('contenu-prieres').addEventListener('click', function (e) {
       var lien = e.target.closest('.lien-priere');

@@ -13,7 +13,7 @@ var PRIERES_USUELLES = (function () {
   /* Les actes : le français récité en France a son texte propre, qui ne suit
      pas mot à mot le latin du catéchisme. */
   var ACTE = { type: 'rubrique', niveau: 'usage_courant',
-    fr: 'Le français est l’acte récité en France ; il ne traduit pas mot à mot le latin.' };
+    fr: 'Le français est l’acte récité en France ; il ne traduit pas mot à mot le latin, dont la traduction s’ouvre par le lien « Traduction du latin ».' };
 
   /* Écriture abrégée des éléments */
   function RUB(fr) { return { type: 'rubrique', niveau: 'rubrique', fr: fr }; }
@@ -124,7 +124,8 @@ var PRIERES_USUELLES = (function () {
           ACTE,
           { type: 'texte',
             la: 'Deus meus, fírmiter credo te esse unum Deum in tribus distínctis Persónis, Patre, Fílio et Spíritu Sancto ; et Fílium propter nostram salútem incarnátum, passum et mórtuum esse, resurrexísse a mórtuis, et unicuíque pro méritis retribúere aut prǽmium in Paradíso aut pœnam in Inférno. Hæc ceteráque ómnia quæ credit et docet cathólica Ecclésia, credo quia tu ea revelásti, qui nec ipse falli nec nos fállere potes.',
-            fr: 'Mon Dieu, je crois fermement tout ce que vous avez révélé et que la sainte Église nous propose à croire, parce que vous êtes la suprême et infaillible vérité. Dans cette foi, je veux vivre et mourir.' }
+            fr: 'Mon Dieu, je crois fermement tout ce que vous avez révélé et que la sainte Église nous propose à croire, parce que vous êtes la suprême et infaillible vérité. Dans cette foi, je veux vivre et mourir.',
+            traduction: 'Mon Dieu, je crois fermement que vous êtes un seul Dieu en trois Personnes distinctes, le Père, le Fils et le Saint-Esprit ; que le Fils, pour notre salut, s’est incarné, a souffert et est mort, qu’il est ressuscité des morts, et qu’il rend à chacun selon ses mérites soit la récompense dans le paradis, soit la peine dans l’enfer. Ces vérités et toutes les autres que croit et enseigne l’Église catholique, je les crois parce que vous les avez révélées, vous qui ne pouvez ni vous tromper ni nous tromper.' }
         ]
       },
       {
@@ -139,7 +140,8 @@ var PRIERES_USUELLES = (function () {
           ACTE,
           { type: 'texte',
             la: 'Deus meus, cum sis omnípotens, infiníte miséricors et fidélis, spero te mihi datúrum, ob mérita Iesu Christi, vitam ætérnam et grátias necessárias ad eam consequéndam, quam tu promisísti iis qui bona ópera fácient, quemádmodum, te adiuvánte, fácere constítuo.',
-            fr: 'Mon Dieu, j’espère avec une ferme confiance que vous me donnerez, par les mérites de Jésus-Christ, la vie éternelle et tout ce qui peut m’aider à l’obtenir, parce que vous êtes infiniment bon envers nous, tout-puissant et fidèle dans vos promesses. Dans cette espérance, je veux vivre et mourir.' }
+            fr: 'Mon Dieu, j’espère avec une ferme confiance que vous me donnerez, par les mérites de Jésus-Christ, la vie éternelle et tout ce qui peut m’aider à l’obtenir, parce que vous êtes infiniment bon envers nous, tout-puissant et fidèle dans vos promesses. Dans cette espérance, je veux vivre et mourir.',
+            traduction: 'Mon Dieu, parce que vous êtes tout-puissant, infiniment miséricordieux et fidèle, j’espère que vous me donnerez, par les mérites de Jésus-Christ, la vie éternelle et les grâces nécessaires pour l’obtenir : vous l’avez promise à ceux qui feront de bonnes œuvres, et c’est ce que je suis résolu à faire, avec votre aide.' }
         ]
       },
       {
@@ -154,7 +156,8 @@ var PRIERES_USUELLES = (function () {
           ACTE,
           { type: 'texte',
             la: 'Deus meus, ex toto corde amo te super ómnia, quia es infiníte bonus et infiníte amábilis ; et ob amórem tui próximum meum díligo sicut meípsum, eíque, si quid in me offéndit, ignósco.',
-            fr: 'Mon Dieu, je vous aime par-dessus toutes choses, de tout mon cœur, de toute mon âme et de toutes mes forces, parce que vous êtes infiniment bon en vous-même et infiniment aimable ; j’aime aussi mon prochain comme moi-même, pour l’amour de vous. Dans cette charité, je veux vivre et mourir.' }
+            fr: 'Mon Dieu, je vous aime par-dessus toutes choses, de tout mon cœur, de toute mon âme et de toutes mes forces, parce que vous êtes infiniment bon en vous-même et infiniment aimable ; j’aime aussi mon prochain comme moi-même, pour l’amour de vous. Dans cette charité, je veux vivre et mourir.',
+            traduction: 'Mon Dieu, je vous aime de tout mon cœur et par-dessus toutes choses, parce que vous êtes infiniment bon et infiniment aimable ; et pour l’amour de vous, j’aime mon prochain comme moi-même, et s’il m’a offensé en quelque chose, je lui pardonne.' }
         ]
       },
       {
@@ -169,7 +172,8 @@ var PRIERES_USUELLES = (function () {
           ACTE,
           { type: 'texte',
             la: 'Deus meus, ex toto corde pǽnitet me ómnium meórum peccatórum, eáque detéstor, quia peccándo, non solum pœnas a te iuste statútas proméritus sum, sed præsértim quia offéndi te, summum bonum, ac dignum qui super ómnia diligáris. Ídeo fírmiter propóno, adiuvánte grátia tua, de cétero me non peccatúrum peccandíque occasiónes próximas fugitúrum.',
-            fr: 'Mon Dieu, j’ai un extrême regret de vous avoir offensé, parce que vous êtes infiniment bon et infiniment aimable, et que le péché vous déplaît ; pardonnez-moi par les mérites de Jésus-Christ, mon Sauveur ; je me propose, moyennant votre sainte grâce, de ne plus vous offenser et de faire pénitence.' }
+            fr: 'Mon Dieu, j’ai un extrême regret de vous avoir offensé, parce que vous êtes infiniment bon et infiniment aimable, et que le péché vous déplaît ; pardonnez-moi par les mérites de Jésus-Christ, mon Sauveur ; je me propose, moyennant votre sainte grâce, de ne plus vous offenser et de faire pénitence.',
+            traduction: 'Mon Dieu, je me repens de tout mon cœur de tous mes péchés, et je les déteste, non seulement parce qu’en péchant j’ai mérité les peines que vous avez justement établies, mais surtout parce que je vous ai offensé, vous, le souverain bien, digne d’être aimé par-dessus toutes choses. C’est pourquoi je prends la ferme résolution, avec le secours de votre grâce, de ne plus pécher à l’avenir et de fuir les occasions prochaines de péché.' }
         ]
       },
       {
