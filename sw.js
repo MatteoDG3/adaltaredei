@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '1bf118ec1eb1';
+const VERSION = 'da7e22f8947b';
 const FICHIERS = [
   ['./ceremonial.html', '57642b8d93f8'],
   ['./css/accueil.css', 'fe644f895837'],
@@ -77,7 +77,7 @@ const FICHIERS = [
   ['./js/donnees/solennelle.js', '37bc83607c32'],
   ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
   ['./js/gregorien.js', 'b7350bec47bd'],
-  ['./js/gregorien/prieres.js', '2052117ec7ed'],
+  ['./js/gregorien/prieres.js', '436d2da76d66'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '175cb249599f'],
   ['./js/ordo/index-missel.js', '8af66d4a8c85'],

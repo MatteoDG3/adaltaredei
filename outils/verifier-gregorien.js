@@ -272,10 +272,10 @@ module.exports = function (erreur, avertir) {
       (Array.isArray(p.pieces) ? p.pieces : []).map(function (x) { return x && x.gabc || ''; }).join('\n');
   }
   /* En-tête comparé sans les lignes de commentaire GABC (« % » : adresse de
-     GregoBase) ni les numéros de page du livre (« , p. 1857 ») : le site
+     GregoBase) ni les numéros de page du livre (« , p. 1857 », « , p. 69.1 ») : le site
      n'écrit ni adresse Internet ni citation de page (outils/verifier.js) */
   function enteteComparable(e) {
-    return String(e).replace(/^%.*(\n|$)/gm, '').replace(/,\s*p\.\s*[\d\[\]]+[A-Z]?\*?/g, '').replace(/\s+$/, '');
+    return String(e).replace(/^%.*(\n|$)/gm, '').replace(/,\s*p\.\s*[\d\[\]]+[A-Z]?(?:\.\d+)?\*?/g, '').replace(/\s+$/, '');
   }
   /* Seule harmonisation permise du texte : i pour j */
   function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
