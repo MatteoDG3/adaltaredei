@@ -13,7 +13,7 @@ Le site est statique et fonctionne hors ligne : aucun serveur, aucune connexion,
 | Accueil | `index.html` | en ligne | présentation du site et des sections, ordo du jour |
 | Cérémonial | `ceremonial.html` | en ligne | pour chaque fonction de la messe, du servant au célébrant : quoi faire, à quel moment, où et comment |
 | Missel | `missel.html` | en ligne | l’Ordinaire de la messe en latin et en français, avec ses rubriques et les préfaces ; le propre de la messe, mis en ligne par lots et lié à l’Ordo |
-| Prières | `prieres.html` | en cours | les prières du chrétien en latin et en français : prières usuelles, Angélus, Regina cæli, Veni Creator, Te Deum, rosaire, litanies, sacrement de pénitence, sainte communion, prières du prêtre, bénédictions |
+| Prières | `prieres.html` | en ligne | les prières du chrétien et du prêtre en latin et en français : prières usuelles, Angélus, Regina cæli, Veni Creator, Te Deum, rosaire, litanies, sacrement de pénitence (avec un examen de conscience), sainte communion, prières du prêtre, bénédictions |
 | Ordo | `index.html` (bloc « Ordo du jour ») | en ligne | pour chaque jour : fête, classe, couleur, Gloria, Credo, préface, jeûne et abstinence, calculés dans le navigateur |
 
 ### Le Cérémonial

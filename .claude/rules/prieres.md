@@ -22,7 +22,7 @@ La page `prieres.html` donne les prières du chrétien et du prêtre en latin et
 | 3 | litanies, dont celle de saint Michel | publiée le 21/12 |
 | 4 | pénitence, communion (4a, publiée le 22/12) ; prières du prêtre : préparation et vêture (4b1, publiée le 22/12), action de grâces (4b2, publiée le 22/12) | publiée |
 | 5 | bénédictions : toute chose, eau, cierges, nourriture, maisons, véhicule (5a, publiée le 22/12) ; croix, image, chapelets, scapulaires (5b, publiée le 22/12) | publiée |
-| 6 | rosaire (6a, publiée le 22/12) ; examen de conscience (6b, livrée le 22/12) ; relecture d'ensemble (6c) | en cours |
+| 6 | rosaire (6a, publiée le 22/12) ; examen de conscience (6b, publiée le 22/12) ; relecture d'ensemble (6c, livrée le 22/12 : typographie, renvois, double-clic, hors ligne) | livrée |
 
 Une phase par échange, validée par l'utilisateur. Une prière dont le document ou la relecture manque est sautée, sans entrée vide ni « à venir » sur la page, et notée dans `SUIVI.md`.
 

@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'e42192a6ceb5';
+const VERSION = '1c4cb1ab66f1';
 const FICHIERS = [
   ['./ceremonial.html', '57642b8d93f8'],
   ['./css/accueil.css', 'fe644f895837'],
@@ -49,7 +49,7 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', 'fb82741d188e'],
+  ['./index.html', '31c60cfcfb5b'],
   ['./installer.html', 'd3f54d56b7f2'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
@@ -94,7 +94,7 @@ const FICHIERS = [
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
   ['./missel.html', '60a3233dffa7'],
-  ['./prieres.html', '25a70f3374f0']
+  ['./prieres.html', 'f46c4fef684f']
 ];
 // FIN LISTE GENEREE
 
