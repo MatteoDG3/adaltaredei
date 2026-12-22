@@ -1482,7 +1482,7 @@ body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
          le sommaire (sans ancre, ou ancre d'une rubrique), ou un chant -->
     <main class="texte-missel">
       <div id="vue-sommaire">
-        <p class="avis-traduction discret">Textes latins et français de l’Ordinaire du Missel. Partitions du <i lang="la">Liber Usualis</i> de 1961. Rubriques en rouge, rédigées pour le site.</p>
+        <p class="avis-traduction discret">Kyriale : textes latins et français de l’Ordinaire du Missel. Chants grégoriens : latin du <i lang="la">Liber Usualis</i> de 1961, français traditionnel ou rédigé pour le site. Partitions du <i lang="la">Liber Usualis</i> de 1961 et de <i lang="en">Chants of the Church</i> (1956) ; Messe royale : transcription non relue sur un livre. Rubriques en rouge, rédigées pour le site.</p>
         <nav id="sommaire" class="sommaire-chants" aria-label="Sommaire des chants"></nav>
       </div>
       <div id="vue-chant" hidden>
@@ -1494,7 +1494,7 @@ body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
 
   <!-- Pied de page commun -->
   <footer class="pied-site">
-    <p>Partitions : <i lang="la">Liber Usualis</i> de 1961, transcriptions de GregoBase. Textes : Missel romain de 1962.</p>
+    <p>Partitions : <i lang="la">Liber Usualis</i> de 1961 et <i lang="en">Chants of the Church</i> de 1956, transcriptions de GregoBase ; Messe royale : transcription de GregoBase, non relue sur un livre. Textes : Missel romain de 1962 et <i lang="la">Liber Usualis</i> de 1961.</p>
   </footer>
 
   <!-- Données : l'Ordinaire du Missel (textes chantés), une rubrique par
@@ -4253,6 +4253,177 @@ var CHANTS_GREGORIENS = (function () {
     };
   }
 
+  /* ---------------------------------------------------------------------
+     Chants au Saint-Sacrement (phase 7, choix de l'utilisateur du 22/12) :
+     une mélodie par pièce. Latin du Liber Usualis de 1961 (Ecce panis :
+     Chants of the Church, 1956), graphies du site. Français : O salutáris,
+     Tantum ergo (avec le Genitóri) et Adóro te, version traditionnelle
+     reprise des Prières (Paroissiens romains, 1864 et 1891 ; Beringer,
+     1905) ; les autres, traduction rédigée pour le site.
+     Une strophe : { la, fr }, une ligne par vers. Une strophe partagée par
+     deux chants (O salutáris dans le Verbum supérnum…) n'est écrite qu'une
+     fois ; l'Amen final s'ajoute au dernier vers (texte(…, AMEN)).
+     --------------------------------------------------------------------- */
+  var SALUT = 'Chants au Saint-Sacrement';
+  var FETE_DIEU = 'Hymnes et séquence de la Fête-Dieu';
+  var AMEN = { la: ' Amen.', fr: ' Ainsi soit-il.' };
+  /* Reprise de l'antienne Adorémus, écrite en entier ; le livre n'en note
+     que le début (reprise: true, contrôlé) */
+  var REPRISE = { type: 'texte', reprise: true,
+    la: 'Adorémus in ætérnum sanctíssimum Sacraméntum.', fr: 'Adorons à jamais le très saint Sacrement.' };
+
+  function chant(id, groupe, la, fr, usage, elements) {
+    return { id: id, groupe: groupe, la: la, fr: fr, usage: usage, elements: elements };
+  }
+  /* Élément de texte d'une strophe, avec l'Amen final s'il y a lieu */
+  function texte(s, fin) {
+    return { type: 'texte', la: s.la + (fin ? fin.la : ''), fr: s.fr + (fin ? fin.fr : '') };
+  }
+  function strophe(la, fr) { return { la: la.join('\n'), fr: fr.join('\n') }; }
+
+  var O_SALUTARIS = strophe(
+    ['O salutáris Hóstia,', 'Quæ cæli pandis óstium :', 'Bella premunt hostília,', 'Da robur, fer auxílium.'],
+    ['Victime salutaire,', 'Qui nous ouvrez le ciel,', 'L’ennemi nous livre de rudes combats :', 'Fortifiez-nous contre ses attaques, prêtez-nous votre secours.']);
+  var UNI_TRINOQUE = strophe(
+    ['Uni trinóque Dómino', 'Sit sempitérna glória,', 'Qui vitam sine término', 'Nobis donet in pátria.'],
+    ['Gloire éternelle', 'Au Dieu unique en trois personnes ;', 'Qu’il daigne nous donner la vie éternelle', 'Dans la céleste patrie.']);
+  var TANTUM_ERGO = strophe(
+    ['Tantum ergo Sacraméntum', 'Venerémur cérnui :', 'Et antíquum documéntum', 'Novo cedat rítui :', 'Præstet fides suppleméntum', 'Sénsuum deféctui.'],
+    ['Adorons avec un profond respect', 'Un Sacrement si digne de nos hommages ;', 'Que l’ancien précepte', 'Cède au nouveau,', 'Et que la foi supplée', 'À la faiblesse de nos sens.']);
+  var GENITORI = strophe(
+    ['Genitóri, Genitóque', 'Laus et iubilátio,', 'Salus, honor, virtus quoque', 'Sit et benedíctio :', 'Procedénti ab utróque', 'Compar sit laudátio.'],
+    ['Gloire, louange,', 'Salut, honneur,', 'Actions de grâces', 'Au Père et au Fils unique ;', 'Gloire égale à l’Esprit-Saint,', 'Qui procède de l’un et de l’autre.']);
+  var PANIS_ANGELICUS = strophe(
+    ['Panis angélicus fit panis hóminum ;', 'Dat panis cǽlicus figúris términum :', 'O res mirábilis ! mandúcat Dóminum', 'Pauper, servus et húmilis.'],
+    ['Le pain des anges devient le pain des hommes ;', 'le pain du ciel met fin aux figures.', 'Ô merveille ! Il se nourrit de son Seigneur,', 'le pauvre, le serviteur, le petit.']);
+  var TE_TRINA = strophe(
+    ['Te trina Déitas únaque póscimus :', 'Sic nos tu vísita, sicut te cólimus ;', 'Per tuas sémitas duc nos quo téndimus,', 'Ad lucem quam inhábitas.'],
+    ['Dieu unique en trois personnes, nous vous en supplions :', 'visitez-nous, comme nous vous honorons ;', 'par vos sentiers, conduisez-nous où nous tendons,', 'vers la lumière où vous habitez.']);
+
+  var ADORO_TE = [
+    strophe(['Adóro te devóte, latens Déitas,', 'Quæ sub his figúris vere látitas :', 'Tibi se cor meum totum súbicit,', 'Quia te contémplans totum déficit.'],
+      ['Prosterné devant vous, je vous adore,', 'Ô Dieu vraiment caché sous ces figures.', 'Mon cœur se livre entièrement à vous,', 'Puisque, en votre divine présence, il se perd dans son néant.']),
+    strophe(['Visus, tactus, gustus in te fállitur,', 'Sed audítu solo tuto créditur :', 'Credo quidquid dixit Dei Fílius :', 'Nil hoc verbo Veritátis vérius.'],
+      ['Les yeux, le toucher et le goût sont ici trompés ;', 'L’ouïe seule, qui entend la parole de la foi, ne trompe point ;', 'Je crois tout ce qu’a dit le Fils de Dieu :', 'Il n’y a rien de plus vrai que la parole de la Vérité même.']),
+    strophe(['In cruce latébat sola Déitas,', 'At hic latet simul et humánitas :', 'Ambo tamen credens atque cónfitens,', 'Peto quod petívit latro pǽnitens.'],
+      ['La divinité seule était cachée sur la croix ;', 'Ici, la divinité et l’humanité le sont également.', 'Reconnaissant et confessant l’une et l’autre en cet auguste mystère,', 'Je vous demande, Seigneur, ce que vous demanda le larron pénitent.']),
+    strophe(['Plagas, sicut Thomas, non intúeor,', 'Deum tamen meum te confíteor :', 'Fac me tibi semper magis crédere,', 'In te spem habére, te dilígere.'],
+      ['Je ne vois pas vos plaies comme Thomas les a vues ;', 'Néanmoins, je vous proclame mon Seigneur et mon Dieu.', 'Faites que ma foi croisse de plus en plus ;', 'Faites que je n’espère qu’en vous et que je n’aime que vous.']),
+    strophe(['O memoriále mortis Dómini,', 'Panis vivus, vitam præstans hómini :', 'Præsta meæ menti de te vívere,', 'Et te illi semper dulce sápere.'],
+      ['Pain qui renouvelez la mémoire de la mort du Seigneur,', 'Pain vivant qui donnez la vie à l’homme,', 'Faites à mon âme la grâce de ne vivre que de vous,', 'Et de trouver toujours en vous sa joie et ses délices.']),
+    strophe(['Pie pellicáne, Iesu Dómine,', 'Me immúndum munda tuo sánguine :', 'Cuius una stilla salvum fácere', 'Totum mundum quit ab omni scélere.'],
+      ['Ô pieux pélican, Seigneur Jésus !', 'Que mon âme souillée par le péché soit purifiée dans votre sang,', 'Dont une seule goutte suffit', 'Pour effacer tous les crimes de la terre.']),
+    strophe(['Iesu, quem velátum nunc aspício,', 'Oro, fiat illud quod tam sítio :', 'Ut te reveláta cernens fácie,', 'Visu sim beátus tuæ glóriæ.'],
+      ['Ô Jésus, que j’aperçois maintenant sous ces voiles,', 'Accordez, je vous prie, à l’ardeur de mes désirs,', 'Le bonheur de vous voir un jour à découvert', 'Et de contempler votre gloire ineffable.'])
+  ];
+
+  var AVE_VERUM = strophe(
+    ['Ave verum Corpus, natum de María Vírgine :', 'Vere passum, immolátum in cruce pro hómine :', 'Cuius latus perforátum fluxit aqua et sánguine :', 'Esto nobis prægustátum mortis in exámine.', 'O Iesu dulcis !', 'O Iesu pie !', 'O Iesu, fili Maríæ.'],
+    ['Salut, vrai Corps, né de la Vierge Marie,', 'qui avez vraiment souffert et avez été immolé sur la croix pour l’homme,', 'dont le côté transpercé a laissé couler l’eau et le sang :', 'soyez goûté par nous à l’avance, dans l’épreuve de la mort.', 'Ô doux Jésus !', 'Ô bon Jésus !', 'Ô Jésus, fils de Marie.']);
+
+  var O_SACRUM = strophe(
+    ['O sacrum convívium, in quo Christus súmitur : recólitur memória passiónis eius : mens implétur grátia : et futúræ glóriæ nobis pignus datur, allelúia.'],
+    ['Ô banquet sacré, où le Christ est reçu en nourriture, où l’on renouvelle la mémoire de sa Passion, où l’âme est remplie de grâce, et où nous est donné le gage de la gloire future, alléluia.']);
+
+  /* Ecce panis (Chants of the Church) : mêmes strophes que la fin du Lauda
+     Sion, à la graphie près (cohærédes, coherédes) ; écrites à part */
+  var ECCE_PANIS = [
+    strophe(['Ecce panis Angelórum,', 'Factus cibus viatórum :', 'Vere panis filiórum,', 'Non mitténdus cánibus.'],
+      ['Voici le pain des anges,', 'devenu la nourriture des voyageurs :', 'vraiment le pain des enfants,', 'qu’on ne doit pas jeter aux chiens.']),
+    strophe(['In figúris præsignátur,', 'Cum Isaac immolátur,', 'Agnus Paschæ deputátur,', 'Datur manna pátribus.'],
+      ['Il est annoncé par des figures :', 'quand Isaac est immolé,', 'quand l’agneau pascal est désigné,', 'quand la manne est donnée à nos pères.']),
+    strophe(['Bone Pastor, panis vere,', 'Iesu, nostri miserére :', 'Tu nos pasce, nos tuére,', 'Tu nos bona fac vidére', 'In terra vivéntium.'],
+      ['Bon pasteur, pain véritable,', 'Jésus, ayez pitié de nous :', 'nourrissez-nous, protégez-nous,', 'faites-nous voir les vrais biens', 'dans la terre des vivants.']),
+    strophe(['Tu, qui cuncta scis et vales,', 'Qui nos pascis hic mortáles :', 'Tuos ibi commensáles,', 'Cohærédes et sodáles', 'Fac sanctórum cívium.'],
+      ['Vous qui savez tout et pouvez tout,', 'qui nous nourrissez ici-bas, mortels que nous sommes,', 'faites de nous là-haut vos convives,', 'les cohéritiers et les compagnons', 'des saints citoyens du ciel.'])
+  ];
+
+  var PANGE_LINGUA = [
+    strophe(['Pange, lingua, gloriósi', 'Córporis mystérium,', 'Sanguinísque pretiósi,', 'Quem in mundi prétium', 'Fructus ventris generósi', 'Rex effúdit géntium.'],
+      ['Chante, ô ma langue, le mystère', 'du Corps glorieux', 'et du Sang précieux', 'que, pour la rançon du monde,', 'le fruit d’un sein généreux,', 'le Roi des nations, a répandu.']),
+    strophe(['Nobis datus, nobis natus', 'Ex intácta Vírgine,', 'Et in mundo conversátus,', 'Sparso verbi sémine,', 'Sui moras incolátus', 'Miro clausit órdine.'],
+      ['Donné à nous, né pour nous', 'd’une Vierge sans tache,', 'ayant vécu dans le monde', 'où il répandit la semence de sa parole,', 'il acheva le temps de son séjour', 'par un geste admirable.']),
+    strophe(['In suprémæ nocte cœnæ', 'Recúmbens cum frátribus,', 'Observáta lege plene', 'Cibis in legálibus,', 'Cibum turbæ duodénæ', 'Se dat suis mánibus.'],
+      ['La nuit de la dernière cène,', 'à table avec ses frères,', 'après avoir pleinement observé la loi', 'dans les aliments qu’elle prescrit,', 'en nourriture aux douze', 'il se donne de ses propres mains.']),
+    strophe(['Verbum caro, panem verum', 'Verbo carnem éfficit :', 'Fitque sanguis Christi merum,', 'Et si sensus déficit,', 'Ad firmándum cor sincérum', 'Sola fides súfficit.'],
+      ['Le Verbe fait chair, d’un mot,', 'change le vrai pain en sa chair,', 'et le vin devient le sang du Christ ;', 'et si les sens défaillent,', 'pour affermir un cœur sincère', 'la foi seule suffit.'])
+  ];
+
+  var SACRIS_SOLEMNIIS = [
+    strophe(['Sacris solémniis iuncta sint gáudia,', 'Et ex præcórdiis sonent præcónia :', 'Recédant vétera, nova sint ómnia,', 'Corda, voces et ópera.'],
+      ['Qu’à ces solennités sacrées s’unisse notre joie,', 'et que du fond des cœurs éclatent nos louanges :', 'que l’ancien s’en aille, que tout soit nouveau,', 'les cœurs, les voix et les œuvres.']),
+    strophe(['Noctis recólitur cœna novíssima,', 'Qua Christus créditur agnum et ázyma', 'Dedísse frátribus, iuxta legítima', 'Priscis indúlta pátribus.'],
+      ['Nous rappelons la dernière cène, en cette nuit', 'où le Christ, nous le croyons, donna l’agneau et les azymes', 'à ses frères, selon les prescriptions', 'accordées aux anciens pères.']),
+    strophe(['Post agnum týpicum, explétis épulis,', 'Corpus Domínicum datum discípulis,', 'Sic totum ómnibus, quod totum síngulis,', 'Eius fatémur mánibus.'],
+      ['Après l’agneau figuratif, le repas achevé,', 'le Corps du Seigneur fut donné aux disciples,', 'tout entier à tous comme tout entier à chacun,', 'de ses mains, nous le confessons.']),
+    strophe(['Dedit fragílibus córporis férculum,', 'Dedit et trístibus sánguinis póculum,', 'Dicens : Accípite quod trado vásculum,', 'Omnes ex eo bíbite.'],
+      ['Aux faibles il donna son corps en nourriture,', 'aux affligés il donna la coupe de son sang,', 'en disant : Recevez la coupe que je vous donne,', 'buvez-en tous.']),
+    strophe(['Sic sacrifícium istud instítuit,', 'Cuius offícium commítti vóluit', 'Solis presbýteris, quibus sic cóngruit,', 'Ut sumant, et dent céteris.'],
+      ['Ainsi institua-t-il ce sacrifice,', 'dont il voulut confier le ministère', 'aux seuls prêtres, à qui il revient', 'de le recevoir et de le donner aux autres.'])
+  ];
+
+  var VERBUM_SUPERNUM = [
+    strophe(['Verbum supérnum pródiens,', 'Nec Patris linquens déxteram,', 'Ad opus suum éxiens,', 'Venit ad vitæ vésperam.'],
+      ['Le Verbe d’en haut, sorti du Père', 'sans quitter la droite du Père,', 'venu accomplir son œuvre,', 'parvint au soir de sa vie.']),
+    strophe(['In mortem a discípulo', 'Suis tradéndus ǽmulis,', 'Prius in vitæ férculo', 'Se trádidit discípulis.'],
+      ['Sur le point d’être livré par un disciple', 'à ses ennemis pour la mort,', 'il se livra d’abord, en aliment de vie,', 'à ses disciples.']),
+    strophe(['Quibus sub bina spécie', 'Carnem dedit et sánguinem :', 'Ut dúplicis substántiæ', 'Totum cibáret hóminem.'],
+      ['Sous une double espèce', 'il leur donna sa chair et son sang,', 'afin que l’homme, fait d’une double substance,', 'fût nourri tout entier.']),
+    strophe(['Se nascens dedit sócium,', 'Convéscens in edúlium,', 'Se móriens in prétium,', 'Se regnans dat in prǽmium.'],
+      ['En naissant, il s’est fait notre compagnon ;', 'à la cène, notre nourriture ;', 'en mourant, notre rançon ;', 'régnant, il se donne en récompense.'])
+  ];
+
+  var LAUDA_SION = [
+    strophe(['Lauda, Sion, Salvatórem,', 'Lauda ducem et pastórem', 'In hymnis et cánticis.'],
+      ['Sion, loue ton Sauveur,', 'loue ton chef et ton pasteur', 'par des hymnes et des cantiques.']),
+    strophe(['Quantum potes, tantum aude :', 'Quia maior omni laude,', 'Nec laudáre súfficis.'],
+      ['Ose autant que tu le peux :', 'car il est au-dessus de toute louange,', 'et tu ne saurais assez le louer.']),
+    strophe(['Laudis thema speciális,', 'Panis vivus et vitális', 'Hódie propónitur.'],
+      ['Un sujet de louange tout particulier,', 'le pain vivant et qui donne la vie,', 'nous est aujourd’hui proposé.']),
+    strophe(['Quem in sacræ mensa cœnæ', 'Turbæ fratrum duodénæ', 'Datum non ambígitur.'],
+      ['À la table de la sainte cène,', 'au groupe des douze frères,', 'il fut donné, on n’en peut douter.']),
+    strophe(['Sit laus plena, sit sonóra,', 'Sit iucúnda, sit decóra', 'Mentis iubilátio.'],
+      ['Que la louange soit pleine, qu’elle soit sonore,', 'qu’elle soit joyeuse, qu’elle soit belle,', 'l’allégresse de l’âme.']),
+    strophe(['Dies enim solémnis ágitur,', 'In qua mensæ prima recólitur', 'Huius institútio.'],
+      ['Car nous célébrons le jour solennel', 'où l’on rappelle la première', 'institution de cette table.']),
+    strophe(['In hac mensa novi Regis,', 'Novum Pascha novæ legis', 'Phase vetus términat.'],
+      ['À cette table du nouveau Roi,', 'la Pâque nouvelle de la loi nouvelle', 'met fin à l’ancienne Pâque.']),
+    strophe(['Vetustátem nóvitas,', 'Umbram fugat véritas,', 'Noctem lux elíminat.'],
+      ['La nouveauté chasse l’ancien,', 'la vérité chasse l’ombre,', 'la lumière dissipe la nuit.']),
+    strophe(['Quod in cœna Christus gessit,', 'Faciéndum hoc expréssit', 'In sui memóriam.'],
+      ['Ce que le Christ a fait à la cène,', 'il a ordonné de le faire', 'en mémoire de lui.']),
+    strophe(['Docti sacris institútis,', 'Panem, vinum in salútis', 'Consecrámus hóstiam.'],
+      ['Instruits par ses saints commandements,', 'nous consacrons le pain et le vin', 'en victime de salut.']),
+    strophe(['Dogma datur christiánis,', 'Quod in carnem transit panis,', 'Et vinum in sánguinem.'],
+      ['C’est un dogme donné aux chrétiens', 'que le pain se change en chair', 'et le vin en sang.']),
+    strophe(['Quod non capis, quod non vides,', 'Animósa firmat fides,', 'Præter rerum órdinem.'],
+      ['Ce que tu ne comprends pas, ce que tu ne vois pas,', 'une foi vive l’affirme,', 'au-delà de l’ordre des choses.']),
+    strophe(['Sub divérsis speciébus,', 'Signis tantum, et non rebus,', 'Latent res exímiæ.'],
+      ['Sous des espèces différentes,', 'signes seulement et non réalités,', 'se cachent des réalités sublimes.']),
+    strophe(['Caro cibus, sanguis potus :', 'Manet tamen Christus totus', 'Sub utráque spécie.'],
+      ['La chair est nourriture, le sang breuvage :', 'mais le Christ demeure tout entier', 'sous l’une et l’autre espèce.']),
+    strophe(['A suménte non concísus,', 'Non confráctus, non divísus :', 'Integer accípitur.'],
+      ['Celui qui le reçoit ne le coupe pas,', 'ne le brise pas, ne le divise pas :', 'il le reçoit tout entier.']),
+    strophe(['Sumit unus, sumunt mille :', 'Quantum isti, tantum ille :', 'Nec sumptus consúmitur.'],
+      ['Qu’un seul le reçoive, ou mille :', 'celui-ci reçoit autant que ceux-là,', 'et, reçu, il n’est pas consumé.']),
+    strophe(['Sumunt boni, sumunt mali :', 'Sorte tamen inæquáli,', 'Vitæ vel intéritus.'],
+      ['Les bons le reçoivent, les méchants aussi,', 'mais pour un sort bien inégal :', 'la vie ou la mort.']),
+    strophe(['Mors est malis, vita bonis :', 'Vide paris sumptiónis', 'Quam sit dispar éxitus.'],
+      ['Mort pour les méchants, vie pour les bons :', 'vois combien, d’une même communion,', 'l’issue est différente.']),
+    strophe(['Fracto demum Sacraménto,', 'Ne vacílles, sed meménto', 'Tantum esse sub fragménto,', 'Quantum toto tégitur.'],
+      ['Quand enfin le Sacrement est rompu,', 'ne chancelle pas, mais souviens-toi', 'qu’il y a autant sous un fragment', 'que sous le tout.']),
+    strophe(['Nulla rei fit scissúra :', 'Signi tantum fit fractúra,', 'Qua nec status, nec statúra', 'Signáti minúitur.'],
+      ['La réalité n’est nullement divisée :', 'seul le signe est rompu,', 'et ni l’état ni la grandeur', 'de ce qu’il signifie n’en sont diminués.']),
+    strophe(['Ecce panis Angelórum,', 'Factus cibus viatórum :', 'Vere panis filiórum,', 'Non mitténdus cánibus.'],
+      ['Voici le pain des anges,', 'devenu la nourriture des voyageurs :', 'vraiment le pain des enfants,', 'qu’on ne doit pas jeter aux chiens.']),
+    strophe(['In figúris præsignátur,', 'Cum Isaac immolátur,', 'Agnus Paschæ deputátur,', 'Datur manna pátribus.'],
+      ['Il est annoncé par des figures :', 'quand Isaac est immolé,', 'quand l’agneau pascal est désigné,', 'quand la manne est donnée à nos pères.']),
+    strophe(['Bone pastor, panis vere,', 'Iesu, nostri miserére :', 'Tu nos pasce, nos tuére,', 'Tu nos bona fac vidére', 'In terra vivéntium.'],
+      ['Bon pasteur, pain véritable,', 'Jésus, ayez pitié de nous :', 'nourrissez-nous, protégez-nous,', 'faites-nous voir les vrais biens', 'dans la terre des vivants.']),
+    strophe(['Tu, qui cuncta scis et vales,', 'Qui nos pascis hic mortáles :', 'Tuos ibi commensáles,', 'Coherédes et sodáles', 'Fac sanctórum cívium.'],
+      ['Vous qui savez tout et pouvez tout,', 'qui nous nourrissez ici-bas, mortels que nous sommes,', 'faites de nous là-haut vos convives,', 'les cohéritiers et les compagnons', 'des saints citoyens du ciel.'])
+  ];
+
   return {
     id: 'chants-gregoriens',
     fr: 'Chants grégoriens',
@@ -4304,7 +4475,60 @@ var CHANTS_GREGORIENS = (function () {
               'Nous élevons nos cris vers vous, pauvres exilés, malheureux enfants d’Ève ; nous soupirons vers vous, gémissants et pleurants dans cette vallée de larmes.\n' +
               'Allons donc, ô notre avocate, tournez vers nous vos yeux compatissants, et, après cet exil, montrez-nous Jésus, le fruit béni de votre sein,\n' +
               'Ô clémente, ô miséricordieuse, ô douce Vierge Marie.'
-        })
+        }),
+
+      /* ---------------- Chants au Saint-Sacrement (phase 7) ---------------- */
+      chant('o-salutaris', SALUT, 'O salutáris Hóstia', 'O salutaris Hostia',
+        'Salut du Saint-Sacrement ; deux dernières strophes de l’hymne Verbum supérnum',
+        [texte(O_SALUTARIS), texte(UNI_TRINOQUE, AMEN)]),
+      chant('adoro-te', SALUT, 'Adóro te devóte', 'Adoro te devote',
+        'Hymne de saint Thomas d’Aquin ; salut du Saint-Sacrement',
+        ADORO_TE.map(function (s, i) { return texte(s, i === ADORO_TE.length - 1 ? AMEN : null); })),
+      chant('ave-verum', SALUT, 'Ave verum', 'Ave verum',
+        'Salut du Saint-Sacrement',
+        [texte(AVE_VERUM)]),
+      chant('o-sacrum-convivium', SALUT, 'O sacrum convívium', 'O sacrum convivium',
+        'Fête-Dieu, antienne du Magnificat des secondes vêpres ; salut du Saint-Sacrement',
+        [texte(O_SACRUM)]),
+      chant('panis-angelicus', SALUT, 'Panis angélicus', 'Panis angelicus',
+        'Deux dernières strophes de l’hymne Sacris solémniis ; salut du Saint-Sacrement',
+        [texte(PANIS_ANGELICUS), texte(TE_TRINA, AMEN)]),
+      chant('ecce-panis', SALUT, 'Ecce panis Angelórum', 'Ecce panis Angelorum',
+        'Quatre dernières strophes de la séquence Lauda Sion ; salut du Saint-Sacrement',
+        ECCE_PANIS.map(function (s, i) { return texte(s, i === ECCE_PANIS.length - 1 ? AMEN : null); })),
+      chant('tantum-ergo', SALUT, 'Tantum ergo', 'Tantum ergo',
+        'Salut du Saint-Sacrement, avant la bénédiction ; deux dernières strophes de l’hymne Pange lingua',
+        [texte(TANTUM_ERGO), texte(GENITORI, AMEN)]),
+      chant('adoremus-in-aeternum', SALUT, 'Adorémus in ætérnum', 'Adoremus in æternum',
+        'Salut du Saint-Sacrement, après la bénédiction, là où c’est la coutume',
+        [
+          texte({ la: 'Adorémus in ætérnum sanctíssimum Sacraméntum.', fr: 'Adorons à jamais le très saint Sacrement.' }),
+          { type: 'rubrique', niveau: 'rubrique', fr: 'Psaume 116 ; l’antienne se reprend après le psaume et après le *Glória Patri*.' },
+          texte({ la: 'Laudáte Dóminum, omnes gentes : laudáte eum, omnes pópuli.',
+                  fr: 'Louez le Seigneur, toutes les nations ; louez-le, tous les peuples.' }),
+          texte({ la: 'Quóniam confirmáta est super nos misericórdia eius : et véritas Dómini manet in ætérnum.',
+                  fr: 'Car sa miséricorde s’est affermie sur nous, et la vérité du Seigneur demeure à jamais.' }),
+          REPRISE,
+          texte({ la: 'Glória Patri, et Fílio, et Spirítui Sancto.', fr: 'Gloire au Père, et au Fils, et au Saint-Esprit.' }),
+          texte({ la: 'Sicut erat in princípio, et nunc, et semper : et in sǽcula sæculórum. Amen.',
+                  fr: 'Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.' }),
+          REPRISE
+        ]),
+      chant('pange-lingua', FETE_DIEU, 'Pange lingua', 'Pange lingua',
+        'Fête-Dieu, vêpres et procession ; Jeudi saint, translation du Saint-Sacrement au reposoir',
+        PANGE_LINGUA.concat([TANTUM_ERGO, GENITORI]).map(function (s, i, liste) { return texte(s, i === liste.length - 1 ? AMEN : null); })),
+      chant('sacris-solemniis', FETE_DIEU, 'Sacris solémniis', 'Sacris solemniis',
+        'Fête-Dieu, matines',
+        SACRIS_SOLEMNIIS.concat([PANIS_ANGELICUS, TE_TRINA]).map(function (s, i, liste) { return texte(s, i === liste.length - 1 ? AMEN : null); })),
+      chant('verbum-supernum', FETE_DIEU, 'Verbum supérnum', 'Verbum supernum',
+        'Fête-Dieu, laudes',
+        VERBUM_SUPERNUM.concat([O_SALUTARIS, UNI_TRINOQUE]).map(function (s, i, liste) { return texte(s, i === liste.length - 1 ? AMEN : null); })),
+      chant('lauda-sion', FETE_DIEU, 'Lauda Sion', 'Lauda Sion',
+        'Fête-Dieu, séquence de la messe',
+        LAUDA_SION.map(function (s) { return texte(s); }).concat([
+          { type: 'rubrique', niveau: 'rubrique', fr: 'À la messe seulement, la séquence s’achève par *Amen. Allelúia.*' },
+          texte({ la: 'Amen. Allelúia.', fr: 'Ainsi soit-il. Alléluia.' })
+        ]))
     ]
   };
 })();
@@ -4360,6 +4584,8 @@ var CHANTS_AUTRES = {
      signe     versicule (℣) ou repons (℟)
      gregorien texte et intertitre : true pour un élément affiché seulement
                dans l'affichage « Grégorien » (second ton d'une antienne)
+     reprise   texte seulement : true pour la reprise d'une antienne, écrite
+               en entier, dont le livre ne note que le début (Adorémus)
      fr        rubrique et intertitre
      niveau    rubrique, usage_courant, a_verifier (avec ref : point G)
      ref, note, lien   comme dans le Missel (.claude/rules/missel.md)
@@ -7507,6 +7733,319 @@ transcriber: Andrew Hinkley;`,
     cle: 'c4',
     pieces: [
       { element: 4, gabc: String.raw`SAl(c)ve,(e) Re(g')gí(h)na,(g.) *() ma(h)ter(j') mi(i)se(h)ri(g)cór(h')di(g)ae :(g.) (;) Vi(j)ta,(g') dul(h)cé(ff)do,(d.) (;) et(e) spes(f) no(g')stra,(e) sal(e[ll:1]d)ve.(c.) (::) Ad(g) te(h) cla(i')má(j)mus,(g.) (;) éx(h)su(i)les,(j) fí(i')li(h)i(g') He(h)vae.(g.) (::) Ad(j) te(g') sus(h)pi(f')rá(d)mus,(e'_[oh:h]) (;) ge(e)mén(g')tes(h) et(j') flen(h)tes(g'_[oh:h]) (;) in(h) hac(g') la(f)cri(e')má(d)rum(e') val(d)le.(c.) (::) E(g){ia}(h') er(i)go,(j'_) Ad(g)vo(h')cá(j)ta(i') no(h)stra,(g.) (;) il(j)los(g') tu(h)os(f'_) mi(d)se(e')ri(f)cór(g')des(f) ó(h')cu(g)los(g'_[oh:h]) (` + '`' + String.raw`) ad(f) nos(e') con(d)vér(e[ll:1]d)te.(c.) (::) Et(g) Je(hi)sum,(jj) be(i)ne(g')dí(h)ctum(g') fru(g)ctum(h') ven(j)tris(i') tu(h)i,(g.) (;) no(c)bis(g'_[oh:h]) post(h) hoc(j') ex(i)sí(h')li(g)um(e'_[oh:h]) os(f)tén(e[ll:1]d)de.(c.) (::) O(e!fwg) cle(ee)mens :(c.) (::) O(g!hwi/ji) pi(hg)a :(g.) (::) O(jjj//ghf'fd) dul(ef)cis(g'_[oh:h]) *(;) Vir(c)go(f') Ma(e)rí(dc)a.(c.) (::)` }
+    ]
+  },
+  {
+    ancre: 'o-salutaris',
+    titre: 'O salutáris Hóstia, mode VIII',
+    origine: { type: 'gregobase', numero: 3034, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3034.gabc' },
+    entete: String.raw`name: O salutaris Hostia I;
+office-part: Hymnus;
+mode: 8;
+annotation: Hymn.;
+annotation: 8.;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`O(g) sa(gh!jvIH)lu(gf)tá(hg)ris(hih) Hó(g')sti(f)a,(g.) (;)
+Quae(g) cae(i')li(j) pan(k)dis(ji) ó(hg)sti(h)um,(j.) (:)
+Bel(j)la(h') pre(j)munt(g) ho(gh)stí(hg)li(f)a,(g.) (;)
+Da(f) ro(hg)bur,(hj) fer(ji) au(hg)xí(e')li(f)um.(g.) (::)` },
+      { element: 1, gabc: String.raw`2. U(g)ni(gh!jvIH) tri(gf)nó(hg)que(hih) Dó(g')mi(f)no(g.) (;)
+Sit(g) sem(i')pi(j)tér(k)na(ji) gló(hg)ri(h)a :(j.) (:)
+Qui(j) vi(h')tam(j) si(g)ne(gh) tér(hg)mi(f)no(g.) (;)
+No(f)bis(hg) do(hj)net(ji) in(hg) pá(e')tri(f)a.(g.) (::) A(ghg)men.(fg..) (::)` }
+    ]
+  },
+  {
+    ancre: 'adoro-te',
+    titre: 'Adóro te devóte, mode V',
+    origine: { type: 'gregobase', numero: 3020, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3020.gabc' },
+    entete: String.raw`name: Adoro te devote;
+office-part: Hymnus;
+mode: 5;
+annotation: Hymn.;
+annotation: 5.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'cb3',
+    pieces: [
+      { element: 0, gabc: String.raw`AD(d)ó(f')ro(h) te(h') de(h)vó(hi)te,(h.) (,) la(g')tens(f) Dé(e')i(d)tas,(d.) (;)
+Quae(d') sub(f) his(h') fi(h)gú(hi)ris(h.) (,) ve(g')re(f) lá(e')ti(d)tas :(d.) (:)
+Ti(h)bi(h) se(ij) cor(k) me(kj)um(h.) (,) to(i')tum(h) súb(g')ji(f)cit,(e.) (;)
+Qui(f')a(h) te(g') con(f)tém(e[ll:1]d)plans(e.) (,) to(f')tum(d) dé(e')fi(d)cit.(d.) (::)` },
+      { element: 1, gabc: String.raw`2. Vi(d')sus,(f) ta(h')ctus,(h) gu(hi)stus(h.) (,) in(g') te(f) fál(e')li(d)tur,(d.) (;)
+Sed(d') au(f)dí(h')tu(h) so(hi)lo(h.) (,) tu(g')to(f) cré(e')di(d)tur :(d.) (:)
+Cre(h)do(h) quid(ij)quid(k) di(kj)xit(h.) (,) De(i')i(h) Fí(g')li(f)us :(e.) (;)
+Nil(f') hoc(h) ver(g')bo(f) ve(e[ll:1]d)ri(e)tá(f')tis(d) vé(e')ri(d)us.(d.) (::)` },
+      { element: 2, gabc: String.raw`3. In(d') cru(f)ce(h') la(h)té(hi)bat(h.) (,) so(g')la(f) Dé(e')i(d)tas,(d.) (;)
+At(d') hic(f) la(h')tet(h) si(hi)mul(h.) (,) et(g') hu(f)má(e')ni(d)tas :(d.) (:) 
+Am(h)bo(h) ta(ij)men(k) cre(kj)dens(h.) (,) at(i')que(h) cón(g')fi(f)tens,(e.) (;)
+Pe(f')to(h) quod(g') pe(f)tí(e[ll:1]d)vit(e.) (,) la(f')tro(d) paé(e')ni(d)tens.(d.) (::)` },
+      { element: 3, gabc: String.raw`4. Pla(d')gas,(f) sic(h')ut(h) Tho(hi)mas,(h.) (,) non(g') in(f)tú(e')e(d)or :(d.) (;)
+De(d')um(f) ta(h')men(h) me(hi)um(h.) (,) te(g') con(f)fí(e')te(d)or :(d.) (:)
+Fac(h) me(h) ti(ij)bi(k) sem(kj)per(h.) (,) ma(i')gis(h) cré(g')de(f)re,(e.) (;)
+In(f') te(h) spem(g') ha(f)bé(e[ll:1]d)re,(e.) (,) te(f') di(d)lí(e')ge(d)re.(d.) (::)` },
+      { element: 4, gabc: String.raw`5. O(d') me(f)mo(h')ri(h)á(hi)le(h.) (,) mor(g')tis(f) Dó(e')mi(d)ni,(d.) (;)
+Pa(d')nis(f) vi(h')vus(h) vi(hi)tam(h.) (,) prae(g')stans(f) hó(e')mi(d)ni,(d.) (:)
+Prae(h)sta(h) me(ij)ae(k) men(kj)ti(h.) (,) de(i') te(h) ví(g')ve(f)re,(e.) (;)
+Et(f') te(h) il(g')li(f) sem(e[ll:1]d)per(e.) (,) dul(f')ce(d) sá(e')pe(d)re.(d.) (::)` },
+      { element: 5, gabc: String.raw`6. Pi(d')e(f) pel(h')li(h)cá(hi)ne,(h.) (,) Je(g')su(f) Dó(e')mi(d)ne,(d.) (;)
+Me(d') im(f)mún(h')dum(h) mun(hi)da(h.) (,) tu(g')o(f) sán(e')gui(d)ne,(d.) (:)
+Cu(h)jus(h) u(ij)na(k) stil(kj)la(h.) (,) sal(i')vum(h) fá(g')ce(f)re(e.) (;)
+To(f')tum(h) mun(g')dum(f) quit(e[ll:1]d) ab(e) o(f')mni(d) scé(e')le(d)re.(d.) (::)` },
+      { element: 6, gabc: String.raw`7. Je(d')su,(f) quem(h') ve(h)lá(hi)tum(h.) (,) nunc(g') a(f)spí(e')ci(d)o,(d.) (;)
+O(d')ro,(f) fi(h')at(h) il(hi)lud(h.) (,) quod(g') tam(f) sí(e')ti(d)o :(d.) (:)
+Ut(h) te(h) re(ij)ve(k)lá(kj)ta(h.) (,) cer(i')nens(h) fá(g')ci(f)e,(e.) (;)
+Vi(f')su(h) sim(g') be(f)á(e[ll:1]d)tus(e.) (,) tu(f')ae(d) gló(e')ri(d)ae.(d.) (::) A(ded)men.(cd..) (::)` }
+    ]
+  },
+  {
+    ancre: 'ave-verum',
+    titre: 'Ave verum, mode VI',
+    origine: { type: 'gregobase', numero: 2441, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2441.gabc' },
+    entete: String.raw`name: Ave verum (c4 clef);
+office-part: Prosa;
+mode: 6;
+annotation: 6.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`A(fgh)ve(f') ve(g)rum(f.) *() Cor(ixi)pus(h') na(g)tum(h.) (;) de(g') Ma(f)rí(e')a(f) Vír(gh)gi(g)ne :(gf..) (::) 
+Ve(fgh)re(f') pas(g)sum,(f.) im(ixi)mo(h')lá(g)tum(h.) (;) in(g') cru(f)ce(e') pro(f) hó(gh)mi(g)ne :(gf..) (::) 
+Cu(h)jus(j') la(k)tus(j.) per(ixi)fo(h)rá(gfg)tum(h.) (;) flu(ixi)xit(ivHG') a(h)qua(hg) et(fe) sán(gh)gui(g)ne :(gf..) (::) 
+E(h)sto(j') no(k)bis(j.) prae(ixi)gu(h)stá(gfg)tum(h.) (;) mor(ixi)tis(ivHG) in(hg) ex(fe)á(gh)mi(g)ne.(gf..) (::) 
+O(fg!hv) Je(f)su(ixi.) dul(ixivHG)cis!(h.) (::) 
+O(fg!hv) Je(f)su(ixi.) pi(ixivHG)e!(h.) (::) 
+O(h./jkj) Je(ixivHG)su(h.) fi(f)li(gh) Ma(ixi)rí(hg)ae.(gf..) (::)` }
+    ]
+  },
+  {
+    ancre: 'o-sacrum-convivium',
+    titre: 'O sacrum convívium, mode V',
+    origine: { type: 'gregobase', numero: 2299, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2299.gabc' },
+    entete: String.raw`name: O sacrum convivium;
+office-part: Antiphona;
+mode: 5;
+mode-differentia: a;
+annotation: Ant.;
+annotation: 5 a.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'cb3',
+    pieces: [
+      { element: 0, gabc: String.raw`O(f_ee) sa(d_f!hhi)crum(h) con(i_[uh:l]j)ví(k_[hl:1]j)vi(ih)um !(h.) *(;) in(hh) quo(fef) Chri(gh)stus(gvFE'f) sú(de!fgf)mi(e[ll:1]d)tur :(d.) (:) re(f)có(hij)li(ih)tur(h.) me(df!gh)mó(ivHGF')ri(g)a(h'_) (,) pas(h)si(jkl)ó(kvJI')nis(h) e(ijii)jus :(h.) (:) mens(i) im(ghi)plé(hvGF)tur(ef) grá(h)ti(gvFE)a :(def.) (;) et(ggf) fu(ehhi)tú(hf/gh)rae(gvFE') gló(d)ri(efe)ae(d.) (;) no(hi'k)bis(j) pi(kl)gnus(kvJI'H) da(ijii)tur,(h.) (;) al(k)le(kvJIH'ivH'GF'ghh//hf'/ge.def!gvFEf.)(,)(hihfef//def)lú(gvFE'e[ll:1]d~){ia}.(d.) (::) <eu>E(h) u(h) o(i) u(g) a(h) e.</eu>(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'panis-angelicus',
+    titre: 'Panis angélicus, mode IV',
+    origine: { type: 'gregobase', numero: 3334, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3334.gabc' },
+    entete: String.raw`name: Panis angelicus I;
+office-part: Hymnus;
+mode: 4;
+annotation: Hymn.;
+annotation: 4.;
+book: The Liber Usualis, 1961 & Cantus selecti, 1957;
+transcriber: Quotidianus;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`PA(dh'!iv)nis(h) an(hg)gé(h!iwj)li(ivHG)cus(h.) (,) fit(h) pa(f')nis(g) hó(g')mi(f)num;(e.) (;) 
+Dat(f') pa(g)nis(fgh) caé(f')li(e)cus(d.) (,) fi(f)gú(d')ris(c) tér(ef)mi(d)num :(d.) (:) 
+O(h) res(i) mi(ji)rá(g')bi(h)lis!(g.) (,) man(ih)dú(i)cat(ji) Dó(h')mi(g)num(h.) (;) 
+Pau(ixdh'!iv)per,(h') ser(g)vus,(fvED') et(e) hú(fg)mi(f)lis.(e.) (::)` },
+      { element: 1, gabc: String.raw`2. Te(dh'!iv) tri(h)na(hg) Dé(h!iwj)i(ivHG)tas(h.) (,) ú(h)na(f')que(g) pó(g')sci(f)mus :(e.) (;) 
+Sic(f') nos(g) tu(fgh) ví(f')si(e)ta,(d.) (,) sic(f)ut(d') te(c) có(ef)li(d)mus;(d.) (:) 
+Per(h) tu(i)as(ji) sé(g')mi(h)tas(g.) (,) duc(ih) nos(i) quo(ji) tén(h')di(g)mus,(h.) (;) 
+Ad(ixdh'!iv) lu(h')cem(g) quam(fvED') in(e)há(fg)bi(f)tas.(e.) (::) A(efe)men.(de..) (::)` }
+    ]
+  },
+  {
+    ancre: 'ecce-panis',
+    titre: 'Ecce panis Angelórum, mode VII',
+    origine: { type: 'gregobase', numero: 3025, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3025.gabc' },
+    entete: String.raw`name: Ecce panis Angelorum;
+office-part: Sequentia;
+mode: 7;
+annotation: Seq.;
+annotation: 7.;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`EC(i)ce(h') pa(i)nis(g') An(h)ge(f')ló(d)rum,(e.) (;)
+Fa(e)ctus(g') ci(i)bus(i') vi(j)a(h')tó(i)rum :(i.) (;)
+Ve(j')re(k) pa(l')nis(k) fi(ji)li(h')ó(i)rum,(i.) (;)
+Non(i) mit(g')tén(h)dus(fe) cá(d')ni(e)bus.(e.) (::)` },
+      { element: 1, gabc: String.raw`In(i) fi(h')gú(i)ris(g') prae(h)si(f')gná(d)tur,(e.) (;)
+Cum(e) I(g')sa(i)ac(i') im(j)mo(h')lá(i)tur,(i.) (;)
+A(j')gnus(k) Pa(l')schae(k) de(ji)pu(h')tá(i)tur,(i.) (;)
+Da(i)tur(g') man(h)na(fe) pá(d')tri(e)bus.(e.) (::)` },
+      { element: 2, gabc: String.raw`Bo(e')ne(e) Pa(f')stor,(e) pa(g')nis(h) ve(ij)re,(i.) (;)
+Je(j)su,(k') no(j)stri(i') mi(j)se(gf)ré(h)re :(i.) (;)
+Tu(e) nos(g') pa(i)sce,(i') nos(j) tu(h')é(i)re,(i.) (;)
+Tu(i) nos(j') bo(h)na(f') fac(h) vi(g')dé(f)re(e.) (;)
+In(d') ter(f)ra(hi) vi(e)vén(f')ti(e)um.(e.) (::)` },
+      { element: 3, gabc: String.raw`Tu(e') qui(e) cun(f')cta(e) scis(g') et(h) va(ij)les,(i.) (;)
+Qui(j) nos(k') pa(j)scis(i') hic(j) mor(gf)tá(h)les :(i.) (;)
+Tu(e)os(g') i(i)bi(i') com(j)men(h')sá(i)les,(i.) (;)
+Co(i)hae(j')ré(h)des(f') et(h) so(g')dá(f)les(e.) (;)
+Fac(d') san(f)ctó(hi)rum(e) cí(f')vi(e)um.(e.) (::) A(efe)men.(de..) (::)` }
+    ]
+  },
+  {
+    ancre: 'tantum-ergo',
+    titre: 'Tantum ergo, mode III',
+    origine: { type: 'gregobase', numero: 2176, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2176.gabc' },
+    entete: String.raw`name: Tantum ergo;
+office-part: Hymnus;
+mode: 3;
+annotation: Hymn.;
+annotation: 3.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Albert Bloomfield;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`TAn(e)tum(e') er(f)go(e[ll:1]d) Sa(g')cra(g)mén(hj)tum(j.) (,)
+Ve(jk)ne(j)ré(j')mur(i) cér(h')nu(j)i :(ivHG.) (:)
+Et(g) an(h')tí(j)quum(i') do(h)cu(g')mén(h)tum(g.) (,)
+No(h')vo(i) ce(g')dat(g) rí(e')tu(h)i :(hd..) (:)
+Prae(e)stet(g') fi(g)des(e') sup(g)ple(h')mén(h)tum(g.) (,)
+Sén(h)su(i')um(g) de(hg)fé(fe)ctu(d)i.(e.) (::)` },
+      { element: 1, gabc: String.raw`2. Ge(e)ni(e')tó(f)ri,(e[ll:1]d) Ge(g')ni(g)tó(hj)que(j.) (,)
+Laus(jk) et(j) ju(j')bi(i)lá(h')ti(j)o,(ivHG.) (:)
+Sa(g)lus,(h') ho(j)nor,(i') vir(h)tus(g') quo(h)que(g.) (,)
+Sit(h') et(i) be(g')ne(g)dí(e')cti(h)o :(hd..) (:)
+Pro(e)ce(g')dén(g)ti(e') ab(g) u(h')tró(h)que(g.) (,)
+Com(h)par(i') sit(g) lau(hg)dá(fe)ti(d)o.(e.) (::) A(efe)men.(de..) (::)` }
+    ]
+  },
+  {
+    ancre: 'adoremus-in-aeternum',
+    titre: 'Adorémus in ætérnum, mode V',
+    origine: { type: 'gregobase', numero: 3017, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3017.gabc' },
+    entete: String.raw`name: Adoremus in aeternum;
+office-part: Antiphona;
+mode: 5;
+annotation: Ant.;
+annotation: 5.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`AD(f)o(e')ré(f)mus(e_[oh:h][ll:1]d) in(h) ae(i)tér(h_g)num(f.) (,) san(f)ctís(e')si(f)mum(e[ll:1]d) Sa(ef)cra(e)mén(d.)tum.(d.) (::)` },
+      { element: 2, gabc: String.raw`<i>Ps.</i> Lau(d)dá(f)te(h) Dó(h)mi(h)num(h) o(h)mnes(h) gen(i)tes :(h.) *(:) lau(h)dá(h)te(h) e(h)um(h) o(i')mnes(g) pó(h')pu(f)li.(f.) (::)` },
+      { element: 3, gabc: String.raw`Quó(d)ni(f)am(h) con(h)fir(h)má(h)ta(h) est(h) su(h)per(h) nos(h) mi(h)se(h)ri(h)cór(h)di(h)a(h) e(i)jus :(h.) *(:) et(h) vé(h)ri(h)tas(h) Dó(h)mi(h)ni(h) ma(h)net(h) in(i) ae(g')tér(h)num.(f.) (::)` },
+      { element: 4, gabc: String.raw`Ad(f)o(e')ré(f)mus.(e_[oh:h][ll:1]d) (::)` },
+      { element: 5, gabc: String.raw`Gló(d)ri(f)a(h) Pa(h)tri,(h) et(h) Fí(i')li(h)o,(h.) *(:) et(h) Spi(h)rí(i')tu(g)i(g') San(h)cto.(f.) (::)` },
+      { element: 6, gabc: String.raw`Sic(d)ut(f) e(h)rat(h) in(h) prin(h)cí(h)pi(h)o,(h) et(h) nunc,(h) et(h) sem(i)per :(h.) *(:) et(h) in(h) saé(h)cu(h)la(h) sae(h)cu(h)ló(i)rum.(g') A(h)men.(f.) (::)` },
+      { element: 7, gabc: String.raw`Ad(f)o(e')ré(f)mus.(e_[oh:h][ll:1]d) (::)` }
+    ]
+  },
+  {
+    ancre: 'pange-lingua',
+    titre: 'Pange lingua, mode III',
+    origine: { type: 'gregobase', numero: 1310, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1310.gabc' },
+    entete: String.raw`name: Pange lingua... Corporis;
+office-part: Hymnus;
+mode: 3;
+annotation: Hymn.;
+annotation: 3.;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`PAn(e)ge(e') lin(f)gua(e[ll:1]d) glo(g')ri(g)ó(hj)si(j.) (,) Cór(jk)po(j)ris(j') my(i)sté(h')ri(j)um,(ivHG.) (:) San(g)gui(h')nís(j)que(i') pre(h)ti(g')ó(h)si,(g.) (,) Quem(h') in(i) mun(g')di(g) pré(e')ti(h)um(hd..) (:) Fru(e)ctus(g') ven(g)tris(e') ge(g)ne(h')ró(h)si(g.) (,) Rex(h) ef(i')fú(g)dit(hg) gén(fe)ti(d)um.(e.) (::)` },
+      { element: 1, gabc: String.raw`2. No(e)bis(e') da(f)tus,(e[ll:1]d) no(g')bis(g) na(hj)tus(j.) (,) Ex(jk) in(j)tá(j')cta(i) Vír(h')gi(j)ne,(ivHG.) (:) Et(g) in(h') mun(j)do(i') con(h)ver(g')sá(h)tus,(g.) (,) Spar(h')so(i) ver(g')bi(g) sé(e')mi(h)ne,(hd..) (:) Su(e)i(g') mo(g)ras(e') in(g)co(h')lá(h)tus(g.) (,) Mi(h)ro(i') clau(g)sit(hg) ór(fe)di(d)ne.(e.) (::)` },
+      { element: 2, gabc: String.raw`3. In(e) su(e')pré(f)mae(e[ll:1]d) no(g')cte(g) coe(hj)nae(j.) (,) Re(jk)cúm(j)bens(j') cum(i) frá(h')tri(j)bus,(ivHG.) (:) Ob(g)ser(h')vá(j)ta(i') le(h)ge(g') ple(h)ne(g.) (,) Ci(h')bis(i) in(g') le(g)gá(e')li(h)bus,(hd..) (:) Ci(e)bum(g') tur(g)bae(e') du(g)o(h')dé(h)nae(g.) (,) Se(h) dat(i') su(g)is(hg) má(fe)ni(d)bus.(e.) (::)` },
+      { element: 3, gabc: String.raw`4. Ver(e)bum(e') ca(f)ro,(e[ll:1]d) pa(g')nem(g) ve(hj)rum(j.) (,) Ver(jk)bo(j) car(j')nem(i) éf(h')fi(j)cit :(ivHG.) (:) Fit(g)que(h') san(j)guis(i') Chri(h)sti(g') me(h)rum,(g.) (,) Et(h') si(i) sen(g')sus(g) dé(e')fi(h)cit,(hd..) (:) Ad(e) fir(g')mán(g)dum(e') cor(g) sin(h')cé(h)rum(g.) (,) So(h)la(i') fi(g)des(hg) súf(fe)fi(d)cit.(e.) (::)` },
+      { element: 4, gabc: String.raw`* 5. Tan(e)tum(e') er(f)go(e[ll:1]d) Sa(g')cra(g)mén(hj)tum(j.) (,) Ve(jk)ne(j)ré(j')mur(i) cér(h')nu(j)i :(ivHG.) (:) Et(g) an(h')tí(j)quum(i') do(h)cu(g')mén(h)tum(g.) (,) No(h')vo(i) ce(g')dat(g) rí(e')tu(h)i :(hd..) (:) Prae(e)stet(g') fi(g)des(e') sup(g)ple(h')mén(h)tum(g.) (,) Sén(h)su(i')um(g) de(hg)fé(fe)ctu(d)i.(e.) (::)` },
+      { element: 5, gabc: String.raw`6. Ge(e)ni(e')tó(f)ri,(e[ll:1]d) Ge(g')ni(g)tó(hj)que(j.) (,) Laus(jk) et(j) ju(j')bi(i)lá(h')ti(j)o,(ivHG.) (:) Sa(g)lus,(h') ho(j)nor,(i') vir(h)tus(g') quo(h)que(g.) (,) Sit(h') et(i) be(g')ne(g)dí(e')cti(h)o :(hd..) (:) Pro(e)ce(g')dén(g)ti(e') ab(g) u(h')tró(h)que(g.) (,) Com(h)par(i') sit(g) lau(hg)dá(fe)ti(d)o.(e.) (::) A(efe)men.(de..) (::)` }
+    ]
+  },
+  {
+    ancre: 'sacris-solemniis',
+    titre: 'Sacris solémniis, mode IV',
+    origine: { type: 'gregobase', numero: 2274, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2274.gabc' },
+    entete: String.raw`name: Sacris solemniis;
+office-part: Hymnus;
+mode: 4;
+annotation: Hymn.;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`SA(dh'!iv)cris(h) sol(hg)é(h!iwj)mni(ivHG)is(h.) (,) jun(h)cta(f') sint(g) gáu(g')di(f)a,(e.) (;) Et(f') ex(g) prae(fgh)cór(f')di(e)is(d.) (,) so(f)nent(d') prae(c)có(ef)ni(d)a :(d.) (:) Re(h')cé(i)dant(ji) vé(g')te(h)ra,(g.) (,) no(ih)va(i) sint(ji) ó(h')mni(g)a,(h.) (;) Cor(ixdh'!iv)da,(h') vo(g)ces(fvED') et(e) ó(fg)pe(f)ra.(e.) (::)` },
+      { element: 1, gabc: String.raw`2. No(dh'!iv)ctis(h) re(hg)có(h!iwj)li(ivHG)tur(h.) (,) coe(h)na(f') no(g)vís(g')si(f)ma,(e.) (;) Qua(f') Chri(g)stus(fgh) cré(f')di(e)tur(d.) (,) a(f)gnum(d') et(c) á(ef)zy(d)ma(d.) (:) De(h')dís(i)se(ji) frá(g')tri(h)bus,(g.) (,) jux(ih)ta(i) le(ji)gí(h')ti(g)ma(h.) (;) Pri(ixdh'!iv)scis(h') in(g)dúl(fvED')ta(e) pá(fg)tri(f)bus.(e.) (::)` },
+      { element: 2, gabc: String.raw`3. Post(dh'!iv) a(h)gnum(hg) tý(h!iwj)pi(ivHG)cum,(h.) (,) ex(h)plé(f')tis(g) é(g')pu(f)lis,(e.) (;) Cor(f')pus(g) Do(fgh)mí(f')ni(e)cum(d.) (,) da(f)tum(d') di(c)scí(ef)pu(d)lis,(d.) (:) Sic(h') to(i)tum(ji) ó(g')mni(h)bus,(g.) (,) quod(ih) to(i)tum(ji) sín(h')gu(g)lis,(h.) (;) E(ixdh'!iv)jus(h') fa(g)té(fvED')mur(e) má(fg)ni(f)bus.(e.) (::)` },
+      { element: 3, gabc: String.raw`4. De(dh'!iv)dit(h) fra(hg)gí(h!iwj)li(ivHG)bus(h.) (,) cór(h)po(f')ris(g) fér(g')cu(f)lum,(e.) (;) De(f')dit(g) et(fgh) trí(f')sti(e)bus(d.) (,) sán(f)gui(d')nis(c) pó(ef)cu(d)lum,(d.) (:) Di(h')cens :(i) Ac(ji)cí(g')pi(h)te(g.) (,) quod(ih) tra(i)do(ji) vá(h')scu(g)lum,(h.) (;) O(ixdh'!iv)mnes(h') ex(g) e(fvED')o(e) bí(fg)bi(f)te.(e.) (::)` },
+      { element: 4, gabc: String.raw`5. Sic(dh'!iv) sa(h)cri(hg)fí(h!iwj)ci(ivHG)um(h.) (,) i(h)stud(f') in(g)stí(g')tu(f)it,(e.) (;) Cu(f')jus(g) of(fgh)fí(f')ci(e)um(d.) (,) com(f)mít(d')ti(c) vó(ef)lu(d)it(d.) (:) So(h')lis(i) pre(ji)sbý(g')te(h)ris,(g.) (,) qui(ih)bus(i) sic(ji) cón(h')gru(g)it.(h.) (;) Ut(ixdh'!iv) su(h')mant,(g) et(fvED') dent(e) cé(fg)te(f)ris.(e.) (::)` },
+      { element: 5, gabc: String.raw`6. <sc>Pa</sc>(dh'!iv)<sc>nis</sc>(h) <sc>an</sc>(hg)<sc>gé</sc>(h!iwj)<sc>li</sc>(ivHG)<sc>cus</sc>(h.) (,) fit(h) pa(f')nis(g) hó(g')mi(f)num :(e.) (;) Dat(f') pa(g)nis(fgh) caé(f')li(e)cus(d.) (,) fi(f)gú(d')ris(c) tér(ef)mi(d)num :(d.) (:) O(h') res(i) mi(ji)rá(g')bi(h)lis!(g.) (,) man(ih)dú(i)cat(ji) Dó(h')mi(g)num(h.) (;) Pau(ixdh'!iv)per,(h') ser(g)vus,(fvED') et(e) hú(fg)mi(f)lis.(e.) (::)` },
+      { element: 6, gabc: String.raw`7. Te(dh'!iv) tri(h)na(hg) Dé(h!iwj)i(ivHG)tas(h.) (,) ú(h)na(f')que(g) pó(g')sci(f)mus,(e.) (;) Sic(f') nos(g) tu(fgh) ví(f')si(e)ta,(d.) (,) sic(f)ut(d') te(c) có(ef)li(d)mus :(d.) (:) Per(h') tu(i)as(ji) sé(g')mi(h)tas(g.) (,) duc(ih) nos(i) quo(ji) tén(h')di(g)mus,(h.) (;) Ad(ixdh'!iv) lu(h')cem(g) quam(fvED') in(e)há(fg)bi(f)tas.(e.) (::) A(efe)men.(de..) (::)` }
+    ]
+  },
+  {
+    ancre: 'verbum-supernum',
+    titre: 'Verbum supérnum, mode VIII',
+    origine: { type: 'gregobase', numero: 53, livre: 'Liber Usualis, 1961', fichier: 'gregobase-53.gabc' },
+    entete: String.raw`name: Verbum supernum prodiens nec;
+office-part: Hymnus;
+mode: 8;
+annotation: Hymn.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`VEr(g)bum(gh!jvIH) su(gf)pér(hg)num(hih) pró(g')di(f)ens,(g.) (;) Nec(g) Pa(i')tris(j) lin(k)quens(ji) déx(hg)te(h)ram,(j.) (:) Ad(j) o(h')pus(j) su(g)um(gh) éx(hg)i(f)ens,(g.) (;) Ve(f)nit(hg) ad(hj) vi(ji)tae(hg) vé(e')spe(f)ram.(g.) (::)` },
+      { element: 1, gabc: String.raw`2. In(g) mor(gh!jvIH)tem(gf) a(hg) di(hih)scí(g')pu(f)lo(g.) (;) Su(g)is(i') tra(j)dén(k)dus(ji) aé(hg)mu(h)lis,(j.) (:) Pri(j)us(h') in(j) vi(g)tae(gh) fér(hg)cu(f)lo(g.) (;) Se(f) trá(hg)di(hj)dit(ji) di(hg)scí(e')pu(f)lis.(g.) (::)` },
+      { element: 2, gabc: String.raw`3. Qui(g)bus(gh!jvIH) sub(gf) bi(hg)na(hih) spé(g')ci(f)e(g.) (;) Car(g)nem(i') de(j)dit(k) et(ji) sán(hg)gui(h)nem :(j.) (:) Ut(j) dú(h')pli(j)cis(g) sub(gh)stán(hg)ti(f)ae(g.) (;) To(f)tum(hg) ci(hj)bá(ji)ret(hg) hó(e')mi(f)nem.(g.) (::)` },
+      { element: 3, gabc: String.raw`4. Se(g) na(gh!jvIH)scens(gf) de(hg)dit(hih) só(g')ci(f)um,(g.) (;) Con(g)vé(i')scens(j) in(k) e(ji)dú(hg)li(h)um,(j.) (:) Se(j) mó(h')ri(j)ens(g) in(gh) pré(hg)ti(f)um,(g.) (;) Se(f) re(hg)gnans(hj) dat(ji) in(hg) praé(e')mi(f)um.(g.) (::)` },
+      { element: 4, gabc: String.raw`+ 5. O(g) <sc>Sa</sc>(gh!jvIH)<sc>lu</sc>(gf)<sc>tá</sc>(hg)<sc>ris</sc>(hih) <sc>hó</sc>(g')<sc>sti</sc>(f)<sc>a</sc>,(g.) (;) Quae(g) cae(i')li(j) pan(k)dis(ji) ó(hg)sti(h)um,(j.) (:) Bel(j)la(h') pre(j)munt(g) ho(gh)stí(hg)li(f)a,(g.) (;) Da(f) ro(hg)bur,(hj) fer(ji) au(hg)xí(e')li(f)um.(g.) (::)` },
+      { element: 5, gabc: String.raw`6. U(g)ni(gh!jvIH) tri(gf)nó(hg)que(hih) Dó(g')mi(f)no(g.) (;) Sit(g) sem(i')pi(j)tér(k)na(ji) gló(hg)ri(h)a,(j.) (:) Qui(j) vi(h')tam(j) si(g)ne(gh) tér(hg)mi(f)no(g.) (;) No(f)bis(hg) do(hj)net(ji) in(hg) pá(e')tri(f)a.(g.) (::) A(ghg)men.(fg..) (::)` }
+    ]
+  },
+  {
+    ancre: 'lauda-sion',
+    titre: 'Lauda Sion, mode VII',
+    origine: { type: 'gregobase', numero: 308, livre: 'Liber Usualis, 1961', fichier: 'gregobase-308.gabc' },
+    entete: String.raw`name: Lauda Sion;
+office-part: Sequentia;
+mode: 7;
+annotation: Seq.;
+annotation: 7.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`LAu(c)da(e) Si(f)on(e) Sal(h)va(g)tó(f)rem,(e.) (;) Lau(f)da(g) du(e)cem(c) et(d) pa(c)stó(bc)rem,(e.) (;) In(f) hy(g)mnis(f) et(e) cán(d)ti(e)cis.(e.) (::)` },
+      { element: 1, gabc: String.raw`2. Quan(c)tum(e) pot(f)es,(e) tan(h)tum(g) au(f)de :(e.) (;) Qui(f)a(g) ma(e)jor(c) o(d)mni(c) lau(bc)de,(e.) (;) Nec(f) lau(g)dá(f)re(e) súf(d)fi(e)cis.(e.) (::)` },
+      { element: 2, gabc: String.raw`3. Lau(g)dis(e) the(f)ma(e) spe(i)ci(h)á(gvFE'f)lis,(g.) (;) Pa(g)nis(f) vi(h)vus(e) et(c) vi(d)tá(c)lis(b.) (;) Hó(f)di(g)e(f) pro(e)pó(d)ni(e)tur.(e.) (::)` },
+      { element: 3, gabc: String.raw`4. Quem(g) in(e) sa(f)crae(e) men(i)sa(h) coe(gvFE'f)nae,(g.) (;) Tur(g)bae(f) fra(h)trum(e) du(c)o(d)dé(c)nae(b.) (;) Da(f)tum(g) non(f) am(e)bí(d)gi(e)tur.(e.) (::)` },
+      { element: 4, gabc: String.raw`5. Sit(e) laus(i) ple(j)na,(h) sit(i) so(gf)nó(h)ra,(i.) (;) Sit(i) ju(h)cún(g)da,(f) sit(h) de(i)có(i)ra(e.) (;) Men(f)tis(g) ju(f)bi(e)lá(d)ti(e)o.(e.) (::)` },
+      { element: 5, gabc: String.raw`6. Di(e)es(d) e(cb)nim(a) sol(e)é(f)mnis(e) á(d)gi(e)tur,(e.) (;) In(e) qua(d) men([ull:1{1]cb)sae(a[ull:}]) pri(e)ma(f) re(e)có(d)li(e)tur(e.) (;) Hu(h)jus(g) in(f)sti(e)tú(d)ti(e)o.(e.) (::)` },
+      { element: 6, gabc: String.raw`7. In(e) hac(i) men(j)sa(h) no(i)vi(gf) Re(h)gis,(i.) (;) No(i)vum(h) Pa(g)scha(f) no(h)vae(i) le(i)gis,(e.) (;) Pha(f)se(g) ve(f)tus(e) tér(d)mi(e)nat.(e.) (::)` },
+      { element: 7, gabc: String.raw`8. Ve(e)tu(d)stá(cb)tem(a) nó(ef)vi(d)tas,(e.) (;) Um(e)bram(d) fu([ull:1{1]cb)gat(a[ull:}]) vé(ef)ri(d)tas,(e.) (;) No(h)ctem(g) lux(f) e(e)lí(d)mi(e)nat.(e.) (::)` },
+      { element: 8, gabc: String.raw`9. Quod(i) in(h) coe(i)na(ij) Chri(l)stus(k) ges(j)sit,(i.) (;) Fa(l)ci(k)én(j)dum(h) hoc(i) ex(j)prés(i)sit(e.) (;) In(f) su(g)i(f) me(e)mó(d)ri(e)am.(e.) (::)` },
+      { element: 9, gabc: String.raw`10. Do(i)cti(h) sa(i)cris(ij) in(l)sti(k)tú(j)tis,(i.) (;) Pa(l)nem,(k) vi(j)num(h) in(i) sa(j)lú(i)tis(e.) (;) Con(f)se(g)crá(f)mus(e) hó(d)sti(e)am.(e.) (::)` },
+      { element: 10, gabc: String.raw`11. Do(i)gma(h) da(i)tur(h) chri(k)sti(j)á(i)nis,(h.) (;) Quod(h) in(i) car(k)nem(j) trans(i)it(h) pa(i)nis,(i.) (;) Et(i) vi(g)num(h) in(fe) sán(d)gui(e)nem.(e.) (::)` },
+      { element: 11, gabc: String.raw`12. Quod(i) non(h) ca(i)pis,(h) quod(k) non(j) vi(i)des,(h.) (;) A(h)ni(i)mó(k)sa(j) fir(i)mat(h) fi(i)des,(i.) (;) Prae(i)ter(g) re(h)rum(fe) ór(d)di(e)nem.(e.) (::)` },
+      { element: 12, gabc: String.raw`13. Sub(i) di(h)vér(gh)sis(fe) spe(g)ci(h)é(ij)bus,(i.) (;) Si(h)gnis(i) tan(k)tum,(j) et(i) non(h) re(g)bus,(f.) (;) La(h)tent(i) res(e) ex(f)í(g)mi(f)ae.(e.) (::)` },
+      { element: 13, gabc: String.raw`14. Ca(i)ro(h) ci(gh)bus,(fe) san(g)guis(h) po(ij)tus :(i.) (;) Ma(h)net(i) ta(k)men(j) Chri(i)stus(h) to(g)tus(f.) (;) Sub(h) u(i)trá(e)que(f) spé(g)ci(f)e.(e.) (::)` },
+      { element: 14, gabc: String.raw`15. A(i) su(ij)mén(l)te(i) non(l) con(k)cí(j)sus,(i.) (;) Non(j) con(k)frá(l)ctus,(k) non(j) di(i)ví(i)sus :(g.) (;) In(i)te(g)ger(h) ac(fe)cí(d)pi(e)tur.(e.) (::)` },
+      { element: 15, gabc: String.raw`16. Su(i)mit(ij) u(l)nus,(i) su(l)munt(k) mil(j)le :(i.) (;) Quan(j)tum(k) i(l)sti,(k) tan(j)tum(i) il(i)le :(g.) (;) Nec(i) sum(g)ptus(h) con(fe)sú(d)mi(e)tur.(e.) (::)` },
+      { element: 16, gabc: String.raw`17. Su(e)munt(i) bo(i)ni,(h) su(i)munt(k) ma(jvIH)li :(i.) (;) Sor(i)te(j) ta(h)men(f) in(h)ae(i)quá(h)li,(g.) (;) Vi(e)tae(f) vel(e) in(f)té(d)ri(e)tus.(e.) (::)` },
+      { element: 17, gabc: String.raw`18. Mors(e) est(i) ma(i)lis,(h) vi(i)ta(k) bo(jvIH)nis :(i.) (;) Vi(i)de(j) pa(h)ris(f) sum(h)pti(i)ó(h)nis(g.) (;) Quam(e) sit(f) dis(e)par(f) éx(d)i(e)tus.(e.) (::)` },
+      { element: 18, gabc: String.raw`19. Fra(h)cto(g) de(f)mum(e) sa(f)cra(d)mén(e)to,(e.) (;) Ne(e) va(g)cíl(i)les,(i) sed(j) me(h)mén(i)to(i.) (;) Tan(i)tum(i) es(j)se(h) sub(i) frag(j)mén(i)to,(g.) (;) Quan(i)tum(g) to(h)to(fe) té(d)gi(e)tur.(e.) (::)` },
+      { element: 19, gabc: String.raw`20. Nul(h)la(g) re(f)i(e) fit(f) scis(d)sú(e)ra :(e.) (;) Si(e)gni(g) tan(i)tum(i) fit(j) fra(h)ctú(i)ra,(i.) (;) Qua(i) nec(i) sta(j)tus,(h) nec(i) sta(j)tú(i)ra(g.) (;) Si(i)gná(g)ti(h) mi(fe)nú(d)i(e)tur.(e.) (::)` },
+      { element: 20, gabc: String.raw`21. <sc>Ec</sc>(i)<sc>ce</sc>(h) <sc>Pa</sc>(i)<sc>nis</sc>(g) <sc>An</sc>(h)<sc>ge</sc>(f)<sc>ló</sc>(d)<sc>rum</sc>,(e.) (;) Fa(e)ctus(g) ci(i)bus(i) vi(j)a(h)tó(i)rum :(i.) (;) Ve(j)re(k) pa(l)nis(k) fi(ji)li(h)ó(i)rum,(i.) (;) Non(i) mit(g)tén(h)dus(fe) cá(d)ni(e)bus.(e.) (::)` },
+      { element: 21, gabc: String.raw`22. In(i) fi(h)gú(i)ris(g) prae(h)si(f)gná(d)tur,(e.) (;) Cum(e) I(g)sa(i)ac(i) im(j)mo(h)lá(i)tur,(i.) (;) A(j)gnus(k) Pa(l)schae(k) de(ji)pu(h)tá(i)tur,(i.) (;) Da(i)tur(g) man(h)na(fe) pá(d)tri(e)bus.(e.) (::)` },
+      { element: 22, gabc: String.raw`23. Bo(e)ne(e) pa(f)stor,(e) pa(g)nis(h) ve(ij)re,(i.) (;) Je(j)su,(k) no(j)stri(i) mi(j)se(gf)ré(h)re :(i.) (;) Tu(e) nos(g) pa(i)sce,(i) nos(j) tu(h)é(i)re,(i.) (;) Tu(i) nos(j) bo(h)na(f) fac(h) vi(g)dé(f)re(e.) (;) In(d) ter(f)ra(hi) vi(e)vén(f)ti(e)um.(e.) (::)` },
+      { element: 23, gabc: String.raw`24. Tu(e) qui(e) cun(f)cta(e) scis(g) et(h) va(ij)les,(i.) (;) Qui(j) nos(k) pa(j)scis(i) hic(j) mor(gf)tá(h)les :(i.) (;) Tu(e)os(g) i(i)bi(i) com(j)men(h)sá(i)les,(i.) (;) Co(i)he(j)ré(h)des(f) et(h) so(g)dá(f)les(e.) (;) Fac(d) san(f)ctó(hi)rum(e) cí(f)vi(e)um.(e.) (::)` },
+      { element: 25, gabc: String.raw`A(efe)men.(de..) (,) Al(f)le(d)lú(fe~){ia}.(e.) (::) ()` }
     ]
   }
 ];

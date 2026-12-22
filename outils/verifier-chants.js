@@ -32,7 +32,7 @@ var vm = require('vm');
 var CHAMPS_RUBRIQUE = ['id', 'fr', 'chants'];
 var CHAMPS_CHANT = ['id', 'groupe', 'la', 'fr', 'usage', 'elements'];
 var CHAMPS_ELEMENT = {
-  texte: ['type', 'missel', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'gregorien'],
+  texte: ['type', 'missel', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'gregorien', 'reprise'],
   rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
   intertitre: ['type', 'fr', 'gregorien']
 };
@@ -194,6 +194,7 @@ module.exports = function (erreur, avertir) {
           if (el.lien) controlerLien(el.lien, oe);
         }
         if (el.type === 'intertitre' && !el.fr) erreur(oe + ' : intertitre sans texte');
+        if ('reprise' in el && el.reprise !== true) erreur(oe + ' : reprise vaut true (reprise d’une antienne, dont le livre ne note que le début)');
         if ('gregorien' in el && el.gregorien !== true) erreur(oe + ' : gregorien vaut true (élément affiché seulement en grégorien)');
         if (el.type !== 'texte') return;
         bilan.textes++;

@@ -237,6 +237,7 @@ module.exports = function (erreur, avertir) {
      pas des paroles. */
   function paroles(gabc) {
     return gabc.replace(/<alt>[^<]*<\/alt>/g, '')
+      .replace(/<eu>[\s\S]*?<\/eu>/g, '')        // terminaison du ton psalmodique (E u o u a e de l'O sacrum) : pas une parole
       .replace(/<v>[^<]*<\/v>/g, '')          // code LaTeX (espacement), sans texte
       .replace(/\[[^\]]*\](?=[^(]*\()/g, '')   // [texte] avant les notes : seconde ligne de paroles (Deo grátias de l'Ite XII)
       .replace(/<i>[^<]*<\/i>(?=\s*\((?:[^)a-mA-M]*)\))/g, '')
@@ -337,12 +338,16 @@ module.exports = function (erreur, avertir) {
      au-dessus de la portée écrit en anglais par le Liber Usualis
      (<alt>All kneel…</alt> du Te Deum : la rubrique du site le dit en français) ;
      retrait du code LaTeX <v>…</v>, consigne de mise en page de Gregorio sans
-     texte du livre, qu'exsurge afficherait (« \kern 6mm » de l'Ite XII) */
+     texte du livre, qu'exsurge afficherait (« \kern 6mm » de l'Ite XII) ; retrait de
+     la mention anglaise « at Mass only. » du Lauda Sion (une rubrique française
+     la dit) */
   function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
-  function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' ').replace(/<v>[^<]*<\/v>/g, ''); }
+  function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' ').replace(/<v>[^<]*<\/v>/g, '').replace(/<i>at Mass only\.<\/i>/g, ''); }
 
   function comparer(p, ou, fichier) {
-    var src = decouper(lire(fichier));
+    // Code LaTeX <v>…</v> ôté avant la découpe : il peut contenir une parenthèse
+    // (« <v>(</v>Al(f)… » du Lauda Sion), qui fausserait les groupes de notes
+    var src = decouper(lire(fichier).replace(/<v>[^<]*<\/v>/g, ''));
     var dat = decouper(gabcEntier(p));
     if (src.notes.length !== dat.notes.length) {
       erreur(ou + ' : ' + dat.notes.length + ' groupes de notes au lieu de ' + src.notes.length + ' dans ' + fichier);
@@ -441,6 +446,9 @@ module.exports = function (erreur, avertir) {
             var attendu = lettres(el.la), entier = lettres(latinDeLaPriere(el.cible));
             if (chante.indexOf(attendu) !== 0) erreur(ouP + ' : le texte chanté ne commence pas par celui du renvoi (« ' + el.la + ' »)');
             else if (entier && chante.length > attendu.length && entier.indexOf(chante) !== 0 && chante !== entier) erreur(ouP + ' : texte chanté différent de la prière appelée (' + el.cible + ')');
+          } else if (el.reprise) {
+            // Reprise d'une antienne (Chants, reprise: true) : le livre n'en note que le début
+            if (!chante || lettres(el.la).indexOf(chante) !== 0) erreur(ouP + ' : reprise : le texte chanté n’est pas le début du latin de l’élément ' + x.element);
           } else if (chante !== lettres(el.la) && lettres(paroles(developper(x.gabc))) !== lettres(el.la)) {
             erreur(ouP + ' : texte chanté différent du latin de l’élément ' + x.element + ' (« ' + el.la.slice(0, 40) + '… »)');
           }

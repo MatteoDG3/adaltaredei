@@ -30,6 +30,8 @@
      signe     versicule (℣) ou repons (℟)
      gregorien texte et intertitre : true pour un élément affiché seulement
                dans l'affichage « Grégorien » (second ton d'une antienne)
+     reprise   texte seulement : true pour la reprise d'une antienne, écrite
+               en entier, dont le livre ne note que le début (Adorémus)
      fr        rubrique et intertitre
      niveau    rubrique, usage_courant, a_verifier (avec ref : point G)
      ref, note, lien   comme dans le Missel (.claude/rules/missel.md)
