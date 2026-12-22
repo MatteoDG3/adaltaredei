@@ -19,7 +19,8 @@ Des partitions à plusieurs voix en notation moderne (messes, motets, hymnes), �
 |---|---|---|
 | a | abcjs examiné, exception écrite dans `CLAUDE.md` | validée le 22/12 |
 | b | bibliothèque, lecteur, dessin, choix de la voix, réglages, contrôles ; page d'essai `maquettes/polyphonie.html` avec deux exercices (2 et 4 voix, paroles) | à valider |
-| c | pièces du répertoire (éditions de CPDL, choix de l'utilisateur, 22/12) dans la rubrique « Autres chants » des Chants | à faire |
+| c | essai sur deux éditions réelles de CPDL (*Ave Maria* d'Arcadelt-Dietsch, 4 voix ; *Beatus vir* de Lassus, 2 voix), converties par `outils/musicxml-vers-abc.js`, page locale `references/polyphonie/essai.html` jamais publiée ; ces pièces ne seront pas sur le site (utilisateur, 22/12) | fait le 22/12 |
+| d | pièces du répertoire dans la rubrique « Autres chants » | à faire, pièces à choisir par l'utilisateur |
 
 ## Choix de l'utilisateur (22/12)
 
@@ -40,6 +41,7 @@ Des partitions à plusieurs voix en notation moderne (messes, motets, hymnes), �
 | `css/polyphonie.css` | partition aux couleurs du thème, note jouée en rouge, réglages |
 | `maquettes/polyphonie.html` | page d'essai, hors cache et hors navigation |
 | `outils/verifier-polyphonie.js` | contrôles, appelés par `outils/verifier.js` |
+| `outils/musicxml-vers-abc.js` | préparation : convertit le MusicXML d'une édition (décompressé du `.mxl`, gardé dans `references/`) en ABC conforme, avec un fichier de réglages (voix, portée partagée en deux voix, paroles reprises d'une voix de la même portée, corrections d'erreurs de saisie constatées sur l'imprimé) et un rapport des cas douteux ; l'ABC produit se relit contre l'édition avant d'être recopié dans les données |
 
 Ordre de chargement : `css/polyphonie.css` dans `<head>` ; à la fin de `<body>`, `js/abcjs/abcjs-basic-min.js`, les données, `js/lecteur-polyphonique.js`, `js/polyphonie.js`. La page marque la place d'une pièce par `<div data-polyphonie="<id>"></div>` ; `js/polyphonie.js` la construit, y compris dans un contenu reconstruit par la page (MutationObserver).
 
@@ -53,6 +55,7 @@ Ordre de chargement : `css/polyphonie.css` dans `<head>` ; à la fin de `<body>`
 
 - Au-dessus de la partition : mode d'emploi (même phrase que le grégorien), boutons des voix (`aria-pressed`), réglages de lecture repliés sous un bouton qui en donne le résumé (même motif que le grégorien).
 - Transposition : menu de 6 demi-tons plus bas à 6 demi-tons plus haut ; la partition est redessinée transposée (`visualTranspose`) et le son suit (`midiTranspose` : abcjs 6.7.3 ne transpose pas toutes les voix du son avec la seule `visualTranspose`, essai du 22/12).
+- La ligne `Q:` règle la lecture mais n'est pas dessinée (`%%printtempo false` ajouté au dessin) ; seules les indications écrites de l'édition (« Andante ») le sont.
 - Tempo : curseur de la moitié au double de `Q:`, en battements de l'unité de `Q:` (« 72 à la noire »), bouton « Tempo de la partition » ; changer le tempo vaut dès la note suivante, sans arrêter.
 - Voix, transposition et tempo gardés pour chaque pièce sur l'appareil (`ad-altare-dei-polyphonie`, dans un `try/catch`) ; une valeur par défaut n'est pas gardée.
 - Dessin à la largeur de la colonne (abcjs `responsive`, `staffwidth`, `wrap` : 2 mesures par ligne au plus sous 480 px, 3 sous 760 px, 4 au-delà), redessiné quand la largeur change ; un redessin arrête la lecture. Police des paroles : EB Garamond. Couleur : `currentColor`, l'encre du thème.

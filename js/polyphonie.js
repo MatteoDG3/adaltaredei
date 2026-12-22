@@ -86,10 +86,12 @@
   }
 
   /* ABC à dessiner : sans titre ni compositeur ; avec une seule voix si
-     « voix » est donné (son en-tête, ses blocs, sans %%score) */
+     « voix » est donné (son en-tête, ses blocs, sans %%score). Le tempo de
+     la ligne Q: règle la lecture sans être dessiné (%%printtempo false, placé
+     avant Q:) : l'édition ne l'imprime pas, la page a son propre réglage. */
   function abcAffiche(abc, voix) {
     var garder = true, corps = false;
-    return abc.split('\n').filter(function (l) {
+    return abc.replace(/^X:.*$/m, '$&\n%%printtempo false').split('\n').filter(function (l) {
       if (/^[TC]:/.test(l)) return false;
       if (!voix) return true;
       if (/^%%(score|staves)\b/.test(l)) return false;
@@ -109,12 +111,13 @@
     var e = lireMemoire()[id] || {};
     return { voix: e.voix || '', transposition: typeof e.transposition === 'number' ? e.transposition : 0, tempo: e.tempo || 0 };
   }
-  function garderEtat(id, etat) {
+  /* tempoPartition : valeur de la ligne Q:, qui n'est pas gardée */
+  function garderEtat(id, etat, tempoPartition) {
     var m = lireMemoire();
     var t = {};
     if (etat.voix) t.voix = etat.voix;
     if (etat.transposition) t.transposition = etat.transposition;
-    if (etat.tempo) t.tempo = etat.tempo;
+    if (etat.tempo && etat.tempo !== tempoPartition) t.tempo = etat.tempo;
     if (Object.keys(t).length) m[id] = t; else delete m[id];
     try { localStorage.setItem(CLE_MEMOIRE, JSON.stringify(m)); } catch (e) { /* stockage refusé */ }
   }
@@ -169,7 +172,7 @@
         b.addEventListener('click', function () {
           if (etat.voix === v.id) return;
           etat.voix = v.id;
-          garderEtat(piece.id, etat);
+          garderEtat(piece.id, etat, tempo.valeur);
           actualiser();
           dessiner(true);
         });
@@ -204,7 +207,7 @@
     }
     menu.addEventListener('change', function () {
       etat.transposition = Number(menu.value);
-      garderEtat(piece.id, etat);
+      garderEtat(piece.id, etat, tempo.valeur);
       if (lecteur) lecteur.setTransposition(etat.transposition);   // redessine
       actualiser();
     });
@@ -221,7 +224,7 @@
     curseur.addEventListener('input', function () {
       etat.tempo = Number(curseur.value);
       if (lecteur) lecteur.setTempo(etat.tempo);
-      garderEtat(piece.id, etat.tempo === tempo.valeur ? { voix: etat.voix, transposition: etat.transposition } : etat);
+      garderEtat(piece.id, etat, tempo.valeur);
       actualiser();
     });
     var retourTempo = element('button', 'bouton', 'Tempo de la partition');
