@@ -95,7 +95,8 @@ Les couleurs liturgiques sont réservées à l'Ordo et toujours nommées en tout
 
 ## 6. Exactitude et droits sur les contenus
 
-- N'invente aucun geste, aucune rubrique, aucun texte ni aucune référence pour boucher un trou. Marque le point « à vérifier », explique le doute en une phrase et ajoute-le à `A_VERIFIER.md`.
+- N'invente aucun geste, aucune rubrique, aucun texte ni aucune référence pour boucher un trou. Note le point « à vérifier » dans `A_VERIFIER.md`, avec le doute en une phrase.
+- Un doute ou un texte non relu ne s'affiche jamais sur le site (ni ‡, ni « à vérifier », ni « non relu ») : le point est noté dans `A_VERIFIER.md` seulement. Demande de l'utilisateur, 22/12/2026.
 - Trois niveaux d'affirmation : « rubrique » (Missel, *Caeremoniale Episcoporum* ou norme du cérémonial suivi), « usage courant » (coutume répandue, non prescrite), « à vérifier ».
 - Un usage local (nombre de flambeaux, emploi de la clochette…) n'est jamais présenté comme une règle universelle : il est classé « usage courant ».
 - Citer la source d'un texte, d'une traduction ou d'un geste n'est pas obligatoire. Si un ouvrage est cité, nomme-le seulement : jamais de numéro de page, de chapitre ou de paragraphe d'un cérémonial.
