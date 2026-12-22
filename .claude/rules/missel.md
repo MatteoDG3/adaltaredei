@@ -198,6 +198,8 @@ Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconn
 
 ## Points « à vérifier »
 
+Jamais affichés sur la page (CLAUDE.md, 22/12) : `Textes` (`js/textes.js`, commun au Missel, aux Prières et aux Chants) ne rend rien pour un élément `a_verifier`, ni sa note.
+
 Numérotés M01, M02… dans `A_VERIFIER.md` (V : Cérémonial et Ordo ; P : application).
 
 ## Contrôles

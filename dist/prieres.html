@@ -1037,7 +1037,7 @@ div.fenetre {
 .liens-propre a, .renvoi-propre a { display: inline-block; min-height: var(--cible-tactile); line-height: var(--cible-tactile); }
 
 /* Niveaux */
-.marque-verifier, .marque-usage { margin: var(--espace-1) 0 0; font-size: var(--taille-petite); color: var(--encre-douce); }
+.marque-usage { margin: var(--espace-1) 0 0; font-size: var(--taille-petite); color: var(--encre-douce); }
 .marque-usage { font-style: italic; }
 .element .note-commune { margin: var(--espace-1) 0 0; }
 
@@ -4735,10 +4735,9 @@ var Textes = (function () {
      Rendu d'un élément
      --------------------------------------------------------------------- */
   function marqueNiveau(el) {
-    if (el.niveau === 'a_verifier') {
-      return '<p class="marque-verifier"><span aria-hidden="true">‡</span> À vérifier (' + echapper(el.ref || '') + ')' +
-        (el.note ? ' : ' + formaterRubrique(el.note) : '') + '</p>';
-    }
+    // Un point « à vérifier » ne s'affiche jamais sur le site, ni sa note
+    // (règle de CLAUDE.md) : il est suivi dans A_VERIFIER.md seulement.
+    if (el.niveau === 'a_verifier') return '';
     var h = '';
     if (el.niveau === 'usage_courant') h += '<p class="marque-usage">Usage courant</p>';
     if (el.note) h += '<p class="note-commune">' + formaterRubrique(el.note) + '</p>';

@@ -99,11 +99,6 @@
   font-style: italic;
   font-size: var(--taille-petite);
 }
-.ordo-verifier {
-  margin: var(--espace-1) 0 0;
-  font-size: var(--taille-petite);
-  color: var(--encre-douce);
-}
 
 /* Navigation entre les jours : des mots, comme le bouton de thème */
 .ordo-navigation {

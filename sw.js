@@ -30,18 +30,18 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '095db98cc801';
+const VERSION = '0bb3fdfa8053';
 const FICHIERS = [
   ['./ceremonial.html', '4770e6a3c0ff'],
   ['./chants.html', '1afc732d2703'],
   ['./css/accueil.css', 'fe644f895837'],
-  ['./css/ceremonial.css', '01fd0471392d'],
+  ['./css/ceremonial.css', '28f67cecf887'],
   ['./css/chants.css', '9bcef53686c0'],
   ['./css/commun.css', '18eb89bf22d0'],
   ['./css/gregorien.css', 'e40a7ef75777'],
   ['./css/installer.css', 'ee70441d68d5'],
-  ['./css/missel.css', '0a8bdd788d9d'],
-  ['./css/ordo.css', '0c5d83311cac'],
+  ['./css/missel.css', 'fbcaf8ae55ba'],
+  ['./css/ordo.css', '94e0f7532d58'],
   ['./css/prieres.css', 'd390fa248e94'],
   ['./css/proposer.css', 'be1552ae707b'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
@@ -53,9 +53,9 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '720df33ec26a'],
+  ['./index.html', '8c99c7ab17ba'],
   ['./installer.html', 'db3a6ad19d63'],
-  ['./js/app.js', '68bee8782232'],
+  ['./js/app.js', '0fe28a3e68e5'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/chant-player.js', '70ab70a3b6be'],
   ['./js/chants.js', '3342f90b23bb'],
@@ -93,7 +93,7 @@ const FICHIERS = [
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '175cb249599f'],
   ['./js/ordo/index-missel.js', '62da68cac7a7'],
-  ['./js/ordo/ordo.js', '4340db953108'],
+  ['./js/ordo/ordo.js', 'd28fc23e3144'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/prieres.js', '79be1e77fd66'],
@@ -107,7 +107,7 @@ const FICHIERS = [
   ['./js/prieres/rosaire.js', 'd9462cb5b929'],
   ['./js/prieres/usuelles.js', '6869807a7925'],
   ['./js/proposer.js', 'f9849f7596ed'],
-  ['./js/textes.js', 'be81e07bb29f'],
+  ['./js/textes.js', 'adef7cefd0fd'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
   ['./missel.html', '08479bb46d10'],

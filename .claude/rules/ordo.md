@@ -23,7 +23,7 @@ Pour le jour choisi (aujourd'hui à l'ouverture ; veille, lendemain ou autre dat
 - *Communicantes*, seulement s'il est propre (Noël, Épiphanie, Jeudi saint, Pâques, Ascension, Pentecôte), avec mention du *Hanc igitur* propre (Jeudi saint, octaves de Pâques et de la Pentecôte) ;
 - la pénitence, seulement s'il y en a une, même sans messe : « Jeûne et abstinence », « Jeûne » ou « Abstinence » ;
 - une remarque pour les jours particuliers (Noël, Rameaux, Jeudi, Vendredi et Samedi saints, dimanches après l'Épiphanie reportés) ;
-- « ‡ à vérifier » quand le jour dépend d'un point ouvert d'`A_VERIFIER.md`.
+- jamais de « à vérifier » : un point ouvert d'`A_VERIFIER.md` reste dans le champ `verifier`, contrôlé mais non affiché (CLAUDE.md, 22/12).
 
 Seul ce qui a lieu ce jour-là est affiché, jamais « non », « commun » ou « ni jeûne ni abstinence » (demande de l'utilisateur, 21/12/2026). Les commémoraisons ne sont pas affichées. Les liens (soulignés, zone tactile de 44 px) suivent `js/ordo/index-missel.js` (`MISSEL_INDEX`, produit par `node outils/generer-index-missel.js`) : codes et titres seulement, aucun texte du Missel n'est chargé par l'accueil.
 

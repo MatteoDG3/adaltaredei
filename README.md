@@ -43,7 +43,7 @@ Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défau
 
 - Rubriques du Missel romain de 1962, qui priment sur toute autre source.
 - Fortescue, O’Connell et Reid, *The Ceremonies of the Roman Rite Described* (source principale) ; Le Vavasseur, Haegy et Stercky, *Manuel de liturgie et cérémonial selon le rit romain* (vocabulaire français) ; *Caeremoniale Episcoporum* (fonctions de l’évêque).
-- Chaque action porte un niveau : « rubrique », « usage courant » ou « à vérifier ».
+- Chaque action porte un niveau : « rubrique », « usage courant » ou « à vérifier » ; ce dernier n'est jamais affiché sur le site, le point est suivi dans `A_VERIFIER.md`.
 - Le texte latin des livres liturgiques est libre. Une traduction française n’est publiée que si elle est dans le domaine public ou rédigée pour le site, et sa source est notée.
 - Police : EB Garamond, sous licence SIL Open Font License (`fonts/OFL.txt`).
 

@@ -528,10 +528,13 @@
     return s.replace(/ ([;:!?»])/g, ' $1').replace(/« /g, '« ');
   }
 
-  function etiquetteNiveau(niveau, ref) {
+  function etiquetteNiveau(niveau) {
+    // Le niveau « à vérifier » ne s'affiche jamais sur le site (règle de
+    // CLAUDE.md) : le point est suivi dans A_VERIFIER.md seulement.
+    if (niveau === 'verifier') return '';
     var n = DONNEES_COMMUN.niveaux[niveau] || { libelle: niveau, explication: '' };
     return '<span class="niveau niveau-' + echapper(niveau) + '" title="' + echapper(n.explication) + '">' +
-      echapper(n.libelle) + (ref ? ' (' + echapper(ref) + ')' : '') + '</span>';
+      echapper(n.libelle) + '</span>';
   }
 
   function nomPosition(id) {
@@ -555,7 +558,7 @@
       var h = '<li class="action" tabindex="0" data-partie="' + echapper(partieId) + '" data-index="' + index + '">';
       // Niveau (et fonction reprise) d'abord : la feuille de style les place
       // dans la marge, comme les notes marginales d'un missel.
-      h += '<p class="etiquettes">' + etiquetteNiveau(a.niveau, a.ref);
+      h += '<p class="etiquettes">' + etiquetteNiveau(a.niveau);
       if (a.fonction) h += ' <span class="fonction">au titre de : ' + echapper(nomRole(a.fonction)) + '</span>';
       h += '</p>';
       h += '<p class="signal"><span class="champ">Signal</span> ' + formater(a.signal) + '</p>';
@@ -714,7 +717,7 @@
       if (p.actions.length) {
         h += '<ul class="actions-courtes">';
         p.actions.forEach(function (a) {
-          h += '<li><span class="signal-court">' + formater(a.signal) + '</span> → ' + formater(a.action) + ' ' + etiquetteNiveau(a.niveau, a.ref) +
+          h += '<li><span class="signal-court">' + formater(a.signal) + '</span> → ' + formater(a.action) + ' ' + etiquetteNiveau(a.niveau) +
             (a.fonction ? ' <span class="fonction">' + echapper(nomRole(a.fonction)) + '</span>' : '') + '</li>';
         });
         h += '</ul>';

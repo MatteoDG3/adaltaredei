@@ -320,8 +320,8 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
 
 /* Niveaux : lisibles sans la couleur.
    - rubrique : petites capitales (et rouge) ;
-   - usage courant : italique ;
-   - à vérifier : signe ‡ puis mention en toutes lettres, discrète. */
+   - usage courant : italique.
+   Le niveau « à vérifier » ne s'affiche pas (règle de CLAUDE.md). */
 .niveau { white-space: nowrap; }
 .niveau-rubrique {
   color: var(--rouge);
@@ -329,8 +329,6 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
   letter-spacing: var(--espacement-capitales);
 }
 .niveau-usage { font-style: italic; color: var(--encre-douce); }
-.niveau-verifier { color: var(--encre-douce); font-size: 0.9em; }
-.niveau-verifier::before { content: "\2021\2009"; }
 
 /* Fonction reprise d'un autre rôle (« au titre de… ») */
 .fonction { font-style: italic; color: var(--encre); white-space: normal; }

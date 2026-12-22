@@ -651,7 +651,6 @@ var Ordo = (function () {
     var notes = [r.note, r.penitenceNote].filter(Boolean).join(' ');
     $('ordo-note').innerHTML = exposants(notes);
     $('ordo-note').hidden = !notes;
-    $('ordo-verifier').hidden = !r.verifier;
 
     var iso = courant.getFullYear() + '-' + ('0' + (courant.getMonth() + 1)).slice(-2) + '-' + ('0' + courant.getDate()).slice(-2);
     $('ordo-choix-date').value = iso;
