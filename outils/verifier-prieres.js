@@ -181,9 +181,11 @@ module.exports = function (erreur, avertir) {
       ctx.window.location.hash = '#' + p.id;
       (ecouteurs.hashchange || []).forEach(function (f) { f(); });
       if (element('contenu-prieres').innerHTML.indexOf('data-favori="' + p.id + '"') === -1) erreur('Prières : ' + p.id + ' : bouton des favoris absent');
-      // Chaque intertitre ouvre une partie repliable, ouverte au départ
+      // Chaque intertitre ouvre une partie repliable, repliée au départ
       var nbIntertitres = p.elements.filter(function (e) { return e.type === 'intertitre'; }).length;
-      if ((element('contenu-prieres').innerHTML.match(/<details class="partie-texte[^"]*" open/g) || []).length !== nbIntertitres) erreur('Prières : ' + p.id + ' : une partie repliable par intertitre');
+      var parties = element('contenu-prieres').innerHTML.match(/<details class="partie-texte[^>]*>/g) || [];
+      if (parties.length !== nbIntertitres) erreur('Prières : ' + p.id + ' : une partie repliable par intertitre');
+      if (parties.some(function (d) { return / open[ >]/.test(d); })) erreur('Prières : ' + p.id + ' : partie ouverte au départ (elle doit être repliée)');
       if (releve(element('contenu-prieres').innerHTML, /<article class="partie-missel priere" data-priere="([^"]+)"/g) !== p.id || element('vue-priere').hidden) {
         erreur('Prières : l’ancre #' + p.id + ' n’affiche pas cette prière seule');
       }

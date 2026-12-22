@@ -234,11 +234,12 @@
      que css/prieres.css masque hors de l'affichage « Grégorien ». */
   function rendreElements(priere, numeroter) {
     if (!numeroter) return rendreListe(priere.elements);
-    /* Chaque intertitre ouvre une partie repliable (js/textes.js) */
+    /* Chaque intertitre ouvre une partie repliable (js/textes.js), repliée
+       au départ (demande de l'utilisateur, 22/12) */
     return Textes.enParties(priere.elements, function (el, i) {
       var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
       return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
-    }, 'h4');
+    }, 'h4', true);
   }
 
 

@@ -116,13 +116,16 @@ var Textes = (function () {
   /* ---------------------------------------------------------------------
      Parties repliables (Prières et Chants ; demande de l'utilisateur,
      22/12) : chaque intertitre d'une prière ou d'un chant ouvre une partie
-     <details>, ouverte au départ, qui va jusqu'à l'intertitre suivant,
+     <details>, ouverte au départ dans les Chants, repliée dans les Prières
+     (repliees ; demande de l'utilisateur, 22/12), qui va jusqu'à
+     l'intertitre suivant,
      comme les parties du Cérémonial : titre en petites capitales, signe
      + ou − à droite (css/prieres.css, css/chants.css). Le navigateur la
      replie ou la rouvre d'un clic ou au clavier.
        elements   éléments de la prière ou du chant
        rendreUn   function (el, i) : HTML d'un élément, avec ses attributs
        balise     balise du titre de partie (h2, h4…)
+       repliees   true : parties repliées au départ (Prières)
      La partie porte le numéro de son intertitre (data-element) et, s'il en
      a une, son ancre (data-ancre : ancienne adresse d'une page réunie à
      une autre, rosaire). Intertitre propre au grégorien (gregorien: true) :
@@ -131,7 +134,7 @@ var Textes = (function () {
      partie-gregorienne : hors de cet affichage, son titre est masqué et
      elle reste ouverte (ouvrirParties), car son texte se lit partout.
      --------------------------------------------------------------------- */
-  function enParties(elements, rendreUn, balise) {
+  function enParties(elements, rendreUn, balise, repliees) {
     var html = '', ouverte = false;
     elements.forEach(function (el, i) {
       if (el.type !== 'intertitre') { html += rendreUn(el, i); return; }
@@ -139,7 +142,7 @@ var Textes = (function () {
       var suite = [];
       for (var j = i + 1; j < elements.length && elements[j].type !== 'intertitre'; j++) suite.push(elements[j]);
       var toutGregorien = el.gregorien && suite.every(function (e) { return e.gregorien; });
-      html += '<details class="partie-texte' + (el.gregorien && !toutGregorien ? ' partie-gregorienne' : '') + '" open' +
+      html += '<details class="partie-texte' + (el.gregorien && !toutGregorien ? ' partie-gregorienne' : '') + '"' + (repliees ? '' : ' open') +
         ' data-element="' + i + '"' + (toutGregorien ? ' data-gregorien-seul' : '') +
         (el.ancre ? ' data-ancre="' + echapper(el.ancre) + '"' : '') + '>' +
         '<summary><' + balise + ' class="titre-partie-texte">' + echapper(el.fr) + '</' + balise + '></summary>' +

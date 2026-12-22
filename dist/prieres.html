@@ -3967,7 +3967,9 @@ var PRIERES_PRETRE = (function () {
         /* Prières du servant (demande de l'utilisateur, 22/12 ; brouillon C
            approuvé, sources/prieres/brouillon-C-servant.md) : aucun livre ne
            donne de prière propre au servant ; versets de l'Ordinaire du
-           Missel, oraisons rédigées pour le site. Deux parties repliables. */
+           Missel, oraisons rédigées pour le site, avec le pluriel entre
+           parenthèses, (vel …) et (ou …), quand plusieurs servants les disent
+           (demande de l'utilisateur, 22/12). Deux parties repliables. */
         id: 'priere-du-servant',
         la: 'Preces ministrántis',
         fr: 'Avant et après le service de la messe',
@@ -3982,12 +3984,12 @@ var PRIERES_PRETRE = (function () {
           repons('Ad Deum qui lætíficat iuventútem meam.', 'De Dieu qui réjouit ma jeunesse.'),
           verset('Adiutórium nostrum in nómine Dómini.', 'Notre secours est dans le nom du Seigneur.'),
           repons('Qui fecit cælum et terram.', 'Qui a fait le ciel et la terre.'),
-          texte('Orémus.\nOmnípotens sempitérne Deus, qui me ad ministérium altáris tui vocáre dignátus es : da mihi, quæso, cor mundum et mentem atténtam, ut sanctíssimo Fílii tui sacrifício digne ac devóte ministráre, et te in ómnibus glorificáre váleam. Per eúndem Christum Dóminum nostrum. Amen.',
-            'Prions.\nDieu tout-puissant et éternel, qui avez daigné m’appeler au service de votre autel, donnez-moi, je vous en prie, un cœur pur et un esprit attentif, afin que je puisse servir dignement et pieusement le très saint sacrifice de votre Fils, et vous glorifier en toutes choses. Par le même Jésus-Christ notre Seigneur. Ainsi soit-il.'),
+          texte('Orémus.\nOmnípotens sempitérne Deus, qui me (vel nos) ad ministérium altáris tui vocáre dignátus es : da mihi (vel nobis), quæso (vel quǽsumus), cor mundum et mentem atténtam, ut sanctíssimo Fílii tui sacrifício digne ac devóte ministráre, et te in ómnibus glorificáre váleam (vel valeámus). Per eúndem Christum Dóminum nostrum. Amen.',
+            'Prions.\nDieu tout-puissant et éternel, qui avez daigné m’appeler (ou nous appeler) au service de votre autel, donnez-moi (ou donnez-nous), je vous en prie (ou nous vous en prions), un cœur pur et un esprit attentif, afin que je puisse (ou nous puissions) servir dignement et pieusement le très saint sacrifice de votre Fils, et vous glorifier en toutes choses. Par le même Jésus-Christ notre Seigneur. Ainsi soit-il.'),
           texte('Sancte Ioánnes Berchmans, ora pro me.', 'Saint Jean Berchmans, priez pour moi.'),
           { type: 'intertitre', fr: 'Après la messe' },
-          texte('Grátias tibi ago, Dómine Deus omnípotens, quod me, indígnum servum tuum, sacrifício Fílii tui ministráre voluísti : concéde, quæso, ut quod ad altáre tuum devóte gessi, in tota vita mea pura mente custódiam. Per eúndem Christum Dóminum nostrum. Amen.',
-            'Je vous rends grâces, Seigneur, Dieu tout-puissant, d’avoir voulu que moi, votre indigne serviteur, je serve au sacrifice de votre Fils ; accordez-moi, je vous en prie, de garder d’un cœur pur, toute ma vie, ce que j’ai accompli avec piété à votre autel. Par le même Jésus-Christ notre Seigneur. Ainsi soit-il.'),
+          texte('Grátias tibi ago (vel ágimus), Dómine Deus omnípotens, quod me, indígnum servum tuum (vel nos, indígnos servos tuos), sacrifício Fílii tui ministráre voluísti : concéde, quæso (vel quǽsumus), ut quod ad altáre tuum devóte gessi (vel géssimus), in tota vita mea (vel nostra) pura mente custódiam (vel custodiámus). Per eúndem Christum Dóminum nostrum. Amen.',
+            'Je vous rends grâces (ou nous vous rendons grâces), Seigneur, Dieu tout-puissant, d’avoir voulu que moi, votre indigne serviteur, je serve (ou que nous, vos indignes serviteurs, nous servions) au sacrifice de votre Fils ; accordez-moi, je vous en prie (ou accordez-nous, nous vous en prions), de garder d’un cœur pur, toute ma vie (ou toute notre vie), ce que j’ai accompli (ou ce que nous avons accompli) avec piété à votre autel. Par le même Jésus-Christ notre Seigneur. Ainsi soit-il.'),
           { type: 'renvoi', cible: 'ave-maria', la: 'Ave María.', fr: 'Je vous salue, Marie.' },
           texte('Sancte Ioánnes Berchmans, ora pro me.', 'Saint Jean Berchmans, priez pour moi.')
         ]
@@ -4786,13 +4788,16 @@ var Textes = (function () {
   /* ---------------------------------------------------------------------
      Parties repliables (Prières et Chants ; demande de l'utilisateur,
      22/12) : chaque intertitre d'une prière ou d'un chant ouvre une partie
-     <details>, ouverte au départ, qui va jusqu'à l'intertitre suivant,
+     <details>, ouverte au départ dans les Chants, repliée dans les Prières
+     (repliees ; demande de l'utilisateur, 22/12), qui va jusqu'à
+     l'intertitre suivant,
      comme les parties du Cérémonial : titre en petites capitales, signe
      + ou − à droite (css/prieres.css, css/chants.css). Le navigateur la
      replie ou la rouvre d'un clic ou au clavier.
        elements   éléments de la prière ou du chant
        rendreUn   function (el, i) : HTML d'un élément, avec ses attributs
        balise     balise du titre de partie (h2, h4…)
+       repliees   true : parties repliées au départ (Prières)
      La partie porte le numéro de son intertitre (data-element) et, s'il en
      a une, son ancre (data-ancre : ancienne adresse d'une page réunie à
      une autre, rosaire). Intertitre propre au grégorien (gregorien: true) :
@@ -4801,7 +4806,7 @@ var Textes = (function () {
      partie-gregorienne : hors de cet affichage, son titre est masqué et
      elle reste ouverte (ouvrirParties), car son texte se lit partout.
      --------------------------------------------------------------------- */
-  function enParties(elements, rendreUn, balise) {
+  function enParties(elements, rendreUn, balise, repliees) {
     var html = '', ouverte = false;
     elements.forEach(function (el, i) {
       if (el.type !== 'intertitre') { html += rendreUn(el, i); return; }
@@ -4809,7 +4814,7 @@ var Textes = (function () {
       var suite = [];
       for (var j = i + 1; j < elements.length && elements[j].type !== 'intertitre'; j++) suite.push(elements[j]);
       var toutGregorien = el.gregorien && suite.every(function (e) { return e.gregorien; });
-      html += '<details class="partie-texte' + (el.gregorien && !toutGregorien ? ' partie-gregorienne' : '') + '" open' +
+      html += '<details class="partie-texte' + (el.gregorien && !toutGregorien ? ' partie-gregorienne' : '') + '"' + (repliees ? '' : ' open') +
         ' data-element="' + i + '"' + (toutGregorien ? ' data-gregorien-seul' : '') +
         (el.ancre ? ' data-ancre="' + echapper(el.ancre) + '"' : '') + '>' +
         '<summary><' + balise + ' class="titre-partie-texte">' + echapper(el.fr) + '</' + balise + '></summary>' +
@@ -5178,11 +5183,12 @@ var FavorisRecherche = (function () {
      que css/prieres.css masque hors de l'affichage « Grégorien ». */
   function rendreElements(priere, numeroter) {
     if (!numeroter) return rendreListe(priere.elements);
-    /* Chaque intertitre ouvre une partie repliable (js/textes.js) */
+    /* Chaque intertitre ouvre une partie repliable (js/textes.js), repliée
+       au départ (demande de l'utilisateur, 22/12) */
     return Textes.enParties(priere.elements, function (el, i) {
       var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
       return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
-    }, 'h4');
+    }, 'h4', true);
   }
 
 

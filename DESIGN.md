@@ -62,7 +62,7 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 2. Titre de page ou de fiche : grand corps (2 rem), romain, sans gras ; nom latin en italique et en encre douce dessous.
 3. Ligne de rappel de configuration : petites capitales, encre douce.
 4. Titres de section : capitales espacées et filet rouge.
-5. Parties dépliables : titre en petites capitales et signe « + » ou « − » à droite, séparées par des filets fins. Aucune carte, aucun cadre. Même présentation pour les parties des Prières et des Chants (`details.partie-texte`, un par intertitre, ouvertes au départ ; demande de l'utilisateur, 22/12).
+5. Parties dépliables : titre en petites capitales et signe « + » ou « − » à droite, séparées par des filets fins. Aucune carte, aucun cadre. Même présentation pour les parties des Prières et des Chants (`details.partie-texte`, un par intertitre ; demande de l'utilisateur, 22/12) : repliées au départ dans les Prières, ouvertes dans les Chants.
 6. Texte courant, puis texte secondaire en encre douce et petit corps.
 
 ## 5. Composants communs (commun.css)
