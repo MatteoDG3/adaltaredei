@@ -200,7 +200,7 @@ module.exports = function (erreur) {
   /* ---------- 7. dist/ sans référence d'application ---------- */
   fs.readdirSync(path.join(RACINE, 'dist')).filter(function (n) { return /\.html$/.test(n); }).forEach(function (n) {
     var t = lire('dist/' + n);
-    ['manifest.webmanifest', 'js/application.js', 'serviceWorker', 'sw.js', 'DEBUT APPLICATION', 'theme-color', 'apple-touch-icon', 'icones/', 'installer.html'].forEach(function (motif) {
+    ['manifest.webmanifest', 'js/application.js', 'serviceWorker', 'sw.js', 'DEBUT APPLICATION', 'theme-color', 'apple-touch-icon', 'icones/', 'installer.html', 'proposer.html', 'js/envoi.js', 'ADRESSE_TABLEUR'].forEach(function (motif) {
       if (t.indexOf(motif) !== -1) erreur('dist/' + n + ' : référence d’application « ' + motif + ' » (relancer node outils/assembler.js)');
     });
   });

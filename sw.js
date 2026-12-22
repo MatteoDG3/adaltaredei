@@ -30,19 +30,20 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '996ec510655d';
+const VERSION = '1b4f843a2bd0';
 const FICHIERS = [
-  ['./ceremonial.html', '22480a32da72'],
-  ['./chants.html', '624fec1c2445'],
+  ['./ceremonial.html', '4770e6a3c0ff'],
+  ['./chants.html', '8babd12f4642'],
   ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '01fd0471392d'],
   ['./css/chants.css', '7d31e03bc779'],
-  ['./css/commun.css', 'c9a30f8139d0'],
+  ['./css/commun.css', '18eb89bf22d0'],
   ['./css/gregorien.css', 'e40a7ef75777'],
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', '0a8bdd788d9d'],
   ['./css/ordo.css', '0c5d83311cac'],
   ['./css/prieres.css', '7ea8473f8785'],
+  ['./css/proposer.css', 'be1552ae707b'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
   ['./fonts/eb-garamond-romain.woff2', 'd92a036bd165'],
@@ -52,8 +53,8 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '1b5fa46caca7'],
-  ['./installer.html', '887bc06ded88'],
+  ['./index.html', '8064a5a52497'],
+  ['./installer.html', '42e5d3dae44f'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/chant-player.js', 'ac5100ee3956'],
@@ -83,6 +84,7 @@ const FICHIERS = [
   ['./js/donnees/commun.js', '448322996031'],
   ['./js/donnees/pontificale.js', 'df0a968f24a3'],
   ['./js/donnees/solennelle.js', '37bc83607c32'],
+  ['./js/envoi.js', '098efac0bb04'],
   ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
   ['./js/gregorien.js', '8a539bf4ff02'],
   ['./js/gregorien/chants.js', '9b8efd3d1cd1'],
@@ -103,11 +105,13 @@ const FICHIERS = [
   ['./js/prieres/prieres.js', '90e618b178c7'],
   ['./js/prieres/rosaire.js', '0ed3753607f1'],
   ['./js/prieres/usuelles.js', '6869807a7925'],
+  ['./js/proposer.js', '00e8793bf07b'],
   ['./js/textes.js', 'f42bb825938d'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', '09e579e81844'],
-  ['./prieres.html', '34b205c7a61c']
+  ['./missel.html', '2ebddd7f02de'],
+  ['./prieres.html', '56ccac47accf'],
+  ['./proposer.html', '6b87d6022f70']
 ];
 // FIN LISTE GENEREE
 

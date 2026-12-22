@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Proposer un chant — Ad altare Dei</title>
+  <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
+  <script src="js/theme.js"></script>
+  <!-- Menu plein écran du téléphone -->
+  <script src="js/menu.js"></script>
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/proposer.css">
+  <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Ad altare Dei">
+  <script src="js/application.js" defer></script>
+  <script src="js/envoi.js" defer></script>
+  <!-- FIN APPLICATION -->
+  <!-- Formulaire : après js/envoi.js, qui fournit envoyerAuTableur() -->
+  <script src="js/proposer.js" defer></script>
+</head>
+<body>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="entete-site">
+    <a class="nom-site" href="index.html">Ad altare Dei</a>
+    <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-site"><span class="visuellement-cache">Menu</span><span class="traits-menu" aria-hidden="true"></span></button>
+    <div class="menu-site" id="menu-site">
+      <nav class="nav-site" aria-label="Sections du site">
+        <ul>
+          <li><a href="ceremonial.html">Cérémonial</a></li>
+          <li><a href="missel.html">Missel</a></li>
+          <li><a href="prieres.html">Prières</a></li>
+          <li><a href="chants.html">Chants</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-theme">Thème sombre</button>
+    </div>
+  </header>
+
+  <!-- Proposition d'un chant : les champs partent vers le tableur de
+       l'auteur du site (js/proposer.js, puis js/envoi.js). -->
+  <main class="page-proposer">
+    <h1>Proposer un chant</h1>
+    <p class="chapeau">Un chant grégorien ou polyphonique manque à la page <a href="chants.html">Chants</a> ? Indiquez-le ici : les propositions sont lues par l’auteur du site.</p>
+
+    <form id="formulaire-proposition" class="formulaire-proposition" novalidate>
+      <p class="champ">
+        <label class="intitule" for="champ-titre">Titre du chant</label>
+        <input type="text" id="champ-titre" name="titre" maxlength="200" required autocomplete="off">
+      </p>
+
+      <fieldset class="champ">
+        <legend class="intitule">Genre</legend>
+        <label class="choix"><input type="radio" name="genre" value="grégorien" required> Grégorien</label>
+        <label class="choix"><input type="radio" name="genre" value="polyphonique"> Polyphonique</label>
+      </fieldset>
+
+      <p class="champ">
+        <label class="intitule" for="champ-source">Compositeur, livre ou partition <span class="facultatif">(facultatif)</span></label>
+        <input type="text" id="champ-source" name="source" maxlength="300" autocomplete="off">
+      </p>
+
+      <p class="champ">
+        <label class="intitule" for="champ-remarque">Remarque <span class="facultatif">(facultatif)</span></label>
+        <textarea id="champ-remarque" name="remarque" maxlength="1000" rows="4"></textarea>
+      </p>
+
+      <!-- Champ piège, invisible : un robot le remplit, un visiteur jamais -->
+      <p class="champ-piege" aria-hidden="true">
+        <label for="champ-site">Ne pas remplir</label>
+        <input type="text" id="champ-site" name="site" tabindex="-1" autocomplete="off">
+      </p>
+
+      <p class="envoi">
+        <button type="submit" class="bouton" id="bouton-envoyer">Envoyer la proposition</button>
+      </p>
+      <p id="etat-envoi" class="etat-envoi" role="status"></p>
+    </form>
+
+    <p class="note-commune">Seuls les champs du formulaire sont transmis, à un tableur Google tenu par l’auteur du site : ni nom, ni adresse, ni cookie. Merci de n’y écrire aucune donnée personnelle. Une connexion à Internet est nécessaire.</p>
+  </main>
+
+  <!-- Pied de page commun -->
+  <footer class="pied-site">
+    <p><i lang="la">Ad altare Dei</i> · Missel romain de 1962</p>
+    <!-- DEBUT APPLICATION (liens vers proposer.html et installer.html ; outils/assembler.js les retire du fichier unique) -->
+    <p class="lien-proposer"><a href="proposer.html">Proposer un chant</a></p>
+    <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
+    <!-- FIN APPLICATION -->
+  </footer>
+</body>
+</html>

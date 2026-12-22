@@ -492,18 +492,24 @@ fichiersSite().forEach(function (rel) {
   });
 });
 
+/* Seul fichier du site qui contacte un autre hôte : le tableur Google de
+   l'auteur du site (compteur d'installations et propositions de chants). */
+var FICHIER_ENVOI = 'js/envoi.js';
+
 var INTERDITS = [
-  { motif: /https?:\/\//i, message: 'adresse Internet' },
+  // js/envoi.js : seule exception (CLAUDE.md, accord du 22/12/2026), contrôlée plus bas
+  { motif: /https?:\/\//i, message: 'adresse Internet', sauf: [FICHIER_ENVOI] },
   // Dans les partitions (js/gregorien/), les groupes de notes du GABC sont ôtés
   // avant ce contrôle : « (kj//mvLKJ.ixij/kj) » n'est pas une adresse
-  { motif: /\/\/[a-z0-9-]+\.[a-z]{2,}\//i, message: 'adresse Internet sans protocole', sansNotesGabc: true },
+  { motif: /\/\/[a-z0-9-]+\.[a-z]{2,}\//i, message: 'adresse Internet sans protocole', sansNotesGabc: true, sauf: [FICHIER_ENVOI] },
   // fetch() : seul sw.js y a droit, pour demander au site les fichiers de sa liste
   { motif: /\bfetch\s*\(/, message: 'appel fetch()', sauf: ['sw.js'] },
   { motif: /^\s*import[\s{*]/m, message: 'import de module' },
   { motif: /\bimport\s*\(/, message: 'import() dynamique' },
   { motif: /^\s*export\s/m, message: 'export de module' },
   { motif: /\brequire\s*\(/, message: 'require()' },
-  { motif: /XMLHttpRequest|WebSocket|sendBeacon/, message: 'requête réseau' },
+  { motif: /XMLHttpRequest/, message: 'requête réseau', sauf: [FICHIER_ENVOI] },
+  { motif: /WebSocket|sendBeacon|EventSource/, message: 'requête réseau' },
   { motif: /type\s*=\s*["']module["']/, message: 'script de type module' }
 ];
 var CITATIONS = /\b(?:[Pp]p?\.|[Pp]ages?|[Cc]hap\.|[Cc]hapitres?)(?:\s*\d+|\s+[IVXL]+\b)|§\s*\d|\bn°\s*\d/;
@@ -528,6 +534,23 @@ fichiersSite().forEach(function (rel) {
     if (CITATIONS.test(ligne)) erreur(rel + ' ligne ' + (i + 1) + ' : citation de page, de chapitre ou de paragraphe');
   });
 });
+
+/* js/envoi.js : une seule adresse, celle de l'application Web du tableur
+   Google (script.google.com/macros/s/…/exec), ou vide ; aucune autre. */
+(function () {
+  if (!fs.existsSync(path.join(RACINE, FICHIER_ENVOI))) { erreur(FICHIER_ENVOI + ' introuvable'); return; }
+  var envoi = lire(FICHIER_ENVOI);
+  var declaration = envoi.match(/^var ADRESSE_TABLEUR = '([^']*)';$/m);
+  if (!declaration) erreur(FICHIER_ENVOI + ' : déclaration « var ADRESSE_TABLEUR = \'…\'; » introuvable');
+  else if (declaration[1] && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(declaration[1])) {
+    erreur(FICHIER_ENVOI + ' : ADRESSE_TABLEUR doit être vide ou l’adresse d’une application Web Google (https://script.google.com/macros/s/…/exec)');
+  }
+  var adresses = envoi.match(/https?:\/\/[^\s'"]+/g) || [];
+  if (adresses.length > 1 || (adresses.length === 1 && (!declaration || adresses[0] !== declaration[1]))) {
+    erreur(FICHIER_ENVOI + ' : une seule adresse Internet permise, celle de ADRESSE_TABLEUR');
+  }
+  if (!/withCredentials = false/.test(envoi)) erreur(FICHIER_ENVOI + ' : les requêtes doivent partir sans les cookies du visiteur (withCredentials = false)');
+})();
 
 /* 7. Ordo (js/ordo/) : contrôles détaillés dans outils/verifier-ordo.js */
 /* ---------------------------------------------------------------------

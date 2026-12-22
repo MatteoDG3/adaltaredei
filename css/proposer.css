@@ -1,0 +1,88 @@
+/* =========================================================================
+   proposer.css — Page « Proposer un chant » (proposer.html)
+   -------------------------------------------------------------------------
+   Une colonne de lecture, comme installer.html. Intitulés des champs en
+   petites capitales (DESIGN.md, typographie) ; champs de saisie au filet fort et
+   aux coins de 2 px, comme les menus déroulants de css/commun.css ; choix
+   et bouton en rouge seulement par accent-color. Le bouton, les notes et
+   le pied de page viennent de css/commun.css. Règles :
+   .claude/rules/application.md.
+   ========================================================================= */
+
+.page-proposer {
+  max-width: var(--mesure);
+  margin: 0 auto;
+  padding: var(--espace-4) var(--marge-page) 0;
+}
+
+/* Titre de page : grand corps, romain, sans gras (DESIGN.md, hiérarchie d’une page) */
+.page-proposer h1 {
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: var(--espace-2) 0 var(--espace-3);
+}
+.chapeau { font-size: 1.05em; }
+
+/* ---------- Champs ---------- */
+.formulaire-proposition { margin: var(--espace-4) 0; }
+.champ { margin: 0 0 var(--espace-4); padding: 0; border: 0; }
+.intitule {
+  display: block;
+  margin-bottom: var(--espace-1);
+  padding: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+.facultatif {
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  font-style: italic;
+  font-size: var(--taille-petite);
+  color: var(--encre-douce);
+}
+
+.formulaire-proposition input[type="text"],
+.formulaire-proposition textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-1) var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+  font: inherit;
+}
+.formulaire-proposition textarea { resize: vertical; line-height: var(--interligne); }
+
+/* Choix du genre : une ligne de 44 px par choix */
+.choix {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: var(--cible-tactile);
+  cursor: pointer;
+}
+.choix input { accent-color: var(--rouge); width: 1.1em; height: 1.1em; margin: 0; }
+
+/* Champ invalide : signalé par un mot dans l'état de l'envoi et par le
+   filet d'encre, jamais par la couleur seule */
+.formulaire-proposition input[aria-invalid="true"] { border-color: var(--encre); border-width: 2px; }
+
+/* Champ piège : hors de l'écran, jamais visible ni atteint au clavier */
+.champ-piege {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- Envoi ---------- */
+.envoi { margin: 0 0 var(--espace-2); }
+.etat-envoi { min-height: 1.5em; margin: 0; font-style: italic; }
+
+@media (min-width: 768px) {
+  .page-proposer { padding-top: var(--espace-5); }
+}
