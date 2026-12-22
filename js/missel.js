@@ -394,7 +394,7 @@
     return h;
   }
 
-  var AVIS_PROPRE = '<p class="avis-traduction discret">Texte latin du Missel romain de 1962. Épîtres et évangiles : traduction de l’abbé Fillion, ajustée au texte du Missel ; oraisons et chants : traduction rédigée pour le site. Rubriques en rouge, rédigées pour le site.</p>';
+  var AVIS_PROPRE = '<p class="avis-traduction discret">Texte latin du Missel romain de 1962. Épîtres et évangiles : traduction de l’abbé Fillion, ajustée au texte du Missel. Rubriques en rouge.</p>';
 
   /* Messes du jour d'après l'Ordo (js/ordo/ordo.js), si la page le charge */
   function ordoDuJour() {

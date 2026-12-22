@@ -352,7 +352,7 @@ var PRIERES_PRETRE = (function () {
           fr: 'rédigé pour le site'
         },
         elements: [
-          { type: 'rubrique', niveau: 'usage_courant', fr: 'Dévotion privée du servant de messe. Ces prières ne sont pas dans les livres liturgiques. Oraisons, latin et français, rédigées pour le site.' },
+          { type: 'rubrique', niveau: 'usage_courant', fr: 'Dévotion privée du servant de messe. Ces prières ne sont pas dans les livres liturgiques.' },
           { type: 'intertitre', fr: 'Avant la messe' },
           verset('Introíbo ad altáre Dei.', 'Je m’approcherai de l’autel de Dieu.'),
           repons('Ad Deum qui lætíficat iuventútem meam.', 'De Dieu qui réjouit ma jeunesse.'),

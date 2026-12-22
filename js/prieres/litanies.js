@@ -377,7 +377,7 @@ var PRIERES_LITANIES = (function () {
           fr: 'rédigé pour le site, traduit du latin'
         },
         elements: [
-          rubrique('Dévotion privée. Ces litanies ne sont pas dans les livres liturgiques. Latin et français rédigés pour le site.'),
+          rubrique('Dévotion privée. Ces litanies ne sont pas dans les livres liturgiques.'),
           REPETER,
           KYRIE,
           ECOUTEZ,

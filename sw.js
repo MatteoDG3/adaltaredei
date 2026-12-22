@@ -30,10 +30,10 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'f6802b4686cc';
+const VERSION = '464e11d69a49';
 const FICHIERS = [
   ['./ceremonial.html', '4770e6a3c0ff'],
-  ['./chants.html', '910d4e88eb74'],
+  ['./chants.html', '228e844413b2'],
   ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '28f67cecf887'],
   ['./css/chants.css', 'e2e98272c39b'],
@@ -94,7 +94,7 @@ const FICHIERS = [
   ['./js/gregorien/prieres.js', 'aeb4d7e5c766'],
   ['./js/lecteur-polyphonique.js', '4e8f40c14475'],
   ['./js/menu.js', 'de74bc2aea58'],
-  ['./js/missel.js', '175cb249599f'],
+  ['./js/missel.js', 'd2ea52a510fd'],
   ['./js/ordo/index-missel.js', '62da68cac7a7'],
   ['./js/ordo/ordo.js', 'd28fc23e3144'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
@@ -105,9 +105,9 @@ const FICHIERS = [
   ['./js/prieres/benedictions.js', '80d8b3a84c26'],
   ['./js/prieres/communion.js', '53bb9faa0732'],
   ['./js/prieres/jour-et-annee.js', '128215ba78e3'],
-  ['./js/prieres/litanies.js', '8cb4c60c1f64'],
+  ['./js/prieres/litanies.js', 'ba4b99f8b8f3'],
   ['./js/prieres/penitence.js', '941625e637ad'],
-  ['./js/prieres/pretre.js', 'b5eb973fbc61'],
+  ['./js/prieres/pretre.js', '5731859141f9'],
   ['./js/prieres/prieres.js', '90e618b178c7'],
   ['./js/prieres/rosaire.js', 'd9462cb5b929'],
   ['./js/prieres/usuelles.js', '6869807a7925'],
@@ -115,9 +115,9 @@ const FICHIERS = [
   ['./js/textes.js', 'adef7cefd0fd'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', '08479bb46d10'],
-  ['./prieres.html', 'f42c0e07d972'],
-  ['./proposer.html', '27cbc11de7b3']
+  ['./missel.html', '9ec1d55aba54'],
+  ['./prieres.html', '01989a0cb06d'],
+  ['./proposer.html', 'ef8b6635464a']
 ];
 // FIN LISTE GENEREE
 

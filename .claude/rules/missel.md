@@ -61,7 +61,7 @@ Une phase par échange, validée par l'utilisateur. Section activée en phase 5 
 
 ## Traduction française
 
-Traduction de l'utilisateur, révisée dans le style des missels anciens ; ce qui manque est traduit pour le site. Mention sur la page : « Traduction française révisée pour le site. »
+Traduction de l'utilisateur, révisée dans le style des missels anciens ; ce qui manque est traduit pour le site. Aucune mention sur la page : une traduction propre au site ne porte pas de source ; seule une traduction reprise (Fillion) est nommée (demande de l’utilisateur, 23/12).
 
 Critères de révision :
 1. Plus littérale, et dans l'ordre du latin quand le français le permet.
