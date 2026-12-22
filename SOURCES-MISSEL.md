@@ -352,10 +352,10 @@ Ancre : `ordinaire-preface-<code>`. Les codes sont ceux que l'Ordo emploie déj�
 | `defunts` | des Défunts | Missel de 1962 | rédigée (phase 4) |
 | `avent` | de l'Avent | propre à la France | rédigée (phase 4), M10 résolu |
 | `saint-sacrement`* | du Très Saint Sacrement | propre à la France | latin retenu par l'utilisateur, traduction du site, M11 résolu |
-| `dedicace`* | de la Dédicace | propre à la France | texte à transmettre, M12 |
+| `dedicace`* | de la Dédicace | propre à la France | latin et français transmis par l'utilisateur (texte continu de l'usage de France), M12 résolu le 22/12 |
 | `saints` | des Saints | propre à la France | latin d'un missel de 1962 imprimé en France (transmis par l'utilisateur), traduction du site, M13 résolu |
 
-Soit 16 préfaces de 1962 et 4 préfaces de France. En phase 4, 14 préfaces de 1962 et celle de l'Avent ont été rédigées ; celle du Saint-Sacrement a été ajoutée le 20/12 (M11), celles de la messe chrismale (M14) et des Saints (M13) le 22/12 ; celle de la Dédicace reste sans texte (M12) : la page n'affiche rien plutôt qu'un texte incertain, et l'Ordo n'affiche pas de lien vers elle tant qu'elle manque. Les préfaces ajoutées en 2020 par le décret *Quo magis* sont postérieures au Missel de 1962 : elles ne sont pas reprises comme telles. Trois d'entre elles portent sur les mêmes sujets que des préfaces de France (Saint-Sacrement, Dédicace, Saints) ; leur texte est écarté (décision du 20/12 : usage de France de 1962).
+Soit 16 préfaces de 1962 et 4 préfaces de France. En phase 4, 14 préfaces de 1962 et celle de l'Avent ont été rédigées ; celle du Saint-Sacrement a été ajoutée le 20/12 (M11), celles de la messe chrismale (M14), des Saints (M13) et de la Dédicace (M12) le 22/12. Les préfaces ajoutées en 2020 par le décret *Quo magis* sont postérieures au Missel de 1962 : elles ne sont pas reprises comme telles. Trois d'entre elles portent sur les mêmes sujets que des préfaces de France (Saint-Sacrement, Dédicace, Saints) ; leur texte est écarté (décision du 20/12 : usage de France de 1962).
 
 ## 8. Messe basse, chantée, solennelle
 
@@ -511,6 +511,7 @@ Les préfaces rédigées ont été relues le 20/12/2026 sur le Missel de 1962 nu
 | `preface-saint-sacrement` | préface du Très Saint Sacrement, propre à la France (latin retenu par l'utilisateur, traduction du site) | M11 résolu |
 | `preface-chrismale` | préface de la messe chrismale (latin relu sur l'image du Missel de 1962) | M14 résolu |
 | `preface-saints` | préface des Saints, propre à la France (latin d'un missel de 1962 imprimé en France, transmis par l'utilisateur ; ponctuation de l'imprimé, conclusion comprise) | M13 résolu |
+| `preface-dedicace` | préface de la Dédicace, propre à la France (latin et français transmis par l'utilisateur le 22/12, texte continu ; retouches de la réponse : *misericórdiæ*, « triomphe éternellement ») | M12 résolu |
 
 ## 11. Sources du propre
 

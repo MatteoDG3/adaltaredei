@@ -48,7 +48,8 @@ var FICHIERS_EXSURGE = ['js/exsurge/LICENSE', 'js/exsurge/LICENSE-OFL.txt', 'js/
 /* Sections prises en charge : fichier de données, variable, page */
 var SECTIONS = {
   missel: { fichier: 'js/gregorien/missel.js', variable: 'GREGORIEN_MISSEL', page: 'missel.html' },
-  prieres: { fichier: 'js/gregorien/prieres.js', variable: 'GREGORIEN_PRIERES', page: 'prieres.html' }
+  prieres: { fichier: 'js/gregorien/prieres.js', variable: 'GREGORIEN_PRIERES', page: 'prieres.html' },
+  chants: { fichier: 'js/gregorien/chants.js', variable: 'GREGORIEN_CHANTS', page: 'chants.html' }
 };
 
 var CHAMPS_PARTITION = ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces', 'ref', 'note', 'lecture', 'hauteurDo'];
@@ -194,6 +195,12 @@ module.exports = function (erreur, avertir) {
     var b = ANCRES.prieres = {};
     (P.PRIERES || []).forEach(function (r) { (r.prieres || []).forEach(function (p) { b[p.id] = p; }); });
   }
+  if (donneesParSection.chants) {
+    // L'Ordinaire du Missel d'abord : js/chants/chants.js y reprend les textes chantés
+    var C = charger('chants.html', /^js\/(chants\/|donnees-missel\/ordinaire\.js$)/);
+    var d = ANCRES.chants = {};
+    (C.CHANTS || []).forEach(function (r) { (r.chants || []).forEach(function (c) { d[c.id] = c; }); });
+  }
 
   /* Éléments du texte sous une ancre (Prières : la prière ; Missel : une
      partie de l'Ordinaire), et texte latin d'une prière appelée par renvoi */
@@ -220,7 +227,20 @@ module.exports = function (erreur, avertir) {
      Un texte au-dessus de la portée (<alt>…</alt>) n'est pas une parole. */
   function paroles(gabc) {
     return gabc.replace(/<alt>[^<]*<\/alt>/g, '').replace(/<i>[^<]*<\/i>(?=\s*\((?:[^)a-mA-M]*)\))/g, '')
+      .replace(/<i>[^<]*<\/i>(?=\s)/g, '')   // mention isolée devant le texte (« Ps. 50. »)
       .replace(/\([^)]*\)/g, '').replace(/<sp>[^<]*<\/sp>/g, '').replace(/<[^>]+>/g, '');
+  }
+  /* Reprises notées « ij. » ou « iij. » à la fin d'une phrase (Kyrie du
+     Kyriale) : la phrase, depuis la double barre précédente, est chantée deux
+     ou trois fois ; le texte développé se compare à celui de la page, qui
+     écrit chaque invocation */
+  function developper(gabc) {
+    return gabc.split('(::)').map(function (seg) {
+      var m = seg.match(/<i>(i{1,2}j|i{2,3})\.<\/i>\s*$/);   // ij. (deux fois), iij. (trois fois)
+      if (!m) return seg;
+      var phrase = seg.slice(0, m.index);
+      return new Array(m[1].length + 1).join(phrase + ' ');
+    }).join('(::)');
   }
   /* Lignes chantées d'une série d'invocations (litanies) : chaque invocation
      suivie de son répons. Une ligne qui a le sien n'a que lui ; sinon, celui
@@ -288,7 +308,17 @@ module.exports = function (erreur, avertir) {
      GregoBase) ni les numéros de page du livre (« , p. 1857 », « , p. 69.1 ») : le site
      n'écrit ni adresse Internet ni citation de page (outils/verifier.js) */
   function enteteComparable(e) {
-    return String(e).replace(/^%.*(\n|$)/gm, '').replace(/,\s*p\.\s*[\d\[\]]+[A-Z]?(?:\.\d+)?\*?/g, '').replace(/\s+$/, '');
+    return String(e).replace(/^%.*(\n|$)/gm, '').replace(/,\s*p\.\s*[\d\[\]]+[A-Z]?(?:\.\d+)?\*?/g, '')
+      .replace(/^book:(.*)$/gm, function (t, livres) {
+        // Livres postérieurs à 1962 retirés de la liste (le site n'en nomme aucun)
+        return 'book: ' + livres.replace(/;\s*$/, '').split('&').map(function (b) { return b.trim(); })
+          .filter(function (b) { var an = annee(b); return an && an <= 1962; }).join(' & ') + ';';
+      }).replace(/\s+$/, '');
+  }
+  /* Livre postérieur à 1962 nommé dans l'en-tête d'une partition */
+  function livreRecentDansEntete(e) {
+    var m = String(e).match(/^book:(.*)$/m);
+    return !!m && m[1].split('&').some(function (b) { var an = annee(b); return an && an > 1962; });
   }
   /* Seules harmonisations permises du texte : i pour j ; retrait d'un texte
      au-dessus de la portée écrit en anglais par le Liber Usualis
@@ -338,6 +368,7 @@ module.exports = function (erreur, avertir) {
       ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces'].forEach(function (k) { if (!p[k]) erreur(ou + ' : champ « ' + k + ' » manquant'); });
       if (p.cle && !/^[cf]b?[1-4]$/.test(p.cle)) erreur(ou + ' : cle doit être une clé GABC (c3, f4…), sans parenthèses');
       if (p.entete && /%%/.test(p.entete)) erreur(ou + ' : entete s’arrête avant « %% »');
+      if (p.entete && livreRecentDansEntete(p.entete) && !(p.origine && p.origine.type === 'document' && DOCUMENTS_ACCORDES[p.origine.document])) erreur(ou + ' : livre postérieur à 1962 dans l’en-tête (ligne book)');
       if ('hauteurDo' in p && NOMS_DO.indexOf(p.hauteurDo) === -1) erreur(ou + ' : hauteurDo doit être l’une de ces notes : ' + NOMS_DO.join(', '));
       if ('lecture' in p && LECTURES.indexOf(p.lecture) === -1) erreur(ou + ' : lecture ne peut valoir que « separee »');
       if (p.ancre) {
@@ -395,7 +426,7 @@ module.exports = function (erreur, avertir) {
             var attendu = lettres(el.la), entier = lettres(latinDeLaPriere(el.cible));
             if (chante.indexOf(attendu) !== 0) erreur(ouP + ' : le texte chanté ne commence pas par celui du renvoi (« ' + el.la + ' »)');
             else if (entier && chante.length > attendu.length && entier.indexOf(chante) !== 0 && chante !== entier) erreur(ouP + ' : texte chanté différent de la prière appelée (' + el.cible + ')');
-          } else if (chante !== lettres(el.la)) {
+          } else if (chante !== lettres(el.la) && lettres(paroles(developper(x.gabc))) !== lettres(el.la)) {
             erreur(ouP + ' : texte chanté différent du latin de l’élément ' + x.element + ' (« ' + el.la.slice(0, 40) + '… »)');
           }
         });

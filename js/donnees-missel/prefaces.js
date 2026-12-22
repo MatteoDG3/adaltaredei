@@ -18,8 +18,8 @@
    Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
    Préface commune : texte de la source. Les autres : textes rédigés pour le
    site (latin de l'édition typique de 1962 ou du propre de France,
-   traduction du site), listés dans SOURCES-MISSEL.md. Non rédigée faute de
-   source sûre : dedicace (M12).
+   traduction du site), listés dans SOURCES-MISSEL.md. Préface de la Dédicace :
+   latin et français de l'utilisateur (M12).
 
    Pour ne pas répéter les mêmes phrases, le début et les conclusions
    communes sont des constantes (DEBUT_LA, FIN_ANGES_LA…).
@@ -149,8 +149,16 @@ var MISSEL_PREFACES = (function () {
     origine: 'propre_france', origine_texte: 'claude', niveau: 'rubrique',
     note: 'En usage en France (texte d’un missel de 1962, imprimatur de Tours) ; absente du Missel de 1962 pour l’Église universelle.',
     texte_la: 'Vere dignum et iustum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere : Dómine, sancte Pater, omnípotens ætérne Deus : Qui glorificáris in concílio Sanctórum, et eórum coronándo mérita corónas dona tua. Qui nobis in eórum præbes, et conversatióne exémplum, et communióne consórtium, et intercessióne subsídium. Ut tantam habéntes impósitam nubem téstium, per patiéntiam currámus ad propósitum nobis certámen, et cum eis percipiámus immarcescíbilem glóriæ corónam ; per Christum Dóminum nostrum.\nPer quem maiestátem tuam laudant Ángeli, adórant Dominatiónes, tremunt Potestátes. Cæli cælorúmque Virtútes, ac beáta Séraphim sócia exsultatióne concélebrant. Cum quibus et nostras voces, ut admítti iúbeas, deprecámur, súpplici confessióne dicéntes :',
-    texte_fr: DEBUT_FR + 'vous qui êtes glorifié dans l’assemblée des Saints, et qui, en couronnant leurs mérites, couronnez vos propres dons ; qui nous donnez en eux un modèle dans leur vie, une société dans leur communion, un secours dans leur intercession ; afin qu’entourés d’une si grande nuée de témoins, nous courions avec patience au combat qui nous est proposé, et que nous recevions avec eux la couronne de gloire qui ne se flétrit pas, par le Christ notre Seigneur.\n' + FIN_MAJESTE_FR }
+    texte_fr: DEBUT_FR + 'vous qui êtes glorifié dans l’assemblée des Saints, et qui, en couronnant leurs mérites, couronnez vos propres dons ; qui nous donnez en eux un modèle dans leur vie, une société dans leur communion, un secours dans leur intercession ; afin qu’entourés d’une si grande nuée de témoins, nous courions avec patience au combat qui nous est proposé, et que nous recevions avec eux la couronne de gloire qui ne se flétrit pas, par le Christ notre Seigneur.\n' + FIN_MAJESTE_FR },
 
-  /* Non rédigée, faute de source sûre : dedicace (M12). */
+  /* Latin et français transmis par l'utilisateur (M12, réponse du 22/12),
+     texte continu de l'usage de France (choix du 20/12), début et
+     conclusion compris : il ne suit pas la ponctuation de DEBUT_LA ni de
+     DEBUT_FR. */
+  { id: 'dedicace', la: 'Præfátio in Dedicatióne Ecclésiæ', fr: 'Préface de la Dédicace',
+    origine: 'propre_france', origine_texte: 'claude', niveau: 'rubrique',
+    note: 'En usage en France ; absente du Missel de 1962 pour l’Église universelle.',
+    texte_la: 'Vere dignum et iustum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere : Dómine, sancte Pater, omnípotens ætérne Deus : Qui hanc oratiónis domum, quam ædificávimus, bonórum ómnium largítor inhábitas, et Ecclésiam, quam ipse fundásti, incessábili operatióne sanctíficas. Hæc est enim vere domus oratiónis, visibílibus ædifíciis adumbráta, templum habitatiónis glóriæ tuæ, sedes incommutábilis veritátis, sanctuárium ætérnæ caritátis. Hæc est arca quæ nos a mundi eréptos dilúvio, in portum salútis indúcit. Hæc est dilécta et única sponsa, quam acquisívit Christus sánguine suo, quam vivíficat Spíritu suo, cuius in sinu renáti per grátiam tuam, lacte verbi páscimur, pane vitæ roborámur, misericórdiæ tuæ subsídiis confovémur. Hæc fidelíter in terris, Sponso adiuvánte, mílitat, et perénniter in cælis, ipso coronánte, triúmphat. Et ídeo cum Angelis et Archángelis, cum Thronis et Dominatiónibus, cumque omni milítia cæléstis exércitus, hymnum glóriæ tuæ cánimus, sine fine dicéntes :',
+    texte_fr: 'Il est vraiment juste et nécessaire, c’est notre devoir et notre salut de vous rendre grâces toujours et partout : Seigneur, Père saint, Dieu tout-puissant et éternel : vous qui, dispensateur de tous les biens, habitez cette maison de pierre que nous avons élevée, et ne cessez de sanctifier l’Église que vous avez fondée. Celle-ci, en effet, est vraiment la maison de prière, figurée par les édifices matériels ; elle est le temple de votre gloire, le siège de l’inaltérable vérité, le sanctuaire de l’éternelle charité. Elle est l’arche qui, nous sauvant du déluge du monde, nous conduit au port du salut. Elle est cette épouse unique et bien-aimée que le Christ s’est acquise par son sang et qu’il vivifie par son Esprit ; c’est dans son sein que nous sommes régénérés par votre grâce, nourris du lait de la parole, fortifiés par le pain de vie et ranimés par les secours de votre miséricorde. Aidée par son Époux, elle combat fidèlement sur la terre et, couronnée par lui, triomphe éternellement dans les cieux. C’est pourquoi, avec les Anges et les Archanges, avec les Trônes et les Dominations, avec toute la milice de l’armée céleste, nous chantons l’hymne de votre gloire, disant sans cesse :' }
   ];
 })();

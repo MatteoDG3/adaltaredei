@@ -12,13 +12,7 @@ Aucun point ouvert après la réponse V148 (21/12).
 
 ### Missel : textes de l'Ordinaire (M…)
 
-M01–M09 et M15 ont été résolus d’après le Missel de 1962 numérisé ; M10, M11, M13, M14 et M16 par l’utilisateur (voir plus bas).
-
-À contrôler dans un Missel d'autel de 1962. Lignes : fichier source de l'Ordinaire. Détail : `SOURCES-MISSEL.md`.
-
-| N° | Fichier | Question précise | Retenu en attendant |
-|---|---|---|---|
-| M12 | `prefaces.js`, préface de la Dédicace | Choix fait le 20/12 : texte de l'usage de France, continu, *Hæc est arca…* et *Hæc fidelíter in terris…* sans parenthèses. Reste à transmettre : le texte complet, latin et français. | non rédigée : la réponse du 20/12 ne contient pas le texte ; **absent du Missel numérisé, qui n’a pas de supplément pour la France** |
+Aucun point ouvert après la réponse M12 (22/12). M01–M09 et M15 ont été résolus d’après le Missel de 1962 numérisé ; M10 à M14 et M16 par l’utilisateur (voir plus bas).
 
 ### Application : à vérifier sur appareil (P…)
 
@@ -38,11 +32,7 @@ Points de l'application web (`.claude/rules/application.md`), à confirmer sur u
 
 ### Partitions grégoriennes (G…)
 
-| N° | Fichier | Question précise | Retenu en attendant |
-|---|---|---|---|
-| G01 | `js/gregorien/prieres.js` (bénédiction de la table) ; `js/prieres/usuelles.js` | Le document de Nursie (2008) note l'intonation *Pater noster* chantée par celui qui préside, puis *secreto* ; la rubrique du site, d'après le Rituel, dit le *Pater* en secret jusqu'à *Et ne nos indúcas in tentatiónem*. Dans la bénédiction de la table du Rituel romain, le *Pater noster* s'entonne-t-il à haute voix, ou est-ce un usage monastique ? | intonation chantée comme dans le document (choix de l'utilisateur, 22/12) ; rubrique du site inchangée |
-| G02 | `js/gregorien/prieres.js` (De profundis, premier verset) | GregoBase (n° 8134) donne le verset au ton IV A* sous « Liber Usualis, 1961 », mais sa fiche indique que la transcription a été faite d'après l'édition de 1963. Le verset et sa terminaison sont-ils identiques dans le Liber Usualis de 1961 (ou antérieur) ? | verset intégré (choix de l'utilisateur, 23/12), à comparer à une édition de 1961 au plus
-| G03 | `js/gregorien/prieres.js` (litanies du saint Nom de Jésus, du Précieux Sang, de saint Michel) | Aucune mélodie de 1962 ou d'avant n'a été trouvée pour ces litanies (GregoBase, Liber Usualis 1961, Chants of the Church 1956, Cantus ad processiones 1927). Un livre de chant de 1962 au plus en donne-t-il une ? Sinon, l'adaptation des formules des litanies des Saints (cadences de *Iesu* et de *salva nos*, troisième *Agnus Dei* avec *Iesu*) convient-elle à un chantre ? | mélodie des litanies des Saints adaptée (demande de l'utilisateur, 22/12), signalée sur la page ; adaptation validée par l'utilisateur le 22/12 |
+Aucun point ouvert après les réponses G01–G05 (22/12) ; voir « Points résolus des partitions grégoriennes ».
 
 ## Points résolus du Missel (réponses du 20 décembre 2026)
 
@@ -72,6 +62,7 @@ Détail et sources : `sources/reponses-M10-M13.md`. Règle : usage de France de 
 | M10 | Préface de l'Avent : *Quem pérdito hóminum géneri Salvatórem…*, sans changement. Mêmes mots que le Missel de Paris de 1738. | `prefaces.js`, `preface-avent` |
 | M11 | Préface du Très Saint Sacrement : version française (*verum æternúmque Pontíficem…*), *primus óbtulit, et primus dócuit*, sans virgule après *pro nobis*. D'après un missel Mame de 1963, supposé représentatif de l'usage de 1962. Traduction du site. | `prefaces.js`, `preface-saint-sacrement` |
 | M13 | Préface des Saints (*Præfátio de Sanctis*) : *Qui glorificáris in concílio Sanctórum…*, d'après la photographie d'un missel de 1962 imprimé en France (imprimatur de Tours, 2 octobre 1962), transmise par l'utilisateur le 22/12 ; ponctuation de l'imprimé, conclusion comprise. Traduction du site. | `prefaces.js`, `preface-saints` |
+| M12 | Préface de la Dédicace (réponse du 22/12, détail : `sources/reponses-M12-G01-G05.md`) : texte continu de l'usage de France (choix de l'utilisateur, 20/12), *Hæc est arca…* et *Hæc fidelíter in terris…* sans parenthèses ; latin et français transmis par l'utilisateur, avec *misericórdiæ* et « triomphe éternellement ». | `prefaces.js`, `preface-dedicace` |
 
 ## Point résolu du Missel et du Cérémonial (réponse du 21 décembre 2026)
 
@@ -267,6 +258,18 @@ Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, 
 |---|---|---|
 | M14 | Préface de la messe chrismale : latin du Missel de 1962, relu sur l'image ; traduction rédigée pour le site, à la demande de l'utilisateur. | `prefaces.js`, `preface-chrismale` |
 | M16 | Croix placées comme dans le Missel : *Ab illo bene+dicáris* (deux fois) et *+ Inítium sancti Evangélii* ; en français, « Soyez + béni » et « + Commencement ». | `ordinaire.js`, `ab-illo-introit`, `ab-illo-evangile`, `initium` |
+
+## Points résolus des partitions grégoriennes (réponses du 22 décembre 2026)
+
+Détail et sources : `sources/reponses-M12-G01-G05.md`.
+
+| N° | Réponse retenue | Appliqué dans |
+|---|---|---|
+| G01 | Aucun texte du Bréviaire ou du Rituel romain consulté ne tranche l'intonation du *Pater* de la bénédiction de la table (une version dominicaine imprime seulement *Pater noster, etc., secreto*). Choix de l'utilisateur maintenu : intonation chantée comme dans le document de Nursie ; rubrique du site inchangée. | `js/gregorien/prieres.js`, `js/prieres/usuelles.js` (inchangés) |
+| G02 | Choix de l'utilisateur maintenu : premier verset du *De profúndis* intégré. Comparaison avec une édition de 1961 ou antérieure à faire sur une image de la page du *Liber Usualis*. | `js/gregorien/prieres.js` (inchangé) |
+| G03 | Saint Nom de Jésus : mélodie sur un ton des litanies de Lorette, d'après un *Cantuale* de Solesmes de 1906 (choix de l'utilisateur), à transcrire d'après une image du livre. Précieux Sang : aucune mélodie antérieure à 1962, adaptation des litanies des Saints maintenue. Saint Michel : adaptation maintenue. | `js/gregorien/prieres.js` (en attente de l'image) |
+| G04 | Dimanche des Rameaux : pas d'aspersion (Missel de 1962, *omissa aspersione aquæ*) ; le *Glória Patri* est omis au temps de la Passion. La rubrique de l'Ordinaire reprenait la mention antérieure à 1955. | `ordinaire.js` (rubrique de l'aspersion), `js/chants/kyriale.js` |
+| G05 | Confirmé : en grégorien, le Sanctus et le Benedictus se chantent à la suite ; sinon, le Benedictus après la consécration (instruction *De musica sacra*, 1958, n. 27 d). | `js/chants/kyriale.js` (« à vérifier » retiré) |
 
 ## Point résolu des Prières (réponse du 22 décembre 2026)
 

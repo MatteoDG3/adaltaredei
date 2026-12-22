@@ -26,7 +26,7 @@ Deux vues, partagées par un bouton :
 | 1 | page, styles, script, outils ; des prières au bas de l'autel au Credo | validée le 20/12 |
 | 2 | de l'offertoire à la fin du Canon, préface commune | validée le 20/12 |
 | 3 | du Pater au dernier évangile, renvoi complet | validée le 20/12 |
-| 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; préfaces chrismale et des Saints ajoutées le 22/12 (M13, M14) ; Dédicace sans texte (M12) |
+| 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; préfaces chrismale, des Saints et de la Dédicace ajoutées le 22/12 (M12 à M14) |
 | 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | validée et publiée le 20/12 |
 
 Propre de la messe (prompt du 20/12) : phase 1, codes de l'Ordo ; phase 2, Ordinaire et préfaces relus sur le Missel de 1962 (publiées le 20/12) ; phase 3, vue Propre, index et liens de l'Ordo, pilote de huit messes et du commun des docteurs (publiée le 20/12) ; phase 4, lot 1, 25 messes et quatre communs (publiée le 21/12) ; phase 5, lot 2, 25 messes dont les vingt votives (publiée le 21/12) ; ensuite un lot par phase.
@@ -112,7 +112,7 @@ Exemple :
   formes: ['basse', 'chantee', 'solennelle'], voix: 'haute', niveau: 'rubrique', origine_texte: 'source' }
 ```
 
-Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, revise, note, texte_la, texte_fr }` ; « \n » sépare les paragraphes. La page affiche toutes les préfaces à la suite de la partie `ordinaire-preface`, chacune sous son ancre ; une liste de liens les précède dès qu'il y en a plus d'une. `id` est le code de l'Ordo (`avent`, `careme`…) ; `origine` vaut `missel_1962` ou `propre_france`. Une préface de France porte la mention « propre à la France » ; elle a le niveau `a_verifier` et un point M, puis, une fois le point résolu, le niveau `rubrique` et une note. Elle suit l'usage de France de 1962, jamais les textes de *Quo magis* (2020). Une préface dont le texte n'est pas établi par une source sûre n'a pas d'entrée : ni texte approximatif, ni titre seul (M12, Dédicace). Une préface de France transmise par l'utilisateur (photographie d'un missel imprimé) garde le texte et la ponctuation de l'imprimé, début et conclusion compris (M11, M13). Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
+Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, revise, note, texte_la, texte_fr }` ; « \n » sépare les paragraphes. La page affiche toutes les préfaces à la suite de la partie `ordinaire-preface`, chacune sous son ancre ; une liste de liens les précède dès qu'il y en a plus d'une. `id` est le code de l'Ordo (`avent`, `careme`…) ; `origine` vaut `missel_1962` ou `propre_france`. Une préface de France porte la mention « propre à la France » ; elle a le niveau `a_verifier` et un point M, puis, une fois le point résolu, le niveau `rubrique` et une note. Elle suit l'usage de France de 1962, jamais les textes de *Quo magis* (2020). Une préface dont le texte n'est pas établi par une source sûre n'a pas d'entrée : ni texte approximatif, ni titre seul. Préface de la Dédicace : latin et français transmis par l'utilisateur (M12, 22/12), texte continu de l'usage de France. Une préface de France transmise par l'utilisateur (photographie d'un missel imprimé) garde le texte et la ponctuation de l'imprimé, début et conclusion compris (M11, M13). Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
 
 ## Propre de la messe
 
@@ -144,7 +144,7 @@ Les données d'un lot s'écrivent dans `sources/propre/` (hors de git), jamais d
 `{ code, titre_la, titre_fr, station, preface, rubrique, temps_pascal, <pièces> }`
 - `code` : celui de l'Ordo (`.claude/rules/ordo.md`), écrit dans les données, jamais déduit du nom ; il ne change plus une fois publié. Les communs ont un code `commun-…` et les messes votives un code `votive-…`, que l'Ordo ne donne pas.
 - `station` : « à Saint-Pierre » (affiché « Station à Saint-Pierre »). `rubrique` : remarque d'une phrase sur toute la messe.
-- `preface` : code de la préface (`avent`), absent pour un commun (code `commun-…`), obligatoire pour toute autre messe, y compris celle de la Sainte Vierge le samedi. Une préface absente de `MISSEL_PREFACES` (M12, `dedicace`) est nommée sans lien.
+- `preface` : code de la préface (`avent`), absent pour un commun (code `commun-…`), obligatoire pour toute autre messe, y compris celle de la Sainte Vierge le samedi. Une préface absente de `MISSEL_PREFACES` n'est permise que nommée sous un point M ouvert (`PREFACES_SANS_TEXTE` de `verifier-missel.js`, vide depuis M12).
 - Pièces, dans l'ordre du missel : `introit`, `collecte`, `lectures`, `epitre`, `graduel`, `alleluia`, `trait`, `sequence`, `evangile`, `offertoire`, `secrete`, `communicantes`, `hanc_igitur`, `communion`, `postcommunion`, `oraison_sur_peuple`. Obligatoires : introït, collecte, épître, évangile, offertoire, secrète, communion, postcommunion. Une pièce sans objet est absente.
 - `lectures` (Quatre-Temps…) : liste, avant l'épître, de `{ lecon, graduel, hymne, oraison }` ; les samedis des Quatre-Temps en ont cinq, avec `hymne` à la cinquième.
 - `temps_pascal` : `{ <pièce>: … }`, texte qui remplace la pièce au temps pascal (l'alléluia qui remplace graduel et trait est affiché après le trait).

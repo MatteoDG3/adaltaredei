@@ -13,8 +13,8 @@
 
    Une partition est découpée en pièces. Chaque pièce est la mélodie d'un
    élément du texte : dans l'élément du contenu principal (<main>) qui porte
-   l'ancre de la partition (id="<ancre>", ou data-priere="<ancre>" pour une
-   prière), l'élément marqué data-element="<numéro>" par le script de la
+   l'ancre de la partition (id="<ancre>", data-priere="<ancre>" pour une
+   prière, data-chant="<ancre>" pour un chant), l'élément marqué data-element="<numéro>" par le script de la
    page. La zone de la pièce est ajoutée à la fin de cet élément.
    Une pièce « modèle » (modele: true) ne note que quelques invocations
    d'une série de litanies : sa zone se place en tête de l'élément, sous une
@@ -41,7 +41,7 @@
   'use strict';
 
   /* Variables de données connues, une par section */
-  var DONNEES = ['GREGORIEN_MISSEL', 'GREGORIEN_PRIERES', 'GREGORIEN_CEREMONIAL'];
+  var DONNEES = ['GREGORIEN_MISSEL', 'GREGORIEN_PRIERES', 'GREGORIEN_CHANTS', 'GREGORIEN_CEREMONIAL'];
 
   /* Couleurs repères (voir css/gregorien.css) ; le texte et le rouge passent
      par la feuille de style interne du SVG, qui accepte les variables CSS */
@@ -192,7 +192,7 @@
   function cibleDe(ancre) {
     var el = document.getElementById(ancre);
     if (el && main.contains(el)) return el;
-    return main.querySelector('[data-priere="' + ancre + '"]');
+    return main.querySelector('[data-priere="' + ancre + '"], [data-chant="' + ancre + '"]');
   }
 
   function zoneDe(cle) {

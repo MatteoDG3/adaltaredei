@@ -83,7 +83,7 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Gloire au Père et au Fils, et au Saint-Esprit. Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { type: 'rubrique', formes: CHANTEES, niveau: 'rubrique',
-          fr: 'On reprend l’antienne *Aspérges me*. Aux dimanches de la Passion et des Rameaux, le *Glória Patri* est omis et l’antienne est reprise aussitôt après le psaume.' },
+          fr: 'On reprend l’antienne *Aspérges me*. Au temps de la Passion, le *Glória Patri* est omis et l’antienne est reprise aussitôt après le psaume. Le dimanche des Rameaux, l’aspersion n’a pas lieu.' },
         { type: 'rubrique', formes: CHANTEES, niveau: 'rubrique',
           fr: 'Au temps pascal, du dimanche de Pâques à la Pentecôte inclusivement, on chante à la place :' },
         { id: 'vidi-aquam', type: 'texte', qui: 'choeur', formes: CHANTEES, voix: 'chante',

@@ -581,7 +581,9 @@ var ChantPlayer = (function () {
     bloc.appendChild(avis);
     bloc.appendChild(bouton);
     bloc.appendChild(panneau);
-    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('h1, h2');
+    // Sous le titre, ou sous la ligne qui le suit (avis d'adaptation des
+    // litanies, usage d'un chant de la page des Chants)
+    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('.usage-chant') || article.querySelector('h1, h2');
     if (apres) apres.parentNode.insertBefore(bloc, apres.nextSibling);
     else article.insertBefore(bloc, article.firstChild);
   }

@@ -1,0 +1,224 @@
+/* =========================================================================
+   verifier-chants.js — Contrôles des Chants (js/chants/)
+   -------------------------------------------------------------------------
+   Appelé par outils/verifier.js ; peut aussi se lancer seul :
+       node outils/verifier-chants.js
+
+   Contrôle :
+     1. les fichiers de js/chants/ : tous chargés par chants.html, après
+        js/donnees-missel/ordinaire.js, et toutes les rubriques réunies dans
+        CHANTS ;
+     2. les ancres : valables et uniques dans toute la page ;
+     3. le sommaire : une entrée par chant, dans l'ordre, et la phrase
+        « Aucun chant pour le moment. » pour une rubrique vide ; chaque ancre
+        de chant affiche ce chant seul (page construite par js/chants.js dans
+        un document factice, l'ancre changée tour à tour) ;
+     4. chaque chant : champs, titres ; éléments : champs, valeurs ; un texte
+        repris du Missel nomme des éléments existants de l'Ordinaire, qui ont
+        un latin ; un texte propre a son latin et son français, de même nombre
+        de lignes ; liens internes existants (ancre de la page, page du site
+        et ancre de l'Ordinaire du Missel) ;
+     5. les points « à vérifier » : chaque élément a_verifier renvoie à un
+        point G ouvert de A_VERIFIER.md.
+   Règles : .claude/rules/chants.md.
+   ========================================================================= */
+
+'use strict';
+
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+
+var CHAMPS_RUBRIQUE = ['id', 'fr', 'chants'];
+var CHAMPS_CHANT = ['id', 'groupe', 'la', 'fr', 'usage', 'elements'];
+var CHAMPS_ELEMENT = {
+  texte: ['type', 'missel', 'signe', 'la', 'fr', 'niveau', 'ref', 'note'],
+  rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
+  intertitre: ['type', 'fr']
+};
+var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
+var SIGNES = ['versicule', 'repons'];
+var PHRASE_VIDE = 'Aucun chant pour le moment.';
+
+module.exports = function (erreur, avertir) {
+  avertir = avertir || function () {};
+  var RACINE = path.join(__dirname, '..');
+  function existe(rel) { return fs.existsSync(path.join(RACINE, rel)); }
+  function lire(rel) { return fs.readFileSync(path.join(RACINE, rel), 'utf8').replace(/\r\n/g, '\n'); }
+  var bilan = { rubriques: 0, chants: 0, textes: 0 };
+  if (!existe('chants.html')) { erreur('Chants : chants.html absent'); return bilan; }
+
+  /* ---- 1. Chargement, comme dans la page ---- */
+  var page = lire('chants.html');
+  var scripts = [];
+  page.replace(/<script src="(js\/[^"]+)"/g, function (t, s) { scripts.push(s); return t; });
+  var donnees = scripts.filter(function (s) { return /^js\/chants\//.test(s); });
+  fs.readdirSync(path.join(RACINE, 'js/chants')).forEach(function (f) {
+    if (donnees.indexOf('js/chants/' + f) === -1) erreur('Chants : js/chants/' + f + ' n’est pas chargé par chants.html');
+  });
+  var iOrdinaire = scripts.indexOf('js/donnees-missel/ordinaire.js');
+  if (iOrdinaire === -1 || iOrdinaire > scripts.indexOf(donnees[0])) erreur('Chants : js/donnees-missel/ordinaire.js doit être chargé avant js/chants/');
+  if (donnees[donnees.length - 1] !== 'js/chants/chants.js') erreur('Chants : js/chants/chants.js doit être le dernier fichier de données');
+
+  /* Document factice : assez pour que js/chants.js construise la page */
+  var elements = {};
+  function element(id) {
+    if (!elements[id]) {
+      elements[id] = {
+        innerHTML: '', textContent: '', elements: [], classList: { toggle: function () {} },
+        setAttribute: function () {}, getAttribute: function () { return null; },
+        addEventListener: function () {}, scrollIntoView: function () {}
+      };
+    }
+    return elements[id];
+  }
+  var ecouteurs = {};
+  var ctx = {
+    document: {
+      documentElement: { hasAttribute: function () { return false; } },
+      body: element('body'),
+      getElementById: function (id) { return id ? element(id) : null; }
+    },
+    window: {
+      location: { hash: '' }, history: {}, scrollTo: function () {},
+      addEventListener: function (type, f) { (ecouteurs[type] = ecouteurs[type] || []).push(f); },
+      matchMedia: function () { return { matches: true }; }
+    }
+  };
+  vm.createContext(ctx);
+  scripts.filter(function (s) { return /^js\/(chants|textes|donnees-missel\/ordinaire)/.test(s); }).forEach(function (f) {
+    try { vm.runInContext(lire(f), ctx, { filename: f }); }
+    catch (e) { erreur('Chants : exécution de ' + f + ' : ' + e.message); }
+  });
+  var CHANTS = ctx.CHANTS;
+  if (!Array.isArray(CHANTS)) { erreur('Chants : CHANTS doit être une liste'); return bilan; }
+  Object.keys(ctx).forEach(function (nom) {
+    if (/^CHANTS_/.test(nom) && CHANTS.indexOf(ctx[nom]) === -1) erreur('Chants : ' + nom + ' n’est pas dans CHANTS (js/chants/chants.js)');
+  });
+
+  /* Éléments de l'Ordinaire du Missel, et ancres de la page du Missel */
+  var ordinaire = {}, ancresMissel = {};
+  (ctx.MISSEL_ORDINAIRE || []).forEach(function (p) {
+    ancresMissel[p.id] = true;
+    p.elements.forEach(function (el) { if (el.id) ordinaire[el.id] = el; });
+  });
+
+  /* ---- 2. Ancres : celles de la page, des rubriques et des chants ---- */
+  var ancres = {};
+  function declarer(id, ou) {
+    if (!/^[a-z][a-z0-9-]*$/.test(id || '')) erreur(ou + ' : ancre invalide « ' + id + ' »');
+    if (ancres[id]) erreur(ou + ' : ancre en double « ' + id + ' » (' + ancres[id] + ')');
+    ancres[id] = ou;
+  }
+  page.replace(/\sid="([^"]+)"/g, function (t, id) { declarer(id, 'chants.html'); return t; });
+  CHANTS.forEach(function (r) {
+    declarer(r.id, 'Chants, rubrique ' + r.id);
+    (r.chants || []).forEach(function (c) {
+      declarer(c.id, 'Chants, ' + c.id);
+      declarer('titre-' + c.id, 'titre de ' + c.id);
+      declarer('lien-' + c.id, 'lien du sommaire vers ' + c.id);
+    });
+  });
+
+  /* ---- 3. Sommaire et vues ---- */
+  function releve(html, motif) {
+    var liste = [];
+    html.replace(motif, function (t, id) { liste.push(id); return t; });
+    return liste.join(' ');
+  }
+  var sommaire = element('sommaire').innerHTML;
+  var attendu = CHANTS.map(function (r) { return (r.chants || []).map(function (c) { return c.id; }).join(' '); }).filter(Boolean).join(' ');
+  if (releve(sommaire, /<a [^>]*href="#([^"]+)"/g) !== attendu) erreur('Chants : le sommaire ne correspond pas aux chants');
+  var vides = CHANTS.filter(function (r) { return !(r.chants || []).length; }).length;
+  if ((sommaire.split(PHRASE_VIDE).length - 1) !== vides) erreur('Chants : chaque rubrique vide doit dire « ' + PHRASE_VIDE + ' »');
+  if (!element('vue-chant').hidden || element('vue-sommaire').hidden) erreur('Chants : sans ancre, la page doit afficher le sommaire');
+  CHANTS.forEach(function (r) {
+    (r.chants || []).forEach(function (c) {
+      ctx.window.location.hash = '#' + c.id;
+      (ecouteurs.hashchange || []).forEach(function (f) { f(); });
+      var html = element('contenu-chants').innerHTML;
+      if (releve(html, /<article class="partie-missel chant" data-chant="([^"]+)"/g) !== c.id || element('vue-chant').hidden) {
+        erreur('Chants : l’ancre #' + c.id + ' n’affiche pas ce chant seul');
+      }
+      var numeros = releve(html, /data-element="(\d+)"/g);
+      if (numeros !== c.elements.map(function (e, i) { return i; }).join(' ')) erreur('Chants : ' + c.id + ' : éléments non numérotés dans l’ordre (data-element)');
+    });
+  });
+
+  /* ---- 5. Points G ouverts ---- */
+  var ouverts = {};
+  (lire('A_VERIFIER.md').split(/^## Points résolus/m)[0].match(/^\| (G\d{2}) \|/gm) || []).forEach(function (s) {
+    ouverts[s.replace(/[|\s]/g, '')] = true;
+  });
+
+  function champs(objet, permis, ou) {
+    Object.keys(objet).forEach(function (k) { if (permis.indexOf(k) === -1) erreur(ou + ' : champ inconnu « ' + k + ' »'); });
+  }
+  function lignes(s) { return String(s).split('\n').length; }
+
+  /* Lien d'une rubrique : ancre de la page, ou page du site (et ancre de
+     l'Ordinaire pour missel.html) */
+  function controlerLien(lien, ou) {
+    if (!lien || typeof lien.href !== 'string' || !lien.texte) { erreur(ou + ' : lien { href, texte } incomplet'); return; }
+    var m = lien.href.match(/^([a-z-]+\.html)?(?:#([a-z0-9-]+))?$/);
+    if (!m || (!m[1] && !m[2])) { erreur(ou + ' : lien mal formé « ' + lien.href + ' »'); return; }
+    if (m[1] && !existe(m[1])) erreur(ou + ' : page inexistante « ' + m[1] + ' »');
+    if (!m[1] && m[2] && !ancres[m[2]]) erreur(ou + ' : ancre inexistante « #' + m[2] + ' »');
+    if (m[1] === 'missel.html' && m[2] && !ancresMissel[m[2]]) erreur(ou + ' : ancre inexistante dans l’Ordinaire du Missel « #' + m[2] + ' »');
+  }
+
+  /* ---- 4. Rubriques, chants, éléments ---- */
+  CHANTS.forEach(function (r) {
+    var or = 'Chants, rubrique ' + r.id;
+    bilan.rubriques++;
+    champs(r, CHAMPS_RUBRIQUE, or);
+    if (!r.fr) erreur(or + ' : titre manquant');
+    if (!Array.isArray(r.chants)) { erreur(or + ' : chants doit être une liste'); return; }
+    r.chants.forEach(function (c) {
+      var oc = 'Chants, ' + c.id;
+      bilan.chants++;
+      champs(c, CHAMPS_CHANT, oc);
+      if (!c.la || !c.fr) erreur(oc + ' : titre latin ou français manquant');
+      if (!Array.isArray(c.elements) || !c.elements.length) { erreur(oc + ' : aucun élément'); return; }
+      c.elements.forEach(function (el, i) {
+        var oe = oc + ', élément ' + i;
+        var permis = CHAMPS_ELEMENT[el.type];
+        if (!permis) { erreur(oe + ' : type inconnu « ' + el.type + ' »'); return; }
+        champs(el, permis, oe);
+        if (el.niveau && NIVEAUX.indexOf(el.niveau) === -1) erreur(oe + ' : niveau inconnu « ' + el.niveau + ' »');
+        if (el.niveau === 'a_verifier' && !ouverts[el.ref]) erreur(oe + ' : ref doit nommer un point G ouvert de A_VERIFIER.md');
+        if (el.ref && el.niveau !== 'a_verifier') erreur(oe + ' : ref seulement avec le niveau a_verifier');
+        if (el.type === 'rubrique') {
+          if (!el.fr) erreur(oe + ' : rubrique sans texte');
+          if (!el.niveau) erreur(oe + ' : niveau manquant');
+          if (el.lien) controlerLien(el.lien, oe);
+        }
+        if (el.type === 'intertitre' && !el.fr) erreur(oe + ' : intertitre sans texte');
+        if (el.type !== 'texte') return;
+        bilan.textes++;
+        if (el.missel !== undefined) {
+          if (!Array.isArray(el.missel) || !el.missel.length) { erreur(oe + ' : missel doit être une liste d’éléments de l’Ordinaire'); return; }
+          el.missel.forEach(function (id) {
+            if (!ordinaire[id]) erreur(oe + ' : élément « ' + id + ' » absent de l’Ordinaire du Missel');
+            else if (!ordinaire[id].la || !ordinaire[id].fr) erreur(oe + ' : l’élément « ' + id + ' » du Missel n’a pas de texte');
+          });
+        }
+        if (!el.la || !el.fr) { erreur(oe + ' : latin ou français vide'); return; }
+        if (lignes(el.la) !== lignes(el.fr)) erreur(oe + ' : latin et français de nombres de lignes différents');
+        if (el.signe && SIGNES.indexOf(el.signe) === -1) erreur(oe + ' : signe inconnu « ' + el.signe + ' »');
+        if (/\betc\b|…|\.\.\./i.test(el.la + ' ' + el.fr)) erreur(oe + ' : texte abrégé');
+      });
+    });
+  });
+
+  return bilan;
+};
+
+/* Lancé seul */
+if (require.main === module) {
+  var nb = 0;
+  var r = module.exports(function (m) { nb++; console.log('ERREUR : ' + m); }, function (m) { console.log('Avertissement : ' + m); });
+  console.log('Chants : ' + r.rubriques + ' rubriques, ' + r.chants + ' chants, ' + r.textes + ' textes.');
+  console.log(nb ? nb + ' erreur(s).' : 'Aucune erreur.');
+  process.exit(nb ? 1 : 0);
+}

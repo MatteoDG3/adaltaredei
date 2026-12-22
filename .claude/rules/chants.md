@@ -1,0 +1,60 @@
+---
+paths:
+  - "chants.html"
+  - "css/chants.css"
+  - "js/chants.js"
+  - "js/chants/**"
+  - "js/gregorien/chants.js"
+  - "outils/verifier-chants.js"
+---
+
+# Règles propres aux Chants
+
+La page des Chants (`chants.html`, demande de l'utilisateur, 22/12/2026) réunit les chants de la messe et des offices du peuple, en partition grégorienne avec le latin et le français. Ces règles complètent `CLAUDE.md` et `.claude/rules/gregorien.md` (partitions, lecture audio), qui restent valables.
+
+## Contenu (choix de l'utilisateur, 22/12)
+
+Une page, trois rubriques, dans cet ordre :
+1. **Kyriale** : tout le Kyriale du *Liber Usualis* de 1961, aspersion comprise (*Asperges me* et ses deux chants *ad libitum*, *Vidi aquam*), puis les messes I à XVIII, les *Credo* I à VI et les chants *ad libitum*.
+2. **Chants grégoriens** : antiennes mariales, chants au Saint-Sacrement.
+3. **Autres chants** : vide pour le moment ; le sommaire dit « Aucun chant pour le moment. ».
+
+Affichage : latin et français, latin seul, français seul, grégorien, comme les Prières.
+
+## Avancement
+
+| Phase | Contenu | État |
+|---|---|---|
+| 1 | page, moteur, sommaire, navigation, règles, contrôles ; aspersion (*Asperges me* mode VII, *ad libitum* I mode VII et II mode IV : les trois, choix de l'utilisateur ; *Vidi aquam*, seule mélodie) ; messe I (*Lux et órigo*) | à valider |
+| 2 | messes II à IX | à venir |
+| 3 | messes X à XVIII | à venir |
+| 4 | *Credo* I à VI | à venir |
+| 5 | chants *ad libitum* | à venir |
+| 6 | antiennes mariales (ton demandé pièce par pièce) | à venir |
+| 7 | chants au Saint-Sacrement (liste et mélodies demandées) | à venir |
+
+## Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| `chants.html` | page : en-tête commun, réglages, sommaire, vue d'un chant ; charge `js/donnees-missel/ordinaire.js` avant les données |
+| `css/chants.css` | mise en page propre (celle des Prières, avec ses propres classes) ; à charger après `css/missel.css` |
+| `js/chants.js` | moteur (modèle : `js/prieres.js`) : sommaire, vue d'un chant (`<article data-chant="<ancre>">`, éléments marqués `data-element`), réglages (`ad-altare-dei-chants`, dans un `try/catch`) |
+| `js/chants/kyriale.js`, `gregoriens.js`, `autres.js` | une rubrique par fichier (`CHANTS_KYRIALE`, `CHANTS_GREGORIENS`, `CHANTS_AUTRES`) |
+| `js/chants/chants.js` | `CHANTS`, liste des rubriques ; format décrit en tête ; reprend le latin et le français de l'Ordinaire du Missel |
+| `js/gregorien/chants.js` | partitions (`GREGORIEN_CHANTS`), règles dans `gregorien.md` |
+| `outils/verifier-chants.js` | contrôles, appelés par `outils/verifier.js` |
+| `dist/chants.html` | fichier unique pour le téléphone, produit par `node outils/assembler.js` |
+
+## Données
+
+- Un chant : `id` (ancre, ne change plus), `groupe` (intertitre du sommaire : « Aspersion », « Messes »…), `la`, `fr`, `usage` (temps ou jours où il se chante, d'après le *Liber Usualis* de 1961, affiché sous le titre), `elements`.
+- Ancres : `asperges-me`, `asperges-me-ad-libitum-1`, `-2`, `vidi-aquam`, `messe-1` à `messe-18`, `credo-1` à `credo-6` ; les chants *ad libitum* et ceux des autres rubriques, à nommer à leur phase.
+- Textes chantés jamais recopiés : `missel: [id…]` nomme des éléments de l'Ordinaire du Missel (`js/donnees-missel/ordinaire.js`) ; `js/chants/chants.js` en reprend le latin et le français, un élément par ligne, sans les croix (+), qui marquent le signe de croix du prêtre et ne sont pas imprimées dans un livre de chant ; le signe ℣ ou ℟ d'un élément seul est repris. Un texte absent du Missel s'écrit dans l'élément (`la`, `fr`), selon les règles de traduction de `CLAUDE.md`.
+- Messe : intertitres (Kyrie, Gloria, Sanctus et Benedictus, Agnus Dei, Ite, missa est), Kyrie en neuf invocations (le livre note les reprises « ij. », « iij. »), puis les autres pièces ; *Ite, missa est* et *Deo grátias* en deux éléments (℣ et ℟), chacun avec sa rubrique d'usage.
+- Rubriques rédigées pour le site, d'après les rubriques de 1962 et celles du *Liber Usualis* de 1961 ; un désaccord entre les deux est un point G. L'oraison de l'aspersion (*Exáudi nos*) et ses versets restent en texte (aucune oraison chantée).
+- Partitions : une par fichier GregoBase ; les messes se lisent pièce par pièce (`lecture: 'separee'` : Kyrie, Gloria, Sanctus, Agnus sont des chants distincts), l'aspersion d'un seul tenant (antienne, psaume, *Glória Patri*).
+
+## Contrôles (`node outils/verifier-chants.js`)
+
+Fichiers de `js/chants/` tous chargés, après l'Ordinaire ; rubriques dans `CHANTS` ; ancres valables et uniques ; sommaire conforme et phrase des rubriques vides ; chaque ancre affiche son chant seul, éléments numérotés dans l'ordre ; champs et valeurs ; éléments du Missel existants et pourvus d'un texte ; latin et français de même nombre de lignes ; liens internes existants ; `a_verifier` avec un point G ouvert.

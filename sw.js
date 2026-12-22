@@ -30,11 +30,13 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '1f9913bb57da';
+const VERSION = '0fe0806a6d56';
 const FICHIERS = [
-  ['./ceremonial.html', '57642b8d93f8'],
+  ['./ceremonial.html', '22480a32da72'],
+  ['./chants.html', 'da9d450a9f7a'],
   ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '01fd0471392d'],
+  ['./css/chants.css', '8475926f5206'],
   ['./css/commun.css', 'c9a30f8139d0'],
   ['./css/gregorien.css', 'e40a7ef75777'],
   ['./css/installer.css', 'ee70441d68d5'],
@@ -50,14 +52,19 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '31c60cfcfb5b'],
-  ['./installer.html', 'd3f54d56b7f2'],
+  ['./index.html', '1b5fa46caca7'],
+  ['./installer.html', '887bc06ded88'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
-  ['./js/chant-player.js', '7f4fa29b7e38'],
+  ['./js/chant-player.js', 'ac5100ee3956'],
+  ['./js/chants.js', 'df1b1b485420'],
+  ['./js/chants/autres.js', '1748c542c876'],
+  ['./js/chants/chants.js', '40d3cf2b753c'],
+  ['./js/chants/gregoriens.js', 'e7866650ef16'],
+  ['./js/chants/kyriale.js', 'd40785c69349'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
-  ['./js/donnees-missel/ordinaire.js', '6b155772608a'],
-  ['./js/donnees-missel/prefaces.js', 'd91d2fe492bf'],
+  ['./js/donnees-missel/ordinaire.js', '1e0ba691abd3'],
+  ['./js/donnees-missel/prefaces.js', '726ccc4bf3b3'],
   ['./js/donnees-missel/propre-communs.js', '917edc5db2ec'],
   ['./js/donnees-missel/propre-saints-aout.js', '7e9a31a4c6e0'],
   ['./js/donnees-missel/propre-saints-decembre.js', '7f1290395bf4'],
@@ -77,11 +84,12 @@ const FICHIERS = [
   ['./js/donnees/pontificale.js', 'df0a968f24a3'],
   ['./js/donnees/solennelle.js', '37bc83607c32'],
   ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
-  ['./js/gregorien.js', '86955861d946'],
+  ['./js/gregorien.js', '8a539bf4ff02'],
+  ['./js/gregorien/chants.js', '82af5816f506'],
   ['./js/gregorien/prieres.js', '4dbeb3f418c1'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '175cb249599f'],
-  ['./js/ordo/index-missel.js', '58701de77006'],
+  ['./js/ordo/index-missel.js', '62da68cac7a7'],
   ['./js/ordo/ordo.js', '4340db953108'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
@@ -98,8 +106,8 @@ const FICHIERS = [
   ['./js/textes.js', 'f42bb825938d'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', '60a3233dffa7'],
-  ['./prieres.html', '1a80522c6263']
+  ['./missel.html', '09e579e81844'],
+  ['./prieres.html', '34b205c7a61c']
 ];
 // FIN LISTE GENEREE
 

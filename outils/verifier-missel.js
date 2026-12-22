@@ -303,7 +303,7 @@ var CHAMPS_PIECE = ['rubrique', 'reference', 'titre_la', 'titre_fr', 'la', 'fr',
 var CHAMPS_LECTURE = ['lecon', 'graduel', 'hymne', 'oraison'];
 var ORIGINES_FR = ['fillion', 'claude', 'utilisateur'];
 /* Préfaces nommées sans texte tant que leur point M est ouvert */
-var PREFACES_SANS_TEXTE = { dedicace: 'M12' };
+var PREFACES_SANS_TEXTE = {};
 var FORME_CODE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsPrefaces, lire, RACINE) {

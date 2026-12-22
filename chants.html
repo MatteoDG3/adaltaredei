@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chants — Ad altare Dei</title>
+  <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
+  <script src="js/theme.js"></script>
+  <!-- Menu plein écran du téléphone -->
+  <script src="js/menu.js"></script>
+  <link rel="stylesheet" href="css/commun.css">
+  <!-- Composants partagés avec le Missel, puis ce qui est propre à la page -->
+  <link rel="stylesheet" href="css/missel.css">
+  <link rel="stylesheet" href="css/chants.css">
+  <link rel="stylesheet" href="css/gregorien.css">
+  <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Ad altare Dei">
+  <script src="js/application.js" defer></script>
+  <!-- FIN APPLICATION -->
+</head>
+<body>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="entete-site">
+    <a class="nom-site" href="index.html">Ad altare Dei</a>
+    <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-site"><span class="visuellement-cache">Menu</span><span class="traits-menu" aria-hidden="true"></span></button>
+    <div class="menu-site" id="menu-site">
+      <nav class="nav-site" aria-label="Sections du site">
+        <ul>
+          <li><a href="ceremonial.html">Cérémonial</a></li>
+          <li><a href="missel.html">Missel</a></li>
+          <li><a href="prieres.html">Prières</a></li>
+          <li><a href="chants.html" aria-current="page">Chants</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-theme">Thème sombre</button>
+    </div>
+  </header>
+
+  <!-- En-tête imprimé seulement -->
+  <p class="seulement-impression">Ad altare Dei · Chants — <span id="resume-impression"></span></p>
+
+  <div class="tete-missel">
+    <h1 class="titre-missel">Chants<small lang="la">Cantus</small></h1>
+  </div>
+
+  <div class="mise-en-page-missel">
+
+    <!-- Réglages et chants de la rubrique : colonne de gauche (ordinateur),
+         en tête (téléphone) ; seulement quand un chant est affiché -->
+    <aside id="colonne-chants" class="colonne-missel" hidden>
+      <button type="button" id="bouton-reglages" class="bouton-reglages" aria-controls="reglages" aria-expanded="false">
+        <span class="intitule">Réglages</span>
+        <span id="resume-reglages" class="resume-reglages"></span>
+      </button>
+
+      <form id="reglages" class="reglages" onsubmit="return false;">
+        <fieldset>
+          <legend>Affichage</legend>
+          <label class="case"><input type="radio" name="affichage" value="bilingue" checked> Latin et français</label>
+          <label class="case"><input type="radio" name="affichage" value="la"> Latin seul</label>
+          <label class="case"><input type="radio" name="affichage" value="fr"> Français seul</label>
+          <label class="case"><input type="radio" name="affichage" value="gregorien"> Grégorien</label>
+        </fieldset>
+      </form>
+
+      <nav id="sommaire-rubrique" class="sommaire-missel sommaire-rubrique" aria-label="Chants de la rubrique"></nav>
+    </aside>
+
+    <!-- Deux vues, choisies par l'ancre de l'adresse (js/chants.js) :
+         le sommaire (sans ancre, ou ancre d'une rubrique), ou un chant -->
+    <main class="texte-missel">
+      <div id="vue-sommaire">
+        <p class="avis-traduction discret">Textes latins et français de l’Ordinaire du Missel. Partitions du <i lang="la">Liber Usualis</i> de 1961. Rubriques en rouge, rédigées pour le site.</p>
+        <nav id="sommaire" class="sommaire-chants" aria-label="Sommaire des chants"></nav>
+      </div>
+      <div id="vue-chant" hidden>
+        <div id="contenu-chants"></div>
+      </div>
+      <noscript><p>L’affichage des chants demande JavaScript.</p></noscript>
+    </main>
+  </div>
+
+  <!-- Pied de page commun -->
+  <footer class="pied-site">
+    <p>Partitions : <i lang="la">Liber Usualis</i> de 1961, transcriptions de GregoBase. Textes : Missel romain de 1962.</p>
+    <!-- DEBUT APPLICATION (lien vers installer.html ; outils/assembler.js le retire du fichier unique) -->
+    <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
+    <!-- FIN APPLICATION -->
+  </footer>
+
+  <!-- Données : l'Ordinaire du Missel (textes chantés), une rubrique par
+       fichier, puis leur liste ; puis affichage -->
+  <script src="js/donnees-missel/ordinaire.js"></script>
+  <script src="js/chants/kyriale.js"></script>
+  <script src="js/chants/gregoriens.js"></script>
+  <script src="js/chants/autres.js"></script>
+  <script src="js/chants/chants.js"></script>
+  <script src="js/textes.js"></script>
+  <script src="js/chants.js"></script>
+  <script src="js/exsurge/exsurge.min.js"></script>
+  <script src="js/gregorien/chants.js"></script>
+  <script src="js/chant-player.js"></script>
+  <script src="js/gregorien.js"></script>
+</body>
+</html>

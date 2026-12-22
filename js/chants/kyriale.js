@@ -1,0 +1,145 @@
+/* =========================================================================
+   kyriale.js — Rubrique « Kyriale » de la page des Chants
+   -------------------------------------------------------------------------
+   Chants de l'Ordinaire de la messe, dans l'ordre du Liber Usualis de 1961 :
+   aspersion de l'eau bénite, puis les messes (Kyrie, Gloria, Sanctus et
+   Benedictus, Agnus Dei, Ite missa est).
+   Format : js/chants/chants.js. Les textes chantés ne sont pas recopiés :
+   le champ missel nomme les éléments de l'Ordinaire du Missel
+   (js/donnees-missel/ordinaire.js) dont js/chants/chants.js reprend le
+   latin et le français. Les rubriques sont rédigées pour le site, d'après
+   les rubriques de 1962 et celles du Liber Usualis de 1961.
+   Les partitions sont dans js/gregorien/chants.js.
+   ========================================================================= */
+
+var CHANTS_KYRIALE = {
+  id: 'kyriale',
+  fr: 'Kyriale',
+  chants: [
+
+    /* ========================== ASPERSION ========================== */
+
+    {
+      id: 'asperges-me',
+      groupe: 'Aspersion',
+      la: 'Aspérges me',
+      fr: 'Asperges me',
+      usage: 'Dimanches hors du temps pascal',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Le dimanche, avant la messe principale, hors du temps pascal. À genoux au bas de l’autel, le célébrant entonne l’antienne ; le chœur la poursuit.',
+          lien: { href: 'missel.html#ordinaire-aspersion', texte: 'aspersion dans le Missel' } },
+        { type: 'texte', missel: ['asperges-me'] },
+        { type: 'texte', missel: ['miserere-asperges'] },
+        { type: 'texte', missel: ['gloria-patri-asperges'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On reprend l’antienne *Aspérges me*. Au temps de la Passion, le *Glória Patri* est omis : l’antienne est reprise aussitôt après le psaume. Le dimanche des Rameaux, l’aspersion n’a pas lieu.' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Revenu au bas de l’autel, le célébrant chante les versets et l’oraison :' },
+        { type: 'texte', missel: ['ostende-nobis-aspersion'] },
+        { type: 'texte', missel: ['et-salutare-aspersion'] },
+        { type: 'texte', missel: ['domine-exaudi-aspersion'] },
+        { type: 'texte', missel: ['et-clamor-aspersion'] },
+        { type: 'texte', missel: ['dominus-vobiscum-aspersion'] },
+        { type: 'texte', missel: ['et-cum-spiritu-aspersion'] },
+        { type: 'texte', missel: ['exaudi-nos'] },
+        { type: 'texte', missel: ['amen-aspersion'] }
+      ]
+    },
+
+    {
+      id: 'asperges-me-ad-libitum-1',
+      groupe: 'Aspersion',
+      la: 'Aspérges me',
+      fr: 'Asperges me, ad libitum I',
+      usage: 'Dimanches hors du temps pascal, au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Autre chant de l’antienne, au choix, pour l’aspersion du dimanche hors du temps pascal.' },
+        { type: 'texte', missel: ['asperges-me'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Puis le psaume *Miserére* et le *Glória Patri*, sur le chant de l’Aspérges me usuel, et l’on reprend l’antienne ; versets et oraison comme à l’Aspérges me usuel.',
+          lien: { href: '#asperges-me', texte: 'Asperges me' } }
+      ]
+    },
+
+    {
+      id: 'asperges-me-ad-libitum-2',
+      groupe: 'Aspersion',
+      la: 'Aspérges me',
+      fr: 'Asperges me, ad libitum II',
+      usage: 'Dimanches hors du temps pascal, au choix',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Autre chant de l’antienne, au choix, pour l’aspersion du dimanche hors du temps pascal.' },
+        { type: 'texte', missel: ['asperges-me'] },
+        { type: 'texte', missel: ['miserere-asperges'] },
+        { type: 'texte', missel: ['gloria-patri-asperges'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On reprend l’antienne ; versets et oraison comme à l’Aspérges me usuel.',
+          lien: { href: '#asperges-me', texte: 'Asperges me' } }
+      ]
+    },
+
+    {
+      id: 'vidi-aquam',
+      groupe: 'Aspersion',
+      la: 'Vidi aquam',
+      fr: 'Vidi aquam',
+      usage: 'Dimanches du temps pascal',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Au temps pascal, du dimanche de Pâques à la Pentecôte inclusivement, à la place de l’Aspérges me. Le célébrant entonne l’antienne ; le chœur la poursuit.',
+          lien: { href: 'missel.html#ordinaire-aspersion', texte: 'aspersion dans le Missel' } },
+        { type: 'texte', missel: ['vidi-aquam'] },
+        { type: 'texte', missel: ['confitemini-vidi'] },
+        { type: 'texte', missel: ['gloria-patri-asperges'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On reprend l’antienne *Vidi aquam*.' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Revenu au bas de l’autel, le célébrant chante les versets et l’oraison ; au temps pascal, il ajoute *allelúia* au premier verset et à sa réponse :' },
+        { type: 'texte', missel: ['ostende-nobis-aspersion'] },
+        { type: 'texte', missel: ['et-salutare-aspersion'] },
+        { type: 'texte', missel: ['domine-exaudi-aspersion'] },
+        { type: 'texte', missel: ['et-clamor-aspersion'] },
+        { type: 'texte', missel: ['dominus-vobiscum-aspersion'] },
+        { type: 'texte', missel: ['et-cum-spiritu-aspersion'] },
+        { type: 'texte', missel: ['exaudi-nos'] },
+        { type: 'texte', missel: ['amen-aspersion'] }
+      ]
+    },
+
+    /* =========================== MESSES =========================== */
+
+    {
+      id: 'messe-1',
+      groupe: 'Messes',
+      la: 'Lux et órigo',
+      fr: 'Messe I',
+      usage: 'Temps pascal',
+      elements: [
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Gloria' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Aux messes où le Gloria est prescrit, le célébrant entonne *Glória in excélsis Deo* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['gloria-1', 'gloria-2', 'gloria-3', 'gloria-4', 'gloria-5', 'gloria-6'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei'] },
+        { type: 'intertitre', fr: 'Ite, missa est' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'De la Vigile pascale au samedi de Pâques inclusivement :' },
+        { type: 'texte', missel: ['ite-missa-est-pascal'] },
+        { type: 'texte', missel: ['deo-gratias-pascal'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Du dimanche in albis au samedi après la Pentecôte inclusivement :' },
+        { type: 'texte', missel: ['ite-missa-est'] },
+        { type: 'texte', missel: ['deo-gratias-renvoi'] }
+      ]
+    }
+  ]
+};

@@ -8,6 +8,7 @@
      dist/messe-tridentine.html   le Cérémonial (ceremonial.html)
      dist/missel.html             le Missel (missel.html)
      dist/prieres.html            les Prières (prieres.html)
+     dist/chants.html             les Chants (chants.html)
    ========================================================================= */
 
 'use strict';
@@ -22,7 +23,8 @@ function lire(relatif) { return fs.readFileSync(path.join(RACINE, relatif), 'utf
 var PAGES = [
   { page: 'ceremonial.html', sortie: 'messe-tridentine.html' },
   { page: 'missel.html', sortie: 'missel.html' },
-  { page: 'prieres.html', sortie: 'prieres.html' }
+  { page: 'prieres.html', sortie: 'prieres.html' },
+  { page: 'chants.html', sortie: 'chants.html' }
 ];
 
 var dossier = path.join(RACINE, 'dist');
