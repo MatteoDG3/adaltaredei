@@ -14,10 +14,10 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
 | Ordo du jour, sur l'accueil | `index.html` (bloc `#ordo`) | en ligne | `.claude/rules/ordo.md` |
 | Cérémonial (chaque rôle de la messe, geste par geste) | `ceremonial.html` | terminé | `.claude/rules/ceremonial.md` |
 | Missel (textes de la messe, latin et français) | `missel.html` | Ordinaire et préfaces en ligne ; propre en ligne par lots | `.claude/rules/missel.md` |
-| Prières (prières du chrétien et du prêtre, latin et français) | `prieres.html` | en cours, par phases | `.claude/rules/prieres.md` |
+| Prières (prières du chrétien et du prêtre, latin et français) | `prieres.html` | terminé | `.claude/rules/prieres.md` |
 
 - Le site est aussi une application web, installable depuis le navigateur et utilisable hors ligne après une première visite (règles : `.claude/rules/application.md`). Il reste entièrement utilisable sans elle, en ligne comme par double-clic.
-- L'Ordo n'a pas de page propre : il s'affiche sur l'accueil. Pour le jour choisi (aujourd'hui par défaut), il présente la date, la fête, son rang, la couleur liturgique, la présence ou l'absence du *Gloria* et du *Credo*, la préface et le *Communicantes*, avec un lien vers la messe et la préface dans le Missel quand leur texte est en ligne.
+- L'Ordo n'a pas de page propre : il s'affiche sur l'accueil. Pour le jour choisi (aujourd'hui par défaut), il présente la date, la fête, son rang, la couleur liturgique, le *Gloria* et le *Credo* quand ils se disent, la préface, le *Communicantes* propre et le jeûne ou l'abstinence du jour, avec un lien vers la messe et la préface dans le Missel quand leur texte est en ligne. Il n'affiche que ce qui a lieu ce jour-là (jamais « non », « commun » ni « ni jeûne ni abstinence »).
 - Travail en cours : le propre du Missel (vue « Propre » de `missel.html`), complété par lots de 25 messes au plus, une session par lot ; méthode et lots dans `.claude/rules/missel.md`, avancement dans `SUIVI.md`. Un prompt qui touche à une section existante met à jour son fichier de règles.
 
 ## 2. Public et ton
@@ -37,11 +37,11 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
   - fonctions pontificales et présence de l'évêque : *Caeremoniale Episcoporum*.
 - Le Vavasseur est antérieur aux réformes de 1955-1962 : en cas de désaccord, les rubriques de 1962 l'emportent.
 - Préfaces : l'Ordo indique celles en usage en France, en particulier la préface de l'Avent pendant l'Avent, la préface des Saints aux fêtes des saints et la préface du Saint-Sacrement à la Fête-Dieu. Elles ne font pas partie des préfaces du Missel de 1962 pour l'Église universelle : elles sont présentées comme propres à la France, jamais comme une règle universelle.
-- Le calendrier suivi par l'Ordo et les textes suivis par le Missel sont fixés dans leurs fichiers de règles.
+- Le calendrier suivi par l'Ordo et les textes suivis par le Missel et les Prières sont fixés dans leurs fichiers de règles.
 
 ## 4. Règles techniques communes
 
-- Site statique en HTML, CSS et JavaScript natifs. Aucun framework, aucune bibliothèque, aucune étape de construction : les pages servies sont les fichiers du dépôt. Seuls quatre groupes de fichiers sont produits par un outil, et ne se modifient jamais à la main : `dist/messe-tridentine.html` et `dist/missel.html` (fichiers uniques du Cérémonial et du Missel pour le téléphone, `node outils/assembler.js`), l'index du Missel pour l'Ordo `js/ordo/index-missel.js` (`node outils/generer-index-missel.js`), la liste du cache dans `sw.js` (`node outils/generer-sw.js`) et les icônes de `icones/` (`node outils/icones.js`).
+- Site statique en HTML, CSS et JavaScript natifs. Aucun framework, aucune bibliothèque, aucune étape de construction : les pages servies sont les fichiers du dépôt. Seuls quatre groupes de fichiers sont produits par un outil, et ne se modifient jamais à la main : `dist/messe-tridentine.html`, `dist/missel.html` et `dist/prieres.html` (fichiers uniques du Cérémonial, du Missel et des Prières pour le téléphone, `node outils/assembler.js`), l'index du Missel pour l'Ordo `js/ordo/index-missel.js` (`node outils/generer-index-missel.js`), la liste du cache dans `sw.js` (`node outils/generer-sw.js`) et les icônes de `icones/` (`node outils/icones.js`).
 - Aucune requête vers un autre hôte que le site lui-même : ni police, ni image, ni statistique, ni API, ni appel d'IA. Toutes les ressources sont dans le dépôt (`fonts/`, `css/`, `js/`, `icones/`). Seuls `sw.js` et `js/application.js` contactent le site lui-même, pour mettre en cache et mettre à jour ses propres fichiers. Ce qui se calcule (par exemple le calendrier de l'Ordo) se calcule localement en JavaScript ; la date du jour vient de l'horloge de l'appareil.
 - Chaque page s'ouvre par double-clic depuis le disque (adresse `file://`) comme en ligne : données chargées par des balises `<script src>` classiques, chaque fichier de données définissant une variable globale. Ni `fetch()`, ni modules ES (`import`, `export`, `type="module"`). Seule exception pour `fetch()` : `sw.js`, qui ne s'exécute jamais sous `file://` ; il ne l'appelle que pour demander au site les fichiers de sa propre liste.
 - `localStorage` (thème, dernière sélection) : toujours dans un `try/catch`.
@@ -64,7 +64,7 @@ Fichiers communs :
 | `DESIGN.md` | charte graphique |
 | `manifest.webmanifest`, `sw.js`, `js/application.js`, `icones/` | application web : manifeste, service worker (liste du cache générée), enregistrement, couleur de la barre système, avis de mise à jour, icônes |
 | `installer.html` + `css/installer.css` | aide à l'installation de l'application, liée depuis le pied de page de chaque page |
-| `outils/verifier.js` | vérification automatique (contrôles communs, Cérémonial ; Ordo, Missel et application dans `verifier-ordo.js`, `verifier-missel.js` et `verifier-application.js`) |
+| `outils/verifier.js` | vérification automatique (contrôles communs, Cérémonial ; Ordo, Missel, Prières et application dans `verifier-ordo.js`, `verifier-missel.js`, `verifier-prieres.js` et `verifier-application.js`) |
 | `outils/generer-sw.js`, `outils/icones.js`, `outils/serveur.js` | liste du cache de `sw.js` ; pictogramme et icônes ; serveur local de test (`http://localhost:8080/adaltaredei/`) |
 | `js/ordo/index-missel.js`, `outils/generer-index-missel.js` | codes et titres des messes et des préfaces en ligne dans le Missel, seules données du Missel chargées par l'accueil ; outil qui les produit |
 | `outils/contrastes.js` | contrastes WCAG des deux thèmes |
@@ -110,7 +110,7 @@ Les couleurs liturgiques sont réservées à l'Ordo et toujours nommées en tout
 - `SUIVI.md` (60 lignes au maximum) : historique résumé, tâche en cours, décisions prises, corrections demandées par l'utilisateur.
 - `A_VERIFIER.md` : chaque point « à vérifier », avec son numéro, le fichier concerné et la question précise à poser à un cérémoniaire ; les réponses obtenues sont gardées dans `sources/`.
 - Vérifications avant de terminer une tâche :
-  1. `node outils/generer-index-missel.js` si le propre ou les préfaces du Missel ont changé, `node outils/assembler.js` si le Cérémonial ou le Missel a changé, `node outils/generer-sw.js`, puis `node outils/verifier.js`, à corriger jusqu'à « Aucune erreur » ;
+  1. `node outils/generer-index-missel.js` si le propre ou les préfaces du Missel ont changé, `node outils/assembler.js` si le Cérémonial, le Missel ou les Prières ont changé, `node outils/generer-sw.js`, puis `node outils/verifier.js`, à corriger jusqu'à « Aucune erreur » ;
   2. `node outils/contrastes.js` si une couleur a changé ;
   3. pour toute modification visible : captures à 375 px et à 1280 px de large, dans les deux thèmes, avec le volet navigateur de l'application de bureau Claude (serveur local `site-local` de `.claude/launch.json`) ou, à défaut, avec Playwright ; examine-les.
 - Puis mets à jour `SUIVI.md` et propose un commit git de la tâche.
