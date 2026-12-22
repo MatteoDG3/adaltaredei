@@ -157,12 +157,27 @@
     });
   }
 
+  /* Examen de conscience : intertitre, puis questions en liste (français
+     seul, hors du texte en regard : visible dans les trois affichages).
+     Une question peut commencer par un terme en gras : [terme, question]. */
+  function rendreQuestions(el) {
+    function ligne(l) {
+      var h = Array.isArray(l) ? '<strong>' + echapper(l[0]) + '</strong> : ' + echapper(l[1]) : echapper(l);
+      return '<li>' + h + '</li>';
+    }
+    return '<div class="element questions">' +
+      (el.titre ? '<h5 class="titre-questions">' + echapper(el.titre) + '</h5>' : '') +
+      '<ul>' + el.lignes.map(ligne).join('') + '</ul></div>';
+  }
+
   function rendreListe(elements) {
     return elements.map(function (el) {
       if (el.type === 'rubrique') return Textes.rendreRubrique(el);
       if (el.type === 'renvoi') return rendreRenvoi(el);
       if (el.type === 'invocations') return rendreInvocations(el);
       if (el.type === 'mysteres') return rendreMysteres(el);
+      if (el.type === 'intertitre') return '<h4 class="intertitre-prieres">' + echapper(el.fr) + '</h4>';
+      if (el.type === 'questions') return rendreQuestions(el);
       return Textes.rendreTexte(el, '');
     }).join('');
   }

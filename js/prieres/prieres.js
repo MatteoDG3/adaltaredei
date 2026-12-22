@@ -17,7 +17,10 @@
      elements  liste ordonnée des éléments
 
    Un élément (mêmes champs que dans le Missel, .claude/rules/missel.md) :
-     type      texte, rubrique, renvoi, invocations, mysteres
+     type      texte, rubrique, renvoi, invocations, mysteres, intertitre,
+               questions (les deux derniers en français seul : examen de
+               conscience ; intertitre : fr ; questions : titre facultatif,
+               lignes, chacune une phrase ou [terme en gras, phrase])
      signe     versicule (℣) ou repons (℟)
      la, fr    latin et français, le même nombre de lignes (« \n ») ;
                une rubrique n'a que fr

@@ -4,7 +4,9 @@
    Définit PRIERES_PENITENCE, une rubrique de la page des Prières.
    Le format des données est décrit dans js/prieres/prieres.js.
 
-   L'examen de conscience viendra à la phase 6 (brouillon approuvé, à relire).
+   L'examen de conscience est en français seulement (éléments « intertitre »
+   et « questions ») : rédigé pour le site, brouillon approuvé par
+   l'utilisateur le 21/12 (sources/prieres/brouillon-B-examen-de-conscience.md).
    ========================================================================= */
 
 var PRIERES_PENITENCE = (function () {
@@ -18,6 +20,12 @@ var PRIERES_PENITENCE = (function () {
   }
   function usage(fr) { return { type: 'rubrique', niveau: 'usage_courant', fr: fr }; }
   function texte(la, fr) { return { type: 'texte', la: la, fr: fr }; }
+  function intertitre(fr) { return { type: 'intertitre', fr: fr }; }
+  function questions(titre, lignes) {
+    var q = { type: 'questions', lignes: lignes };
+    if (titre) q.titre = titre;
+    return q;
+  }
 
   var RITUEL = 'Rituel romain (1925), Ordo ministrandi sacramentum Pænitentiæ ; recoupé avec l’édition de Weller (1950-1952), dont les accents sont repris';
 
@@ -25,6 +33,117 @@ var PRIERES_PENITENCE = (function () {
     id: 'penitence',
     fr: 'Sacrement de pénitence',
     prieres: [
+      {
+        id: 'examen-de-conscience',
+        la: 'Exámen consciéntiæ',
+        fr: 'Examen de conscience',
+        origine: {
+          la: 'sans latin : examen en français seulement',
+          fr: 'rédigé pour le site (plan et doctrine : Catechismus catholicus de Gasparri, 1930, et Catéchisme de saint Pie X) ; brouillon approuvé par l’utilisateur le 21/12'
+        },
+        elements: [
+          rubrique('Examen en français seulement, pour un adulte.'),
+          intertitre('Avant de commencer'),
+          rubrique('On se met en présence de Dieu et on lui demande de voir clair en soi. On cherche ses péchés par pensée, par parole, par action et par omission, depuis la dernière bonne confession.'),
+          rubrique('Les péchés mortels s’accusent tous, avec leur espèce, leur nombre et les circonstances qui en changent l’espèce. Un péché est mortel quand la matière est grave et qu’on l’a commis en pleine connaissance et de plein consentement. Il est utile d’accuser aussi les péchés véniels.'),
+          rubrique('Cette liste est une aide. On passe ce qui ne nous concerne pas, sans s’attarder ni s’inquiéter.'),
+          questions(null, [
+            'Ma dernière confession a-t-elle été bonne ? Ai-je caché un péché grave ?',
+            'Ai-je fait ma pénitence ?'
+          ]),
+          intertitre('Les commandements de Dieu'),
+          questions('1. Adorer Dieu seul et l’aimer', [
+            'Ai-je prié chaque jour ? Avec attention ?',
+            'Ai-je nié une vérité de foi, ou douté volontairement ?',
+            'Ai-je négligé de m’instruire de ma religion ?',
+            'Ai-je désespéré de la miséricorde de Dieu, ou compté sur elle pour pécher ?',
+            'Ai-je eu honte de ma foi ?',
+            'Ai-je murmuré contre Dieu ?',
+            'Ai-je eu recours à la divination, à l’horoscope, à la magie ou au spiritisme ?',
+            'Ai-je reçu un sacrement indignement ?',
+            'Ai-je manqué de respect à une personne, à un lieu ou à un objet consacré ?'
+          ]),
+          questions('2. Respecter le nom de Dieu', [
+            'Ai-je prononcé le nom de Dieu, de la Vierge ou des saints sans respect ?',
+            'Ai-je blasphémé ?',
+            'Ai-je juré à faux, ou sans nécessité ?',
+            'Ai-je tenu mes vœux ?'
+          ]),
+          questions('3. Sanctifier le dimanche', [
+            'Ai-je travaillé, ou fait travailler, le dimanche sans nécessité ?',
+            'Ai-je donné à Dieu une vraie place ce jour-là ?'
+          ]),
+          questions('4. Honorer son père et sa mère', [
+            'Ai-je manqué de respect ou d’affection à mes parents ?',
+            'Les ai-je délaissés dans la vieillesse, la maladie ou le besoin ?',
+            'Ai-je obéi à l’autorité légitime en ce qui est juste ?'
+          ]),
+          questions('5. Ne pas tuer', [
+            'Ai-je porté atteinte à la vie d’autrui, même avant la naissance ? Y ai-je aidé ou poussé ?',
+            'Ai-je frappé, blessé ou insulté quelqu’un ?',
+            'Ai-je gardé de la haine ? Ai-je refusé de pardonner ? Ai-je cherché à me venger ?',
+            'Ai-je mis en danger ma vie ou celle des autres, par imprudence, ivresse ou drogue ?',
+            'Ai-je pensé à m’ôter la vie, ou essayé ?',
+            'Ai-je entraîné quelqu’un au péché par mes paroles ou mon exemple ?'
+          ]),
+          questions('6 et 9. Être pur dans ses actes et dans ses désirs', [
+            'Ai-je consenti à des pensées ou à des désirs impurs ?',
+            'Ai-je regardé, lu ou dit des choses impures ?',
+            'Ai-je commis des actes contraires à la pureté, seul ou avec une autre personne ?',
+            'Ai-je été fidèle à mon conjoint, dans mon cœur et dans mes actes ?',
+            'Ai-je respecté la sainteté du mariage et accepté les enfants que Dieu donne ?',
+            'Ai-je évité les occasions de pécher ?'
+          ]),
+          rubrique('Il suffit de nommer le péché, le nombre de fois et si l’autre personne ou soi-même est lié par le mariage ou par un vœu. On ne donne aucun autre détail.'),
+          questions('7 et 10. Ne pas voler ni convoiter le bien d’autrui', [
+            'Ai-je volé, trompé, ou causé un dommage ? L’ai-je réparé ?',
+            'Ai-je rendu ce que je devais ou ce que j’avais emprunté ?',
+            'Ai-je payé un juste salaire ? Ai-je fait honnêtement mon travail ?',
+            'Ai-je gaspillé mes biens, ou joué au-delà du raisonnable ?',
+            'Ai-je envié le bien des autres ?',
+            'Ai-je aidé les pauvres selon mes moyens ?'
+          ]),
+          questions('8. Ne pas mentir', [
+            'Ai-je menti ? Mon mensonge a-t-il nui à quelqu’un ?',
+            'Ai-je dit du mal d’autrui : du faux (calomnie), ou du vrai sans raison (médisance) ? L’ai-je réparé ?',
+            'Ai-je jugé témérairement ?',
+            'Ai-je trahi un secret ?'
+          ]),
+          intertitre('Les commandements de l’Église'),
+          questions(null, [
+            'Ai-je manqué la messe un dimanche ou une fête d’obligation, par ma faute ? Suis-je arrivé en retard par négligence ?',
+            'Ai-je observé le jeûne et l’abstinence aux jours prescrits ?',
+            'Me suis-je confessé au moins une fois l’an ?',
+            'Ai-je communié au temps de Pâques ?',
+            'Ai-je communié en état de péché mortel, ou sans observer le jeûne eucharistique ?',
+            'Ai-je contribué, selon mes moyens, aux besoins de l’Église et du clergé ?'
+          ]),
+          intertitre('Les péchés capitaux'),
+          questions(null, [
+            ['Orgueil', 'ai-je méprisé les autres, cherché les louanges, refusé de reconnaître mes torts ?'],
+            ['Avarice', 'me suis-je attaché à l’argent au point d’oublier Dieu ou le prochain ?'],
+            ['Luxure', 'voir les sixième et neuvième commandements.'],
+            ['Envie', 'ai-je été triste du bien des autres, ou content de leur malheur ?'],
+            ['Gourmandise', 'ai-je mangé ou bu avec excès ?'],
+            ['Colère', 'me suis-je emporté ? Ai-je nourri ma rancune ?'],
+            ['Paresse', 'ai-je négligé mes devoirs envers Dieu ou mon travail ?']
+          ]),
+          intertitre('Les devoirs d’état'),
+          questions(null, [
+            ['Époux', 'ai-je aimé, respecté et soutenu mon conjoint ? L’ai-je blessé par mes paroles ou mon silence ?'],
+            ['Parents', 'ai-je fait baptiser et instruire mes enfants dans la foi ? Ai-je prié avec eux ? Leur ai-je donné du temps, de bons exemples, une correction juste ?'],
+            ['Responsables', 'ai-je été juste envers ceux qui dépendent de moi ?'],
+            ['Employés, étudiants', 'ai-je accompli mon travail avec conscience ?'],
+            ['Clercs, religieux, servants d’autel', 'ai-je été fidèle à mes engagements, à la prière et au respect des choses saintes ?']
+          ]),
+          intertitre('Pour finir'),
+          questions(null, [
+            'Quel est mon défaut dominant ? Quelle occasion de péché dois-je quitter ?'
+          ]),
+          rubrique('On demande pardon à Dieu et on prend la résolution de ne plus l’offenser :'),
+          { type: 'renvoi', cible: 'acte-de-contrition', la: 'Actus contritiónis.', fr: 'Acte de contrition.' }
+        ]
+      },
       {
         id: 'avant-la-confession',
         la: 'Súscipe confessiónem meam',

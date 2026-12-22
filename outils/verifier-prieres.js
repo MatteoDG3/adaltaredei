@@ -38,7 +38,9 @@ var CHAMPS_ELEMENT = {
   rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
   renvoi: ['type', 'cible', 'la', 'fr'],
   invocations: ['type', 'lignes', 'repons'],
-  mysteres: ['type', 'formule', 'ordinaux', 'series', 'dizaine']
+  mysteres: ['type', 'formule', 'ordinaux', 'series', 'dizaine'],
+  intertitre: ['type', 'fr'],
+  questions: ['type', 'titre', 'lignes']
 };
 var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
 var SIGNES = ['versicule', 'repons'];
@@ -205,7 +207,17 @@ module.exports = function (erreur, avertir) {
       champs(el, CHAMPS_ELEMENT[el.type], oe);
       if (el.type === 'invocations') { controlerInvocations(el, oe); return; }
       if (el.type === 'mysteres') { controlerMysteres(el, oe); return; }
+      if (el.type === 'questions') {
+        if (!Array.isArray(el.lignes) || !el.lignes.length) { erreur(oe + ' : aucune question'); return; }
+        el.lignes.forEach(function (l, k) {
+          bilan.textes++;
+          var t = Array.isArray(l) ? (l.length === 2 && l[0] && l[1] ? l.join(' ') : '') : l;
+          if (!t || /\betc\b|…|\.\.\.|\n|\*/.test(t)) erreur(oe + ', question ' + (k + 1) + ' : texte vide, abrégé ou mal formé');
+        });
+        return;
+      }
       if (!el.fr || !String(el.fr).trim()) { erreur(oe + ' : français vide'); return; }
+      if (el.type === 'intertitre') return;
       if (/\betc\b|…|\.\.\./i.test((el.la || '') + ' ' + el.fr)) erreur(oe + ' : texte abrégé');
       if (/[✠✛]/.test((el.la || '') + el.fr)) erreur(oe + ' : croix à écrire « + » (la police n’a pas ce signe)');
       if (el.niveau !== undefined && NIVEAUX.indexOf(el.niveau) === -1) erreur(oe + ' : niveau invalide « ' + el.niveau + ' »');
@@ -282,7 +294,7 @@ module.exports = function (erreur, avertir) {
       if (!p.la || !p.fr) erreur(ou + ' : titre latin ou français manquant');
       else controlerLatin(p.la, ou + ', titre');
       if (!p.origine || !p.origine.la || !p.origine.fr) erreur(ou + ' : origine du latin ou du français non renseignée');
-      if (!p.elements || !p.elements.some(function (el) { return el.type === 'texte' || el.type === 'mysteres'; })) { erreur(ou + ' : aucun texte'); return; }
+      if (!p.elements || !p.elements.some(function (el) { return el.type === 'texte' || el.type === 'mysteres' || el.type === 'questions'; })) { erreur(ou + ' : aucun texte'); return; }
 
       p.elements.forEach(function (el, i) { controlerElement(el, ou + ', élément ' + (i + 1)); });
       if (r.id === 'litanies') controlerLitanie(p, ou);
