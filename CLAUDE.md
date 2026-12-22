@@ -104,7 +104,8 @@ Les couleurs liturgiques sont réservées à l'Ordo et toujours nommées en tout
 - Droits (site public) :
   - le texte latin des livres liturgiques est libre et peut être publié ;
   - une traduction française n'est publiée que si elle est dans le domaine public ou rédigée pour le site ; jamais une traduction protégée (missels des fidèles récents, sites de traduction) ;
-  - la source d'une traduction n'a pas à être notée, mais son droit d'être publiée est vérifié avant de l'utiliser ; en cas de doute, demande à l'utilisateur.
+  - la source d'une traduction n'a pas à être notée, mais son droit d'être publiée est vérifié avant de l'utiliser ; en cas de doute, demande à l'utilisateur ;
+  - exception accordée par l'utilisateur le 22/12/2026 : les chants repris des partitions de ses dossiers Google Drive (« Adoration EM 2025-2026 », « Chorale Bourras ») sont publiés tels quels (texte, mélodie, harmonisation), l'utilisateur ayant l'accord de leurs ayants droit.
 
 ## 7. Méthode de travail
 
