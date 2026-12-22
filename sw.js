@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'da7e22f8947b';
+const VERSION = '999cac640d97';
 const FICHIERS = [
   ['./ceremonial.html', '57642b8d93f8'],
   ['./css/accueil.css', 'fe644f895837'],
@@ -55,8 +55,8 @@ const FICHIERS = [
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
-  ['./js/donnees-missel/ordinaire.js', 'cf0d15f1f6ce'],
-  ['./js/donnees-missel/prefaces.js', 'de5c8d1d5edd'],
+  ['./js/donnees-missel/ordinaire.js', '6b155772608a'],
+  ['./js/donnees-missel/prefaces.js', 'd91d2fe492bf'],
   ['./js/donnees-missel/propre-communs.js', '917edc5db2ec'],
   ['./js/donnees-missel/propre-saints-aout.js', '7e9a31a4c6e0'],
   ['./js/donnees-missel/propre-saints-decembre.js', '7f1290395bf4'],
@@ -80,7 +80,7 @@ const FICHIERS = [
   ['./js/gregorien/prieres.js', '436d2da76d66'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '175cb249599f'],
-  ['./js/ordo/index-missel.js', '8af66d4a8c85'],
+  ['./js/ordo/index-missel.js', '58701de77006'],
   ['./js/ordo/ordo.js', '4340db953108'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],

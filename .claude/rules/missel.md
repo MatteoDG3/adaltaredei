@@ -26,7 +26,7 @@ Deux vues, partagées par un bouton :
 | 1 | page, styles, script, outils ; des prières au bas de l'autel au Credo | validée le 20/12 |
 | 2 | de l'offertoire à la fin du Canon, préface commune | validée le 20/12 |
 | 3 | du Pater au dernier évangile, renvoi complet | validée le 20/12 |
-| 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; 3 préfaces sans texte (M12–M14) |
+| 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; préfaces chrismale et des Saints ajoutées le 22/12 (M13, M14) ; Dédicace sans texte (M12) |
 | 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | validée et publiée le 20/12 |
 
 Propre de la messe (prompt du 20/12) : phase 1, codes de l'Ordo ; phase 2, Ordinaire et préfaces relus sur le Missel de 1962 (publiées le 20/12) ; phase 3, vue Propre, index et liens de l'Ordo, pilote de huit messes et du commun des docteurs (publiée le 20/12) ; phase 4, lot 1, 25 messes et quatre communs (publiée le 21/12) ; phase 5, lot 2, 25 messes dont les vingt votives (publiée le 21/12) ; ensuite un lot par phase.
@@ -112,7 +112,7 @@ Exemple :
   formes: ['basse', 'chantee', 'solennelle'], voix: 'haute', niveau: 'rubrique', origine_texte: 'source' }
 ```
 
-Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, revise, note, texte_la, texte_fr }` ; « \n » sépare les paragraphes. La page affiche toutes les préfaces à la suite de la partie `ordinaire-preface`, chacune sous son ancre ; une liste de liens les précède dès qu'il y en a plus d'une. `id` est le code de l'Ordo (`avent`, `careme`…) ; `origine` vaut `missel_1962` ou `propre_france`. Une préface de France porte la mention « propre à la France » ; elle a le niveau `a_verifier` et un point M, puis, une fois le point résolu, le niveau `rubrique` et une note. Elle suit l'usage de France de 1962, jamais les textes de *Quo magis* (2020). Une préface dont le texte n'est pas établi par une source sûre n'a pas d'entrée : ni texte approximatif, ni titre seul (M12–M14). Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
+Préface : `{ id, la, fr, origine, origine_texte, niveau, ref, revise, note, texte_la, texte_fr }` ; « \n » sépare les paragraphes. La page affiche toutes les préfaces à la suite de la partie `ordinaire-preface`, chacune sous son ancre ; une liste de liens les précède dès qu'il y en a plus d'une. `id` est le code de l'Ordo (`avent`, `careme`…) ; `origine` vaut `missel_1962` ou `propre_france`. Une préface de France porte la mention « propre à la France » ; elle a le niveau `a_verifier` et un point M, puis, une fois le point résolu, le niveau `rubrique` et une note. Elle suit l'usage de France de 1962, jamais les textes de *Quo magis* (2020). Une préface dont le texte n'est pas établi par une source sûre n'a pas d'entrée : ni texte approximatif, ni titre seul (M12, Dédicace). Une préface de France transmise par l'utilisateur (photographie d'un missel imprimé) garde le texte et la ponctuation de l'imprimé, début et conclusion compris (M11, M13). Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
 
 ## Propre de la messe
 
@@ -144,7 +144,7 @@ Les données d'un lot s'écrivent dans `sources/propre/` (hors de git), jamais d
 `{ code, titre_la, titre_fr, station, preface, rubrique, temps_pascal, <pièces> }`
 - `code` : celui de l'Ordo (`.claude/rules/ordo.md`), écrit dans les données, jamais déduit du nom ; il ne change plus une fois publié. Les communs ont un code `commun-…` et les messes votives un code `votive-…`, que l'Ordo ne donne pas.
 - `station` : « à Saint-Pierre » (affiché « Station à Saint-Pierre »). `rubrique` : remarque d'une phrase sur toute la messe.
-- `preface` : code de la préface (`avent`), absent pour un commun (code `commun-…`), obligatoire pour toute autre messe, y compris celle de la Sainte Vierge le samedi. Une préface absente de `MISSEL_PREFACES` (M12–M14, dont `saints`) est nommée sans lien.
+- `preface` : code de la préface (`avent`), absent pour un commun (code `commun-…`), obligatoire pour toute autre messe, y compris celle de la Sainte Vierge le samedi. Une préface absente de `MISSEL_PREFACES` (M12, `dedicace`) est nommée sans lien.
 - Pièces, dans l'ordre du missel : `introit`, `collecte`, `lectures`, `epitre`, `graduel`, `alleluia`, `trait`, `sequence`, `evangile`, `offertoire`, `secrete`, `communicantes`, `hanc_igitur`, `communion`, `postcommunion`, `oraison_sur_peuple`. Obligatoires : introït, collecte, épître, évangile, offertoire, secrète, communion, postcommunion. Une pièce sans objet est absente.
 - `lectures` (Quatre-Temps…) : liste, avant l'épître, de `{ lecon, graduel, hymne, oraison }` ; les samedis des Quatre-Temps en ont cinq, avec `hymne` à la cinquième.
 - `temps_pascal` : `{ <pièce>: … }`, texte qui remplace la pièce au temps pascal (l'alléluia qui remplace graduel et trait est affiché après le trait).
@@ -186,7 +186,7 @@ Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconn
 - Téléphone : réglages dans un panneau repliable en haut, sommaire par un bouton, une colonne, latin puis français. Ordinateur : sommaire à gauche, texte en regard au centre.
 - Composants de `commun.css` utilisés tels quels : `.bilingue`, `.rubrique`, `.rubrique-marque`, `.titre-partie-messe`, `.signe-versicule`, `.signe-repons`, `.signe-croix`. Le latin d'un texte suivi est en romain.
 - Réponses distinguées du texte du prêtre par le signe ℟ et la typographie, jamais par la couleur seule.
-- Croix : `+` dans les données ; la police n'a ni ✠ ni ✛.
+- Croix : `+` dans les données ; la police n'a ni ✠ ni ✛. Une croix que le Missel imprime suit sa place, même au milieu d'un mot (*bene+dicáris*) ou en tête (*+ Inítium*) ; en français, elle précède le mot qui porte la bénédiction (décision de l'utilisateur, 22/12/2026, M16).
 - Une ligne en petites capitales (« Prêtre · à voix haute ») dit qui parle et de quelle voix, chaque fois que cela change.
 - Dans une rubrique ou une note, `*mots*` marque des mots latins : en romain dans la rubrique en italique.
 - Plusieurs éléments « usage courant » à la suite : la mention n'est affichée qu'une fois, après le dernier.

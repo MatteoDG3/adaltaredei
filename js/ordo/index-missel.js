@@ -73,5 +73,5 @@ var MISSEL_INDEX = {
     "votive-malades": "Messe votive pour les malades",
     "votive-toute-necessite": "Messe votive pour toute nécessité"
   },
-  prefaces: ["commune", "nativite", "epiphanie", "careme", "croix", "paques", "ascension", "sacre-coeur", "christ-roi", "pentecote", "trinite", "vierge", "joseph", "apotres", "defunts", "avent", "saint-sacrement"]
+  prefaces: ["commune", "nativite", "epiphanie", "careme", "croix", "chrismale", "paques", "ascension", "sacre-coeur", "christ-roi", "pentecote", "trinite", "vierge", "joseph", "apotres", "defunts", "avent", "saint-sacrement", "saints"]
 };

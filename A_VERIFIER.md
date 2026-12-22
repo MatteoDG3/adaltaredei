@@ -12,16 +12,13 @@ Aucun point ouvert après la réponse V148 (21/12).
 
 ### Missel : textes de l'Ordinaire (M…)
 
-M01–M09 et M15 ont été résolus d’après le Missel de 1962 numérisé (voir plus bas).
+M01–M09 et M15 ont été résolus d’après le Missel de 1962 numérisé ; M10, M11, M13, M14 et M16 par l’utilisateur (voir plus bas).
 
 À contrôler dans un Missel d'autel de 1962. Lignes : fichier source de l'Ordinaire. Détail : `SOURCES-MISSEL.md`.
 
 | N° | Fichier | Question précise | Retenu en attendant |
 |---|---|---|---|
 | M12 | `prefaces.js`, préface de la Dédicace | Choix fait le 20/12 : texte de l'usage de France, continu, *Hæc est arca…* et *Hæc fidelíter in terris…* sans parenthèses. Reste à transmettre : le texte complet, latin et français. | non rédigée : la réponse du 20/12 ne contient pas le texte ; **absent du Missel numérisé, qui n’a pas de supplément pour la France** |
-| M13 | `prefaces.js`, préface de tous les Saints et des saints Patrons | Texte latin exact et titre, d'après un missel français de 1962 ? La version de *Quo magis* (2020) est écartée. | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni ; **absent du Missel numérisé, qui n’a pas de supplément pour la France** |
-| M14 | `prefaces.js`, préface de la messe chrismale | Texte latin exact de la préface de la messe chrismale du Jeudi saint dans le Missel de 1962 (ordo de la Semaine sainte de 1955) ? | non rédigée : aucun texte publié tant qu'un missel imprimé ne l'a pas fourni ; **Missel de 1962 : le texte y est, transcrit dans `sources/reponses-M01-M09-M14.md`** |
-| M16 | `ordinaire.js`, `ab-illo-introit`, `ab-illo-evangile`, `initium` | Le Missel imprime la croix au milieu du mot dans *Ab illo bene+dicáris*, et avant *Inítium sancti Evangélii* ; le site la met après *benedicáris* et après *Inítium*. Suivre le Missel ? | place actuelle du site, en attendant l’accord de l’utilisateur |
 
 ### Application : à vérifier sur appareil (P…)
 
@@ -44,6 +41,7 @@ Points de l'application web (`.claude/rules/application.md`), à confirmer sur u
 | N° | Fichier | Question précise | Retenu en attendant |
 |---|---|---|---|
 | G01 | `js/gregorien/prieres.js` (bénédiction de la table) ; `js/prieres/usuelles.js` | Le document de Nursie (2008) note l'intonation *Pater noster* chantée par celui qui préside, puis *secreto* ; la rubrique du site, d'après le Rituel, dit le *Pater* en secret jusqu'à *Et ne nos indúcas in tentatiónem*. Dans la bénédiction de la table du Rituel romain, le *Pater noster* s'entonne-t-il à haute voix, ou est-ce un usage monastique ? | intonation chantée comme dans le document (choix de l'utilisateur, 22/12) ; rubrique du site inchangée |
+| G02 | `js/gregorien/prieres.js` (De profundis, premier verset) | GregoBase (n° 8134) donne le verset au ton IV A* sous « Liber Usualis, 1961 », mais sa fiche indique que la transcription a été faite d'après l'édition de 1963. Le verset et sa terminaison sont-ils identiques dans le Liber Usualis de 1961 (ou antérieur) ? | verset intégré (choix de l'utilisateur, 23/12), à comparer à une édition de 1961 au plus
 
 ## Points résolus du Missel (réponses du 20 décembre 2026)
 
@@ -72,6 +70,7 @@ Détail et sources : `sources/reponses-M10-M13.md`. Règle : usage de France de 
 |---|---|---|
 | M10 | Préface de l'Avent : *Quem pérdito hóminum géneri Salvatórem…*, sans changement. Mêmes mots que le Missel de Paris de 1738. | `prefaces.js`, `preface-avent` |
 | M11 | Préface du Très Saint Sacrement : version française (*verum æternúmque Pontíficem…*), *primus óbtulit, et primus dócuit*, sans virgule après *pro nobis*. D'après un missel Mame de 1963, supposé représentatif de l'usage de 1962. Traduction du site. | `prefaces.js`, `preface-saint-sacrement` |
+| M13 | Préface des Saints (*Præfátio de Sanctis*) : *Qui glorificáris in concílio Sanctórum…*, d'après la photographie d'un missel de 1962 imprimé en France (imprimatur de Tours, 2 octobre 1962), transmise par l'utilisateur le 22/12 ; ponctuation de l'imprimé, conclusion comprise. Traduction du site. | `prefaces.js`, `preface-saints` |
 
 ## Point résolu du Missel et du Cérémonial (réponse du 21 décembre 2026)
 
@@ -260,3 +259,10 @@ Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, 
 | V117 | Le porte-grémial reçoit la paix du premier cérémoniaire juste après le caudataire, avant les porteurs d’insignes et le servant du lavabo (choix de l’utilisateur ; Fortescue fait donner la paix « aux servants » sans les nommer). | js/donnees/pontificale.js |
 | V118 | Le célébrant n’écoute que l’épître chantée par le cérémoniaire : il va s’asseoir, revient par le plus court chemin quand elle est chantée et lit le graduel au coin de l’Épître (lecture du graduel : choix de l’utilisateur). | js/donnees/chantee.js |
 | V119 | Épistolier, à défaut second missel ou missel des fidèles ; génuflexion au milieu, place de l’épître *in plano* côté Épître, attente du célébrant assis ; retour, génuflexion, livre à la crédence ; pas de bénédiction ni de *Deo gratias* ; inclination au célébrant après chaque génuflexion (choix de l’utilisateur). | js/donnees/chantee.js |
+
+## Points résolus du Missel (réponse du 22 décembre 2026)
+
+| N° | Réponse | Appliquée dans |
+|---|---|---|
+| M14 | Préface de la messe chrismale : latin du Missel de 1962, relu sur l'image ; traduction rédigée pour le site, à la demande de l'utilisateur. | `prefaces.js`, `preface-chrismale` |
+| M16 | Croix placées comme dans le Missel : *Ab illo bene+dicáris* (deux fois) et *+ Inítium sancti Evangélii* ; en français, « Soyez + béni » et « + Commencement ». | `ordinaire.js`, `ab-illo-introit`, `ab-illo-evangile`, `initium` |

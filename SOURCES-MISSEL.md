@@ -223,6 +223,14 @@ Accord de l'utilisateur du 20/12/2026 (points M01 à M05 et M07). Chaque passage
 | L147 | 506 | sit acceptábile, mihíque | sit acceptábile ; mihíque | M07 |
 | L148 | 506 | et ómnibus, pro | et ómnibus pro | M07 |
 
+### Croix placées comme dans le Missel de 1962 (22 décembre 2026)
+
+Décision de l'utilisateur du 22/12/2026 (M16) : les croix suivent le Missel. Dans *Ab illo bene+dicáris* (`ab-illo-introit`, `ab-illo-evangile`, textes rédigés pour le site), la croix passe au milieu du mot ; en français, avant « béni ».
+
+| N° | Ligne | Source | Correction | Raison |
+|---|---|---|---|---|
+| L149 | 520 | Inítium + sancti | + Inítium sancti | M16 |
+
 ## 5. Accord avec le Missel de 1962
 
 Le latin de l'Ordinaire et des préfaces a été relu le 20/12/2026 sur le Missel de 1962 numérisé : mots, ponctuation et majuscules suivent désormais ce Missel. Corrections de la source : partie 4. Les textes rédigés pour le site ont été corrigés de la même façon :
@@ -243,7 +251,7 @@ Le latin de l'Ordinaire et des préfaces a été relu le 20/12/2026 sur le Misse
 
 Ce qui diffère encore du Missel, par choix :
 - les accents : le site accentue les capitales (*Ángeli*) et garde ceux de la source sur quelques mots de deux syllabes (*Páulo*, *láudem*), que le Missel n'imprime pas (partie 3) ;
-- les signes de croix : le Missel n'en imprime pas là où une rubrique dit seulement de se signer ; le site garde la place de la source (M06). Trois croix imprimées ailleurs dans le Missel restent à décider (M16) ;
+- les signes de croix : le Missel n'en imprime pas là où une rubrique dit seulement de se signer ; le site garde la place de la source (M06). Les croix que le Missel imprime suivent sa place (M16 : *Ab illo bene+dicáris*, *+ Inítium*) ;
 - trois signes tenus pour des coquilles du Missel, non reproduites : pas de virgule après *resurrectiónis* (*Unde et mémores*) ni après *In mundo erat* (dernier évangile ; le même évangile l'a à la messe du jour de Noël), et deux-points après *Dominatiónibus* dans la seule préface de la Nativité ;
 - la mise en paragraphes et les textes absents du Missel : préfaces propres à la France, prières léonines, communion des fidèles. Le début commun de la préface de l'Avent suit celui des autres préfaces ; celle du Saint-Sacrement garde le texte retenu par l'utilisateur.
 
@@ -331,7 +339,7 @@ Ancre : `ordinaire-preface-<code>`. Les codes sont ceux que l'Ordo emploie déj�
 | `epiphanie` | de l'Épiphanie | Missel de 1962 | rédigée (phase 4) |
 | `careme` | du Carême | Missel de 1962 | rédigée (phase 4) |
 | `croix` | de la Sainte Croix | Missel de 1962 | rédigée (phase 4) |
-| `chrismale`* | de la messe chrismale | Missel de 1962 | non rédigée, M14 |
+| `chrismale`* | de la messe chrismale | Missel de 1962 | rédigée le 22/12 (latin relu sur l'image), M14 résolu |
 | `paques` | de Pâques | Missel de 1962 | rédigée (phase 4) |
 | `ascension` | de l'Ascension | Missel de 1962 | rédigée (phase 4) |
 | `sacre-coeur` | du Sacré-Cœur | Missel de 1962 | rédigée (phase 4) |
@@ -345,9 +353,9 @@ Ancre : `ordinaire-preface-<code>`. Les codes sont ceux que l'Ordo emploie déj�
 | `avent` | de l'Avent | propre à la France | rédigée (phase 4), M10 résolu |
 | `saint-sacrement`* | du Très Saint Sacrement | propre à la France | latin retenu par l'utilisateur, traduction du site, M11 résolu |
 | `dedicace`* | de la Dédicace | propre à la France | texte à transmettre, M12 |
-| `saints` | de tous les Saints et des saints Patrons | propre à la France | non rédigée, M13 |
+| `saints` | des Saints | propre à la France | latin d'un missel de 1962 imprimé en France (transmis par l'utilisateur), traduction du site, M13 résolu |
 
-Soit 16 préfaces de 1962 et 4 préfaces de France. En phase 4, 14 préfaces de 1962 et celle de l'Avent ont été rédigées ; celle du Saint-Sacrement a été ajoutée le 20/12 (M11) ; trois restent sans texte faute de source sûre (M12 à M14) : la page n'affiche rien plutôt qu'un texte incertain, et l'Ordo n'affichera pas de lien vers elles tant qu'elles manquent. Les préfaces ajoutées en 2020 par le décret *Quo magis* sont postérieures au Missel de 1962 : elles ne sont pas reprises comme telles. Trois d'entre elles portent sur les mêmes sujets que des préfaces de France (Saint-Sacrement, Dédicace, Saints) ; leur texte est écarté (décision du 20/12 : usage de France de 1962).
+Soit 16 préfaces de 1962 et 4 préfaces de France. En phase 4, 14 préfaces de 1962 et celle de l'Avent ont été rédigées ; celle du Saint-Sacrement a été ajoutée le 20/12 (M11), celles de la messe chrismale (M14) et des Saints (M13) le 22/12 ; celle de la Dédicace reste sans texte (M12) : la page n'affiche rien plutôt qu'un texte incertain, et l'Ordo n'affiche pas de lien vers elle tant qu'elle manque. Les préfaces ajoutées en 2020 par le décret *Quo magis* sont postérieures au Missel de 1962 : elles ne sont pas reprises comme telles. Trois d'entre elles portent sur les mêmes sujets que des préfaces de France (Saint-Sacrement, Dédicace, Saints) ; leur texte est écarté (décision du 20/12 : usage de France de 1962).
 
 ## 8. Messe basse, chantée, solennelle
 
@@ -432,6 +440,7 @@ R01 à R05 : exemples validés par l'utilisateur le 20/12/2026. Les autres s'ajo
 | R45 | `quod-ore` | que nous l'embrassions d'une âme pure, | que nous le recevions d'une âme pure, | *capiámus* : « que nous recevions » |
 | R46 | `corpus-tuum` | Que votre corps que j'ai pris et votre sang que j'ai bu, Seigneur, adhèrent à mes entrailles ; et faites que le péché ne laisse aucune tache en moi, que de purs et saints mystères ont restauré. | Que votre Corps que j'ai pris et votre Sang que j'ai bu, Seigneur, adhèrent à mes entrailles ; et faites qu'il ne reste en moi aucune tache de péché, à moi que de purs et saints sacrements ont nourri. | *non remáneat scélerum mácula* ; *Sacraménta* : « sacrements » ; *refecérunt* : « ont nourri » |
 | R47 | `in-principio` | il a donné le pouvoir de devenir enfants de Dieu, à ceux qui ne sont point nés du sang, | il a donné le pouvoir de devenir enfants de Dieu, à ceux qui croient en son nom, qui ne sont point nés du sang, | *his, qui crédunt in nómine eius* manquait dans la traduction de la source |
+| R48 | `initium` | Commencement + du saint Évangile selon saint Jean. | + Commencement du saint Évangile selon saint Jean. | croix en tête, comme dans le latin du Missel (M16) |
 
 Passages gardés (déjà conformes) : la plupart des versets du psaume 42 et des prières au bas de l'autel, *Misereátur*, *Indulgéntiam*, Kyrie, *Iube, Dómine*, dialogue de l'évangile, *Per evangélica dicta* ; phase 2 : *Súscipe, sancte Pater*, *Offérimus*, *In spíritu humilitátis*, *Veni, sanctificátor*, prières de l'encensement (sauf R24), *Oráte, fratres*, dialogue de la préface, *Hanc ígitur*, *Quam oblatiónem*, *Unde et mémores*, Mémento des défunts, *Per quem*, *Per ipsum* ; phase 3 : Pater, *Pax Dómini*, *Percéptio*, communion du prêtre, *Dómine, non sum dignus*, renvoi, *Pláceat*, bénédiction, dernier évangile (sauf R47).
 
@@ -500,6 +509,8 @@ Les préfaces rédigées ont été relues le 20/12/2026 sur le Missel de 1962 nu
 | `preface-defunts` | préface des Défunts | — |
 | `preface-avent` | préface de l'Avent, propre à la France | M10 résolu |
 | `preface-saint-sacrement` | préface du Très Saint Sacrement, propre à la France (latin retenu par l'utilisateur, traduction du site) | M11 résolu |
+| `preface-chrismale` | préface de la messe chrismale (latin relu sur l'image du Missel de 1962) | M14 résolu |
+| `preface-saints` | préface des Saints, propre à la France (latin d'un missel de 1962 imprimé en France, transmis par l'utilisateur ; ponctuation de l'imprimé, conclusion comprise) | M13 résolu |
 
 ## 11. Sources du propre
 

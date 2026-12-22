@@ -18,8 +18,8 @@
    Les règles d'emploi des préfaces relèvent de l'Ordo, pas du Missel.
    Préface commune : texte de la source. Les autres : textes rédigés pour le
    site (latin de l'édition typique de 1962 ou du propre de France,
-   traduction du site), listés dans SOURCES-MISSEL.md. Non rédigées faute de
-   source sûre : chrismale (M14), dedicace (M12), saints (M13).
+   traduction du site), listés dans SOURCES-MISSEL.md. Non rédigée faute de
+   source sûre : dedicace (M12).
 
    Pour ne pas répéter les mêmes phrases, le début et les conclusions
    communes sont des constantes (DEBUT_LA, FIN_ANGES_LA…).
@@ -78,6 +78,11 @@ var MISSEL_PREFACES = (function () {
     DEBUT_LA + 'Qui salútem humáni géneris in ligno Crucis constituísti : ut unde mors oriebátur, inde vita resúrgeret : et qui in ligno vincébat, in ligno quoque vincerétur : per Christum Dóminum nostrum.\n' + FIN_MAJESTE_LA,
     DEBUT_FR + 'vous qui avez établi le salut du genre humain sur le bois de la Croix, afin que la vie ressuscitât d’où la mort était venue, et que celui qui avait vaincu par le bois fût aussi vaincu par le bois, par le Christ notre Seigneur.\n' + FIN_MAJESTE_FR),
 
+  /* Latin relu sur l'image du Missel de 1962 (M14). */
+  rediges('chrismale', 'Præfátio ad Missam Chrísmatis', 'Préface de la messe chrismale',
+    'Vere dignum et iustum est, æquum et salutáre, cleméntiam tuam supplíciter obsecráre, ut spirituális lavácri baptísmo renovándis creatúram chrísmatis in sacraméntum perféctæ salútis vitǽque confírmes ; ut sanctificatióne unctiónis infúsa, corruptióne primæ nativitátis absórpta, sanctum uniuscuiúsque templum acceptábilis vitæ innocéntiæ odóre redoléscat ; ut secúndum constitutiónis tuæ sacraméntum, régio et sacerdotáli propheticóque honóre perfúsi, vestiménto incorrúpti múneris induántur : per Christum Dóminum nostrum.\n' + FIN_MAJESTE_LA,
+    'Il est vraiment digne et juste, équitable et salutaire, d’implorer humblement votre clémence, afin que, pour ceux qui doivent être renouvelés par le baptême du bain spirituel, vous confirmiez cette créature du chrême en sacrement du salut et de la vie parfaits ; afin que, la sanctification de l’onction étant répandue en eux et la corruption de la première naissance engloutie, le saint temple de chacun exhale le parfum de l’innocence d’une vie agréable ; afin que, selon le mystère de votre institution, inondés de l’honneur royal, sacerdotal et prophétique, ils soient revêtus du vêtement d’un don incorruptible, par le Christ notre Seigneur.\n' + FIN_MAJESTE_FR),
+
   rediges('paques', 'Præfátio Paschális', 'Préface de Pâques',
     'Vere dignum et iustum est, æquum et salutáre : Te quidem, Dómine, omni témpore, sed in hac potíssimum die gloriósius prædicáre, cum Pascha nostrum immolátus est Christus. Ipse enim verus est Agnus, qui ábstulit peccáta mundi. Qui mortem nostram moriéndo destrúxit, et vitam resurgéndo reparávit.\n' + FIN_ANGES_LA,
     'Il est vraiment digne et juste, équitable et salutaire, de vous glorifier, Seigneur, en tout temps, mais plus solennellement en ce jour, où le Christ, notre Pâque, a été immolé. Car il est le véritable Agneau, qui a effacé les péchés du monde ; qui, en mourant, a détruit notre mort, et, en ressuscitant, a restauré la vie.\n' + FIN_ANGES_FR,
@@ -135,9 +140,17 @@ var MISSEL_PREFACES = (function () {
     origine: 'propre_france', origine_texte: 'claude', niveau: 'rubrique',
     note: 'En usage en France (texte d’un missel Mame de 1963) ; absente du Missel de 1962 pour l’Église universelle.',
     texte_la: 'Vere dignum et iustum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere : Dómine, sancte Pater, omnípotens ætérne Deus : per Christum Dóminum nostrum, verum æternúmque Pontíficem, et solum sine peccáti mácula Sacerdótem. Qui in novíssima cena formam sacrifícii perénnis instítuens, hóstiam se tibi primus óbtulit, et primus dócuit offérri. Cuius carne pro nobis immoláta dum páscimur, roborámur, et fuso sánguine dum potámur, ablúimur.\n' + FIN_ANGES_LA,
-    texte_fr: DEBUT_FR + 'par le Christ notre Seigneur, Pontife véritable et éternel, et seul Prêtre exempt de la tache du péché. À la dernière Cène, instituant la forme du sacrifice perpétuel, il s’est le premier offert à vous comme victime, et le premier il a enseigné à l’offrir. Quand nous mangeons sa chair immolée pour nous, nous sommes fortifiés ; et quand nous buvons son sang répandu, nous sommes purifiés.\n' + FIN_ANGES_FR }
+    texte_fr: DEBUT_FR + 'par le Christ notre Seigneur, Pontife véritable et éternel, et seul Prêtre exempt de la tache du péché. À la dernière Cène, instituant la forme du sacrifice perpétuel, il s’est le premier offert à vous comme victime, et le premier il a enseigné à l’offrir. Quand nous mangeons sa chair immolée pour nous, nous sommes fortifiés ; et quand nous buvons son sang répandu, nous sommes purifiés.\n' + FIN_ANGES_FR },
 
-  /* Non rédigées, faute de source sûre : chrismale (M14), dedicace (M12),
-     saints (M13). */
+  /* Latin d'un missel de 1962 imprimé en France, transmis par l'utilisateur
+     (M13, 22/12), tel qu'il est imprimé, conclusion comprise : il ne suit
+     pas la ponctuation de DEBUT_LA ni de FIN_MAJESTE_LA. Traduction du site. */
+  { id: 'saints', la: 'Præfátio de Sanctis', fr: 'Préface des Saints',
+    origine: 'propre_france', origine_texte: 'claude', niveau: 'rubrique',
+    note: 'En usage en France (texte d’un missel de 1962, imprimatur de Tours) ; absente du Missel de 1962 pour l’Église universelle.',
+    texte_la: 'Vere dignum et iustum est, æquum et salutáre, nos tibi semper et ubíque grátias ágere : Dómine, sancte Pater, omnípotens ætérne Deus : Qui glorificáris in concílio Sanctórum, et eórum coronándo mérita corónas dona tua. Qui nobis in eórum præbes, et conversatióne exémplum, et communióne consórtium, et intercessióne subsídium. Ut tantam habéntes impósitam nubem téstium, per patiéntiam currámus ad propósitum nobis certámen, et cum eis percipiámus immarcescíbilem glóriæ corónam ; per Christum Dóminum nostrum.\nPer quem maiestátem tuam laudant Ángeli, adórant Dominatiónes, tremunt Potestátes. Cæli cælorúmque Virtútes, ac beáta Séraphim sócia exsultatióne concélebrant. Cum quibus et nostras voces, ut admítti iúbeas, deprecámur, súpplici confessióne dicéntes :',
+    texte_fr: DEBUT_FR + 'vous qui êtes glorifié dans l’assemblée des Saints, et qui, en couronnant leurs mérites, couronnez vos propres dons ; qui nous donnez en eux un modèle dans leur vie, une société dans leur communion, un secours dans leur intercession ; afin qu’entourés d’une si grande nuée de témoins, nous courions avec patience au combat qui nous est proposé, et que nous recevions avec eux la couronne de gloire qui ne se flétrit pas, par le Christ notre Seigneur.\n' + FIN_MAJESTE_FR }
+
+  /* Non rédigée, faute de source sûre : dedicace (M12). */
   ];
 })();
