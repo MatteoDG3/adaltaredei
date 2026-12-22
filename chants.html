@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/missel.css">
   <link rel="stylesheet" href="css/chants.css">
   <link rel="stylesheet" href="css/gregorien.css">
+  <link rel="stylesheet" href="css/polyphonie.css">
   <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
   <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
   <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
@@ -113,6 +114,12 @@
   <script src="js/chants/chants.js"></script>
   <script src="js/textes.js"></script>
   <script src="js/favoris-recherche.js"></script>
+  <!-- Partitions à plusieurs voix (abcjs) : bibliothèque, pièces, lecteur, dessin ;
+       avant js/chants.js, qui donne le compositeur de chaque pièce -->
+  <script src="js/abcjs/abcjs-basic-min.js"></script>
+  <script src="js/polyphonie/chants.js"></script>
+  <script src="js/lecteur-polyphonique.js"></script>
+  <script src="js/polyphonie.js"></script>
   <script src="js/chants.js"></script>
   <script src="js/exsurge/exsurge.min.js"></script>
   <script src="js/gregorien/chants.js"></script>

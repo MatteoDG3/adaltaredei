@@ -20,7 +20,7 @@ Des partitions à plusieurs voix en notation moderne (messes, motets, hymnes), �
 | a | abcjs examiné, exception écrite dans `CLAUDE.md` | validée le 22/12 |
 | b | bibliothèque, lecteur, dessin, choix de la voix, réglages, contrôles ; page d'essai `maquettes/polyphonie.html` avec deux exercices (2 et 4 voix, paroles) | à valider |
 | c | essai sur deux éditions réelles de CPDL (*Ave Maria* d'Arcadelt-Dietsch, 4 voix ; *Beatus vir* de Lassus, 2 voix), converties par `outils/musicxml-vers-abc.js`, page locale `references/polyphonie/essai.html` jamais publiée ; ces pièces ne seront pas sur le site (utilisateur, 22/12) | fait le 22/12 |
-| d | pièces du répertoire dans la rubrique « Autres chants » | à faire, pièces à choisir par l'utilisateur |
+| d | pièces du répertoire dans la rubrique « Autres chants » : lot 1 de la liste de l'utilisateur, partitions de ses dossiers Google Drive (accord des ayants droit, `CLAUDE.md` § 6), par sous-étapes d1, d2… ; d1 : *Vous êtes dans mon âme*, *Dieu seul suffit* | d1 livrée le 22/12, à valider |
 
 ## Choix de l'utilisateur (22/12)
 
@@ -48,7 +48,7 @@ Ordre de chargement : `css/polyphonie.css` dans `<head>` ; à la fin de `<body>`
 ## Données
 
 - Une pièce : `id` (minuscules, chiffres, tirets ; unique), `titre`, `compositeur`, `source` (édition d'où vient la musique, ou « rédigé pour le site »), `abc`.
-- ABC : en-tête `X:1`, `T:` (= `titre`), `C:` (= `compositeur`), `M:`, `L:`, `Q:` (« 1/4=80 », valeur de départ du tempo), `%%score` qui nomme toutes les voix s'il y en a plusieurs (`[S A T B]` : une portée par voix), `K:`. Puis chaque voix en blocs ouverts par une ligne `V:<id>` ; la première ligne d'une voix porte `clef=` et `name="…"` (nom affiché devant la portée et sur le bouton de la voix). Paroles dans des lignes `w:` sous les notes de chaque voix. Ni voix en ligne (`[V:…]`), ni ligne `V:` dans l'en-tête. Titre et compositeur ne sont pas dessinés : la page les donne.
+- ABC : en-tête `X:1`, `T:` (= `titre`), `C:` (= `compositeur`), `M:`, `L:`, `Q:` (« 1/4=80 », valeur de départ du tempo), `%%score` qui nomme toutes les voix s'il y en a plusieurs (`[S A T B]` : une portée par voix), `K:`. Puis chaque voix en blocs ouverts par une ligne `V:<id>` ; la première ligne d'une voix porte `clef=` et, s'il y a plusieurs voix, `name="…"` (nom affiché devant la portée et sur le bouton de la voix ; une pièce à une voix n'a ni nom ni bouton). Une ligne de notes par mesure, chacune suivie de ses lignes `w:` (un couplet par ligne) : le site réunit les mesures en lignes de partition (voir « Affichage »). Ténor en `clef=treble-8` : notes écrites comme sur la portée, abcjs les fait sonner une octave plus bas. Paroles dans des lignes `w:` sous les notes de chaque voix. Ni voix en ligne (`[V:…]`), ni ligne `V:` dans l'en-tête. Titre et compositeur ne sont pas dessinés : la page les donne.
 - Notes, paroles, nuances : celles de l'édition source, sans ajout ; un doute est un point « à vérifier ».
 
 ## Affichage
@@ -58,7 +58,7 @@ Ordre de chargement : `css/polyphonie.css` dans `<head>` ; à la fin de `<body>`
 - La ligne `Q:` règle la lecture mais n'est pas dessinée (`%%printtempo false` ajouté au dessin) ; seules les indications écrites de l'édition (« Andante ») le sont.
 - Tempo : curseur de la moitié au double de `Q:`, en battements de l'unité de `Q:` (« 72 à la noire »), bouton « Tempo de la partition » ; changer le tempo vaut dès la note suivante, sans arrêter.
 - Voix, transposition et tempo gardés pour chaque pièce sur l'appareil (`ad-altare-dei-polyphonie`, dans un `try/catch`) ; une valeur par défaut n'est pas gardée.
-- Dessin à la largeur de la colonne (abcjs `responsive`, `staffwidth`, `wrap` : 2 mesures par ligne au plus sous 480 px, 3 sous 760 px, 4 au-delà), redessiné quand la largeur change ; un redessin arrête la lecture. Police des paroles : EB Garamond. Couleur : `currentColor`, l'encre du thème.
+- Dessin à la largeur de la colonne (abcjs `responsive`, `staffwidth`), redessiné quand la largeur change. Lignes faites par `js/polyphonie.js` (`regrouper`), pas par l'option `wrap` d'abcjs, qui coupe mal quand il y a des paroles (essai du 22/12 : une mesure seule, puis trois) : les lignes de notes de l'ABC se suivent sur une même ligne de partition jusqu'à 2 mesures sous 480 px, 3 sous 760 px, 4 au-delà (une mesure de plus de 4 noires en compte d'autant moins : 12/8, 2 au plus), et jusqu'à environ une note par 38 px ; notes réunies avec notes, couplet avec couplet, un couplet absent ou court complété par des `*`. Sous 480 px, nom de la voix devant la portée réduit à son initiale (« S. ») ; une ligne qui déborde encore élargit le cadre du dessin (`viewBox`), qui se réduit au lieu d'être coupé. Sélection d'abcjs désactivée (`selectTypes: false` : sans elle, la note touchée restait rouge) ; un redessin arrête la lecture. Police des paroles : EB Garamond. Couleur : `currentColor`, l'encre du thème.
 - Impression : réglages masqués, partition en noir.
 
 ## Lecture audio

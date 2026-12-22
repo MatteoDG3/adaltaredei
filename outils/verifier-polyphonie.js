@@ -21,7 +21,7 @@
         C: (= compositeur), M:, L:, Q: (tempo, « 1/4=80 »), K: ; %%score
         qui nomme toutes les voix s'il y en a plusieurs ; corps en blocs
         ouverts par « V:<id> », la première ligne de chaque voix avec
-        name="…" ; ni voix en ligne ([V:…]), ni ligne hors d'un bloc ;
+        name="…" s'il y a plusieurs voix ; ni voix en ligne ([V:…]), ni ligne hors d'un bloc ;
         paroles (w:) dans chaque voix ; analyse par abcjs, sous Node, sans
         avertissement, pour la pièce entière et pour chaque voix seule ;
      5. les pages : une page qui charge js/polyphonie.js charge, dans
@@ -157,7 +157,7 @@ module.exports = function (erreur, avertir) {
     if (entete.some(function (l) { return /^V:/.test(l); })) erreur(ou + ' : les lignes V: viennent après K:');
     if (/\[V:/.test(p.abc)) erreur(ou + ' : voix en ligne ([V:…]) : écrire chaque bloc sous une ligne « V:<id> »');
     if (corps.length && !/^V:/.test(corps[0])) erreur(ou + ' : le corps commence par une ligne « V:<id> »');
-    var voix = [], paroles = {};
+    var voix = [], paroles = {}, sansNom = [];
     var courante = null;
     corps.forEach(function (l) {
       var m = l.match(/^V:\s*(\S+)(.*)$/);
@@ -165,12 +165,15 @@ module.exports = function (erreur, avertir) {
         courante = m[1];
         if (voix.indexOf(courante) === -1) {
           voix.push(courante);
-          if (!/\bname="[^"]+"/.test(m[2])) erreur(ou + ' : voix ' + courante + ' : sa première ligne V: porte name="…"');
+          if (!/\bname="[^"]+"/.test(m[2])) sansNom.push(courante);
         }
         return;
       }
       if (/^w:/.test(l) && courante) paroles[courante] = true;
     });
+    /* Le nom d'une voix sert au bouton qui la choisit : obligatoire s'il y a
+       plusieurs voix ; une pièce à une voix n'en a pas besoin */
+    if (voix.length > 1) sansNom.forEach(function (v) { erreur(ou + ' : voix ' + v + ' : sa première ligne V: porte name="…"'); });
     voix.forEach(function (v) { if (!paroles[v]) erreur(ou + ' : voix ' + v + ' sans paroles (lignes w:)'); });
     if (voix.length > 1) {
       var score = entete.filter(function (l) { return /^%%score\b/.test(l); });

@@ -37,7 +37,9 @@ var CHAMPS_CHANT = ['id', 'groupe', 'la', 'fr', 'usage', 'elements'];
 var CHAMPS_ELEMENT = {
   texte: ['type', 'missel', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'gregorien', 'reprise'],
   rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
-  intertitre: ['type', 'fr', 'gregorien']
+  intertitre: ['type', 'fr', 'gregorien'],
+  partition: ['type', 'piece'],
+  paroles: ['type', 'la', 'fr', 'numero']
 };
 var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
 var SIGNES = ['versicule', 'repons'];
@@ -92,7 +94,7 @@ module.exports = function (erreur, avertir) {
     }
   };
   vm.createContext(ctx);
-  scripts.filter(function (s) { return /^js\/(chants|textes|favoris-recherche|donnees-missel\/ordinaire)/.test(s); }).forEach(function (f) {
+  scripts.filter(function (s) { return /^js\/(chants|textes|favoris-recherche|donnees-missel\/ordinaire|polyphonie\/)/.test(s); }).forEach(function (f) {
     try { vm.runInContext(lire(f), ctx, { filename: f }); }
     catch (e) { erreur('Chants : exécution de ' + f + ' : ' + e.message); }
   });
@@ -157,9 +159,10 @@ module.exports = function (erreur, avertir) {
   // Recherche : sans accents ; un chant connu est trouvé, un mot absent ne trouve rien
   var exemple = CHANTS.reduce(function (a, r) { return a || (r.chants || [])[0]; }, null);
   if (exemple) {
-    element('recherche').value = exemple.la.toUpperCase();
+    var motCherche = (exemple.la || exemple.fr).toUpperCase();
+    element('recherche').value = motCherche;
     element('recherche').declencher('input');
-    if (element('resultats').hidden || element('resultats').innerHTML.indexOf('href="#' + exemple.id + '"') === -1) erreur('Chants : la recherche « ' + exemple.la.toUpperCase() + ' » ne trouve pas ' + exemple.id);
+    if (element('resultats').hidden || element('resultats').innerHTML.indexOf('href="#' + exemple.id + '"') === -1) erreur('Chants : la recherche « ' + motCherche + ' » ne trouve pas ' + exemple.id);
     element('recherche').value = 'qqqzzz';
     element('recherche').declencher('input');
     if (element('etat-recherche').textContent.indexOf('Aucun chant') !== 0) erreur('Chants : une recherche sans résultat doit le dire');
@@ -206,6 +209,9 @@ module.exports = function (erreur, avertir) {
   }
 
   /* ---- 4. Rubriques, chants, éléments ---- */
+  /* Pièces à plusieurs voix, que nomment les éléments « partition » */
+  var pieces = {};
+  (ctx.POLYPHONIE_CHANTS || []).forEach(function (p) { pieces[p.id] = p; });
   CHANTS.forEach(function (r) {
     var or = 'Chants, rubrique ' + r.id;
     bilan.rubriques++;
@@ -216,7 +222,8 @@ module.exports = function (erreur, avertir) {
       var oc = 'Chants, ' + c.id;
       bilan.chants++;
       champs(c, CHAMPS_CHANT, oc);
-      if (!c.la || !c.fr) erreur(oc + ' : titre latin ou français manquant');
+      if (!c.fr) erreur(oc + ' : titre français manquant');
+      if ('la' in c && !c.la) erreur(oc + ' : titre latin vide (un chant en français n’a pas de champ la)');
       if (!Array.isArray(c.elements) || !c.elements.length) { erreur(oc + ' : aucun élément'); return; }
       c.elements.forEach(function (el, i) {
         var oe = oc + ', élément ' + i;
@@ -232,6 +239,12 @@ module.exports = function (erreur, avertir) {
           if (el.lien) controlerLien(el.lien, oe);
         }
         if (el.type === 'intertitre' && !el.fr) erreur(oe + ' : intertitre sans texte');
+        if (el.type === 'partition' && !pieces[el.piece]) erreur(oe + ' : pièce « ' + el.piece + ' » absente de js/polyphonie/chants.js');
+        if (el.type === 'paroles') {
+          if (!el.la === !el.fr) erreur(oe + ' : paroles : la ou fr, l’un des deux');
+          if ('numero' in el && !(el.numero > 0 && el.numero % 1 === 0)) erreur(oe + ' : numero : nombre entier positif');
+          if (/\betc\b|…|\.\.\./i.test(el.la || el.fr || '')) erreur(oe + ' : texte abrégé');
+        }
         if ('reprise' in el && el.reprise !== true) erreur(oe + ' : reprise vaut true (reprise d’une antienne, dont le livre ne note que le début)');
         if ('gregorien' in el && el.gregorien !== true) erreur(oe + ' : gregorien vaut true (élément affiché seulement en grégorien)');
         if (el.type !== 'texte') return;

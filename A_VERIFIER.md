@@ -39,6 +39,13 @@ Points de l'application web (`.claude/rules/application.md`), à confirmer sur u
 
 Points antérieurs (G01–G05) résolus le 22/12 ; voir « Points résolus des partitions grégoriennes ».
 
+### Autres chants (C…)
+
+| N° | Fichier | Question |
+|---|---|---|
+| C01 | `js/polyphonie/chants.js` (`vous-etes-dans-mon-ame`) | Au refrain, la partition (Barbey) met « l'hum- » sur si-si-la et « hos- » sur le sol : la syllabe « -ble » de « l'humble hostie » manque. Elle est placée avec « hos- » sur le sol (élision « ble hos- »). Est-ce bien ainsi qu'on chante ce refrain ? Fautes du texte corrigées : « Cieu » → « Cieux », « Vos donne » → « Vous donne », « sen-flamme » → « s'en-flamme ». |
+| C02 | `js/polyphonie/chants.js` (`dieu-seul-suffit`) | La partition ne nomme pas le compositeur ; la page indique seulement « texte de sainte Thérèse d'Avila » (*Nada te turbe*). Qui a composé cette harmonisation ? Les paroles imprimées sous la soprano et le ténor sont reprises sous l'alto et la basse, qui chantent sur le même rythme. |
+
 ## Points résolus du Missel (réponses du 20 décembre 2026)
 
 ### Relevé dans le Missel de 1962

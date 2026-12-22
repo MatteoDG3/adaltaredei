@@ -19,6 +19,11 @@
         <body> ; js/gregorien.js met alors les partitions à la place du texte
         des éléments qui en ont une (article data-chant="<ancre>", éléments
         marqués data-element="<numéro>").
+     Chant en français (sans champ la) : titre français seul. Élément
+     « partition » : place d'une partition polyphonique, construite par
+     js/polyphonie.js (data-polyphonie="<pièce>", pièce de
+     js/polyphonie/chants.js), précédée de son compositeur. Élément
+     « paroles » : couplet écrit sous la partition, en une seule langue.
    Aucun texte liturgique ici : tout vient des fichiers de données. La mise en
    forme des textes est dans js/textes.js, partagé avec le Missel et les
    Prières. Modèle : js/prieres.js.
@@ -62,14 +67,16 @@
      Titres
      --------------------------------------------------------------------- */
   function sansAccents(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  /* Titre latin distinct du titre français (sinon le latin seul) */
-  function memeTitre(c) { return sansAccents(c.la) === sansAccents(c.fr); }
+  /* Titre latin distinct du titre français (sinon le latin seul) ; un
+     chant en français n'a pas de titre latin */
+  function memeTitre(c) { return !!c.la && sansAccents(c.la) === sansAccents(c.fr); }
+  function aTitreLatin(c) { return !!c.la && !memeTitre(c); }
   function nomCourt(c) { return memeTitre(c) ? c.la : c.fr; }
 
   /* Ligne sous le titre : le latin (s'il diffère), puis l'usage */
   function sousTitre(c) {
     var parties = [];
-    if (!memeTitre(c)) parties.push('<span lang="la">' + echapper(c.la) + '</span>');
+    if (aTitreLatin(c)) parties.push('<span lang="la">' + echapper(c.la) + '</span>');
     if (c.usage) parties.push(echapper(c.usage));
     return parties.join('<span aria-hidden="true"> · </span>');
   }
@@ -77,7 +84,27 @@
   /* ---------------------------------------------------------------------
      Rendu des éléments
      --------------------------------------------------------------------- */
+  /* Partition polyphonique : compositeur (pièce de js/polyphonie/chants.js,
+     chargé avant ce fichier), puis la place de la partition */
+  function rendrePartition(el) {
+    var p = (typeof POLYPHONIE_CHANTS !== 'undefined' ? POLYPHONIE_CHANTS : [])
+      .filter(function (x) { return x.id === el.piece; })[0];
+    return '<div class="element partition-chant">' +
+      (p && p.compositeur ? '<p class="auteur-chant">' + Textes.formaterRubrique(p.compositeur) + '</p>' : '') +
+      '<div data-polyphonie="' + echapper(el.piece) + '"></div></div>';
+  }
+
+  /* Couplet écrit sous la partition : une langue, numéro en tête */
+  function rendreParoles(el) {
+    var langue = el.la ? 'la' : 'fr';
+    return '<div class="element paroles-chant"><p lang="' + langue + '">' +
+      (el.numero ? '<span class="numero-couplet">' + el.numero + '.</span> ' : '') +
+      Textes.formaterTexte(el[langue]) + '</p></div>';
+  }
+
   function rendreElement(el) {
+    if (el.type === 'partition') return rendrePartition(el);
+    if (el.type === 'paroles') return rendreParoles(el);
     if (el.type === 'rubrique') return Textes.rendreRubrique(el);
     if (el.type === 'intertitre') return '<h2 class="intertitre-chants">' + echapper(el.fr) + '</h2>';
     return Textes.rendreTexte(el, '');
@@ -217,7 +244,7 @@
     var r = RUBRIQUE_DE[c.id], i = ORDRE.indexOf(c);
     var titre = memeTitre(c)
       ? '<span lang="la">' + echapper(c.la) + '</span>'
-      : echapper(c.fr) + '<small lang="la">' + echapper(c.la) + '</small>';
+      : echapper(c.fr) + (c.la ? '<small lang="la">' + echapper(c.la) + '</small>' : '');
     $('contenu-chants').innerHTML =
       '<p class="fil-chants"><a href="#sommaire">Chants</a><span aria-hidden="true"> · </span>' +
         '<a href="#' + r.id + '">' + echapper(r.fr) + '</a></p>' +

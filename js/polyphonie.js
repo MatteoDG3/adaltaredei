@@ -85,6 +85,114 @@
     return m ? { unite: m[1], valeur: Number(m[2]) } : { unite: '1/4', valeur: 0 };
   }
 
+  /* Mesures par ligne, au plus : 2 sous 480 px, 3 sous 760 px, 4 au-delà,
+     pour une mesure de 4 noires au plus ; une mesure plus longue (12/8 :
+     6 noires) en compte d'autant moins, une au moins */
+  function mesuresParLigne(largeur, abc) {
+    var n = largeur < 480 ? 2 : (largeur < 760 ? 3 : 4);
+    var m = abc.match(/^M:\s*(\d+)\/(\d+)/m);
+    var noires = m ? 4 * Number(m[1]) / Number(m[2]) : 4;
+    return noires > 4 ? Math.max(1, Math.floor(n * 4 / noires)) : n;
+  }
+
+  /* ---------------------------------------------------------------------
+     Lignes de la partition : n mesures par ligne
+     ---------------------------------------------------------------------
+     Le découpage automatique d'abcjs (option wrap) coupe mal quand il y a
+     des paroles (une mesure seule, puis trois). Les lignes sont donc faites
+     ici : chaque ligne de notes de l'ABC est une unité (une mesure, ou
+     plusieurs si la pièce est écrite ainsi) ; on réunit les unités qui se
+     suivent jusqu'à n mesures et autant de notes que la largeur en tient,
+     notes avec notes et couplet avec couplet ;
+     abcjs dessine ensuite chaque ligne obtenue sur toute la largeur. Un
+     couplet absent d'une unité, ou trop court, est complété par des « * »
+     (note sans syllabe), pour que les syllabes suivantes restent sous leurs
+     notes. */
+
+  /* Notes d'une ligne de musique qui portent une syllabe (silences et
+     petites notes exceptés), comptées par abcjs */
+  function notesAParoles(musique, entete) {
+    try {
+      var t = ABCJS.parseOnly(entete + '\n' + musique)[0];
+      var n = 0;
+      t.lines.forEach(function (l) {
+        (l.staff || []).forEach(function (st) {
+          st.voices.forEach(function (v) {
+            v.forEach(function (e) { if (e.el_type === 'note' && !e.rest) n++; });
+          });
+        });
+      });
+      return n;
+    } catch (e) { return 0; }
+  }
+
+  /* Syllabes d'une ligne w: (« ê- tes », « t'é-pou-vante », « _ », « * ») */
+  function nombreSyllabes(paroles) {
+    return paroles.replace(/\\-/g, 'x').split(/\s+/).filter(Boolean).reduce(function (n, mot) {
+      return n + Math.max(1, mot.split('-').filter(Boolean).length);
+    }, 0);
+  }
+
+  /* Mesures d'une ligne de musique : barres, sauf celle qui l'ouvre */
+  function nombreMesures(musique) {
+    var m = musique.replace(/"[^"]*"|![^!]*!/g, '').trim().replace(/^(\|:|::|\|\||\[\||\|)/, '');
+    return Math.max(1, (m.match(/:\||\|\]|\|\||\|:|::|\|/g) || []).length);
+  }
+
+  /* Notes par ligne, au plus : environ 38 px par note et ses paroles, après
+     la clé et l'armure (60 px) ; une mesure plus chargée reste seule */
+  var PX_PAR_NOTE = 38;
+  function notesParLigne(largeur) { return Math.max(4, Math.floor((largeur - 60) / PX_PAR_NOTE)); }
+
+  function regrouper(abc, n, maxNotes) {
+    var lignes = abc.split('\n');
+    var k = lignes.findIndex(function (l) { return /^K:/.test(l); });
+    var entete = lignes.slice(0, k + 1);
+    // En-tête pour compter les notes d'une ligne : mesure et unité de la pièce
+    var enteteCompte = ['X:1'].concat(entete.filter(function (l) { return /^[ML]:/.test(l); }), ['K:C']).join('\n');
+    var sortie = entete.slice(), courante = null, groupe = [];
+
+    function vider() {
+      if (!groupe.length) return;
+      sortie.push(groupe.map(function (u) { return u.musique; }).join(' '));
+      var couplets = Math.max.apply(null, groupe.map(function (u) { return u.paroles.length; }));
+      for (var c = 0; c < couplets; c++) {
+        sortie.push('w: ' + groupe.map(function (u) {
+          var w = u.paroles[c] || '';
+          var manque = u.syllabes - nombreSyllabes(w);
+          return (w + (manque > 0 ? new Array(manque + 1).join(' *') : '')).trim();
+        }).join(' '));
+      }
+      groupe = [];
+    }
+    function ajouter(u) {
+      if (!u) return;
+      var mesures = groupe.reduce(function (t, x) { return t + x.mesures; }, 0);
+      var notes = groupe.reduce(function (t, x) { return t + x.syllabes; }, 0);
+      if (groupe.length && (mesures + u.mesures > n || notes + u.syllabes > maxNotes)) vider();
+      groupe.push(u);
+    }
+
+    lignes.slice(k + 1).forEach(function (l) {
+      if (/^V:/.test(l)) { ajouter(courante); courante = null; vider(); sortie.push(l); return; }
+      if (/^w:/.test(l)) { if (courante) courante.paroles.push(l.replace(/^w:\s*/, '')); return; }
+      if (/^%/.test(l) || !l.trim()) { sortie.push(l); return; }
+      ajouter(courante);
+      courante = { musique: l, paroles: [], mesures: nombreMesures(l), syllabes: notesAParoles(l, enteteCompte) };
+    });
+    ajouter(courante);
+    vider();
+    return sortie.join('\n');
+  }
+
+  /* Sous 480 px, le nom de chaque voix devant la portée se réduit à son
+     initiale (« S. » pour « Soprano ») : la place rendue va aux notes ; les
+     boutons des voix gardent le nom entier */
+  function nomsCourts(abc, largeur) {
+    if (largeur >= 480) return abc;
+    return abc.replace(/^(V:.*\bname=")([^"])[^"]*"/gm, '$1$2."');
+  }
+
   /* ABC à dessiner : sans titre ni compositeur ; avec une seule voix si
      « voix » est donné (son en-tête, ses blocs, sans %%score). Le tempo de
      la ligne Q: règle la lecture sans être dessiné (%%printtempo false, placé
@@ -267,15 +375,15 @@
       if (!w || (!force && Math.abs(w - largeur) < 8)) return;
       largeur = w;
       if (lecteur && lecteur.isPlaying()) lecteur.stop();
-      var parLigne = w < 480 ? 2 : (w < 760 ? 3 : 4);
+      var parLigne = mesuresParLigne(w, piece.abc);
       var rendu;
       try {
-        rendu = ABCJS.renderAbc(zone, abcAffiche(piece.abc, etat.voix), {
+        rendu = ABCJS.renderAbc(zone, regrouper(nomsCourts(abcAffiche(piece.abc, etat.voix), w), parLigne, notesParLigne(w)), {
           responsive: 'resize',
           add_classes: true,
+          selectTypes: false,   // pas de sélection d'abcjs (note touchée laissée en rouge)
           visualTranspose: etat.transposition,
           staffwidth: w - 10,
-          wrap: { minSpacing: 1.6, maxSpacing: 2.6, preferredMeasuresPerLine: parLigne },
           paddingtop: 0, paddingbottom: 0, paddingleft: 0, paddingright: 0,
           foregroundColor: 'currentColor',
           format: POLICES
@@ -286,6 +394,7 @@
         zone.appendChild(element('p', 'echec-polyphonique', 'La partition n’a pas pu être affichée.'));
         return;
       }
+      contenir(zone);
       lecteur = LecteurPolyphonique.brancher(zone, rendu[0], {
         id: piece.id,
         tempo: tempo.valeur,
@@ -305,6 +414,20 @@
       window.addEventListener('resize', function () { dessiner(false); });
     }
     dessiner(false);
+  }
+
+  /* Une ligne trop chargée pour la largeur déborde à droite du cadre
+     qu'abcjs donne au dessin (viewBox) : on élargit le cadre jusqu'au bout
+     du dessin, qui se réduit d'autant, au lieu d'être coupé */
+  function contenir(zone) {
+    var svg = zone.querySelector('svg');
+    if (!svg || !svg.viewBox || !svg.viewBox.baseVal || !svg.getBBox) return;
+    var vb = svg.viewBox.baseVal, bb;
+    try { bb = svg.getBBox(); } catch (e) { return; }
+    var droite = Math.ceil(bb.x + bb.width + 2);
+    if (vb.width && droite > vb.x + vb.width) {
+      svg.setAttribute('viewBox', [vb.x, vb.y, droite - vb.x, vb.height].join(' '));
+    }
   }
 
   function ligneReglage(texte, controle) {

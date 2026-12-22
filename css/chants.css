@@ -290,6 +290,17 @@ body:not(.affichage-gregorien) details.partie-gregorienne > .corps-partie-texte 
   }
 }
 
+/* Chant à plusieurs voix : compositeur au-dessus de la partition, à droite
+   comme sur une partition imprimée ; couplets écrits sous la partition */
+.auteur-chant {
+  margin: 0;
+  text-align: right;
+  font-size: 0.95rem;
+  color: var(--encre-douce);
+}
+.paroles-chant p { margin: 0 0 var(--espace-3); font-style: normal; }
+.numero-couplet { font-weight: 600; }
+
 /* Éléments propres au grégorien (data-gregorien-seul : intertitres des deux
    tons d'une antienne, texte répété sous le second ton) : masqués dans les
    affichages latin et français, latin seul, français seul */
@@ -298,7 +309,7 @@ body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
 /* Affichage « Grégorien » : un chant sans partition le dit, en encre
    douce, sous son titre (le texte reste en latin) */
 .sans-partition { display: none; }
-.affichage-gregorien .chant:not(:has(.piece-gregorienne)) .sans-partition {
+.affichage-gregorien .chant:not(:has(.piece-gregorienne, [data-polyphonie])) .sans-partition {
   display: block;
   margin: 0 0 var(--espace-3);
   font-style: italic;

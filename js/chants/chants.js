@@ -16,18 +16,23 @@
      groupe    facultatif : intertitre du sommaire (« Aspersion », « Messes »),
                écrit avant le premier chant du groupe
      la, fr    titre latin et titre français (le latin seul s'ils ne
-               diffèrent que par les accents)
+               diffèrent que par les accents) ; un chant en français n'a
+               que fr
      usage     temps ou jours où il se chante, d'après le Liber Usualis de
                1961 (« Temps pascal ») ; affiché sous le titre
      elements  liste ordonnée des éléments
 
    Un élément :
-     type      texte, rubrique, intertitre
+     type      texte, rubrique, intertitre, partition, paroles
+     piece     partition seulement : id d'une pièce de
+               js/polyphonie/chants.js (partition à plusieurs voix)
+     numero    paroles seulement : numéro du couplet (facultatif)
      missel    texte seulement : liste d'éléments de l'Ordinaire du Missel
                (leur id) ; leur latin et leur français sont repris ici, un
                élément par ligne, sans les croix (+), qui marquent le signe de
                croix du prêtre ; le signe (℣ ou ℟) d'un élément seul est repris
-     la, fr    texte seulement, sans champ missel : texte propre à la page
+     la, fr    texte seulement, sans champ missel : texte propre à la page ;
+               paroles : l'un ou l'autre (couplet écrit sous la partition)
      signe     versicule (℣) ou repons (℟)
      gregorien texte et intertitre : true pour un élément affiché seulement
                dans l'affichage « Grégorien » (second ton d'une antienne)
