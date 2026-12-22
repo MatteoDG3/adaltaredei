@@ -20,7 +20,9 @@
         rubrique qui dit de le répéter ;
      8. les points « à vérifier » : chaque élément a_verifier renvoie à un
         point Q ouvert de A_VERIFIER.md, et chaque point Q ouvert est employé
-        (sinon avertissement).
+        (sinon avertissement) ;
+     9. le rosaire (élément « mysteres ») : formule, cinq mystères par série,
+        chaque jour de la semaine à une seule série, latin et dizaine.
    ========================================================================= */
 
 'use strict';
@@ -35,7 +37,8 @@ var CHAMPS_ELEMENT = {
   texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note'],
   rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
   renvoi: ['type', 'cible', 'la', 'fr'],
-  invocations: ['type', 'lignes', 'repons']
+  invocations: ['type', 'lignes', 'repons'],
+  mysteres: ['type', 'formule', 'ordinaux', 'series', 'dizaine']
 };
 var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
 var SIGNES = ['versicule', 'repons'];
@@ -196,6 +199,76 @@ module.exports = function (erreur, avertir) {
     if (repeter === -1 || repeter > p.elements.indexOf(series[0])) erreur(ou + ' : rubrique « le répons se répète après chacune » absente avant la première série');
   }
 
+  /* ---- 4 et 6. Un élément ---- */
+  function controlerElement(el, oe) {
+      if (!CHAMPS_ELEMENT[el.type]) { erreur(oe + ' : type invalide « ' + el.type + ' »'); return; }
+      champs(el, CHAMPS_ELEMENT[el.type], oe);
+      if (el.type === 'invocations') { controlerInvocations(el, oe); return; }
+      if (el.type === 'mysteres') { controlerMysteres(el, oe); return; }
+      if (!el.fr || !String(el.fr).trim()) { erreur(oe + ' : français vide'); return; }
+      if (/\betc\b|…|\.\.\./i.test((el.la || '') + ' ' + el.fr)) erreur(oe + ' : texte abrégé');
+      if (/[✠✛]/.test((el.la || '') + el.fr)) erreur(oe + ' : croix à écrire « + » (la police n’a pas ce signe)');
+      if (el.niveau !== undefined && NIVEAUX.indexOf(el.niveau) === -1) erreur(oe + ' : niveau invalide « ' + el.niveau + ' »');
+      if (el.niveau === 'a_verifier') {
+        if (!(el.ref in ouverts)) erreur(oe + ' : point « ' + el.ref + ' » absent des points ouverts de A_VERIFIER.md');
+        else ouverts[el.ref] = true;
+      } else if (el.ref !== undefined) erreur(oe + ' : ref sans niveau a_verifier');
+
+      if (el.type === 'rubrique') {
+        if (!el.niveau) erreur(oe + ' : niveau manquant');
+        if (el.lien) {
+          var href = String(el.lien.href || '');
+          if (!el.lien.texte) erreur(oe + ' : lien sans texte');
+          if (href.charAt(0) === '#' ? !ancres[href.slice(1)] : !fs.existsSync(path.join(RACINE, href.split('#')[0]))) erreur(oe + ' : lien invalide « ' + href + ' »');
+        }
+        return;
+      }
+
+      bilan.textes++;
+      if (!el.la || !String(el.la).trim()) { erreur(oe + ' : latin vide'); return; }
+      if (el.la.split('\n').length !== el.fr.split('\n').length) erreur(oe + ' : nombre de lignes différent en latin et en français');
+      if (el.signe !== undefined && SIGNES.indexOf(el.signe) === -1) erreur(oe + ' : signe invalide « ' + el.signe + ' »');
+      controlerLatin(el.la, oe);
+      if (el.type === 'renvoi' && !PRIERES.some(function (x) { return x.prieres.some(function (y) { return y.id === el.cible; }); })) {
+        erreur(oe + ' : renvoi vers une prière absente « ' + el.cible + ' »');
+      }
+  }
+
+  /* ---- 9. Rosaire ---- */
+  function controlerMysteres(el, oe) {
+    var CLES = ['{ordinal}', '{serie}', '{mystere}', '{fruit}'];
+    ['la', 'fr'].forEach(function (langue) {
+      var f = (el.formule || {})[langue] || '';
+      CLES.forEach(function (cle) { if (f.indexOf(cle) === -1) erreur(oe + ' : formule ' + langue + ' sans ' + cle); });
+      if (!el.ordinaux || !Array.isArray(el.ordinaux[langue]) || el.ordinaux[langue].length !== 5) erreur(oe + ' : cinq ordinaux attendus en ' + langue);
+    });
+    if (el.formule && el.formule.la) controlerLatin(el.formule.la.replace(/\{[a-z]+\}/g, ''), oe + ', formule');
+    if (el.ordinaux && el.ordinaux.la) el.ordinaux.la.forEach(function (o) { controlerLatin(o, oe + ', ordinaux'); });
+    var jours = [];
+    (el.series || []).forEach(function (serie) {
+      var os = oe + ', série ' + serie.id;
+      champs(serie, ['id', 'la', 'fr', 'precision', 'jours', 'adjectif', 'mysteres'], os);
+      if (!serie.la || !serie.fr || !serie.precision || !serie.adjectif || !serie.adjectif.la || !serie.adjectif.fr) erreur(os + ' : titre, précision ou adjectif manquant');
+      else { controlerLatin(serie.la, os); controlerLatin(serie.adjectif.la, os); }
+      (serie.jours || []).forEach(function (j) {
+        if (jours.indexOf(j) !== -1 || j < 0 || j > 6) erreur(os + ' : jour ' + j + ' invalide ou déjà pris');
+        jours.push(j);
+      });
+      if (!Array.isArray(serie.mysteres) || serie.mysteres.length !== 5) { erreur(os + ' : cinq mystères attendus'); return; }
+      serie.mysteres.forEach(function (m, k) {
+        var om = os + ', mystère ' + (k + 1);
+        bilan.textes++;
+        if (m.length !== 4 || m.some(function (t) { return !t || /\betc\b|…|\.\.\.|\n/.test(t); })) { erreur(om + ' : quatre textes complets attendus'); return; }
+        controlerLatin(m[0], om);
+        controlerLatin(m[2], om + ', fruit');
+        if (!/^(de |du |des )/.test(m[3])) erreur(om + ' : fruit français à écrire avec « de »');
+      });
+    });
+    if (jours.length !== 7) erreur(oe + ' : chaque jour de la semaine doit avoir sa série (' + jours.length + ' sur 7)');
+    if (!Array.isArray(el.dizaine) || !el.dizaine.length) erreur(oe + ' : dizaine vide');
+    else el.dizaine.forEach(function (d, i) { controlerElement(d, oe + ', dizaine ' + (i + 1)); });
+  }
+
   /* ---- 4 et 6. Prières ---- */
   PRIERES.forEach(function (r) {
     bilan.rubriques++;
@@ -209,41 +282,9 @@ module.exports = function (erreur, avertir) {
       if (!p.la || !p.fr) erreur(ou + ' : titre latin ou français manquant');
       else controlerLatin(p.la, ou + ', titre');
       if (!p.origine || !p.origine.la || !p.origine.fr) erreur(ou + ' : origine du latin ou du français non renseignée');
-      if (!p.elements || !p.elements.some(function (el) { return el.type === 'texte'; })) { erreur(ou + ' : aucun texte'); return; }
+      if (!p.elements || !p.elements.some(function (el) { return el.type === 'texte' || el.type === 'mysteres'; })) { erreur(ou + ' : aucun texte'); return; }
 
-      p.elements.forEach(function (el, i) {
-        var oe = ou + ', élément ' + (i + 1);
-        if (!CHAMPS_ELEMENT[el.type]) { erreur(oe + ' : type invalide « ' + el.type + ' »'); return; }
-        champs(el, CHAMPS_ELEMENT[el.type], oe);
-        if (el.type === 'invocations') { controlerInvocations(el, oe); return; }
-        if (!el.fr || !String(el.fr).trim()) { erreur(oe + ' : français vide'); return; }
-        if (/\betc\b|…|\.\.\./i.test((el.la || '') + ' ' + el.fr)) erreur(oe + ' : texte abrégé');
-        if (/[✠✛]/.test((el.la || '') + el.fr)) erreur(oe + ' : croix à écrire « + » (la police n’a pas ce signe)');
-        if (el.niveau !== undefined && NIVEAUX.indexOf(el.niveau) === -1) erreur(oe + ' : niveau invalide « ' + el.niveau + ' »');
-        if (el.niveau === 'a_verifier') {
-          if (!(el.ref in ouverts)) erreur(oe + ' : point « ' + el.ref + ' » absent des points ouverts de A_VERIFIER.md');
-          else ouverts[el.ref] = true;
-        } else if (el.ref !== undefined) erreur(oe + ' : ref sans niveau a_verifier');
-
-        if (el.type === 'rubrique') {
-          if (!el.niveau) erreur(oe + ' : niveau manquant');
-          if (el.lien) {
-            var href = String(el.lien.href || '');
-            if (!el.lien.texte) erreur(oe + ' : lien sans texte');
-            if (href.charAt(0) === '#' ? !ancres[href.slice(1)] : !fs.existsSync(path.join(RACINE, href.split('#')[0]))) erreur(oe + ' : lien invalide « ' + href + ' »');
-          }
-          return;
-        }
-
-        bilan.textes++;
-        if (!el.la || !String(el.la).trim()) { erreur(oe + ' : latin vide'); return; }
-        if (el.la.split('\n').length !== el.fr.split('\n').length) erreur(oe + ' : nombre de lignes différent en latin et en français');
-        if (el.signe !== undefined && SIGNES.indexOf(el.signe) === -1) erreur(oe + ' : signe invalide « ' + el.signe + ' »');
-        controlerLatin(el.la, oe);
-        if (el.type === 'renvoi' && !PRIERES.some(function (x) { return x.prieres.some(function (y) { return y.id === el.cible; }); })) {
-          erreur(oe + ' : renvoi vers une prière absente « ' + el.cible + ' »');
-        }
-      });
+      p.elements.forEach(function (el, i) { controlerElement(el, ou + ', élément ' + (i + 1)); });
       if (r.id === 'litanies') controlerLitanie(p, ou);
     });
   });

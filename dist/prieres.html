@@ -1129,6 +1129,14 @@ div.fenetre {
 .invocations .bilingue { margin-bottom: var(--espace-1); }
 .invocations .bilingue > [lang="fr"] { margin-top: 0; }
 
+/* Rosaire : deux menus (série, mystère), puis la dizaine */
+.choix-mysteres { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-3); margin-bottom: var(--espace-2); }
+.choix-mysteres p { display: flex; flex-direction: column; flex: 1 1 16rem; margin: 0; }
+.choix-mysteres select { width: 100%; }
+.mysteres { scroll-margin-top: var(--espace-3); }
+.suite-mysteres { margin: var(--espace-2) 0 0; }
+.suite-mysteres .bouton { display: inline-flex; align-items: center; text-decoration: none; }
+
 /* Prière appelée par une autre : lien vers son texte */
 .lien-priere { display: inline-block; padding: 0.3em 0; }
 
@@ -1145,6 +1153,7 @@ div.fenetre {
 @media print {
   .retour-sommaire { display: none; }
   .lien-priere { padding: 0; }
+  .suite-mysteres { display: none; }
 }
 
 </style>
@@ -1861,6 +1870,182 @@ var PRIERES_JOUR_ET_ANNEE = (function () {
           { type: 'texte',
             la: 'In te, Dómine, sperávi : non confúndar in ætérnum.',
             fr: 'J’ai espéré en vous, Seigneur ; je ne serai pas confondu à jamais.' }
+        ]
+      }
+    ]
+  };
+})();
+
+</script>
+  <script>
+/* ---- js/prieres/rosaire.js ---- */
+/* =========================================================================
+   rosaire.js — Rosaire
+   -------------------------------------------------------------------------
+   Définit PRIERES_ROSAIRE, une rubrique de la page des Prières.
+   Le format des données est décrit dans js/prieres/prieres.js ; l'élément
+   « mysteres » (choix des mystères par deux menus) y est décrit aussi.
+
+   Sources : document transmis par l'utilisateur, modifié et corrigé à sa
+   demande (structure, intentions, énoncés des mystères, fruits, formule
+   d'annonce, O Iesu, O María) ; mystères recoupés avec le Catechismus
+   catholicus de Gasparri (1930) ; Deus, in adiutórium et Laus tibi :
+   bréviaire romain ; oraison Deus, cuius Unigénitus : Missel de 1962, au
+   7 octobre, relevée sur l'image de la page ; versets, Sancte Míchaël et
+   Cor Iesu : prières après la messe basse (Ordinaire du Missel du site).
+   Répartition des jours : celle d'avant 2002 ; mystères lumineux en option.
+   ========================================================================= */
+
+var PRIERES_ROSAIRE = (function () {
+  'use strict';
+
+  /* ---- Écriture abrégée des éléments ---- */
+  function rubrique(fr, niveau) { return { type: 'rubrique', niveau: niveau || 'rubrique', fr: fr }; }
+  function texte(la, fr) { return { type: 'texte', la: la, fr: fr }; }
+  function verset(la, fr) { return { type: 'texte', signe: 'versicule', la: la, fr: fr }; }
+  function repons(la, fr) { return { type: 'texte', signe: 'repons', la: la, fr: fr }; }
+  function renvoi(cible, la, fr) { return { type: 'renvoi', cible: cible, la: la, fr: fr }; }
+
+  var AMEN = repons('Amen.', 'Ainsi soit-il.');
+  var PATER = renvoi('pater-noster', 'Pater noster.', 'Notre Père.');
+  var GLORIA = renvoi('gloria-patri', 'Glória Patri.', 'Gloire au Père.');
+
+  return {
+    id: 'rosaire',
+    fr: 'Rosaire',
+    prieres: [
+      {
+        id: 'rosaire-debut',
+        la: 'Inítium Rosárii',
+        fr: 'Début du rosaire',
+        origine: {
+          la: 'versets : bréviaire romain (ordinaire de l’office) ; intentions : document transmis, corrigé',
+          fr: 'versets : version traditionnelle ; intentions : rédigé pour le site'
+        },
+        elements: [
+          rubrique('Le rosaire compte quinze dizaines, en trois chapelets de cinq : mystères joyeux, douloureux et glorieux. On dit le plus souvent un chapelet, en commençant par les prières qui suivent.', 'usage_courant'),
+          verset('+ Deus, in adiutórium meum inténde.', '+ Ô Dieu, venez à mon aide.'),
+          repons('Dómine, ad adiuvándum me festína.', 'Seigneur, hâtez-vous de me secourir.'),
+          GLORIA,
+          texte('Allelúia.', 'Alléluia.'),
+          rubrique('De la Septuagésime au Samedi saint, au lieu d’*Allelúia* :'),
+          texte('Laus tibi, Dómine, Rex ætérnæ glóriæ.', 'Louange à vous, Seigneur, Roi de l’éternelle gloire.'),
+          rubrique('Sur la croix du chapelet :', 'usage_courant'),
+          renvoi('symbole-des-apotres', 'Credo in Deum.', 'Je crois en Dieu.'),
+          renvoi('pater-noster', 'Ad mentem Summi Pontíficis : Pater noster.', 'Aux intentions du Souverain Pontife : Notre Père.'),
+          renvoi('ave-maria', 'Pro fide fidélium : Ave María.', 'Pour la foi des fidèles : Je vous salue, Marie.'),
+          renvoi('ave-maria', 'Pro spe fidélium : Ave María.', 'Pour l’espérance des fidèles : Je vous salue, Marie.'),
+          renvoi('ave-maria', 'Pro caritáte fidélium : Ave María.', 'Pour la charité des fidèles : Je vous salue, Marie.'),
+          GLORIA
+        ]
+      },
+      {
+        id: 'rosaire-mysteres',
+        la: 'Mystéria Rosárii',
+        fr: 'Les mystères',
+        origine: {
+          la: 'énoncés des mystères, fruits, formule d’annonce et O Iesu : document transmis, corrigé (mystères recoupés avec le Catechismus de Gasparri, 1930)',
+          fr: 'rédigé pour le site'
+        },
+        elements: [
+          rubrique('À chaque dizaine, on annonce le mystère, puis on dit un *Pater*, dix *Ave* et un *Glória Patri*, en méditant le mystère.'),
+          rubrique('Mystères selon le jour : joyeux le lundi et le jeudi, douloureux le mardi et le vendredi, glorieux le mercredi, le samedi et le dimanche. La page propose ceux du jour, d’après la date de l’appareil ; les menus permettent d’en choisir d’autres. Les mystères lumineux, ajoutés en 2002, ne font pas partie du rosaire de 1962 : ils sont proposés en option. Le fruit de chaque mystère est celui que donne l’usage.', 'usage_courant'),
+          {
+            type: 'mysteres',
+            formule: {
+              la: 'In {ordinal} mystério {serie} considerátur {mystere} ; exorámus te, Dómine, per hoc mystérium, pro fructu {fruit}.',
+              fr: 'Au {ordinal} mystère {serie}, nous contemplons {mystere} ; par ce mystère, Seigneur, nous vous demandons le fruit {fruit}.'
+            },
+            ordinaux: {
+              la: ['primo', 'secúndo', 'tértio', 'quarto', 'quinto'],
+              fr: ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième']
+            },
+            /* Chaque mystère : [énoncé latin, énoncé français, fruit latin
+               (génitif), fruit français (avec « de »)] */
+            series: [
+              {
+                id: 'joyeux', la: 'Mystéria gaudiósa', fr: 'Mystères joyeux', precision: 'lundi et jeudi', jours: [1, 4],
+                adjectif: { la: 'gaudióso', fr: 'joyeux' },
+                mysteres: [
+                  ['Annuntiátio Archángeli Gabriélis beátæ Maríæ Vírgini', 'l’Annonciation de l’archange Gabriel à la bienheureuse Vierge Marie', 'humilitátis', 'de l’humilité'],
+                  ['Visitátio beátæ Maríæ Vírginis', 'la Visitation de la bienheureuse Vierge Marie', 'caritátis erga próximum', 'de la charité envers le prochain'],
+                  ['Natívitas Dómini nostri Iesu Christi', 'la Nativité de notre Seigneur Jésus-Christ', 'paupertátis spíritus', 'de la pauvreté d’esprit'],
+                  ['Præsentátio Dómini nostri Iesu Christi in templo', 'la Présentation de notre Seigneur Jésus-Christ au Temple', 'obœdiéntiæ et puritátis', 'de l’obéissance et de la pureté'],
+                  ['Invéntio Dómini nostri Iesu Christi in templo', 'le Recouvrement de notre Seigneur Jésus-Christ au Temple', 'quæréndi Deum in ómnibus', 'de la recherche de Dieu en toutes choses']
+                ]
+              },
+              {
+                id: 'douloureux', la: 'Mystéria dolorósa', fr: 'Mystères douloureux', precision: 'mardi et vendredi', jours: [2, 5],
+                adjectif: { la: 'doloróso', fr: 'douloureux' },
+                mysteres: [
+                  ['Agonía Dómini nostri Iesu Christi in horto Gethsémani', 'l’Agonie de notre Seigneur Jésus-Christ au jardin de Gethsémani', 'contritiónis peccatórum nostrórum', 'de la contrition de nos péchés'],
+                  ['Flagellátio Dómini nostri Iesu Christi', 'la Flagellation de notre Seigneur Jésus-Christ', 'mortificatiónis sénsuum', 'de la mortification des sens'],
+                  ['Coronátio spínea Dómini nostri Iesu Christi', 'le Couronnement d’épines de notre Seigneur Jésus-Christ', 'mortificatiónis amóris próprii', 'de la mortification de l’amour-propre'],
+                  ['Via Crucis Dómini nostri Iesu Christi', 'le Chemin de croix de notre Seigneur Jésus-Christ', 'patiéntiæ in advérsis', 'de la patience dans les épreuves'],
+                  ['Crucifíxio et mors Dómini nostri Iesu Christi', 'le Crucifiement et la mort de notre Seigneur Jésus-Christ', 'amóris sacratíssimi Cordis Iesu', 'de l’amour du très saint Cœur de Jésus']
+                ]
+              },
+              {
+                id: 'glorieux', la: 'Mystéria gloriósa', fr: 'Mystères glorieux', precision: 'mercredi, samedi et dimanche', jours: [3, 6, 0],
+                adjectif: { la: 'glorióso', fr: 'glorieux' },
+                mysteres: [
+                  ['Resurréctio Dómini nostri Iesu Christi', 'la Résurrection de notre Seigneur Jésus-Christ', 'fídei', 'de la foi'],
+                  ['Ascénsio Dómini nostri Iesu Christi in cælum', 'l’Ascension de notre Seigneur Jésus-Christ au ciel', 'desidérii cæli', 'du désir du ciel'],
+                  ['Descénsus Spíritus Sancti Parácliti', 'la Descente du Saint-Esprit Paraclet', 'donórum Spíritus Sancti', 'des dons du Saint-Esprit'],
+                  ['Assúmptio beátæ Maríæ Vírginis in cælum', 'l’Assomption de la bienheureuse Vierge Marie au ciel', 'grátiæ bonæ mortis', 'de la grâce d’une bonne mort'],
+                  ['Coronátio beátæ Maríæ Vírginis in cælo', 'le Couronnement de la bienheureuse Vierge Marie au ciel', 'fidúciæ in María et devotiónis erga ipsam', 'de la confiance en Marie et de la dévotion envers elle']
+                ]
+              },
+              {
+                id: 'lumineux', la: 'Mystéria luminósa', fr: 'Mystères lumineux', precision: 'ajoutés en 2002', jours: [],
+                adjectif: { la: 'luminóso', fr: 'lumineux' },
+                mysteres: [
+                  ['Baptísmus Dómini nostri Iesu Christi in Iordáne', 'le Baptême de notre Seigneur Jésus-Christ au Jourdain', 'grátiæ baptismális', 'de la grâce du baptême'],
+                  ['Miráculum Dómini nostri Iesu Christi in núptiis Canæ', 'le Miracle de notre Seigneur Jésus-Christ aux noces de Cana', 'fidúciæ in Deo', 'de la confiance en Dieu'],
+                  ['Prædicátio regni Dei', 'la Prédication du royaume de Dieu', 'conversiónis', 'de la conversion'],
+                  ['Transfigurátio Dómini nostri Iesu Christi', 'la Transfiguration de notre Seigneur Jésus-Christ', 'grátiæ vitæ interióris', 'de la grâce d’une vie intérieure'],
+                  ['Institútio sanctíssimæ Eucharístiæ', 'l’Institution de la très sainte Eucharistie', 'amóris erga sanctíssimam Eucharístiam', 'de l’amour de la très sainte Eucharistie']
+                ]
+              }
+            ],
+            /* Ce qui suit l'annonce, à chaque dizaine */
+            dizaine: [
+              PATER,
+              rubrique('Dix fois :'),
+              renvoi('ave-maria', 'Ave María.', 'Je vous salue, Marie.'),
+              GLORIA,
+              rubrique('On ajoute souvent la prière demandée à Fatima (1917) :', 'usage_courant'),
+              texte('O Iesu, dimítte nobis débita nostra, líbera nos ab igne inférni, deduc in cælum omnes ánimas, præsértim illas quæ máxime índigent misericórdia tua.',
+                'Ô Jésus, pardonnez-nous nos péchés, préservez-nous du feu de l’enfer, conduisez au ciel toutes les âmes, surtout celles qui ont le plus besoin de votre miséricorde.')
+            ]
+          }
+        ]
+      },
+      {
+        id: 'rosaire-fin',
+        la: 'Conclúsio Rosárii',
+        fr: 'Fin du rosaire',
+        origine: {
+          la: 'O María : document transmis, accentué (invocation indulgenciée en 1884, donnée en italien par l’Enchiridion de 1952) ; oraison : Missel romain de 1962, 7 octobre (relevé sur l’image de la page) ; versets, Sancte Míchaël, Cor Iesu : prières après la messe basse, Missel de 1962 (Ordinaire du site) ; Fidélium ánimæ : Rituel (bénédiction de la table du site)',
+          fr: 'O Marie : version traditionnelle ; versets, Sancte Míchaël, Cor Iesu, Fidélium : français du site ; oraison : rédigé pour le site'
+        },
+        elements: [
+          rubrique('Après la dernière dizaine, trois fois :', 'usage_courant'),
+          verset('O María, concépta sine peccáto.', 'Ô Marie, conçue sans péché.'),
+          repons('Ora pro nobis, qui ad te confúgimus.', 'Priez pour nous qui avons recours à vous.'),
+          renvoi('salve-regina', 'Salve, Regína.', 'Salut, ô notre Reine.'),
+          verset('Ora pro nobis, sancta Dei Génitrix.', 'Priez pour nous, sainte Mère de Dieu.'),
+          repons('Ut digni efficiámur promissiónibus Christi.', 'Afin que nous devenions dignes des promesses du Christ.'),
+          texte('Orémus.\nDeus, cuius Unigénitus per vitam, mortem et resurrectiónem suam nobis salútis ætérnæ prǽmia comparávit : concéde, quǽsumus ; ut, hæc mystéria sacratíssimo beátæ Maríæ Vírginis Rosário recoléntes, et imitémur quod cóntinent, et quod promíttunt, assequámur. Per eúndem Christum Dóminum nostrum.',
+            'Prions.\nÔ Dieu, dont le Fils unique, par sa vie, sa mort et sa résurrection, nous a acquis les récompenses du salut éternel, accordez-nous, nous vous en prions, qu’en honorant ces mystères par le très saint Rosaire de la bienheureuse Vierge Marie, nous imitions ce qu’ils contiennent et obtenions ce qu’ils promettent. Par le même Jésus-Christ notre Seigneur.'),
+          AMEN,
+          texte('Sancte Míchaël Archángele, defénde nos in prǽlio ; contra nequítiam et insídias diáboli esto præsídium. Ímperet illi Deus, súpplices deprecámur : tuque, Princeps milítiæ cæléstis, Sátanam aliósque spíritus malígnos, qui ad perditiónem animárum pervagántur in mundo, divína virtúte in inférnum detrúde. Amen.',
+            'Saint Michel archange, défendez-nous dans le combat ; soyez notre secours contre la malice et les embûches du démon. Que Dieu lui commande, nous vous en supplions ; et vous, Prince de la milice céleste, par la puissance divine, repoussez en enfer Satan et les autres esprits mauvais qui rôdent dans le monde pour la perte des âmes. Ainsi soit-il.'),
+          rubrique('Trois fois :', 'usage_courant'),
+          verset('Cor Iesu sacratíssimum.', 'Cœur sacré de Jésus.'),
+          repons('Miserére nobis.', 'Ayez pitié de nous.'),
+          verset('Fidélium ánimæ per misericórdiam Dei requiéscant in pace.', 'Que les âmes des fidèles défunts, par la miséricorde de Dieu, reposent en paix.'),
+          AMEN
         ]
       }
     ]
@@ -3791,7 +3976,7 @@ var PRIERES_BENEDICTIONS = (function () {
      elements  liste ordonnée des éléments
 
    Un élément (mêmes champs que dans le Missel, .claude/rules/missel.md) :
-     type      texte, rubrique, renvoi, invocations
+     type      texte, rubrique, renvoi, invocations, mysteres
      signe     versicule (℣) ou repons (℟)
      la, fr    latin et français, le même nombre de lignes (« \n ») ;
                une rubrique n'a que fr
@@ -3807,12 +3992,24 @@ var PRIERES_BENEDICTIONS = (function () {
      note      facultative
      lien      facultatif, pour une rubrique : { href, texte }
 
+   L'élément « mysteres » (rosaire) : deux menus choisissent la série et le
+   mystère ; la page affiche l'annonce du mystère, puis la dizaine.
+     formule   { la, fr } : annonce, avec {ordinal}, {serie}, {mystere} et
+               {fruit} à remplacer
+     ordinaux  { la: [5], fr: [5] }
+     series    liste : { id, la, fr, precision (entre parenthèses dans le
+               menu), jours (0 = dimanche ; série proposée ces jours-là),
+               adjectif: { la, fr }, mysteres : cinq [énoncé latin, énoncé
+               français, fruit latin, fruit français] }
+     dizaine   éléments dits après l'annonce, à chaque mystère
+
    Conventions d'écriture : celles de js/donnees-missel/ordinaire.js.
    ========================================================================= */
 
 var PRIERES = [
   PRIERES_USUELLES,
   PRIERES_JOUR_ET_ANNEE,
+  PRIERES_ROSAIRE,
   PRIERES_LITANIES,
   PRIERES_PENITENCE,
   PRIERES_COMMUNION,
@@ -3966,7 +4163,9 @@ var Textes = (function () {
      3. applique l'affichage choisi (latin et français, latin seul, français
         seul) et le mémorise (localStorage, dans un try/catch) ;
      4. ouvre dans une fenêtre une prière appelée par une autre (l'Ave Maria
-        de l'Angélus).
+        de l'Angélus) ;
+     5. rosaire : affiche le mystère choisi dans les deux menus (série du jour
+        par défaut, d'après l'horloge de l'appareil) et sa dizaine.
    Aucun texte liturgique ici : tout vient des fichiers de données. La mise en
    forme des textes est dans js/textes.js, partagé avec le Missel.
    ========================================================================= */
@@ -4027,14 +4226,104 @@ var Textes = (function () {
     }).join('') + '</div>';
   }
 
-  function rendreElements(priere) {
-    return priere.elements.map(function (el) {
+  /* ---------------------------------------------------------------------
+     Rosaire : choix des mystères (élément « mysteres »)
+     --------------------------------------------------------------------- */
+  var MYSTERES = [];   // éléments « mysteres » de la page, par numéro
+
+  /* Série proposée aujourd'hui (jours : 0 = dimanche), sinon la première */
+  function serieDuJour(el) {
+    var jour = new Date().getDay();
+    for (var i = 0; i < el.series.length; i++) {
+      if (el.series[i].jours.indexOf(jour) !== -1) return i;
+    }
+    return 0;
+  }
+
+  function optionsMysteres(serie, choisi) {
+    return serie.mysteres.map(function (m, i) {
+      var nom = m[1].charAt(0).toUpperCase() + m[1].slice(1);
+      return '<option value="' + i + '"' + (i === choisi ? ' selected' : '') + '>' + (i + 1) + '. ' + echapper(nom) + '</option>';
+    }).join('');
+  }
+
+  /* Annonce du mystère (formule des données), puis la dizaine ; au dernier
+     mystère, un lien mène à la fin du rosaire */
+  function rendreDizaine(el, s, m) {
+    var serie = el.series[s], mystere = serie.mysteres[m];
+    function annonce(langue, k) {
+      return el.formule[langue]
+        .replace('{ordinal}', el.ordinaux[langue][m])
+        .replace('{serie}', serie.adjectif[langue])
+        .replace('{mystere}', mystere[k])
+        .replace('{fruit}', mystere[k + 2]);
+    }
+    var suite = m < serie.mysteres.length - 1
+      ? '<button type="button" class="bouton" data-suivant>Mystère suivant</button>'
+      : '<a class="bouton" href="#rosaire-fin">Fin du rosaire</a>';
+    return Textes.rendreTexte({ type: 'texte', la: annonce('la', 0), fr: annonce('fr', 1) }, '') +
+      rendreListe(el.dizaine) +
+      '<p class="suite-mysteres">' + suite + '</p>';
+  }
+
+  function rendreMysteres(el) {
+    var n = MYSTERES.length, s = serieDuJour(el);
+    MYSTERES.push(el);
+    var series = el.series.map(function (serie, i) {
+      return '<option value="' + i + '"' + (i === s ? ' selected' : '') + '>' +
+        echapper(serie.fr) + ' (' + echapper(serie.precision) + ')</option>';
+    }).join('');
+    return '<div class="element mysteres" data-mysteres="' + n + '">' +
+      '<div class="choix-mysteres">' +
+        '<p><label class="petites-capitales" for="choix-serie-' + n + '">Mystères</label>' +
+        '<select id="choix-serie-' + n + '" data-serie>' + series + '</select></p>' +
+        '<p><label class="petites-capitales" for="choix-mystere-' + n + '">Mystère</label>' +
+        '<select id="choix-mystere-' + n + '" data-mystere>' + optionsMysteres(el.series[s], 0) + '</select></p>' +
+      '</div>' +
+      '<div class="dizaine">' + rendreDizaine(el, s, 0) + '</div></div>';
+  }
+
+  /* Un menu change, ou « Mystère suivant » : la dizaine est refaite */
+  function brancherMysteres() {
+    var contenu = $('contenu-prieres');
+    function afficher(bloc, mystereSuivant) {
+      var el = MYSTERES[+bloc.getAttribute('data-mysteres')];
+      var choixSerie = bloc.querySelector('[data-serie]'), choixMystere = bloc.querySelector('[data-mystere]');
+      var s = +choixSerie.value, m = +choixMystere.value;
+      if (mystereSuivant === 'serie') {
+        m = 0;
+        choixMystere.innerHTML = optionsMysteres(el.series[s], 0);
+      } else if (mystereSuivant) {
+        m = Math.min(m + 1, el.series[s].mysteres.length - 1);
+        choixMystere.value = String(m);
+      }
+      bloc.querySelector('.dizaine').innerHTML = rendreDizaine(el, s, m);
+    }
+    contenu.addEventListener('change', function (e) {
+      var bloc = e.target.closest('[data-mysteres]');
+      if (!bloc) return;
+      afficher(bloc, e.target.hasAttribute('data-serie') ? 'serie' : false);
+    });
+    contenu.addEventListener('click', function (e) {
+      var bouton = e.target.closest('[data-suivant]');
+      if (!bouton) return;
+      var bloc = bouton.closest('[data-mysteres]');
+      afficher(bloc, true);
+      bloc.scrollIntoView();
+    });
+  }
+
+  function rendreListe(elements) {
+    return elements.map(function (el) {
       if (el.type === 'rubrique') return Textes.rendreRubrique(el);
       if (el.type === 'renvoi') return rendreRenvoi(el);
       if (el.type === 'invocations') return rendreInvocations(el);
+      if (el.type === 'mysteres') return rendreMysteres(el);
       return Textes.rendreTexte(el, '');
     }).join('');
   }
+
+  function rendreElements(priere) { return rendreListe(priere.elements); }
 
   /* Titre français suivi du titre latin, sauf s'ils ne diffèrent que par les
      accents (« Regina cæli ») */
@@ -4128,6 +4417,7 @@ var Textes = (function () {
   rendrePage();
   brancherReglages();
   brancherFenetre();
+  brancherMysteres();
   appliquerAffichage();
   allerALAncre();
 

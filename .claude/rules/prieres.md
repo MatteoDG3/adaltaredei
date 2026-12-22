@@ -21,8 +21,8 @@ La page `prieres.html` donne les prières du chrétien et du prêtre en latin et
 | 2 | prières usuelles, Veni Creator, Te Deum | validée le 21/12 |
 | 3 | litanies, dont celle de saint Michel | publiée le 21/12 |
 | 4 | pénitence, communion (4a, publiée le 22/12) ; prières du prêtre : préparation et vêture (4b1, publiée le 22/12), action de grâces (4b2, publiée le 22/12) | publiée |
-| 5 | bénédictions : toute chose, eau, cierges, nourriture, maisons, véhicule (5a, publiée le 22/12) ; croix, image, chapelets, scapulaires (5b, livrée le 22/12) | livrée |
-| 6 | rosaire, examen de conscience relu, relecture d'ensemble | à venir |
+| 5 | bénédictions : toute chose, eau, cierges, nourriture, maisons, véhicule (5a, publiée le 22/12) ; croix, image, chapelets, scapulaires (5b, publiée le 22/12) | publiée |
+| 6 | rosaire (6a, livrée le 22/12) ; examen de conscience relu (6b) ; relecture d'ensemble (6c) | en cours |
 
 Une phase par échange, validée par l'utilisateur. Une prière dont le document ou la relecture manque est sautée, sans entrée vide ni « à venir » sur la page, et notée dans `SUIVI.md`.
 
@@ -30,7 +30,7 @@ Une phase par échange, validée par l'utilisateur. Une prière dont le document
 
 1. Prières usuelles : signe de croix, Pater, Ave, Gloria Patri, Symbole des Apôtres, actes de foi, d'espérance, de charité et de contrition, Angele Dei, Sub tuum, Memorare, Salve Regina, prière pour les défunts (De profundis), avant et après le repas, bénédiction de la table.
 2. Au fil du jour et de l'année : Angélus, Regina cæli, Veni Creator, Te Deum.
-3. Rosaire.
+3. Rosaire : début (versets de l'office, Credo, Pater et trois Ave aux intentions), mystères (élément `mysteres` : deux menus, série du jour par défaut d'après l'horloge de l'appareil ; annonce, Pater, dix Ave, Gloria, O Iesu), fin (O María trois fois, Salve Regina, oraison du 7 octobre, saint Michel, Cor Iesu, Fidélium). Énoncés et fruits corrigés d'après le document transmis ; Fatima et fruits classés « usage courant ».
 4. Litanies : Saint Nom de Jésus, Sacré-Cœur, Précieux Sang, Sainte Vierge, saint Michel, saint Joseph, tous les Saints.
 5. Sacrement de pénitence : avant la confession, manière de se confesser, absolution (paroles du prêtre seul), après la confession ; l'examen de conscience viendra en phase 6.
 6. Sainte communion : avant la communion et action de grâces de saint Thomas, Ánima Christi, En ego, Adoro te, O salutaris, Tantum ergo (verset et oraison du Saint-Sacrement). Prières du prêtre : renvoi à ces prières plutôt que copie.

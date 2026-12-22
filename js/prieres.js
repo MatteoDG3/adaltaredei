@@ -7,7 +7,9 @@
      3. applique l'affichage choisi (latin et français, latin seul, français
         seul) et le mémorise (localStorage, dans un try/catch) ;
      4. ouvre dans une fenêtre une prière appelée par une autre (l'Ave Maria
-        de l'Angélus).
+        de l'Angélus) ;
+     5. rosaire : affiche le mystère choisi dans les deux menus (série du jour
+        par défaut, d'après l'horloge de l'appareil) et sa dizaine.
    Aucun texte liturgique ici : tout vient des fichiers de données. La mise en
    forme des textes est dans js/textes.js, partagé avec le Missel.
    ========================================================================= */
@@ -68,14 +70,104 @@
     }).join('') + '</div>';
   }
 
-  function rendreElements(priere) {
-    return priere.elements.map(function (el) {
+  /* ---------------------------------------------------------------------
+     Rosaire : choix des mystères (élément « mysteres »)
+     --------------------------------------------------------------------- */
+  var MYSTERES = [];   // éléments « mysteres » de la page, par numéro
+
+  /* Série proposée aujourd'hui (jours : 0 = dimanche), sinon la première */
+  function serieDuJour(el) {
+    var jour = new Date().getDay();
+    for (var i = 0; i < el.series.length; i++) {
+      if (el.series[i].jours.indexOf(jour) !== -1) return i;
+    }
+    return 0;
+  }
+
+  function optionsMysteres(serie, choisi) {
+    return serie.mysteres.map(function (m, i) {
+      var nom = m[1].charAt(0).toUpperCase() + m[1].slice(1);
+      return '<option value="' + i + '"' + (i === choisi ? ' selected' : '') + '>' + (i + 1) + '. ' + echapper(nom) + '</option>';
+    }).join('');
+  }
+
+  /* Annonce du mystère (formule des données), puis la dizaine ; au dernier
+     mystère, un lien mène à la fin du rosaire */
+  function rendreDizaine(el, s, m) {
+    var serie = el.series[s], mystere = serie.mysteres[m];
+    function annonce(langue, k) {
+      return el.formule[langue]
+        .replace('{ordinal}', el.ordinaux[langue][m])
+        .replace('{serie}', serie.adjectif[langue])
+        .replace('{mystere}', mystere[k])
+        .replace('{fruit}', mystere[k + 2]);
+    }
+    var suite = m < serie.mysteres.length - 1
+      ? '<button type="button" class="bouton" data-suivant>Mystère suivant</button>'
+      : '<a class="bouton" href="#rosaire-fin">Fin du rosaire</a>';
+    return Textes.rendreTexte({ type: 'texte', la: annonce('la', 0), fr: annonce('fr', 1) }, '') +
+      rendreListe(el.dizaine) +
+      '<p class="suite-mysteres">' + suite + '</p>';
+  }
+
+  function rendreMysteres(el) {
+    var n = MYSTERES.length, s = serieDuJour(el);
+    MYSTERES.push(el);
+    var series = el.series.map(function (serie, i) {
+      return '<option value="' + i + '"' + (i === s ? ' selected' : '') + '>' +
+        echapper(serie.fr) + ' (' + echapper(serie.precision) + ')</option>';
+    }).join('');
+    return '<div class="element mysteres" data-mysteres="' + n + '">' +
+      '<div class="choix-mysteres">' +
+        '<p><label class="petites-capitales" for="choix-serie-' + n + '">Mystères</label>' +
+        '<select id="choix-serie-' + n + '" data-serie>' + series + '</select></p>' +
+        '<p><label class="petites-capitales" for="choix-mystere-' + n + '">Mystère</label>' +
+        '<select id="choix-mystere-' + n + '" data-mystere>' + optionsMysteres(el.series[s], 0) + '</select></p>' +
+      '</div>' +
+      '<div class="dizaine">' + rendreDizaine(el, s, 0) + '</div></div>';
+  }
+
+  /* Un menu change, ou « Mystère suivant » : la dizaine est refaite */
+  function brancherMysteres() {
+    var contenu = $('contenu-prieres');
+    function afficher(bloc, mystereSuivant) {
+      var el = MYSTERES[+bloc.getAttribute('data-mysteres')];
+      var choixSerie = bloc.querySelector('[data-serie]'), choixMystere = bloc.querySelector('[data-mystere]');
+      var s = +choixSerie.value, m = +choixMystere.value;
+      if (mystereSuivant === 'serie') {
+        m = 0;
+        choixMystere.innerHTML = optionsMysteres(el.series[s], 0);
+      } else if (mystereSuivant) {
+        m = Math.min(m + 1, el.series[s].mysteres.length - 1);
+        choixMystere.value = String(m);
+      }
+      bloc.querySelector('.dizaine').innerHTML = rendreDizaine(el, s, m);
+    }
+    contenu.addEventListener('change', function (e) {
+      var bloc = e.target.closest('[data-mysteres]');
+      if (!bloc) return;
+      afficher(bloc, e.target.hasAttribute('data-serie') ? 'serie' : false);
+    });
+    contenu.addEventListener('click', function (e) {
+      var bouton = e.target.closest('[data-suivant]');
+      if (!bouton) return;
+      var bloc = bouton.closest('[data-mysteres]');
+      afficher(bloc, true);
+      bloc.scrollIntoView();
+    });
+  }
+
+  function rendreListe(elements) {
+    return elements.map(function (el) {
       if (el.type === 'rubrique') return Textes.rendreRubrique(el);
       if (el.type === 'renvoi') return rendreRenvoi(el);
       if (el.type === 'invocations') return rendreInvocations(el);
+      if (el.type === 'mysteres') return rendreMysteres(el);
       return Textes.rendreTexte(el, '');
     }).join('');
   }
+
+  function rendreElements(priere) { return rendreListe(priere.elements); }
 
   /* Titre français suivi du titre latin, sauf s'ils ne diffèrent que par les
      accents (« Regina cæli ») */
@@ -169,6 +261,7 @@
   rendrePage();
   brancherReglages();
   brancherFenetre();
+  brancherMysteres();
   appliquerAffichage();
   allerALAncre();
 

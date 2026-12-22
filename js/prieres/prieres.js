@@ -17,7 +17,7 @@
      elements  liste ordonnée des éléments
 
    Un élément (mêmes champs que dans le Missel, .claude/rules/missel.md) :
-     type      texte, rubrique, renvoi, invocations
+     type      texte, rubrique, renvoi, invocations, mysteres
      signe     versicule (℣) ou repons (℟)
      la, fr    latin et français, le même nombre de lignes (« \n ») ;
                une rubrique n'a que fr
@@ -33,12 +33,24 @@
      note      facultative
      lien      facultatif, pour une rubrique : { href, texte }
 
+   L'élément « mysteres » (rosaire) : deux menus choisissent la série et le
+   mystère ; la page affiche l'annonce du mystère, puis la dizaine.
+     formule   { la, fr } : annonce, avec {ordinal}, {serie}, {mystere} et
+               {fruit} à remplacer
+     ordinaux  { la: [5], fr: [5] }
+     series    liste : { id, la, fr, precision (entre parenthèses dans le
+               menu), jours (0 = dimanche ; série proposée ces jours-là),
+               adjectif: { la, fr }, mysteres : cinq [énoncé latin, énoncé
+               français, fruit latin, fruit français] }
+     dizaine   éléments dits après l'annonce, à chaque mystère
+
    Conventions d'écriture : celles de js/donnees-missel/ordinaire.js.
    ========================================================================= */
 
 var PRIERES = [
   PRIERES_USUELLES,
   PRIERES_JOUR_ET_ANNEE,
+  PRIERES_ROSAIRE,
   PRIERES_LITANIES,
   PRIERES_PENITENCE,
   PRIERES_COMMUNION,

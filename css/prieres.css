@@ -27,6 +27,14 @@
 .invocations .bilingue { margin-bottom: var(--espace-1); }
 .invocations .bilingue > [lang="fr"] { margin-top: 0; }
 
+/* Rosaire : deux menus (série, mystère), puis la dizaine */
+.choix-mysteres { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-3); margin-bottom: var(--espace-2); }
+.choix-mysteres p { display: flex; flex-direction: column; flex: 1 1 16rem; margin: 0; }
+.choix-mysteres select { width: 100%; }
+.mysteres { scroll-margin-top: var(--espace-3); }
+.suite-mysteres { margin: var(--espace-2) 0 0; }
+.suite-mysteres .bouton { display: inline-flex; align-items: center; text-decoration: none; }
+
 /* Prière appelée par une autre : lien vers son texte */
 .lien-priere { display: inline-block; padding: 0.3em 0; }
 
@@ -43,4 +51,5 @@
 @media print {
   .retour-sommaire { display: none; }
   .lien-priere { padding: 0; }
+  .suite-mysteres { display: none; }
 }
