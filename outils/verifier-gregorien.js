@@ -199,16 +199,19 @@ module.exports = function (erreur, avertir) {
     return p.elements.filter(function (e) { return e.la; }).map(function (e) { return e.la; }).join(' ');
   }
   /* Comparaison des paroles : lettres seules, sans accents ni casse, i pour j */
+  /* Lettres comparées : sans accents ni ponctuation ; j vaut i, et ji vaut i
+     (súbjicit du Liber Usualis, súbicit du site) */
   function lettres(s) {
     return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-      .replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/j/g, 'i').replace(/[^a-z]/g, '');
+      .replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/ji/g, 'i').replace(/j/g, 'i').replace(/[^a-z]/g, '');
   }
   /* Paroles d'une pièce GABC : sans les notes, les signes ℣ ℟, les mentions
      en italique (« secreto », « ij. » : italique suivi d'un groupe sans note,
      vide ou barre), l'astérisque et la croix. Une syllabe en italique qui
-     porte une note (formule des litanies : « o<i>ra</i> ») reste une parole. */
+     porte une note (formule des litanies : « o<i>ra</i> ») reste une parole.
+     Un texte au-dessus de la portée (<alt>…</alt>) n'est pas une parole. */
   function paroles(gabc) {
-    return gabc.replace(/<i>[^<]*<\/i>(?=\s*\((?:[^)a-mA-M]*)\))/g, '')
+    return gabc.replace(/<alt>[^<]*<\/alt>/g, '').replace(/<i>[^<]*<\/i>(?=\s*\((?:[^)a-mA-M]*)\))/g, '')
       .replace(/\([^)]*\)/g, '').replace(/<sp>[^<]*<\/sp>/g, '').replace(/<[^>]+>/g, '');
   }
   /* Lignes chantées d'une série d'invocations (litanies) : chaque invocation
@@ -277,8 +280,11 @@ module.exports = function (erreur, avertir) {
   function enteteComparable(e) {
     return String(e).replace(/^%.*(\n|$)/gm, '').replace(/,\s*p\.\s*[\d\[\]]+[A-Z]?(?:\.\d+)?\*?/g, '').replace(/\s+$/, '');
   }
-  /* Seule harmonisation permise du texte : i pour j */
+  /* Seules harmonisations permises du texte : i pour j ; retrait d'un texte
+     au-dessus de la portée écrit en anglais par le Liber Usualis
+     (<alt>All kneel…</alt> du Te Deum : la rubrique du site le dit en français) */
   function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
+  function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' '); }
 
   function comparer(p, ou, fichier) {
     var src = decouper(lire(fichier));
@@ -296,7 +302,8 @@ module.exports = function (erreur, avertir) {
     // Texte juste après la clé : « (c4)Ky » vaut « (c4) Ky »
     if (src.textes[1] !== undefined) { src.textes[1] = src.textes[1].replace(/^ /, ''); dat.textes[1] = dat.textes[1].replace(/^ /, ''); }
     for (var j = 0; j < src.textes.length; j++) {
-      if (dat.textes[j] !== src.textes[j] && dat.textes[j] !== harmoniser(src.textes[j])) {
+      var ok = [src.textes[j], harmoniser(src.textes[j]), sansAltAnglais(src.textes[j]), harmoniser(sansAltAnglais(src.textes[j]))];
+      if (ok.indexOf(dat.textes[j]) === -1) {
         erreur(ou + ' : texte chanté modifié au-delà de la graphie i/j (« ' + dat.textes[j].trim() + ' » au lieu de « ' + src.textes[j].trim() + ' »)');
         return;
       }
