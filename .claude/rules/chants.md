@@ -25,8 +25,8 @@ Affichage : latin et français, latin seul, français seul, grégorien, comme le
 
 | Phase | Contenu | État |
 |---|---|---|
-| 1 | page, moteur, sommaire, navigation, règles, contrôles ; aspersion (*Asperges me* mode VII, *ad libitum* I mode VII et II mode IV : les trois, choix de l'utilisateur ; *Vidi aquam*, seule mélodie) ; messe I (*Lux et órigo*) | à valider |
-| 2 | messes II à IX | à venir |
+| 1 | page, moteur, sommaire, navigation, règles, contrôles ; aspersion (*Asperges me* mode VII, *ad libitum* I mode VII et II mode IV : les trois, choix de l'utilisateur ; *Vidi aquam*, seule mélodie) ; messe I (*Lux et órigo*) | livrée le 22/12 |
+| 2 | messes II à IX (une seule mélodie par pièce dans le livre) ; *Ite* IIa et IIb aux messes II et III, *Benedicámus Dómino* là où le livre le note (II, III, IV, VIII, IX), fin de la messe III répétée de la II (choix de l'utilisateur, 22/12) | à valider |
 | 3 | messes X à XVIII | à venir |
 | 4 | *Credo* I à VI | à venir |
 | 5 | chants *ad libitum* | à venir |
@@ -51,7 +51,7 @@ Affichage : latin et français, latin seul, français seul, grégorien, comme le
 - Un chant : `id` (ancre, ne change plus), `groupe` (intertitre du sommaire : « Aspersion », « Messes »…), `la`, `fr`, `usage` (temps ou jours où il se chante, d'après le *Liber Usualis* de 1961, affiché sous le titre), `elements`.
 - Ancres : `asperges-me`, `asperges-me-ad-libitum-1`, `-2`, `vidi-aquam`, `messe-1` à `messe-18`, `credo-1` à `credo-6` ; les chants *ad libitum* et ceux des autres rubriques, à nommer à leur phase.
 - Textes chantés jamais recopiés : `missel: [id…]` nomme des éléments de l'Ordinaire du Missel (`js/donnees-missel/ordinaire.js`) ; `js/chants/chants.js` en reprend le latin et le français, un élément par ligne, sans les croix (+), qui marquent le signe de croix du prêtre et ne sont pas imprimées dans un livre de chant ; le signe ℣ ou ℟ d'un élément seul est repris. Un texte absent du Missel s'écrit dans l'élément (`la`, `fr`), selon les règles de traduction de `CLAUDE.md`.
-- Messe : intertitres (Kyrie, Gloria, Sanctus et Benedictus, Agnus Dei, Ite, missa est), Kyrie en neuf invocations (le livre note les reprises « ij. », « iij. »), puis les autres pièces ; *Ite, missa est* et *Deo grátias* en deux éléments (℣ et ℟), chacun avec sa rubrique d'usage.
+- Messe : intertitres (Kyrie, Gloria, Sanctus et Benedictus, Agnus Dei, Ite, missa est), Kyrie en neuf invocations (le livre note les reprises « ij. », « iij. »), puis les autres pièces ; *Ite, missa est* et *Deo grátias* en deux éléments (℣ et ℟), chacun avec sa rubrique d'usage. Deux mélodies de l'*Ite* (messes II et III) : la seconde après la rubrique « Ou, plus habituellement : », comme dans le livre. *Benedicámus Dómino* (éléments de l'Ordinaire `benedicamus-domino`, `deo-gratias-benedicamus`) après la rubrique « Quand une procession suit la messe, on chante à la place : », seulement aux messes où le livre le note. Un renvoi du livre (« comme à la fin de la messe précédente ») est écrit en entier, partitions comprises. `usage` : la catégorie de fêtes du titre courant du livre (« Fêtes de Ire classe »), sans son numéro d'ordre.
 - Rubriques rédigées pour le site, d'après les rubriques de 1962 et celles du *Liber Usualis* de 1961 ; un désaccord entre les deux est un point G. L'oraison de l'aspersion (*Exáudi nos*) et ses versets restent en texte (aucune oraison chantée).
 - Partitions : une par fichier GregoBase ; les messes se lisent pièce par pièce (`lecture: 'separee'` : Kyrie, Gloria, Sanctus, Agnus sont des chants distincts), l'aspersion d'un seul tenant (antienne, psaume, *Glória Patri*).
 
