@@ -28,7 +28,7 @@ Une phase par échange, validée par l'utilisateur. Une prière dont le document
 
 ## Rubriques du sommaire, dans cet ordre
 
-1. Prières usuelles : signe de croix, Pater, Ave, Gloria Patri, Symbole des Apôtres, actes de foi, d'espérance, de charité et de contrition, Angele Dei, Sub tuum, Memorare, Salve Regina, prière pour les défunts (De profundis), avant et après le repas, bénédiction de la table.
+1. Prières usuelles : signe de croix, Pater, Ave, Gloria Patri, Symbole des Apôtres, actes de foi, d'espérance, de charité et de contrition, Confíteor (celui du pénitent, ouvert en fenêtre depuis la manière de se confesser ; demande de l'utilisateur, 22/12), Angele Dei, Sub tuum, Memorare, Salve Regina, prière pour les défunts (De profundis), avant et après le repas, bénédiction de la table.
 2. Au fil du jour et de l'année : Angélus, Regina cæli, Veni Creator, Te Deum.
 3. Rosaire : début (versets de l'office, Credo, Pater et trois Ave aux intentions), mystères (élément `mysteres` : deux menus, série du jour par défaut d'après l'horloge de l'appareil ; annonce, Pater, dix Ave, Gloria, O Iesu), fin (O María trois fois, Salve Regina, oraison du 7 octobre, saint Michel, Cor Iesu, Fidélium). Énoncés et fruits corrigés d'après le document transmis ; Fatima et fruits classés « usage courant ».
 4. Litanies : Saint Nom de Jésus, Sacré-Cœur, Précieux Sang, Sainte Vierge, saint Michel, saint Joseph, tous les Saints.
@@ -37,7 +37,7 @@ Une phase par échange, validée par l'utilisateur. Une prière dont le document
 7. Prières du prêtre (Missel de 1962, sans les prières propres à l'évêque) : préparation à la messe (psaumes de Pie XII, comme dans le Missel), prière selon le jour, saint Ambroise, Vierge, saint Joseph, anges et saints, saint du jour, formule d'intention, vêture ; action de grâces (cantique, psaume 150, oraisons et prières du Missel, avec renvoi aux prières de la communion déjà en ligne ; les indulgences imprimées dans le Missel ne sont pas reproduites). Le latin se relève sur l'image des pages du Missel, qui porte les accents (la couche de texte les a perdus).
 8. Bénédictions : toute chose (*ad omnia*), eau (bénédiction seule ; l'aspersion renvoie au Missel), cierges hors de la Purification, toute nourriture, maisons hors du temps pascal, lieu ou maison, véhicule ; puis crucifix, image, chapelet, scapulaires du Mont-Carmel et de saint Michel. Latin du Missel de 1962 (appendice) quand il les donne, sinon du Rituel de 1925, relevé sur l'image. Chacune commence par une rubrique qui dit qui peut la donner (un prêtre ; faculté particulière le cas échéant). Croix et image : forme solennelle du Rituel, que tout prêtre donne en privé. Chapelets (forme complète et forme brève) et scapulaire du Mont-Carmel (forme brève) : bénédictions propres aux Prêcheurs et au Carmel, réservées par le Rituel aux prêtres munis de l’indult apostolique. Scapulaire de saint Michel : document transmis, sans rubrique ajoutée.
 
-Aucune prière hors de cette liste sans l'accord de l'utilisateur. Le Missel n'est pas recopié : on y renvoie par un lien, sauf le Pater, l'Ave et le Salve Regina, donnés en entier.
+Aucune prière hors de cette liste sans l'accord de l'utilisateur. Le Missel n'est pas recopié : on y renvoie par un lien, sauf le Pater, l'Ave, le Salve Regina et le Confíteor, donnés en entier.
 
 ## Fichiers
 
@@ -58,7 +58,8 @@ Une nouvelle rubrique : son fichier, sa balise `<script>` dans `prieres.html`, s
 - Chaque prière porte `origine: { la, fr }` : le livre d'où vient chaque texte, ou « rédigé pour le site ». L'origine n'est pas affichée. Les livres et leurs emplacements sont dans `sources/prieres/inventaire.md` (non publié).
 - Jamais de latin écrit de mémoire ou retraduit du français, sauf la litanie de saint Michel. Doute : niveau `a_verifier`, point Q01 et suivants dans `A_VERIFIER.md`.
 - Français : version traditionnelle du domaine public pour les prières sues par cœur ; sinon traduction rédigée pour le site.
-- Le signe de croix, le Pater et le Gloria Patri ont le même français que l’Ordinaire de la messe (Missel) ; une correction se fait des deux côtés.
+- Le signe de croix, le Pater, le Gloria Patri et le Confíteor (forme des ministres, « et à vous, mon Père ») ont le même latin et le même français que l’Ordinaire de la messe (Missel) ; une correction se fait des deux côtés.
+- Manière de se confesser : « Bénissez-moi, mon Père, parce que j’ai péché » est un texte du pénitent, non une rubrique (demande de l’utilisateur, 22/12) ; son latin, sans source imprimée trouvée, est celui donné par l’utilisateur (*Bénedic, mihi pater, quia peccávi*, point Q01 résolu).
 - Actes de foi, d’espérance, de charité, de contrition : le français est l’acte récité, non la traduction du latin ; une rubrique le dit. La traduction du latin, rédigée pour le site, est dans le champ `traduction` du texte ; un lien en rubrique « Traduction du latin », comme « Introït du jour » dans l’Ordinaire du Missel, ouvre la fenêtre, qui donne la traduction seule, quel que soit l’affichage (demande de l’utilisateur, 22/12).
 - Une ligne latine a sa ligne française (`\n` dans les deux, en même nombre). Jamais de « etc. ».
 - Une prière qui en appelle une autre emploie `type: 'renvoi'` : la prière appelée s'ouvre dans une fenêtre.

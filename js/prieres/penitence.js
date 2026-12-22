@@ -173,11 +173,13 @@ var PRIERES_PENITENCE = (function () {
         elements: [
           rubrique('Le pénitent s’agenouille et fait le signe de la croix.'),
           { type: 'renvoi', cible: 'signe-de-croix', la: 'In nómine Patris.', fr: 'Au nom du Père.' },
-          usage('En France, il commence d’ordinaire par : « Bénissez-moi, mon Père, parce que j’ai péché. »'),
-          rubrique('Il dit le *Confíteor*, en latin ou en français, ou au moins ces mots :',
-            { href: 'missel.html#ordinaire-confiteor', texte: 'voir le Confíteor dans le Missel' }),
-          texte('Confíteor Deo omnipoténti, et tibi, pater.',
-            'Je confesse à Dieu tout-puissant, et à vous, mon Père.'),
+          usage('En France, il commence d’ordinaire par :'),
+          /* Latin donné par l'utilisateur (22/12, point Q01 résolu) */
+          { type: 'texte',
+            la: 'Bénedic, mihi pater, quia peccávi.',
+            fr: 'Bénissez-moi, mon Père, parce que j’ai péché.' },
+          rubrique('Il dit le *Confíteor*, en latin ou en français, ou au moins ses premiers mots :'),
+          { type: 'renvoi', cible: 'confiteor', la: 'Confíteor Deo omnipoténti, et tibi, pater.', fr: 'Je confesse à Dieu tout-puissant, et à vous, mon Père.' },
           rubrique('Le confesseur lui demande au besoin son état, depuis quand il ne s’est pas confessé et s’il a accompli la pénitence reçue.'),
           rubrique('Le pénitent accuse tous ses péchés mortels, avec leur nombre, leur espèce et les circonstances qu’il est nécessaire de dire ; le prêtre l’interroge s’il les omet.'),
           usage('Il termine en demandant pardon à Dieu de ces péchés et de ceux dont il ne se souvient pas.'),

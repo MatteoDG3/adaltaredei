@@ -177,6 +177,24 @@ var PRIERES_USUELLES = (function () {
         ]
       },
       {
+        /* Confíteor du pénitent, ouvert depuis la manière de se confesser
+           (demande de l'utilisateur, 22/12) : texte et français du Confíteor
+           des ministres dans l'Ordinaire du Missel du site (« et tibi,
+           pater ») ; une correction se fait des deux côtés */
+        id: 'confiteor',
+        la: 'Confíteor',
+        fr: 'Je confesse à Dieu',
+        origine: {
+          la: 'Missel romain de 1962, Ordinaire (Confíteor des ministres) ; même texte que le Missel du site',
+          fr: 'Missel du site (Ordinaire, Confíteor du servant)'
+        },
+        elements: [
+          { type: 'texte',
+            la: 'Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michaéli Archángelo, beáto Ioánni Baptístæ, sanctis Apóstolis Petro et Paulo, ómnibus Sanctis, et tibi, pater : quia peccávi nimis cogitatióne, verbo et ópere :\nmea culpa, mea culpa, mea máxima culpa.\nÍdeo precor beátam Maríam semper Vírginem, beátum Michaélem Archángelum, beátum Ioánnem Baptístam, sanctos Apóstolos Petrum et Paulum, omnes Sanctos, et te, pater, oráre pro me ad Dóminum Deum nostrum.',
+            fr: 'Je confesse à Dieu tout-puissant, à la bienheureuse Marie toujours Vierge, à saint Michel archange, à saint Jean-Baptiste, aux saints apôtres Pierre et Paul, à tous les saints, et à vous, mon Père, que j’ai beaucoup péché, par pensées, par paroles et par actions :\nC’est ma faute, c’est ma faute, c’est ma très grande faute.\nC’est pourquoi je supplie la bienheureuse Marie toujours Vierge, saint Michel archange, saint Jean-Baptiste, les saints apôtres Pierre et Paul, tous les saints et vous, mon Père, de prier pour moi le Seigneur notre Dieu.' }
+        ]
+      },
+      {
         id: 'angele-dei',
         la: 'Ángele Dei',
         fr: 'Prière à l’Ange gardien',

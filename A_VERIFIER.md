@@ -266,3 +266,9 @@ Détail : `sources/reponses-V01-V19.md`, `sources/reponses-V03-V04-V14-V20.md`, 
 |---|---|---|
 | M14 | Préface de la messe chrismale : latin du Missel de 1962, relu sur l'image ; traduction rédigée pour le site, à la demande de l'utilisateur. | `prefaces.js`, `preface-chrismale` |
 | M16 | Croix placées comme dans le Missel : *Ab illo bene+dicáris* (deux fois) et *+ Inítium sancti Evangélii* ; en français, « Soyez + béni » et « + Commencement ». | `ordinaire.js`, `ab-illo-introit`, `ab-illo-evangile`, `initium` |
+
+## Point résolu des Prières (réponse du 22 décembre 2026)
+
+| N° | Fichier | Question | Réponse |
+|---|---|---|---|
+| Q01 | `js/prieres/penitence.js` (manière de se confesser) | Forme latine de « Bénissez-moi, mon Père, parce que j’ai péché », introuvable dans les livres consultés. | Forme donnée par l’utilisateur : *Bénedic, mihi pater, quia peccávi* (accents posés pour le site). |
