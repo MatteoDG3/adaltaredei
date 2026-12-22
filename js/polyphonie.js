@@ -102,28 +102,35 @@
      des paroles (une mesure seule, puis trois). Les lignes sont donc faites
      ici : chaque ligne de notes de l'ABC est une unité (une mesure, ou
      plusieurs si la pièce est écrite ainsi) ; on réunit les unités qui se
-     suivent jusqu'à n mesures et autant de notes que la largeur en tient,
-     notes avec notes et couplet avec couplet ;
+     suivent jusqu'à n mesures et autant de notes et de silences que la
+     largeur en tient, notes avec notes et couplet avec couplet ; les
+     coupures sont les mêmes pour toutes les voix ;
      abcjs dessine ensuite chaque ligne obtenue sur toute la largeur. Un
      couplet absent d'une unité, ou trop court, est complété par des « * »
      (note sans syllabe), pour que les syllabes suivantes restent sous leurs
      notes. */
 
-  /* Notes d'une ligne de musique qui portent une syllabe (silences et
-     petites notes exceptés), comptées par abcjs */
-  function notesAParoles(musique, entete) {
+  /* Signes d'une ligne de musique comptés par abcjs : « syllabes », les
+     notes qui portent une syllabe (silences et petites notes exceptés) ;
+     « signes », les notes et les silences, qui prennent chacun leur place
+     sur la portée */
+  function compterNotes(musique, entete) {
+    var c = { syllabes: 0, signes: 0 };
     try {
       var t = ABCJS.parseOnly(entete + '\n' + musique)[0];
-      var n = 0;
       t.lines.forEach(function (l) {
         (l.staff || []).forEach(function (st) {
           st.voices.forEach(function (v) {
-            v.forEach(function (e) { if (e.el_type === 'note' && !e.rest) n++; });
+            v.forEach(function (e) {
+              if (e.el_type !== 'note') return;
+              c.signes++;
+              if (!e.rest) c.syllabes++;
+            });
           });
         });
       });
-      return n;
-    } catch (e) { return 0; }
+    } catch (e) { /* ligne illisible : comptée vide */ }
+    return c;
   }
 
   /* Syllabes d'une ligne w: (« ê- tes », « t'é-pou-vante », « _ », « * ») */
@@ -139,8 +146,9 @@
     return Math.max(1, (m.match(/:\||\|\]|\|\||\|:|::|\|/g) || []).length);
   }
 
-  /* Notes par ligne, au plus : environ 38 px par note et ses paroles, après
-     la clé et l'armure (60 px) ; une mesure plus chargée reste seule */
+  /* Notes par ligne, au plus : environ 38 px par note ou silence et ses
+     paroles, après la clé et l'armure (60 px) ; une mesure plus chargée
+     reste seule */
   var PX_PAR_NOTE = 38;
   function notesParLigne(largeur) { return Math.max(4, Math.floor((largeur - 60) / PX_PAR_NOTE)); }
 
@@ -150,38 +158,59 @@
     var entete = lignes.slice(0, k + 1);
     // En-tête pour compter les notes d'une ligne : mesure et unité de la pièce
     var enteteCompte = ['X:1'].concat(entete.filter(function (l) { return /^[ML]:/.test(l); }), ['K:C']).join('\n');
-    var sortie = entete.slice(), courante = null, groupe = [];
 
-    function vider() {
-      if (!groupe.length) return;
-      sortie.push(groupe.map(function (u) { return u.musique; }).join(' '));
-      var couplets = Math.max.apply(null, groupe.map(function (u) { return u.paroles.length; }));
-      for (var c = 0; c < couplets; c++) {
-        sortie.push('w: ' + groupe.map(function (u) {
-          var w = u.paroles[c] || '';
-          var manque = u.syllabes - nombreSyllabes(w);
-          return (w + (manque > 0 ? new Array(manque + 1).join(' *') : '')).trim();
-        }).join(' '));
-      }
-      groupe = [];
-    }
-    function ajouter(u) {
-      if (!u) return;
-      var mesures = groupe.reduce(function (t, x) { return t + x.mesures; }, 0);
-      var notes = groupe.reduce(function (t, x) { return t + x.syllabes; }, 0);
-      if (groupe.length && (mesures + u.mesures > n || notes + u.syllabes > maxNotes)) vider();
-      groupe.push(u);
-    }
-
+    // 1. Voix et unités : chaque ligne de notes, avec ses lignes w: et les
+    //    commentaires qui la précèdent
+    var voix = [], courante = null, avant = [];
     lignes.slice(k + 1).forEach(function (l) {
-      if (/^V:/.test(l)) { ajouter(courante); courante = null; vider(); sortie.push(l); return; }
-      if (/^w:/.test(l)) { if (courante) courante.paroles.push(l.replace(/^w:\s*/, '')); return; }
-      if (/^%/.test(l) || !l.trim()) { sortie.push(l); return; }
-      ajouter(courante);
-      courante = { musique: l, paroles: [], mesures: nombreMesures(l), syllabes: notesAParoles(l, enteteCompte) };
+      if (/^V:/.test(l)) { courante = { ligne: l, unites: [] }; voix.push(courante); avant = []; return; }
+      if (/^w:/.test(l)) {
+        var u = courante && courante.unites[courante.unites.length - 1];
+        if (u) u.paroles.push(l.replace(/^w:\s*/, ''));
+        return;
+      }
+      if (/^%/.test(l) || !l.trim()) { avant.push(l); return; }
+      if (!courante) { courante = { ligne: null, unites: [] }; voix.push(courante); }
+      var c = compterNotes(l, enteteCompte);
+      courante.unites.push({ musique: l, avant: avant, paroles: [], mesures: nombreMesures(l), syllabes: c.syllabes, signes: c.signes });
+      avant = [];
     });
-    ajouter(courante);
-    vider();
+
+    // 2. Coupures, communes à toutes les voix (sans quoi les portées d'une
+    //    ligne ne porteraient pas les mêmes mesures) : pour chaque unité, la
+    //    voix la plus chargée décide
+    var total = Math.max.apply(null, voix.map(function (v) { return v.unites.length; }).concat(0));
+    var debuts = [], mesures = 0, signes = 0;
+    for (var i = 0; i < total; i++) {
+      var m = 0, sg = 0;
+      voix.forEach(function (v) {
+        var u = v.unites[i];
+        if (u) { m = Math.max(m, u.mesures); sg = Math.max(sg, u.signes); }
+      });
+      if (i === 0 || mesures + m > n || signes + sg > maxNotes) { debuts.push(i); mesures = 0; signes = 0; }
+      mesures += m; signes += sg;
+    }
+
+    // 3. Écriture : notes réunies avec notes, couplet avec couplet ; un
+    //    couplet absent d'une unité, ou trop court, est complété par des « * »
+    var sortie = entete.slice();
+    voix.forEach(function (v) {
+      if (v.ligne) sortie.push(v.ligne);
+      debuts.forEach(function (d, j) {
+        var groupe = v.unites.slice(d, j + 1 < debuts.length ? debuts[j + 1] : v.unites.length);
+        if (!groupe.length) return;
+        groupe.forEach(function (u) { sortie.push.apply(sortie, u.avant); });
+        sortie.push(groupe.map(function (u) { return u.musique; }).join(' '));
+        var couplets = Math.max.apply(null, groupe.map(function (u) { return u.paroles.length; }));
+        for (var c = 0; c < couplets; c++) {
+          sortie.push('w: ' + groupe.map(function (u) {
+            var w = u.paroles[c] || '';
+            var manque = u.syllabes - nombreSyllabes(w);
+            return (w + (manque > 0 ? new Array(manque + 1).join(' *') : '')).trim();
+          }).join(' '));
+        }
+      });
+    });
     return sortie.join('\n');
   }
 

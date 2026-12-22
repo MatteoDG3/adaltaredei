@@ -5251,6 +5251,21 @@ var CHANTS_AUTRES = {
   fr: 'Autres chants',
   chants: [
     {
+      id: 'venez-divin-messie',
+      groupe: 'Avent',
+      fr: 'Venez, divin Messie',
+      elements: [
+        { type: 'partition', piece: 'venez-divin-messie' },
+        { type: 'paroles', numero: 2, fr: "Ah ! Désarmez votre courroux.\nNous sommes tous à vos genoux,\nSeigneur, nous n’espérons qu’en vous !\nSeigneur, vos saints oracles\nÀ tous les siècles étonnés\nPromirent ces miracles :\nVenez, venez, venez !" },
+        { type: 'paroles', numero: 3, fr: "Que nos soupirs soient entendus !\nLes biens que nous avons perdus\nNe nous seront-ils pas rendus ?\nVoyez couler nos larmes ;\nGrand Dieu, si vous nous pardonnez\nNous n’aurons plus d’alarmes,\nVenez, venez, venez !" },
+        { type: 'paroles', numero: 4, fr: "Si vous venez, Roi glorieux,\nNous vous verrons, victorieux,\nFermer l’enfer, ouvrir les cieux.\nSoyez-nous secourable,\nLes cieux nous furent destinés ;\nVenez, Sauveur aimable,\nVenez, venez, venez !" },
+        { type: 'paroles', numero: 5, fr: "Ah, puissions-nous chanter un jour\nDans votre bienheureuse cour\nEt votre gloire, et votre amour.\nPour nous livrer la guerre\nTous les enfers sont déchaînés ;\nPour vaincre leur colère,\nVenez, venez, venez !" },
+        { type: 'paroles', numero: 6, fr: "Ô Fils de Dieu, ne tardez pas !\nPar votre Corps donnez la joie\nÀ notre monde en désarroi.\nRedites-nous encore\nDe quel amour vous nous aimez.\nTant d’hommes vous ignorent ;\nVenez, venez, venez !" },
+        { type: 'paroles', numero: 7, fr: "À Bethléem les cieux chantaient\nQue le meilleur de vos bienfaits\nC’était le don de votre paix.\nLe monde la dédaigne,\nPartout les cœurs sont divisés.\nQu’arrive votre règne,\nVenez, venez, venez !" },
+        { type: 'paroles', numero: 8, fr: "Vous êtes né pour les pécheurs :\nQue votre grâce, ô Dieu Sauveur,\nDissipe en nous la nuit, la peur !\nSeigneur, que votre enfance\nNous fasse vivre en la clarté.\nSoyez la délivrance,\nVenez, venez, venez !" }
+      ]
+    },
+    {
       id: 'vous-etes-dans-mon-ame',
       groupe: 'Saint-Sacrement',
       fr: 'Vous êtes dans mon âme',
@@ -5264,6 +5279,17 @@ var CHANTS_AUTRES = {
       fr: 'Dieu seul suffit',
       elements: [
         { type: 'partition', piece: 'dieu-seul-suffit' }
+      ]
+    },
+    {
+      id: 'je-mets-ma-confiance',
+      groupe: 'Sainte Vierge',
+      fr: 'Je mets ma confiance',
+      elements: [
+        { type: 'partition', piece: 'je-mets-ma-confiance' },
+        { type: 'paroles', numero: 2, fr: "Sainte Vierge Marie, asile des pécheurs,\nPrenez ma part, je vous prie, à mes justes frayeurs :\nVous êtes mon refuge, votre Fils et mon Roi,\nMais Il sera mon juge, intercédez pour moi." },
+        { type: 'paroles', numero: 3, fr: "Ah ! Soyez-moi propice avant que de mourir,\nApaisez sa justice, je crains de la subir :\nMère pleine de zèle, protégez votre enfant,\nJe vous serai fidèle jusqu’au dernier instant." },
+        { type: 'paroles', numero: 4, fr: "À dessein de vous plaire, ô Reine de mon cœur !\nJe promets de rien faire qui blesse votre honneur :\nJe veux que, par hommage, ceux qui me sont sujets,\nEn tous lieux, à tous âges prennent vos intérêts." }
       ]
     }
   ]
@@ -5822,6 +5848,375 @@ var POLYPHONIE_CHANTS = [
       '|: C,6 [G,,G,]6 | D,6 [E,,E,]6 :|',
       'w: Dieu seul suf- fit.'
     ].join('\n')
+  },
+  {
+    id: 'venez-divin-messie',
+    titre: 'Venez, divin Messie',
+    compositeur: 'abbé Lambert, sur des paroles de l’abbé Pellegrin (1663-1745)',
+    source: 'partition « Venez, divin Messie » à quatre voix (abbé Lambert), dossier de chorale',
+    abc: [
+      'X:1',
+      'T:Venez, divin Messie',
+      'C:abbé Lambert, sur des paroles de l’abbé Pellegrin (1663-1745)',
+      'M:6/8',
+      'L:1/8',
+      'Q:3/8=56',
+      '%%score [S A T B]',
+      'K:Bb',
+      'V:S clef=treble name="Soprano"',
+      '"^Andante et lié" F |',
+      'w: Ve-',
+      'B2 c d2 d |',
+      'w: nez, di- vin Mes-',
+      'e3 d2 c |',
+      'w: si- e, sau-',
+      'B2 A G2 c |',
+      'w: ver nos jours in-',
+      '(BA)G F2 F |',
+      'w: for- _ tu- nés, vous',
+      'B2 c d2 d |',
+      'w: ê- tes no- tre',
+      'e3 d2 f |',
+      'w: vi- e, ve-',
+      'd2 d "^Plus large" (cB)c |',
+      'w: nez, ve- nez, _ ve-',
+      'B3- !fermata!B2 z ||',
+      'w: nez~! _',
+      'c3 B2 A |',
+      'w: 1)~Ah~! Des- cen-',
+      'B6 |',
+      'w: dez,',
+      'c3 B2 A |',
+      'w: hâ- tez vos',
+      'B2 B e2 d |',
+      'w: pas~; sau- vez les',
+      'c2 f e2 d |',
+      'w: hom- mes du tré-',
+      'c2 f e2 d |',
+      'w: pas, se- cou- rez-',
+      'c2 B A2 B |',
+      'w: nous, ne tar- dez',
+      'c3 z2 F |',
+      'w: pas~! Les',
+      'B2 c d2 d |',
+      'w: temps se re- nou-',
+      'e3 d2 c |',
+      'w: vel- lent sans',
+      'B2 A G2 c |',
+      'w: voir nos cri- mes',
+      '(BA)G !breath!F2 F |',
+      'w: par- _ don- nés~; les',
+      'B2 c d2 d |',
+      'w: peu- ples vous ap-',
+      'e3 d2 f |',
+      'w: pel- lent, ve-',
+      'd2 d "^Plus large" (cB)c |',
+      'w: nez, ve- nez, _ ve-',
+      '!fermata!B3 z3 |]',
+      'w: nez~!',
+      'V:A clef=treble name="Alto"',
+      'F |',
+      'w: Ve-',
+      'F2 F F2 F |',
+      'w: nez, di- vin Mes-',
+      'G3 F2 A |',
+      'w: si- e, sau-',
+      'G2 ^F G2 G |',
+      'w: ver nos jours in-',
+      'F2 =E F2 F |',
+      'w: for- tu- nés, vous',
+      'F2 F F2 F |',
+      'w: ê- tes no- tre',
+      'G3 F2 F |',
+      'w: vi- e, ve-',
+      'F2 F (ED)E |',
+      'w: nez, ve- nez, _ ve-',
+      'D3- !fermata!D2 z ||',
+      'w: nez~! _',
+      'F3 (FE)E |',
+      'w: 1)~Ah~! Des- _ cen-',
+      '(E3 D3) |',
+      'w: dez, _',
+      'F3 (FE)E |',
+      'w: hâ- tez _ vos',
+      'D2 F (GF)F |',
+      'w: pas~; sau- vez _ les',
+      'F2 C (EF)F |',
+      'w: hom- mes du _ tré-',
+      'F2 C (EF)F |',
+      'w: pas, se- cou- _ rez-',
+      'F2 F F2 F |',
+      'w: nous, ne tar- dez',
+      'F3 z2 F |',
+      'w: pas~! Les',
+      'F2 F F2 F |',
+      'w: temps se re- nou-',
+      'G3 F2 A |',
+      'w: vel- lent sans',
+      'G2 ^F G2 G |',
+      'w: voir nos cri- mes',
+      'F2 =E !breath!F2 F |',
+      'w: par- don- nés~; les',
+      'F2 F F2 F |',
+      'w: peu- ples vous ap-',
+      'G3 F2 F |',
+      'w: pel- lent, ve-',
+      'F2 F (ED)E |',
+      'w: nez, ve- nez, _ ve-',
+      '!fermata!D3 z3 |]',
+      'w: nez~!',
+      'V:T clef=treble-8 name="Ténor"',
+      'F |',
+      'w: Ve-',
+      'B2 A B2 B |',
+      'w: nez, di- vin Mes-',
+      'B3 B2 e |',
+      'w: si- e, sau-',
+      'd2 c B2 c |',
+      'w: ver nos jours in-',
+      '(dc)B A2 A |',
+      'w: for- _ tu- nés, vous',
+      'B2 A B2 B |',
+      'w: ê- tes no- tre',
+      'B3 B2 c |',
+      'w: vi- e, ve-',
+      'B2 B (AB)A |',
+      'w: nez, ve- nez, _ ve-',
+      'B3- !fermata!B2 z ||',
+      'w: nez~! _',
+      'A3 (Bc)c |',
+      'w: 1)~Ah~! Des- _ cen-',
+      'B6 |',
+      'w: dez,',
+      'A3 (Bc)c |',
+      'w: hâ- tez _ vos',
+      'B2 d (Bc)B |',
+      'w: pas~; sau- vez _ les',
+      'A2 A (Bc)B |',
+      'w: hom- mes du _ tré-',
+      'A2 A (Bc)d |',
+      'w: pas, se- cou- _ rez-',
+      'e2 d e2 (d/B/) |',
+      'w: nous, ne tar- dez _',
+      'A3 z2 F |',
+      'w: pas~! Les',
+      'B2 A B2 B |',
+      'w: temps se re- nou-',
+      'B3 B2 e |',
+      'w: vel- lent sans',
+      'd2 c B2 c |',
+      'w: voir nos cri- mes',
+      '(dc)B !breath!A2 A |',
+      'w: par- _ don- nés~; les',
+      'B2 A B2 B |',
+      'w: peu- ples vous ap-',
+      'B3 B2 c |',
+      'w: pel- lent, ve-',
+      'B2 B (AB)A |',
+      'w: nez, ve- nez, _ ve-',
+      '!fermata!B3 z3 |]',
+      'w: nez~!',
+      'V:B clef=bass name="Basse"',
+      'F, |',
+      'w: Ve-',
+      'D,2 F, B,2 B, |',
+      'w: nez, di- vin Mes-',
+      'E,3 B,2 F, |',
+      'w: si- e, sau-',
+      'G,2 D, E,2 =E, |',
+      'w: ver nos jours in-',
+      'F,2 C, F,2 E, |',
+      'w: for- tu- nés, vous',
+      'D,2 F, B,2 B, |',
+      'w: ê- tes no- tre',
+      'E,3 B,2 A, |',
+      'w: vi- e, ve-',
+      'B,2 B, (F,G,)F, |',
+      'w: nez, ve- nez, _ ve-',
+      '[B,,F,]3- !fermata![B,,F,]2 z ||',
+      'w: nez~! _',
+      '(F,2 E,) (D,E,)F, |',
+      'w: 1)~Ah~! _ Des- _ cen-',
+      'B,,6 |',
+      'w: dez,',
+      '(F,2 E,) (D,E,)F, |',
+      'w: hâ- _ tez _ vos',
+      'B,,2 B, (G,A,)B, |',
+      'w: pas~; sau- vez _ les',
+      'F,2 F, (G,A,)B, |',
+      'w: hom- mes du _ tré-',
+      'F,2 F, (G,A,)B, |',
+      'w: pas, se- cou- _ rez-',
+      'A,2 B, C2 B, |',
+      'w: nous, ne tar- dez',
+      'F,3 z2 F, |',
+      'w: pas~! Les',
+      'D,2 F, B,2 B, |',
+      'w: temps se re- nou-',
+      'E,3 B,2 F, |',
+      'w: vel- lent sans',
+      'G,2 D, E,2 =E, |',
+      'w: voir nos cri- mes',
+      'F,2 C, !breath!F,2 E, |',
+      'w: par- don- nés~; les',
+      'D,2 F, B,2 B, |',
+      'w: peu- ples vous ap-',
+      'E,3 B,2 A, |',
+      'w: pel- lent, ve-',
+      'B,2 B, (F,G,)F, |',
+      'w: nez, ve- nez, _ ve-',
+      '!fermata![B,,F,]3 z3 |]',
+      'w: nez~!'
+    ].join('\n')
+
+  },
+  {
+    id: 'je-mets-ma-confiance',
+    titre: 'Je mets ma confiance',
+    compositeur: 'harmonisation de B. de Salvert',
+    source: 'partition « Je mets ma confiance » à quatre voix et orgue (harmonisation de B. de Salvert), dossier de chorale',
+    abc: [
+      'X:1',
+      'T:Je mets ma confiance',
+      'C:harmonisation de B. de Salvert',
+      'M:3/4',
+      'L:1/8',
+      'Q:1/4=92',
+      '%%score [S A T B]',
+      'K:G',
+      'V:S clef=treble name="Soprano"',
+      'E2 |',
+      'w: 1.~Je',
+      'B3 B FG |',
+      'w: mets ma con- fi-',
+      'A2 A z E2 |',
+      'w: an- ce, Vierge,',
+      'G3 A FG |',
+      'w: en vo- tre se-',
+      'E2 z2 E2 |',
+      'w: cours, Ser-',
+      'B3 B FG |',
+      'w: vez- moi de dé-',
+      'A2 A z E2 |',
+      'w: fen- se, Pre-',
+      'G3 A FG |',
+      'w: nez soin de mes',
+      'E2 z2 E2 |',
+      'w: jours~: Et',
+      'F3 G EF |',
+      'w: quand ma der- nière',
+      'G2 F z G2 |',
+      'w: heu- re vien-',
+      'A3 G FE |',
+      'w: dra fi- xer mon',
+      'E2 ^D z E2 |',
+      'w: sort, _ Ob-',
+      'F3 G EF |',
+      'w: te- nez que je',
+      'G2 F z G2 |',
+      'w: meu- re de',
+      'E3 F E^D |',
+      'w: la plus sain- te',
+      'E4 z2 |]',
+      'w: mort.',
+      'V:A clef=treble name="Alto"',
+      'E2 |',
+      'w: 1.~Je',
+      'G3 G FE |',
+      'w: mets ma con- fi-',
+      'F2 F z E2 |',
+      'w: an- ce, Vierge,',
+      'E3 E DD |',
+      'w: en vo- tre se-',
+      'E2 z2 E2 |',
+      'w: cours, Ser-',
+      'G3 G FE |',
+      'w: vez- moi de dé-',
+      'F2 F z E2 |',
+      'w: fen- se, Pre-',
+      'E3 E DD |',
+      'w: nez soin de mes',
+      'E2 z2 E2 |',
+      'w: jours~: Et',
+      'D3 D DD |',
+      'w: quand ma der- nière',
+      'D2 D z E2 |',
+      'w: heu- re vien-',
+      'E3 E CC |',
+      'w: dra fi- xer mon',
+      'B,2- B, z E2 |',
+      'w: sort, _ Ob-',
+      'D3 D DD |',
+      'w: te- nez que je',
+      'D2 D z E2 |',
+      'w: meu- re de',
+      'C3 C B,B, |',
+      'w: la plus sain- te',
+      'B,4 z2 |]',
+      'w: mort.',
+      'V:T clef=treble-8 name="Ténor"',
+      'z2 |',
+      'z6 |',
+      'z6 |',
+      'z6 |',
+      'z6 |',
+      'z6 |',
+      'z6 |',
+      'z6 |',
+      'z4 E2 |',
+      'w: Et',
+      'A3 B GA |',
+      'w: quand ma der- nière',
+      'B2 A z B2 |',
+      'w: heu- re vien-',
+      'c3 c AA |',
+      'w: dra fi- xer mon',
+      'F2- F z E2 |',
+      'w: sort, _ Ob-',
+      'A3 B GA |',
+      'w: te- nez que je',
+      'B2 A z B2 |',
+      'w: meu- re de',
+      'A3 A FF |',
+      'w: la plus sain- te',
+      'G4 z2 |]',
+      'w: mort.',
+      'V:B clef=bass name="Basse"',
+      'E,2 |',
+      'w: 1.~Je',
+      'E,3 E, E,E, |',
+      'w: mets ma con- fi-',
+      'D,2 D, z C,2 |',
+      'w: an- ce, Vierge,',
+      'C,3 C, B,,B,, |',
+      'w: en vo- tre se-',
+      'E,2 z2 E,2 |',
+      'w: cours, Ser-',
+      'E,3 E, E,E, |',
+      'w: vez- moi de dé-',
+      'D,2 D, z C,2 |',
+      'w: fen- se, Pre-',
+      'C,3 C, B,,B,, |',
+      'w: nez soin de mes',
+      'E,2 z2 E,2 |',
+      'w: jours~: Et',
+      'D,3 D, D,D, |',
+      'w: quand ma der- nière',
+      'G,2 D, z E,2 |',
+      'w: heu- re vien-',
+      'A,,3 A,, A,,A,, |',
+      'w: dra fi- xer mon',
+      'B,,2- B,, z E,2 |',
+      'w: sort, _ Ob-',
+      'D,3 D, D,D, |',
+      'w: te- nez que je',
+      'G,2 D, z E,2 |',
+      'w: meu- re de',
+      'A,,3 A,, A,,A,, |',
+      'w: la plus sain- te',
+      'E,4 z2 |]',
+      'w: mort.'
+    ].join('\n')
   }
 ];
 
@@ -6343,28 +6738,35 @@ var LecteurPolyphonique = (function () {
      des paroles (une mesure seule, puis trois). Les lignes sont donc faites
      ici : chaque ligne de notes de l'ABC est une unité (une mesure, ou
      plusieurs si la pièce est écrite ainsi) ; on réunit les unités qui se
-     suivent jusqu'à n mesures et autant de notes que la largeur en tient,
-     notes avec notes et couplet avec couplet ;
+     suivent jusqu'à n mesures et autant de notes et de silences que la
+     largeur en tient, notes avec notes et couplet avec couplet ; les
+     coupures sont les mêmes pour toutes les voix ;
      abcjs dessine ensuite chaque ligne obtenue sur toute la largeur. Un
      couplet absent d'une unité, ou trop court, est complété par des « * »
      (note sans syllabe), pour que les syllabes suivantes restent sous leurs
      notes. */
 
-  /* Notes d'une ligne de musique qui portent une syllabe (silences et
-     petites notes exceptés), comptées par abcjs */
-  function notesAParoles(musique, entete) {
+  /* Signes d'une ligne de musique comptés par abcjs : « syllabes », les
+     notes qui portent une syllabe (silences et petites notes exceptés) ;
+     « signes », les notes et les silences, qui prennent chacun leur place
+     sur la portée */
+  function compterNotes(musique, entete) {
+    var c = { syllabes: 0, signes: 0 };
     try {
       var t = ABCJS.parseOnly(entete + '\n' + musique)[0];
-      var n = 0;
       t.lines.forEach(function (l) {
         (l.staff || []).forEach(function (st) {
           st.voices.forEach(function (v) {
-            v.forEach(function (e) { if (e.el_type === 'note' && !e.rest) n++; });
+            v.forEach(function (e) {
+              if (e.el_type !== 'note') return;
+              c.signes++;
+              if (!e.rest) c.syllabes++;
+            });
           });
         });
       });
-      return n;
-    } catch (e) { return 0; }
+    } catch (e) { /* ligne illisible : comptée vide */ }
+    return c;
   }
 
   /* Syllabes d'une ligne w: (« ê- tes », « t'é-pou-vante », « _ », « * ») */
@@ -6380,8 +6782,9 @@ var LecteurPolyphonique = (function () {
     return Math.max(1, (m.match(/:\||\|\]|\|\||\|:|::|\|/g) || []).length);
   }
 
-  /* Notes par ligne, au plus : environ 38 px par note et ses paroles, après
-     la clé et l'armure (60 px) ; une mesure plus chargée reste seule */
+  /* Notes par ligne, au plus : environ 38 px par note ou silence et ses
+     paroles, après la clé et l'armure (60 px) ; une mesure plus chargée
+     reste seule */
   var PX_PAR_NOTE = 38;
   function notesParLigne(largeur) { return Math.max(4, Math.floor((largeur - 60) / PX_PAR_NOTE)); }
 
@@ -6391,38 +6794,59 @@ var LecteurPolyphonique = (function () {
     var entete = lignes.slice(0, k + 1);
     // En-tête pour compter les notes d'une ligne : mesure et unité de la pièce
     var enteteCompte = ['X:1'].concat(entete.filter(function (l) { return /^[ML]:/.test(l); }), ['K:C']).join('\n');
-    var sortie = entete.slice(), courante = null, groupe = [];
 
-    function vider() {
-      if (!groupe.length) return;
-      sortie.push(groupe.map(function (u) { return u.musique; }).join(' '));
-      var couplets = Math.max.apply(null, groupe.map(function (u) { return u.paroles.length; }));
-      for (var c = 0; c < couplets; c++) {
-        sortie.push('w: ' + groupe.map(function (u) {
-          var w = u.paroles[c] || '';
-          var manque = u.syllabes - nombreSyllabes(w);
-          return (w + (manque > 0 ? new Array(manque + 1).join(' *') : '')).trim();
-        }).join(' '));
-      }
-      groupe = [];
-    }
-    function ajouter(u) {
-      if (!u) return;
-      var mesures = groupe.reduce(function (t, x) { return t + x.mesures; }, 0);
-      var notes = groupe.reduce(function (t, x) { return t + x.syllabes; }, 0);
-      if (groupe.length && (mesures + u.mesures > n || notes + u.syllabes > maxNotes)) vider();
-      groupe.push(u);
-    }
-
+    // 1. Voix et unités : chaque ligne de notes, avec ses lignes w: et les
+    //    commentaires qui la précèdent
+    var voix = [], courante = null, avant = [];
     lignes.slice(k + 1).forEach(function (l) {
-      if (/^V:/.test(l)) { ajouter(courante); courante = null; vider(); sortie.push(l); return; }
-      if (/^w:/.test(l)) { if (courante) courante.paroles.push(l.replace(/^w:\s*/, '')); return; }
-      if (/^%/.test(l) || !l.trim()) { sortie.push(l); return; }
-      ajouter(courante);
-      courante = { musique: l, paroles: [], mesures: nombreMesures(l), syllabes: notesAParoles(l, enteteCompte) };
+      if (/^V:/.test(l)) { courante = { ligne: l, unites: [] }; voix.push(courante); avant = []; return; }
+      if (/^w:/.test(l)) {
+        var u = courante && courante.unites[courante.unites.length - 1];
+        if (u) u.paroles.push(l.replace(/^w:\s*/, ''));
+        return;
+      }
+      if (/^%/.test(l) || !l.trim()) { avant.push(l); return; }
+      if (!courante) { courante = { ligne: null, unites: [] }; voix.push(courante); }
+      var c = compterNotes(l, enteteCompte);
+      courante.unites.push({ musique: l, avant: avant, paroles: [], mesures: nombreMesures(l), syllabes: c.syllabes, signes: c.signes });
+      avant = [];
     });
-    ajouter(courante);
-    vider();
+
+    // 2. Coupures, communes à toutes les voix (sans quoi les portées d'une
+    //    ligne ne porteraient pas les mêmes mesures) : pour chaque unité, la
+    //    voix la plus chargée décide
+    var total = Math.max.apply(null, voix.map(function (v) { return v.unites.length; }).concat(0));
+    var debuts = [], mesures = 0, signes = 0;
+    for (var i = 0; i < total; i++) {
+      var m = 0, sg = 0;
+      voix.forEach(function (v) {
+        var u = v.unites[i];
+        if (u) { m = Math.max(m, u.mesures); sg = Math.max(sg, u.signes); }
+      });
+      if (i === 0 || mesures + m > n || signes + sg > maxNotes) { debuts.push(i); mesures = 0; signes = 0; }
+      mesures += m; signes += sg;
+    }
+
+    // 3. Écriture : notes réunies avec notes, couplet avec couplet ; un
+    //    couplet absent d'une unité, ou trop court, est complété par des « * »
+    var sortie = entete.slice();
+    voix.forEach(function (v) {
+      if (v.ligne) sortie.push(v.ligne);
+      debuts.forEach(function (d, j) {
+        var groupe = v.unites.slice(d, j + 1 < debuts.length ? debuts[j + 1] : v.unites.length);
+        if (!groupe.length) return;
+        groupe.forEach(function (u) { sortie.push.apply(sortie, u.avant); });
+        sortie.push(groupe.map(function (u) { return u.musique; }).join(' '));
+        var couplets = Math.max.apply(null, groupe.map(function (u) { return u.paroles.length; }));
+        for (var c = 0; c < couplets; c++) {
+          sortie.push('w: ' + groupe.map(function (u) {
+            var w = u.paroles[c] || '';
+            var manque = u.syllabes - nombreSyllabes(w);
+            return (w + (manque > 0 ? new Array(manque + 1).join(' *') : '')).trim();
+          }).join(' '));
+        }
+      });
+    });
     return sortie.join('\n');
   }
 
