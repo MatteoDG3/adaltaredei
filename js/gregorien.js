@@ -7,6 +7,7 @@
    après le script de la page, dans cet ordre :
      js/exsurge/exsurge.min.js   la bibliothèque (GABC → SVG) : variable exsurge
      js/gregorien/<section>.js   les données : variable GREGORIEN_<SECTION>
+     js/chant-player.js          la lecture audio : variable ChantPlayer
      js/gregorien.js             ce fichier
    et css/gregorien.css dans <head>, après la feuille de la page.
 
@@ -76,6 +77,9 @@
         cle: cle, ancre: p.ancre, element: piece.element, titre: p.titre,
         modele: !!piece.modele,
         adaptation: !!(p.origine && p.origine.type === 'adaptation'),
+        // Lecture audio : pièces distinctes, note du do imposée
+        lectureSeparee: p.lecture === 'separee',
+        hauteurDo: p.hauteurDo || '',
         gabc: gabcDeLaPiece(p, piece),
         score: null, corps: 0, largeur: 0, minuterie: 0
       };
@@ -166,6 +170,8 @@
               e.style.fill = 'var(--papier)';
             });
             piece.largeur = largeur;
+            // Lecture audio (js/chant-player.js) : notes et toucher de la zone
+            if (window.ChantPlayer) ChantPlayer.brancher(zone, piece.score, { ancre: piece.ancre, separee: piece.lectureSeparee, hauteurDo: piece.hauteurDo });
             fin();
           });
         } catch (err) { echec(zone, err); fin(); }

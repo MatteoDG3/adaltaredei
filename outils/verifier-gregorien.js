@@ -12,7 +12,7 @@
         GREGORIEN_<SECTION> par fichier, connue de js/gregorien.js, chargée
         par la page de sa section et par elle seule ;
      3. les pages : une page charge exsurge si et seulement si elle a des
-        partitions ; ordre des balises (exsurge, données, js/gregorien.js,
+        partitions ; ordre des balises (exsurge, données, js/chant-player.js, js/gregorien.js,
         après le script de la page) et feuille css/gregorien.css ;
      4. chaque partition : champs permis, ancre existante dans sa page et
         unique (aucune partition orpheline), origine complète (GregoBase :
@@ -51,7 +51,11 @@ var SECTIONS = {
   prieres: { fichier: 'js/gregorien/prieres.js', variable: 'GREGORIEN_PRIERES', page: 'prieres.html' }
 };
 
-var CHAMPS_PARTITION = ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces', 'ref', 'note'];
+var CHAMPS_PARTITION = ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces', 'ref', 'note', 'lecture', 'hauteurDo'];
+/* Lecture audio (js/chant-player.js) : note du do imposée, et pièces lues
+   séparément ; même valeur pour toutes les partitions d'une ancre */
+var NOMS_DO = ['do', 'ré♭', 'ré', 'mi♭', 'mi', 'fa', 'fa♯', 'sol', 'la♭', 'la', 'si♭', 'si'];
+var LECTURES = ['separee'];
 var CHAMPS_ORIGINE = {
   gregobase: ['type', 'numero', 'livre', 'fichier'],
   photo: ['type', 'livre', 'photo', 'fichier', 'validation'],
@@ -142,14 +146,14 @@ module.exports = function (erreur, avertir) {
       if (!section || sectionsDeLaPage.indexOf(section) === -1) erreur(page + ' : charge ' + s + ', qui n’est pas le fichier de sa section');
       else nbPartitions += (donneesParSection[section] || []).length;
     });
-    if (!chargeExsurge && (donneesChargees.length || scripts.indexOf('js/gregorien.js') !== -1 || /css\/gregorien\.css/.test(html))) {
+    if (!chargeExsurge && (donneesChargees.length || scripts.indexOf('js/gregorien.js') !== -1 || scripts.indexOf('js/chant-player.js') !== -1 || /css\/gregorien\.css/.test(html))) {
       erreur(page + ' : partitions ou js/gregorien.js chargés sans ' + EXSURGE);
     }
     if (chargeExsurge) {
       bilan.pages++;
       if (!nbPartitions) erreur(page + ' : charge ' + EXSURGE + ' sans aucune partition (la bibliothèque ne se charge que sur les pages qui en ont)');
-      // Ordre : exsurge, puis les données, puis js/gregorien.js, en dernier
-      var attendu = [EXSURGE].concat(donneesChargees, ['js/gregorien.js']);
+      // Ordre : exsurge, puis les données, la lecture audio et js/gregorien.js, en dernier
+      var attendu = [EXSURGE].concat(donneesChargees, ['js/chant-player.js', 'js/gregorien.js']);
       var fin = scripts.slice(scripts.length - attendu.length);
       if (fin.join(' ') !== attendu.join(' ')) erreur(page + ' : les dernières balises <script> doivent être, dans l’ordre : ' + attendu.join(', '));
       if (!/<link rel="stylesheet" href="css\/gregorien\.css">/.test(html)) erreur(page + ' : feuille css/gregorien.css absente');
@@ -334,6 +338,13 @@ module.exports = function (erreur, avertir) {
       ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces'].forEach(function (k) { if (!p[k]) erreur(ou + ' : champ « ' + k + ' » manquant'); });
       if (p.cle && !/^[cf]b?[1-4]$/.test(p.cle)) erreur(ou + ' : cle doit être une clé GABC (c3, f4…), sans parenthèses');
       if (p.entete && /%%/.test(p.entete)) erreur(ou + ' : entete s’arrête avant « %% »');
+      if ('hauteurDo' in p && NOMS_DO.indexOf(p.hauteurDo) === -1) erreur(ou + ' : hauteurDo doit être l’une de ces notes : ' + NOMS_DO.join(', '));
+      if ('lecture' in p && LECTURES.indexOf(p.lecture) === -1) erreur(ou + ' : lecture ne peut valoir que « separee »');
+      if (p.ancre) {
+        var reglagesAudio = JSON.stringify([p.hauteurDo || '', p.lecture || '']);
+        if (vues['audio:' + p.ancre] && vues['audio:' + p.ancre] !== reglagesAudio) erreur(ou + ' : hauteurDo et lecture doivent être les mêmes pour toutes les partitions de l’ancre ' + p.ancre);
+        vues['audio:' + p.ancre] = reglagesAudio;
+      }
 
       // Pièces : sur des éléments du texte, dans l'ordre, paroles identiques
       var elements = p.ancre ? elementsDe(section, p.ancre) : null;

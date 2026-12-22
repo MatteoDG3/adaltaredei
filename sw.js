@@ -30,13 +30,13 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '017d680fc081';
+const VERSION = '1f9913bb57da';
 const FICHIERS = [
   ['./ceremonial.html', '57642b8d93f8'],
   ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '01fd0471392d'],
   ['./css/commun.css', 'c9a30f8139d0'],
-  ['./css/gregorien.css', '89c244a977c7'],
+  ['./css/gregorien.css', 'e40a7ef75777'],
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', '0a8bdd788d9d'],
   ['./css/ordo.css', '0c5d83311cac'],
@@ -54,6 +54,7 @@ const FICHIERS = [
   ['./installer.html', 'd3f54d56b7f2'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
+  ['./js/chant-player.js', '7f4fa29b7e38'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
   ['./js/donnees-missel/ordinaire.js', '6b155772608a'],
   ['./js/donnees-missel/prefaces.js', 'd91d2fe492bf'],
@@ -76,8 +77,8 @@ const FICHIERS = [
   ['./js/donnees/pontificale.js', 'df0a968f24a3'],
   ['./js/donnees/solennelle.js', '37bc83607c32'],
   ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
-  ['./js/gregorien.js', '88942a11d0c3'],
-  ['./js/gregorien/prieres.js', '6e9bff4c4655'],
+  ['./js/gregorien.js', '86955861d946'],
+  ['./js/gregorien/prieres.js', '4dbeb3f418c1'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', '175cb249599f'],
   ['./js/ordo/index-missel.js', '58701de77006'],
@@ -98,7 +99,7 @@ const FICHIERS = [
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
   ['./missel.html', '60a3233dffa7'],
-  ['./prieres.html', 'ec46ce35cb33']
+  ['./prieres.html', '1a80522c6263']
 ];
 // FIN LISTE GENEREE
 

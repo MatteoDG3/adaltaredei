@@ -16,6 +16,7 @@ var GREGORIEN_PRIERES = [
   {
     ancre: 'benediction-de-la-table',
     titre: 'Benedíctio mensæ, repas de midi et repas du soir',
+    lecture: 'separee',               // pièces distinctes : chacune se lit seule
     origine: {
       type: 'document',
       livre: 'Benedictiones mensæ, monastère Saint-Benoît de Nursie, 2008',
@@ -380,6 +381,7 @@ transcriber: Andrew Hinkley;`,
   {
     ancre: 'adoro-te',
     titre: 'Adóro te devóte',
+    hauteurDo: 'la',                  // hauteur d'usage : do = la
     origine: { type: 'gregobase', numero: 3020, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3020.gabc' },
     entete: String.raw`name: Adoro te devote;
 office-part: Hymnus;

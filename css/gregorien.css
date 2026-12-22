@@ -70,9 +70,82 @@
   color: var(--encre-douce);
 }
 
+/* Lecture audio (js/chant-player.js) : la partition se touche ; la note
+   jouée passe en rouge ; mode d’emploi sous le titre, dans l’affichage
+   « Grégorien » seul */
+.piece-gregorienne.a-lecteur-gregorien {
+  cursor: pointer;
+  touch-action: manipulation;   /* pas d’attente du double toucher */
+  -webkit-tap-highlight-color: transparent;
+}
+.piece-gregorienne use.note-jouee { fill: var(--rouge); }
+.lecture-gregorienne { display: none; }
+.affichage-gregorien .lecture-gregorienne { display: block; margin: 0 0 var(--espace-3); }
+.avis-lecture-gregorienne {
+  margin: 0 0 var(--espace-1);
+  font-style: italic;
+  color: var(--encre-douce);
+}
+/* Réglages de lecture (hauteur, octave, vitesse), repliés sous un bouton
+   qui en donne le résumé ; même motif que le bouton « Réglages » de la page */
+.bouton-lecture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--espace-3);
+  align-items: center;
+  width: 100%;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-1) 0;
+  border: 0;
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
+  border-radius: 0;
+  background: none;
+  color: var(--encre);
+  text-align: left;
+  cursor: pointer;
+}
+.bouton-lecture::after {
+  content: "Ouvrir";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-style: italic;
+  font-size: var(--taille-petite);
+  color: var(--encre-douce);
+}
+.bouton-lecture[aria-expanded="true"]::after { content: "Replier"; }
+.bouton-lecture[aria-expanded="true"] { border-bottom: 0; }
+.intitule-lecture {
+  grid-column: 1;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  color: var(--encre-douce);
+  font-size: var(--taille-petite);
+}
+.resume-lecture { grid-column: 1; font-style: italic; line-height: 1.3; }
+.reglages-lecture { padding: 0 0 var(--espace-2); border-bottom: 1px solid var(--filet); }
+.reglages-lecture[hidden] { display: none; }
+.reglage-lecture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-1) var(--espace-2);
+  margin: var(--espace-2) 0 0;
+}
+.etiquette-lecture {
+  min-width: 5.5em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+.boutons-octave { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-1) var(--espace-2); }
+.boutons-octave .bouton[disabled] { cursor: default; color: var(--encre-douce); border-color: var(--filet); }
+.etat-octave-gregorienne { font-style: italic; color: var(--encre-douce); }
+
 /* Impression : l'affichage « Grégorien » s'imprime tel quel (pièces et
    rubriques), coupure possible entre deux lignes de portée */
 @media print {
   .piece-gregorienne svg { break-inside: avoid; }
+  .piece-gregorienne use.note-jouee { fill: var(--encre); }
+  .lecture-gregorienne { display: none !important; }
   .affichage-gregorien .a-piece-gregorienne { break-inside: auto; }
 }

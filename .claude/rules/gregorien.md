@@ -1,6 +1,7 @@
 ---
 paths:
   - "js/gregorien.js"
+  - "js/chant-player.js"
   - "js/gregorien/**"
   - "js/exsurge/**"
   - "css/gregorien.css"
@@ -20,6 +21,7 @@ Des partitions en notation carrée, rendues par la bibliothèque exsurge (GABC v
 | 1 | Prières, bénédiction de la table (`benediction-de-la-table`) : pièces du texte du site, d'après le document de Nursie (2008), transcription validée le 22/12 ; G01 ; affichage « Grégorien » dans les réglages (demande de l'utilisateur, 22/12) ; repas du soir ajouté (demande de l'utilisateur, transcription validée le 22/12 : *Memóriam* coupé à l'astérisque entre ℣ et ℟, *Glória Patri* en intonation seule comme imprimé, *Retribúere* à *Fidélium* repris de la forme de midi, à quoi le document renvoie) | livrée le 22/12 |
 | 2 | Prières, prières souvent chantées (demande de l'utilisateur, 22/12), découpée par groupes : **2a litanies** (Lorette, mélodie principale ; Saints, mélodie des Rogations ; Sacré-Cœur et saint Joseph, mélodie unique ; Liber Usualis 1961, GregoBase) : seulement les parties que GregoBase note (choix de l'utilisateur, 22/12) ; **2b antiennes mariales** (Liber Usualis 1961) : *Salve Regína* et *Regína cæli* au ton simple, *Ave María* (*Salutátio angélica*, seule mélodie de la prière entière) ; *Sub tuum* non intégré : le chant (Liber Usualis comme Antiphonaire monastique) dit *in necessitátibus* sans *nostris*, que le texte du site porte ; **2c Saint-Sacrement** : *Adóro te* (Liber Usualis 1961, seule mélodie complète), *O salutáris* I, mode VIII (Chants of the Church 1956), *Tantum ergo* « moderne », mode V (Liber Usualis 1961) ; versets et oraisons en latin ; **2d hymnes** (Liber Usualis 1961) : *Veni, Creátor* (seule mélodie au texte du site), *Te Deum* au ton simple ; **2e autres** : *Ánima Christi* (Chants of the Church 1956, seule mélodie) ; *De profúndis* : premier verset seul, ton IV A* (GregoBase n'a aucun psaume noté en entier ; les autres versets restent en texte, choix de l'utilisateur ; G02 : transcription faite d'après l'édition de 1963) | phase 2 livrée (2a, 2b le 22/12 ; 2c à 2e le 23/12) |
 | 2f | Prières, litanies complètes (demande de l'utilisateur, 22/12 : chercher hors de GregoBase ; à défaut, adapter la mélodie des litanies des Saints). Recherche : GregoBase et les livres en ligne n'ont que des débuts ; le *Liber Usualis* de 1961 note Lorette, Sacré-Cœur et saint Joseph en entier, en tableaux (formule et colonnes) ; aucune mélodie de 1962 au plus pour le saint Nom de Jésus, le Précieux Sang et saint Michel. **a** : Lorette, Sacré-Cœur, saint Joseph relevés sur le livre (origine `document`), remplacent les pièces modèles ; **b** : Saints en entier (Trinité à *Christe exáudi* final ; formules de chaque série appliquées selon l’accent, comme les italiques et le gras du livre l’indiquent ; respirations ’ gardées ; *intercédite* d’après les italiques), remplace les neuf pièces modèles ; **c** : saint Nom, Précieux Sang, saint Michel, adaptation de la mélodie des Saints (origine `adaptation`, G03 ; cadence de *Iesu* : celle de *Dómine* sans la note de la syllabe de plus ; *salva nos* sur la cadence de *audi nos*) | a, b et c validées le 22/12 |
+| lecture audio | toucher une note lance la lecture depuis elle (demande de l'utilisateur, 22/12) ; voir « Lecture audio » | livrée le 22/12 |
 | intermédiaires | une phase par demande de l'utilisateur (tout sauf préfaces et oraisons) | à venir |
 | dernière | préfaces chantées, transcrites des photos de l'utilisateur | quand l'utilisateur annonce qu'il a le livre |
 
@@ -37,7 +39,8 @@ Préfaces demandées avant la dernière phase : inscrites dans `SUIVI.md` sous �
 | Fichier | Rôle |
 |---|---|
 | `js/exsurge/` | la bibliothèque, ses licences, sa provenance |
-| `js/gregorien.js` | affichage « Grégorien » : place les zones des pièces dans les éléments marqués, dessin quand elles deviennent visibles, recalcul à la largeur |
+| `js/gregorien.js` | affichage « Grégorien » : place les zones des pièces dans les éléments marqués, dessin quand elles deviennent visibles, recalcul à la largeur ; après chaque dessin, `ChantPlayer.brancher(zone, score)` |
+| `js/chant-player.js` | lecture audio (variable `ChantPlayer`) : notes lues dans le score d'exsurge, son par la Web Audio API, toucher, surlignage, défilement |
 | `css/gregorien.css` | zones des pièces, texte masqué à l'œil ; couleurs du thème ; impression |
 | `js/gregorien/<section>.js` | données d'une section : `GREGORIEN_MISSEL` (`missel.js`), `GREGORIEN_PRIERES` (`prieres.js`) |
 | `outils/verifier-gregorien.js` | contrôles, appelés par `outils/verifier.js` |
@@ -47,7 +50,7 @@ Préfaces demandées avant la dernière phase : inscrites dans `SUIVI.md` sous �
 
 Seulement sur une page qui a au moins une partition (contrôlé) :
 - dans `<head>`, après la feuille de la page : `<link rel="stylesheet" href="css/gregorien.css">` ;
-- à la fin de `<body>`, après le script de la page et en dernier : `js/exsurge/exsurge.min.js`, puis `js/gregorien/<section>.js`, puis `js/gregorien.js`.
+- à la fin de `<body>`, après le script de la page et en dernier : `js/exsurge/exsurge.min.js`, puis `js/gregorien/<section>.js`, puis `js/chant-player.js`, puis `js/gregorien.js` (contrôlé).
 
 `generer-sw.js` met alors ces fichiers dans le cache de l'application et `assembler.js` les intègre au fichier unique de `dist/` (essayé le 22/12 avec une partition temporaire, retirée). Ensuite : `generer-sw.js`, `assembler.js`, `verifier.js`.
 
@@ -67,6 +70,8 @@ var GREGORIEN_PRIERES = [
       //      pages: '3 à 10', fichier: 'nom.gabc', validation: 'AAAA-MM-JJ'
     },
     ref: 'G01',                       // facultatif : point « à vérifier »
+    lecture: 'separee',               // facultatif : lecture audio zone par zone
+    hauteurDo: 'la',                  // facultatif : note du do à la lecture audio
     note: '…',                        // facultatif : écart de mots signalé, non affiché
     entete: String.raw`name: …;
 initial-style: 1;`,                   // en-tête du fichier source, jusqu'avant « %% »
@@ -101,9 +106,24 @@ initial-style: 1;`,                   // en-tête du fichier source, jusqu'avant
 - Police : celle du texte qui entoure la partition (EB Garamond), au corps du texte ; portée de 2,85 corps (intervalle d'environ 9 px).
 - Couleurs : exsurge reçoit des couleurs repères (`#010101` encre, `#030303` papier) que `css/gregorien.css` remplace par `--encre` et `--papier` ; texte en `var(--encre)` et rouge (astérisques, signes ℣ ℟, mentions) en `var(--rouge)` dans la feuille interne du SVG. La partition suit le thème sans recalcul et s'imprime en clair.
 - Impression : l'affichage « Grégorien » s'imprime tel quel, coupure possible entre deux lignes de portée.
-- Ni lecture audio, ni image, PDF ou SVG copiés : le GABC seul, rendu par exsurge.
+- Ni image, PDF ou SVG copiés : le GABC seul, rendu par exsurge.
 - Choix gardés de la phase 0 : portée de 2,85 corps ; encre pour portée, neumes et paroles, rouge pour astérisques, ℣ et ℟. Le bouton « Grégorien » replié sous le passage (phase 0) est remplacé par ce réglage (22/12).
 - **Missel** : à la première partition demandée, même réglage (quatrième choix de l'affichage) et éléments marqués `data-element` dans `js/missel.js` ; `elementsDe` de `verifier-gregorien.js` trouve déjà les éléments d'une partie de l'Ordinaire (pièces du propre : à ajouter).
+
+## Lecture audio (demande de l'utilisateur, 22/12)
+
+Remplace l'interdit « aucune lecture audio » de la demande initiale. `js/chant-player.js`, sans bibliothèque ni requête ; le rendu d'exsurge n'est pas modifié (`js/gregorien.js` ne fait que passer le score dessiné).
+- Toucher ou clic sur une note (à 28 px près, sur la ligne de portée touchée, paroles comprises) : lecture à partir d'elle. Pendant la lecture, un toucher sur n'importe quelle partition arrête tout : son coupé, surlignage effacé, retour au début ; de même à la fin, au changement de prière ou d'affichage, et quand la page est cachée. Une lecture à la fois sur la page. Un glissement qui sélectionne du texte ne lance rien.
+- Lecture continue (demande de l'utilisateur, 22/12) : les zones d'une même ancre sont des découpes du site (strophes, séries, versets, fichiers GregoBase) et se lisent d'un seul tenant jusqu'à la fin de la prière, dans l'ordre de la page, avec au moins une double barre de silence d'une zone à l'autre. Exception : partition marquée `lecture: 'separee'` (pièces réellement distinctes ; à ce jour la bénédiction de la table), lue zone par zone.
+- Clavier : la zone se focalise ; Entrée ou Espace lit depuis le début de la zone (et jusqu'à la fin) ou arrête.
+- Notes : lues dans le score d'exsurge (`score.notations`, `note.pitch`), qui applique la clé, ses changements, le bémol de la clé et les altérations ; reliées au dessin par l'attribut `source-index` des `<use class="note">` (porrectus : la seconde note reprend le dessin de la première). Hauteurs relatives seules (le GABC n'est pas touché).
+- Rythme (approximation) : notes égales de 0,42 s (constante `DUREE_NOTE`) ; point : durée doublée ; épisème horizontal : une fois et demie ; silences après les barres : virgule et quart de barre ½ note, demi-barre ¾, barre 1¼, double barre 1½.
+- Hauteur de lecture (demande de l'utilisateur, 22/12) : transposition en demi-tons, une par ancre, appliquée à la synthèse ; 0 = do de la clé d'ut au do du milieu du piano (MIDI 60). Défaut : ambitus de toute la prière (note la plus grave, la plus aiguë) centré dans la plage des voix mixtes, la 2 à mi 4 (MIDI 45 à 64), au plus près si elle est plus large. Champ `hauteurDo` d'une partition (`'do'`, `'ré♭'`, `'ré'`, `'mi♭'`, `'mi'`, `'fa'`, `'fa♯'`, `'sol'`, `'la♭'`, `'la'`, `'si♭'`, `'si'` ; nom français, la règle des noms de champs du projet remplaçant le « doPitch: 'A' » proposé) : note du do imposée, à l'octave la plus proche du centrage ; posé : *Adóro te*, do = la (usage). Menu « Hauteur » (do = do … si, la valeur par défaut marquée « proposée » ; il garde l'octave choisie) et boutons d'octave « Plus grave », « Plus aiguë » (± 12 demi-tons, deux octaves au plus de part et d'autre du défaut, bouton grisé à la limite, état écrit : « octave proposée », « une octave plus bas »…) (demande de l'utilisateur, 22/12) ; le choix vaut dès la note suivante, sans arrêter ni relancer la lecture (notes déjà préparées réaccordées), et se garde par ancre dans `localStorage` (`ad-altare-dei-gregorien-hauteurs`, oublié quand il revient au défaut). API : `play(fromIndex)`, `stop()`, `isPlaying()`, `setTransposition(demiTons)`, `getTransposition()` sur le lecteur d'une prière (`ChantPlayer.lecteurDe(zone)`). `hauteurDo` et `lecture` contrôlés : valeurs permises, mêmes pour toutes les partitions d'une ancre.
+- Vitesse (demande de l'utilisateur, 22/12) : lente, normale, allante, rapide (durée des notes × 1,35, 1, 0,8, 0,65) ; la même pour toute la page, gardée dans `localStorage` (`ad-altare-dei-gregorien-vitesse`) ; vaut dès la note suivante, sans arrêter la lecture.
+- Réglages de lecture (demande de l'utilisateur, 22/12) : hauteur, octave et vitesse repliés sous un bouton « Réglages de lecture », au motif du bouton « Réglages » de la page (intitulé en petites capitales, résumé d'une ligne en italique, « Ouvrir » / « Replier »), sous le mode d'emploi.
+- Son : Web Audio, timbre d'orgue doux (forme d'onde à cinq harmoniques), attaque et extinction de quelques centièmes ; contexte audio créé ou repris au premier toucher, la lecture attend qu'il reparte. Boucle de préparation à 60 ms, 0,25 s d'avance, identifiant de lecture invalidé par l'arrêt.
+- Note jouée en rouge (`.note-jouee`, `--rouge`), encre à l'impression ; la ligne revient au centre de l'écran quand elle en sort (sans animation si l'appareil demande moins de mouvement).
+- Mode d'emploi sous le titre de la prière, dans l'affichage « Grégorien » seul : « Pour écouter la partition, touchez une note ou cliquez dessus : la lecture part de cette note et va jusqu’à la fin. Un second toucher l’arrête. », puis le bouton « Réglages de lecture ».
 
 ## Place des partitions dans chaque onglet
 
