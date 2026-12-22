@@ -39,76 +39,47 @@
     </div>
   </header>
 
-  <!-- Aide à l'installation. Les noms de menus des navigateurs, marqués ‡,
-       restent « à vérifier » tant qu'ils n'ont pas été vus sur appareil
-       (A_VERIFIER.md, points P…). -->
   <main class="page-aide">
     <h1>Installer l’application</h1>
-    <p class="chapeau"><i lang="la">Ad altare Dei</i> s’installe sur un téléphone, une tablette ou un ordinateur, depuis le navigateur. Il s’ouvre alors par une icône, en plein écran, et fonctionne sans connexion.</p>
+    <p class="chapeau">Installé, le site s’ouvre par une icône, en plein écran, et fonctionne sans connexion.</p>
 
     <!-- Affiché par js/application.js seulement si le navigateur propose lui-même l'installation -->
     <p id="installation-directe" class="installation-directe" hidden>
       <button type="button" class="bouton" id="bouton-installer">Installer l’application</button>
-      <span class="discret">Votre navigateur permet l’installation directe.</span>
     </p>
-    <p id="installation-faite" hidden>L’application est installée : son icône se trouve sur l’écran d’accueil ou parmi les applications.</p>
+    <p id="installation-faite" hidden>L’application est installée.</p>
     <p class="seulement-autonome">Vous consultez en ce moment l’application installée.</p>
-
-    <p class="note-commune">‡ Nom de menu ou comportement à vérifier sur appareil : il varie selon la version du système et du navigateur.</p>
-
-    <section aria-labelledby="titre-usage">
-      <h2 class="titre-partie-messe" id="titre-usage">À quoi sert l’application</h2>
-      <p>Installé, le site s’ouvre depuis une icône, comme une application, sans barre ni bouton du navigateur. Il reste consultable sans connexion : à la sacristie ou dans une église sans réseau, le Cérémonial, l’Ordo du jour et toutes les pages du site sont disponibles.</p>
-      <p>Le contenu est celui du site, sans rien de plus : l’application ne demande ni compte, ni notification, ni localisation. Elle ne transmet qu’un seul signal anonyme, à sa première ouverture, pour compter les installations : ni cookie, ni identifiant, ni aucune autre donnée.</p>
-    </section>
-
-    <section aria-labelledby="titre-appareil">
-      <h2 class="titre-partie-messe" id="titre-appareil">Ce qui est gardé sur l’appareil</h2>
-      <p>Rien n’est à télécharger depuis un magasin d’applications. Lors d’une première visite en ligne, le navigateur garde sur l’appareil une copie du site, de quelques mégaoctets : les pages, les polices et les icônes.</p>
-      <p>Quand le site change, la nouvelle version est téléchargée à la visite suivante en ligne, et seuls les fichiers modifiés le sont. Une ligne « Une nouvelle version du site est disponible » propose alors de recharger la page ; sinon, la nouvelle version s’applique à la prochaine ouverture.</p>
-      <p>Même sans installation, le site reste consultable hors ligne dans le navigateur où il a été visité. Sur iPhone et iPad, Safari peut toutefois effacer cette copie après quelques semaines sans visite ‡ ; l’application installée la garde.</p>
-    </section>
 
     <section aria-labelledby="titre-iphone">
       <h2 class="titre-partie-messe" id="titre-iphone">Sur iPhone et iPad</h2>
       <ol>
-        <li>Ouvrir le site dans Safari, avec une connexion à Internet.</li>
-        <li>Toucher le bouton de partage (un carré d’où sort une flèche vers le haut) ‡.</li>
-        <li>Choisir « Sur l’écran d’accueil » ‡, plus bas dans la liste si besoin.</li>
-        <li>Garder le nom « Ad altare Dei » et toucher « Ajouter » ‡.</li>
-        <li>Ouvrir une première fois l’application depuis son icône, toujours avec une connexion : elle garde alors sa propre copie du site.</li>
+        <li>Ouvrir le site dans Safari.</li>
+        <li>Toucher le bouton de partage, puis « Sur l’écran d’accueil », puis « Ajouter ».</li>
+        <li>Ouvrir une première fois l’application avec une connexion.</li>
       </ol>
-      <p>D’autres navigateurs de l’iPhone proposent la même commande dans leur menu de partage ‡.</p>
-      <p><strong>Réglages séparés de ceux de Safari.</strong> Sur iPhone et iPad, l’application installée garde ses propres données, séparées de celles de Safari : le thème choisi et la dernière sélection du Cérémonial ne passent pas de l’un à l’autre, et l’application a sa propre copie du site. Effacer l’historique et les données de Safari n’efface pas celles de l’application ‡.</p>
     </section>
 
     <section aria-labelledby="titre-android">
       <h2 class="titre-partie-messe" id="titre-android">Sur Android</h2>
       <ol>
-        <li>Ouvrir le site dans Chrome, avec une connexion à Internet.</li>
-        <li>Toucher le menu ⋮, en haut à droite.</li>
-        <li>Choisir « Installer l’application » ‡ ou « Ajouter à l’écran d’accueil » ‡, puis confirmer.</li>
+        <li>Ouvrir le site dans Chrome.</li>
+        <li>Toucher le menu ⋮, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</li>
       </ol>
-      <p>Quand Chrome le permet, le bouton « Installer l’application » en haut de cette page fait la même chose. Les autres navigateurs (Samsung Internet, Edge, Firefox) ont une commande semblable dans leur menu ‡.</p>
     </section>
 
     <section aria-labelledby="titre-ordinateur">
       <h2 class="titre-partie-messe" id="titre-ordinateur">Sur ordinateur</h2>
       <ul>
-        <li><strong>Chrome et Edge</strong> (Windows, macOS, Linux) : le bouton « Installer l’application » en haut de cette page, ou l’icône d’installation à droite de la barre d’adresse ‡, ou la commande d’installation du menu du navigateur ‡.</li>
-        <li><strong>Safari sur Mac</strong> (macOS 14 et suivants) : menu Fichier, « Ajouter au Dock » ‡.</li>
-        <li><strong>Firefox</strong> : pas d’installation sur ordinateur ‡ ; le site y reste consultable hors ligne après une visite.</li>
+        <li><strong>Chrome et Edge</strong> : l’icône d’installation de la barre d’adresse.</li>
+        <li><strong>Safari sur Mac</strong> : menu Fichier, « Ajouter au Dock ».</li>
       </ul>
     </section>
 
-    <section aria-labelledby="titre-desinstaller">
-      <h2 class="titre-partie-messe" id="titre-desinstaller">Désinstaller</h2>
-      <ul>
-        <li><strong>iPhone et iPad</strong> : appui long sur l’icône, puis « Supprimer l’app » ‡, et confirmer. L’application et sa copie du site sont supprimées.</li>
-        <li><strong>Android</strong> : appui long sur l’icône, puis « Désinstaller » ‡, ou depuis les réglages des applications ‡.</li>
-        <li><strong>Ordinateur</strong> : dans la fenêtre de l’application, la commande « Désinstaller » de son menu ‡ ; avec Safari sur Mac, supprimer l’application du Dock et du dossier Applications ‡.</li>
-      </ul>
-      <p>Pour effacer aussi la copie gardée par le navigateur, sans application installée : effacer les données du site dans les réglages du navigateur ‡.</p>
+    <section aria-labelledby="titre-savoir">
+      <h2 class="titre-partie-messe" id="titre-savoir">Bon à savoir</h2>
+      <p>L’application ne demande ni compte, ni notification, ni localisation. À sa première ouverture, elle envoie un signal anonyme qui sert à compter les installations.</p>
+      <p>Quand le site change, la nouvelle version se télécharge à la visite suivante en ligne ; « Recharger » l’applique aussitôt.</p>
+      <p>Pour désinstaller : appui long sur l’icône, puis « Supprimer » ou « Désinstaller ».</p>
     </section>
   </main>
 

@@ -30,10 +30,10 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '278e72dd193f';
+const VERSION = '095db98cc801';
 const FICHIERS = [
   ['./ceremonial.html', '4770e6a3c0ff'],
-  ['./chants.html', '776ff1ce3a67'],
+  ['./chants.html', '1afc732d2703'],
   ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '01fd0471392d'],
   ['./css/chants.css', '9bcef53686c0'],
@@ -53,16 +53,16 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '8064a5a52497'],
-  ['./installer.html', '42e5d3dae44f'],
+  ['./index.html', '720df33ec26a'],
+  ['./installer.html', 'db3a6ad19d63'],
   ['./js/app.js', '68bee8782232'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/chant-player.js', '70ab70a3b6be'],
   ['./js/chants.js', '3342f90b23bb'],
   ['./js/chants/autres.js', '1748c542c876'],
   ['./js/chants/chants.js', '1d30fb6c9c99'],
-  ['./js/chants/gregoriens.js', '59911d45d8c7'],
-  ['./js/chants/kyriale.js', 'f1a366e726a0'],
+  ['./js/chants/gregoriens.js', 'ff31993295e3'],
+  ['./js/chants/kyriale.js', 'b4bdbab383be'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
   ['./js/donnees-missel/ordinaire.js', '1e0ba691abd3'],
   ['./js/donnees-missel/prefaces.js', '726ccc4bf3b3'],
@@ -87,7 +87,7 @@ const FICHIERS = [
   ['./js/envoi.js', '098efac0bb04'],
   ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
   ['./js/favoris-recherche.js', '7cb296d13f1f'],
-  ['./js/gregorien.js', '7950794f3f54'],
+  ['./js/gregorien.js', 'e4216e24435f'],
   ['./js/gregorien/chants.js', '9b8efd3d1cd1'],
   ['./js/gregorien/prieres.js', 'aeb4d7e5c766'],
   ['./js/menu.js', 'de74bc2aea58'],
@@ -106,13 +106,13 @@ const FICHIERS = [
   ['./js/prieres/prieres.js', '90e618b178c7'],
   ['./js/prieres/rosaire.js', 'd9462cb5b929'],
   ['./js/prieres/usuelles.js', '6869807a7925'],
-  ['./js/proposer.js', '00e8793bf07b'],
+  ['./js/proposer.js', 'f9849f7596ed'],
   ['./js/textes.js', 'be81e07bb29f'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', '2ebddd7f02de'],
-  ['./prieres.html', 'd5438790846d'],
-  ['./proposer.html', '6b87d6022f70']
+  ['./missel.html', '08479bb46d10'],
+  ['./prieres.html', 'f42c0e07d972'],
+  ['./proposer.html', '27cbc11de7b3']
 ];
 // FIN LISTE GENEREE
 

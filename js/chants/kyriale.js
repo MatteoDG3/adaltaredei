@@ -994,7 +994,7 @@ var CHANTS_KYRIALE = {
       usage: 'Henry Du Mont, premier ton ; au choix',
       elements: [
         { type: 'rubrique', niveau: 'usage_courant',
-          fr: 'Plain-chant composé par Henry Du Mont au XVIIe siècle, chanté en France ; il peut remplacer les chants d’une messe du Kyriale. Partition transcrite sur GregoBase, non relue sur un livre imprimé.' },
+          fr: 'Plain-chant composé par Henry Du Mont au XVIIe siècle, chanté en France ; il peut remplacer les chants d’une messe du Kyriale.' },
         { type: 'intertitre', fr: 'Kyrie' },
         { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
         { type: 'intertitre', fr: 'Gloria' },

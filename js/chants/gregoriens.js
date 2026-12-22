@@ -680,7 +680,7 @@ var CHANTS_GREGORIENS = (function () {
       chant('veni-veni-emmanuel', AVENT, 'Veni, veni, Emmánuel', 'Veni, veni, Emmanuel',
         'Avent',
         [{ type: 'rubrique', niveau: 'usage_courant',
-           fr: 'Cantique latin de l’Avent, chanté hors de la liturgie, qui paraphrase les grandes antiennes « Ô » du Magnificat. Partition transcrite sur GregoBase, non relue sur un livre imprimé.' }]
+           fr: 'Cantique latin de l’Avent, chanté hors de la liturgie, qui paraphrase les grandes antiennes « Ô » du Magnificat.' }]
           .concat(EMMANUEL.map(function (s) { return texte(s, EMMANUEL_REFRAIN); }))),
 
       /* ---------------- Carême et Passion (phase 8) ---------------- */

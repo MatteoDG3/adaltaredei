@@ -20,8 +20,8 @@
 
   var MESSAGES = {
     ok: 'Merci : votre proposition a été envoyée.',
-    'hors-ligne': 'Pas de connexion à Internet : la proposition n’a pas été envoyée. Vos réponses sont gardées ; réessayez une fois connecté.',
-    echec: 'L’envoi a échoué. Vos réponses sont gardées ; réessayez dans quelques instants.',
+    'hors-ligne': 'Pas de connexion : proposition non envoyée. Réessayez une fois connecté.',
+    echec: 'L’envoi a échoué. Réessayez dans quelques instants.',
     indisponible: 'La réception des propositions n’est pas encore ouverte.'
   };
 
