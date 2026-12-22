@@ -3961,8 +3961,37 @@ var PRIERES_PRETRE = (function () {
 
   return {
     id: 'pretre',
-    fr: 'Prières du prêtre',
+    fr: 'Prières du prêtre et du servant',
     prieres: [
+      {
+        /* Prières du servant (demande de l'utilisateur, 22/12 ; brouillon C
+           approuvé, sources/prieres/brouillon-C-servant.md) : aucun livre ne
+           donne de prière propre au servant ; versets de l'Ordinaire du
+           Missel, oraisons rédigées pour le site. Deux parties repliables. */
+        id: 'priere-du-servant',
+        la: 'Preces ministrántis',
+        fr: 'Avant et après le service de la messe',
+        origine: {
+          la: 'versets : Ordinaire du Missel romain de 1962 ; oraisons rédigées pour le site',
+          fr: 'rédigé pour le site'
+        },
+        elements: [
+          { type: 'rubrique', niveau: 'usage_courant', fr: 'Dévotion privée du servant de messe. Ces prières ne sont pas dans les livres liturgiques. Oraisons, latin et français, rédigées pour le site.' },
+          { type: 'intertitre', fr: 'Avant la messe' },
+          verset('Introíbo ad altáre Dei.', 'Je m’approcherai de l’autel de Dieu.'),
+          repons('Ad Deum qui lætíficat iuventútem meam.', 'De Dieu qui réjouit ma jeunesse.'),
+          verset('Adiutórium nostrum in nómine Dómini.', 'Notre secours est dans le nom du Seigneur.'),
+          repons('Qui fecit cælum et terram.', 'Qui a fait le ciel et la terre.'),
+          texte('Orémus.\nOmnípotens sempitérne Deus, qui me ad ministérium altáris tui vocáre dignátus es : da mihi, quæso, cor mundum et mentem atténtam, ut sanctíssimo Fílii tui sacrifício digne ac devóte ministráre, et te in ómnibus glorificáre váleam. Per eúndem Christum Dóminum nostrum. Amen.',
+            'Prions.\nDieu tout-puissant et éternel, qui avez daigné m’appeler au service de votre autel, donnez-moi, je vous en prie, un cœur pur et un esprit attentif, afin que je puisse servir dignement et pieusement le très saint sacrifice de votre Fils, et vous glorifier en toutes choses. Par le même Jésus-Christ notre Seigneur. Ainsi soit-il.'),
+          texte('Sancte Ioánnes Berchmans, ora pro me.', 'Saint Jean Berchmans, priez pour moi.'),
+          { type: 'intertitre', fr: 'Après la messe' },
+          texte('Grátias tibi ago, Dómine Deus omnípotens, quod me, indígnum servum tuum, sacrifício Fílii tui ministráre voluísti : concéde, quæso, ut quod ad altáre tuum devóte gessi, in tota vita mea pura mente custódiam. Per eúndem Christum Dóminum nostrum. Amen.',
+            'Je vous rends grâces, Seigneur, Dieu tout-puissant, d’avoir voulu que moi, votre indigne serviteur, je serve au sacrifice de votre Fils ; accordez-moi, je vous en prie, de garder d’un cœur pur, toute ma vie, ce que j’ai accompli avec piété à votre autel. Par le même Jésus-Christ notre Seigneur. Ainsi soit-il.'),
+          { type: 'renvoi', cible: 'ave-maria', la: 'Ave María.', fr: 'Je vous salue, Marie.' },
+          texte('Sancte Ioánnes Berchmans, ora pro me.', 'Saint Jean Berchmans, priez pour moi.')
+        ]
+      },
       {
         id: 'preparation-a-la-messe',
         la: 'Præparátio ad Missam',
