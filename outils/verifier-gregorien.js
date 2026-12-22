@@ -55,8 +55,12 @@ var CHAMPS_PARTITION = ['ancre', 'titre', 'origine', 'entete', 'cle', 'pieces', 
 var CHAMPS_ORIGINE = {
   gregobase: ['type', 'numero', 'livre', 'fichier'],
   photo: ['type', 'livre', 'photo', 'fichier', 'validation'],
-  document: ['type', 'livre', 'document', 'pages', 'fichier', 'validation']
+  document: ['type', 'livre', 'document', 'pages', 'fichier', 'validation'],
+  // Mélodie d'une autre pièce adaptée à ce texte : exception accordée par
+  // l'utilisateur le 22/12, litanies seules, mélodie des litanies des Saints
+  adaptation: ['type', 'livre', 'melodie', 'fichier', 'validation']
 };
+var ADAPTATIONS_PERMISES = { 'lu1961-litanies-saints.gabc': /^litanies-/ };
 /* Documents postérieurs à 1962 accordés un par un par l'utilisateur, avec la
    date de son accord ; aucun autre n'échappe à la règle « 1962 au plus » */
 var DOCUMENTS_ACCORDES = {
@@ -218,13 +222,15 @@ module.exports = function (erreur, avertir) {
      suivie de son répons. Une ligne qui a le sien n'a que lui ; sinon, celui
      de la série ou l'un de ceux que d'autres lignes de la série écrivent
      (« oráte pro nobis » : la page ne l'écrit qu'à la première invocation
-     au pluriel, une rubrique dit qu'on le répond à toutes) */
+     au pluriel, une rubrique dit qu'on le répond à toutes). L'invocation
+     seule est aussi permise : le livre (Liber Usualis) ne note le répons
+     qu'à la première invocation d'un tableau, comme la page l'écrit */
   function lignesChantees(el) {
     var autres = [];
     el.lignes.forEach(function (l) { if (l[2] && autres.indexOf(l[2].la) === -1) autres.push(l[2].la); });
     return el.lignes.map(function (l) {
       var reps = l[2] ? [l[2].la] : (el.repons ? [el.repons.la] : ['']).concat(autres);
-      return reps.map(function (r) { return lettres(l[0] + ' ' + r); });
+      return reps.map(function (r) { return lettres(l[0] + ' ' + r); }).concat(lettres(l[0]));
     });
   }
   /* Suite d'invocations chantée : numéros des lignes prises dans l'ordre
@@ -399,7 +405,7 @@ module.exports = function (erreur, avertir) {
       var o = p.origine;
       if (o) {
         var champs = CHAMPS_ORIGINE[o.type];
-        if (!champs) erreur(ou + ' : origine.type vaut « gregobase », « photo » ou « document »');
+        if (!champs) erreur(ou + ' : origine.type vaut « gregobase », « photo », « document » ou « adaptation »');
         else {
           Object.keys(o).forEach(function (k) { if (champs.indexOf(k) === -1) erreur(ou + ' : champ d’origine inconnu « ' + k + ' »'); });
           champs.forEach(function (k) { if (!o[k]) erreur(ou + ' : origine.' + k + ' manquant'); });
@@ -418,8 +424,17 @@ module.exports = function (erreur, avertir) {
               if (sourcesPresentes && ph && !existe(dossierSources + '/' + ph)) erreur(ou + ' : photo absente de ' + dossierSources + '/ (« ' + ph + ' »)');
             });
           }
-          if (o.type === 'document') {
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(o.validation || '')) erreur(ou + ' : origine.validation est la date de validation, AAAA-MM-JJ');
+          if (o.type === 'adaptation') {
+            var permis = ADAPTATIONS_PERMISES[o.melodie];
+            if (!permis) erreur(ou + ' : seule la mélodie des litanies des Saints s’adapte (origine.melodie : « lu1961-litanies-saints.gabc »)');
+            else if (!permis.test(p.ancre)) erreur(ou + ' : une adaptation ne se fait que pour une litanie');
+            if (!p.ref) erreur(ou + ' : une adaptation renvoie à son point G (ref)');
+            if (sourcesPresentes && o.melodie && !existe(dossierSources + '/' + o.melodie)) erreur(ou + ' : mélodie adaptée absente de ' + dossierSources + '/ (« ' + o.melodie + ' »)');
+          }
+          if (o.type === 'document' || o.type === 'adaptation') {
+            // Transcription présentée à l'utilisateur, pas encore validée : rien ne se publie
+            if (o.validation === 'en attente') avertir(ou + ' : transcription en attente de validation par l’utilisateur ; ne pas publier (ni commit ni push)');
+            else if (!/^\d{4}-\d{2}-\d{2}$/.test(o.validation || '')) erreur(ou + ' : origine.validation est la date de validation, AAAA-MM-JJ (ou « en attente »)');
             if (sourcesPresentes && o.document && !existe(dossierSources + '/' + o.document)) erreur(ou + ' : document absent de ' + dossierSources + '/ (« ' + o.document + ' »)');
           }
           if (o.fichier && sourcesPresentes) {

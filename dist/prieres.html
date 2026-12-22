@@ -1355,6 +1355,15 @@ div.fenetre {
 
 .echec-gregorien { font-style: italic; color: var(--encre-douce); }
 
+/* Mélodie adaptée : avis sous le titre, dans l’affichage « Grégorien » seul */
+.avis-adaptation-gregorienne { display: none; }
+.affichage-gregorien .avis-adaptation-gregorienne {
+  display: block;
+  margin: 0 0 var(--espace-3);
+  font-style: italic;
+  color: var(--encre-douce);
+}
+
 /* Impression : l'affichage « Grégorien » s'imprime tel quel (pièces et
    rubriques), coupure possible entre deux lignes de portée */
 @media print {
@@ -5089,19 +5098,50 @@ book: The Liber Usualis, 1961;`,
     ]
   },
   {
+    ancre: 'litanies-sainte-vierge',
+    titre: 'Litániæ Lauretánæ : Trinité, invocations, Agnus Dei',
+    origine: {
+      type: 'document',
+      livre: 'Liber Usualis, 1961',
+      document: 'livres/liberusualis-1961.pdf',
+      pages: '1857 et 1858',
+      fichier: 'lu1961-litanies-lorette.gabc',
+      validation: '2026-12-22'
+    },
+    note: 'Relevé du livre : la formule du tableau est appliquée à chaque invocation selon la colonne où le livre place chaque syllabe ; note creuse pour une syllabe de plus ; répons noté à la première invocation de la série seulement, comme dans le livre (il se répète après chacune).',
+    entete: String.raw`name: Litaniae Lauretanae (Pater de caelis, invocationes, Agnus Dei);
+book: Liber Usualis, 1961;
+transcriber: Ad altare Dei, relevé sur le livre ; formule du tableau appliquée à chaque invocation, colonne par colonne, comme le livre l’imprime ; répons écrit à la première invocation de la série seulement, comme dans le livre;
+initial-style: 0;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`Pa(h)ter(h) de(h) cæ(g)lis,(h) De(ixi)us,(g.) (:) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Fi(h)li,(h) Re(h)démp(h)tor(h) mun(g)di,(h) De(ixi)us,(g.) (:) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Spí(h)ri(h)tus(h) Sanc(g)te,(h) De(ixi)us,(g.) (:) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Sanc(h)ta(h) Trí(h)ni(h)tas,(h) u(g)nus(h) De(ixi)us,(g.) (:) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::)` },
+      { element: 5, gabc: String.raw`San(h)cta(g) Ma(h)rí(ixir1)a,(g.) (:) o(g)ra(f) pro(g) no(hr1)bis.(h.) (::) San(h)cta(h) De(g)i(h) Gé(ixir1)ni(gr)trix,(g.) (::) San(h)cta(h) Vir(g)go(h) vír(ixir1)gi(gr)num,(g.) (::) Ma(hg)ter(h) Chri(ixir1)sti,(g.) (::) Ma(h)ter(h) di(h)ví(g)næ(h) grá(ixir1)ti(gr)æ,(g.) (::) Ma(h)ter(g) pu(h)rís(ixir1)si(gr)ma,(g.) (::) Ma(h)ter(g) ca(h)stís(ixir1)si(gr)ma,(g.) (::) Ma(h)ter(h) in(h)vi(g)o(h)lá(ixir1)ta,(g.) (::) Ma(h)ter(h) in(h)te(g)me(h)rá(ixir1)ta,(g.) (::) Ma(h)ter(g) a(h)má(ixir1)bi(gr)lis,(g.) (::) Ma(h)ter(h) ad(g)mi(h)rá(ixir1)bi(gr)lis,(g.) (::) Ma(h)ter(h) bo(h)ni(g) con(h)sí(ixir1)li(gr)i,(g.) (::) Ma(h)ter(h) Cre(g)a(h)tó(ixir1)ris,(g.) (::) Ma(h)ter(h) Sal(g)va(h)tó(ixir1)ris,(g.) (::) Vir(h)go(h) pru(g)den(h)tís(ixir1)si(gr)ma,(g.) (::) Vir(h)go(h) ve(g)ne(h)rán(ixir1)da,(g.) (::) Vir(h)go(h) præ(g)di(h)cán(ixir1)da,(g.) (::) Vir(hg)go(h) po(ixir1)tens,(g.) (::) Vir(hg)go(h) cle(ixir1)mens,(g.) (::) Vir(h)go(g) fi(h)dé(ixir1)lis,(g.) (::) Spé(h)cu(h)lum(g) iu(h)stí(ixir1)ti(gr)æ,(g.) (::) Se(h)des(h) sa(g)pi(h)én(ixir1)ti(gr)æ,(g.) (::) Cau(h)sa(h) no(h)stræ(g) læ(h)tí(ixir1)ti(gr)æ,(g.) (::) Vas(h) spi(h)ri(g)tu(h)á(ixir1)le,(g.) (::) Vas(h) ho(g)no(h)rá(ixir1)bi(gr)le,(g.) (::) Vas(h) in(h)sí(h)gne(h) de(h)vo(g)ti(h)ó(ixir1)nis,(g.) (::) Ro(hg)sa(h) mý(ixir1)sti(gr)ca,(g.) (::) Tur(h)ris(g) Da(h)ví(ixir1)di(gr)ca,(g.) (::) Tur(h)ris(g) e(h)búr(ixir1)ne(gr)a,(g.) (::) Do(hg)mus(h) áu(ixir1)re(gr)a,(g.) (::) Fœ́(h)de(g)ris(h) ar(ixir1)ca,(g.) (::) Iá(h)nu(g)a(h) cæ(ixir1)li,(g.) (::) Stel(h)la(h) ma(g)tu(h)tí(ixir1)na,(g.) (::) Sa(h)lus(h) in(g)fir(h)mó(ixir1)rum,(g.) (::) Re(h)fú(h)gi(h)um(h) pec(g)ca(h)tó(ixir1)rum,(g.) (::) Con(h)so(h)lá(h)trix(h) af(g)flic(h)tó(ixir1)rum,(g.) (::) Au(h)xí(h)li(h)um(h) Chri(h)sti(g)a(h)nó(ixir1)rum,(g.) (::) Re(h)gí(h)na(h) An(g)ge(h)ló(ixir1)rum,(g.) (::) Re(h)gí(h)na(h) Pa(h)tri(g)ar(h)chá(ixir1)rum,(g.) (::) Re(h)gí(h)na(h) Pro(g)phe(h)tá(ixir1)rum,(g.) (::) Re(h)gí(h)na(h) A(h)po(g)sto(h)ló(ixir1)rum,(g.) (::) Re(h)gí(g)na(h) Már(ixir1)ty(gr)rum,(g.) (::) Re(h)gí(h)na(h) Con(g)fes(h)só(ixir1)rum,(g.) (::) Re(h)gí(g)na(h) Vír(ixir1)gi(gr)num,(g.) (::) Re(h)gí(h)na(h) Sanc(h)tó(g)rum(h) óm(ixir1)ni(gr)um,(g.) (::) Re(h)gí(h)na(h) si(h)ne(h) la(h)be(h) o(h)ri(h)gi(h)ná(h)li(g) con(h)cép(ixir1)ta,(g.) (::) Re(h)gí(h)na(h) in(h) cæ(h)lum(g) as(h)súmp(ixir1)ta,(g.) (::) Re(h)gí(h)na(h) sa(h)cra(h)tís(h)si(h)mi(g) Ro(h)sá(ixir1)ri(gr)i,(g.) (::) Re(h)gí(g)na(h) pa(ixir1)cis.(g.) (::)` },
+      { element: 6, gabc: String.raw`A(f)gnus(g) De(ixhi)i,(h.) (,) qui(j) tol(ixi)lis(h) pec(h)cá(h)ta(f) mun(g)di,(h.) (:) par(h)ce(h) no(g)bis,(f) Dó(g)mi(f)ne.(f.) (::) A(f)gnus(g) De(ixhi)i,(h.) (,) qui(j) tol(ixi)lis(h) pec(h)cá(h)ta(f) mun(g)di,(h.) (:) ex(h)áu(h)di(g) nos,(f) Dó(g)mi(f)ne.(f.) (::) A(f)gnus(g) De(ixhi)i,(h.) (,) qui(j) tol(ixi)lis(h) pec(h)cá(h)ta(f) mun(g)di,(h.) (:) mi(h)se(h)ré(g)re(f) no(g.)bis.(f.) (::)` }
+    ]
+  },
+  {
     ancre: 'litanies-sacre-coeur',
-    titre: 'Litániæ sacratíssimi Cordis Iesu : Kýrie, Christe, Pater de cælis, deux invocations',
-    origine: { type: 'gregobase', numero: 9699, livre: 'Liber Usualis, 1961', fichier: 'gregobase-9699.gabc' },
-    entete: String.raw`name: Litaniae SS. Cordis Jesu;
-office-part: Supplicatio;
-book: The Liber Usualis, 1961 & Antiphonale Monasticum, 1934 & Cantus selecti, 1957;
-transcriber: Br Michael;`,
+    titre: 'Litániæ sacratíssimi Cordis Iesu : Kyrie, Trinité, invocations',
+    origine: {
+      type: 'document',
+      livre: 'Liber Usualis, 1961',
+      document: 'livres/liberusualis-1961.pdf',
+      pages: '1877 et 1878',
+      fichier: 'lu1961-litanies-sacre-coeur.gabc',
+      validation: '2026-12-22'
+    },
+    note: 'Relevé du livre : la formule du tableau est appliquée à chaque invocation selon la colonne où le livre place chaque syllabe ; note creuse pour une syllabe de plus ; répons noté à la première invocation de la série seulement, comme dans le livre (il se répète après chacune).',
+    entete: String.raw`name: Litaniae Sacratissimi Cordis Jesu (Kyrie, Pater de caelis, invocationes);
+book: Liber Usualis, 1961;
+transcriber: Ad altare Dei, relevé sur le livre ; formule du tableau appliquée à chaque invocation, colonne par colonne, comme le livre l’imprime ; répons écrit à la première invocation de la série seulement, comme dans le livre;
+initial-style: 0;`,
     cle: 'c4',
     pieces: [
       { element: 1, gabc: String.raw`Ky(e)ri(e)e(e) e(eg)lé(g)i(f)son.(e.) <i>ij</i>(::s) Chri(e)ste(e) e(eg)lé(g)i(f)son.(e.) <i>ij</i>(::) Ký(e)ri(e)e(e) e(eg)lé(g)i(f)son.(e.) <i>ij</i>(::)` },
       { element: 2, gabc: String.raw`Chri(eg)ste(gh) au(h)di(h) nos.(e.) <i>ij</i>(::) Chri(eg)ste(g) e(h)xáu(h)di(h) nos.(e.) <i>ij</i>(::)` },
-      { element: 3, modele: true, gabc: String.raw`Pa(ef)ter(e) de(e) cæ(e)lis(g) De(gvFE)us,(e.) (;) mi(h)se(g)ré(i)re(h) no(e.)bis.(e.)` },
-      { element: 4, modele: true, gabc: String.raw`1.(::) Cor(e) Je(ef)su,(e.) Fí(e)li(e)i(e) Pa(e)tris(e) æ(g)tér(gvFE)ni,(e.) (;)  mi(h)se(g)ré(i)re(h) no(e.)bis.(e.) (::) (Z)  2. Cor(e) Je(ef)su,(e.) in(e) si(e)nu(e) Vír(e)gi(e)nis(e) Má(e)tris(e) a(e) Spí(e)ri(e)tu(e) San(e)cto(e) (:) <i>for-</i>(g) (:)  (gr[ocba:1{]) <b>má-</b>(gv[ocba:0}]FE) (:?) tum,(e.) (;) mi(h)se(g)ré(i)re(h) no(e.)bis.(e.) (::)` }
+      { element: 3, gabc: String.raw`Pa(ef)ter(e) de(e) cæ(e)lis,(g) De(gvFE)us,(e.) (;) mi(h)se(g)ré(i)re(h) no(e.)bis.(e.) (::) Fi(ef)li,(e) Re(e)démp(e)tor(e) mun(e)di,(g) De(gvFE)us,(e.) (;) mi(h)se(g)ré(i)re(h) no(e.)bis.(e.) (::) Spí(ef)ri(e)tus(e) Sanc(e)te,(g) De(gvFE)us,(e.) (;) mi(h)se(g)ré(i)re(h) no(e.)bis.(e.) (::) Sanc(ef)ta(e) Trí(e)ni(e)tas,(e) u(e)nus(g) De(gvFE)us,(e.) (;) mi(h)se(g)ré(i)re(h) no(e.)bis.(e.) (::)` },
+      { element: 4, gabc: String.raw`Cor(e) Ie(ef)su,(e.) Fí(e)li(e)i(e) Pa(e)tris(e) æ(g)tér(gvFE)ni,(e.) (;) mi(h)se(g)ré(i)re(h) no(e.)bis.(e.) (::) Cor(e) Ie(ef)su,(e.) in(e) si(e)nu(e) Vír(e)gi(e)nis(e) Ma(e)tris(e) a(e) Spí(e)ri(e)tu(e) Sanc(e)to(e) for(g)má(gvFE)tum,(e.) (::) Cor(e) Ie(ef)su,(e.) Ver(e)bo(e) De(e)i(e) sub(e)stan(e)ti(e)á(e)li(e)ter(e) u(g)ní(gvFE)tum,(e.) (::) Cor(e) Ie(ef)su,(e.) ma(e)ie(e)stá(e)tis(e) in(e)fi(g)ní(gvFE)tæ,(e.) (::) Cor(e) Ie(ef)su,(e.) tem(e)plum(e) De(e)i(g) sanc(gvFE)tum,(e.) (::) Cor(e) Ie(ef)su,(e.) ta(e)ber(e)ná(e)cu(e)lum(e) Al(g)tís(gr)si(gvFE)mi,(e.) (::) Cor(e) Ie(ef)su,(e.) do(e)mus(e) De(e)i(e) et(e) por(e)ta(g) cæ(gvFE)li,(e.) (::) Cor(e) Ie(ef)su,(e.) for(e)nax(e) ar(e)dens(e) ca(e)ri(g)tá(gvFE)tis,(e.) (::) Cor(e) Ie(ef)su,(e.) iu(e)stí(e)ti(e)æ(e) et(e) a(e)mó(e)ris(e) re(e)cep(g)tá(gr)cu(gvFE)lum,(e.) (::) Cor(e) Ie(ef)su,(e.) bo(e)ni(e)tá(e)te(e) et(e) a(e)mó(e)re(g) ple(gvFE)num,(e.) (::) Cor(e) Ie(ef)su,(e.) vir(e)tú(e)tum(e) óm(e)ni(e)um(e) a(g)býs(gvFE)sus,(e.) (::) Cor(e) Ie(ef)su,(e.) om(e)ni(e) lau(e)de(e) di(g)gnís(gr)si(gvFE)mum,(e.) (::) Cor(e) Ie(ef)su,(e.) rex(e) et(e) cen(e)trum(e) óm(e)ni(e)um(g) cór(gr)di(gvFE)um,(e.) (::) Cor(e) Ie(ef)su,(e.) in(e) quo(e) sunt(e) om(e)nes(e) the(e)sáu(e)ri(e) sa(e)pi(e)én(e)ti(e)æ(e) et(e) sci(g)én(gr)ti(gvFE)æ,(e.) (::) Cor(e) Ie(ef)su,(e.) in(e) quo(e) há(e)bi(e)tat(e) om(e)nis(e) ple(e)ni(e)tú(e)do(e) di(e)vi(e)ni(g)tá(gvFE)tis,(e.) (::) Cor(e) Ie(ef)su,(e.) in(e) quo(e) Pa(e)ter(e) si(e)bi(e) be(e)ne(e) com(g)plá(gr)cu(gvFE)it,(e.) (::) Cor(e) Ie(ef)su,(e.) de(e) cu(e)ius(e) ple(e)ni(e)tú(e)di(e)ne(e) om(e)nes(e) nos(e) ac(g)cé(gr)pi(gvFE)mus,(e.) (::) Cor(e) Ie(ef)su,(e.) de(e)si(e)dé(e)ri(e)um(e) cól(e)li(e)um(e) æ(e)ter(g)nó(gvFE)rum,(e.) (::) Cor(e) Ie(ef)su,(e.) pá(e)ti(e)ens(e) et(e) mul(e)tæ(e) mi(e)se(e)ri(g)cór(gr)di(gvFE)æ,(e.) (::) Cor(e) Ie(ef)su,(e.) di(e)ves(e) in(e) om(e)nes(e) qui(e) ín(e)vo(g)cant(gvFE) te,(e.) (::) Cor(e) Ie(ef)su,(e.) fons(e) vi(e)tæ(e) et(e) sanc(e)ti(g)tá(gvFE)tis,(e.) (::) Cor(e) Ie(ef)su,(e.) pro(e)pi(e)ti(e)á(e)ti(e)o(e) pro(e) pec(e)cá(e)tis(g) no(gvFE)stris,(e.) (::) Cor(e) Ie(ef)su,(e.) sa(e)tu(e)rá(e)tum(e) op(g)pró(gr)bri(gvFE)is,(e.) (::) Cor(e) Ie(ef)su,(e.) at(e)trí(e)tum(e) prop(e)ter(e) scé(e)le(e)ra(g) no(gvFE)stra,(e.) (::) Cor(e) Ie(ef)su,(e.) us(e)que(e) ad(e) mor(e)tem(e) o(e)bé(e)di(e)ens(g) fac(gvFE)tum,(e.) (::) Cor(e) Ie(ef)su,(e.) lán(e)ce(e)a(e) per(e)fo(g)rá(gvFE)tum,(e.) (::) Cor(e) Ie(ef)su,(e.) fons(e) to(e)tí(e)us(e) con(e)so(e)la(e)ti(g)ó(gvFE)nis,(e.) (::) Cor(e) Ie(ef)su,(e.) vi(e)ta(e) et(e) re(e)sur(e)réc(e)ti(e)o(g) no(gvFE)stra,(e.) (::) Cor(e) Ie(ef)su,(e.) pax(e) et(e) re(e)con(e)ci(e)li(e)á(e)ti(e)o(g) no(gvFE)stra,(e.) (::) Cor(e) Ie(ef)su,(e.) víc(e)ti(e)ma(e) pec(e)ca(g)tó(gvFE)rum,(e.) (::) Cor(e) Ie(ef)su,(e.) sa(e)lus(e) in(e) te(e) spe(g)rán(gr)ti(gvFE)um,(e.) (::) Cor(e) Ie(ef)su,(e.) spes(e) in(e) te(e) mo(e)ri(g)én(gr)ti(gvFE)um,(e.) (::) Cor(e) Ie(ef)su,(e.) de(e)lí(e)ci(e)æ(e) Sanc(e)tó(e)rum(g) óm(gr)ni(gvFE)um.(e.) (::)` }
     ]
   },
   {
@@ -5119,16 +5159,26 @@ transcriber: Nguyễn Thiện Tuấn Hoàng;;`,
   },
   {
     ancre: 'litanies-saint-joseph',
-    titre: 'Litániæ sancti Ioseph : Kýrie, Christe, Pater de cælis',
-    origine: { type: 'gregobase', numero: 16565, livre: 'Liber Usualis, 1961', fichier: 'gregobase-16565.gabc' },
-    entete: String.raw`name: Litaniae Sancti Joseph;
-office-part: Supplicatio;
-book: The Liber Usualis, 1961 & Cantus selecti, 1957;`,
+    titre: 'Litániæ sancti Ioseph : Kyrie, Trinité, invocations',
+    origine: {
+      type: 'document',
+      livre: 'Liber Usualis, 1961',
+      document: 'livres/liberusualis-1961.pdf',
+      pages: '1880 et 1881',
+      fichier: 'lu1961-litanies-saint-joseph.gabc',
+      validation: '2026-12-22'
+    },
+    note: 'Relevé du livre : la formule du tableau est appliquée à chaque invocation selon la colonne où le livre place chaque syllabe ; note creuse pour une syllabe de plus ; répons noté à la première invocation de la série seulement, comme dans le livre (il se répète après chacune).',
+    entete: String.raw`name: Litaniae Sancti Joseph (Kyrie, Pater de caelis, invocationes);
+book: Liber Usualis, 1961;
+transcriber: Ad altare Dei, relevé sur le livre ; formule du tableau appliquée à chaque invocation, colonne par colonne, comme le livre l’imprime ; répons écrit à la première invocation de la série seulement, comme dans le livre;
+initial-style: 0;`,
     cle: 'c4',
     pieces: [
       { element: 1, gabc: String.raw`KY(h')ri(h)e(h') e(g)lé(i')i(h)son.(h.) <i>ij.</i>(::) Chri(h)ste(h') e(g)lé(i')i(h)son.(h.) <i>ij.</i>(::) Ký(h')ri(h)e(h') e(g)lé(i')i(h)son.(h.) <i>ij.</i>(::)` },
       { element: 2, gabc: String.raw`Chri(i)ste(ji) au(k')di(j) nos.(h.) <i>ij.</i>(::) Chri(i)ste(j') ex(i)áu(k')di(j) nos.(h.) <i>ij.</i>(::)` },
-      { element: 3, modele: true, gabc: String.raw`Pa(h)ter(h) de(h) cae(h)lis(hgh) De(ji)us,(h.) mi(h)se(h')ré(i)re(g') no(i)bis.(h.) (::)` }
+      { element: 3, gabc: String.raw`Pa(h)ter(h) de(h) cæ(h)lis,(hgh) De(ji)us,(h.) (;) mi(h)se(h')ré(i)re(g') no(i)bis.(h.) (::) Fi(h)li,(h) Re(h)démp(h)tor(h) mun(h)di,(hgh) De(ji)us,(h.) (;) mi(h)se(h')ré(i)re(g') no(i)bis.(h.) (::) Spí(h)ri(h)tus(h) Sanc(h)te,(hgh) De(ji)us,(h.) (;) mi(h)se(h')ré(i)re(g') no(i)bis.(h.) (::) Sanc(h)ta(h) Trí(h)ni(h)tas,(h) u(h)nus(hgh) De(ji)us,(h.) (;) mi(h)se(h')ré(i)re(g') no(i)bis.(h.) (::)` },
+      { element: 4, gabc: String.raw`Sanc(h)ta(h) Ma(hgh)rí(ji)a,(h.) (;) o(h')ra(i) pro(g') no(i)bis.(h.) (::) Sanc(h)te(hgh) Io(ji)seph,(h.) (::) Pro(h)les(h) Da(h)vid(hgh) ín(jr)cly(ji)ta,(h.) (::) Lu(h)men(h) Pa(h)tri(h)ar(hgh)chá(ji)rum,(h.) (::) De(h)i(h) Ge(h)ni(h)trí(h)cis(hgh) Spon(ji)se,(h.) (::) Cu(h)stos(h) pu(h)dí(h)ce(hgh) Vír(jr)gi(ji)nis,(h.) (::) Fí(h)li(h)i(h) De(h)i(h) nu(hgh)trí(jr)ci(ji)e,(h.) (::) Chri(h)sti(h) de(h)fén(h)sor(hgh) sé(jr)du(ji)le,(h.) (::) Al(h)mæ(h) Fa(h)mí(h)li(h)æ(hgh) præ(ji)ses,(h.) (::) Io(h)seph(h) iu(hgh)stís(jr)si(ji)me,(h.) (::) Io(h)seph(h) ca(hgh)stís(jr)si(ji)me,(h.) (::) Io(h)seph(h) pru(h)den(hgh)tís(jr)si(ji)me,(h.) (::) Io(h)seph(h) for(hgh)tís(jr)si(ji)me,(h.) (::) Io(h)seph(h) o(h)be(h)di(h)en(hgh)tís(jr)si(ji)me,(h.) (::) Io(h)seph(h) fi(h)de(hgh)lís(jr)si(ji)me,(h.) (::) Spé(h)cu(h)lum(h) pa(h)ti(hgh)én(jr)ti(ji)æ,(h.) (::) A(h)má(h)tor(h) pau(h)per(hgh)tá(ji)tis,(h.) (::) Ex(h)ém(h)plar(h) o(hgh)pí(jr)fi(ji)cum,(h.) (::) Do(h)mé(h)sti(h)cæ(h) vi(h)tæ(hgh) de(ji)cus,(h.) (::) Cu(h)stos(hgh) vír(jr)gi(ji)num,(h.) (::) Fa(h)mi(h)li(h)á(h)rum(hgh) có(jr)lu(ji)men,(h.) (::) So(h)lá(h)ti(h)um(h) mi(h)se(hgh)ró(ji)rum,(h.) (::) Spes(h) æ(h)gro(hgh)tán(jr)ti(ji)um,(h.) (::) Pa(h)tró(h)ne(h) mo(h)ri(hgh)én(jr)ti(ji)um,(h.) (::) Ter(h)ror(hgh) dǽ(jr)mo(ji)num,(h.) (::) Pro(h)téc(h)tor(h) sanc(h)tæ(h) Ec(hgh)clé(jr)si(ji)æ.(h.) (::)` }
     ]
   },
   {
@@ -5160,118 +5210,29 @@ transcriber: Sebastian Malton;`,
   },
   {
     ancre: 'litanies-des-saints',
-    titre: 'Litániæ Sanctórum : Pater de cælis',
-    origine: { type: 'gregobase', numero: 8757, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8757.gabc' },
-    entete: String.raw`name: Litania 02 Pater de caelis;
-office-part: Supplicatio;
-book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961;`,
+    titre: 'Litániæ Sanctórum : Pater de cælis à Christe exáudi nos',
+    origine: {
+      type: 'document',
+      livre: 'Liber Usualis, 1961',
+      document: 'livres/liberusualis-1961.pdf',
+      pages: '835 à 838',
+      fichier: 'lu1961-litanies-saints.gabc',
+      validation: '2026-12-22'
+    },
+    note: 'Relevé du livre : chaque série a sa formule imprimée (Trinité, Sancta María, Sancte Petre, Propítius esto, Ab omni malo, Peccatóres) ; le livre en indique l’application par colonnes, italiques (notes basses avant l’accent) et gras (accent) ; note creuse pour une syllabe de plus ; respiration (’) gardée dans les longues invocations ; répons écrit où la page l’écrit (première invocation, oráte, intercédite).',
+    entete: String.raw`name: Litaniae Sanctorum (Pater de caelis ad Christe exaudi nos);
+book: Liber Usualis, 1961;
+transcriber: Ad altare Dei, relevé sur le livre ; formules imprimées appliquées à chaque invocation selon son accent, comme le livre l’indique (colonnes, italiques, gras) ; répons écrit où le livre et la page l’écrivent;
+initial-style: 0;`,
     cle: 'c3',
     pieces: [
-      { element: 4, modele: true, gabc: String.raw`Pa(h)ter(h) de(h) caé(h)lis,(h) (h) (h) <b>De</b>(i)us,(g.) (,) mi(g)se(g)<i>ré</i>(f)<i>re</i>(g) no(h)bis.(h.) (::)` }
-    ]
-  },
-  {
-    ancre: 'litanies-des-saints',
-    titre: 'Litániæ Sanctórum : Sancta María',
-    origine: { type: 'gregobase', numero: 8758, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8758.gabc' },
-    entete: String.raw`name: Litania 03 Sancta Maria;
-office-part: Supplicatio;
-book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
-transcriber: Sebastian Malton;`,
-    cle: 'c3',
-    pieces: [
-      { element: 6, modele: true, gabc: String.raw`San(h)cta(h) Ma(h)rí(i)a,(g.) (,) o(g)<i>ra</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::)` }
-    ]
-  },
-  {
-    ancre: 'litanies-des-saints',
-    titre: 'Litániæ Sanctórum : Sancta Dei Génitrix',
-    origine: { type: 'gregobase', numero: 8759, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8759.gabc' },
-    entete: String.raw`name: Litania 04 Sancta Dei Genitrix;
-office-part: Supplicatio;
-book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
-transcriber: Sebastian Malton;`,
-    cle: 'c3',
-    pieces: [
-      { element: 6, modele: true, gabc: String.raw`San(h)cta(h) De(h)i(h) Gé(i)ni(g)trix,(g.) (,) o(g)<i>ra</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::)` }
-    ]
-  },
-  {
-    ancre: 'litanies-des-saints',
-    titre: 'Litániæ Sanctórum : Omnes sancti Ángeli',
-    origine: { type: 'gregobase', numero: 8760, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8760.gabc' },
-    entete: String.raw`name: Litania 05 Omnes sancti;
-office-part: Supplicatio;
-book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
-transcriber: Sebastian Malton;`,
-    cle: 'c3',
-    pieces: [
-      { element: 6, modele: true, gabc: String.raw`O(h)mnes(h) san(h)cti(h) An(h)ge(h)li(h) et(h) Ar(h)ch<b>án</b>(i)ge(g)li,(g.) (,) o(g)rá(g)<i>te</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::) (z)` }
-    ]
-  },
-  {
-    ancre: 'litanies-des-saints',
-    titre: 'Litániæ Sanctórum : Sancte Ioánnes Baptísta',
-    origine: { type: 'gregobase', numero: 8761, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8761.gabc' },
-    entete: String.raw`name: Litania 06 Sancte Joannes;
-office-part: Supplicatio;
-book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
-transcriber: Sebastian Malton;`,
-    cle: 'c3',
-    pieces: [
-      { element: 6, modele: true, gabc: String.raw`San(h)cte(h) Jo(h)án(h)nes(h) Ba(h)p<b>tí</b>(i)<b>s</b>ta,(g.) (,) o(g)<i>ra</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::)` }
-    ]
-  },
-  {
-    ancre: 'litanies-des-saints',
-    titre: 'Litániæ Sanctórum : Omnes sancti Patriárchæ',
-    origine: { type: 'gregobase', numero: 8763, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8763.gabc' },
-    entete: String.raw`name: Litania 07 Omnes Sancti Patriarchae;
-office-part: Supplicatio;
-book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
-transcriber: Sebastian Malton;`,
-    cle: 'c3',
-    pieces: [
-      { element: 6, modele: true, gabc: String.raw`O(h)mnes(h) san(h)cti(h) Pa(h)tri(h)ár(h)chae(h) et(h) Pro(h)<b>phé</b>(i)tae,(g.) (,) o(g)rá(g)<i>te</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::) (z)` }
-    ]
-  },
-  {
-    ancre: 'litanies-des-saints',
-    titre: 'Litániæ Sanctórum : Sancte Petre',
-    origine: { type: 'gregobase', numero: 8762, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8762.gabc' },
-    entete: String.raw`name: Litania 08 Sancte Petre;
-office-part: Supplicatio;
-book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
-transcriber: Sebastian Malton;`,
-    cle: 'c3',
-    pieces: [
-      { element: 6, modele: true, gabc: String.raw`San(h)cte(h) <b>Pe</b>(i gr)tre,(g.) (,) o(g)<i>ra</i>(f) <i>pro</i>(g) <b>no</b>(h)bis.(h.) (::)` }
-    ]
-  },
-  {
-    ancre: 'litanies-des-saints',
-    titre: 'Litániæ Sanctórum : Propítius esto',
-    origine: { type: 'gregobase', numero: 8764, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8764.gabc' },
-    entete: String.raw`name: Litania 09 Propitius esto;
-office-part: Supplicatio;
-book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
-transcriber: Sebastian Malton;`,
-    cle: 'c3',
-    pieces: [
-      { element: 7, modele: true, gabc: String.raw`Pro(h)pí(h)<i>ti</i>(g)<i>us</i>(f) <b>es</b>(h ir)to,(i.) (,) par(g)ce(h) no(f)bis(e) Dó(f)mi(e)ne.(d.) (::)` }
-    ]
-  },
-  {
-    ancre: 'litanies-des-saints',
-    titre: 'Litániæ Sanctórum : Peccatóres',
-    origine: { type: 'gregobase', numero: 8765, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8765.gabc' },
-    entete: String.raw`name: Litania 10 Peccatores;
-office-part: Supplicatio;
-book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
-transcriber: Sebastian Malton;`,
-    cle: 'c3',
-    pieces: [
-      { element: 9, modele: true, gabc: String.raw`Pec(h)<i>ca</i>(g)<b>tó</b>(i jr)res,(j.) (,) te(h) ro(g)gá(f)mus(e) au(f)di(g) nos.(h.) (::)` }
+      { element: 4, gabc: String.raw`Pa(h)ter(h) de(h) cæ(h)lis,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Fi(h)li,(h) Re(h)démp(h)tor(h) mun(h)di,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Spí(h)ri(h)tus(h) Sanc(h)te,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Sanc(h)ta(h) Trí(h)ni(h)tas,(h) u(h)nus(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::)` },
+      { element: 6, gabc: String.raw`Sanc(h)ta(h) Ma(h)rí(i)a,(g.) (,) o(g)ra(f) pro(g) no(h)bis.(h.) (::) Sanc(h)ta(h) De(h)i(h) Gé(i)ni(g)trix,(g.) (::) Sanc(h)ta(h) Vir(h)go(h) vír(i)gi(g)num,(g.) (::) Sanc(h)te(h) Mí(i)cha(g)ël,(g.) (::) Sanc(h)te(h) Gá(i)bri(g)el,(g.) (::) Sanc(h)te(h) Rá(i)pha(g)ël,(g.) (::) Om(h)nes(h) sanc(h)ti(h) Án(h)ge(h)li(h) et(h) Ar(h)chán(i)ge(g)li,(g.) (,) o(g)rá(g)te(f) pro(g) no(h)bis.(h.) (::) Om(h)nes(h) sanc(h)ti(h) be(h)a(h)tó(h)rum(h) Spi(h)rí(h)tu(h)um(h) ór(i)di(g)nes,(g.) (::) Sanc(h)te(h) Io(h)án(h)nes(h) Bap(h)tís(i)ta,(g.) (::) Sanc(h)te(h) Io(i)seph,(g.) (::) Om(h)nes(h) sanc(h)ti(h) Pa(h)tri(h)ár(h)chæ(h) et(h) Pro(h)phé(i)tæ,(g.) (::) Sanc(h)te(h) Pe(i gr)tre,(g.) (::) Sanc(h)te(h) Pau(i)le,(g.) (::) Sanc(h)te(h) An(h)dré(i)a,(g.) (::) Sanc(h)te(h) Ia(h)có(i)be,(g.) (::) Sanc(h)te(h) Io(h)án(i)nes,(g.) (::) Sanc(h)te(h) Tho(i)ma,(g.) (::) Sanc(h)te(h) Ia(h)có(i)be,(g.) (::) Sanc(h)te(h) Phi(h)líp(i)pe,(g.) (::) Sanc(h)te(h) Bar(h)tho(h)lo(h)mǽ(i)e,(g.) (::) Sanc(h)te(h) Mat(h)thǽ(i)e,(g.) (::) Sanc(h)te(h) Si(i)mon,(g.) (::) Sanc(h)te(h) Thad(h)dǽ(i)e,(g.) (::) Sanc(h)te(h) Mat(h)thí(i)a,(g.) (::) Sanc(h)te(h) Bár(i)na(gr)ba,(g.) (::) Sanc(h)te(h) Lu(i)ca,(g.) (::) Sanc(h)te(h) Mar(i)ce,(g.) (::) Om(h)nes(h) sanc(h)ti(h) A(h)pós(h)to(h)li(h) et(h) E(h)van(h)ge(h)lís(i)tæ,(g.) (::) Om(h)nes(h) sanc(h)ti(h) Dis(h)cí(h)pu(h)li(h) Dó(i)mi(gr)ni,(g.) (::) Om(h)nes(h) sanc(h)ti(h) In(h)no(h)cén(i)tes,(g.) (::) Sanc(h)te(h) Sté(i)pha(gr)ne,(g.) (::) Sanc(h)te(h) Lau(h)rén(i)ti,(g.) (::) Sanc(h)te(h) Vin(h)cén(i)ti,(g.) (::) Sanc(h)ti(h) Fa(h)bi(h)á(h)ne(h) et(h) Se(h)bas(h)ti(h)á(i)ne,(g.) (::) Sanc(h)ti(h) Io(h)án(h)nes(h) et(h) Pau(i)le,(g.) (::) Sanc(h)ti(h) Cos(h)ma(h) et(h) Da(h)mi(h)á(i)ne,(g.) (::) Sanc(h)ti(h) Ger(h)vá(h)si(h) et(h) Pro(h)tá(i)si,(g.) (::) Om(h)nes(h) sanc(h)ti(h) Már(i)ty(gr)res,(g.) (::) Sanc(h)te(h) Sil(h)vés(i)ter,(g.) (::) Sanc(h)te(h) Gre(h)gó(i)ri,(g.) (::) Sanc(h)te(h) Am(h)bró(i)si,(g.) (::) Sanc(h)te(h) Au(h)gus(h)tí(i)ne,(g.) (::) Sanc(h)te(h) Hi(h)e(h)ró(i)ny(gr)me,(g.) (::) Sanc(h)te(h) Mar(h)tí(i)ne,(g.) (::) Sanc(h)te(h) Ni(h)co(h)lá(i)e,(g.) (::) Om(h)nes(h) sanc(h)ti(h) Pon(h)tí(h)fi(h)ces(h) et(h) Con(h)fes(h)só(i)res,(g.) (::) Om(h)nes(h) sanc(h)ti(h) Doc(h)tó(i)res,(g.) (::) Sanc(h)te(h) An(h)tó(i)ni,(g.) (::) Sanc(h)te(h) Be(h)ne(h)díc(i)te,(g.) (::) Sanc(h)te(h) Ber(h)nár(i)de,(g.) (::) Sanc(h)te(h) Do(h)mí(i)ni(gr)ce,(g.) (::) Sanc(h)te(h) Fran(h)cís(i)ce,(g.) (::) Om(h)nes(h) sanc(h)ti(h) Sa(h)cer(h)dó(h)tes(h) et(h) Le(h)ví(i)tæ,(g.) (::) Om(h)nes(h) sanc(h)ti(h) Mó(h)na(h)chi(h) et(h) E(h)re(h)mí(i)tæ,(g.) (::) Sanc(h)ta(h) Ma(h)rí(h)a(h) Mag(h)da(h)lé(i)na,(g.) (::) Sanc(h)ta(h) Á(i)ga(gr)tha,(g.) (::) Sanc(h)ta(h) Lú(i)ci(gr)a,(g.) (::) Sanc(h)ta(h) Ag(i)nes,(g.) (::) Sanc(h)ta(h) Cæ(h)cí(i)li(gr)a,(g.) (::) Sanc(h)ta(h) Ca(h)tha(h)rí(i)na,(g.) (::) Sanc(h)ta(h) A(h)nas(h)tá(i)si(gr)a,(g.) (::) Om(h)nes(h) sanc(h)tæ(h) Vír(h)gi(h)nes(h) et(h) Ví(i)du(gr)æ,(g.) (::) Om(h)nes(h) Sanc(h)ti(h) et(h) Sanc(h)tæ(h) De(i)i,(g.) (,) in(g)ter(g)cé(g)di(g)te(f) pro(g) no(h)bis.(h.) (::)` },
+      { element: 7, gabc: String.raw`Pro(h)pí(h)ti(g)us(f) es(h ir)to,(i.) (,) par(g)ce(h) no(f)bis,(e) Dó(f)mi(e)ne.(d.) (::) Pro(h)pí(h)ti(g)us(f) es(h ir)to,(i.) (,) ex(g)áu(h)di(f) nos,(e) Dó(f)mi(e)ne.(d.) (::)` },
+      { element: 8, gabc: String.raw`Ab(h) om(g)ni(f) ma(h ir)lo,(i.) (,) lí(g)be(h)ra(f) nos,(e) Dó(f)mi(e)ne.(d.) (::) Ab(h) om(h)ni(g) pec(f)cá(h)to,(i.) (::) Ab(h) i(g)ra(f) tu(h)a,(i.) (::) A(h) su(h)bi(h)tá(h)ne(h)a(h) et(h) im(h)pro(h)ví(g)sa(f) mor(h)te,(i.) (::) Ab(h) in(h)sí(h)di(h)is(g) di(f)á(h)bo(ir)li,(i.) (::) Ab(h) i(h)ra,(h) et(h) ó(h)di(h)o,(h) et(h) om(h)ni(h) ma(h)la(h) vo(g)lun(f)tá(h)te,(i.) (::) A(h) spí(h)ri(h)tu(h) for(h)ni(h)ca(g)ti(f)ó(h)nis,(i.) (::) A(h) fúl(h)gu(h)re(h) et(h) tem(g)pes(f)tá(h)te,(i.) (::) A(h) fla(h)gél(h)lo(h) ter(g)ræ(f)mó(h)tus,(i.) (::) A(h) pes(h)te,(h) fa(h)me(g) et(f) bel(h)lo,(i.) (::) A(h) mor(h)te(g) per(f)pé(h)tu(ir)a,(i.) (::) Per(h) mys(h)té(h)ri(h)um(h) sanc(h)tæ(h) In(h)car(h)na(h)ti(h)ó(g)nis(f) tu(h)æ,(i.) (::) Per(h) ad(h)vén(g)tum(f) tu(h)um,(i.) (::) Per(h) na(h)ti(h)vi(h)tá(g)tem(f) tu(h)am,(i.) (::) Per(h) bap(h)tís(h)mum(h) et(h) sanc(h)tum(h) ie(h)iú(h)ni(g)um(f) tu(h)um,(i.) (::) Per(h) cru(h)cem(h) et(h) pas(h)si(h)ó(g)nem(f) tu(h)am,(i.) (::) Per(h) mor(h)tem(h) et(h) se(h)pul(h)tú(g)ram(f) tu(h)am,(i.) (::) Per(h) sanc(h)tam(h) re(h)sur(h)rec(h)ti(h)ó(g)nem(f) tu(h)am,(i.) (::) Per(h) ad(h)mi(h)rá(h)bi(h)lem(h) as(h)cen(h)si(h)ó(g)nem(f) tu(h)am,(i.) (::) Per(h) ad(h)vén(h)tum(h) Spí(h)ri(h)tus(h) Sanc(h)ti(g) Pa(f)rá(h)cli(ir)ti,(i.) (::) In(h) di(h)e(g) iu(f)dí(h)ci(ir)i,(i.) (::)` },
+      { element: 9, gabc: String.raw`Pec(h)ca(g)tó(i jr)res,(j.) (,) te(h) ro(g)gá(f)mus,(e) au(f)di(g) nos.(h.) (::) Ut(h) no(h)bis(g) par(i)cas,(j.) (::) Ut(h) no(h)bis(h) in(g)dúl(i)ge(jr)as,(j.) (::) Ut(h) ad(h) ve(h)ram(h) pœ(h)ni(h)tén(h)ti(h)am(h) nos(h) per(h)dú(h)ce(h)re(h) dig(g)né(i)ris,(j.) (::) Ut(h) Ec(h)clé(h)si(h)am(h) tu(h)am(h) sanc(h)tam(h) (` + '`' + String.raw`) ré(h)ge(h)re(h) et(h) con(h)ser(h)vá(h)re(h) dig(g)né(i)ris,(j.) (::) Ut(h) dom(h)num(h) A(h)pos(h)tó(h)li(h)cum(h) et(h) om(h)nes(h) ec(h)cle(h)si(h)ás(h)ti(h)cos(h) ór(h)di(h)nes(h) (` + '`' + String.raw`) in(h) sanc(h)ta(h) re(h)li(h)gi(h)ó(h)ne(h) con(h)ser(h)vá(h)re(h) dig(g)né(i)ris,(j.) (::) Ut(h) i(h)ni(h)mí(h)cos(h) sanc(h)tæ(h) Ec(h)clé(h)si(h)æ(h) (` + '`' + String.raw`) hu(h)mi(h)li(h)á(h)re(h) dig(g)né(i)ris,(j.) (::) Ut(h) ré(h)gi(h)bus(h) et(h) prin(h)cí(h)pi(h)bus(h) chris(h)ti(h)á(h)nis(h) (` + '`' + String.raw`) pa(h)cem(h) et(h) ve(h)ram(h) con(h)cór(h)di(h)am(h) do(h)ná(h)re(h) dig(g)né(i)ris,(j.) (::) Ut(h) cunc(h)to(h) pó(h)pu(h)lo(h) chris(h)ti(h)á(h)no(h) (` + '`' + String.raw`) pa(h)cem(h) et(h) u(h)ni(h)tá(h)tem(h) lar(h)gí(h)ri(h) dig(g)né(i)ris,(j.) (::) Ut(h) om(h)nes(h) er(h)rán(h)tes(h) ad(h) u(h)ni(h)tá(h)tem(h) Ec(h)clé(h)si(h)æ(h) re(h)vo(h)cá(h)re,(h) (` + '`' + String.raw`) et(h) in(h)fi(h)dé(h)les(h) u(h)ni(h)vér(h)sos(h) ad(h) E(h)van(h)gé(h)li(h)i(h) lu(h)men(h) per(h)dú(h)ce(h)re(h) dig(g)né(i)ris,(j.) (::) Ut(h) nos(h)me(h)típ(h)sos(h) in(h) tu(h)o(h) sanc(h)to(h) ser(h)ví(h)ti(h)o(h) (` + '`' + String.raw`) con(h)for(h)tá(h)re(h) et(h) con(h)ser(h)vá(h)re(h) dig(g)né(i)ris,(j.) (::) Ut(h) men(h)tes(h) nos(h)tras(h) (` + '`' + String.raw`) ad(h) cæ(h)lés(h)ti(h)a(h) de(h)si(h)dé(h)ri(h)a(g) é(i)ri(jr)gas,(j.) (::) Ut(h) óm(h)ni(h)bus(h) be(h)ne(h)fac(h)tó(h)ri(h)bus(h) nos(h)tris(h) (` + '`' + String.raw`) sem(h)pi(h)tér(h)na(h) bo(h)na(h) re(g)trí(i)bu(jr)as,(j.) (::) Ut(h) á(h)ni(h)mas(h) nos(h)tras,(h) (` + '`' + String.raw`) fra(h)trum,(h) pro(h)pin(h)quó(h)rum(h) et(h) be(h)ne(h)fac(h)tó(h)rum(h) nos(h)tró(h)rum(h) (` + '`' + String.raw`) ab(h) æ(h)tér(h)na(h) dam(h)na(h)ti(h)ó(h)ne(h) e(g)rí(i)pi(jr)as,(j.) (::) Ut(h) fruc(h)tus(h) ter(h)ræ(h) (` + '`' + String.raw`) da(h)re(h) et(h) con(h)ser(h)vá(h)re(h) dig(g)né(i)ris,(j.) (::) Ut(h) óm(h)ni(h)bus(h) fi(h)dé(h)li(h)bus(h) de(h)fúnc(h)tis(h) (` + '`' + String.raw`) ré(h)qui(h)em(h) æ(h)tér(h)nam(h) do(h)ná(h)re(h) dig(g)né(i)ris,(j.) (::) Ut(h) nos(h) ex(h)au(h)dí(h)re(h) dig(g)né(i)ris,(j.) (::) Fi(h)li(g) De(i)i,(j.) (::)` },
+      { element: 11, gabc: String.raw`A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) par(h)ce(i) no(j)bis,(h) Dó(i)mi(h)ne.(h.) (::) A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) ex(h)áu(i)di(j) nos,(h) Dó(i)mi(h)ne.(h.) (::) A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) mi(h)se(i)ré(j)re(h) no(i)bis.(h.) (::)` },
+      { element: 12, gabc: String.raw`Chri(i)ste,(hi) au(gyg)di(h) nos.(i.) (::) Chri(i)ste,(h) ex(i)áu(gyg)di(h) nos.(i.) (::)` }
     ]
   },
   {
@@ -5288,6 +5249,84 @@ transcriber: Sebastian Malton;`,
       { element: 15, gabc: String.raw`Pa(h)ter(h) no(h)ster.(f.) <i>secreto.</i>(::)` },
       { element: 16, gabc: String.raw`<sp>V/</sp>. Et(h) ne(h) nos(h) in(h)dú(h)cas(h) in(h) ten(h)ta(h)ti(h)ó(h)nem.(f.) (::)` },
       { element: 17, gabc: String.raw`<sp>R/</sp>. Sed(h) lí(h)be(h)ra(h) nos(h) a(h) ma(h)lo.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-saint-nom-de-jesus',
+    titre: 'Litániæ sanctíssimi Nóminis Iesu : mélodie des litanies des Saints adaptée',
+    origine: {
+      type: 'adaptation',
+      livre: 'Liber Usualis, 1961',
+      melodie: 'lu1961-litanies-saints.gabc',
+      fichier: 'adaptation-litanies-saint-nom.gabc',
+      validation: '2026-12-22'
+    },
+    ref: 'G03',
+    note: 'Aucune mélodie de 1962 ou d’avant trouvée (GregoBase, Liber Usualis 1961, Chants of the Church 1956, Cantus ad processiones 1927) ; formules des litanies des Saints appliquées selon l’accent (demande de l’utilisateur, 22/12). Cadence de « Iesu » : celle de « Dómine » sans la note de la syllabe de plus ; « salva nos » sur la cadence de « audi nos ».',
+    entete: String.raw`name: Litaniae SS. Nominis Jesu;
+book: Liber Usualis, 1961 (Litaniae Sanctorum, melodia aptata);
+transcriber: Ad altare Dei, formules des litanies des Saints relevées sur le livre, appliquées à ce texte selon l’accent;
+initial-style: 0;`,
+    cle: 'c3',
+    pieces: [
+      { element: 1, gabc: String.raw`Ký(h)ri(f)e,(f) e(f)lé(f)i(e)son.(f.) (::) Chri(h)ste,(f) e(f)lé(f)i(e)son.(f.) (::) Ký(h)ri(f)e,(f) e(f)lé(f)i(e)son.(f.) (::)` },
+      { element: 2, gabc: String.raw`Ie(h)su,(gh) au(f)di(g) nos.(h.) (::) Ie(h)su,(g) ex(h)áu(f)di(g) nos.(h.) (::)` },
+      { element: 3, gabc: String.raw`Pa(h)ter(h) de(h) cæ(h)lis,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Fi(h)li,(h) Re(h)démp(h)tor(h) mun(h)di,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Spí(h)ri(h)tus(h) Sanc(h)te,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Sanc(h)ta(h) Trí(h)ni(h)tas,(h) u(h)nus(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::)` },
+      { element: 4, gabc: String.raw`Ie(h)su,(h) Fi(h)li(h) De(h)i(h) vi(i)vi,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Ie(h)su,(h) splen(h)dor(h) Pa(i)tris,(g.) (::) Ie(h)su,(h) can(h)dor(h) lu(h)cis(h) æ(h)tér(i)næ,(g.) (::) Ie(h)su,(h) rex(h) gló(i)ri(g)æ,(g.) (::) Ie(h)su,(h) sol(h) ius(h)tí(i)ti(g)æ,(g.) (::) Ie(h)su,(h) Fi(h)li(h) Ma(h)rí(h)æ(h) Vír(i)gi(g)nis,(g.) (::) Ie(h)su,(h) a(h)má(i)bi(g)lis,(g.) (::) Ie(h)su,(h) ad(h)mi(h)rá(i)bi(g)lis,(g.) (::) Ie(h)su,(h) De(h)us(h) for(i)tis,(g.) (::) Ie(h)su,(h) pa(h)ter(h) fu(h)tú(h)ri(h) sǽ(i)cu(g)li,(g.) (::) Ie(h)su,(h) mag(h)ni(h) con(h)sí(h)li(h)i(h) Án(i)ge(g)le,(g.) (::) Ie(h)su,(h) po(h)ten(h)tís(i)si(g)me,(g.) (::) Ie(h)su,(h) pa(h)ti(h)en(h)tís(i)si(g)me,(g.) (::) Ie(h)su,(h) o(h)be(h)di(h)en(h)tís(i)si(g)me,(g.) (::) Ie(h)su,(h) mi(h)tis(h) et(h) hú(h)mi(h)lis(h) cor(i)de,(g.) (::) Ie(h)su,(h) a(h)má(h)tor(h) cas(h)ti(h)tá(i)tis,(g.) (::) Ie(h)su,(h) a(h)má(h)tor(h) nos(i)ter,(g.) (::) Ie(h)su,(h) De(h)us(h) pa(i)cis,(g.) (::) Ie(h)su,(h) auc(h)tor(h) vi(i)tæ,(g.) (::) Ie(h)su,(h) ex(h)ém(h)plar(h) vir(h)tú(i)tum,(g.) (::) Ie(h)su,(h) ze(h)lá(h)tor(h) a(h)ni(h)má(i)rum,(g.) (::) Ie(h)su,(h) De(h)us(h) nos(i)ter,(g.) (::) Ie(h)su,(h) re(h)fú(h)gi(h)um(h) nos(i)trum,(g.) (::) Ie(h)su,(h) pa(h)ter(h) páu(i)pe(g)rum,(g.) (::) Ie(h)su,(h) the(h)sáu(h)re(h) fi(h)dé(i)li(g)um,(g.) (::) Ie(h)su,(h) bo(h)ne(h) pas(i)tor,(g.) (::) Ie(h)su,(h) lux(h) ve(i)ra,(g.) (::) Ie(h)su,(h) sa(h)pi(h)én(h)ti(h)a(h) æ(h)tér(i)na,(g.) (::) Ie(h)su,(h) bó(h)ni(h)tas(h) in(h)fi(h)ní(i)ta,(g.) (::) Ie(h)su,(h) vi(h)a(h) et(h) vi(h)ta(h) nos(i)tra,(g.) (::) Ie(h)su,(h) gáu(h)di(h)um(h) An(h)ge(h)ló(i)rum,(g.) (::) Ie(h)su,(h) rex(h) Pa(h)tri(h)ar(h)chá(i)rum,(g.) (::) Ie(h)su,(h) ma(h)gís(h)ter(h) A(h)pos(h)to(h)ló(i)rum,(g.) (::) Ie(h)su,(h) doc(h)tor(h) E(h)van(h)ge(h)lis(h)tá(i)rum,(g.) (::) Ie(h)su,(h) for(h)ti(h)tú(h)do(h) Már(i)ty(g)rum,(g.) (::) Ie(h)su,(h) lu(h)men(h) Con(h)fes(h)só(i)rum,(g.) (::) Ie(h)su,(h) pú(h)ri(h)tas(h) Vír(i)gi(g)num,(g.) (::) Ie(h)su,(h) co(h)ró(h)na(h) Sanc(h)tó(h)rum(h) óm(i)ni(g)um,(g.) (::)` },
+      { element: 5, gabc: String.raw`Pro(h)pí(h)ti(g)us(f) es(h ir)to,(i.) (,) par(g)ce(h) no(f)bis,(e) Ie(f)su.(d.) (::) Pro(h)pí(h)ti(g)us(f) es(h ir)to,(i.) (,) ex(g)áu(h)di(f) nos,(e) Ie(f)su.(d.) (::)` },
+      { element: 6, gabc: String.raw`Ab(h) om(g)ni(f) ma(h ir)lo,(i.) (,) lí(g)be(h)ra(f) nos,(e) Ie(f)su.(d.) (::) Ab(h) om(h)ni(g) pec(f)cá(h)to,(i.) (::) Ab(h) i(g)ra(f) tu(h)a,(i.) (::) Ab(h) in(h)sí(h)di(h)is(g) di(f)á(h)bo(ir)li,(i.) (::) A(h) spí(h)ri(h)tu(h) for(h)ni(h)ca(g)ti(f)ó(h)nis,(i.) (::) A(h) mor(h)te(g) per(f)pé(h)tu(ir)a,(i.) (::) A(h) ne(h)gléc(h)tu(h) ins(h)pi(h)ra(h)ti(h)ó(h)num(g) tu(f)á(h)rum,(i.) (::) Per(h) mys(h)té(h)ri(h)um(h) sanc(h)tæ(h) In(h)car(h)na(h)ti(h)ó(g)nis(f) tu(h)æ,(i.) (::) Per(h) na(h)ti(h)vi(h)tá(g)tem(f) tu(h)am,(i.) (::) Per(h) in(h)fán(h)ti(g)am(f) tu(h)am,(i.) (::) Per(h) di(h)vi(h)nís(h)si(h)mam(h) vi(g)tam(f) tu(h)am,(i.) (::) Per(h) la(h)bó(g)res(f) tu(h)os,(i.) (::) Per(h) a(h)go(h)ní(h)am(h) et(h) pas(h)si(h)ó(g)nem(f) tu(h)am,(i.) (::) Per(h) cru(h)cem(h) et(h) de(h)re(h)lic(h)ti(h)ó(g)nem(f) tu(h)am,(i.) (::) Per(h) lan(h)guó(g)res(f) tu(h)os,(i.) (::) Per(h) mor(h)tem(h) et(h) se(h)pul(h)tú(g)ram(f) tu(h)am,(i.) (::) Per(h) re(h)sur(h)rec(h)ti(h)ó(g)nem(f) tu(h)am,(i.) (::) Per(h) as(h)cen(h)si(h)ó(g)nem(f) tu(h)am,(i.) (::) Per(h) sanc(h)tís(h)si(h)mæ(h) Eu(h)cha(h)rís(h)ti(h)æ(h) ins(h)ti(h)tu(h)ti(h)ó(g)nem(f) tu(h)am,(i.) (::) Per(h) gáu(h)di(g)a(f) tu(h)a,(i.) (::) Per(h) gló(h)ri(g)am(f) tu(h)am,(i.) (::)` },
+      { element: 7, gabc: String.raw`A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) par(h)ce(i) no(j)bis,(h) Ie(i)su.(h.) (::) A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) ex(h)áu(i)di(j) nos,(h) Ie(i)su.(h.) (::) A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) mi(h)se(i)ré(j)re(h) no(i)bis,(h) Ie(i)su.(h.) (::)` },
+      { element: 8, gabc: String.raw`Ie(i)su,(hi) au(gyg)di(h) nos.(i.) (::) Ie(i)su,(h) ex(i)áu(gyg)di(h) nos.(i.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-precieux-sang',
+    titre: 'Litániæ pretiosíssimi Sánguinis : mélodie des litanies des Saints adaptée',
+    origine: {
+      type: 'adaptation',
+      livre: 'Liber Usualis, 1961',
+      melodie: 'lu1961-litanies-saints.gabc',
+      fichier: 'adaptation-litanies-precieux-sang.gabc',
+      validation: '2026-12-22'
+    },
+    ref: 'G03',
+    note: 'Aucune mélodie de 1962 ou d’avant trouvée (GregoBase, Liber Usualis 1961, Chants of the Church 1956, Cantus ad processiones 1927) ; formules des litanies des Saints appliquées selon l’accent (demande de l’utilisateur, 22/12). Cadence de « Iesu » : celle de « Dómine » sans la note de la syllabe de plus ; « salva nos » sur la cadence de « audi nos ».',
+    entete: String.raw`name: Litaniae Pretiosissimi Sanguinis;
+book: Liber Usualis, 1961 (Litaniae Sanctorum, melodia aptata);
+transcriber: Ad altare Dei, formules des litanies des Saints relevées sur le livre, appliquées à ce texte selon l’accent;
+initial-style: 0;`,
+    cle: 'c3',
+    pieces: [
+      { element: 1, gabc: String.raw`Ký(h)ri(f)e,(f) e(f)lé(f)i(e)son.(f.) (::) Chri(h)ste,(f) e(f)lé(f)i(e)son.(f.) (::) Ký(h)ri(f)e,(f) e(f)lé(f)i(e)son.(f.) (::)` },
+      { element: 2, gabc: String.raw`Chri(h)ste,(gh) au(f)di(g) nos.(h.) (::) Chri(h)ste,(g) ex(h)áu(f)di(g) nos.(h.) (::)` },
+      { element: 3, gabc: String.raw`Pa(h)ter(h) de(h) cæ(h)lis,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Fi(h)li,(h) Re(h)démp(h)tor(h) mun(h)di,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Spí(h)ri(h)tus(h) Sanc(h)te,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Sanc(h)ta(h) Trí(h)ni(h)tas,(h) u(h)nus(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::)` },
+      { element: 4, gabc: String.raw`San(h)guis(h) Chris(h)ti,(h) U(h)ni(h)gé(h)ni(h)ti(h) Pa(h)tris(h) æ(h)tér(i)ni,(g.) (,) sal(f)va(g) nos.(h.) (::) San(h)guis(h) Chris(h)ti,(h) Ver(h)bi(h) De(h)i(h) in(h)car(h)ná(i)ti,(g.) (::) San(h)guis(h) Chris(h)ti,(h) No(h)vi(h) et(h) æ(h)tér(h)ni(h) Tes(h)ta(h)mén(i)ti,(g.) (::) San(h)guis(h) Chris(h)ti,(h) in(h) a(h)go(h)ní(h)a(h) de(h)cúr(h)rens(h) in(h) ter(i)ram,(g.) (::) San(h)guis(h) Chris(h)ti,(h) in(h) fla(h)gel(h)la(h)ti(h)ó(h)ne(h) próf(i)lu(g)ens,(g.) (::) San(h)guis(h) Chris(h)ti,(h) in(h) co(h)ro(h)na(h)ti(h)ó(h)ne(h) spi(h)ná(h)rum(h) e(h)má(i)nans,(g.) (::) San(h)guis(h) Chris(h)ti,(h) in(h) Cru(h)ce(h) ef(h)fú(i)sus,(g.) (::) San(h)guis(h) Chris(h)ti,(h) pré(h)ti(h)um(h) nos(h)træ(h) sa(h)lú(i)tis,(g.) (::) San(h)guis(h) Chris(h)ti,(h) si(h)ne(h) quo(h) non(h) fit(h) re(h)mís(i)si(g)o,(g.) (::) San(h)guis(h) Chris(h)ti,(h) in(h) Eu(h)cha(h)rís(h)ti(h)a(h) po(h)tus(h) et(h) la(h)vá(h)crum(h) a(h)ni(h)má(i)rum,(g.) (::) San(h)guis(h) Chris(h)ti,(h) flu(h)men(h) mi(h)se(h)ri(h)cór(i)di(g)æ,(g.) (::) San(h)guis(h) Chris(h)ti,(h) vic(h)tor(h) dǽ(i)mo(g)num,(g.) (::) San(h)guis(h) Chris(h)ti,(h) for(h)ti(h)tú(h)do(h) már(i)ty(g)rum,(g.) (::) San(h)guis(h) Chris(h)ti,(h) vir(h)tus(h) con(h)fes(h)só(i)rum,(g.) (::) San(h)guis(h) Chris(h)ti,(h) gér(h)mi(h)nans(h) vír(i)gi(g)nes,(g.) (::) San(h)guis(h) Chris(h)ti,(h) ro(h)bur(h) pe(h)ri(h)cli(h)tán(i)ti(g)um,(g.) (::) San(h)guis(h) Chris(h)ti,(h) le(h)vá(h)men(h) la(h)bo(h)rán(i)ti(g)um,(g.) (::) San(h)guis(h) Chris(h)ti,(h) in(h) fle(h)tu(h) so(h)lá(i)ti(g)um,(g.) (::) San(h)guis(h) Chris(h)ti,(h) spes(h) pœ(h)ni(h)tén(i)ti(g)um,(g.) (::) San(h)guis(h) Chris(h)ti,(h) so(h)lá(h)men(h) mo(h)ri(h)én(i)ti(g)um,(g.) (::) San(h)guis(h) Chris(h)ti,(h) pax(h) et(h) dul(h)cé(h)do(h) cór(i)di(g)um,(g.) (::) San(h)guis(h) Chris(h)ti,(h) pig(h)nus(h) vi(h)tæ(h) æ(h)tér(i)næ,(g.) (::) San(h)guis(h) Chris(h)ti,(h) á(h)ni(h)mas(h) lí(h)be(h)rans(h) de(h) la(h)cu(h) Pur(h)ga(h)tó(i)ri(g)i,(g.) (::) San(h)guis(h) Chris(h)ti,(h) om(h)ni(h) gló(h)ri(h)a(h) et(h) ho(h)nó(h)re(h) dig(h)nís(i)si(g)mus,(g.) (::)` },
+      { element: 5, gabc: String.raw`A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) par(h)ce(i) no(j)bis,(h) Dó(i)mi(h)ne.(h.) (::) A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) ex(h)áu(i)di(j) nos,(h) Dó(i)mi(h)ne.(h.) (::) A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) mi(h)se(i)ré(j)re(h) no(i)bis.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'litanies-saint-michel',
+    titre: 'Litániæ sancti Michaélis Archángeli : mélodie des litanies des Saints adaptée',
+    origine: {
+      type: 'adaptation',
+      livre: 'Liber Usualis, 1961',
+      melodie: 'lu1961-litanies-saints.gabc',
+      fichier: 'adaptation-litanies-saint-michel.gabc',
+      validation: '2026-12-22'
+    },
+    ref: 'G03',
+    note: 'Aucune mélodie de 1962 ou d’avant trouvée (GregoBase, Liber Usualis 1961, Chants of the Church 1956, Cantus ad processiones 1927) ; formules des litanies des Saints appliquées selon l’accent (demande de l’utilisateur, 22/12). Cadence de « Iesu » : celle de « Dómine » sans la note de la syllabe de plus ; « salva nos » sur la cadence de « audi nos ».',
+    entete: String.raw`name: Litaniae S. Michaelis Archangeli;
+book: Liber Usualis, 1961 (Litaniae Sanctorum, melodia aptata);
+transcriber: Ad altare Dei, formules des litanies des Saints relevées sur le livre, appliquées à ce texte selon l’accent;
+initial-style: 0;`,
+    cle: 'c3',
+    pieces: [
+      { element: 2, gabc: String.raw`Ký(h)ri(f)e,(f) e(f)lé(f)i(e)son.(f.) (::) Chri(h)ste,(f) e(f)lé(f)i(e)son.(f.) (::) Ký(h)ri(f)e,(f) e(f)lé(f)i(e)son.(f.) (::)` },
+      { element: 3, gabc: String.raw`Chri(h)ste,(gh) au(f)di(g) nos.(h.) (::) Chri(h)ste,(g) ex(h)áu(f)di(g) nos.(h.) (::)` },
+      { element: 4, gabc: String.raw`Pa(h)ter(h) de(h) cæ(h)lis,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Fi(h)li,(h) Re(h)démp(h)tor(h) mun(h)di,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Spí(h)ri(h)tus(h) Sanc(h)te,(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::) Sanc(h)ta(h) Trí(h)ni(h)tas,(h) u(h)nus(h) De(i)us,(g.) (,) mi(g)se(g)ré(f)re(g) no(h)bis.(h.) (::)` },
+      { element: 5, gabc: String.raw`Sanc(h)ta(h) Ma(h)rí(h)a,(h) Re(h)gí(h)na(h) An(h)ge(h)ló(i)rum,(g.) (,) o(g)ra(f) pro(g) no(h)bis.(h.) (::) Sanc(h)te(h) Mí(h)cha(h)ël(h) Ar(h)chán(i)ge(g)le,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) prin(h)ceps(h) glo(h)ri(h)o(h)sís(i)si(g)me,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) for(h)tis(h) in(h) prǽ(i)li(g)o,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) vic(h)tor(h) Sá(i)ta(g)næ,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) ter(h)ror(h) dǽ(i)mo(g)num,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) prin(h)ceps(h) mi(h)lí(h)ti(h)æ(h) cæ(h)lés(i)tis,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) præ(h)co(h) di(h)ví(h)næ(h) gló(i)ri(g)æ,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) gáu(h)di(h)um(h) An(h)ge(h)ló(i)rum,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) quem(h) ho(h)no(h)rí(h)fi(h)cant(h) cæ(h)li(h) ci(i)ves,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) qui(h) o(h)ra(h)ti(h)ó(h)nes(h) nos(h)tras(h) Al(h)tís(h)si(h)mo(h) of(i)fers,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) de(h)fén(h)sor(h) a(h)ni(h)má(h)rum(h) ius(h)tá(i)rum,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) nún(h)ti(h)e(h) De(i)i,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) cu(h)ius(h) o(h)rá(h)ti(h)o(h) per(h)dú(h)cit(h) ad(h) reg(h)na(h) cæ(h)ló(i)rum,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) a(h)di(h)ú(h)tor(h) pó(h)pu(h)li(h) De(i)i,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) cus(h)tos(h) et(h) pa(h)tró(h)ne(h) Ec(h)clé(i)si(g)æ,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) cu(h)ius(h) ho(h)nor(h) præs(h)tat(h) be(h)ne(h)fí(h)ci(h)a(h) po(h)pu(h)ló(i)rum,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) sa(h)lú(h)tis(h) síg(i)ni(g)fer,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) de(h)fén(h)sor(h) nos(h)ter(h) in(h) prǽ(i)li(g)o,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) Án(h)ge(h)le(h) pa(i)cis,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) qui(h) á(h)ni(h)mas(h) in(h) lu(h)cem(h) sanc(h)tam(h) re(h)præ(h)sén(i)tas,(g.) (::) Sanc(h)te(h) Mí(h)cha(h)ël,(h) præ(h)pó(h)si(h)te(h) pa(h)ra(h)dí(i)si,(g.) (::)` },
+      { element: 6, gabc: String.raw`A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) par(h)ce(i) no(j)bis,(h) Dó(i)mi(h)ne.(h.) (::) A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) ex(h)áu(i)di(j) nos,(h) Dó(i)mi(h)ne.(h.) (::) A(h)gnus(h) De(hi)i,(i.) (,) qui(i) tol(i)lis(i) pec(h)cá(i)ta(gyg) mun(h)di,(i.) (,) mi(h)se(i)ré(j)re(h) no(i)bis.(h.) (::)` }
     ]
   },
   {
@@ -5580,6 +5619,7 @@ book: The Liber Usualis, 1961;`,
       pieces[cle] = {
         cle: cle, ancre: p.ancre, element: piece.element, titre: p.titre,
         modele: !!piece.modele,
+        adaptation: !!(p.origine && p.origine.type === 'adaptation'),
         gabc: gabcDeLaPiece(p, piece),
         score: null, corps: 0, largeur: 0, minuterie: 0
       };
@@ -5662,6 +5702,13 @@ book: The Liber Usualis, 1961;`,
               s.setAttribute('aria-hidden', 'true');
               s.setAttribute('focusable', 'false');
             });
+            // Creux des notes (note creuse, punctum cavum) : les glyphes sont
+            // réutilisés par <use>, dont les copies ne voient pas les règles
+            // de css/gregorien.css ; le style écrit sur l'original, lui, est
+            // copié, et la variable du thème s'y résout
+            Array.prototype.forEach.call(zone.querySelectorAll('[fill="' + REPERE_PAPIER + '"]'), function (e) {
+              e.style.fill = 'var(--papier)';
+            });
             piece.largeur = largeur;
             fin();
           });
@@ -5702,6 +5749,7 @@ book: The Liber Usualis, 1961;`,
       zone.setAttribute('data-piece', cle);
       zone.setAttribute('role', 'img');
       zone.setAttribute('aria-label', 'Partition grégorienne');
+      if (piece.adaptation) signalerAdaptation(cible);
       if (piece.modele) placerModele(element, zone);
       else {
         element.classList.add('a-piece-gregorienne');
@@ -5710,6 +5758,18 @@ book: The Liber Usualis, 1961;`,
       piece.largeur = 0;   // nouvelle zone, vide : à dessiner
       surveillerLargeur(zone);
     });
+  }
+
+  /* Mélodie adaptée (litanies sans mélodie propre) : la page le dit une
+     fois, sous le titre de la prière */
+  function signalerAdaptation(cible) {
+    if (cible.querySelector('.avis-adaptation-gregorienne')) return;
+    var avis = document.createElement('p');
+    avis.className = 'avis-adaptation-gregorienne';
+    avis.textContent = 'Mélodie des litanies des Saints, adaptée à ce texte : ces litanies n’ont pas de mélodie propre dans les livres de chant de 1962 ou d’avant.';
+    var titre = cible.querySelector('h1, h2');
+    if (titre) titre.parentNode.insertBefore(avis, titre.nextSibling);
+    else cible.insertBefore(avis, cible.firstChild);
   }
 
   /* Pièce modèle : en tête de l'élément, sous la légende (posée une fois),

@@ -61,6 +61,15 @@
 
 .echec-gregorien { font-style: italic; color: var(--encre-douce); }
 
+/* Mélodie adaptée : avis sous le titre, dans l’affichage « Grégorien » seul */
+.avis-adaptation-gregorienne { display: none; }
+.affichage-gregorien .avis-adaptation-gregorienne {
+  display: block;
+  margin: 0 0 var(--espace-3);
+  font-style: italic;
+  color: var(--encre-douce);
+}
+
 /* Impression : l'affichage « Grégorien » s'imprime tel quel (pièces et
    rubriques), coupure possible entre deux lignes de portée */
 @media print {

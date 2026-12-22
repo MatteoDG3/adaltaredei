@@ -75,6 +75,7 @@
       pieces[cle] = {
         cle: cle, ancre: p.ancre, element: piece.element, titre: p.titre,
         modele: !!piece.modele,
+        adaptation: !!(p.origine && p.origine.type === 'adaptation'),
         gabc: gabcDeLaPiece(p, piece),
         score: null, corps: 0, largeur: 0, minuterie: 0
       };
@@ -157,6 +158,13 @@
               s.setAttribute('aria-hidden', 'true');
               s.setAttribute('focusable', 'false');
             });
+            // Creux des notes (note creuse, punctum cavum) : les glyphes sont
+            // réutilisés par <use>, dont les copies ne voient pas les règles
+            // de css/gregorien.css ; le style écrit sur l'original, lui, est
+            // copié, et la variable du thème s'y résout
+            Array.prototype.forEach.call(zone.querySelectorAll('[fill="' + REPERE_PAPIER + '"]'), function (e) {
+              e.style.fill = 'var(--papier)';
+            });
             piece.largeur = largeur;
             fin();
           });
@@ -197,6 +205,7 @@
       zone.setAttribute('data-piece', cle);
       zone.setAttribute('role', 'img');
       zone.setAttribute('aria-label', 'Partition grégorienne');
+      if (piece.adaptation) signalerAdaptation(cible);
       if (piece.modele) placerModele(element, zone);
       else {
         element.classList.add('a-piece-gregorienne');
@@ -205,6 +214,18 @@
       piece.largeur = 0;   // nouvelle zone, vide : à dessiner
       surveillerLargeur(zone);
     });
+  }
+
+  /* Mélodie adaptée (litanies sans mélodie propre) : la page le dit une
+     fois, sous le titre de la prière */
+  function signalerAdaptation(cible) {
+    if (cible.querySelector('.avis-adaptation-gregorienne')) return;
+    var avis = document.createElement('p');
+    avis.className = 'avis-adaptation-gregorienne';
+    avis.textContent = 'Mélodie des litanies des Saints, adaptée à ce texte : ces litanies n’ont pas de mélodie propre dans les livres de chant de 1962 ou d’avant.';
+    var titre = cible.querySelector('h1, h2');
+    if (titre) titre.parentNode.insertBefore(avis, titre.nextSibling);
+    else cible.insertBefore(avis, cible.firstChild);
   }
 
   /* Pièce modèle : en tête de l'élément, sous la légende (posée une fois),
