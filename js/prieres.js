@@ -2,8 +2,12 @@
    prieres.js — Affichage des Prières (prieres.html)
    -------------------------------------------------------------------------
    Lit PRIERES (js/prieres/prieres.js), puis :
-     1. affiche les rubriques et leurs prières, chacune sous son ancre ;
-     2. construit le sommaire ;
+     1. construit le sommaire, page d'accueil des Prières : les rubriques et
+        leurs prières, titre français et titre latin ;
+     2. affiche une seule prière quand l'adresse porte son ancre
+        (prieres.html#angelus) : fil d'Ariane, titre, texte, prière précédente
+        et suivante ; dans la colonne de gauche, les prières de sa rubrique.
+        Le bouton « retour » du navigateur ramène au sommaire ;
      3. applique l'affichage choisi (latin et français, latin seul, français
         seul) et le mémorise (localStorage, dans un try/catch) ;
      4. ouvre dans une fenêtre une prière appelée par une autre (l'Ave Maria
@@ -192,24 +196,93 @@
     return echapper(p.fr) + ' <span class="reference" lang="la">' + echapper(p.la) + '</span>';
   }
 
-  function rendrePage() {
-    var html = '', sommaire = '';
-    PRIERES.forEach(function (r) {
-      html += '<section class="rubrique-prieres" aria-labelledby="' + r.id + '">' +
-        '<h2 class="section-missel" id="' + r.id + '">' + echapper(r.fr) + '</h2>';
-      sommaire += '<li><span class="section-sommaire">' + echapper(r.fr) + '</span><ol>';
-      r.prieres.forEach(function (p) {
-        html += '<section class="partie-missel priere" id="' + p.id + '" aria-labelledby="titre-' + p.id + '">' +
-          '<h3 class="titre-partie-messe" id="titre-' + p.id + '">' + rendreTitre(p) + '</h3>' +
-          rendreElements(p) +
-          '<p class="retour-sommaire"><a href="#sommaire">Sommaire</a></p></section>';
-        sommaire += '<li><a href="#' + p.id + '">' + echapper(p.fr) + '</a></li>';
-      });
-      html += '</section>';
-      sommaire += '</ol></li>';
-    });
-    $('contenu-prieres').innerHTML = html;
-    $('sommaire').innerHTML = '<ol>' + sommaire + '</ol>';
+  /* Ordre de lecture : toutes les prières à la suite, avec leur rubrique */
+  var ORDRE = [], RUBRIQUE_DE = {};
+  PRIERES.forEach(function (r) {
+    r.prieres.forEach(function (p) { ORDRE.push(p); RUBRIQUE_DE[p.id] = r; });
+  });
+
+  /* Titre latin distinct du titre français (sinon le latin seul) */
+  function memeTitre(p) { return sansAccents(p.la) === sansAccents(p.fr); }
+
+  /* ---------------------------------------------------------------------
+     Vue 1 : le sommaire, page d'accueil des Prières
+     --------------------------------------------------------------------- */
+  function rendreSommaire() {
+    $('sommaire').innerHTML = PRIERES.map(function (r) {
+      return '<section class="rubrique-sommaire" aria-labelledby="' + r.id + '">' +
+        '<h2 class="titre-partie-messe" id="' + r.id + '">' + echapper(r.fr) + '</h2>' +
+        '<ol class="liste-sommaire">' + r.prieres.map(function (p) {
+          var noms = memeTitre(p)
+            ? '<span class="nom-priere" lang="la">' + echapper(p.la) + '</span>'
+            : '<span class="nom-priere">' + echapper(p.fr) + '</span><span class="nom-latin" lang="la">' + echapper(p.la) + '</span>';
+          return '<li><a id="lien-' + p.id + '" href="#' + p.id + '">' + noms + '</a></li>';
+        }).join('') + '</ol></section>';
+    }).join('');
+  }
+
+  /* ---------------------------------------------------------------------
+     Vue 2 : une prière
+     --------------------------------------------------------------------- */
+  function lienVoisine(p, sens, classe) {
+    if (!p) return '<span></span>';
+    return '<a class="' + classe + '" href="#' + p.id + '"><span class="sens">' + sens + '</span>' +
+      '<span class="nom">' + echapper(memeTitre(p) ? p.la : p.fr) + '</span></a>';
+  }
+
+  function rendrePriere(p) {
+    var r = RUBRIQUE_DE[p.id], i = ORDRE.indexOf(p);
+    var titre = memeTitre(p)
+      ? '<span lang="la">' + echapper(p.la) + '</span>'
+      : echapper(p.fr) + '<small lang="la">' + echapper(p.la) + '</small>';
+    MYSTERES = [];
+    $('contenu-prieres').innerHTML =
+      '<p class="fil-prieres"><a href="#sommaire">Prières</a><span aria-hidden="true"> · </span>' +
+        '<a href="#' + r.id + '">' + echapper(r.fr) + '</a></p>' +
+      /* Pas d'id sur l'article : le navigateur ne doit pas faire défiler la
+         page jusqu'à lui ; elle s'ouvre en haut */
+      '<article class="partie-missel priere" data-priere="' + p.id + '" aria-labelledby="titre-' + p.id + '">' +
+        '<h1 class="titre-priere" id="titre-' + p.id + '">' + titre + '</h1>' +
+        rendreElements(p) +
+      '</article>' +
+      '<nav class="suite-prieres" aria-label="Prière précédente et suivante">' +
+        lienVoisine(ORDRE[i - 1], 'Précédente', 'precedente') +
+        lienVoisine(ORDRE[i + 1], 'Suivante', 'suivante') +
+      '</nav>' +
+      '<p class="toutes-prieres"><a href="#sommaire">Toutes les prières</a></p>';
+    /* Colonne de gauche : les prières de la même rubrique */
+    $('sommaire-rubrique').innerHTML = '<p class="section-sommaire">' + echapper(r.fr) + '</p><ol>' +
+      r.prieres.map(function (q) {
+        return '<li><a href="#' + q.id + '"' + (q === p ? ' aria-current="page"' : '') + '>' + echapper(memeTitre(q) ? q.la : q.fr) + '</a></li>';
+      }).join('') + '</ol><p class="toutes-prieres-colonne"><a href="#sommaire">Toutes les prières</a></p>';
+  }
+
+  /* ---------------------------------------------------------------------
+     Choix de la vue d'après l'ancre de l'adresse
+     --------------------------------------------------------------------- */
+  var dernierePriere = null;   // pour revenir à sa place dans le sommaire
+
+  function afficherVue() {
+    var id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    var p = PAR_ID[id];
+    var vuePriere = !!p;
+    $('vue-sommaire').hidden = vuePriere;
+    $('vue-priere').hidden = !vuePriere;
+    $('colonne-prieres').hidden = !vuePriere;
+    document.body.classList.toggle('vue-une-priere', vuePriere);
+    if (vuePriere) {
+      rendrePriere(p);
+      document.title = (memeTitre(p) ? p.la : p.fr) + ' — Prières — Ad altare Dei';
+      dernierePriere = id;
+      window.scrollTo(0, 0);
+      return;
+    }
+    document.title = 'Prières — Ad altare Dei';
+    var cible = id && id !== 'sommaire' ? $(id) : null;
+    var lien = dernierePriere ? $('lien-' + dernierePriere) : null;
+    if (cible) cible.scrollIntoView();
+    else if (lien) lien.scrollIntoView({ block: 'center' });
+    else window.scrollTo(0, 0);
   }
 
   /* ---------------------------------------------------------------------
@@ -263,29 +336,23 @@
   /* ---------------------------------------------------------------------
      Démarrage
      --------------------------------------------------------------------- */
-  /* Le contenu est construit par ce script : l'ancre de l'adresse n'existait
-     pas encore quand le navigateur l'a cherchée. */
-  function allerALAncre() {
-    var cible = $(decodeURIComponent(window.location.hash.replace(/^#/, '')));
-    if (cible) cible.scrollIntoView();
-  }
-
   if ('scrollRestoration' in window.history && window.location.hash) window.history.scrollRestoration = 'manual';
 
   lireReglages();
-  rendrePage();
+  rendreSommaire();
   brancherReglages();
   brancherFenetre();
   brancherMysteres();
   appliquerAffichage();
-  allerALAncre();
+  afficherVue();
+  window.addEventListener('hashchange', afficherVue);
 
   /* Quand la police est chargée, le texte se recompose et la cible se
      déplace : on y retourne, sauf si le lecteur a déjà fait défiler la page. */
   if (document.fonts && document.fonts.ready) {
     var positionInitiale = window.scrollY;
     document.fonts.ready.then(function () {
-      if (window.scrollY === positionInitiale) allerALAncre();
+      if (window.scrollY === positionInitiale && !PAR_ID[window.location.hash.slice(1)]) afficherVue();
     });
   }
 })();

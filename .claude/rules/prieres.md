@@ -22,7 +22,7 @@ La page `prieres.html` donne les prières du chrétien et du prêtre en latin et
 | 3 | litanies, dont celle de saint Michel | publiée le 21/12 |
 | 4 | pénitence, communion (4a, publiée le 22/12) ; prières du prêtre : préparation et vêture (4b1, publiée le 22/12), action de grâces (4b2, publiée le 22/12) | publiée |
 | 5 | bénédictions : toute chose, eau, cierges, nourriture, maisons, véhicule (5a, publiée le 22/12) ; croix, image, chapelets, scapulaires (5b, publiée le 22/12) | publiée |
-| 6 | rosaire (6a, publiée le 22/12) ; examen de conscience (6b, publiée le 22/12) ; relecture d'ensemble (6c, livrée le 22/12 : typographie, renvois, double-clic, hors ligne) | livrée |
+| 6 | rosaire (6a, publiée le 22/12) ; examen de conscience (6b, publiée le 22/12) ; relecture d'ensemble (6c, publiée le 22/12 : typographie, renvois, double-clic, hors ligne) | publiée |
 
 Une phase par échange, validée par l'utilisateur. Une prière dont le document ou la relecture manque est sautée, sans entrée vide ni « à venir » sur la page, et notée dans `SUIVI.md`.
 
@@ -81,5 +81,5 @@ Une nouvelle rubrique : son fichier, sa balise `<script>` dans `prieres.html`, s
 ## Interface
 
 - Réglage : latin et français, latin seul, français seul ; mémorisé (`ad-altare-dei-prieres`), distinct de celui du Missel.
-- Sommaire toujours ouvert en tête (téléphone) ou dans la colonne de gauche (ordinateur) : chaque prière à une touche. Lien « Sommaire » après chaque prière sur téléphone et tablette.
+- Deux vues dans `prieres.html`, choisies par l'ancre de l'adresse (demande de l'utilisateur, 22/12) : sans ancre (ou `#sommaire`, ou l'ancre d'une rubrique), le sommaire, page d'accueil des Prières, rubriques sur deux colonnes dès 768 px, chaque prière avec son titre latin ; avec l'ancre d'une prière, cette prière seule : fil d'Ariane, grand titre, texte, prière précédente et suivante, et sur ordinateur la colonne de gauche (réglages, prières de la rubrique). Le bouton « retour » ramène au sommaire, à sa place. Une prière à une touche depuis le sommaire.
 - Les ancres publiées ne changent plus.

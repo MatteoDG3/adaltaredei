@@ -2,33 +2,138 @@
    prieres.css — Page des Prières
    -------------------------------------------------------------------------
    La page emploie les composants de commun.css et de missel.css (titres,
-   réglages, sommaire, texte en regard, fenêtre) ; cette feuille n'ajoute que
-   ce qui lui est propre. À charger après missel.css.
+   réglages, texte en regard, fenêtre) ; cette feuille n'ajoute que ce qui
+   lui est propre. À charger après missel.css.
+
+   Deux vues (js/prieres.js) : le sommaire, page d'accueil des Prières, puis
+   une prière seule, avec la colonne de gauche (réglages, prières de la
+   rubrique) sur ordinateur.
    ========================================================================= */
 
-/* Sommaire toujours ouvert en tête de page : une prière est à une touche */
-.sommaire-prieres {
-  display: block;
-  padding-top: var(--espace-1);
-  scroll-margin-top: var(--espace-3);
+/* ---------- Vue 1 : le sommaire ---------- */
+
+.sommaire-prieres { margin-top: var(--espace-4); }
+
+/* Une rubrique : titre en capitales espacées sur filet rouge, puis ses
+   prières séparées par des filets fins */
+.rubrique-sommaire { break-inside: avoid; margin: 0 0 var(--espace-5); }
+.rubrique-sommaire .titre-partie-messe { margin: 0 0 var(--espace-1); scroll-margin-top: var(--espace-3); }
+.liste-sommaire { list-style: none; margin: 0; padding: 0; }
+.liste-sommaire li { border-bottom: 1px solid var(--filet); }
+.liste-sommaire a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-2) 0;
+  color: var(--encre);
+  text-decoration: none;
+  line-height: 1.3;
 }
-.sommaire-prieres a { display: flex; align-items: center; min-height: var(--cible-tactile); }
+.liste-sommaire a:hover .nom-priere, .liste-sommaire a:focus-visible .nom-priere {
+  text-decoration: underline;
+  text-decoration-color: var(--rouge);
+  text-underline-offset: 0.15em;
+}
+.nom-priere { font-style: normal; }
+.nom-latin { font-size: var(--taille-petite); font-style: italic; color: var(--encre-douce); }
 
-.rubrique-prieres > .section-missel { scroll-margin-top: var(--espace-3); }
-.rubrique-prieres:first-child > .section-missel { margin-top: var(--espace-3); }
+/* Tablette et ordinateur : les rubriques sur deux colonnes, comme la table
+   d'un livre */
+@media (min-width: 768px) {
+  .sommaire-prieres { columns: 2; column-gap: var(--espace-5); }
+}
 
-/* Titre donné en latin seulement (Regína cæli) : en romain, comme les autres titres */
+
+/* ---------- Vue 2 : une prière ---------- */
+
+/* Le titre de la page (« Prières ») cède la place au titre de la prière */
+.vue-une-priere .tete-missel { display: none; }
+
+/* Fil d'Ariane : petites capitales, encre douce */
+.fil-prieres {
+  margin: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  color: var(--encre-douce);
+}
+.fil-prieres a { display: inline-block; min-height: var(--cible-tactile); line-height: var(--cible-tactile); color: inherit; }
+
+/* Titre de la prière : grand corps, latin en italique dessous, filet fin */
+.titre-priere {
+  margin: var(--espace-1) 0 var(--espace-4);
+  padding-bottom: var(--espace-3);
+  border-bottom: 1px solid var(--filet);
+  font-size: 2rem;
+  line-height: 1.15;
+}
+.titre-priere small {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.55em;
+  font-style: italic;
+  color: var(--encre-douce);
+}
+.titre-priere > [lang="la"] { font-style: normal; }   /* titre en latin seul (Salve Regína) : romain */
+.priere { scroll-margin-top: var(--espace-3); }
+
+/* Texte : un peu d'air entre les éléments */
+.priere .element { margin-bottom: var(--espace-3); }
+
+/* Précédente et suivante, en bas de la prière */
+.suite-prieres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espace-3);
+  margin-top: var(--espace-5);
+  padding-top: var(--espace-3);
+  border-top: 1px solid var(--filet);
+}
+.suite-prieres a { display: block; min-height: var(--cible-tactile); color: var(--encre); text-decoration: none; line-height: 1.3; }
+.suite-prieres a:hover .nom { text-decoration: underline; text-decoration-color: var(--rouge); }
+.suite-prieres .sens {
+  display: block;
+  margin-bottom: var(--espace-1);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  color: var(--encre-douce);
+}
+.suite-prieres .precedente .sens::before { content: "← "; }
+.suite-prieres .suivante { text-align: right; }
+.suite-prieres .suivante .sens::after { content: " →"; }
+.toutes-prieres { margin: var(--espace-3) 0 0; text-align: center; font-style: italic; }
+.toutes-prieres a { display: inline-block; min-height: var(--cible-tactile); line-height: var(--cible-tactile); }
+
+/* Colonne de gauche (ordinateur) : prières de la rubrique, la prière
+   affichée marquée d'un filet rouge vertical et en encre pleine */
+.sommaire-rubrique ol { list-style: none; margin: 0; padding: 0; }
+.sommaire-rubrique a { color: var(--encre-douce); border-left: 2px solid transparent; padding-left: var(--espace-2); }
+.sommaire-rubrique a[aria-current="page"] { color: var(--encre); border-left-color: var(--rouge); }
+.toutes-prieres-colonne { margin: var(--espace-3) 0 0; font-style: italic; }
+
+/* Tablette et ordinateur : un corps un peu plus grand, et un filet fin entre
+   le latin et le français quand ils sont en regard */
+@media (min-width: 768px) {
+  #contenu-prieres { font-size: 1.05rem; }
+  .affichage-bilingue .priere .bilingue > [lang="fr"] {
+    padding-left: var(--espace-4);
+    border-left: 1px solid var(--filet);
+  }
+}
+
+
+/* ---------- Éléments propres aux prières ---------- */
+
+/* Titre donné en latin seulement (Regína cæli), dans la fenêtre : en romain */
 .titre-latin { font-style: normal; }
 
-/* Une prière dite de suite : lignes plus rapprochées que dans l'Ordinaire */
-.priere .element { margin-bottom: var(--espace-2); }
-
 /* Litanies : une invocation par ligne, lignes rapprochées */
+.priere .invocations { margin-bottom: var(--espace-3); }
 .invocations .bilingue { margin-bottom: var(--espace-1); }
 .invocations .bilingue > [lang="fr"] { margin-top: 0; }
 
 /* Rosaire : deux menus (série, mystère), puis la dizaine */
-.choix-mysteres { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-3); margin-bottom: var(--espace-2); }
+.choix-mysteres { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-3); margin-bottom: var(--espace-3); }
 .choix-mysteres p { display: flex; flex-direction: column; flex: 1 1 16rem; margin: 0; }
 .choix-mysteres select { width: 100%; }
 .mysteres { scroll-margin-top: var(--espace-3); }
@@ -38,7 +143,7 @@
 /* Examen de conscience : intertitres en petites capitales, commandements en
    italique, questions en liste à tirets */
 .intertitre-prieres {
-  margin: var(--espace-3) 0 var(--espace-1);
+  margin: var(--espace-4) 0 var(--espace-1);
   font-size: 1rem;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
@@ -50,18 +155,8 @@
 /* Prière appelée par une autre : lien vers son texte */
 .lien-priere { display: inline-block; padding: 0.3em 0; }
 
-.retour-sommaire { margin: var(--espace-1) 0 0; font-size: var(--taille-petite); font-style: italic; }
-.retour-sommaire a { display: inline-block; min-height: var(--cible-tactile); line-height: var(--cible-tactile); color: var(--encre-douce); }
-
-/* Ordinateur : le sommaire est dans la colonne de gauche, toujours visible */
-@media (min-width: 1024px) {
-  .sommaire-prieres { padding-top: 0; }
-  .sommaire-prieres a { min-height: 0; }
-  .retour-sommaire { display: none; }
-}
-
 @media print {
-  .retour-sommaire { display: none; }
   .lien-priere { padding: 0; }
-  .suite-mysteres { display: none; }
+  .suite-mysteres, .suite-prieres, .toutes-prieres, .fil-prieres { display: none; }
+  .sommaire-prieres { columns: 2; }
 }

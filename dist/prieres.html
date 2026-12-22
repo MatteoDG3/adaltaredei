@@ -1104,33 +1104,138 @@ div.fenetre {
    prieres.css — Page des Prières
    -------------------------------------------------------------------------
    La page emploie les composants de commun.css et de missel.css (titres,
-   réglages, sommaire, texte en regard, fenêtre) ; cette feuille n'ajoute que
-   ce qui lui est propre. À charger après missel.css.
+   réglages, texte en regard, fenêtre) ; cette feuille n'ajoute que ce qui
+   lui est propre. À charger après missel.css.
+
+   Deux vues (js/prieres.js) : le sommaire, page d'accueil des Prières, puis
+   une prière seule, avec la colonne de gauche (réglages, prières de la
+   rubrique) sur ordinateur.
    ========================================================================= */
 
-/* Sommaire toujours ouvert en tête de page : une prière est à une touche */
-.sommaire-prieres {
-  display: block;
-  padding-top: var(--espace-1);
-  scroll-margin-top: var(--espace-3);
+/* ---------- Vue 1 : le sommaire ---------- */
+
+.sommaire-prieres { margin-top: var(--espace-4); }
+
+/* Une rubrique : titre en capitales espacées sur filet rouge, puis ses
+   prières séparées par des filets fins */
+.rubrique-sommaire { break-inside: avoid; margin: 0 0 var(--espace-5); }
+.rubrique-sommaire .titre-partie-messe { margin: 0 0 var(--espace-1); scroll-margin-top: var(--espace-3); }
+.liste-sommaire { list-style: none; margin: 0; padding: 0; }
+.liste-sommaire li { border-bottom: 1px solid var(--filet); }
+.liste-sommaire a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-2) 0;
+  color: var(--encre);
+  text-decoration: none;
+  line-height: 1.3;
 }
-.sommaire-prieres a { display: flex; align-items: center; min-height: var(--cible-tactile); }
+.liste-sommaire a:hover .nom-priere, .liste-sommaire a:focus-visible .nom-priere {
+  text-decoration: underline;
+  text-decoration-color: var(--rouge);
+  text-underline-offset: 0.15em;
+}
+.nom-priere { font-style: normal; }
+.nom-latin { font-size: var(--taille-petite); font-style: italic; color: var(--encre-douce); }
 
-.rubrique-prieres > .section-missel { scroll-margin-top: var(--espace-3); }
-.rubrique-prieres:first-child > .section-missel { margin-top: var(--espace-3); }
+/* Tablette et ordinateur : les rubriques sur deux colonnes, comme la table
+   d'un livre */
+@media (min-width: 768px) {
+  .sommaire-prieres { columns: 2; column-gap: var(--espace-5); }
+}
 
-/* Titre donné en latin seulement (Regína cæli) : en romain, comme les autres titres */
+
+/* ---------- Vue 2 : une prière ---------- */
+
+/* Le titre de la page (« Prières ») cède la place au titre de la prière */
+.vue-une-priere .tete-missel { display: none; }
+
+/* Fil d'Ariane : petites capitales, encre douce */
+.fil-prieres {
+  margin: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  color: var(--encre-douce);
+}
+.fil-prieres a { display: inline-block; min-height: var(--cible-tactile); line-height: var(--cible-tactile); color: inherit; }
+
+/* Titre de la prière : grand corps, latin en italique dessous, filet fin */
+.titre-priere {
+  margin: var(--espace-1) 0 var(--espace-4);
+  padding-bottom: var(--espace-3);
+  border-bottom: 1px solid var(--filet);
+  font-size: 2rem;
+  line-height: 1.15;
+}
+.titre-priere small {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.55em;
+  font-style: italic;
+  color: var(--encre-douce);
+}
+.titre-priere > [lang="la"] { font-style: normal; }   /* titre en latin seul (Salve Regína) : romain */
+.priere { scroll-margin-top: var(--espace-3); }
+
+/* Texte : un peu d'air entre les éléments */
+.priere .element { margin-bottom: var(--espace-3); }
+
+/* Précédente et suivante, en bas de la prière */
+.suite-prieres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espace-3);
+  margin-top: var(--espace-5);
+  padding-top: var(--espace-3);
+  border-top: 1px solid var(--filet);
+}
+.suite-prieres a { display: block; min-height: var(--cible-tactile); color: var(--encre); text-decoration: none; line-height: 1.3; }
+.suite-prieres a:hover .nom { text-decoration: underline; text-decoration-color: var(--rouge); }
+.suite-prieres .sens {
+  display: block;
+  margin-bottom: var(--espace-1);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+  color: var(--encre-douce);
+}
+.suite-prieres .precedente .sens::before { content: "← "; }
+.suite-prieres .suivante { text-align: right; }
+.suite-prieres .suivante .sens::after { content: " →"; }
+.toutes-prieres { margin: var(--espace-3) 0 0; text-align: center; font-style: italic; }
+.toutes-prieres a { display: inline-block; min-height: var(--cible-tactile); line-height: var(--cible-tactile); }
+
+/* Colonne de gauche (ordinateur) : prières de la rubrique, la prière
+   affichée marquée d'un filet rouge vertical et en encre pleine */
+.sommaire-rubrique ol { list-style: none; margin: 0; padding: 0; }
+.sommaire-rubrique a { color: var(--encre-douce); border-left: 2px solid transparent; padding-left: var(--espace-2); }
+.sommaire-rubrique a[aria-current="page"] { color: var(--encre); border-left-color: var(--rouge); }
+.toutes-prieres-colonne { margin: var(--espace-3) 0 0; font-style: italic; }
+
+/* Tablette et ordinateur : un corps un peu plus grand, et un filet fin entre
+   le latin et le français quand ils sont en regard */
+@media (min-width: 768px) {
+  #contenu-prieres { font-size: 1.05rem; }
+  .affichage-bilingue .priere .bilingue > [lang="fr"] {
+    padding-left: var(--espace-4);
+    border-left: 1px solid var(--filet);
+  }
+}
+
+
+/* ---------- Éléments propres aux prières ---------- */
+
+/* Titre donné en latin seulement (Regína cæli), dans la fenêtre : en romain */
 .titre-latin { font-style: normal; }
 
-/* Une prière dite de suite : lignes plus rapprochées que dans l'Ordinaire */
-.priere .element { margin-bottom: var(--espace-2); }
-
 /* Litanies : une invocation par ligne, lignes rapprochées */
+.priere .invocations { margin-bottom: var(--espace-3); }
 .invocations .bilingue { margin-bottom: var(--espace-1); }
 .invocations .bilingue > [lang="fr"] { margin-top: 0; }
 
 /* Rosaire : deux menus (série, mystère), puis la dizaine */
-.choix-mysteres { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-3); margin-bottom: var(--espace-2); }
+.choix-mysteres { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-3); margin-bottom: var(--espace-3); }
 .choix-mysteres p { display: flex; flex-direction: column; flex: 1 1 16rem; margin: 0; }
 .choix-mysteres select { width: 100%; }
 .mysteres { scroll-margin-top: var(--espace-3); }
@@ -1140,7 +1245,7 @@ div.fenetre {
 /* Examen de conscience : intertitres en petites capitales, commandements en
    italique, questions en liste à tirets */
 .intertitre-prieres {
-  margin: var(--espace-3) 0 var(--espace-1);
+  margin: var(--espace-4) 0 var(--espace-1);
   font-size: 1rem;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
@@ -1152,20 +1257,10 @@ div.fenetre {
 /* Prière appelée par une autre : lien vers son texte */
 .lien-priere { display: inline-block; padding: 0.3em 0; }
 
-.retour-sommaire { margin: var(--espace-1) 0 0; font-size: var(--taille-petite); font-style: italic; }
-.retour-sommaire a { display: inline-block; min-height: var(--cible-tactile); line-height: var(--cible-tactile); color: var(--encre-douce); }
-
-/* Ordinateur : le sommaire est dans la colonne de gauche, toujours visible */
-@media (min-width: 1024px) {
-  .sommaire-prieres { padding-top: 0; }
-  .sommaire-prieres a { min-height: 0; }
-  .retour-sommaire { display: none; }
-}
-
 @media print {
-  .retour-sommaire { display: none; }
   .lien-priere { padding: 0; }
-  .suite-mysteres { display: none; }
+  .suite-mysteres, .suite-prieres, .toutes-prieres, .fil-prieres { display: none; }
+  .sommaire-prieres { columns: 2; }
 }
 
 </style>
@@ -1196,8 +1291,9 @@ div.fenetre {
 
   <div class="mise-en-page-missel">
 
-    <!-- Réglages et sommaire : colonne de gauche (ordinateur), en tête (téléphone) -->
-    <aside class="colonne-missel">
+    <!-- Réglages et prières de la rubrique : colonne de gauche (ordinateur),
+         en tête (téléphone) ; seulement quand une prière est affichée -->
+    <aside id="colonne-prieres" class="colonne-missel" hidden>
       <button type="button" id="bouton-reglages" class="bouton-reglages" aria-controls="reglages" aria-expanded="false">
         <span class="intitule">Réglages</span>
         <span id="resume-reglages" class="resume-reglages"></span>
@@ -1212,13 +1308,19 @@ div.fenetre {
         </fieldset>
       </form>
 
-      <nav id="sommaire" class="sommaire-missel sommaire-prieres" aria-label="Sommaire des prières"></nav>
+      <nav id="sommaire-rubrique" class="sommaire-missel sommaire-rubrique" aria-label="Prières de la rubrique"></nav>
     </aside>
 
-    <!-- Rempli par js/prieres.js -->
+    <!-- Deux vues, choisies par l'ancre de l'adresse (js/prieres.js) :
+         le sommaire (sans ancre, ou ancre d'une rubrique), ou une prière -->
     <main class="texte-missel">
-      <p class="avis-traduction discret">Textes latins en usage en 1962. Français : versions traditionnelles du domaine public ou traductions rédigées pour le site. Rubriques en rouge, rédigées pour le site.</p>
-      <div id="contenu-prieres"></div>
+      <div id="vue-sommaire">
+        <p class="avis-traduction discret">Textes latins en usage en 1962. Français : versions traditionnelles du domaine public ou traductions rédigées pour le site. Rubriques en rouge, rédigées pour le site.</p>
+        <nav id="sommaire" class="sommaire-prieres" aria-label="Sommaire des prières"></nav>
+      </div>
+      <div id="vue-priere" hidden>
+        <div id="contenu-prieres"></div>
+      </div>
       <noscript><p>L’affichage des prières demande JavaScript.</p></noscript>
     </main>
   </div>
@@ -4292,8 +4394,12 @@ var Textes = (function () {
    prieres.js — Affichage des Prières (prieres.html)
    -------------------------------------------------------------------------
    Lit PRIERES (js/prieres/prieres.js), puis :
-     1. affiche les rubriques et leurs prières, chacune sous son ancre ;
-     2. construit le sommaire ;
+     1. construit le sommaire, page d'accueil des Prières : les rubriques et
+        leurs prières, titre français et titre latin ;
+     2. affiche une seule prière quand l'adresse porte son ancre
+        (prieres.html#angelus) : fil d'Ariane, titre, texte, prière précédente
+        et suivante ; dans la colonne de gauche, les prières de sa rubrique.
+        Le bouton « retour » du navigateur ramène au sommaire ;
      3. applique l'affichage choisi (latin et français, latin seul, français
         seul) et le mémorise (localStorage, dans un try/catch) ;
      4. ouvre dans une fenêtre une prière appelée par une autre (l'Ave Maria
@@ -4482,24 +4588,93 @@ var Textes = (function () {
     return echapper(p.fr) + ' <span class="reference" lang="la">' + echapper(p.la) + '</span>';
   }
 
-  function rendrePage() {
-    var html = '', sommaire = '';
-    PRIERES.forEach(function (r) {
-      html += '<section class="rubrique-prieres" aria-labelledby="' + r.id + '">' +
-        '<h2 class="section-missel" id="' + r.id + '">' + echapper(r.fr) + '</h2>';
-      sommaire += '<li><span class="section-sommaire">' + echapper(r.fr) + '</span><ol>';
-      r.prieres.forEach(function (p) {
-        html += '<section class="partie-missel priere" id="' + p.id + '" aria-labelledby="titre-' + p.id + '">' +
-          '<h3 class="titre-partie-messe" id="titre-' + p.id + '">' + rendreTitre(p) + '</h3>' +
-          rendreElements(p) +
-          '<p class="retour-sommaire"><a href="#sommaire">Sommaire</a></p></section>';
-        sommaire += '<li><a href="#' + p.id + '">' + echapper(p.fr) + '</a></li>';
-      });
-      html += '</section>';
-      sommaire += '</ol></li>';
-    });
-    $('contenu-prieres').innerHTML = html;
-    $('sommaire').innerHTML = '<ol>' + sommaire + '</ol>';
+  /* Ordre de lecture : toutes les prières à la suite, avec leur rubrique */
+  var ORDRE = [], RUBRIQUE_DE = {};
+  PRIERES.forEach(function (r) {
+    r.prieres.forEach(function (p) { ORDRE.push(p); RUBRIQUE_DE[p.id] = r; });
+  });
+
+  /* Titre latin distinct du titre français (sinon le latin seul) */
+  function memeTitre(p) { return sansAccents(p.la) === sansAccents(p.fr); }
+
+  /* ---------------------------------------------------------------------
+     Vue 1 : le sommaire, page d'accueil des Prières
+     --------------------------------------------------------------------- */
+  function rendreSommaire() {
+    $('sommaire').innerHTML = PRIERES.map(function (r) {
+      return '<section class="rubrique-sommaire" aria-labelledby="' + r.id + '">' +
+        '<h2 class="titre-partie-messe" id="' + r.id + '">' + echapper(r.fr) + '</h2>' +
+        '<ol class="liste-sommaire">' + r.prieres.map(function (p) {
+          var noms = memeTitre(p)
+            ? '<span class="nom-priere" lang="la">' + echapper(p.la) + '</span>'
+            : '<span class="nom-priere">' + echapper(p.fr) + '</span><span class="nom-latin" lang="la">' + echapper(p.la) + '</span>';
+          return '<li><a id="lien-' + p.id + '" href="#' + p.id + '">' + noms + '</a></li>';
+        }).join('') + '</ol></section>';
+    }).join('');
+  }
+
+  /* ---------------------------------------------------------------------
+     Vue 2 : une prière
+     --------------------------------------------------------------------- */
+  function lienVoisine(p, sens, classe) {
+    if (!p) return '<span></span>';
+    return '<a class="' + classe + '" href="#' + p.id + '"><span class="sens">' + sens + '</span>' +
+      '<span class="nom">' + echapper(memeTitre(p) ? p.la : p.fr) + '</span></a>';
+  }
+
+  function rendrePriere(p) {
+    var r = RUBRIQUE_DE[p.id], i = ORDRE.indexOf(p);
+    var titre = memeTitre(p)
+      ? '<span lang="la">' + echapper(p.la) + '</span>'
+      : echapper(p.fr) + '<small lang="la">' + echapper(p.la) + '</small>';
+    MYSTERES = [];
+    $('contenu-prieres').innerHTML =
+      '<p class="fil-prieres"><a href="#sommaire">Prières</a><span aria-hidden="true"> · </span>' +
+        '<a href="#' + r.id + '">' + echapper(r.fr) + '</a></p>' +
+      /* Pas d'id sur l'article : le navigateur ne doit pas faire défiler la
+         page jusqu'à lui ; elle s'ouvre en haut */
+      '<article class="partie-missel priere" data-priere="' + p.id + '" aria-labelledby="titre-' + p.id + '">' +
+        '<h1 class="titre-priere" id="titre-' + p.id + '">' + titre + '</h1>' +
+        rendreElements(p) +
+      '</article>' +
+      '<nav class="suite-prieres" aria-label="Prière précédente et suivante">' +
+        lienVoisine(ORDRE[i - 1], 'Précédente', 'precedente') +
+        lienVoisine(ORDRE[i + 1], 'Suivante', 'suivante') +
+      '</nav>' +
+      '<p class="toutes-prieres"><a href="#sommaire">Toutes les prières</a></p>';
+    /* Colonne de gauche : les prières de la même rubrique */
+    $('sommaire-rubrique').innerHTML = '<p class="section-sommaire">' + echapper(r.fr) + '</p><ol>' +
+      r.prieres.map(function (q) {
+        return '<li><a href="#' + q.id + '"' + (q === p ? ' aria-current="page"' : '') + '>' + echapper(memeTitre(q) ? q.la : q.fr) + '</a></li>';
+      }).join('') + '</ol><p class="toutes-prieres-colonne"><a href="#sommaire">Toutes les prières</a></p>';
+  }
+
+  /* ---------------------------------------------------------------------
+     Choix de la vue d'après l'ancre de l'adresse
+     --------------------------------------------------------------------- */
+  var dernierePriere = null;   // pour revenir à sa place dans le sommaire
+
+  function afficherVue() {
+    var id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    var p = PAR_ID[id];
+    var vuePriere = !!p;
+    $('vue-sommaire').hidden = vuePriere;
+    $('vue-priere').hidden = !vuePriere;
+    $('colonne-prieres').hidden = !vuePriere;
+    document.body.classList.toggle('vue-une-priere', vuePriere);
+    if (vuePriere) {
+      rendrePriere(p);
+      document.title = (memeTitre(p) ? p.la : p.fr) + ' — Prières — Ad altare Dei';
+      dernierePriere = id;
+      window.scrollTo(0, 0);
+      return;
+    }
+    document.title = 'Prières — Ad altare Dei';
+    var cible = id && id !== 'sommaire' ? $(id) : null;
+    var lien = dernierePriere ? $('lien-' + dernierePriere) : null;
+    if (cible) cible.scrollIntoView();
+    else if (lien) lien.scrollIntoView({ block: 'center' });
+    else window.scrollTo(0, 0);
   }
 
   /* ---------------------------------------------------------------------
@@ -4553,29 +4728,23 @@ var Textes = (function () {
   /* ---------------------------------------------------------------------
      Démarrage
      --------------------------------------------------------------------- */
-  /* Le contenu est construit par ce script : l'ancre de l'adresse n'existait
-     pas encore quand le navigateur l'a cherchée. */
-  function allerALAncre() {
-    var cible = $(decodeURIComponent(window.location.hash.replace(/^#/, '')));
-    if (cible) cible.scrollIntoView();
-  }
-
   if ('scrollRestoration' in window.history && window.location.hash) window.history.scrollRestoration = 'manual';
 
   lireReglages();
-  rendrePage();
+  rendreSommaire();
   brancherReglages();
   brancherFenetre();
   brancherMysteres();
   appliquerAffichage();
-  allerALAncre();
+  afficherVue();
+  window.addEventListener('hashchange', afficherVue);
 
   /* Quand la police est chargée, le texte se recompose et la cible se
      déplace : on y retourne, sauf si le lecteur a déjà fait défiler la page. */
   if (document.fonts && document.fonts.ready) {
     var positionInitiale = window.scrollY;
     document.fonts.ready.then(function () {
-      if (window.scrollY === positionInitiale) allerALAncre();
+      if (window.scrollY === positionInitiale && !PAR_ID[window.location.hash.slice(1)]) afficherVue();
     });
   }
 })();

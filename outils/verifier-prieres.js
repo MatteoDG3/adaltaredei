@@ -8,8 +8,9 @@
      1. les fichiers de js/prieres/ : tous chargés par prieres.html, et toutes
         les rubriques réunies dans PRIERES ;
      2. les ancres : valables et uniques dans toute la page ;
-     3. le sommaire : chaque entrée a son texte, chaque texte a son entrée
-        (la page est construite par js/prieres.js dans un document factice) ;
+     3. le sommaire : une entrée par prière, dans l'ordre ; chaque ancre de
+        prière affiche cette prière seule (la page est construite par
+        js/prieres.js dans un document factice, l'ancre changée tour à tour) ;
      4. chaque prière : titres, origine du latin et du français ; éléments :
         champs, valeurs, latin et français présents et de même nombre de
         lignes, renvois et liens internes existants ;
@@ -112,8 +113,13 @@ module.exports = function (erreur, avertir) {
       body: element('body'),
       getElementById: function (id) { return id ? element(id) : null; }
     },
-    window: { location: { hash: '' }, history: {}, addEventListener: function () {}, matchMedia: function () { return { matches: true }; } }
+    window: {
+      location: { hash: '' }, history: {}, scrollTo: function () {},
+      addEventListener: function (type, f) { (ecouteurs[type] = ecouteurs[type] || []).push(f); },
+      matchMedia: function () { return { matches: true }; }
+    }
   };
+  var ecouteurs = {};
   vm.createContext(ctx);
   scripts.filter(function (s) { return /^js\/(prieres|textes)/.test(s); }).forEach(function (f) {
     try { vm.runInContext(lire(f), ctx, { filename: f }); }
@@ -145,8 +151,17 @@ module.exports = function (erreur, avertir) {
     return liste.join(' ');
   }
   var attendu = PRIERES.map(function (r) { return r.prieres.map(function (p) { return p.id; }).join(' '); }).join(' ');
-  if (releve(element('sommaire').innerHTML, /<a href="#([^"]+)"/g) !== attendu) erreur('Prières : le sommaire ne correspond pas aux prières');
-  if (releve(element('contenu-prieres').innerHTML, /<section class="partie-missel priere" id="([^"]+)"/g) !== attendu) erreur('Prières : les textes affichés ne correspondent pas aux prières');
+  if (releve(element('sommaire').innerHTML, /<a [^>]*href="#([^"]+)"/g) !== attendu) erreur('Prières : le sommaire ne correspond pas aux prières');
+  if (!element('vue-priere').hidden || element('vue-sommaire').hidden) erreur('Prières : sans ancre, la page doit afficher le sommaire');
+  PRIERES.forEach(function (r) {
+    r.prieres.forEach(function (p) {
+      ctx.window.location.hash = '#' + p.id;
+      (ecouteurs.hashchange || []).forEach(function (f) { f(); });
+      if (releve(element('contenu-prieres').innerHTML, /<article class="partie-missel priere" data-priere="([^"]+)"/g) !== p.id || element('vue-priere').hidden) {
+        erreur('Prières : l’ancre #' + p.id + ' n’affiche pas cette prière seule');
+      }
+    });
+  });
 
   /* ---- 8. Points Q ouverts ---- */
   var ouverts = {};

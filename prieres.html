@@ -48,8 +48,9 @@
 
   <div class="mise-en-page-missel">
 
-    <!-- Réglages et sommaire : colonne de gauche (ordinateur), en tête (téléphone) -->
-    <aside class="colonne-missel">
+    <!-- Réglages et prières de la rubrique : colonne de gauche (ordinateur),
+         en tête (téléphone) ; seulement quand une prière est affichée -->
+    <aside id="colonne-prieres" class="colonne-missel" hidden>
       <button type="button" id="bouton-reglages" class="bouton-reglages" aria-controls="reglages" aria-expanded="false">
         <span class="intitule">Réglages</span>
         <span id="resume-reglages" class="resume-reglages"></span>
@@ -64,13 +65,19 @@
         </fieldset>
       </form>
 
-      <nav id="sommaire" class="sommaire-missel sommaire-prieres" aria-label="Sommaire des prières"></nav>
+      <nav id="sommaire-rubrique" class="sommaire-missel sommaire-rubrique" aria-label="Prières de la rubrique"></nav>
     </aside>
 
-    <!-- Rempli par js/prieres.js -->
+    <!-- Deux vues, choisies par l'ancre de l'adresse (js/prieres.js) :
+         le sommaire (sans ancre, ou ancre d'une rubrique), ou une prière -->
     <main class="texte-missel">
-      <p class="avis-traduction discret">Textes latins en usage en 1962. Français : versions traditionnelles du domaine public ou traductions rédigées pour le site. Rubriques en rouge, rédigées pour le site.</p>
-      <div id="contenu-prieres"></div>
+      <div id="vue-sommaire">
+        <p class="avis-traduction discret">Textes latins en usage en 1962. Français : versions traditionnelles du domaine public ou traductions rédigées pour le site. Rubriques en rouge, rédigées pour le site.</p>
+        <nav id="sommaire" class="sommaire-prieres" aria-label="Sommaire des prières"></nav>
+      </div>
+      <div id="vue-priere" hidden>
+        <div id="contenu-prieres"></div>
+      </div>
       <noscript><p>L’affichage des prières demande JavaScript.</p></noscript>
     </main>
   </div>
