@@ -593,6 +593,114 @@ var CHANTS_KYRIALE = {
         { type: 'texte', missel: ['benedicamus-domino'] },
         { type: 'texte', missel: ['deo-gratias-benedicamus'] }
       ]
+    },
+
+    /* ============================ CREDO ============================ */
+
+    {
+      id: 'credo-1',
+      groupe: 'Credo',
+      la: 'Credo I',
+      fr: 'Credo I',
+      usage: 'Ton authentique',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Le célébrant entonne *Credo in unum Deum* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['credo-1'] },
+        { type: 'texte', missel: ['credo-2', 'credo-3', 'credo-4'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On fléchit le genou à ces paroles. Quand le chœur les chante, le célébrant, s’il est assis, se découvre et s’incline ; les assistants debout s’agenouillent.' },
+        { type: 'texte', missel: ['credo-5'] },
+        { type: 'texte', missel: ['credo-6', 'credo-7', 'credo-8'] }
+      ]
+    },
+
+    {
+      id: 'credo-2',
+      groupe: 'Credo',
+      la: 'Credo II',
+      fr: 'Credo II',
+      usage: 'Là où c’est la coutume',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Le célébrant entonne *Credo in unum Deum* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['credo-1'] },
+        { type: 'texte', missel: ['credo-2', 'credo-3', 'credo-4'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On fléchit le genou à ces paroles. Quand le chœur les chante, le célébrant, s’il est assis, se découvre et s’incline ; les assistants debout s’agenouillent.' },
+        { type: 'texte', missel: ['credo-5'] },
+        { type: 'texte', missel: ['credo-6', 'credo-7', 'credo-8'] }
+      ]
+    },
+
+    {
+      id: 'credo-3',
+      groupe: 'Credo',
+      la: 'Credo III',
+      fr: 'Credo III',
+      usage: 'Là où c’est la coutume',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Le célébrant entonne *Credo in unum Deum* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['credo-1'] },
+        { type: 'texte', missel: ['credo-2', 'credo-3', 'credo-4'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On fléchit le genou à ces paroles. Quand le chœur les chante, le célébrant, s’il est assis, se découvre et s’incline ; les assistants debout s’agenouillent.' },
+        { type: 'texte', missel: ['credo-5'] },
+        { type: 'texte', missel: ['credo-6', 'credo-7', 'credo-8'] }
+      ]
+    },
+
+    {
+      id: 'credo-4',
+      groupe: 'Credo',
+      la: 'Credo IV',
+      fr: 'Credo IV',
+      usage: 'Là où c’est la coutume',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Le célébrant entonne *Credo in unum Deum* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['credo-1'] },
+        { type: 'texte', missel: ['credo-2', 'credo-3', 'credo-4'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On fléchit le genou à ces paroles. Quand le chœur les chante, le célébrant, s’il est assis, se découvre et s’incline ; les assistants debout s’agenouillent.' },
+        { type: 'texte', missel: ['credo-5'] },
+        { type: 'texte', missel: ['credo-6', 'credo-7', 'credo-8'] }
+      ]
+    },
+
+    {
+      id: 'credo-5',
+      groupe: 'Credo',
+      la: 'Credo V',
+      fr: 'Credo V',
+      usage: 'Là où c’est la coutume',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Le célébrant entonne *Credo in unum Deum* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['credo-1'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Ou :' },
+        { type: 'texte', missel: ['credo-1'] },
+        { type: 'texte', missel: ['credo-2', 'credo-3', 'credo-4'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On fléchit le genou à ces paroles. Quand le chœur les chante, le célébrant, s’il est assis, se découvre et s’incline ; les assistants debout s’agenouillent.' },
+        { type: 'texte', missel: ['credo-5'] },
+        { type: 'texte', missel: ['credo-6', 'credo-7', 'credo-8'] }
+      ]
+    },
+
+    {
+      id: 'credo-6',
+      groupe: 'Credo',
+      la: 'Credo VI',
+      fr: 'Credo VI',
+      usage: 'Là où c’est la coutume',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Le célébrant entonne *Credo in unum Deum* ; le chœur poursuit.' },
+        { type: 'texte', missel: ['credo-1'] },
+        { type: 'rubrique', niveau: 'rubrique', fr: 'Ou :' },
+        { type: 'texte', missel: ['credo-1'] },
+        { type: 'texte', missel: ['credo-2', 'credo-3', 'credo-4'] },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'On fléchit le genou à ces paroles. Quand le chœur les chante, le célébrant, s’il est assis, se découvre et s’incline ; les assistants debout s’agenouillent.' },
+        { type: 'texte', missel: ['credo-5'] },
+        { type: 'texte', missel: ['credo-6', 'credo-7', 'credo-8'] }
+      ]
     }
   ]
 };
