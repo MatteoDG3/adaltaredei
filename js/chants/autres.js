@@ -153,16 +153,6 @@ var CHANTS_AUTRES = {
     },
 
     {
-      id: 'misericordias-domini',
-      groupe: 'Saint-Sacrement',
-      la: 'Misericordias Domini',
-      fr: 'La miséricorde du Seigneur',
-      elements: [
-        { type: 'partition', piece: 'misericordias-domini' },
-        { type: 'partition', piece: 'misericordias-domini-versets' }
-      ]
-    },
-    {
       id: 'chez-nous-soyez-reine',
       groupe: 'Sainte Vierge',
       fr: 'Chez nous soyez Reine',

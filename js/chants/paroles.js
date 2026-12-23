@@ -167,25 +167,6 @@ var PAROLES_CHANTS = {
     { couplet: 4 }
   ],
 
-  'misericordias-domini': [
-    { titre: 'Refrain',
-      la: 'Misericórdias Dómini in ætérnum cantábo.',
-      fr: 'Je chanterai à jamais les miséricordes du Seigneur.' },
-    { titre: 'Versets en latin', numero: 1,
-      la: 'In generatiónem et generatiónem\nannuntiábo veritátem tuam.',
-      fr: 'D’âge en âge\nj’annoncerai votre vérité.' },
-    { numero: 2,
-      la: 'Dómine, Deus virtútum,\nquis símilis tibi ?',
-      fr: 'Seigneur, Dieu des armées,\nqui est semblable à vous ?' },
-    { numero: 3,
-      la: 'Benedíctus Dóminus in ætérnum :\nfiat, fiat.',
-      fr: 'Béni soit le Seigneur à jamais :\nainsi soit-il, ainsi soit-il.' },
-    { titre: 'Versets en français', numero: 1, fr: 'L’amour du Seigneur à jamais je le chante.' },
-    { numero: 2, fr: 'D’âge en âge ma parole annonce ta fidélité.' },
-    { numero: 3, fr: 'J’ai dit : l’amour est bâti à jamais.\nTu as aux cieux fondé ta vérité.' },
-    { numero: 4, fr: 'Le Christ est mon amour.\nIl est toute ma vie.' }
-  ],
-
   'chez-nous-soyez-reine': [
     { titre: 'Refrain', fr: 'Chez nous, soyez Reine, nous sommes à vous,\nRégnez en souveraine chez nous, chez nous.\nSoyez la Madone qu’on prie à genoux,\nQui sourit et pardonne, chez nous, chez nous.' },
     { numero: 1, fr: 'Salut, brillante étoile\nQui nous montrez les cieux ;\nPar vous Dieu se dévoile,\nJetez sur nous les yeux.' },

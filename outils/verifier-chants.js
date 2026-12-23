@@ -50,7 +50,7 @@ var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
 var SIGNES = ['versicule', 'repons'];
 var CHAMPS_STROPHE = ['titre', 'numero', 'la', 'fr', 'couplet'];
 /* Mots du texte écrits autrement que dans la partition (fautes de l'édition) */
-var ECARTS_PAROLES = { 'la-marche-des-rois': ['etendards'], 'misericordias-domini': ['annuntiabo'] };
+var ECARTS_PAROLES = { 'la-marche-des-rois': ['etendards'] };
 var PHRASE_VIDE = 'Aucun chant pour le moment.';
 
 module.exports = function (erreur, avertir) {
