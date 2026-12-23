@@ -12,7 +12,8 @@
    en-tête, clé et pièce mises bout à bout le redonnent exactement
    (outils/verifier-gregorien.js le contrôle groupe par groupe).
    Fichier produit d'après GregoBase, puis relu ; une pièce dont le texte
-   chanté diffère du Missel n'est pas intégrée (A_VERIFIER.md, G16).
+   chanté diffère du Missel garde le texte du Graduel, l'écart est dit dans
+   le champ note (choix de l'utilisateur, 23/12 ; G16, G17).
    ========================================================================= */
 
 var GREGORIEN_MISSEL = [
@@ -48,6 +49,23 @@ transcriber: Andrew Hinkley;`,
     cle: 'c4',
     pieces: [
       { element: 0, gabc: String.raw`PRo(f)pe(f) est(f) Dó(f_)mi(d)nus(d//ffg/fffd) (,) (ff/ge'fvDC'//fd'/e[ll:1]ddc.) (;) * ó(f)mni(gh)bus(h) in(h)vo(g)cán(fhg)ti(g)bus(g) (` + '`' + String.raw`) e(hg/h!jjjh)(,)(jjjvIH'jggfg)um :(gf..) (:) ó(hj)mni(gf)bus(f) qui(f) ín(f)vo(e)cant(dgf~) e(fge'/fddcd)um(dc..) (;) in(e_[oh:h]) ve(c)ri(d!ewf)tá(fgF//C'd!fff)te.(f.) (,) (ixhhg/hh//gh!ivGF/!hh//iyfh!jkijh.) (,) (fg/h!jj/klijh.ixgiHF.1) (z0::c3) <sp>V/</sp>. Lau(hh)dem(h) Dó(h)mi(h)ni(ihh'hh_f) (,) (hhf/hhe//gxfgED./[-3]gy/[0.5]hhjvIH//hvGF.) (:) lo(f!h'i)qué(i)tur(ih/jkIH'hf.) (,) os(hf/hhh) me(h)um :(h.f!gwh!iv.hi/!jh/!h/iih.0) (:) et(d) be(d)ne(fe)dí(eh)cat(h.) (,) o(ihhg~)mnis(i'/jk) ca(i_[oh:h]h)ro(hg/i_[oh:h]h//jvIH'Ghf..) (;) no(f_e)men(gxegf'gvE'D) san(fe~)ctum(h.) *(,) e(hiH'F)jus.(f./de/f!hh/ijghf.0gxegFD.1) (::)` }
+    ]
+  },
+  {
+    ancre: 'propre-dimanche-4-avent-alleluia',
+    titre: 'Quatrième dimanche de l’Avent, alléluia, mode III',
+    origine: { type: 'gregobase', numero: 1454, livre: 'Graduale Romanum, 1908', fichier: 'gregobase-1454.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : sans « Israël » après « plebis tuæ » (Missel : « plebis tuæ Israël »).',
+    entete: String.raw`name: Veni Domine et noli;
+office-part: Alleluia;
+mode: 3;
+annotation: 3.;
+book: Graduale Romanum, 1908;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`AL(eef)LE(dg)LÚ(gig/h!iwjjk){IA}.(i) *(,) <i>i{j.}</i>(gh!iwjh//jh/ig) (,) (gh!iwjh//jh/igge) (,) (efg/hghFEfgffe) (::)<sp>V/</sp>. Ve(cd!ewff)ni,(fg) Dó(gf)mi(ixf!gwh!iv)ne,(hiHGgf) (;) et(fh!iwjj) no(j)li(ixjjvIG) tar(g!jj)dá(ixkjjh/ih)re:(h) (:) re(fg)lá(h/jhhfg)xa(gv//ff/ded) (;) fa(d)cí(ixff/h/ig/hh//gg/hfg)(,)(ixgjjh/ig/hh//gg/hfg)(;)(ixjjjh/ig/hh//gg/hfg)(,)(ef/ghgfv//efd)(,)(de!fvghg)no(fefvED)ra(ed) (;)* ple(ff)bis(fg) tu(gf/hgh)ae.(hhf,hghvFDgfffvEC//ggf/ghdd[ull:1]c/da,cd!fvvDCd!ff/gff/ded) (::)` }
     ]
   },
   {
@@ -184,6 +202,24 @@ transcriber: Andrew Hinkley;`,
     ]
   },
   {
+    ancre: 'propre-noel-aurore-graduel',
+    titre: 'Noël, messe de l’aurore, graduel, mode V',
+    origine: { type: 'gregobase', numero: 217, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-217.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : « factum est » (Missel : « factum est istud »).',
+    entete: String.raw`name: Benedictus qui venit;
+office-part: Graduale;
+mode: 5;
+annotation: Grad.;
+annotation: 5.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`BE(d)ne(fh)dí(h)ctus(f.) *(,) qui(h_g) ve(hiH'GF)nit(fhE'Deffe.) (;) in(d) nó(gxefe/fg)mi(f)ne(hffe.) (,) Dó(f!gwh_g)mi(hiH'GF)ni :(fighvGF.) (:) De(hvGF')us(h) Dó(hg/hi'j)mi(hvGF)nus,(fhE'Deffe.) (;) et(f) il(h)lú(h)xit(gh~) no(f)bis.(gxfe/fgED'ewfef.) (,) (hiHF'ghf./ghFE'gvFE.) (,) (d!ew!f!e/fhff/ded.) (::) <sp>V/</sp>. A(df) Dó(h)mi(h)no(ihh'hfhv.ijh.1) (,) (hv.ijIH.ijHF.ghFD.1) (;) (fdfED//fd/ef!hh/ig/hf/hi!kkkh..) (;) fa(hhihhf)ctum(hfhhe/fd) est :(d.) (:) et(hh) est(hi/j_h) mi(h)rá(hiH'GhvGF.ihhf'/ghf'/ghf.1)(,)(de/f!hh/ijhhg)bi(hg)le(h.) *(;) in(hh) ó(h)cu(h)lis(h) no(ihhf)stris.(hhhf/hhhf/hhf.) (,) (de/f!hh/ijghf.0gxegFD.1) (::)` }
+    ]
+  },
+  {
     ancre: 'propre-noel-aurore-alleluia',
     titre: 'Noël, messe de l’aurore, alléluia, mode II',
     origine: { type: 'gregobase', numero: 1596, livre: 'Graduale Romanum, 1908', fichier: 'gregobase-1596.gabc' },
@@ -197,6 +233,24 @@ transcriber: Andrew Hinkley;`,
     pieces: [
       { element: 0, gabc: String.raw`AL(ef)LE(f)LU(hhivHGhi){IA}.(ijIHh//fihhe/f!gwhf) (,) * <i>{ij}.</i>(hhf/hghvFE//ivHGhf!gwhf) (::) 
 <sp>V/</sp>. Dó(fi!jvIH fihi)mi(ighf)nus(f) (,) re(feg)gná(gv//fig/hf!gwhgh)vit,(hg) (;) de(gh)có(ijij)rem(hf/hjIGh) (,) ín(eg/ihi/ghf//hiHGh)du(fgf)it :(f) (:) ín(f)du(f!hi)it(ijIHhh) Dó(gh!ivHF//ghi)mi(i)nus(i) (,) for(kxji/jki)ti(h)tú(hjihhf)di(f)nem,(fh//fhhegvFE) (;) et(e) prae(f)cín(hhi)xit(f) se(fhg) (,) * vir(hi~)tú(ivihi)te.(i//jijIG//hiHEf!gwhf) (::)` }
+    ]
+  },
+  {
+    ancre: 'propre-noel-aurore-offertoire',
+    titre: 'Noël, messe de l’aurore, offertoire, mode VIII',
+    origine: { type: 'gregobase', numero: 979, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-979.gabc' },
+    ref: 'G17',
+    note: 'Texte du Graduel : « Deus enim firmávit » (Missel : « Deus firmávit »).',
+    entete: String.raw`name: Deus enim;
+office-part: Offertorium;
+mode: 8;
+annotation: Offert.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`DE(h)us(fhg) e(g)nim(g.) *() fir(hg~)má(hjh___!iwj)vit(g.) (,) or(fgh!jjj_h/jjjh~)bem(hv.f!hfg) ter(g)rae,(g/jjh giHG'gf.0) (;) qui(fg) non(gh!jjjvHGjjjvHG'g/fg~) com(g)mo(ghfg)vé(g)bi(ghg___)tur :(g.) (:) pa(j)rá(ikjj'j)ta(h_g) (,) se(j_i//jjj_g/j)des(j.jjj) tu(h_g)a,(g_[oh:h]f) De(giH'G)us,(g.) (,) ex(f) tunc,(g_h_g_2/h_[oh:h]i_[oh:h]h._[oh:h]) (:) a(g) saé(g!jjj)cu(h.g!hwi_[oh:h]h)lo(hggf.0) (,) tu(fg'h//fg!hih/ig/hhg) es.(g.) (::)` }
     ]
   },
   {
@@ -300,6 +354,24 @@ transcriber: Andrew Hinkley;`,
 
   /* ---------------- Saint Étienne, premier martyr ---------------- */
   {
+    ancre: 'propre-12-26-saint-etienne-introit',
+    titre: 'Saint Étienne, premier martyr, introït, mode I',
+    origine: { type: 'gregobase', numero: 1321, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-1321.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : « Étenim sedérunt » (Missel : « Sedérunt »).',
+    entete: String.raw`name: Etenim sederunt;
+office-part: Introitus;
+mode: 1;
+annotation: Intr.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`ET(ff)E(d_c)NIM(fdf) *() se(gfg)dé(hgh)runt(h) prín(h)ci(g)pes,(f_h) (;) et(ixhih) ad(g)vér(fe~)sum(g) me(ixgih) lo(g)que(f)bán(ff//ff)tur :(d.) (;) et(fe) in(f)í(ghg)qui(d) per(d!fff)se(d)cú(df/gf/g_[uh:l]h)ti(fe) sunt(cd~) me :(d.) (:) ád(d)ju(d)va(fe) me,(fg) (,) Dó(g)mi(ghg)ne(fgf.) De(hg)us(g) me(gjjh)us,(h.) (;) qui(f)a(f) ser(h)vus(g) tu(ixgiH'G)us(g.) ex(f)er(f)ce(g)bá(ixhg/hiG'F)tur(g.) (;) in(hgh) tu(ixhiH'F)is(f.) ju(f)sti(f)fi(gvFD')ca(d!f'g)ti(gf)ó(fgFE')ni(feede)bus.(e[ll:1]d..) (::) <i>Ps.</i> Be(f)á(gh)ti(h) im(h)ma(h)cu(h)lá(hj)ti(h) in(h) vi(hg)a :(gh..) *(:) qui(gf) ám(gh)bu(h)lant(h) in(h) le(hjh)ge(g') Dó(f)mi(fff)ni.(d.) (::) Gló(f)ri(gh)a(h) Pa(h)tri.(h) (::) <eu>E(h) u(hjh) o(g') u(f) a(fff) e.</eu>(d.) (::)` }
+    ]
+  },
+  {
     ancre: 'propre-12-26-saint-etienne-graduel',
     titre: 'Saint Étienne, premier martyr, graduel, mode V',
     origine: { type: 'gregobase', numero: 906, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-906.gabc' },
@@ -344,6 +416,24 @@ transcriber: Andrew Hinkley;`,
     cle: 'c4',
     pieces: [
       { element: 0, gabc: String.raw`E(c)le(df)gé(fv.ef!ghE'Cd./egg//gg)runt(hg..) (,) * A(g)pó(g_[oh:h]i_[oh:h]h_[oh:h]!iwjjg)sto(fg)li(gffvED.) (;) Sté(f)pha(fhg)num(hffe) le(d!ewf!gvEDe_[oh:h][ll:1]d)ví(cddc)tam,(c.) (:) ple(gh/ig/h_fgv.h!jj//jj)num(khhg~) <nlba>fi(gg/hf/gge)de</nlba>(e.) (;) et(e) Spí(h_g)ri(h_g)tu(high) San(f.)cto :(f.) (:) quem(fhG'Fgfdgff'ffc..) (;) la(cd)pi(df)da(fg)vé(gh/ig/h_fgv.h!jj//jj)runt(khhf~) Ju(hi)daé(g/hhg)i(g.) (;) o(d)rán(dg~)tem,(gffe) et(f) di(f!gwhg)cén(fg~)tem :(g.) (:) Dó(gji___)mi(jkj)ne(khhfh) Je(hv.fh/jhi/ghg)su,(g.) (;) ác(g!igh)ci(f.e!fwg)pe(gfgvFD'dc.) (;) spí(cd)ri(efg//hiH'G//hj/!jvjv'1IH'G)tum(hih) me(ghhg)um,(g.) (:) al(fh)le(high//egff'fddc.)(,)(defghg___)lú(fg~){ia}.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'propre-12-26-saint-etienne-communion',
+    titre: 'Saint Étienne, premier martyr, communion, mode VIII',
+    origine: { type: 'gregobase', numero: 920, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-920.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : ajoute « quia nésciunt quid fáciunt » (absent du Missel).',
+    entete: String.raw`name: Video caelos (Com.);
+office-part: Communio;
+mode: 8;
+annotation: Comm.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`VI(fg'h)de(g)o(g) *() cae(h)los(ghg) a(f)pér(ixhi~)tos,(g.) (;) et(gjI~H~) Je(jk)sum(k) stan(kj~)tem(k_[hl:1]j_[hl:1]) (,) a(j) dex(k)tris(jji) vir(h)tú(ij'k)tis(j) De(jjh/ig)i :(g.) (:) Dó(gk)mi(klk)ne(jkJ'I) Je(h)su,(jj) (,) ác(k)ci(j)pe(ji) spí(j)ri(jh)tum(i) me(ihhgh)um,(hg..) (:) et(g) ne(ge) stá(gh)tu(g)as(f) il(g)lis(e.) hoc(eg) pec(f)cá(efED'e)tum,(e[ll:1]d..) (;) qui(fe)a(f) né(gh)sci(fe)unt(d') quid(ef'g~) fá(g)ci(ghg___)unt.(g.) (::)` }
     ]
   },
 
@@ -411,6 +501,24 @@ transcriber: Andrew Hinkley;`,
       { element: 0, gabc: String.raw`A(ce)ni(ef)ma(f) *() no(f/hhh_f/hjIH'ihh'hhvF'Ef!gwhf)stra,(f.) (;) sic(f!hfh)ut(ef) pas(f!gwh/ih)ser,(f!hfh.) (,) e(ef)ré(hi)pta(ij) est(kxhj/kjji.) (;) de(kxh.i!jwk_[hl:1]j) lá(jji)que(ih)o(h!iwjihh/fgf.) (,) ve(hhi)nán(kxjkij)ti(h_f)um :(fhF'Ef.) (:) lá(fh)que(hhh//hv.hhh)us(fh) con(hih)trí(hi)tus(kxi./jki) est,(h.) (:) et(iv.hhhi) nos(ijhh/fgf.) (,) li(h_g)be(gihh)rá(iv.hjIH'hf/hih)ti(hv.hhh//hv.hhh) (,) su(f)mus.(f!hhh_f/hhh/f_[oh:h]g_[oh:h]f._[oh:h]) (::)` }
     ]
   },
+  {
+    ancre: 'propre-12-28-saints-innocents-communion',
+    titre: 'Saints Innocents, martyrs, communion, mode VII',
+    origine: { type: 'gregobase', numero: 136, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-136.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : « nóluit » (Missel : « et nóluit »).',
+    entete: String.raw`name: Vox in Rama (Com.);
+office-part: Communio;
+mode: 7;
+annotation: Comm.;
+annotation: 7.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`VOX(ii) in(h) Ra(hi)ma(i) *() au(ih~)dí(ij)ta(j) est,(i.) (;) plo(i)rá(iih)tus(g) et(h) u(i)lu(gh)lá(gh)tus :(g.) (:) Ra(i)chel(i.h!iwj_i) plo(g!igh)rans(h_g) fí(i)li(h)os(gh) su(f_[oh:h]g_[oh:h]e_[oh:h])os,(e.) (:) nó(ggh)lu(f!gwh)it(he) con(hhhf~)so(h)lá(hi)ri,(g.) (;) qui(iihivHGh.f!gwh'!iv)a(g) non(efe~___) sunt.(e.) (::)` }
+    ]
+  },
 
   /* ---------------- Dimanche dans l’octave de Noël ---------------- */
   {
@@ -463,6 +571,24 @@ transcriber: Andrew Hinkley;`,
     ]
   },
   {
+    ancre: 'propre-dimanche-octave-noel-offertoire',
+    titre: 'Dimanche dans l’octave de Noël, offertoire, mode VIII',
+    origine: { type: 'gregobase', numero: 979, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-979.gabc' },
+    ref: 'G17',
+    note: 'Texte du Graduel : « Deus enim firmávit » (Missel : « Deus firmávit »).',
+    entete: String.raw`name: Deus enim;
+office-part: Offertorium;
+mode: 8;
+annotation: Offert.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`DE(h)us(fhg) e(g)nim(g.) *() fir(hg~)má(hjh___!iwj)vit(g.) (,) or(fgh!jjj_h/jjjh~)bem(hv.f!hfg) ter(g)rae,(g/jjh giHG'gf.0) (;) qui(fg) non(gh!jjjvHGjjjvHG'g/fg~) com(g)mo(ghfg)vé(g)bi(ghg___)tur :(g.) (:) pa(j)rá(ikjj'j)ta(h_g) (,) se(j_i//jjj_g/j)des(j.jjj) tu(h_g)a,(g_[oh:h]f) De(giH'G)us,(g.) (,) ex(f) tunc,(g_h_g_2/h_[oh:h]i_[oh:h]h._[oh:h]) (:) a(g) saé(g!jjj)cu(h.g!hwi_[oh:h]h)lo(hggf.0) (,) tu(fg'h//fg!hih/ig/hhg) es.(g.) (::)` }
+    ]
+  },
+  {
     ancre: 'propre-dimanche-octave-noel-communion',
     titre: 'Dimanche dans l’octave de Noël, communion, mode VII',
     origine: { type: 'gregobase', numero: 1282, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-1282.gabc' },
@@ -511,6 +637,24 @@ transcriber: Andrew Hinkley;`,
     pieces: [
       { element: 0, gabc: String.raw`VI(d)dé(d)runt(fh~) o(hiH'F//hhhjvIH)mnes(h.) *(,) fi(hi)nes(h_f) ter(hfhhf)rae(f/hhf/hg/hf..) (;) sa(f)lu(hg)tá(h_gi)re(ivHGh_f) (,) De(f_e/f!gwh/i_[oh:h]h)i(hg/ijk) no(i_[oh:h]h)stri :(hg/hf..) (:) ju(f)bi(hg)lá(h)te(hhh) De(fhee[ll:1]d)o(de!fhFD.1) (;) o(d!f'h/ijh)mnis(gxh.f!gw!hvGE'fw!gvFE) ter(ded)ra.(d!f'h//d!f'hhv'1GE//dfe/fee[ll:1]d.0) (::) 
 <sp>V/</sp>. No(d)tum(fe~) fe(eh)cit(hi~) Dó(ihhf/hiHG.hiFD.1)(,)(f/hhi/hhf/hiHG.hiFD.1)(,)(gxfg//e!g'h/ghghvFD.1)(,)(fdfED//fd/ef!hh/i!jwk)mi(ih)nus(hiHF.1) (;) sa(f)lu(hg)tá(hhf/hhf)re(f) su(fhf/hhf)um :(f.) (:) an(f)te(f) con(fi~)spé(i)ctum(hiH'F) gén(h.i!jwk)ti(ih)um(hiHF.1) (;) re(f!h'i/hhf)ve(f)lá(hfhhe/fd)vit(d.) *(,) ju(f)stí(f/hhfg)ti(ef)am(gxhf/ge) su(d)am.(cd/efe.) (,) (de!fhFE.gxde'f!hhe'gvFD.1) (::)` }
+    ]
+  },
+  {
+    ancre: 'propre-octave-noel-alleluia',
+    titre: 'Octave de Noël (1er janvier), alléluia, mode VII',
+    origine: { type: 'gregobase', numero: 1645, livre: 'Graduale Romanum, 1908', fichier: 'gregobase-1645.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : sans « pátribus » (Missel : « loquens pátribus in prophétis »).',
+    entete: String.raw`name: Multifarie olim;
+office-part: Alleluia;
+mode: 7;
+annotation: 7.;
+book: Graduale Romanum, 1908;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`A<sc>l</sc>(ef)<sc>le</sc>(ev//df/he/fe)<sc>lu</sc>(df!hvGFij)<sc>ia</sc>.(i) *(,) <i>i{j.}</i>(ivHGEfde) (;) (ei/ji/jijvIHije//fvEDef//hvGFgvFEec) (,) (ef!hv//jvIHG//ehf/gffe) (::)
+<sp>V/</sp>. Mul(ef)ti(ev//df/he/fe)fá(df!hvGFi)ri(ji)e(i) (,) o(ivHGEfde)lim(e) (;) De(ij/klKJIj)us(i) (,) lo(ij)quens(i) in(ij) pro(hi)phé(ik[oll:1]!lvKIkvJI//lmK[oll:0]JI)tis,(ijhi) (:) no(ih)vís(j)si(kj)me(i) (,) di(i)é(ih/k[oll:1]klvKIj)bus(i) i(hi!kvJIkki)stis(i) (:) lo(ef)cú(fi!jv)tus(i) est(i) no(ji/jjji/jjjh)(,)(ij!klJI//hkJIj)bis(ji) (;) in(ed~) Fí(efe)li(de)o(ev//df/he/fe) () * su(df!hvGFij)o.(i) (,) (ivHGEfde) (;) (ei/ji/jijvIHije//fvEDef//hvGFgvFEec,ef!hv//jvIHG//ehf/gffe) (::)` }
     ]
   },
   {
@@ -794,6 +938,24 @@ transcriber: Andrew Hinkley;`,
 
   /* ---------------- Sainte Famille de Jésus, Marie, Joseph ---------------- */
   {
+    ancre: 'propre-sainte-famille-introit',
+    titre: 'Sainte Famille de Jésus, Marie, Joseph, introït, mode VII',
+    origine: { type: 'gregobase', numero: 336, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-336.gabc' },
+    ref: 'G17',
+    note: 'Texte du Graduel : « Exsúltet » (Missel : « Exsúltat »).',
+    entete: String.raw`name: Exsultet gaudio;
+office-part: Introitus;
+mode: 7;
+annotation: Intr.;
+annotation: 7.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`EX(e)SUL(ehg)TET(h) gáu(hji)di(i)o(i.) (,) * pa(k_[hl:1]j/kl)ter(kj) Ju(k.i!jwkjk)sti,(ji..) (;) gáu(iji)de(h)at(hf) Pa(h)ter(ij) tu(j_h/jiigh)us(hg..) (,) et(hi) Ma(i)ter(ef~) tu(fv.efd)a,(d.) (:) et(fi) ex(ijI'H)súl(hhhi)tet(h.) (,) quae(hf) gé(hi!jvji)nu(ihh)it(f!gw!hv_G~E~) te.(fe..) (::) <i>Ps.</i> Quam(ehg) di(hi)lé(i)cta(i) ta(i)ber(i)ná(i)cu(i)la(i) tu(i)a,(i) (,) Dó(i)mi(i)ne(ik) vir(j)tú(ji)tum!(ij..) (:) * con(ig~)cu(hi)pí(i)scit(i) et(i) dé(i)fi(i)cit(i) á(i)ni(i)ma(i) me(i)a(i.) (,) in(i) á(i!jwk)tri(i')a(h) Dó(h)mi(hhh)ni.(fe..) (::) Gló(ehg)ri(hi)a(i) Pa(i)tri.(i) (::) <eu>E(i) u(i!jwk) o(i') u(h) a(hhh) e.</eu>(fe..) (::)` }
+    ]
+  },
+  {
     ancre: 'propre-sainte-famille-graduel',
     titre: 'Sainte Famille de Jésus, Marie, Joseph, graduel, mode V',
     origine: { type: 'gregobase', numero: 260, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-260.gabc' },
@@ -904,6 +1066,24 @@ transcriber: Andrew Hinkley;`,
     cle: 'c4',
     pieces: [
       { element: 0, gabc: String.raw`AL(eef)le(dg)lú(g_[oh:h]i_[oh:h]h_[oh:h]!iwj){ia}.(ijh___/igge.) <clear>*(,) <i>ij.</i>(gvgfgjvIG'FEf_gffe.) (::) <sp>V/</sp>. Ju(g)bi(g)lá(gi)te(i) De(i.h!iwji)o(iv.hihhg.) (;) o(jv.jjj/gh~)mnis(h') ter(i/jkH'Gi!kjk)ra :(ji..) (:) ser(g)ví(g!jj)te(h!jj) Dó(ghf___/gf/!f'fd)(,)(fhG'Fghg)mi(egff)no(fe..) *(;) in(eef) lae(dg)tí(gj)ti(i/jkH'Gj)a.(i.) (,) (g.h!iwjij//ijihihghGE.) (,) (gvgfgjvIG'FEf_gffe.) (::)` }
+    ]
+  },
+  {
+    ancre: 'propre-dimanche-1-epiphanie-offertoire',
+    titre: 'Premier dimanche après l’Épiphanie (messe des féries), offertoire, mode V',
+    origine: { type: 'gregobase', numero: 718, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-718.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : première phrase redite (« Iubiláte Deo, omnis terra »), une seule fois dans le Missel.',
+    entete: String.raw`name: Jubilate Deo omnis;
+office-part: Offertorium;
+mode: 5;
+annotation: Offert.;
+annotation: 5.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`JU(d)bi(d)lá(gxfhF'Efge)te(d) De(ev.dedde)o(e.) <clear>*(;) o(gxgf~)mnis(ghggvE'De.) (,) ter(df'!hvjvIHgxfhg/!ge)(,)(gxgf/ghE'De_[oh:h][ll:1]d)ra :(d) (:) ju(d)bi(d)lá(fhh'1hhf//hihhvF'ED)(,)(fhF'EfhF'Efhhf//hjIH.)(,)(f!hhjvIH'ihh'hf)(,)(gxgvFEfvEDffe/ff//ef!hhf/hjIH'hf.)(,)(f/hhf/he)te(d) De(ev.dedde)o(e.) (;) o(gxf.g!hwi_[oh:h]h)mnis(gxghggvE'De.) (` + '`' + String.raw`) ter(gxdf'!hvjvIHfhgge/ggge)(,)(gxgf/ghE'De_[oh:h][ll:1]d)ra,(d.) (:) ser(d)ví(f!hfg)te(ef) Dó(hh/fig/hjI'HivHF)mi(f_[oh:h]g_[oh:h]f_[oh:h])no(f.) (;) in(f) lae(ehf//hjI'HivHF')tí(f)ti(f!gwh_f)a :(f.) (:) in(d)trá(f!hhhi)te(h.) (,) in(f) con(hhi)spé(hi)ctu(h) e(hjI'GhvGF'g)jus(gf..) (;) in(f) ex(f!gwh)sul(fe~)ta(f_e)ti(edf)ó(fhef)ne,(ef..) (;) qui(h_fivH'GE)a(ef) Dó(f!h'i)mi(ihhf)nus(fhE'De.) (;) i(de'f//e.f!gwh)pse(h_g./hg/hf) est(hghF'E) De(efE'D)us.(d.) (::)` }
     ]
   },
   {
@@ -1038,6 +1218,60 @@ transcriber: Andrew Hinkley;`,
     pieces: [
       { element: 0, gabc: String.raw`MI(dd)sit(ef~) Dó(f_devDC[ull:0]B.e_[oh:h]c/de)mi(d)nus(d.) *(;) ver(fd/ef!hh/ihi)bum(hgh) su(f_e/f!hhvFD.1fvEDe[ll:1]d)um,(d.) (:) et(fe~) sa(eh)ná(h)vit(gxhfgED.) (` + '`' + String.raw`) e(fdfED//fd/ef!hh/ig/hf/hi!kkk_[hl:1]h)os :(h.) (:) et(f) e(h)rí(hi)pu(h)it(hh) e(hh//hhjvIG'hvF'Ef!hhivHG)os(h.) (;) de(h) in(h)tér(h)i(h_g)tu(e) e(f)ó(hiH'F)rum.(de//fiH'GE.) (,) (gxfhF'E//fgED.) (::) 
 <sp>V/</sp>. Con(d)fi(d)te(f)án(hf/hhf/hhf/hhh)(,)(f!hhf/hhf/hhh//ih/!hf/hhf/hhh)tur(h.) (,) Dó(h)mi(h)no(ih//h'hh_f//hhf/hhe//gxfgED./[-0.5]hhjvIH.) (:) mi(d)se(d)ri(fe)cór(eh)di(h)ae(ih) (,) (hhh'/ihhg./[-0.5]i/jiih.0/[-0.5]j/kjjh.0/[-0.5]i/jiig./h/ihh//fh//ghFE'e[ll:1]d.0) (;) e(fdfED//f_d/ef!gwh'!iv)jus :(hg/ijIH.ghGF.) (:) et(f) mi(hfh)ra(h)bí(i)li(hi)a(hh) (,) e(hh//hhjvIG'hvF'Ef!hhivHG)jus(h.) (;) fí(hh)li(hih)is(h_f) *() hó(fh!ij)mi(hg)num.(hhhf/hhhf/hhf.) (,) (de/f!hh/ijghf.0gxegFD.1) (::)` }
+    ]
+  },
+  {
+    ancre: 'propre-dimanche-2-epiphanie-alleluia',
+    titre: 'Deuxième dimanche après l’Épiphanie, alléluia, mode IV',
+    origine: { type: 'gregobase', numero: 538, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-538.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : « Laudáte Deum » (Missel : « Laudáte Dóminum »).',
+    entete: String.raw`name: Laudate Deum;
+office-part: Alleluia;
+mode: 4;
+annotation: 4.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`AL(fd~)le(ef'g)lú(hgh){ia}.(ixhiHG'gf.0) <clear>*(,) <i>ij.</i>(ixhiHG'ge./ghGF'Ef_gffe.) (::)
+<sp>V/</sp>. Lau(h)dá(h)te(g) De(ghG'E)um(fgfg.) (;) o(g)mnes(gh) An(h_g~)ge(ghg'/hf)li(e[ll:1]d) e(egF'~D~)jus :(d.) (:) lau(dc~)dá(f)te(ghg) e(ixhiG'Eg./hiF'D//fffdgvFE.)(,)(df/h_f/g_[oh:h]efv.df!gvFE'f)um(fe..) (;) o(fd~)mnes(f) vir(f)tú(ef/g_[oh:h]efv.df!gvFE'f)tes(fe..) *(;) e(fd/ef!g'h)jus.(ixhiHG'gf.0) (,) (ixhiHG'ge./ghGF'Ef_gffe.) (::)` }
+    ]
+  },
+  {
+    ancre: 'propre-dimanche-2-epiphanie-offertoire',
+    titre: 'Deuxième dimanche après l’Épiphanie, offertoire, mode I',
+    origine: { type: 'gregobase', numero: 937, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-937.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : première phrase redite (« Iubiláte Deo, univérsa terra »), une seule fois dans le Missel.',
+    entete: String.raw`name: Jubilate Deo universa;
+office-part: Offertorium;
+mode: 1;
+annotation: Offert.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`JU(c)bi(d)lá(ixdh'!iv)te(h) *() De(hjh)o(ghggf.0) (;) u(ghg)ni(hg)vér(hv.g!jjj)sa(fg) ter(ixfh!jvHGig/hi)ra :(h.) (:) ju(h)bi(h)lá(jhjGF'fvD'C)(,)(ddc/dd//cd!ff//g/hhg/hh)(,)(fg/hhh//gh!jjj//ij/kkj)(,)([oll:1;7.4mm]lk/lmK[oll:0]J'jvIH'k)te(kjjvIH) De(hjh)o(ghggf.0) (;) u(ghg)ni(hg)vér(hv.g!jjj)sa(fg) ter(fh!jvHGig/h!jjh)(,)(jjvH'Gh!iwj_i)ra :(jjjvIH'jggf.0) (:) psal(fh)mum(hg~) dí(h_g/jjj)ci(h_g)te(ghGF.) (,) nó(fg/h_f/ghg___//jkj)mi(jjji)ni(hg) e(gv.fhhghv.gh!jjjh~)jus :(hhgh.) (:) ve(jk)ní(klkl)te,(j_h) (,) et(h_g) au(gh)dí(hj/kjk)te,(k_[hl:1]h_[hl:1]) (,) et(jk[oll:1{1]/lkl[oll:}]) nar(j_h)rá(hj)bo(jjj) vo(hhg)bis,(g_[oh:h]fg.) (;) o(fg/h_f//ghg___//jkj//j'j)mnes(hjG'Fg.) (,) qui(f) ti(ghg)mé(h_fg)tis(fgd) De(fhg___)um,(g.) (:) quan(hj)ta(jji) fe(jvIH)cit(h_g) Dó(g_[oh:h]e)mi(fgffg)nus(gd..) (;) á(df/gfgf//f'ffd/g_[oh:h]ef.)(,)(hjg)ni(fdf)mae(f) me(fffgvFD)ae,(d.) (:) al(fg~)le(e_[oh:h][ll:1]d/fh//ghgefghfgvFE)lú(d!ewfef){ia}.(e[ll:1]d..) (::)` }
+    ]
+  },
+  {
+    ancre: 'propre-dimanche-2-epiphanie-communion',
+    titre: 'Deuxième dimanche après l’Épiphanie, communion, mode VI',
+    origine: { type: 'gregobase', numero: 230, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-230.gabc' },
+    ref: 'G16',
+    note: 'Texte du Graduel : « vinum bonum » (Missel : « bonum vinum »).',
+    entete: String.raw`name: Dicit Dominus;
+office-part: Communio;
+mode: 6;
+annotation: Comm.;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`DI(fh)cit(h) Dó(ixhiHG')mi(hggfg)nus :(fg..) *(;) ~Im(df~)plé(f)te(df) hý(f)dri(fff)as(df) a(ff/g_[oh:h]f)qua(f.) (;) et(f) fer(gh~)te(h) ar(hg~)chi(h)tri(h!iwj)clí(ghGF'g)no.(gf..) (:) Cum(f) gu(ghg)stás(h!jij)set(ixhhi) ar(gh~)chi(f)tri(ghgh)clí(ghGF'g)nus(gf..) (;) a(h)quam(ghg) vi(hg)num(fg) fa(ghg___)ctam,(g.) (;) di(ixii//g!i'j)cit(ih~) spon(fgf~)so :(f.) (:) Ser(hg~)vá(jlk)sti(j) vi(jlk)num(j) bo(i.h!iwj)num(h_g) (,) us(gh!jlk)que(j) ad(hj)huc.(jg..) (:) Hoc(j) si(j)gnum(i) fe(h)cit(g) Je(g)sus(fh) pri(fg)mum(g.) (,) co(h)ram(i) di(j)scí(i_[oh:h]h)pu(gf)lis(gh) su(f.)is.(f.) (::)` }
     ]
   },
 

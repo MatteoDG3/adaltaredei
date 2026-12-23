@@ -23,7 +23,8 @@
         liste GREGOBASE_ACCORDES), périmètre (ni oraison, ni préface hors photo),
         point G existant ; pièces : chacune sur un élément existant du texte
         (ni rubrique, ni intertitre), dans l'ordre, une seule fois, et son
-        texte chanté est celui de l'élément (accents, ponctuation, casse et
+        texte chanté est celui de l'élément, sauf écart accordé (liste
+        ECARTS_ACCORDES, dit dans note) (accents, ponctuation, casse et
         graphie i/j, æ/ae mis à part ; un renvoi : son début) ;
      5. les notes : en-tête, clé et pièces mises bout à bout redonnent le
         fichier de sources/gregorien/, groupe par groupe ; le texte chanté ne
@@ -86,6 +87,18 @@ var GREGOBASE_ACCORDES = {
   7921: '2026-12-22', 7936: '2026-12-22', 7917: '2026-12-22', 7945: '2026-12-22', 7937: '2026-12-22', 7916: '2026-12-22',
   // Veni, veni, Emmánuel (demande de l'utilisateur : « ne limite pas tes sources »)
   7426: '2026-12-22'
+};
+/* Fichiers dont le texte chanté diffère du texte du Missel, publiés tels quels
+   (choix de l'utilisateur, 23/12 : le chant garde le texte de son livre, l'écart
+   est dit dans note ; G13, G16, G17), avec la date de l'accord */
+var ECARTS_ACCORDES = {
+  // Propre du Missel : Graduale Romanum, 1961 (1908 pour les alléluias 1454 et 1645)
+  'gregobase-1454.gabc': '2026-12-23', 'gregobase-217.gabc': '2026-12-23', 'gregobase-1321.gabc': '2026-12-23',
+  'gregobase-920.gabc': '2026-12-23', 'gregobase-136.gabc': '2026-12-23', 'gregobase-1645.gabc': '2026-12-23',
+  'gregobase-718.gabc': '2026-12-23', 'gregobase-937.gabc': '2026-12-23', 'gregobase-538.gabc': '2026-12-23',
+  'gregobase-230.gabc': '2026-12-23', 'gregobase-979.gabc': '2026-12-23', 'gregobase-336.gabc': '2026-12-23',
+  // Impropères du Vendredi saint : Liber Usualis, 1961
+  'gregobase-7808.gabc': '2026-12-23', 'gregobase-7809.gabc': '2026-12-23', 'gregobase-8749-2.gabc': '2026-12-23'
 };
 /* Livres refusés : éditions postérieures à 1962 */
 var LIVRES_REFUSES = /triplex|novum|gregorian missal|liber cantualis|graduale simplex|1974|ordo cantus missae/i;
@@ -305,6 +318,22 @@ module.exports = function (erreur, avertir) {
     var c = lettresDuPropre(paroles(gabc.replace(/<i>\s*T\.\s*P\.\s*<\/i>[\s\S]*?\(::\)/g, ''))).replace(/^alleluiaii(?=[a-z])/, 'alleluiaalleluia');
     return c === s || (/alleluia$/.test(s) && c === s.replace(/alleluia$/, ''));
   }
+  /* Part des lettres du texte du site retrouvées, dans l'ordre, dans le texte
+     chanté (plus longue suite commune) : garde-fou des écarts accordés, une
+     pièce d'un autre chant n'y passe pas */
+  function partCommune(site, chante) {
+    var ligne = new Array(chante.length + 1).fill(0);
+    for (var i = 0; i < site.length; i++) {
+      var diagonale = 0;
+      for (var j = 0; j < chante.length; j++) {
+        var haut = ligne[j + 1];
+        ligne[j + 1] = site[i] === chante[j] ? diagonale + 1 : Math.max(haut, ligne[j]);
+        diagonale = haut;
+      }
+    }
+    return site.length ? ligne[chante.length] / site.length : 0;
+  }
+  function lettresSansAlleluia(t) { return lettresDuPropre(t).replace(/alleluia/g, ''); }
   /* Reprises notées « ij. » ou « iij. » à la fin d'une phrase (Kyrie du
      Kyriale) : la phrase, depuis la double barre précédente, est chantée deux
      ou trois fois ; le texte développé se compare à celui de la page, qui
@@ -407,10 +436,17 @@ module.exports = function (erreur, avertir) {
   function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
   function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*|<alt>(?:Schola|Choir)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' ').replace(/<v>[^<]*<\/v>/g, '').replace(/<i>at Mass only\.<\/i>/g, '').replace(/<i>Repeat the Ant\. *<\/i> */g, ''); }
 
+  /* Renvoi à un refrain, sans note, à la fin d'une strophe ou d'un reproche du
+     Vendredi saint (« (h+) * Dulce.() (Z-) », « (c+) Pópule meus.() », avec le
+     guidon qui le précède) : le site écrit la reprise en entier */
+  function sansRenvoiAuRefrain(s) {
+    return s.replace(/\s*\([a-m]\+\)\s*(?:\* Dulce|Crux fidélis|Pópule meus)\.\(\)(?:\s*\(Z-?\))?/g, '');
+  }
+
   function comparer(p, ou, fichier) {
     // Code LaTeX <v>…</v> ôté avant la découpe : il peut contenir une parenthèse
     // (« <v>(</v>Al(f)… » du Lauda Sion), qui fausserait les groupes de notes
-    var src = decouper(lire(fichier).replace(/<v>[^<]*<\/v>/g, ''));
+    var src = decouper(sansRenvoiAuRefrain(lire(fichier).replace(/<v>[^<]*<\/v>/g, '')));
     var dat = decouper(gabcEntier(p));
     if (src.notes.length !== dat.notes.length) {
       erreur(ou + ' : ' + dat.notes.length + ' groupes de notes au lieu de ' + src.notes.length + ' dans ' + fichier);
@@ -510,6 +546,12 @@ module.exports = function (erreur, avertir) {
             var attendu = lettres(el.la), entier = lettres(latinDeLaPriere(el.cible));
             if (chante.indexOf(attendu) !== 0) erreur(ouP + ' : le texte chanté ne commence pas par celui du renvoi (« ' + el.la + ' »)');
             else if (entier && chante.length > attendu.length && entier.indexOf(chante) !== 0 && chante !== entier) erreur(ouP + ' : texte chanté différent de la prière appelée (' + el.cible + ')');
+          } else if (p.origine && ECARTS_ACCORDES[p.origine.fichier]) {
+            // Écart de mots accordé : note obligatoire, et les deux textes presque identiques
+            var identique = el.propre ? memesParolesDuPropre(x.gabc, el.la, el.propre) : chante === lettres(el.la);
+            if (identique) erreur(ouP + ' : texte chanté identique à celui du site : écart accordé sans objet (ECARTS_ACCORDES)');
+            if (!p.note) erreur(ouP + ' : écart de mots accordé : le dire dans note');
+            if (partCommune(lettresSansAlleluia(latinDuPropre(el.la)), lettresSansAlleluia(paroles(x.gabc))) < 0.85) erreur(ouP + ' : texte chanté trop différent de celui du site (« ' + el.la.slice(0, 40) + '… »)');
           } else if (el.propre) {
             if (!memesParolesDuPropre(x.gabc, el.la, el.propre)) erreur(ouP + ' : texte chanté différent du latin de la pièce du propre (« ' + el.la.slice(0, 40) + '… »)');
           } else if (el.reprise) {
