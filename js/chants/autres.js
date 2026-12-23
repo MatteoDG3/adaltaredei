@@ -18,13 +18,8 @@ var CHANTS_AUTRES = {
       fr: 'Venez, divin Messie',
       elements: [
         { type: 'partition', piece: 'venez-divin-messie' },
-        { type: 'paroles', numero: 2, fr: "Ah ! Désarmez votre courroux.\nNous sommes tous à vos genoux,\nSeigneur, nous n’espérons qu’en vous !\nSeigneur, vos saints oracles\nÀ tous les siècles étonnés\nPromirent ces miracles :\nVenez, venez, venez !" },
-        { type: 'paroles', numero: 3, fr: "Que nos soupirs soient entendus !\nLes biens que nous avons perdus\nNe nous seront-ils pas rendus ?\nVoyez couler nos larmes ;\nGrand Dieu, si vous nous pardonnez\nNous n’aurons plus d’alarmes,\nVenez, venez, venez !" },
-        { type: 'paroles', numero: 4, fr: "Si vous venez, Roi glorieux,\nNous vous verrons, victorieux,\nFermer l’enfer, ouvrir les cieux.\nSoyez-nous secourable,\nLes cieux nous furent destinés ;\nVenez, Sauveur aimable,\nVenez, venez, venez !" },
-        { type: 'paroles', numero: 5, fr: "Ah, puissions-nous chanter un jour\nDans votre bienheureuse cour\nEt votre gloire, et votre amour.\nPour nous livrer la guerre\nTous les enfers sont déchaînés ;\nPour vaincre leur colère,\nVenez, venez, venez !" },
-        { type: 'paroles', numero: 6, fr: "Ô Fils de Dieu, ne tardez pas !\nPar votre Corps donnez la joie\nÀ notre monde en désarroi.\nRedites-nous encore\nDe quel amour vous nous aimez.\nTant d’hommes vous ignorent ;\nVenez, venez, venez !" },
-        { type: 'paroles', numero: 7, fr: "À Bethléem les cieux chantaient\nQue le meilleur de vos bienfaits\nC’était le don de votre paix.\nLe monde la dédaigne,\nPartout les cœurs sont divisés.\nQu’arrive votre règne,\nVenez, venez, venez !" },
-        { type: 'paroles', numero: 8, fr: "Vous êtes né pour les pécheurs :\nQue votre grâce, ô Dieu Sauveur,\nDissipe en nous la nuit, la peur !\nSeigneur, que votre enfance\nNous fasse vivre en la clarté.\nSoyez la délivrance,\nVenez, venez, venez !" }
+        { type: 'paroles', numero: 2, fr: "À Bethléem, les cieux chantaient\nQue le meilleur de vos bienfaits\nC’était le don de votre paix.\nLe monde la dédaigne :\nPartout les cœurs sont divisés !\nQu’arrive votre règne !\nVenez, venez, venez !" },
+        { type: 'paroles', numero: 3, fr: "Vous êtes né pour les pécheurs,\nQue votre grâce, ô Dieu Sauveur,\nDissipe en nous la nuit, la peur !\nSeigneur, que votre enfance\nNous fasse vivre en la clarté,\nSoyez la délivrance,\nVenez, venez, venez !" }
       ]
     },
     {
