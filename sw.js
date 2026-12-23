@@ -30,21 +30,21 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '546d7768e85d';
+const VERSION = '8ec15d28e8a1';
 const FICHIERS = [
-  ['./ceremonial.html', '4770e6a3c0ff'],
-  ['./chants.html', '2af162aa2d83'],
+  ['./ceremonial.html', 'bcd5520ce8c3'],
+  ['./chants.html', 'e93ae73b2f8a'],
   ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '28f67cecf887'],
   ['./css/chants.css', 'b890b51ac1fe'],
-  ['./css/commun.css', '18eb89bf22d0'],
+  ['./css/commun.css', 'e900a9c99768'],
   ['./css/gregorien.css', '9b69e9415f94'],
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', '45cfec2aa1b2'],
   ['./css/ordo.css', '94e0f7532d58'],
   ['./css/polyphonie.css', 'b8032350dd8f'],
   ['./css/prieres.css', '88d26b5aaa25'],
-  ['./css/proposer.css', 'be1552ae707b'],
+  ['./css/proposer.css', '38b26ae8548a'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
   ['./fonts/eb-garamond-romain.woff2', 'd92a036bd165'],
@@ -54,8 +54,8 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '8c99c7ab17ba'],
-  ['./installer.html', 'db3a6ad19d63'],
+  ['./index.html', '1cb1b37f8b98'],
+  ['./installer.html', 'fedee2491e56'],
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
   ['./js/app.js', '0fe28a3e68e5'],
   ['./js/application.js', '202fdd32a9b3'],
@@ -87,7 +87,7 @@ const FICHIERS = [
   ['./js/donnees/commun.js', '448322996031'],
   ['./js/donnees/pontificale.js', 'df0a968f24a3'],
   ['./js/donnees/solennelle.js', '37bc83607c32'],
-  ['./js/envoi.js', '098efac0bb04'],
+  ['./js/envoi.js', '0f1794605ac7'],
   ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
   ['./js/favoris-recherche.js', '7cb296d13f1f'],
   ['./js/gregorien.js', '7b2fbb4799ac'],
@@ -112,13 +112,14 @@ const FICHIERS = [
   ['./js/prieres/prieres.js', '90e618b178c7'],
   ['./js/prieres/rosaire.js', 'd9462cb5b929'],
   ['./js/prieres/usuelles.js', 'cb5c6881bf38'],
-  ['./js/proposer.js', 'f9849f7596ed'],
+  ['./js/proposer.js', '402cf6bef6a6'],
   ['./js/textes.js', 'e431d26ff5a4'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', '9ec1d55aba54'],
-  ['./prieres.html', '480718c09f8d'],
-  ['./proposer.html', 'ef8b6635464a']
+  ['./missel.html', '9a5b1412bf20'],
+  ['./prieres.html', '8ed03829b46c'],
+  ['./proposer.html', '843567b332a1'],
+  ['./signaler.html', '0e6f7cd635ec']
 ];
 // FIN LISTE GENEREE
 

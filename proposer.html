@@ -47,15 +47,15 @@
     <h1>Proposer un chant</h1>
     <p class="chapeau">Un chant grégorien ou polyphonique manque à la page <a href="chants.html">Chants</a> ? Proposez-le ici.</p>
 
-    <form id="formulaire-proposition" class="formulaire-proposition" novalidate>
+    <form id="formulaire-envoi" class="formulaire-envoi" data-type="proposition" novalidate>
       <p class="champ">
         <label class="intitule" for="champ-titre">Titre du chant</label>
-        <input type="text" id="champ-titre" name="titre" maxlength="200" required autocomplete="off">
+        <input type="text" id="champ-titre" name="titre" maxlength="200" required data-manque="le titre" autocomplete="off">
       </p>
 
       <fieldset class="champ">
         <legend class="intitule">Genre</legend>
-        <label class="choix"><input type="radio" name="genre" value="grégorien" required> Grégorien</label>
+        <label class="choix"><input type="radio" name="genre" value="grégorien" required data-manque="le genre"> Grégorien</label>
         <label class="choix"><input type="radio" name="genre" value="polyphonique"> Polyphonique</label>
       </fieldset>
 
@@ -87,8 +87,8 @@
   <!-- Pied de page commun -->
   <footer class="pied-site">
     <p><i lang="la">Ad altare Dei</i> · Missel romain de 1962</p>
-    <!-- DEBUT APPLICATION (liens vers proposer.html et installer.html ; outils/assembler.js les retire du fichier unique) -->
-    <p class="lien-proposer"><a href="proposer.html">Proposer un chant</a></p>
+    <!-- DEBUT APPLICATION (liens vers proposer.html, signaler.html et installer.html ; outils/assembler.js les retire du fichier unique) -->
+    <p class="lien-proposer"><a href="proposer.html">Proposer un chant</a> <a href="signaler.html">Signaler un problème</a></p>
     <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
     <!-- FIN APPLICATION -->
   </footer>

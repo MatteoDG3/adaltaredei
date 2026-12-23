@@ -494,7 +494,7 @@ fichiersSite().forEach(function (rel) {
 });
 
 /* Seul fichier du site qui contacte un autre hôte : le tableur Google de
-   l'auteur du site (compteur d'installations et propositions de chants). */
+   l'auteur du site (compteur d'installations, propositions de chants, signalements). */
 var FICHIER_ENVOI = 'js/envoi.js';
 
 var INTERDITS = [

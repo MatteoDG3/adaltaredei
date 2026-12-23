@@ -141,7 +141,7 @@ La marche à suivre est dans `DESIGN.md` (section « Ajouter une section ») : u
 
 Le site est publié par GitHub Pages à partir de la branche `main` de ce dépôt : tout ce qui est poussé sur `main` est mis en ligne. Avant de pousser, lancer `node outils/verifier.js` et, après une correction du Cérémonial, `node outils/assembler.js`.
 
-Compteur d’installations et propositions de chants (`proposer.html`) : le site envoie ces deux seules choses à un tableur Google de l’auteur du site, par `js/envoi.js`, seul fichier qui contacte un autre hôte. Le script du tableur est `outils/tableur-google.gs` (mise en service décrite en tête du fichier) ; son adresse `/exec` se renseigne dans `ADRESSE_TABLEUR` de `js/envoi.js`. Vide, rien n’est envoyé.
+Compteur d’installations, propositions de chants (`proposer.html`) et signalements de problèmes (`signaler.html`) : le site envoie ces trois seules choses à un tableur Google de l’auteur du site, par `js/envoi.js`, seul fichier qui contacte un autre hôte. Le script du tableur est `outils/tableur-google.gs` (mise en service décrite en tête du fichier) ; son adresse `/exec` se renseigne dans `ADRESSE_TABLEUR` de `js/envoi.js`. Vide, rien n’est envoyé.
 
 ## Suivi du projet
 

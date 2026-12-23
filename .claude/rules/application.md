@@ -10,6 +10,7 @@ paths:
   - "proposer.html"
   - "css/proposer.css"
   - "js/proposer.js"
+  - "signaler.html"
   - "outils/tableur-google.gs"
   - "outils/generer-sw.js"
   - "outils/icones.js"
@@ -36,7 +37,7 @@ Le site est aussi une application web installable depuis le navigateur (sans mag
 | `.gitattributes` | fichiers texte toujours enregistrés en LF : le contenu publié, sur lequel portent les empreintes | à la main |
 | `installer.html`, `css/installer.css` | page d'aide à l'installation ; sa feuille ne contient que la mise en page (titres, bouton et notes viennent de `css/commun.css`) | à la main |
 | `js/envoi.js` | **seul fichier du site qui contacte un autre hôte** : `ADRESSE_TABLEUR` (application Web du tableur Google, ou vide), `envoyerAuTableur(champs, rappel)` et compteur d'installations | à la main (adresse donnée par l'utilisateur) |
-| `proposer.html`, `css/proposer.css`, `js/proposer.js` | page « Proposer un chant » : formulaire (titre, genre, source, remarque) | à la main |
+| `proposer.html`, `signaler.html`, `css/proposer.css`, `js/proposer.js` | pages « Proposer un chant » (titre, genre, source, remarque) et « Signaler un problème » (partie du site, endroit, problème) ; même feuille et même script | à la main |
 | `outils/tableur-google.gs` | script Google Apps Script du tableur de l'auteur du site : réception, compteur, résumé par courriel ; jamais servi par le site (hors du cache) | à la main, collé par l'utilisateur dans son tableur |
 | `outils/icones.js` | description unique du pictogramme ; écrit le SVG et trace les PNG | — |
 | `outils/generer-sw.js` | écrit la liste du cache dans `sw.js` | — |
@@ -50,7 +51,7 @@ Le site est aussi une application web installable depuis le navigateur (sans mag
 1. Le site reste un site : chaque page s'ouvre en ligne et par double-clic. Aucune fonction ne dépend du service worker.
 2. Hors ligne complet : après une seule visite de n'importe quelle page publique, toutes les pages publiques et tous leurs fichiers sont sur l'appareil.
 3. Jamais deux versions mêlées : une page utilise les fichiers d'une seule version, du premier au dernier.
-4. Rien d'autre que le site : `sw.js` et `js/application.js` ne contactent que le site lui-même, pour ses propres fichiers. Seule exception, accordée par l'utilisateur le 22/12/2026 : `js/envoi.js` (section « Compteur et propositions »).
+4. Rien d'autre que le site : `sw.js` et `js/application.js` ne contactent que le site lui-même, pour ses propres fichiers. Seule exception, accordée par l'utilisateur le 22/12/2026 : `js/envoi.js` (section « Compteur, propositions et signalements »).
 5. L'origine `matteodg3.github.io` est partagée avec d'autres projets : portée `./`, caches nommés `adaltaredei-…`, `id` du manifeste absolu `/adaltaredei/`.
 
 ## Stratégie de cache
@@ -97,12 +98,12 @@ Balise viewport : `<meta name="viewport" content="width=device-width, initial-sc
 
 Deux dernières lignes du pied de page, entre les mêmes repères (retirées du fichier unique) :
 
-    <!-- DEBUT APPLICATION (liens vers proposer.html et installer.html ; outils/assembler.js les retire du fichier unique) -->
-    <p class="lien-proposer"><a href="proposer.html">Proposer un chant</a></p>
+    <!-- DEBUT APPLICATION (liens vers proposer.html, signaler.html et installer.html ; outils/assembler.js les retire du fichier unique) -->
+    <p class="lien-proposer"><a href="proposer.html">Proposer un chant</a> <a href="signaler.html">Signaler un problème</a></p>
     <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
     <!-- FIN APPLICATION -->
 
-« Proposer un chant » reste visible partout. « Installer l'application » est masquée en mode autonome (classe `mode-autonome` posée par `js/application.js`, et requête `display-mode: standalone`).
+« Proposer un chant » et « Signaler un problème », côte à côte, restent visibles partout. « Installer l'application » est masquée en mode autonome (classe `mode-autonome` posée par `js/application.js`, et requête `display-mode: standalone`).
 
 ## Avis de mise à jour et installation
 
@@ -111,7 +112,7 @@ Deux dernières lignes du pied de page, entre les mêmes repères (retirées du 
 - Installation : sur `installer.html` seulement, `beforeinstallprompt` est intercepté et fait paraître le bouton « Installer l'application » (`#installation-directe`, `hidden` d'emblée) ; ailleurs, le navigateur garde son comportement. Page courte, sans marque ‡ ni mention de doute (demande de l'utilisateur, 22/12) ; la vérification des noms de menus sur appareil reste suivie dans `A_VERIFIER.md` (P07).
 - Les commentaires de `css/commun.css` ne nomment pas les fichiers de l'application : la feuille est intégrée au fichier unique de `dist/`, que `verifier-application.js` contrôle par recherche de ces noms.
 
-## Compteur et propositions (tableur Google)
+## Compteur, propositions et signalements (tableur Google)
 
 Demande de l'utilisateur du 22/12/2026 : compter les installations, sans rien recueillir d'autre, et recevoir des propositions de chants ; un résumé par courriel tous les trois jours s'il y a du nouveau. Le site étant statique, un tableur Google de l'auteur du site reçoit les envois (`outils/tableur-google.gs`, mis en service par l'utilisateur dans son compte ; marche à suivre en tête du fichier).
 
@@ -119,8 +120,9 @@ Demande de l'utilisateur du 22/12/2026 : compter les installations, sans rien re
 - **Requêtes** : `XMLHttpRequest` en POST, type `application/x-www-form-urlencoded` (pas de demande préalable CORS), `withCredentials = false` (jamais les cookies d'un compte Google du visiteur), réponse lue (`ok` = reçu). Ni `fetch()`, ni `sendBeacon`.
 - **Compteur** : en mode autonome seulement, à la première ouverture, `type=installation`. La marque `adaltaredei-installation-comptee` (`localStorage`, dans un `try/catch`) n'est posée qu'après la réponse `ok` : hors ligne, l'envoi est retenté à l'ouverture suivante. Stockage inaccessible : rien n'est envoyé. Le tableur ne garde qu'un total (cellule B1 de la feuille « Compteur »), sans date ni adresse. Chiffre approché : une désinstallation n'est pas décomptée, une réinstallation après effacement des données compte deux fois.
 - **Propositions** : `proposer.html`, page publique sans entrée dans la navigation, liée du pied de page. Champs : titre (obligatoire, 200 signes), genre (grégorien ou polyphonique, obligatoire), compositeur, livre ou partition (300), remarque (1000), champ piège invisible `site`. Ni nom ni adresse du visiteur. État de l'envoi dans une zone `role="status"` ; réponses gardées en cas d'échec.
-- **Script du tableur** : refuse un genre inconnu ou un titre vide, ignore un envoi dont le champ piège est rempli, coupe aux longueurs maximales, neutralise un texte qui commencerait par `=`, `+`, `-` ou `@` (formule), limite à 30 propositions et 300 installations par heure. Résumé (`resumer`, déclencheur tous les trois jours vers 8 heures, créé par `preparer`) envoyé à l'adresse du compte qui a installé le script, seulement s'il y a du nouveau. Aucune adresse électronique n'est écrite dans le dépôt.
-- **Transparence** : « À propos » de l'accueil, `installer.html` et la note de `proposer.html` disent ce qui est envoyé, sans nommer le tableur ni l'auteur du site (demande de l'utilisateur, 23/12 : aucun texte visible ne parle des coulisses du site).
+- **Signalements** (demande de l'utilisateur, 23/12, « même fonctionnement que Proposer un chant ») : `signaler.html`, même page, mêmes règles (`js/proposer.js` sert les deux : `data-type` sur le formulaire, `data-manque` sur chaque champ obligatoire). Champs : partie du site (obligatoire ; Ordo du jour, Cérémonial, Missel, Prières, Chants, Application, Autre ; choisie d'avance d'après la page du site d'où l'on vient, sans rien envoyer), messe, prière, chant ou date (200), problème constaté (obligatoire, 1500), champ piège. Envoi `type=signalement`, feuille « Signalements ». Ni l'appareil ni le navigateur ne sont relevés : la page invite à les écrire pour un défaut d'affichage ou de son. La liste des parties est la même dans `signaler.html` et dans `SECTIONS` du script du tableur (contrôlé).
+- **Script du tableur** : refuse un genre ou une partie du site inconnus, un titre ou un problème vides, ignore un envoi dont le champ piège est rempli, coupe aux longueurs maximales, neutralise un texte qui commencerait par `=`, `+`, `-` ou `@` (formule), limite à 30 propositions, 30 signalements et 300 installations par heure. Résumé (`resumer`, déclencheur tous les trois jours vers 8 heures, créé par `preparer`) envoyé à l'adresse du compte qui a installé le script, seulement s'il y a du nouveau. Aucune adresse électronique n'est écrite dans le dépôt. Une modification du script ne vaut qu'une fois recollée par l'utilisateur et redéployée (« Nouvelle version ») : la publier sur le site après, jamais avant.
+- **Transparence** : « À propos » de l'accueil, `installer.html` et la note de `proposer.html` et de `signaler.html` disent ce qui est envoyé, sans nommer le tableur ni l'auteur du site (demande de l'utilisateur, 23/12 : aucun texte visible ne parle des coulisses du site).
 
 ## Cibles tactiles et zones sûres
 
@@ -208,4 +210,4 @@ Application native ou emballage pour magasin (Capacitor, TWA, Cordova) ; bibliot
 - Comportement de `sw.js`, joué hors du navigateur (bac à sable `vm`, avec la liste recalculée) : installation complète avec `cache: 'reload'` et sans `skipWaiting()` ; mise à jour qui ne retélécharge que le fichier modifié ; échec si une empreinte est fausse ; activation qui ne supprime que les caches `adaltaredei-` d'une autre version ; réponse pour les adresses de la liste seulement (portée seule, paramètres, ancre), jamais pour un autre hôte, un autre projet, un fichier hors liste ou une requête POST ; repli vers le site si un fichier manque ; message « activer ».
 - Aucune référence d'application dans `dist/` ; `references/` dans `.gitignore`.
 - Contrôles communs de `verifier.js`, qui parcourt aussi `sw.js` et le manifeste : adresses Internet, modules, citations ; `fetch(` interdit partout sauf dans `sw.js` (seule exception) ; adresse Internet et `XMLHttpRequest` interdits partout sauf dans `js/envoi.js`, dont l'unique adresse doit être vide ou celle d'une application Web Google et dont les requêtes partent sans cookies ; `sendBeacon`, `WebSocket`, `EventSource` interdits partout.
-- `dist/` : ni `proposer.html`, ni `js/envoi.js`, ni `ADRESSE_TABLEUR`.
+- `dist/` : ni `proposer.html`, ni `signaler.html`, ni `js/envoi.js`, ni `ADRESSE_TABLEUR`.

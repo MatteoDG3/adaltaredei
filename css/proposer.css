@@ -1,5 +1,6 @@
 /* =========================================================================
-   proposer.css — Page « Proposer un chant » (proposer.html)
+   proposer.css — Pages « Proposer un chant » (proposer.html) et
+   « Signaler un problème » (signaler.html)
    -------------------------------------------------------------------------
    Une colonne de lecture, comme installer.html. Intitulés des champs en
    petites capitales (DESIGN.md, typographie) ; champs de saisie au filet fort et
@@ -24,7 +25,7 @@
 .chapeau { font-size: 1.05em; }
 
 /* ---------- Champs ---------- */
-.formulaire-proposition { margin: var(--espace-4) 0; }
+.formulaire-envoi { margin: var(--espace-4) 0; }
 .champ { margin: 0 0 var(--espace-4); padding: 0; border: 0; }
 .intitule {
   display: block;
@@ -41,8 +42,8 @@
   color: var(--encre-douce);
 }
 
-.formulaire-proposition input[type="text"],
-.formulaire-proposition textarea {
+.formulaire-envoi input[type="text"],
+.formulaire-envoi textarea {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -54,7 +55,16 @@
   color: var(--encre);
   font: inherit;
 }
-.formulaire-proposition textarea { resize: vertical; line-height: var(--interligne); }
+.formulaire-envoi textarea { resize: vertical; line-height: var(--interligne); }
+
+.formulaire-envoi select { display: block; max-width: 100%; }
+.aide-champ {
+  display: block;
+  margin-top: var(--espace-1);
+  font-style: italic;
+  font-size: var(--taille-petite);
+  color: var(--encre-douce);
+}
 
 /* Choix du genre : une ligne de 44 px par choix */
 .choix {
@@ -68,7 +78,7 @@
 
 /* Champ invalide : signalé par un mot dans l'état de l'envoi et par le
    filet d'encre, jamais par la couleur seule */
-.formulaire-proposition input[aria-invalid="true"] { border-color: var(--encre); border-width: 2px; }
+.formulaire-envoi [aria-invalid="true"] { border-color: var(--encre); border-width: 2px; }
 
 /* Champ piège : hors de l'écran, jamais visible ni atteint au clavier */
 .champ-piege {

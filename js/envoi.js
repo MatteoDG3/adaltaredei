@@ -1,7 +1,7 @@
 /* =========================================================================
    envoi.js — Seul fichier du site qui contacte un autre hôte
    -------------------------------------------------------------------------
-   Exception accordée par l'utilisateur le 22/12/2026 : le site envoie deux
+   Exception accordée par l'utilisateur le 22/12/2026 : le site envoie trois
    choses, et rien d'autre, au tableur Google de l'auteur du site (script
    outils/tableur-google.gs, adresse ADRESSE_TABLEUR ci-dessous) :
 
@@ -11,6 +11,8 @@
       Ni cookie, ni identifiant, ni aucune autre donnée.
    2. Propositions de chants : la fonction envoyerAuTableur(), appelée par
       js/proposer.js, transmet les champs du formulaire de proposer.html.
+   3. Signalements de problèmes (demande du 23/12/2026) : de même, les
+      champs du formulaire de signaler.html.
 
    Requêtes par XMLHttpRequest, sans les cookies du visiteur (les cookies
    d'un compte Google ouvert dans le navigateur ne sont pas envoyés).

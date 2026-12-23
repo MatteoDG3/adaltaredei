@@ -172,11 +172,20 @@ module.exports = function (erreur) {
   if (!piedReference) erreur(PAGE_REFERENCE + ' : bloc « DEBUT APPLICATION … FIN APPLICATION » introuvable dans le pied de page');
   else {
     if (!/<p class="lien-installer"><a href="installer\.html">Installer l’application<\/a><\/p>/.test(piedReference)) erreur(PAGE_REFERENCE + ' : lien « Installer l’application » vers installer.html absent du pied de page');
+    ['proposer.html', 'signaler.html'].forEach(function (p) {
+      if (piedReference.indexOf('<a href="' + p + '">') === -1) erreur(PAGE_REFERENCE + ' : lien vers ' + p + ' absent du pied de page');
+    });
     pagesPubliques().forEach(function (p) {
       var bloc = blocPied(lire(p));
       if (!bloc) erreur(p + ' : lien « Installer l’application » absent du pied de page (reprendre le bloc du pied de page de ' + PAGE_REFERENCE + ')');
       else if (normal2(bloc) !== normal2(piedReference)) erreur(p + ' : bloc d’application du pied de page différent de celui de ' + PAGE_REFERENCE);
     });
+  }
+  // Parties du site proposées par signaler.html : celles que le script du tableur accepte
+  if (existe('signaler.html') && existe('outils/tableur-google.gs')) {
+    var parties = (lire('signaler.html').match(/<option value="[^"]+"/g) || []).map(function (o) { return o.slice(15, -1); });
+    var acceptees = (lire('outils/tableur-google.gs').match(/^var SECTIONS = \[(.*)\];/m) || ['', ''])[1].split(', ').map(function (t) { return t.slice(1, -1); });
+    if (parties.join('|') !== acceptees.join('|')) erreur('signaler.html : parties du site différentes de SECTIONS dans outils/tableur-google.gs');
   }
   if (!existe('installer.html')) erreur('installer.html introuvable (page d’aide à l’installation)');
   else {
@@ -200,7 +209,7 @@ module.exports = function (erreur) {
   /* ---------- 7. dist/ sans référence d'application ---------- */
   fs.readdirSync(path.join(RACINE, 'dist')).filter(function (n) { return /\.html$/.test(n); }).forEach(function (n) {
     var t = lire('dist/' + n);
-    ['manifest.webmanifest', 'js/application.js', 'serviceWorker', 'sw.js', 'DEBUT APPLICATION', 'theme-color', 'apple-touch-icon', 'icones/', 'installer.html', 'proposer.html', 'js/envoi.js', 'ADRESSE_TABLEUR'].forEach(function (motif) {
+    ['manifest.webmanifest', 'js/application.js', 'serviceWorker', 'sw.js', 'DEBUT APPLICATION', 'theme-color', 'apple-touch-icon', 'icones/', 'installer.html', 'proposer.html', 'signaler.html', 'js/envoi.js', 'ADRESSE_TABLEUR'].forEach(function (motif) {
       if (t.indexOf(motif) !== -1) erreur('dist/' + n + ' : référence d’application « ' + motif + ' » (relancer node outils/assembler.js)');
     });
   });
