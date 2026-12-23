@@ -4,7 +4,7 @@
    Une partition par prière demandée (ancre : <article data-priere="…">),
    découpée en pièces : chaque pièce est la mélodie d'un élément de la prière
    (numéro de l'élément dans sa liste « elements », compté à partir de 0) et
-   prend la place de son texte dans l'affichage « Grégorien ». Les rubriques
+   prend la place de son texte dans l'affichage « Partition ». Les rubriques
    restent entre les pièces ; un élément sans pièce reste en latin.
    Format et règles : .claude/rules/gregorien.md. Les notes sont celles du
    fichier nommé dans origine.fichier (sources/gregorien/, hors git) :

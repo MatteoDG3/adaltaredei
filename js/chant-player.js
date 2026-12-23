@@ -551,7 +551,7 @@ var ChantPlayer = (function () {
   /* ---------------------------------------------------------------------
      Mode d'emploi et réglages de lecture (hauteur, octave, vitesse), repliés,
      sous le titre de la prière, une fois,
-     dans l'affichage « Grégorien » seul (css/gregorien.css)
+     dans l'affichage « Partition » seul (css/gregorien.css)
      --------------------------------------------------------------------- */
   var compteurMenus = 0;
 

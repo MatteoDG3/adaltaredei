@@ -4,14 +4,14 @@
    Chargée seulement sur une page qui a des partitions, après la feuille de
    la page. Règles : .claude/rules/gregorien.md ; charte : DESIGN.md.
 
-   Affichage « Grégorien » (classe affichage-gregorien sur <body>, posée par
+   Affichage « Partition » (classe affichage-gregorien sur <body>, posée par
    le script de la page) : chaque pièce prend la place du texte de son
    élément ; les rubriques restent entre les pièces. Dans les autres
    affichages, les zones des pièces sont masquées.
    ========================================================================= */
 
 /* Zone d'une pièce, à la fin de son élément ; masquée hors de l'affichage
-   « Grégorien » */
+   « Partition » */
 .piece-gregorienne { display: none; }
 .affichage-gregorien .piece-gregorienne {
   display: block;
@@ -61,7 +61,7 @@
 
 .echec-gregorien { font-style: italic; color: var(--encre-douce); }
 
-/* Mélodie adaptée : avis sous le titre, dans l’affichage « Grégorien » seul */
+/* Mélodie adaptée : avis sous le titre, dans l’affichage « Partition » seul */
 .avis-adaptation-gregorienne { display: none; }
 .affichage-gregorien .avis-adaptation-gregorienne {
   display: block;
@@ -72,7 +72,7 @@
 
 /* Lecture audio (js/chant-player.js) : la partition se touche ; la note
    jouée passe en rouge ; mode d’emploi sous le titre, dans l’affichage
-   « Grégorien » seul */
+   « Partition » seul */
 .piece-gregorienne.a-lecteur-gregorien {
   cursor: pointer;
   touch-action: manipulation;   /* pas d’attente du double toucher */
@@ -155,7 +155,7 @@
 }
 .bouton-suivi-gregorien[hidden] { display: none; }
 
-/* Impression : l'affichage « Grégorien » s'imprime tel quel (pièces et
+/* Impression : l'affichage « Partition » s'imprime tel quel (pièces et
    rubriques), coupure possible entre deux lignes de portée */
 @media print {
   .piece-gregorienne svg { break-inside: avoid; }

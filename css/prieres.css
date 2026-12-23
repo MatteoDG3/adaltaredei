@@ -140,7 +140,7 @@ details.partie-texte[open] > summary::after { content: "\2212"; }
 details.partie-texte > summary:hover .titre-partie-texte { color: var(--rouge); }
 .corps-partie-texte { padding: 0 0 var(--espace-3); }
 /* Partie dont seul le titre est propre au grégorien (ton solennel d'une
-   antienne) : hors de l'affichage « Grégorien », ni titre ni filets ; elle
+   antienne) : hors de l'affichage « Partition », ni titre ni filets ; elle
    reste ouverte (js/textes.js, ouvrirParties) */
 body:not(.affichage-gregorien) details.partie-gregorienne { margin-top: 0; border: 0; }
 body:not(.affichage-gregorien) details.partie-gregorienne > summary { display: none; }
@@ -252,17 +252,8 @@ body:not(.affichage-gregorien) details.partie-gregorienne > .corps-partie-texte 
 .questions ul { margin: 0; padding-left: 1.2em; list-style-type: '– '; }
 .questions li { margin-bottom: 0.3em; }
 
-/* Affichage « Grégorien » : une prière sans partition le dit, en encre
-   douce, sous son titre (le texte reste en latin) */
-.sans-partition { display: none; }
-.affichage-gregorien .priere:not(:has(.piece-gregorienne)) .sans-partition {
-  display: block;
-  margin: 0 0 var(--espace-3);
-  font-style: italic;
-  color: var(--encre-douce);
-}
 /* Éléments propres au grégorien (data-gregorien-seul : Pater noster de la
-   messe chantée) : masqués hors de l'affichage « Grégorien » */
+   messe chantée) : masqués hors de l'affichage « Partition » */
 body:not(.affichage-gregorien) [data-gregorien-seul] { display: none; }
 
 /* Actes : lien « Traduction du latin » sous le texte, en rubrique comme

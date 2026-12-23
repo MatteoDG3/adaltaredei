@@ -13,17 +13,23 @@
         favoris (localStorage, dans un try/catch), texte, chant
         précédent et suivant ; dans la colonne de gauche, les chants de sa
         rubrique. Le bouton « retour » du navigateur ramène au sommaire ;
-     3. applique l'affichage choisi (latin et français, latin seul, français
-        seul, grégorien) et le mémorise (localStorage, dans un try/catch).
-        « Grégorien » : le latin seul, plus la classe affichage-gregorien sur
-        <body> ; js/gregorien.js met alors les partitions à la place du texte
-        des éléments qui en ont une (article data-chant="<ancre>", éléments
-        marqués data-element="<numéro>").
+     3. applique l'affichage choisi et le mémorise (localStorage, dans un
+        try/catch). Chaque chant ne propose que les choix qui ont un sens
+        (affichagesDe) : chant en latin : latin et français, latin seul,
+        partition ; chant en français : texte, partition. Le choix gardé vaut
+        pour toute la page ; s'il n'existe pas pour un chant, le plus proche
+        le remplace, sans l'effacer (affichageEffectif).
+        « Partition » (valeur gregorien) : le latin seul, plus la classe
+        affichage-gregorien sur <body> ; js/gregorien.js met alors les
+        partitions à la place du texte des éléments qui en ont une (article
+        data-chant="<ancre>", éléments marqués data-element="<numéro>").
      Chant en français (sans champ la) : titre français seul. Élément
      « partition » : place d'une partition polyphonique, construite par
      js/polyphonie.js (data-polyphonie="<pièce>", pièce de
      js/polyphonie/chants.js), précédée de son compositeur. Élément
-     « paroles » : couplet écrit sous la partition, en une seule langue.
+     « paroles » : couplet écrit sous la partition, en une seule langue. Ces
+     deux éléments ne paraissent que dans l'affichage « Partition » ; dans
+     les autres, le texte entier du chant (js/chants/paroles.js) les remplace.
    Aucun texte liturgique ici : tout vient des fichiers de données. La mise en
    forme des textes est dans js/textes.js, partagé avec le Missel et les
    Prières. Modèle : js/prieres.js.
@@ -33,13 +39,14 @@
   'use strict';
 
   var CLE_REGLAGES = 'ad-altare-dei-chants';
-  var reglages = { affichage: 'bilingue' };
+  /* Au départ, la partition, pour tous les chants */
+  var reglages = { affichage: 'gregorien' };
   var echapper = Textes.echapper;
 
-  /* Les trois affichages de Textes, plus « Grégorien » */
+  /* Les trois affichages de Textes, plus « Partition » ; le français seul
+     n'existe que pour un chant en français : c'est son texte */
   var AFFICHAGES = Textes.AFFICHAGES.concat('gregorien');
-  var NOMS_AFFICHAGES = { gregorien: 'grégorien' };
-  Textes.AFFICHAGES.forEach(function (a) { NOMS_AFFICHAGES[a] = Textes.NOMS_AFFICHAGES[a]; });
+  var NOMS_AFFICHAGES = { bilingue: 'latin et français', la: 'latin seul', fr: 'texte', gregorien: 'partition' };
 
   function $(id) { return document.getElementById(id); }
 
@@ -61,6 +68,31 @@
   }
   function ecrireReglages() {
     try { window.localStorage.setItem(CLE_REGLAGES, JSON.stringify(reglages)); } catch (err) { /* ignoré */ }
+  }
+
+  /* ---------------------------------------------------------------------
+     Choix proposés pour un chant
+     --------------------------------------------------------------------- */
+  var PAROLES = typeof PAROLES_CHANTS !== 'undefined' ? PAROLES_CHANTS : {};
+  function estPolyphonique(c) { return c.elements.some(function (el) { return el.type === 'partition'; }); }
+  function aPartition(c) {
+    return estPolyphonique(c) || (typeof GREGORIEN_CHANTS !== 'undefined' &&
+      GREGORIEN_CHANTS.some(function (p) { return p.ancre === c.id; }));
+  }
+  function affichagesDe(c) {
+    var choix = [];
+    if (!c.la) choix.push('fr');
+    else {
+      choix.push('bilingue');
+      /* Chant latin dont des couplets sont en français : pas de latin seul */
+      if (!(PAROLES[c.id] || []).some(function (s) { return !s.la; })) choix.push('la');
+    }
+    if (aPartition(c)) choix.push('gregorien');
+    return choix;
+  }
+  function affichageEffectif(c) {
+    var choix = affichagesDe(c);
+    return choix.indexOf(reglages.affichage) !== -1 ? reglages.affichage : choix[0];
   }
 
   /* ---------------------------------------------------------------------
@@ -100,6 +132,27 @@
     return '<div class="element paroles-chant"><p lang="' + langue + '">' +
       (el.numero ? '<span class="numero-couplet">' + el.numero + '.</span> ' : '') +
       Textes.formaterTexte(el[langue]) + '</p></div>';
+  }
+
+  /* Texte entier d'un chant à plusieurs voix (js/chants/paroles.js), caché
+     dans l'affichage « Partition » (css/chants.css) */
+  function rendreTexteDuChant(c) {
+    if (!estPolyphonique(c) || !PAROLES[c.id]) return '';
+    return '<div class="texte-chant">' + PAROLES[c.id].map(function (s) {
+      var fr = s.fr;
+      if (s.couplet) {
+        fr = c.elements.filter(function (el) { return el.type === 'paroles' && el.numero === s.couplet; })[0].fr;
+      }
+      var numero = s.numero || s.couplet;
+      function paragraphe(langue, texte) {
+        return '<p lang="' + langue + '">' + (numero ? '<span class="numero-couplet">' + numero + '.</span> ' : '') +
+          Textes.formaterTexte(texte) + '</p>';
+      }
+      return '<div class="element strophe-chant">' +
+        (s.titre ? '<h2 class="titre-strophe">' + echapper(s.titre) + '</h2>' : '') +
+        (s.la ? '<div class="bilingue">' + paragraphe('la', s.la) + paragraphe('fr', fr) + '</div>' : paragraphe('fr', fr)) +
+        '</div>';
+    }).join('') + '</div>';
   }
 
   function rendreElement(el) {
@@ -253,9 +306,7 @@
         '<h1 class="titre-chant" id="titre-' + c.id + '">' + titre + '</h1>' +
         (c.usage ? '<p class="usage-chant">' + echapper(c.usage) + '</p>' : '') +
         FavorisRecherche.bouton(c.id, favoris.contient(c.id)) +
-        /* Affichage « Grégorien » d'un chant sans partition : cette phrase
-           seule s'affiche en plus (css/chants.css) */
-        '<p class="sans-partition">Pas de partition grégorienne pour ce chant : texte latin.</p>' +
+        rendreTexteDuChant(c) +
         rendreElements(c) +
       '</article>' +
       '<nav class="suite-chants" aria-label="Chant précédent et suivant">' +
@@ -274,6 +325,7 @@
      Choix de la vue d'après l'ancre de l'adresse
      --------------------------------------------------------------------- */
   var dernierChant = null;   // pour revenir à sa place dans le sommaire
+  var chantAffiche = null;   // chant de la vue 2, dont dépendent les choix proposés
   var rubriqueAffichee = false;   // vrai : liste d'une rubrique, sans les favoris
 
   function afficherVue() {
@@ -285,12 +337,15 @@
     $('colonne-chants').hidden = !vueChant;
     document.body.classList.toggle('vue-un-chant', vueChant);
     if (vueChant) {
+      chantAffiche = c;
       rendreChant(c);
+      appliquerAffichage();
       document.title = nomCourt(c) + ' — Chants — Ad altare Dei';
       dernierChant = id;
       window.scrollTo(0, 0);
       return;
     }
+    chantAffiche = null;
     /* Une rubrique (chants.html#kyriale), ou l'accueil ; on revient au
        chant d'où l'on vient, s'il est dans la liste affichée */
     var r = RUBRIQUE_PAR_ID[id];
@@ -308,19 +363,26 @@
      Réglages : formulaire, résumé, affichage
      --------------------------------------------------------------------- */
   function appliquerAffichage() {
-    var gregorien = reglages.affichage === 'gregorien';
-    Textes.appliquerAffichage(gregorien ? 'la' : reglages.affichage);
+    if (!chantAffiche) return;   // le sommaire n'a pas de réglage
+    var affichage = affichageEffectif(chantAffiche);
+    var gregorien = affichage === 'gregorien';
+    Textes.proposerAffichages($('reglages'), affichagesDe(chantAffiche), affichage);
+    Textes.appliquerAffichage(gregorien ? 'la' : affichage);
     document.body.classList.toggle('affichage-gregorien', gregorien);
     // Hors du grégorien, une partie grégorienne (titre masqué) reste ouverte
-    if (!gregorien) Textes.ouvrirParties('.partie-gregorienne');
-    $('resume-reglages').textContent = 'Affichage : ' + NOMS_AFFICHAGES[reglages.affichage];
-    $('resume-impression').textContent = NOMS_AFFICHAGES[reglages.affichage];
+    if (!gregorien) {
+      Textes.ouvrirParties('.partie-gregorienne');
+      // La partition disparaît : sa lecture s'arrête
+      if (window.ChantPlayer) window.ChantPlayer.stop();
+      if (window.LecteurPolyphonique) window.LecteurPolyphonique.stop();
+    }
+    $('resume-reglages').textContent = 'Affichage : ' + NOMS_AFFICHAGES[affichage];
+    $('resume-impression').textContent = NOMS_AFFICHAGES[affichage];
   }
 
   function brancherReglages() {
     Array.prototype.forEach.call($('reglages').elements, function (champ) {
       if (champ.type !== 'radio') return;
-      champ.checked = reglages.affichage === champ.value;
       champ.addEventListener('change', function () {
         if (!champ.checked) return;
         reglages.affichage = champ.value;
@@ -342,7 +404,6 @@
   $('recherche').addEventListener('input', rechercher);
   /* À l'impression, les parties repliées s'ouvrent */
   window.addEventListener('beforeprint', function () { Textes.ouvrirParties('details.partie-texte'); });
-  appliquerAffichage();
   afficherVue();
   window.addEventListener('hashchange', afficherVue);
 

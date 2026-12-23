@@ -35,7 +35,7 @@
                paroles : l'un ou l'autre (couplet écrit sous la partition)
      signe     versicule (℣) ou repons (℟)
      gregorien texte et intertitre : true pour un élément affiché seulement
-               dans l'affichage « Grégorien » (second ton d'une antienne)
+               dans l'affichage « Partition » (second ton d'une antienne)
      reprise   texte seulement : true pour la reprise d'une antienne, écrite
                en entier, dont le livre ne note que le début (Adorémus)
      fr        rubrique et intertitre

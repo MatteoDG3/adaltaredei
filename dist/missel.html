@@ -849,6 +849,7 @@ div.fenetre {
   cursor: pointer;
   line-height: 1.3;
 }
+.case[hidden] { display: none; }   /* choix sans objet pour cette prière ou ce chant */
 .case input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--rouge); }
 
 /* Sommaire */
@@ -10626,6 +10627,17 @@ var Textes = (function () {
     AFFICHAGES.forEach(function (a) { document.body.classList.toggle('affichage-' + a, affichage === a); });
   }
 
+  /* Choix proposés par une page (Prières et Chants) : les seules cases de
+     « disponibles » restent dans le formulaire, celle de l'affichage en cours
+     cochée ; une seule possibilité : pas de choix */
+  function proposerAffichages(formulaire, disponibles, enCours) {
+    Array.prototype.forEach.call(formulaire.elements, function (champ) {
+      if (champ.type !== 'radio') return;
+      champ.closest('label').hidden = disponibles.indexOf(champ.value) === -1;
+      champ.checked = champ.value === enCours;
+    });
+  }
+
   function estTelephone() { return !window.matchMedia('(min-width: 1024px)').matches; }
 
   function basculer(bouton, zone) {
@@ -10653,7 +10665,7 @@ var Textes = (function () {
      a une, son ancre (data-ancre : ancienne adresse d'une page réunie à
      une autre, rosaire). Intertitre propre au grégorien (gregorien: true) :
      si toute la partie l'est aussi, elle porte data-gregorien-seul (masquée
-     hors de l'affichage « Grégorien ») ; sinon elle reçoit la classe
+     hors de l'affichage « Partition ») ; sinon elle reçoit la classe
      partie-gregorienne : hors de cet affichage, son titre est masqué et
      elle reste ouverte (ouvrirParties), car son texte se lit partout.
      --------------------------------------------------------------------- */
@@ -10676,7 +10688,7 @@ var Textes = (function () {
   }
 
   /* Ouvre les parties choisies par le sélecteur (toutes à l'impression ;
-     parties grégoriennes hors de l'affichage « Grégorien ») */
+     parties grégoriennes hors de l'affichage « Partition ») */
   function ouvrirParties(selecteur) {
     if (!document.querySelectorAll) return;   // document factice des contrôles
     Array.prototype.forEach.call(document.querySelectorAll(selecteur), function (d) { d.open = true; });
@@ -10696,6 +10708,7 @@ var Textes = (function () {
     rendreTexte: rendreTexte,
     rendreRubrique: rendreRubrique,
     appliquerAffichage: appliquerAffichage,
+    proposerAffichages: proposerAffichages,
     estTelephone: estTelephone,
     basculer: basculer
   };

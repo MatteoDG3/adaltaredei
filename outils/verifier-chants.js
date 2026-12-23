@@ -13,7 +13,9 @@
         (#kyriale) liste ses chants dans l'ordre, et la phrase « Aucun chant
         pour le moment. » si elle est vide ; la recherche trouve un chant
         connu et dit qu'un mot absent ne trouve rien ; chaque chant a son
-        bouton des favoris ; chaque ancre
+        bouton des favoris et les seuls choix d'affichage qui ont un sens
+        (chant en latin : pas de français seul ; chant en français : pas de
+        latin) ; chaque ancre
         de chant affiche ce chant seul (page construite par js/chants.js dans
         un document factice, l'ancre changée tour à tour) ;
      4. chaque chant : champs, titres ; éléments : champs, valeurs ; un texte
@@ -21,7 +23,10 @@
         un latin ; un texte propre a son latin et son français, de même nombre
         de lignes ; liens internes existants (ancre de la page, page du site
         et ancre de l'Ordinaire du Missel) ;
-     5. les points « à vérifier » : chaque élément a_verifier renvoie à un
+     5. le texte des chants à plusieurs voix (js/chants/paroles.js) : un pour
+        chacun, champs, latin et français de même nombre de lignes, aucun mot
+        absent de la partition ;
+     6. les points « à vérifier » : chaque élément a_verifier renvoie à un
         point G ouvert de A_VERIFIER.md.
    Règles : .claude/rules/chants.md.
    ========================================================================= */
@@ -43,6 +48,9 @@ var CHAMPS_ELEMENT = {
 };
 var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
 var SIGNES = ['versicule', 'repons'];
+var CHAMPS_STROPHE = ['titre', 'numero', 'la', 'fr', 'couplet'];
+/* Mots du texte écrits autrement que dans la partition (fautes de l'édition) */
+var ECARTS_PAROLES = { 'la-marche-des-rois': ['etendards'] };
 var PHRASE_VIDE = 'Aucun chant pour le moment.';
 
 module.exports = function (erreur, avertir) {
@@ -93,8 +101,18 @@ module.exports = function (erreur, avertir) {
       matchMedia: function () { return { matches: true }; }
     }
   };
+  /* Cases « Affichage » du document factice, pour contrôler les choix
+     proposés (Textes.proposerAffichages) */
+  var cases = ['bilingue', 'la', 'fr', 'gregorien'].map(function (v) {
+    var etiquette = { hidden: false };
+    return { type: 'radio', value: v, checked: false, addEventListener: function () {}, closest: function () { return etiquette; } };
+  });
+  element('reglages').elements = cases;
+  function casesProposees() {
+    return cases.filter(function (c) { return !c.closest().hidden; }).map(function (c) { return c.value; }).join(' ');
+  }
   vm.createContext(ctx);
-  scripts.filter(function (s) { return /^js\/(chants|textes|favoris-recherche|donnees-missel\/ordinaire|polyphonie\/)/.test(s); }).forEach(function (f) {
+  scripts.filter(function (s) { return /^js\/(chants|textes|favoris-recherche|donnees-missel\/ordinaire|polyphonie\/|gregorien\/)/.test(s); }).forEach(function (f) {
     try { vm.runInContext(lire(f), ctx, { filename: f }); }
     catch (e) { erreur('Chants : exécution de ' + f + ' : ' + e.message); }
   });
@@ -174,6 +192,11 @@ module.exports = function (erreur, avertir) {
     (r.chants || []).forEach(function (c) {
       allerA('#' + c.id);
       var html = element('contenu-chants').innerHTML;
+      var choix = casesProposees().split(' ');
+      if (choix.indexOf('gregorien') === -1) erreur('Chants : ' + c.id + ' : aucune partition');
+      if (c.la ? choix.indexOf('bilingue') === -1 || choix.indexOf('fr') !== -1 : choix.join(' ') !== 'fr gregorien') {
+        erreur('Chants : ' + c.id + ' : choix d’affichage proposés : ' + choix.join(', '));
+      }
       if (html.indexOf('data-favori="' + c.id + '"') === -1) erreur('Chants : ' + c.id + ' : bouton des favoris absent');
       // Chaque intertitre ouvre une partie repliable, ouverte au départ
       var nbIntertitres = c.elements.filter(function (e) { return e.type === 'intertitre'; }).length;
@@ -186,7 +209,58 @@ module.exports = function (erreur, avertir) {
     });
   });
 
-  /* ---- 5. Points G ouverts ---- */
+  /* ---- 5. Texte des chants à plusieurs voix ---- */
+  function lettres(s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/j/g, 'i').replace(/[^a-z\s]/g, '');
+  }
+  var abcDe = {}, paroles = ctx.PAROLES_CHANTS || {}, attendues = {};
+  (ctx.POLYPHONIE_CHANTS || []).forEach(function (p) { abcDe[p.id] = p.abc; });
+  CHANTS.forEach(function (r) {
+    (r.chants || []).forEach(function (c) {
+      var partitions = c.elements.filter(function (el) { return el.type === 'partition'; });
+      if (!partitions.length) return;
+      attendues[c.id] = true;
+      var ou = 'js/chants/paroles.js, ' + c.id;
+      if (!Array.isArray(paroles[c.id]) || !paroles[c.id].length) { erreur(ou + ' : texte absent (chant à plusieurs voix)'); return; }
+      var couplets = c.elements.filter(function (el) { return el.type === 'paroles'; });
+      /* Lettres des paroles de la partition, chaque couplet (n-ième ligne w:
+         sous les notes) d'un seul tenant */
+      var lignesW = {};
+      partitions.forEach(function (el) {
+        var voix = '', n = 0;
+        (abcDe[el.piece] || '').split('\n').forEach(function (l) {
+          var m = l.match(/^V:\s*(\S+)/);
+          if (m) { voix = m[1]; return; }
+          if (!/^w:/.test(l)) { n = 0; return; }
+          n++;
+          var cle = el.piece + voix + n;
+          lignesW[cle] = (lignesW[cle] || '') + l.slice(2);
+        });
+      });
+      var chantees = Object.keys(lignesW).map(function (k) { return lignesW[k]; })
+        .concat(couplets.map(function (el) { return el.la || el.fr; }))
+        .map(function (s) { return lettres(s).replace(/\s+/g, ''); }).join('|');
+      paroles[c.id].forEach(function (s, i) {
+        var os = ou + ', strophe ' + i;
+        champs(s, CHAMPS_STROPHE, os);
+        if (s.couplet) {
+          if (s.fr || s.la) erreur(os + ' : couplet ou texte, l’un des deux');
+          if (!couplets.some(function (el) { return el.numero === s.couplet && el.fr; })) erreur(os + ' : couplet ' + s.couplet + ' absent de js/chants/autres.js');
+          return;
+        }
+        if (!s.fr) { erreur(os + ' : français vide'); return; }
+        if (s.la && !c.la) erreur(os + ' : latin dans un chant en français');
+        if (s.la && lignes(s.la) !== lignes(s.fr)) erreur(os + ' : latin et français de nombres de lignes différents');
+        lettres((s.la || s.fr).replace(/\((bis|ter)\)/g, '').replace(/[’'-]/g, ' ')).split(/\s+/).forEach(function (mot) {
+          if (mot && chantees.indexOf(mot) === -1 && (ECARTS_PAROLES[c.id] || []).indexOf(mot) === -1) erreur(os + ' : « ' + mot + ' » absent de la partition');
+        });
+      });
+    });
+  });
+  Object.keys(paroles).forEach(function (id) { if (!attendues[id]) erreur('js/chants/paroles.js : « ' + id + ' » n’est pas un chant à plusieurs voix'); });
+
+  /* ---- 6. Points G ouverts ---- */
   var ouverts = {};
   (lire('A_VERIFIER.md').split(/^## Points résolus/m)[0].match(/^\| (G\d{2}) \|/gm) || []).forEach(function (s) {
     ouverts[s.replace(/[|\s]/g, '')] = true;

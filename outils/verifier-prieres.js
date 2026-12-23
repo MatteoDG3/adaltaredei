@@ -125,8 +125,18 @@ module.exports = function (erreur, avertir) {
     }
   };
   var ecouteurs = {};
+  /* Cases « Affichage » du document factice, pour contrôler les choix
+     proposés (Textes.proposerAffichages) */
+  var cases = ['bilingue', 'la', 'fr', 'gregorien'].map(function (v) {
+    var etiquette = { hidden: false };
+    return { type: 'radio', value: v, checked: false, addEventListener: function () {}, closest: function () { return etiquette; } };
+  });
+  element('reglages').elements = cases;
+  function casesProposees() {
+    return cases.filter(function (c) { return !c.closest().hidden; }).map(function (c) { return c.value; }).join(' ');
+  }
   vm.createContext(ctx);
-  scripts.filter(function (s) { return /^js\/(prieres|textes|favoris-recherche)/.test(s); }).forEach(function (f) {
+  scripts.filter(function (s) { return /^js\/(prieres|gregorien\/|textes|favoris-recherche)/.test(s); }).forEach(function (f) {
     try { vm.runInContext(lire(f), ctx, { filename: f }); }
     catch (e) { erreur('Prières : exécution de ' + f + ' : ' + e.message); }
   });
@@ -180,6 +190,9 @@ module.exports = function (erreur, avertir) {
     r.prieres.forEach(function (p) {
       ctx.window.location.hash = '#' + p.id;
       (ecouteurs.hashchange || []).forEach(function (f) { f(); });
+      // Case « Partition » : seulement s'il y en a une
+      var aPartition = (ctx.GREGORIEN_PRIERES || []).some(function (g) { return g.ancre === p.id; });
+      if (casesProposees() !== 'bilingue la fr' + (aPartition ? ' gregorien' : '')) erreur('Prières : ' + p.id + ' : choix d’affichage proposés : ' + casesProposees());
       if (element('contenu-prieres').innerHTML.indexOf('data-favori="' + p.id + '"') === -1) erreur('Prières : ' + p.id + ' : bouton des favoris absent');
       // Chaque intertitre ouvre une partie repliable, repliée au départ
       var nbIntertitres = p.elements.filter(function (e) { return e.type === 'intertitre'; }).length;

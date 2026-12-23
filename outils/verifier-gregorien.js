@@ -12,8 +12,8 @@
         GREGORIEN_<SECTION> par fichier, connue de js/gregorien.js, chargée
         par la page de sa section et par elle seule ;
      3. les pages : une page charge exsurge si et seulement si elle a des
-        partitions ; ordre des balises (exsurge, données, js/chant-player.js, js/gregorien.js,
-        après le script de la page) et feuille css/gregorien.css ;
+        partitions ; ordre des balises (données, script de la page, exsurge,
+        js/chant-player.js, js/gregorien.js) et feuille css/gregorien.css ;
      4. chaque partition : champs permis, ancre existante dans sa page et
         unique (aucune partition orpheline), origine complète (GregoBase :
         numéro et livre ; photo : livre, photo et date de validation ;
@@ -169,8 +169,13 @@ module.exports = function (erreur, avertir) {
     if (chargeExsurge) {
       bilan.pages++;
       if (!nbPartitions) erreur(page + ' : charge ' + EXSURGE + ' sans aucune partition (la bibliothèque ne se charge que sur les pages qui en ont)');
-      // Ordre : exsurge, puis les données, la lecture audio et js/gregorien.js, en dernier
-      var attendu = [EXSURGE].concat(donneesChargees, ['js/chant-player.js', 'js/gregorien.js']);
+      // Ordre : exsurge, la lecture audio et js/gregorien.js, en dernier ; les
+      // données avant le script de la page, qui y cherche les partitions
+      var attendu = [EXSURGE, 'js/chant-player.js', 'js/gregorien.js'];
+      var scriptPage = 'js/' + page.replace(/\.html$/, '.js');
+      donneesChargees.forEach(function (s) {
+        if (scripts.indexOf(s) > scripts.indexOf(scriptPage)) erreur(page + ' : ' + s + ' doit être chargé avant ' + scriptPage);
+      });
       var fin = scripts.slice(scripts.length - attendu.length);
       if (fin.join(' ') !== attendu.join(' ')) erreur(page + ' : les dernières balises <script> doivent être, dans l’ordre : ' + attendu.join(', '));
       if (!/<link rel="stylesheet" href="css\/gregorien\.css">/.test(html)) erreur(page + ' : feuille css/gregorien.css absente');

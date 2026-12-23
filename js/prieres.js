@@ -12,8 +12,11 @@
         et suivante ; dans la colonne de gauche, les prières de sa rubrique.
         Le bouton « retour » du navigateur ramène au sommaire ;
      3. applique l'affichage choisi (latin et français, latin seul, français
-        seul, grégorien) et le mémorise (localStorage, dans un try/catch).
-        « Grégorien » : le latin seul, plus la classe affichage-gregorien sur
+        seul, partition) et le mémorise (localStorage, dans un try/catch).
+        Une prière sans partition n'a pas la case « Partition » ; si c'est le
+        choix gardé, elle s'affiche en latin et français, et le choix reste
+        gardé pour les autres.
+        « Partition » (valeur gregorien) : le latin seul, plus la classe affichage-gregorien sur
         <body> ; js/gregorien.js met alors les partitions à la place du texte
         des éléments qui en ont une (éléments de la prière marqués
         data-element="<numéro>") ;
@@ -32,9 +35,9 @@
   var reglages = { affichage: 'bilingue' };
   var echapper = Textes.echapper;
 
-  /* Les trois affichages de Textes, plus « Grégorien », propre aux Prières */
+  /* Les trois affichages de Textes, plus « Partition » */
   var AFFICHAGES = Textes.AFFICHAGES.concat('gregorien');
-  var NOMS_AFFICHAGES = { gregorien: 'grégorien' };
+  var NOMS_AFFICHAGES = { gregorien: 'partition' };
   Textes.AFFICHAGES.forEach(function (a) { NOMS_AFFICHAGES[a] = Textes.NOMS_AFFICHAGES[a]; });
 
   function $(id) { return document.getElementById(id); }
@@ -231,7 +234,7 @@
      numéro dans la liste, data-element="<numéro>" : js/gregorien.js y place
      la partition de l'élément. Un élément propre au grégorien (gregorien:
      true : Pater noster de la messe chantée) porte aussi data-gregorien-seul,
-     que css/prieres.css masque hors de l'affichage « Grégorien ». */
+     que css/prieres.css masque hors de l'affichage « Partition ». */
   function rendreElements(priere, numeroter) {
     if (!numeroter) return rendreListe(priere.elements);
     /* Chaque intertitre ouvre une partie repliable (js/textes.js), repliée
@@ -362,9 +365,6 @@
       '<article class="partie-missel priere" data-priere="' + p.id + '" aria-labelledby="titre-' + p.id + '">' +
         '<h1 class="titre-priere" id="titre-' + p.id + '">' + titre + '</h1>' +
         FavorisRecherche.bouton(p.id, favoris.contient(p.id)) +
-        /* Affichage « Grégorien » d'une prière sans partition : cette phrase
-           seule s'affiche en plus (css/prieres.css) */
-        '<p class="sans-partition">Pas de partition grégorienne pour cette prière : texte latin.</p>' +
         rendreElements(p, true) +
       '</article>' +
       '<nav class="suite-prieres" aria-label="Prière précédente et suivante">' +
@@ -399,6 +399,7 @@
          choisi reste ; on va à la partie, ouverte */
       if (!(PARTIES[id] && priereAffichee === p.id)) rendrePriere(p);
       priereAffichee = p.id;
+      appliquerAffichage();
       document.title = (memeTitre(p) ? p.la : p.fr) + ' — Prières — Ad altare Dei';
       dernierePriere = p.id;
       var partie = PARTIES[id] && $('contenu-prieres').querySelector ? $('contenu-prieres').querySelector('[data-ancre="' + id + '"]') : null;
@@ -463,20 +464,32 @@
   /* ---------------------------------------------------------------------
      Réglages : formulaire, résumé, affichage
      --------------------------------------------------------------------- */
+  function aPartition(id) {
+    return typeof GREGORIEN_PRIERES !== 'undefined' &&
+      GREGORIEN_PRIERES.some(function (p) { return p.ancre === id; });
+  }
+
   function appliquerAffichage() {
-    var gregorien = reglages.affichage === 'gregorien';
-    Textes.appliquerAffichage(gregorien ? 'la' : reglages.affichage);
+    if (!priereAffichee) return;   // le sommaire n'a pas de réglage
+    var choix = aPartition(priereAffichee) ? AFFICHAGES : Textes.AFFICHAGES;
+    var affichage = choix.indexOf(reglages.affichage) !== -1 ? reglages.affichage : 'bilingue';
+    var gregorien = affichage === 'gregorien';
+    Textes.proposerAffichages($('reglages'), choix, affichage);
+    Textes.appliquerAffichage(gregorien ? 'la' : affichage);
     document.body.classList.toggle('affichage-gregorien', gregorien);
     // Hors du grégorien, une partie grégorienne (titre masqué) reste ouverte
-    if (!gregorien) Textes.ouvrirParties('.partie-gregorienne');
-    $('resume-reglages').textContent = 'Affichage : ' + NOMS_AFFICHAGES[reglages.affichage];
-    $('resume-impression').textContent = NOMS_AFFICHAGES[reglages.affichage];
+    if (!gregorien) {
+      Textes.ouvrirParties('.partie-gregorienne');
+      // La partition disparaît : sa lecture s'arrête
+      if (window.ChantPlayer) window.ChantPlayer.stop();
+    }
+    $('resume-reglages').textContent = 'Affichage : ' + NOMS_AFFICHAGES[affichage];
+    $('resume-impression').textContent = NOMS_AFFICHAGES[affichage];
   }
 
   function brancherReglages() {
     Array.prototype.forEach.call($('reglages').elements, function (champ) {
       if (champ.type !== 'radio') return;
-      champ.checked = reglages.affichage === champ.value;
       champ.addEventListener('change', function () {
         if (!champ.checked) return;
         reglages.affichage = champ.value;
@@ -502,7 +515,6 @@
   /* À l'impression, les parties repliées s'ouvrent : la page imprimée donne
      tout le texte */
   window.addEventListener('beforeprint', function () { Textes.ouvrirParties('details.partie-texte'); });
-  appliquerAffichage();
   afficherVue();
   window.addEventListener('hashchange', afficherVue);
 

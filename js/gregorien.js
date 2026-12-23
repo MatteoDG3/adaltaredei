@@ -21,7 +21,7 @@
    courte légende, et le texte de la série reste visible. Plusieurs fichiers
    sources peuvent donner chacun une partition sous la même ancre.
 
-   L'affichage « Grégorien » est un réglage de la page : elle met alors la
+   L'affichage « Partition » est un réglage de la page : elle met alors la
    classe affichage-gregorien sur <body>. css/gregorien.css montre les zones
    et masque à l'œil le texte des éléments qui ont une pièce (les lecteurs
    d'écran le lisent toujours) ; les rubriques restent entre les pièces.

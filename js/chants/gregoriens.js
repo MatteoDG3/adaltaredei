@@ -12,7 +12,7 @@
    Redemptóris Mater et Ave Regína cælórum, traduction rédigée pour le site.
    Chaque antienne a ses deux mélodies du livre, ton solennel puis ton simple
    (choix de l'utilisateur, 22/12/2026). Les intertitres des deux tons et le
-   texte répété sous le second ne paraissent que dans l'affichage « Grégorien »
+   texte répété sous le second ne paraissent que dans l'affichage « Partition »
    (gregorien: true) : ailleurs, le texte se lit une fois.
    ========================================================================= */
 

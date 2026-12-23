@@ -5,7 +5,7 @@
    une par fichier source, découpées en pièces : chaque pièce est la
    mélodie d'un élément du chant (numéro de l'élément dans sa liste
    « elements », compté à partir de 0) et prend la place de son texte dans
-   l'affichage « Grégorien ». Les rubriques restent entre les pièces ; un
+   l'affichage « Partition ». Les rubriques restent entre les pièces ; un
    élément sans pièce reste en latin (versets et oraison de l'aspersion).
    Kyriale : transcriptions GregoBase du Liber Usualis de 1961. Les messes
    se lisent pièce par pièce (lecture: 'separee') : Kyrie, Gloria, Sanctus

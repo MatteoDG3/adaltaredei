@@ -56,7 +56,7 @@ var PRIERES_USUELLES = (function () {
           { type: 'texte',
             la: 'Panem nostrum quotidiánum da nobis hódie ; et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris ; et ne nos indúcas in tentatiónem, sed líbera nos a malo. Amen.',
             fr: 'Donnez-nous aujourd’hui notre pain de chaque jour ; pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés ; et ne nous laissez pas succomber à la tentation, mais délivrez-nous du mal. Ainsi soit-il.' },
-          /* Affichage « Grégorien » seul (gregorien: true) : le Pater de la
+          /* Affichage « Partition » seul (gregorien: true) : le Pater de la
              messe chantée, ton solennel du Missel de 1962, à partir de Pater
              noster (demande de l'utilisateur, 22/12) ; textes et
              français de l'Ordinaire du Missel (demande de l'utilisateur,

@@ -63,10 +63,10 @@
       <form id="reglages" class="reglages" onsubmit="return false;">
         <fieldset>
           <legend>Affichage</legend>
-          <label class="case"><input type="radio" name="affichage" value="bilingue" checked> Latin et français</label>
+          <label class="case"><input type="radio" name="affichage" value="bilingue"> Latin et français</label>
           <label class="case"><input type="radio" name="affichage" value="la"> Latin seul</label>
-          <label class="case"><input type="radio" name="affichage" value="fr"> Français seul</label>
-          <label class="case"><input type="radio" name="affichage" value="gregorien"> Grégorien</label>
+          <label class="case"><input type="radio" name="affichage" value="fr"> Texte</label>
+          <label class="case"><input type="radio" name="affichage" value="gregorien" checked> Partition</label>
         </fieldset>
       </form>
 
@@ -111,6 +111,7 @@
   <script src="js/chants/kyriale.js"></script>
   <script src="js/chants/gregoriens.js"></script>
   <script src="js/chants/autres.js"></script>
+  <script src="js/chants/paroles.js"></script>
   <script src="js/chants/chants.js"></script>
   <script src="js/textes.js"></script>
   <script src="js/favoris-recherche.js"></script>
@@ -120,9 +121,11 @@
   <script src="js/polyphonie/chants.js"></script>
   <script src="js/lecteur-polyphonique.js"></script>
   <script src="js/polyphonie.js"></script>
+  <!-- Partitions grégoriennes : avant le script de la page, qui propose la
+       case « Partition » quand il y en a une -->
+  <script src="js/gregorien/chants.js"></script>
   <script src="js/chants.js"></script>
   <script src="js/exsurge/exsurge.min.js"></script>
-  <script src="js/gregorien/chants.js"></script>
   <script src="js/chant-player.js"></script>
   <script src="js/gregorien.js"></script>
 </body>
