@@ -7,7 +7,9 @@
         solennelle) : un élément qui ne s'applique pas à cette forme est
         masqué, pas grisé ;
      2. applique l'affichage choisi (latin et français, latin seul,
-        français seul) ;
+        français seul ; « Partition », dans la vue Propre, pour une messe
+        dont des chants ont leur partition grégorienne : GREGORIEN_MISSEL,
+        js/gregorien/missel.js, dessinée par js/gregorien.js) ;
      3. construit le sommaire (seulement les parties qui ont du contenu) ;
      4. gère les deux vues, « Ordinaire » et « Propre », d'après l'adresse :
         missel.html#ordinaire, missel.html#propre, missel.html#ordinaire-kyrie ;
@@ -23,11 +25,15 @@
 
   var CLE_REGLAGES = 'ad-altare-dei-missel';
   var FORMES = ['basse', 'chantee', 'solennelle'];
-  var AFFICHAGES = Textes.AFFICHAGES;
+  /* « Partition » (valeur gregorien) : le latin seul, plus la classe
+     affichage-gregorien sur <body> ; js/gregorien.js met alors les
+     partitions à la place du texte des chants (éléments data-element) */
+  var AFFICHAGES = Textes.AFFICHAGES.concat('gregorien');
 
   /* Noms affichés */
   var NOMS_FORMES = { basse: 'Messe basse', chantee: 'Messe chantée', solennelle: 'Messe solennelle' };
-  var NOMS_AFFICHAGES = Textes.NOMS_AFFICHAGES;
+  var NOMS_AFFICHAGES = { gregorien: 'partition' };
+  Textes.AFFICHAGES.forEach(function (a) { NOMS_AFFICHAGES[a] = Textes.NOMS_AFFICHAGES[a]; });
   var NOMS_QUI = {
     pretre: 'Prêtre', diacre: 'Diacre', sous_diacre: 'Sous-diacre', servant: 'Servant',
     peuple: 'Peuple', choeur: 'Chœur', tous: 'Tous'
@@ -244,6 +250,8 @@
   /* Pièces du temps pascal remplaçant les chants entre l'épître et
      l'évangile : affichées après le trait ; les autres, après leur pièce. */
   var CHANTS = ['graduel', 'alleluia', 'trait'];
+  /* Pièces chantées, qui peuvent avoir leur partition grégorienne */
+  var PIECES_CHANTEES = ['introit', 'graduel', 'alleluia', 'trait', 'sequence', 'offertoire', 'communion'];
   /* Emplacement de l'Ordinaire → pièce du propre */
   var PIECE_DE_L_ORDINAIRE = {
     'Introït du jour': 'introit', 'Collecte du jour': 'collecte', 'Épître du jour': 'epitre',
@@ -271,7 +279,8 @@
     return p ? { piece: p, source: source } : null;
   }
 
-  /* Latin et français en regard, ligne à ligne (« \n » sépare les lignes) ;
+  /* Latin et français en regard, ligne à ligne (« \n » sépare les lignes ;
+     « | » sépare les vers d'une strophe, à la ligne dans la même case) ;
      la conclusion d'une oraison suit sa dernière ligne. */
   function rendreLignes(p) {
     var la = p.la.split('\n'), fr = p.fr.split('\n');
@@ -283,16 +292,18 @@
     var h = '';
     for (var i = 0; i < Math.max(la.length, fr.length); i++) {
       h += '<div class="bilingue">' +
-        '<p lang="la">' + formaterPropre(la[i] || '') + '</p>' +
-        '<p lang="fr">' + formaterPropre(fr[i] || '') + '</p></div>';
+        '<p lang="la">' + formaterPropre(la[i] || '').replace(/ \| /g, '<br>') + '</p>' +
+        '<p lang="fr">' + formaterPropre(fr[i] || '').replace(/ \| /g, '<br>') + '</p></div>';
     }
     return h;
   }
 
   /* Contenu d'une pièce : rubrique, référence, titre de la lecture, texte,
      marque de niveau, puis les autres textes permis (« autres »), sauf pour
-     une pièce reprise d'une autre messe : ils valent pour celle-ci seulement. */
-  function rendreContenuPiece(p, sansAutres) {
+     une pièce reprise d'une autre messe : ils valent pour celle-ci seulement.
+     chante : pièce chantée (introït, graduel…) ; son texte est l'élément 0
+     de la pièce (data-element="0"), où js/gregorien.js place sa partition. */
+  function rendreContenuPiece(p, sansAutres, chante) {
     var h = '';
     if (p.rubrique) h += '<p class="rubrique rubrique-propre">' + formaterRubrique(p.rubrique) + '</p>';
     if (p.reference) h += '<p class="reference-propre">' + echapper(p.reference) + '</p>';
@@ -300,7 +311,8 @@
       h += '<div class="bilingue titre-lecture"><p lang="la">' + formaterPropre(p.titre_la || '') + '</p>' +
         '<p lang="fr">' + formaterPropre(p.titre_fr || '') + '</p></div>';
     }
-    h += rendreLignes(p) + marqueNiveau(p);
+    h += chante ? '<div class="texte-chante" data-element="0">' + rendreLignes(p) + '</div>' : rendreLignes(p);
+    h += marqueNiveau(p);
     (sansAutres ? [] : p.autres || []).forEach(function (a) {
       h += '<div class="autre-texte">' + rendreContenuPiece(a) + '</div>';
     });
@@ -332,7 +344,7 @@
         h += '</div>';
       });
     } else {
-      h += rendreContenuPiece(r.piece, r.source !== messe);
+      h += rendreContenuPiece(r.piece, r.source !== messe, PIECES_CHANTEES.indexOf(def.cle) !== -1);
     }
     if (r.source !== messe) h += '<p class="renvoi-propre discret">Texte de la messe : ' + lienMesse(r.source.code) + '</p>';
     return h;
@@ -357,7 +369,7 @@
     PIECES.forEach(function (def) {
       if (cles.indexOf(def.cle) === -1 || !tp[def.cle]) return;
       h += '<section class="piece-propre" id="' + idPiece(messe.code, 'temps-pascal-' + def.cle) + '">' +
-        titrePiece(def.fr + ' du temps pascal', '', 3) + rendreContenuPiece(tp[def.cle]) + '</section>';
+        titrePiece(def.fr + ' du temps pascal', '', 3) + rendreContenuPiece(tp[def.cle], false, PIECES_CHANTEES.indexOf(def.cle) !== -1) + '</section>';
     });
     return h;
   }
@@ -383,6 +395,7 @@
       '<small lang="la">' + echapper(messe.titre_la) + '</small></h2>';
     if (messe.station) h += '<p class="station-propre">Station ' + echapper(messe.station) + '</p>';
     h += AVIS_PROPRE;
+    if (aPartition(messe.code)) h += AVIS_PARTITION;
     if (messe.rubrique) h += '<div class="element rubrique-missel"><p class="rubrique">' + formaterRubrique(messe.rubrique) + '</p></div>';
     PIECES.forEach(function (def) {
       if (def.cle === 'preface') { h += rendrePrefacePropre(messe); return; }
@@ -393,6 +406,11 @@
     h += '<p class="liens-propre"><a href="#ordinaire">Ordinaire de la messe</a> · <a href="#propre-liste">Liste des messes</a></p>';
     return h;
   }
+
+  /* Affichage « Partition » : mode d'emploi de la lecture, une fois sous le
+     titre de la messe (css/missel.css masque celui que js/chant-player.js
+     pose sur chaque pièce ; chaque pièce garde ses réglages de lecture) */
+  var AVIS_PARTITION = '<p class="avis-partition-propre">Pour écouter une partition, touchez une note ou cliquez dessus : la lecture part de cette note et va jusqu’à la fin de la pièce. Un second toucher l’arrête.</p>';
 
   var AVIS_PROPRE = '<p class="avis-traduction discret">Texte latin du Missel romain de 1962. Épîtres et évangiles : traduction de l’abbé Fillion, ajustée au texte du Missel. Rubriques en rouge.</p>';
 
@@ -574,11 +592,33 @@
   /* ---------------------------------------------------------------------
      Réglages : formulaire, résumé, affichage
      --------------------------------------------------------------------- */
+  /* Une messe du propre a-t-elle des partitions ? (ancres propre-<code>-<pièce>) */
+  function aPartition(code) {
+    return !!code && typeof GREGORIEN_MISSEL !== 'undefined' && GREGORIEN_MISSEL.some(function (p) {
+      return p.ancre.indexOf('propre-' + code + '-') === 0 && MESSES[code] && lireAncrePropre(p.ancre).messe.code === code;
+    });
+  }
+
   function appliquerAffichage() {
-    Textes.appliquerAffichage(reglages.affichage);
+    /* « Partition » : seulement dans la vue Propre, pour une messe qui a des
+       partitions ; ailleurs, le choix reste gardé et le texte s'affiche en
+       latin et français */
+    var avecPartition = vueCourante === 'propre' && aPartition(messeAffichee);
+    var choix = avecPartition ? AFFICHAGES : Textes.AFFICHAGES;
+    var affichage = choix.indexOf(reglages.affichage) !== -1 ? reglages.affichage : 'bilingue';
+    var gregorien = affichage === 'gregorien';
+    Array.prototype.forEach.call($('reglages').elements, function (champ) {
+      if (champ.type !== 'radio' || champ.name !== 'affichage') return;
+      champ.closest('label').hidden = choix.indexOf(champ.value) === -1;
+      champ.checked = champ.value === affichage;
+    });
+    Textes.appliquerAffichage(gregorien ? 'la' : affichage);
+    document.body.classList.toggle('affichage-gregorien', gregorien);
+    /* La partition disparaît : sa lecture s'arrête */
+    if (!gregorien && window.ChantPlayer) window.ChantPlayer.stop();
     /* La forme de la messe ne change rien au propre */
-    var resume = vueCourante === 'propre' ? 'Affichage : ' + NOMS_AFFICHAGES[reglages.affichage]
-      : NOMS_FORMES[reglages.forme] + ' · ' + NOMS_AFFICHAGES[reglages.affichage];
+    var resume = vueCourante === 'propre' ? 'Affichage : ' + NOMS_AFFICHAGES[affichage]
+      : NOMS_FORMES[reglages.forme] + ' · ' + NOMS_AFFICHAGES[affichage];
     $('resume-reglages').textContent = resume;
     $('resume-impression').textContent = resume;
   }
@@ -587,7 +627,7 @@
     var form = $('reglages');
     Array.prototype.forEach.call(form.elements, function (champ) {
       if (champ.type !== 'radio') return;
-      champ.checked = reglages[champ.name] === champ.value;
+      if (champ.name !== 'affichage') champ.checked = reglages[champ.name] === champ.value;
       champ.addEventListener('change', function () {
         if (!champ.checked) return;
         reglages[champ.name] = champ.value;

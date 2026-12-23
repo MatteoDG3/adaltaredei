@@ -288,8 +288,16 @@ var LOTS_LIVRES = {
     'votive-saint-sacrement', 'votive-jesus-christ-pretre', 'votive-sainte-croix', 'votive-passion', 'votive-sacre-coeur', 'votive-epoux',
     'votive-vocations', 'votive-propagation-de-la-foi', 'votive-unite-de-l-eglise', 'votive-paix', 'votive-remission-des-peches',
     'votive-voyageurs', 'votive-malades', 'votive-toute-necessite', 'sainte-marie-samedi-septuagesime', 'sainte-marie-samedi-pascal',
-    'sainte-marie-samedi-pentecote', '08-22-coeur-immacule-de-marie', '09-29-saint-michel']
+    'sainte-marie-samedi-pentecote', '08-22-coeur-immacule-de-marie', '09-29-saint-michel'],
+  'exceptionnel-a': ['11-02-defunts-1', '11-02-defunts-2', '11-02-defunts-3', 'defunts-obseques', 'defunts-anniversaire', 'defunts-quotidienne',
+    'votive-election-du-pape', 'votive-couronnement-du-pape', 'votive-anniversaire-de-l-eveque', 'votive-profession-des-religieux',
+    'votive-profession-des-religieuses', 'votive-garder-les-vocations', 'votive-vocations-religieuses', 'votive-defense-de-l-eglise',
+    'votive-temps-de-guerre', 'votive-epidemie', 'votive-bonne-mort', 'france-sainte-jeanne-d-arc', 'france-saint-vincent-de-paul',
+    'france-saint-jean-marie-vianney']
 };
+
+/* Groupes dont les codes portent le préfixe, que l'Ordo ne donne jamais */
+var GROUPES_HORS_ORDO = { votives: 'votive', defunts: 'defunts', france: 'france' };
 
 /* Pièces d'une messe, dans l'ordre du missel (même liste que js/missel.js) */
 var PIECES_PROPRE = ['introit', 'collecte', 'lectures', 'epitre', 'graduel', 'alleluia', 'trait', 'sequence',
@@ -335,7 +343,7 @@ function verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsP
   /* Codes uniques */
   var messes = {}, groupeDe = {};
   PROPRE.forEach(function (g) {
-    if (['temps', 'saints', 'communs', 'votives'].indexOf(g.groupe) === -1) erreur('Missel, propre : groupe inconnu « ' + g.groupe + ' »');
+    if (['temps', 'saints', 'communs', 'votives', 'defunts', 'france'].indexOf(g.groupe) === -1) erreur('Missel, propre : groupe inconnu « ' + g.groupe + ' »');
     if (!g.titre || !g.titre_la || !Array.isArray(g.messes)) erreur('Missel, propre, groupe ' + g.groupe + ' : titre ou liste des messes manquant');
     (g.messes || []).forEach(function (m) {
       if (!FORME_CODE.test(m.code || '')) erreur('Missel, propre : code invalide « ' + m.code + ' »');
@@ -371,6 +379,16 @@ function verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsP
       if (p.la.split('\n').length !== p.fr.split('\n').length) erreur(ou + ' : le latin et le français n’ont pas le même nombre de lignes');
       if ((p.la.match(/\{/g) || []).length !== (p.la.match(/\}/g) || []).length) erreur(ou + ' : accolades déséquilibrées dans le latin');
       if ((p.la.match(/\{/g) || []).length !== (p.fr.match(/\{/g) || []).length) erreur(ou + ' : pas autant de rubriques { } en latin et en français');
+      /* Vers d'une strophe (« | »), dans une séquence seulement : autant de
+         vers en latin et en français, strophe par strophe */
+      if (/\|/.test(p.la + p.fr)) {
+        if (cle !== 'sequence') erreur(ou + ' : « | » (vers) permis seulement dans une séquence');
+        var versFr = p.fr.split('\n');
+        p.la.split('\n').forEach(function (l, i) {
+          if (l.split(' | ').length !== (versFr[i] || '').split(' | ').length) erreur(ou + ' : strophe ' + (i + 1) + ', pas autant de vers en latin et en français');
+        });
+        if (/[^ ]\||\|[^ ]/.test(p.la + p.fr)) erreur(ou + ' : « | » s’écrit entre deux espaces');
+      }
       if (/[✠✛]/.test(p.la + p.fr)) erreur(ou + ' : croix à écrire « + »');
       if (/\s$|^\s/.test(p.la) || /\s$|^\s/.test(p.fr)) erreur(ou + ' : espace au début ou à la fin du texte');
     }
@@ -413,11 +431,20 @@ function verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsP
       else if (!(point in ouverts)) erreur(ou + ' : préface « ' + m.preface + ' » sans texte, alors que ' + point + ' n’est plus ouvert');
       else prefacesEmployees[point] = true;
     }
-    /* Messe votive : code « votive-… », dans le groupe « votives » et nulle part ailleurs */
-    if (/^votive-/.test(code) !== (groupeDe[code] === 'votives')) erreur(ou + ' : le groupe « votives » contient les codes « votive-… », et eux seuls');
-    /* Code donné par l'Ordo, sauf les communs et les messes votives, que l'Ordo ne propose jamais */
-    if (codesOrdo && /^votive-/.test(code) && codesOrdo.indexOf(code) !== -1) erreur(ou + ' : l’Ordo ne doit pas proposer une messe votive');
-    if (codesOrdo && !/^(commun|votive)-/.test(code) && codesOrdo.indexOf(code) === -1) erreur(ou + ' : code que l’Ordo ne donne jamais');
+    /* Messe votive, des défunts ou de France : code « votive-… », « defunts-… »
+       ou « france-… », dans son groupe et nulle part ailleurs ; l'Ordo ne la propose jamais */
+    Object.keys(GROUPES_HORS_ORDO).forEach(function (groupe) {
+      var prefixe = GROUPES_HORS_ORDO[groupe] + '-';
+      if ((code.indexOf(prefixe) === 0) !== (groupeDe[code] === groupe)) erreur(ou + ' : le groupe « ' + groupe + ' » contient les codes « ' + prefixe + '… », et eux seuls');
+      if (codesOrdo && code.indexOf(prefixe) === 0 && codesOrdo.indexOf(code) !== -1) erreur(ou + ' : l’Ordo ne doit pas proposer cette messe');
+    });
+    /* Une messe des défunts a sa préface et la séquence ; ni alléluia, ni temps pascal */
+    if (/^(11-02-)?defunts-/.test(code)) {
+      if (m.preface !== 'defunts' || !m.sequence || !m.trait) erreur(ou + ' : préface des défunts, trait et séquence attendus');
+      if (m.alleluia || m.temps_pascal) erreur(ou + ' : une messe des défunts n’a ni alléluia ni temps pascal');
+    }
+    /* Code donné par l'Ordo, sauf les communs et ces trois groupes */
+    if (codesOrdo && !/^(commun|votive|defunts|france)-/.test(code) && codesOrdo.indexOf(code) === -1) erreur(ou + ' : code que l’Ordo ne donne jamais');
 
     PIECES_OBLIGATOIRES.forEach(function (cle) { if (!m[cle]) erreur(ou + ' : pièce obligatoire manquante « ' + cle + ' »'); });
     PIECES_PROPRE.forEach(function (cle) {

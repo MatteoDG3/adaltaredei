@@ -1380,6 +1380,341 @@ var MISSEL_PROPRE_VOTIVES = [
     }
   },
   {
+    code: 'votive-election-du-pape',
+    titre_la: 'Pro eligéndo Summo Pontífice',
+    titre_fr: 'Messe votive pour l’élection du souverain Pontife',
+    preface: 'commune',
+    rubrique: 'Pendant la vacance du Siège apostolique, on dit la messe votive du Saint-Esprit ou celle-ci.',
+    introit: {
+      reference: '1 Rois 2, 35 ; Psaume 131, 1',
+      la: 'Suscitábo mihi sacerdótem fidélem, qui iuxta cor meum, et ánimam meam fáciet : et ædificábo ei domum fidélem, et ambulábit coram Christo meo cunctis diébus. ({T. P.} Allelúia, allelúia.)\nPs. Meménto, Dómine, David : et omnis mansuetúdinis eius.\n℣. Glória Patri.',
+      fr: 'Je me susciterai un prêtre fidèle, qui agira selon mon cœur et selon mon âme ; je lui bâtirai une maison fidèle, et il marchera devant mon Christ tous les jours. ({T. P.} Alléluia, alléluia.)\nPs. Souvenez-vous, Seigneur, de David et de toute sa douceur.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Súpplici, Dómine, humilitáte depóscimus : ut sacrosánctæ Románæ Ecclésiæ concédat Pontíficem illum tua imménsa píetas ; qui et pio in nos stúdio semper tibi plácitus, et tuo pópulo pro salúbri regímine sit assídue ad glóriam tui nóminis reveréndus.',
+      fr: 'Avec une humilité suppliante, nous vous demandons, Seigneur, que votre immense bonté accorde à la très sainte Église romaine un Pontife qui vous soit toujours agréable par son zèle pieux envers nous, et que votre peuple vénère sans cesse, pour son gouvernement salutaire, à la gloire de votre nom.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Hébreux 4, 16 ; 5, 1-7',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Hebrǽos.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Hébreux.',
+      la: 'Fratres : Adeámus cum fidúcia ad thronum grátiæ, ut misericórdiam consequámur, et grátiam inveniámus in auxílio opportúno. Omnis namque póntifex ex homínibus assúmptus, pro homínibus constitúitur in iis, quæ sunt ad Deum, ut ófferat dona, et sacrifícia pro peccátis : qui condolére possit iis, qui ignórant, et errant : quóniam et ipse circúmdatus est infirmitáte : et proptérea debet, quemádmodum pro pópulo, ita étiam et pro semetípso offérre pro peccátis. Nec quisquam sumit sibi honórem, sed qui vocátur a Deo, tamquam Aaron. Sic et Christus non semetípsum clarificávit, ut póntifex fíeret, sed qui locútus est ad eum : Fílius meus es tu, ego hódie génui te. Quemádmodum et in álio loco dicit : Tu es sacérdos in ætérnum, secúndum órdinem Melchísedech. Qui in diébus carnis suæ preces, supplicationésque ad eum, qui possit illum salvum fácere a morte, cum clamóre válido et lácrimis ófferens, exaudítus est pro sua reveréntia.',
+      fr: 'Mes frères, approchons-nous avec assurance du trône de la grâce, afin d’obtenir miséricorde, et de trouver grâce dans un secours opportun. Car tout pontife pris d’entre les hommes est établi pour les hommes en ce qui regarde le culte de Dieu, afin qu’il offre des dons et des sacrifices pour les péchés ; il peut compatir à ceux qui sont dans l’ignorance et dans l’erreur, puisqu’il est lui-même environné de faiblesse, et c’est pour cela qu’il doit offrir, pour lui-même aussi bien que pour le peuple, des sacrifices pour les péchés. Et nul ne s’attribue à lui-même cet honneur ; mais on y est appelé de Dieu, comme Aaron. Et ainsi le Christ ne s’est point arrogé à lui-même la dignité de pontife, mais il l’a reçue de celui qui lui a dit : Tu es mon Fils, je t’ai engendré aujourd’hui. Comme il dit aussi dans un autre endroit : Tu es prêtre pour l’éternité, selon l’ordre de Melchisédech. Durant les jours de sa chair, ayant offert des prières et des supplications, avec un grand cri et avec des larmes, à celui qui voulait le préserver de la mort, il a été exaucé, à cause de son respect.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Lévitique 21, 10 ; Hébreux 2, 17',
+      la: 'Póntifex sacérdos magnus inter fratres suos, super cuius caput fusum est unctiónis óleum, et cuius manus in sacerdótio consecrátæ sunt, vestitúsque est sanctis véstibus : débuit per ómnia frátribus similári.\n℣. Ut miséricors fíeret, et fidélis póntifex ad Deum : ut repropitiáret delícta pópuli.',
+      fr: 'Le Pontife, grand prêtre parmi ses frères, sur la tête de qui l’huile d’onction a été répandue, dont les mains ont été consacrées pour le sacerdoce, et qui a été revêtu des vêtements saints, a dû être en tout semblable à ses frères.\n℣. Afin d’être auprès de Dieu un pontife miséricordieux et fidèle, pour expier les péchés du peuple.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Lévitique 21, 8',
+      la: 'Allelúia, allelúia.\n℣. Sacérdos sit sanctus, sicut et ego sanctus sum, Dóminus qui sanctífico vos. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Que le prêtre soit saint, comme moi aussi je suis saint, moi le Seigneur qui vous sanctifie. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 131, 8-10',
+      la: 'Surge, Dómine, in réquiem tuam : tu et arca sanctificatiónis tuæ.\n℣. Sacerdótes tui induántur iustítiam, et sancti tui exsúltent.\n℣. Propter David servum tuum, non avértas fáciem Christi tui.',
+      fr: 'Levez-vous, Seigneur, pour entrer dans votre repos, vous et l’arche de votre sainteté.\n℣. Que vos prêtres soient revêtus de justice, et que vos saints tressaillent de joie.\n℣. À cause de David, votre serviteur, ne repoussez pas la face de votre Christ.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Lévitique 21, 8 ; Jean 10, 14',
+        la: 'Allelúia, allelúia.\n℣. Sacérdos sit sanctus, sicut et ego sanctus sum, Dóminus qui sanctífico vos. Allelúia.\n℣. Ego sum pastor bonus : et cognósco oves meas, et cognóscunt me meæ. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Que le prêtre soit saint, comme moi aussi je suis saint, moi le Seigneur qui vous sanctifie. Alléluia.\n℣. Je suis le bon pasteur ; je connais mes brebis, et mes brebis me connaissent. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Jean 14, 15-21',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Ioánnem.',
+      titre_fr: 'Suite du saint Évangile selon saint Jean.',
+      la: 'In illo témpore : Dixit Iesus discípulis suis : Si dilígitis me, mandáta mea serváte. Et ego rogábo Patrem, et álium Paráclitum dabit vobis, ut máneat vobíscum in ætérnum, Spíritum veritátis, quem mundus non potest accípere, quia non videt eum, nec scit eum. Vos autem cognoscétis eum ; quia apud vos manébit, et in vobis erit. Non relínquam vos órphanos : véniam ad vos. Adhuc módicum, et mundus me iam non videt. Vos autem vidétis me, quia ego vivo, et vos vivétis. In illo die vos cognoscétis quia ego sum in Patre meo, et vos in me, et ego in vobis. Qui habet mandáta mea, et servat ea : ille est, qui díligit me. Qui autem díligit me, diligétur a Patre meo ; et ego díligam eum, et manifestábo ei meípsum.',
+      fr: 'En ce temps-là, Jésus dit à ses disciples : Si vous m’aimez, gardez mes commandements. Et moi, je prierai le Père, et il vous donnera un autre Paraclet, afin qu’il demeure éternellement avec vous : l’Esprit de vérité, que le monde ne peut recevoir, parce qu’il ne le voit pas, et qu’il ne le connaît pas. Mais vous, vous le connaîtrez, parce qu’il demeurera avec vous, et qu’il sera en vous. Je ne vous laisserai pas orphelins ; je viendrai à vous. Encore un peu de temps, et le monde ne me verra plus. Mais vous, vous me verrez, parce que je vis, et que vous vivrez. En ce jour-là, vous connaîtrez que je suis en mon Père, et vous en moi, et moi en vous. Celui qui a mes commandements et qui les garde, c’est celui-là qui m’aime. Or celui qui m’aime sera aimé de mon Père, et je l’aimerai aussi, et je me manifesterai à lui.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: '3 Esdras 5, 40',
+      la: 'Non participéntur sancta, donec exsúrgat póntifex in ostensiónem, et veritátem. ({T. P.} Allelúia.)',
+      fr: 'Qu’ils n’aient point part aux choses saintes, jusqu’à ce que se lève un pontife pour la manifestation et la vérité. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Tuæ nobis, Dómine, abundántia pietátis indúlgeat : ut per sacra múnera, quæ tibi reverénter offérimus, gratum maiestáti tuæ Pontíficem sanctæ matris Ecclésiæ regímini præésse gaudeámus.',
+      fr: 'Que l’abondance de votre bonté nous accorde, Seigneur, par les dons sacrés que nous vous offrons avec respect, la joie de voir un Pontife agréable à votre majesté à la tête du gouvernement de la sainte Église, notre mère.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Exode 29, 29-30',
+      la: 'Veste sancta utétur póntifex, qui fúerit constitútus, et ingrediétur tabernáculum testimónii, ut minístret in sanctuário. ({T. P.} Allelúia.)',
+      fr: 'Le pontife qui aura été établi portera le vêtement saint, et il entrera dans le tabernacle du témoignage, pour servir dans le sanctuaire. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Pretiósi Córporis et Sánguinis tui nos, Dómine, sacraménto reféctos, mirífica tuæ maiestátis grátia de illíus summi Pontíficis concessióne lætíficet : qui et plebem tuam virtútibus ínstruat, et fidélium mentes spirituálium arómatum odóre perfúndat :',
+      fr: 'Que la grâce admirable de votre majesté, Seigneur, nous réjouisse, nous que vous avez refaits par le sacrement de votre Corps et de votre Sang précieux, en nous accordant ce souverain Pontife, qui forme votre peuple aux vertus, et qui répande dans l’âme des fidèles l’odeur des parfums spirituels.',
+      conclusion: 'qui-vivis',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'votive-couronnement-du-pape',
+    titre_la: 'In die coronatiónis Papæ et in eius anniversário',
+    titre_fr: 'Messe votive du couronnement du Pape et de son anniversaire',
+    preface: 'commune',
+    rubrique: 'Le jour du couronnement et à son anniversaire. On dit le *Glória*.',
+    introit: {
+      reference: 'Ecclésiastique 45, 30 ; Psaume 131, 1',
+      la: 'Státuit ei Dóminus testaméntum pacis, et príncipem fecit eum : ut sit illi sacerdótii dígnitas in ætérnum. ({T. P.} Allelúia, allelúia.)\nPs. Meménto, Dómine, David : et omnis mansuetúdinis eius.\n℣. Glória Patri.',
+      fr: 'Le Seigneur a établi pour lui une alliance de paix, et l’a fait prince, afin que la dignité du sacerdoce lui appartienne à jamais. ({T. P.} Alléluia, alléluia.)\nPs. Souvenez-vous, Seigneur, de David et de toute sa douceur.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, ómnium fidélium pastor et rector, fámulum tuum N., quem pastórem Ecclésiæ tuæ præésse voluísti, propítius réspice : da ei, quǽsumus, verbo et exémplo, quibus præest, profícere ; ut ad vitam, una cum grege sibi crédito, pervéniat sempitérnam.',
+      fr: 'Ô Dieu, pasteur et guide de tous les fidèles, regardez avec bonté votre serviteur N., que vous avez voulu mettre comme pasteur à la tête de votre Église ; donnez-lui, nous vous en prions, d’être utile, par la parole et par l’exemple, à ceux qu’il gouverne ; afin qu’avec le troupeau qui lui est confié, il parvienne à la vie éternelle.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: '1 Pierre 1, 1-7',
+      titre_la: 'Léctio Epístolæ beáti Petri Apóstoli.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Pierre.',
+      la: 'Petrus Apóstolus Iesu Christi, eléctis ádvenis dispersiónis Ponti, Galátiæ, Cappadóciæ, Ásiæ, et Bithýniæ, secúndum præsciéntiam Dei Patris, in sanctificatiónem Spíritus, in obediéntiam, et aspersiónem sánguinis Iesu Christi : grátia vobis, et pax multiplicétur. Benedíctus Deus, et Pater Dómini nostri Iesu Christi, qui secúndum misericórdiam suam magnam regenerávit nos in spem vivam, per resurrectiónem Iesu Christi ex mórtuis, in hereditátem incorruptíbilem, et incontaminátam, et immarcescíbilem, conservátam in cælis in vobis, qui in virtúte Dei custodímini per fidem in salútem, parátam revelári in témpore novíssimo. In quo exsultábitis, módicum nunc si opórtet contristári in váriis tentatiónibus : ut probátio vestræ fídei multo pretiósior auro (quod per ignem probátur) inveniátur in laudem, et glóriam, et honórem, in revelatióne Iesu Christi Dómini nostri.',
+      fr: 'Pierre, apôtre de Jésus-Christ, aux élus étrangers et dispersés dans le Pont, la Galatie, la Cappadoce, l’Asie et la Bithynie, élus selon la prescience de Dieu le Père, pour recevoir la sanctification de l’Esprit, pour obéir à la foi et avoir part à l’aspersion du sang de Jésus-Christ. Que la grâce et la paix vous soient multipliées ! Béni soit le Dieu et le Père de Notre-Seigneur Jésus-Christ, qui, selon sa grande miséricorde, nous a régénérés pour une espérance vivante par la résurrection de Jésus-Christ d’entre les morts, pour un héritage qui ne peut ni se corrompre, ni se souiller, ni se flétrir, qui est réservé dans les cieux pour vous, qui êtes gardés par la puissance de Dieu, par la foi, pour le salut qui est prêt à être manifesté dans le dernier temps. Vous devez en être transportés de joie, supposé même qu’il faille que, pour un peu de temps, vous soyez attristés par diverses épreuves, afin que votre foi ainsi éprouvée, plus précieuse que l’or qu’on éprouve par le feu, tourne à votre louange, votre gloire et votre honneur, lorsque paraîtra Jésus-Christ, notre Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 106, 32 et 31',
+      la: 'Exáltent eum in ecclésia plebis : et in cáthedra seniórum laudent eum.\n℣. Confiteántur Dómino misericórdiæ eius, et mirabília eius fíliis hóminum.',
+      fr: 'Qu’on l’exalte dans l’assemblée du peuple, et qu’on le loue dans la chaire des anciens.\n℣. Que les miséricordes du Seigneur le louent, et ses merveilles envers les enfants des hommes.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Matthieu 16, 18',
+      la: 'Allelúia, allelúia.\n℣. Tu es Petrus, et super hanc petram ædificábo Ecclésiam meam. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Tu es Pierre, et sur cette pierre je bâtirai mon Église. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Matthieu 16, 18-19',
+      la: 'Tu es Petrus, et super hanc petram ædificábo Ecclésiam meam.\n℣. Et portæ ínferi non prævalébunt advérsus eam : et tibi dabo claves regni cælórum.\n℣. Quodcúmque ligáveris super terram, erit ligátum et in cælis.\n℣. Et quodcúmque sólveris super terram, erit solútum et in cælis.',
+      fr: 'Tu es Pierre, et sur cette pierre je bâtirai mon Église.\n℣. Et les portes de l’enfer ne prévaudront pas contre elle ; et je te donnerai les clefs du royaume des cieux.\n℣. Tout ce que tu lieras sur la terre sera lié aussi dans les cieux.\n℣. Et tout ce que tu délieras sur la terre sera délié aussi dans les cieux.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Psaume 106, 8 ; Matthieu 16, 18',
+        la: 'Allelúia, allelúia.\n℣. Confiteántur Dómino misericórdiæ eius, et mirabília eius fíliis hóminum. Allelúia.\n℣. Tu es Petrus, et super hanc petram ædificábo Ecclésiam meam. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Que les miséricordes du Seigneur le louent, et ses merveilles envers les enfants des hommes. Alléluia.\n℣. Tu es Pierre, et sur cette pierre je bâtirai mon Église. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Matthieu 16, 13-19',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Matthǽum.',
+      titre_fr: 'Suite du saint Évangile selon saint Matthieu.',
+      la: 'In illo témpore : Venit Iesus in partes Cæsaréæ Philíppi, et interrogábat discípulos suos, dicens : Quem dicunt hómines esse Fílium hóminis ? At illi dixérunt : Álii Ioánnem Baptístam, álii autem Elíam, álii vero Ieremíam, aut unum ex prophétis. Dicit illis Iesus : Vos autem quem me esse dícitis ? Respóndens Simon Petrus, dixit : Tu es Christus Fílius Dei vivi. Respóndens autem Iesus, dixit ei : Beátus es, Simon Bar Iona : quia caro et sanguis non revelávit tibi, sed Pater meus, qui in cælis est. Et ego dico tibi, quia tu es Petrus, et super hanc petram ædificábo Ecclésiam meam, et portæ ínferi non prævalébunt advérsus eam. Et tibi dabo claves regni cælórum. Et quodcúmque ligáveris super terram, erit ligátum et in cælis : et quodcúmque sólveris super terram, erit solútum et in cælis.',
+      fr: 'En ce temps-là, Jésus vint aux environs de Césarée de Philippe, et il interrogeait ses disciples, en disant : Que disent les hommes touchant le Fils de l’homme ? Ils lui répondirent : Les uns, qu’il est Jean-Baptiste ; les autres, Élie ; les autres, Jérémie, ou quelqu’un des prophètes. Jésus leur dit : Et vous, qui dites-vous que je suis ? Simon Pierre, prenant la parole, dit : Vous êtes le Christ, le Fils du Dieu vivant. Jésus lui répondit : Tu es bienheureux, Simon, fils de Jonas, parce que ce n’est pas la chair et le sang qui t’ont révélé cela, mais mon Père qui est dans les cieux. Et moi, je te dis que tu es Pierre, et que sur cette pierre je bâtirai mon Église, et les portes de l’enfer ne prévaudront point contre elle. Et je te donnerai les clefs du royaume des cieux ; et tout ce que tu lieras sur la terre sera lié aussi dans les cieux, et tout ce que tu délieras sur la terre sera délié aussi dans les cieux.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Matthieu 16, 18-19',
+      la: 'Tu es Petrus et super hanc petram ædificábo Ecclésiam meam : et portæ ínferi non prævalébunt advérsus eam : et tibi dabo claves regni cælórum. ({T. P.} Allelúia.)',
+      fr: 'Tu es Pierre, et sur cette pierre je bâtirai mon Église ; et les portes de l’enfer ne prévaudront pas contre elle ; et je te donnerai les clefs du royaume des cieux. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Oblátis, quǽsumus, Dómine, placáre munéribus : et fámulum tuum N., quem pastórem Ecclésiæ tuæ præésse voluísti, assídua protectióne gubérna.',
+      fr: 'Laissez-vous fléchir, Seigneur, nous vous en prions, par les dons qui vous sont offerts ; et gouvernez par une protection continuelle votre serviteur N., que vous avez voulu mettre comme pasteur à la tête de votre Église.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Matthieu 16, 18',
+      la: 'Tu es Petrus, et super hanc petram ædificábo Ecclésiam meam. ({T. P.} Allelúia.)',
+      fr: 'Tu es Pierre, et sur cette pierre je bâtirai mon Église. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Hæc nos, quǽsumus, Dómine, divíni sacraménti percéptio prótegat : et fámulum tuum N., quem pastórem Ecclésiæ tuæ præésse voluísti ; una cum commísso sibi grege, salvet semper, et múniat.',
+      fr: 'Que la réception de ce divin sacrement nous protège, nous vous en prions, Seigneur ; et qu’elle sauve toujours et fortifie votre serviteur N., que vous avez voulu mettre comme pasteur à la tête de votre Église, avec le troupeau qui lui est confié.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'votive-anniversaire-de-l-eveque',
+    titre_la: 'In anniversário Epíscopi',
+    titre_fr: 'Messe votive de l’anniversaire de l’évêque',
+    preface: 'commune',
+    rubrique: 'À l’anniversaire de l’élection, de la consécration ou de la translation de l’évêque diocésain, une fois l’an, au jour choisi par lui. On dit le *Glória*.',
+    introit: {
+      reference: 'Psaume 131, 9-10 et 1',
+      la: 'Sacerdótes tui, Dómine, índuant iustítiam, et sancti tui exsúltent : propter David servum tuum, non avértas fáciem Christi tui. ({T. P.} Allelúia, allelúia.)\nPs. Meménto, Dómine, David : et omnis mansuetúdinis eius.\n℣. Glória Patri.',
+      fr: 'Que vos prêtres, Seigneur, se revêtent de justice, et que vos saints tressaillent de joie ; à cause de David, votre serviteur, ne repoussez pas la face de votre Christ. ({T. P.} Alléluia, alléluia.)\nPs. Souvenez-vous, Seigneur, de David et de toute sa douceur.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, ómnium fidélium pastor et rector, fámulum tuum N., quem pastórem Ecclésiæ N. præésse voluísti, propítius réspice : da ei, quǽsumus, verbo et exémplo, quibus præest, profícere ; ut ad vitam, una cum grege sibi crédito, pervéniat sempitérnam.',
+      fr: 'Ô Dieu, pasteur et guide de tous les fidèles, regardez avec bonté votre serviteur N., que vous avez voulu mettre comme pasteur à la tête de l’Église de N. ; donnez-lui, nous vous en prions, d’être utile, par la parole et par l’exemple, à ceux qu’il gouverne ; afin qu’avec le troupeau qui lui est confié, il parvienne à la vie éternelle.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Hébreux 5, 1-4',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Hebrǽos.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Hébreux.',
+      la: 'Fratres : Omnis póntifex ex homínibus assúmptus, pro homínibus constitúitur in iis, quæ sunt ad Deum, ut ófferat dona, et sacrifícia pro peccátis : qui condolére possit iis, qui ignórant, et errant : quóniam et ipse circúmdatus est infirmitáte : et proptérea debet, quemádmodum pro pópulo, ita étiam et pro semetípso offérre pro peccátis. Nec quisquam sumit sibi honórem, sed qui vocátur a Deo, tamquam Aaron.',
+      fr: 'Mes frères, tout pontife pris d’entre les hommes est établi pour les hommes en ce qui regarde le culte de Dieu, afin qu’il offre des dons et des sacrifices pour les péchés ; il peut compatir à ceux qui sont dans l’ignorance et dans l’erreur, puisqu’il est lui-même environné de faiblesse, et c’est pour cela qu’il doit offrir, pour lui-même aussi bien que pour le peuple, des sacrifices pour les péchés. Et nul ne s’attribue à lui-même cet honneur ; mais on y est appelé de Dieu, comme Aaron.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 131, 16-17',
+      la: 'Sacerdótes eius índuam salutári : et sancti eius exsultatióne exsultábunt.\n℣. Illuc prodúcam cornu David : parávi lucérnam Christo meo.',
+      fr: 'Je revêtirai ses prêtres de salut, et ses saints tressailliront d’allégresse.\n℣. C’est là que je ferai paraître la puissance de David ; j’ai préparé une lampe à mon Christ.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 109, 4',
+      la: 'Allelúia, allelúia.\n℣. Iurávit Dóminus, et non pænitébit eum : Tu es sacérdos in ætérnum, secúndum órdinem Melchísedech. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Le Seigneur l’a juré, et il ne s’en repentira pas : Tu es prêtre pour l’éternité, selon l’ordre de Melchisédech. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 111, 1-3',
+      la: 'Beátus vir, qui timet Dóminum : in mandátis eius cupit nimis.\n℣. Potens in terra erit semen eius : generátio rectórum benedicétur.\n℣. Glória et divítiæ in domo eius : et iustítia eius manet in sǽculum sǽculi.',
+      fr: 'Heureux l’homme qui craint le Seigneur ; il mettra toutes ses délices dans ses commandements.\n℣. Sa postérité sera puissante sur la terre ; la race des justes sera bénie.\n℣. La gloire et les richesses sont dans sa maison, et sa justice demeure dans les siècles des siècles.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Psaume 109, 4 ; Ecclésiastique 45, 9',
+        la: 'Allelúia, allelúia.\n℣. Iurávit Dóminus, et non pænitébit eum : Tu es sacérdos in ætérnum, secúndum órdinem Melchísedech. Allelúia.\n℣. Amávit eum Dóminus, et ornávit eum : stolam glóriæ índuit eum. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Le Seigneur l’a juré, et il ne s’en repentira pas : Tu es prêtre pour l’éternité, selon l’ordre de Melchisédech. Alléluia.\n℣. Le Seigneur l’a aimé, et il l’a orné ; il l’a revêtu de la robe de gloire. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Marc 13, 33-37',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Marcum.',
+      titre_fr: 'Suite du saint Évangile selon saint Marc.',
+      la: 'In illo témpore : Dixit Iesus discípulis suis : Vidéte, vigiláte, et oráte : nescítis enim quando tempus sit. Sicut homo, qui péregre proféctus relíquit domum suam, et dedit servis suis potestátem cuiúsque óperis, et ianitóri præcépit ut vígilet. Vigiláte ergo, (nescítis enim quando dóminus domus véniat : sero, an média nocte, an galli cantu, an mane) ne cum vénerit repénte, invéniat vos dormiéntes. Quod autem vobis dico, ómnibus dico : Vigiláte.',
+      fr: 'En ce temps-là, Jésus dit à ses disciples : Prenez garde, veillez et priez, car vous ne savez quand ce temps viendra. Il en sera comme d’un homme qui, s’en allant au loin, laisse sa maison et remet l’autorité à ses serviteurs, marquant à chacun sa tâche, et ordonne au portier de veiller. Veillez donc, car vous ne savez pas quand viendra le maître de la maison, si ce sera le soir, ou au milieu de la nuit, ou au chant du coq, ou le matin ; de peur que, survenant tout à coup, il ne vous trouve endormis. Ce que je vous dis, je le dis à tous : Veillez.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 88, 25',
+      la: 'Véritas mea, et misericórdia mea cum ipso : et in nómine meo exaltábitur cornu eius. ({T. P.} Allelúia.)',
+      fr: 'Ma vérité et ma miséricorde sont avec lui ; et en mon nom sa puissance s’élèvera. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Oblátis, quǽsumus, Dómine, placáre munéribus : et fámulum tuum N., quem pastórem Ecclésiæ N. præésse voluísti, assídua protectióne gubérna.',
+      fr: 'Laissez-vous fléchir, Seigneur, nous vous en prions, par les dons qui vous sont offerts ; et gouvernez par une protection continuelle votre serviteur N., que vous avez voulu mettre comme pasteur à la tête de l’Église de N..',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Matthieu 24, 46-47',
+      la: 'Beátus servus, quem, cum vénerit dóminus, invénerit vigilántem : amen dico vobis, super ómnia bona sua constítuet eum. ({T. P.} Allelúia.)',
+      fr: 'Heureux le serviteur que le Seigneur, à son arrivée, trouvera veillant ; en vérité, je vous le dis, il l’établira sur tous ses biens. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Hæc nos, quǽsumus, Dómine, divíni sacraménti percéptio prótegat : et fámulum tuum N., quem pastórem Ecclésiæ N. præésse voluísti ; una cum commísso sibi grege, salvet semper, et múniat.',
+      fr: 'Que la réception de ce divin sacrement nous protège, nous vous en prions, Seigneur ; et qu’elle sauve toujours et fortifie votre serviteur N., que vous avez voulu mettre comme pasteur à la tête de l’Église de N., avec le troupeau qui lui est confié.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
     code: 'votive-epoux',
     titre_la: 'Pro sponsis',
     titre_fr: 'Messe votive pour les époux',
@@ -1493,6 +1828,231 @@ var MISSEL_PROPRE_VOTIVES = [
     }
   },
   {
+    code: 'votive-profession-des-religieux',
+    titre_la: 'In die professiónis religiosórum',
+    titre_fr: 'Messe votive du jour de la profession des religieux',
+    preface: 'commune',
+    rubrique: 'La couleur de cette messe est le blanc. On dit le *Glória*.',
+    introit: {
+      reference: 'Psaume 39, 8-9 et 2',
+      la: 'In cápite libri scriptum est de me ut fácerem voluntátem tuam, Deus meus, vólui, et legem tuam in médio cordis mei. ({T. P.} Allelúia, allelúia.)\nPs. Exspéctans exspectávi Dóminum, et inténdit mihi.\n℣. Glória Patri.',
+      fr: 'En tête du livre, il est écrit de moi que je dois faire votre volonté ; mon Dieu, je l’ai voulu, et votre loi est au milieu de mon cœur. ({T. P.} Alléluia, alléluia.)\nPs. J’ai attendu, attendu le Seigneur, et il s’est penché vers moi.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Omnípotens sempitérne Deus, qui fámulos tuos a mundi perículis eréptos, ad plénius sectánda Fílii tui vestígia vocáre dignátus es : præsta, quǽsumus ; ut propósitam sibi evangélicam perfectiónem consequántur.',
+      fr: 'Dieu tout-puissant et éternel, qui avez daigné arracher vos serviteurs aux dangers du monde, et les appeler à suivre plus pleinement les traces de votre Fils, faites, nous vous en prions, qu’ils atteignent la perfection évangélique qu’ils se sont proposée.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Philippiens 3, 7-14',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Philippénses.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Philippiens.',
+      la: 'Fratres : Quæ mihi fuérunt lucra, hæc arbitrátus sum propter Christum detriménta. Verúmtamen exístimo ómnia detriméntum esse, propter eminéntem sciéntiam Iesu Christi Dómini mei ; propter quem ómnia detriméntum feci, et árbitror ut stércora, ut Christum lucrifáciam, et invéniar in illo, non habens meam iustítiam, quæ ex lege est, sed illam, quæ ex fide est Christi Iesu ; quæ ex Deo est iustítia in fide ; ad cognoscéndum illum, et virtútem resurrectiónis eius, et societátem passiónum illíus ; configurátus morti eius ; si quo modo occúrram ad resurrectiónem, quæ est ex mórtuis. Non quod iam accéperim, aut iam perféctus sim ; sequor autem, si quo modo comprehéndam, in quo et comprehénsus sum a Christo Iesu. Fratres, ego me non árbitror comprehendísse. Unum autem, quæ quidem retro sunt oblivíscens, ad ea vero quæ sunt prióra exténdens meípsum, ad destinátum pérsequor, ad bravíum supérnæ vocatiónis Dei in Christo Iesu Dómino nostro.',
+      fr: 'Mes frères, les choses qui avaient été pour moi des gains, je les ai regardées comme une perte à cause du Christ. Et même je regarde toutes choses comme une perte, à cause de l’excellence de la connaissance de Jésus-Christ mon Seigneur, pour lequel j’ai renoncé à toutes choses, les regardant comme des ordures, afin de gagner le Christ, et d’être trouvé en lui, ayant, non pas ma justice, celle qui vient de la loi, mais celle qui naît de la foi au Christ Jésus, la justice qui vient de Dieu moyennant la foi, afin de le connaître, lui et la vertu de sa résurrection, et la participation à ses souffrances, en devenant conforme à sa mort, pour parvenir, si je le puis, à la résurrection d’entre les morts. Ce n’est pas que j’aie déjà reçu le prix, ou que je sois déjà parfait ; mais je le poursuis pour tâcher de le saisir, puisque j’ai été saisi moi-même par le Christ Jésus. Mes frères, je ne pense pas l’avoir atteint. Mais je fais une chose, oubliant ce qui est en arrière, et me portant vers ce qui est en avant, je cours vers le but, vers le prix auquel Dieu nous a appelés d’en haut dans le Christ Jésus, notre Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 65, 13-14 et 16',
+      la: 'Introíbo in domum tuam in holocáustis, reddam tibi vota mea, quæ distinxérunt lábia mea.\n℣. Veníte, audíte, et narrábo, omnes qui timétis Deum, quanta fecit ánimæ meæ.',
+      fr: 'J’entrerai dans votre maison avec des holocaustes ; je vous rendrai mes vœux, que mes lèvres ont prononcés.\n℣. Venez, écoutez, vous tous qui craignez Dieu, et je raconterai quelles grandes choses il a faites à mon âme.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Galates 6, 14',
+      la: 'Allelúia, allelúia.\n℣. Mihi absit gloriári, nisi in Cruce Dómini mei Iesu Christi, per quem mihi mundus crucifíxus est, et ego mundo. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Loin de moi la pensée de me glorifier, si ce n’est dans la Croix de mon Seigneur Jésus-Christ, par qui le monde est crucifié pour moi, et moi pour le monde. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 62, 2 ; 50, 12',
+      la: 'Deus, Deus meus, ad te de luce vígilo.\n℣. Sitívit in te ánima mea, quam multiplíciter tibi caro mea.\n℣. Cor mundum crea in me, Deus, et spíritum rectum ínnova in viscéribus meis.',
+      fr: 'Ô Dieu, mon Dieu, je veille et j’aspire à vous dès l’aurore.\n℣. Mon âme a eu soif de vous ; en combien de manières ma chair aussi a soif de vous !\n℣. Créez en moi un cœur pur, ô Dieu, et renouvelez un esprit droit au-dedans de moi.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Galates 6, 14 ; Psaume 132, 1',
+        la: 'Allelúia, allelúia.\n℣. Mihi absit gloriári nisi in Cruce Dómini nostri Iesu Christi, per quem mihi mundus crucifíxus est, et ego mundo. Allelúia.\n℣. Ecce quam bonum et quam iucúndum, habitáre fratres in unum. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Loin de moi la pensée de me glorifier, si ce n’est dans la Croix de notre Seigneur Jésus-Christ, par qui le monde est crucifié pour moi, et moi pour le monde. Alléluia.\n℣. Voyez comme il est bon et doux pour des frères d’habiter ensemble ! Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Marc 10, 17-21',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Marcum.',
+      titre_fr: 'Suite du saint Évangile selon saint Marc.',
+      la: 'In illo témpore : Cum egréssus esset Iesus in viam, procúrrens quidam, genu flexo ante eum, rogábat eum : Magíster bone, quid fáciam ut vitam ætérnam percípiam ? Iesus autem dixit ei : Quid me dicis bonum ? Nemo bonus, nisi unus Deus. Præcépta nosti : Ne adúlteres, ne occídas, ne furéris, ne falsum testimónium díxeris, ne fraudem féceris, honóra patrem tuum et matrem. At ille respóndens, ait illi : Magíster, hæc ómnia observávi a iuventúte mea. Iesus autem intúitus eum, diléxit eum, et dixit ei : Unum tibi deest : vade, quæcúmque habes vende, et da paupéribus, et habébis thesáurum in cælo, et veni, séquere me.',
+      fr: 'En ce temps-là, comme Jésus se mettait en chemin, quelqu’un accourut, et, fléchissant le genou devant lui, il lui demandait : Bon Maître, que ferai-je pour acquérir la vie éternelle ? Jésus lui dit : Pourquoi m’appelles-tu bon ? Personne n’est bon, si ce n’est Dieu seul. Tu connais les commandements : Ne commets pas l’adultère ; ne tue pas ; ne dérobe pas ; ne porte pas de faux témoignage ; ne fais tort à personne ; honore ton père et ta mère. Il lui répondit : Maître, j’ai observé toutes ces choses depuis ma jeunesse. Jésus, l’ayant regardé, l’aima, et lui dit : Il te manque une chose ; va, vends tout ce que tu as et donne-le aux pauvres, et tu auras un trésor dans le ciel ; puis viens et suis-moi.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: '1 Paralipomènes 29, 17-18',
+      la: 'Dómine Deus, in simplicitáte cordis mei lætus óbtuli univérsa : Deus Israël, custódi hanc voluntátem. ({T. P.} Allelúia.)',
+      fr: 'Seigneur Dieu, dans la simplicité de mon cœur, j’ai tout offert avec joie ; Dieu d’Israël, gardez cette volonté. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Famulórum tuórum, Dómine, sacrifícium benígnus accípias ; et tibi paupertátem, castitátem et obediéntiam vovéntes, tua caritáte confírmes.',
+      fr: 'Recevez avec bienveillance, Seigneur, le sacrifice de vos serviteurs ; et affermissez par votre charité ceux qui vous vouent la pauvreté, la chasteté et l’obéissance.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 33, 9',
+      la: 'Gustáte et vidéte, quóniam suávis est Dóminus ; beátus vir qui sperat in eo. ({T. P.} Allelúia.)',
+      fr: 'Goûtez et voyez combien le Seigneur est doux ; heureux l’homme qui espère en lui. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Pretióso córpore et sánguine Fílii tui refécti, te, Dómine, deprecámur ; ut qui sacra vota te inspiránte emisérunt, éadem te adiuvánte custódiant.',
+      fr: 'Refaits par le corps et le sang précieux de votre Fils, nous vous prions, Seigneur, que ceux qui ont prononcé, sous votre inspiration, les vœux sacrés, les gardent avec votre aide.',
+      conclusion: 'per-eundem',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'votive-profession-des-religieuses',
+    titre_la: 'In die professiónis religiosárum',
+    titre_fr: 'Messe votive du jour de la profession des religieuses',
+    preface: 'commune',
+    rubrique: 'La couleur de cette messe est le blanc. On dit le *Glória*.',
+    introit: {
+      reference: 'Psaume 44, 11-12 et 2',
+      la: 'Audi, fília, et vide, et inclína aurem tuam, et oblivíscere pópulum tuum et domum patris tui ; et concupíscet Rex decórem tuum. ({T. P.} Allelúia, allelúia.)\nPs. Eructávit cor meum verbum bonum : dico ego ópera mea Regi.\n℣. Glória Patri.',
+      fr: 'Écoutez, ma fille, et voyez, et prêtez l’oreille ; oubliez votre peuple et la maison de votre père ; et le Roi désirera votre beauté. ({T. P.} Alléluia, alléluia.)\nPs. De mon cœur a jailli une bonne parole ; je dis mes œuvres au Roi.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, qui has fámulas tuas, a sǽculi vanitáte convérsas, ad supérnæ vocatiónis bravíum accéndis : grátiam tuam eis infúnde ; ut, professiónis suæ mémores, quæ te inspiránte promíttunt, te auxiliánte perfíciant.',
+      fr: 'Ô Dieu, qui enflammez vos servantes, détournées de la vanité du siècle, du désir de la récompense à laquelle vous les appelez d’en haut, répandez en elles votre grâce ; afin que, se souvenant de leur profession, elles accomplissent par votre secours ce qu’elles promettent sous votre inspiration.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: '1 Corinthiens 7, 6-8, 25, 29-32 et 34',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Corínthios.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Corinthiens.',
+      la: 'Fratres : Hoc dico secúndum indulgéntiam, non secúndum impérium. Volo enim omnes vos esse sicut meípsum ; sed unusquísque próprium donum habet ex Deo, álius quidem sic, álius vero sic. Dico autem non nuptis, et víduis : Bonum est illis si sic permáneant, sicut et ego. De virgínibus autem præcéptum Dómini non hábeo ; consílium autem do, tamquam misericórdiam consecútus a Dómino, ut sim fidélis. Hoc ítaque dico, fratres : Tempus breve est ; réliquum est, ut et qui habent uxóres, tamquam non habéntes sint ; et qui flent, tamquam non flentes : et qui gaudent, tamquam non gaudéntes : et qui emunt, tamquam non possidéntes : et qui utúntur hoc mundo, tamquam non utántur : prǽterit enim figúra huius mundi. Volo autem vos sine sollicitúdine esse. Et múlier innúpta, et virgo cógitat quæ Dómini sunt, ut sit sancta córpore, et spíritu : in Christo Iesu Dómino nostro.',
+      fr: 'Mes frères, je dis cela par concession ; je n’en fais pas un ordre. Car je voudrais que vous fussiez tous comme moi ; mais chacun a reçu de Dieu son don particulier, l’un d’une manière, et l’autre d’une autre. Mais je dis à ceux qui ne sont pas mariés et aux veuves : Il leur est bon de demeurer ainsi, comme moi. Pour ce qui est des vierges, je n’ai pas de commandement du Seigneur ; mais je donne un conseil, comme ayant obtenu la miséricorde du Seigneur, afin d’être fidèle. Voici donc, frères, ce que je dis : Le temps est court ; ce qui reste à faire, c’est que ceux qui ont des femmes soient comme ne possédant pas ; et ceux qui pleurent, comme ne pleurant pas ; et ceux qui se réjouissent, comme ne se réjouissant pas ; et ceux qui achètent, comme ne possédant pas ; et ceux qui usent de ce monde, comme n’en usant pas ; car la figure de ce monde passe. Or je voudrais que vous fussiez sans inquiétude. De même la femme qui n’est pas mariée et la vierge pensent aux choses du Seigneur, afin d’être saintes de corps et d’esprit, dans le Christ Jésus, notre Seigneur.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 44, 2',
+      la: 'Regnum mundi et omnem ornátum sǽculi contémpsi, propter amórem Dómini mei Iesu Christi : quem vidi, quem amávi, in quem crédidi, quem diléxi.\n℣. Eructávit cor meum verbum bonum, dico ego ópera mea Regi.',
+      fr: 'J’ai méprisé le royaume du monde et toute la parure du siècle, pour l’amour de mon Seigneur Jésus-Christ, que j’ai vu, que j’ai aimé, en qui j’ai cru, que j’ai chéri.\n℣. De mon cœur a jailli une bonne parole ; je dis mes œuvres au Roi.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Cantique des cantiques 2, 16',
+      la: 'Allelúia, allelúia.\n℣. Diléctus meus mihi, et ego illi, qui páscitur inter lília. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Mon bien-aimé est à moi, et je suis à lui, qui fait paître son troupeau parmi les lis. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 26, 7-9',
+      la: 'Exáudi, Dómine, vocem meam, qua clamávi ad te ; miserére mei et exáudi me.\n℣. Tibi dixit cor meum, exquisívit te fácies mea, fáciem tuam, Dómine, requíram.\n℣. Adiútor meus esto ; ne derelínquas me, neque despícias me, Deus salutáris meus.',
+      fr: 'Exaucez, Seigneur, ma voix, qui a crié vers vous ; ayez pitié de moi, et exaucez-moi.\n℣. Mon cœur vous a parlé, mon visage vous a cherché ; je chercherai, Seigneur, votre visage.\n℣. Soyez mon aide ; ne m’abandonnez pas, et ne me méprisez pas, ô Dieu, mon Sauveur.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Cantique des cantiques 2, 16 ; Psaume 83, 5',
+        la: 'Allelúia, allelúia.\n℣. Diléctus meus mihi, et ego illi, qui páscitur inter lília. Allelúia.\n℣. Beáti qui hábitant in domo tua, Dómine ; in sǽcula sæculórum laudábunt te. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Mon bien-aimé est à moi, et je suis à lui, qui fait paître son troupeau parmi les lis. Alléluia.\n℣. Heureux ceux qui habitent dans votre maison, Seigneur ; ils vous loueront dans les siècles des siècles. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Matthieu 25, 1-13',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Matthǽum.',
+      titre_fr: 'Suite du saint Évangile selon saint Matthieu.',
+      la: 'In illo témpore : Dixit Iesus discípulis suis parábolam hanc : Símile erit regnum cælórum decem virgínibus : quæ accipiéntes lámpades suas, exiérunt óbviam sponso, et sponsæ. Quinque autem ex eis erant fátuæ, et quinque prudéntes : sed quinque fátuæ, accéptis lampádibus, non sumpsérunt óleum secum : prudéntes vero accepérunt óleum in vasis suis cum lampádibus. Moram autem faciénte sponso, dormitavérunt omnes, et dormiérunt. Média autem nocte clamor factus est : Ecce sponsus venit, exíte óbviam ei. Tunc surrexérunt omnes vírgines illæ, et ornavérunt lámpades suas. Fátuæ autem sapiéntibus dixérunt : Date nobis de óleo vestro : quia lámpades nostræ exstinguúntur. Respondérunt prudéntes, dicéntes : Ne forte non suffíciat nobis, et vobis, ite pótius ad vendéntes, et émite vobis. Dum autem irent émere, venit sponsus : et quæ parátæ erant, intravérunt cum eo ad núptias, et clausa est iánua. Novíssime vero véniunt et réliquæ vírgines, dicéntes : Dómine, Dómine, áperi nobis. At ille respóndens, ait : Amen dico vobis, néscio vos. Vigiláte ítaque, quia nescítis diem, neque horam.',
+      fr: 'En ce temps-là, Jésus dit à ses disciples cette parabole : Le royaume des cieux sera semblable à dix vierges qui, ayant pris leurs lampes, allèrent au-devant de l’époux et de l’épouse. Or, cinq d’entre elles étaient folles, et cinq étaient sages. Les cinq folles, ayant pris leurs lampes, ne prirent pas d’huile avec elles ; mais les sages prirent de l’huile dans leurs vases avec leurs lampes. L’époux tardant à venir, elles s’assoupirent toutes, et s’endormirent. Mais, au milieu de la nuit, un cri se fit entendre : Voici l’époux qui vient ; allez au-devant de lui. Alors toutes ces vierges se levèrent, et préparèrent leurs lampes. Mais les folles dirent aux sages : Donnez-nous de votre huile, car nos lampes s’éteignent. Les sages leur répondirent : De peur qu’il n’y en ait pas assez pour nous et pour vous, allez plutôt chez ceux qui en vendent, et achetez-en pour vous. Mais pendant qu’elles allaient en acheter, l’époux vint, et celles qui étaient prêtes entrèrent avec lui aux noces, et la porte fut fermée. Enfin les autres vierges viennent aussi, en disant : Seigneur, Seigneur, ouvrez-nous. Mais il leur répondit : En vérité, je vous le dis, je ne vous connais point. Veillez donc, parce que vous ne savez ni le jour ni l’heure.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 115, 16-17',
+      la: 'Dirupísti, Dómine, víncula mea ; tibi sacrificábo hóstiam laudis, et nomen Dómini invocábo. ({T. P.} Allelúia.)',
+      fr: 'Vous avez rompu mes liens, Seigneur ; je vous sacrifierai une hostie de louange, et j’invoquerai le nom du Seigneur. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Súscipe, quǽsumus, Dómine, oblatiónem nostram ; et has fámulas tuas, quæ se maiestáti tuæ in paupertáte, castitáte, obediéntia dévovent, benígnus áspice, et ad prǽmia futúra dispóne.',
+      fr: 'Recevez, nous vous en prions, Seigneur, notre oblation ; et regardez avec bienveillance vos servantes, qui se vouent à votre majesté dans la pauvreté, la chasteté et l’obéissance, et disposez-les aux récompenses futures.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 72, 28',
+      la: 'Mihi autem adhærére Deo bonum est, pónere in Dómino Deo spem meam. ({T. P.} Allelúia.)',
+      fr: 'Pour moi, il m’est bon de m’attacher à Dieu, de mettre mon espérance dans le Seigneur Dieu. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Deus, qui ómnia pro te in hoc sǽculo relinquéntibus ætérnum in cælis prǽparas habitáculum : confírma corda famulárum tuárum, et concéde ; ut ad cæléstes Agni núptias perveníre mereántur.',
+      fr: 'Ô Dieu, qui préparez dans les cieux une demeure éternelle à ceux qui quittent tout pour vous en ce monde, affermissez les cœurs de vos servantes, et accordez-leur de parvenir aux noces célestes de l’Agneau.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
     code: 'votive-vocations',
     titre_la: 'Ad vocatiónes ecclesiásticas peténdas',
     titre_fr: 'Messe votive pour demander des vocations ecclésiastiques',
@@ -1597,6 +2157,230 @@ var MISSEL_PROPRE_VOTIVES = [
     postcommunion: {
       la: 'Cæléstibus repléti mystériis, quǽsumus, omnípotens Deus ; ut minístros tuos et número áugeas et caritáte sanctífices.',
       fr: 'Comblés des mystères célestes, nous vous prions, Dieu tout-puissant, d’accroître le nombre de vos ministres et de les sanctifier par la charité.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'votive-garder-les-vocations',
+    titre_la: 'Ad vocatiónes ecclesiásticas servándas',
+    titre_fr: 'Messe votive pour garder les vocations ecclésiastiques',
+    preface: 'commune',
+    rubrique: 'La couleur de cette messe est le blanc.',
+    introit: {
+      reference: 'Psaume 104, 3-4 et 1',
+      la: 'Lætétur cor quæréntium Dóminum : quǽrite Dóminum et confirmámini : quǽrite fáciem eius semper. ({T. P.} Allelúia, allelúia.)\nPs. Confitémini Dómino et invocáte nomen eius : annuntiáte inter gentes ópera eius.\n℣. Glória Patri.',
+      fr: 'Que se réjouisse le cœur de ceux qui cherchent le Seigneur ; cherchez le Seigneur, et soyez affermis ; cherchez toujours son visage. ({T. P.} Alléluia, alléluia.)\nPs. Rendez gloire au Seigneur et invoquez son nom ; annoncez ses œuvres parmi les nations.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Éxcita, Dómine, in Ecclésia tua spíritum pietátis et fortitúdinis ; qui dignos altáribus tuis minístros, et verbi tui strénuos assertóres effíciat.',
+      fr: 'Réveillez, Seigneur, dans votre Église l’esprit de piété et de force, qui forme de dignes ministres pour vos autels, et d’intrépides défenseurs de votre parole.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: '1 Jean 2, 14-17',
+      titre_la: 'Léctio Epístolæ beáti Ioánnis Apóstoli.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Jean.',
+      la: 'Caríssimi : Scribo vobis, iúvenes, quóniam fortes estis, et verbum Dei manet in vobis, et vicístis malígnum. Nolíte dilígere mundum, neque ea quæ in mundo sunt. Si quis díligit mundum, non est cáritas Patris in eo : quóniam omne, quod est in mundo, concupiscéntia carnis est, et concupiscéntia oculórum, et supérbia vitæ : quæ non est ex Patre, sed ex mundo est. Et mundus transit et concupiscéntia eius. Qui autem facit voluntátem Dei, manet in ætérnum.',
+      fr: 'Mes bien-aimés, je vous écris, jeunes gens, parce que vous êtes forts, que la parole de Dieu demeure en vous, et que vous avez vaincu le malin. N’aimez pas le monde, ni les choses qui sont dans le monde. Si quelqu’un aime le monde, l’amour du Père n’est point en lui, car tout ce qui est dans le monde est concupiscence de la chair, et concupiscence des yeux, et orgueil de la vie ; et cela ne vient pas du Père, mais du monde. Or le monde passe, et sa concupiscence avec lui ; mais celui qui fait la volonté de Dieu demeure éternellement.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 72, 24 et 1',
+      la: 'Tenuísti manum déxteram meam, et in voluntáte tua deduxísti me, et cum glória suscepísti me.\n℣. Quam bonus Israël Deus, his qui recto sunt corde !',
+      fr: 'Vous avez tenu ma main droite, et vous m’avez conduit selon votre volonté, et vous m’avez reçu avec gloire.\n℣. Que Dieu est bon pour Israël, pour ceux qui ont le cœur droit !',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 51, 10',
+      la: 'Allelúia, allelúia.\n℣. Ego sicut olíva fructífera in domo Dei ; sperávi in misericórdia Dei in ætérnum et in sǽculum sǽculi. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Pour moi, je suis comme un olivier fertile dans la maison de Dieu ; j’ai espéré dans la miséricorde de Dieu éternellement et dans les siècles des siècles. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 23, 3-5',
+      la: 'Quis ascéndet in montem Dómini, aut quis stabit in loco sancto eius ?\n℣. Ínnocens mánibus et mundo corde, qui non accépit in vano ánimam suam, nec iurávit in dolo próximo suo.\n℣. Hic accípiet benedictiónem a Dómino, et misericórdiam a Deo salutári suo.',
+      fr: 'Qui montera sur la montagne du Seigneur, ou qui se tiendra dans son lieu saint ?\n℣. Celui dont les mains sont innocentes et le cœur pur, qui n’a pas reçu son âme en vain, ni fait à son prochain un serment trompeur.\n℣. Celui-là recevra la bénédiction du Seigneur, et la miséricorde de Dieu, son Sauveur.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Psaume 51, 10 ; 65, 16',
+        la: 'Allelúia, allelúia.\n℣. Ego sicut olíva fructífera in domo Dei ; sperávi in misericórdia Dei in ætérnum et in sǽculum sǽculi. Allelúia.\n℣. Veníte, audíte, et narrábo, omnes qui timétis Deum, quanta fecit ánimæ meæ. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Pour moi, je suis comme un olivier fertile dans la maison de Dieu ; j’ai espéré dans la miséricorde de Dieu éternellement et dans les siècles des siècles. Alléluia.\n℣. Venez, écoutez, vous tous qui craignez Dieu, et je raconterai quelles grandes choses il a faites à mon âme. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Jean 15, 1-9',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Ioánnem.',
+      titre_fr: 'Suite du saint Évangile selon saint Jean.',
+      la: 'In illo témpore : Dixit Iesus discípulis suis : Ego sum vitis vera : et Pater meus agrícola est. Omnem pálmitem in me non feréntem fructum tollet eum : et omnem, qui fert fructum, purgábit eum, ut fructum plus áfferat. Iam vos mundi estis propter sermónem, quem locútus sum vobis. Manéte in me : et ego in vobis. Sicut palmes non potest ferre fructum a semetípso, nisi mánserit in vite : sic nec vos, nisi in me manséritis. Ego sum vitis, vos pálmites : qui manet in me, et ego in eo, hic fert fructum multum ; quia sine me nihil potéstis fácere. Si quis in me non mánserit, mittétur foras sicut palmes, et aréscet, et cólligent eum, et in ignem mittent, et ardet. Si manséritis in me, et verba mea in vobis mánserint : quodcúmque voluéritis petétis, et fiet vobis. In hoc clarificátus est Pater meus, ut fructum plúrimum afferátis, et efficiámini mei discípuli. Sicut diléxit me Pater, et ego diléxi vos. Manéte in dilectióne mea.',
+      fr: 'En ce temps-là, Jésus dit à ses disciples : Je suis la vraie vigne, et mon Père est le vigneron. Tout sarment qui ne porte pas de fruit en moi, il le retranchera ; et tout sarment qui porte du fruit, il l’émondera, afin qu’il porte plus de fruit. Vous êtes déjà purs, à cause de la parole que je vous ai annoncée. Demeurez en moi, et je demeurerai en vous. Comme le sarment ne peut de lui-même porter du fruit, s’il ne demeure attaché au cep, ainsi vous ne le pouvez pas non plus, si vous ne demeurez en moi. Je suis la vigne, vous êtes les sarments. Celui qui demeure en moi, et moi en lui, porte beaucoup de fruit ; car, sans moi, vous ne pouvez rien faire. Si quelqu’un ne demeure pas en moi, il sera jeté dehors comme le sarment, et il séchera ; puis on le ramassera, et on le jettera au feu, et il brûlera. Si vous demeurez en moi, et que mes paroles demeurent en vous, vous demanderez tout ce que vous voudrez, et cela vous sera accordé. En ceci mon Père sera glorifié, que vous portiez beaucoup de fruit, et que vous deveniez mes disciples. Comme le Père m’a aimé, je vous ai aussi aimés. Demeurez dans mon amour.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 91, 2',
+      la: 'Bonum est confitéri Dómino, et psállere nómini tuo, Altíssime. ({T. P.} Allelúia.)',
+      fr: 'Il est bon de louer le Seigneur, et de chanter votre nom, ô Très-Haut. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Plebis tuæ, quǽsumus, Dómine, preces et múnera benígnus inténde ; ut dispensatóres mysteriórum tuórum multiplicéntur, et in amóre tuo iúgiter persevérent.',
+      fr: 'Regardez avec bienveillance, nous vous en prions, Seigneur, les prières et les dons de votre peuple ; afin que les dispensateurs de vos mystères se multiplient, et qu’ils persévèrent sans cesse dans votre amour.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Jean 17, 11 et 17',
+      la: 'Pater sancte, serva eos in nómine tuo, quos dedísti mihi, ut sint unum, sicut et nos : sanctífica eos in veritáte. ({T. P.} Allelúia.)',
+      fr: 'Père saint, gardez en votre nom ceux que vous m’avez donnés, afin qu’ils soient un comme nous ; sanctifiez-les dans la vérité. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Fac nos, quǽsumus, Dómine, recensítis mystériis respiráre ; et quos minístros Redemptiónis elégeris, imménsæ tuæ caritáti pura mente servíre.',
+      fr: 'Faites, nous vous en prions, Seigneur, que nous reprenions vie par les mystères que nous avons célébrés, et que ceux que vous aurez choisis comme ministres de la Rédemption servent d’un cœur pur votre immense charité.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'votive-vocations-religieuses',
+    titre_la: 'Ad vocatiónes religiósas peténdas et fovéndas',
+    titre_fr: 'Messe votive pour demander et soutenir les vocations religieuses',
+    preface: 'commune',
+    rubrique: 'La couleur de cette messe est le blanc.',
+    introit: {
+      reference: 'Psaume 79, 15-16 et 2',
+      la: 'Réspice de cælo et vide, et vísita víneam istam : et pérfice eam, quam plantávit déxtera tua. ({T. P.} Allelúia, allelúia.)\nPs. Qui regis Israël, inténde, qui dedúcis velut ovem Ioseph.\n℣. Glória Patri.',
+      fr: 'Regardez du haut du ciel, et voyez, et visitez cette vigne ; et achevez-la, elle que votre droite a plantée. ({T. P.} Alléluia, alléluia.)\nPs. Vous qui gouvernez Israël, soyez attentif, vous qui conduisez Joseph comme une brebis.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Famíliam tuam, quǽsumus, Dómine, propítius réspice et nova prole semper amplífica : ut et fílios suos ad propósitam sanctitátem perdúcere, et aliórum salútem efficáciter váleat procuráre.',
+      fr: 'Regardez avec bonté, nous vous en prions, Seigneur, votre famille, et accroissez-la toujours d’une postérité nouvelle ; afin qu’elle puisse conduire ses enfants à la sainteté qu’ils se sont proposée, et travailler efficacement au salut des autres.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Éphésiens 4, 1-6 et 23-24',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Ephésios.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Éphésiens.',
+      la: 'Fratres : Óbsecro vos ego vinctus in Dómino, ut digne ambulétis vocatióne, qua vocáti estis, cum omni humilitáte, et mansuetúdine, cum patiéntia, supportántes ínvicem in caritáte, sollíciti serváre unitátem spíritus in vínculo pacis. Unum corpus, et unus spíritus, sicut vocáti estis in una spe vocatiónis vestræ. Unus Dóminus, una fides, unum baptísma. Unus Deus, et Pater ómnium, qui est super omnes, et per ómnia, et in ómnibus nobis. Renovámini autem spíritu mentis vestræ, et indúite novum hóminem, qui secúndum Deum creátus est in iustítia et sanctitáte veritátis.',
+      fr: 'Mes frères, je vous conjure, moi prisonnier dans le Seigneur, de marcher d’une manière digne de la vocation à laquelle vous avez été appelés : en toute humilité et douceur, avec patience, vous supportant les uns les autres avec charité, vous efforçant de conserver l’unité de l’esprit dans le lien de la paix. Il y a un seul corps et un seul esprit, comme vous avez été appelés à une seule espérance par votre vocation. Il y a un seul Seigneur, une seule foi, un seul baptême. Il y a un seul Dieu et Père de tous, qui est au-dessus de tous, qui agit par tous, et qui réside en nous tous. Renouvelez-vous quant à l’esprit de votre intelligence, et revêtez l’homme nouveau, créé selon Dieu dans la justice et la sainteté de la vérité.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 99, 2-3',
+      la: 'Servíte Dómino in lætítia, introíte in conspéctum eius in exsultatióne.\n℣. Scitóte quóniam Dóminus ipse est Deus, ipse fecit nos et non ipsi nos.',
+      fr: 'Servez le Seigneur dans la joie ; entrez en sa présence avec allégresse.\n℣. Sachez que le Seigneur lui-même est Dieu ; c’est lui qui nous a faits, et non pas nous.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 113, 15',
+      la: 'Allelúia, allelúia.\n℣. Benedícti vos a Dómino, qui fecit cælum et terram. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Soyez bénis du Seigneur, qui a fait le ciel et la terre. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 121, 6, 8-9',
+      la: 'Rogáte quæ ad pacem sunt Ierúsalem, et abundántia diligéntibus te.\n℣. Propter fratres meos et próximos meos loquébar pacem de te.\n℣. Propter domum Dómini Dei nostri quæsívi bona tibi.',
+      fr: 'Demandez ce qui est pour la paix de Jérusalem ; et que l’abondance soit à ceux qui vous aiment.\n℣. À cause de mes frères et de mes proches, je parlais de paix à votre sujet.\n℣. À cause de la maison du Seigneur, notre Dieu, j’ai cherché votre bien.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Psaume 113, 15 ; 32, 12',
+        la: 'Allelúia, allelúia.\n℣. Benedícti vos a Dómino, qui fecit cælum et terram. Allelúia.\n℣. Beáta gens, cuius est Dóminus Deus, pópulus quem elégit in hereditátem sibi. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Soyez bénis du Seigneur, qui a fait le ciel et la terre. Alléluia.\n℣. Heureuse la nation dont le Seigneur est le Dieu, le peuple qu’il a choisi pour son héritage ! Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Luc 9, 57-62',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Ambulántibus discípulis in via, dixit quidam ad Iesum : Sequar te quocúmque íeris. Dixit illi Iesus : Vulpes fóveas habent, et vólucres cæli nidos ; Fílius autem hóminis non habet ubi caput reclínet. Ait autem ad álterum : Séquere me. Ille autem dixit : Dómine, permítte mihi primum ire, et sepelíre patrem meum. Dixítque ei Iesus : Sine ut mórtui sepéliant mórtuos suos ; tu autem vade, et annúntia regnum Dei. Et ait alter : Sequar te, Dómine, sed permítte mihi primum renuntiáre his quæ domi sunt. Ait ad illum Iesus : Nemo mittens manum suam ad arátrum, et respíciens retro, aptus est regno Dei.',
+      fr: 'En ce temps-là, tandis que les disciples étaient en chemin, quelqu’un dit à Jésus : Je vous suivrai partout où vous irez. Jésus lui répondit : Les renards ont des tanières, et les oiseaux du ciel des nids ; mais le Fils de l’homme n’a pas où reposer sa tête. Il dit à un autre : Suis-moi. Mais celui-ci répondit : Seigneur, permettez-moi d’aller d’abord ensevelir mon père. Et Jésus lui dit : Laisse les morts ensevelir leurs morts ; pour toi, va et annonce le royaume de Dieu. Un autre dit : Seigneur, je vous suivrai ; mais permettez-moi d’abord de disposer de ce qui est dans ma maison. Jésus lui dit : Quiconque met la main à la charrue et regarde en arrière, n’est pas propre au royaume de Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 42, 4',
+      la: 'Introíbo ad altáre Dei : ad Deum qui lætíficat iuventútem meam. ({T. P.} Allelúia.)',
+      fr: 'J’irai vers l’autel de Dieu, vers Dieu qui réjouit ma jeunesse. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Sacrifícium nostræ devotiónis, quod tibi, Dómine, offérimus, benígnus assúme ; ut família tua fidéliter tibi servíre mereátur, et nova semper accípiat increménta.',
+      fr: 'Recevez avec bienveillance, Seigneur, le sacrifice de notre dévotion, que nous vous offrons ; afin que votre famille mérite de vous servir fidèlement, et qu’elle reçoive toujours de nouveaux accroissements.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 132, 1 et 3',
+      la: 'Ecce quam bonum et quam iucúndum habitáre fratres in unum ; quóniam illic mandávit Dóminus benedictiónem. ({T. P.} Allelúia.)',
+      fr: 'Voyez comme il est bon et doux pour des frères d’habiter ensemble ; car c’est là que le Seigneur a envoyé sa bénédiction. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Huius, Dómine, virtúte sacraménti, da nobis, quǽsumus, perseverántem in tua voluntáte famulátum ; ut in diébus nostris, et mérito et número, família tibi sérviens augeátur.',
+      fr: 'Par la vertu de ce sacrement, Seigneur, donnez-nous, nous vous en prions, de vous servir avec persévérance dans votre volonté ; afin que, de nos jours, la famille qui vous sert croisse en mérite et en nombre.',
       conclusion: 'per-dominum',
       origine_texte: 'source',
       origine_fr: 'claude',
@@ -1728,6 +2512,117 @@ var MISSEL_PROPRE_VOTIVES = [
     }
   },
   {
+    code: 'votive-defense-de-l-eglise',
+    titre_la: 'Pro Ecclésiæ defensióne',
+    titre_fr: 'Messe votive pour la défense de l’Église',
+    preface: 'commune',
+    introit: {
+      reference: 'Psaume 43, 23-26 et 2',
+      la: 'Exsúrge, quare obdórmis, Dómine ? exsúrge, et ne repéllas in finem : quare fáciem tuam avértis ? oblivísceris tribulatiónem nostram ? Adhǽsit in terra venter noster : exsúrge, Dómine, ádiuva nos, et líbera nos. ({T. P.} Allelúia, allelúia.)\nPs. Deus, áuribus nostris audívimus : patres nostri annuntiavérunt nobis.\n℣. Glória Patri.',
+      fr: 'Levez-vous ; pourquoi dormez-vous, Seigneur ? Levez-vous, et ne nous rejetez pas à jamais. Pourquoi détournez-vous votre face ? Oubliez-vous notre tribulation ? Notre ventre est collé à la terre ; levez-vous, Seigneur, aidez-nous, et délivrez-nous. ({T. P.} Alléluia, alléluia.)\nPs. Ô Dieu, nous avons entendu de nos oreilles ; nos pères nous ont raconté.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Omnípotens sempitérne Deus, in cuius manu sunt ómnium potestátes, et ómnium iura regnórum : réspice in auxílium Christianórum ; ut gentes paganórum, quæ in sua feritáte confídunt, déxteræ tuæ poténtia conterántur.',
+      fr: 'Dieu tout-puissant et éternel, dans la main de qui sont les pouvoirs de tous les hommes et les droits de tous les royaumes, regardez, et venez au secours des chrétiens ; afin que les nations païennes, qui mettent leur confiance dans leur férocité, soient écrasées par la puissance de votre droite.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Esther 13, 8-11 et 15-17',
+      titre_la: 'Léctio libri Esther.',
+      titre_fr: 'Lecture du livre d’Esther.',
+      la: 'In diébus illis : Orávit Mardochǽus ad Dóminum, dicens : Dómine, Dómine Rex omnípotens, in ditióne enim tua cuncta sunt pósita, et non est qui possit tuæ resístere voluntáti, si decréveris salváre Israël. Tu fecísti cælum et terram, et quidquid cæli ámbitu continétur. Dóminus ómnium es, nec est qui resístat maiestáti tuæ. Et nunc, Dómine Rex Deus Abraham, miserére pópuli tui, quia volunt nos inimíci nostri pérdere, et hereditátem tuam delére. Ne despícias partem tuam, quam redemísti tibi de Ægýpto. Exáudi deprecatiónem meam, et propítius esto sorti et funículo tuo, et convérte luctum nostrum in gáudium, ut vivéntes laudémus nomen tuum, Dómine, et ne claudas ora te canéntium, Dómine Deus noster.',
+      fr: 'En ces jours-là, Mardochée pria le Seigneur, en disant : Seigneur, Seigneur, roi tout-puissant, toutes choses sont soumises à votre pouvoir, et nul ne peut résister à votre volonté, si vous avez résolu de sauver Israël. Vous avez fait le ciel et la terre, et tout ce qui est contenu dans l’enceinte du ciel. Vous êtes le Seigneur de toutes choses, et nul ne peut résister à votre majesté. Maintenant donc, Seigneur roi, Dieu d’Abraham, ayez pitié de votre peuple, parce que nos ennemis veulent nous perdre et détruire votre héritage. Ne méprisez pas ce peuple qui est votre partage, que vous avez racheté de l’Égypte pour vous. Exaucez ma prière, et soyez propice à une nation qui est votre part et votre héritage, et changez, Seigneur, notre deuil en joie, afin que pendant notre vie nous glorifiions votre nom, Seigneur, et ne fermez pas la bouche de ceux qui vous louent, Seigneur notre Dieu.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 82, 19 et 14',
+      la: 'Sciant gentes, quóniam nomen tibi Deus : tu solus Altíssimus super omnem terram.\n℣. Deus meus, pone illos ut rotam, et sicut stípulam ante fáciem venti.',
+      fr: 'Que les nations sachent que votre nom est Dieu ; vous seul êtes le Très-Haut sur toute la terre.\n℣. Mon Dieu, rendez-les semblables à une roue, et à la paille au souffle du vent.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 79, 3',
+      la: 'Allelúia, allelúia.\n℣. Éxcita, Dómine, poténtiam tuam, et veni : ut salvos fácias nos. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Réveillez, Seigneur, votre puissance, et venez, pour nous sauver. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 78, 9-11',
+      la: 'Ádiuva nos, Deus salutáris noster : et propter honórem nóminis tui, Dómine, líbera nos : et propítius esto peccátis nostris, propter nomen tuum.\n℣. Ne quando dicant gentes : Ubi est Deus eórum ? et innotéscat in natiónibus coram óculis nostris.\n℣. Víndica sánguinem servórum tuórum, qui effúsus est : intret in conspéctu tuo gémitus compeditórum.',
+      fr: 'Aidez-nous, ô Dieu notre Sauveur ; et pour l’honneur de votre nom, Seigneur, délivrez-nous ; et soyez propice à nos péchés, à cause de votre nom.\n℣. De peur que les nations ne disent : Où est leur Dieu ? et qu’il se fasse connaître parmi les nations, devant nos yeux.\n℣. Vengez le sang de vos serviteurs, qui a été répandu ; que le gémissement des captifs parvienne en votre présence.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Psaume 79, 3 ; 79, 15-16',
+        la: 'Allelúia, allelúia.\n℣. Éxcita, Dómine, poténtiam tuam, et veni : ut salvos fácias nos. Allelúia.\n℣. Deus virtútum, convértere, réspice de cælo, et vide, et vísita víneam istam : et pérfice eam, quam plantávit déxtera tua. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Réveillez, Seigneur, votre puissance, et venez, pour nous sauver. Alléluia.\n℣. Dieu des armées, revenez, regardez du haut du ciel, et voyez, et visitez cette vigne ; et achevez-la, elle que votre droite a plantée. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Luc 11, 5-13',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Dixit Iesus discípulis suis : Quis vestrum habébit amícum, et ibit ad illum média nocte, et dicet illi : Amíce, cómmoda mihi tres panes, quóniam amícus meus venit de via ad me, et non hábeo, quod ponam ante illum : et ille deíntus respóndens, dicat : Noli mihi moléstus esse, iam óstium clausum est, et púeri mei mecum sunt in cubíli, non possum súrgere, et dare tibi. Et si ille perseveráverit pulsans : dico vobis, et si non dabit illi surgens eo quod amícus eius sit, propter improbitátem tamen eius surget, et dabit illi quotquot habet necessários. Et ego dico vobis : Pétite, et dábitur vobis : quǽrite, et inveniétis : pulsáte, et aperiétur vobis. Omnis enim qui petit, áccipit : et qui quærit, ínvenit : et pulsánti aperiétur. Quis autem ex vobis patrem petit panem : numquid lápidem dabit illi ? Aut piscem : numquid pro pisce serpéntem dabit illi ? Aut si petíerit ovum : numquid pórriget illi scorpiónem ? Si ergo vos cum sitis mali, nostis bona data dare fíliis vestris : quanto magis Pater vester de cælo dabit spíritum bonum peténtibus se ?',
+      fr: 'En ce temps-là, Jésus dit à ses disciples : Si l’un de vous a un ami, et qu’il aille le trouver au milieu de la nuit, pour lui dire : Mon ami, prête-moi trois pains, car un de mes amis est arrivé de voyage chez moi, et je n’ai rien à lui offrir, et si, de l’intérieur, l’autre répond : Ne m’importune pas ; la porte est déjà fermée, et mes enfants et moi nous sommes au lit ; je ne puis me lever pour t’en donner ; si cependant le premier continue de frapper, je vous le dis, quand même il ne se lèverait pas pour lui en donner parce qu’il est son ami, il se lèvera du moins à cause de son importunité, et il lui en donnera autant qu’il lui en faut. Et moi, je vous dis : Demandez, et on vous donnera ; cherchez, et vous trouverez ; frappez à la porte, et on vous ouvrira. Car quiconque demande, reçoit ; et qui cherche, trouve ; et à celui qui frappe à la porte, on ouvrira. Si l’un de vous demande du pain à son père, celui-ci lui donnera-t-il une pierre ? Ou, s’il demande un poisson, lui donnera-t-il un serpent au lieu du poisson ? Ou, s’il demande un œuf, lui donnera-t-il un scorpion ? Si donc vous, qui êtes méchants, vous savez donner de bonnes choses à vos enfants, à combien plus forte raison votre Père qui est dans le ciel donnera-t-il l’Esprit bon à ceux qui le lui demandent !',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 17, 28 et 32',
+      la: 'Pópulum húmilem salvum fácies : et óculos superbórum humiliábis : quóniam quis Deus præter te, Dómine ? ({T. P.} Allelúia.)',
+      fr: 'Vous sauverez le peuple humble, et vous humilierez les yeux des superbes ; car qui est Dieu, sinon vous, Seigneur ? ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Sacrifícium, Dómine, quod immolámus, inténde : ut propugnatóres tuos ab omni éruas paganórum nequítia, et in tuæ protectiónis securitáte constítuas.',
+      fr: 'Regardez, Seigneur, le sacrifice que nous immolons ; afin de délivrer vos défenseurs de toute la malice des païens, et de les établir dans la sécurité de votre protection.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 118, 81, 84 et 86',
+      la: 'In salutári tuo ánima mea, et in verbum tuum sperávi : quando fácies de persequéntibus me iudícium ? Iníqui persecúti sunt me, ádiuva me, Dómine Deus meus. ({T. P.} Allelúia.)',
+      fr: 'Mon âme a espéré en votre salut et en votre parole ; quand ferez-vous justice de ceux qui me persécutent ? Les méchants m’ont persécuté ; aidez-moi, Seigneur mon Dieu. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Protéctor noster, áspice, Deus : et propugnatóres tuos a paganórum defénde perículis ; ut, omni perturbatióne submóta, líberis tibi méntibus desérviant.',
+      fr: 'Ô Dieu, notre protecteur, regardez, et gardez vos défenseurs des périls qui leur viennent des païens ; afin que, tout trouble étant écarté, ils vous servent d’un cœur libre.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
     code: 'votive-unite-de-l-eglise',
     titre_la: 'Pro Ecclésiæ unitáte',
     titre_fr: 'Messe votive pour l’unité de l’Église',
@@ -1840,6 +2735,118 @@ var MISSEL_PROPRE_VOTIVES = [
     }
   },
   {
+    code: 'votive-temps-de-guerre',
+    titre_la: 'Témpore belli',
+    titre_fr: 'Messe votive en temps de guerre',
+    preface: 'commune',
+    introit: {
+      reference: 'Psaume 24, 6, 3 et 22 ; 24, 1-2',
+      la: 'Reminíscere miseratiónum tuárum, Dómine, et misericórdiæ tuæ, quæ a sǽculo sunt : ne umquam dominéntur nobis inimíci nostri : líbera nos, Deus Israël, ex ómnibus angústiis nostris. ({T. P.} Allelúia, allelúia.)\nPs. Ad te, Dómine, levávi ánimam meam : Deus meus, in te confído, non erubéscam.\n℣. Glória Patri.',
+      fr: 'Souvenez-vous, Seigneur, de vos bontés et de votre miséricorde, qui sont de toute éternité ; que jamais nos ennemis ne dominent sur nous ; délivrez-nous, Dieu d’Israël, de toutes nos angoisses. ({T. P.} Alléluia, alléluia.)\nPs. Vers vous, Seigneur, j’ai élevé mon âme ; mon Dieu, en vous je mets ma confiance, je n’aurai pas à rougir.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, qui cónteris bella, et impugnatóres in te sperántium poténtia tuæ defensiónis expúgnas : auxiliáre fámulis tuis, implorántibus misericórdiam tuam ; ut, inimicórum suórum feritáte depréssa, incessábili te gratiárum actióne laudémus.',
+      fr: 'Ô Dieu, qui mettez fin aux guerres, et qui, par la puissance de votre protection, abattez les agresseurs de ceux qui espèrent en vous, secourez vos serviteurs qui implorent votre miséricorde ; afin que, la férocité de leurs ennemis étant réprimée, nous vous louions par d’incessantes actions de grâces.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Jérémie 42, 1-2 et 7-12',
+      titre_la: 'Léctio Ieremíæ Prophétæ.',
+      titre_fr: 'Lecture du prophète Jérémie.',
+      la: 'In diébus illis : Accessérunt omnes príncipes bellatórum : dixerúntque ad Ieremíam prophétam : Ora pro nobis ad Dóminum Deum tuum. Et factum est verbum Dómini ad Ieremíam. Vocavítque omnes príncipes bellatórum, et univérsum pópulum a mínimo usque ad magnum. Et dixit ad eos : Hæc dicit Dóminus Deus Israël, ad quem misístis me, ut prostérnerem preces vestras in conspéctu eius : Si quiescéntes manséritis in terra hac, ædificábo vos, et non déstruam ; plantábo, et non evéllam : iam enim placátus sum super malo, quod feci vobis. Nolíte timére a fácie regis Babylónis, quem vos pávidi formidátis ; nolíte metúere eum, dicit Dóminus : quia vobíscum sum ego, ut salvos vos fáciam, et éruam de manu eius. Et dabo vobis misericórdias, et miserébor vestri, et habitáre vos fáciam in terra vestra : dicit Dóminus omnípotens.',
+      fr: 'En ces jours-là, tous les chefs des guerriers s’approchèrent, et dirent au prophète Jérémie : Prie pour nous le Seigneur ton Dieu. Et la parole du Seigneur fut adressée à Jérémie ; et il appela tous les chefs des guerriers, et tout le peuple, depuis le plus petit jusqu’au plus grand ; et il leur dit : Ainsi parle le Seigneur, le Dieu d’Israël, auquel vous m’avez envoyé pour présenter vos prières devant sa face : Si vous demeurez en repos dans ce pays, je vous bâtirai et ne vous détruirai point, je vous planterai et ne vous arracherai pas, car je suis déjà apaisé au sujet du mal que je vous ai fait. Ne craignez pas le roi de Babylone, que vous redoutez tout tremblants ; ne le craignez pas, dit le Seigneur, car je suis avec vous pour vous sauver, et pour vous délivrer de sa main ; je vous donnerai mes miséricordes, et j’aurai pitié de vous, et je vous ferai habiter dans votre pays, dit le Seigneur tout-puissant.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 76, 15-16',
+      la: 'Tu es Deus, qui facis mirabília solus : notam fecísti in géntibus virtútem tuam.\n℣. Liberásti in brácchio tuo pópulum tuum, fílios Israël et Ioseph.',
+      fr: 'Vous êtes le Dieu qui seul faites des merveilles ; vous avez fait connaître votre puissance parmi les nations.\n℣. Par votre bras, vous avez délivré votre peuple, les enfants d’Israël et de Joseph.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 58, 2',
+      la: 'Allelúia, allelúia.\n℣. Éripe me de inimícis meis, Deus meus : et ab insurgéntibus in me líbera me. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Arrachez-moi à mes ennemis, mon Dieu ; et délivrez-moi de ceux qui s’élèvent contre moi. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 102, 10 ; 78, 8-9',
+      la: 'Dómine, non secúndum peccáta nostra, quæ fécimus nos : neque secúndum iniquitátes nostras retríbuas nobis.\n℣. Dómine, ne memíneris iniquitátum nostrárum antiquárum : cito antícipent nos misericórdiæ tuæ, quia páuperes facti sumus nimis.\n℣. Ádiuva nos, Deus salutáris noster : et propter glóriam nóminis tui, Dómine, líbera nos : et propítius esto peccátis nostris, propter nomen tuum.',
+      fr: 'Seigneur, ne nous rendez pas selon les péchés que nous avons commis, ni selon nos iniquités.\n℣. Seigneur, ne vous souvenez pas de nos anciennes iniquités ; que vos miséricordes nous préviennent sans tarder, car nous sommes devenus bien pauvres.\n℣. Aidez-nous, ô Dieu notre Sauveur ; et pour la gloire de votre nom, Seigneur, délivrez-nous ; et soyez propice à nos péchés, à cause de votre nom.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Psaume 58, 2 et 17',
+        la: 'Allelúia, allelúia.\n℣. Éripe me de inimícis meis, Deus meus : et ab insurgéntibus in me líbera me. Allelúia.\n℣. Ego autem cantábo fortitúdinem tuam : et exsultábo mane misericórdiam tuam. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Arrachez-moi à mes ennemis, mon Dieu ; et délivrez-moi de ceux qui s’élèvent contre moi. Alléluia.\n℣. Pour moi, je chanterai votre force ; et, dès le matin, je célébrerai avec joie votre miséricorde. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Matthieu 24, 3-8',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Matthǽum.',
+      titre_fr: 'Suite du saint Évangile selon saint Matthieu.',
+      la: 'In illo témpore : Accessérunt ad Iesum discípuli secréto, dicéntes : Dic nobis, quando hæc erunt ? et quod signum advéntus tui, et consummatiónis sǽculi ? Et respóndens Iesus, dixit eis : Vidéte, ne quis vos sedúcat. Multi enim vénient in nómine meo, dicéntes : Ego sum Christus : et multos sedúcent. Auditúri enim estis prǽlia, et opiniónes præliórum. Vidéte ne turbémini. Opórtet enim hæc fíeri, sed nondum est finis. Consúrget enim gens in gentem, et regnum in regnum, et erunt pestiléntiæ, et fames, et terræmótus per loca. Hæc autem ómnia, inítia sunt dolórum.',
+      fr: 'En ce temps-là, les disciples s’approchèrent de Jésus en particulier, et lui dirent : Dites-nous quand ces choses arriveront, et de quel signe il y aura de votre avènement et de la consommation du siècle. Et Jésus leur répondit : Prenez garde que personne ne vous séduise. Car beaucoup viendront sous mon nom, disant : Je suis le Christ, et ils en séduiront beaucoup. Vous entendrez parler de guerres et de bruits de guerres. Gardez-vous de vous troubler ; car il faut que ces choses arrivent, mais ce ne sera pas encore la fin. Car on verra se soulever peuple contre peuple, et royaume contre royaume ; et il y aura des pestes et des famines, et des tremblements de terre en divers lieux. Et tout cela ne sera que le commencement des douleurs.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 17, 28 et 32',
+      la: 'Pópulum húmilem salvum fácies, Dómine, et óculos superbórum humiliábis : quóniam quis Deus præter te, Dómine ? ({T. P.} Allelúia.)',
+      fr: 'Vous sauverez le peuple humble, Seigneur, et vous humilierez les yeux des superbes ; car qui est Dieu, sinon vous, Seigneur ? ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Sacrifícium, Dómine, quod immolámus, inténde placátus : ut ab omni nos éruat bellórum nequítia, et in tuæ protectiónis securitáte constítuat.',
+      fr: 'Regardez avec faveur, Seigneur, le sacrifice que nous immolons ; qu’il nous délivre de toute la malice des guerres, et nous établisse dans la sécurité de votre protection.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 30, 3',
+      la: 'Inclína aurem tuam : accélera, ut erípias nos. ({T. P.} Allelúia.)',
+      fr: 'Inclinez votre oreille ; hâtez-vous de nous délivrer. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Deus, regnórum ómnium regúmque dominátor, qui nos et percutiéndo sanas, et ignoscéndo consérvas : præténde nobis misericórdiam tuam ; ut tranquillitáte pacis, tua potestáte serváta, ad remédia correctiónis utámur.',
+      fr: 'Ô Dieu, souverain de tous les royaumes et de tous les rois, qui nous guérissez en nous frappant, et qui nous conservez en nous pardonnant, étendez sur nous votre miséricorde ; afin que la tranquillité de la paix, assurée par votre puissance, nous serve de remède pour nous corriger.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
     code: 'votive-paix',
     titre_la: 'Pro pace',
     titre_fr: 'Messe votive pour la paix',
@@ -1945,6 +2952,117 @@ var MISSEL_PROPRE_VOTIVES = [
     postcommunion: {
       la: 'Deus, auctor pacis et amátor, quem nosse vívere, cui servíre regnáre est : prótege ab ómnibus impugnatiónibus súpplices tuos ; ut, qui in defensióne tua confídimus, nullíus hostilitátis arma timeámus.',
       fr: 'Ô Dieu, auteur et ami de la paix, vous que connaître, c’est vivre, et que servir, c’est régner, protégez contre toutes les attaques ceux qui vous supplient ; afin que, mettant notre confiance dans votre défense, nous ne craignions les armes d’aucun ennemi.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    }
+  },
+  {
+    code: 'votive-epidemie',
+    titre_la: 'Témpore mortalitátis',
+    titre_fr: 'Messe votive en temps d’épidémie',
+    preface: 'commune',
+    introit: {
+      reference: '2 Rois 24, 16 ; Psaume 79, 2',
+      la: 'Recordáre, Dómine, testaménti tui, et dic Ángelo percutiénti : Cesset iam manus tua, et non desolétur terra, et ne perdas omnem ánimam vivéntem. ({T. P.} Allelúia, allelúia.)\nPs. Qui regis Israël, inténde : qui dedúcis, velut ovem, Ioseph.\n℣. Glória Patri.',
+      fr: 'Souvenez-vous, Seigneur, de votre alliance, et dites à l’Ange qui frappe : Que ta main s’arrête maintenant ; que la terre ne soit pas ravagée, et ne fais pas périr toute âme vivante. ({T. P.} Alléluia, alléluia.)\nPs. Vous qui gouvernez Israël, soyez attentif, vous qui conduisez Joseph comme une brebis.\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Deus, qui non mortem, sed pæniténtiam desíderas peccatórum : pópulum tuum ad te reverténtem propítius réspice ; ut, dum tibi devótus exsístit, iracúndiæ tuæ flagélla ab eo cleménter amóveas.',
+      fr: 'Ô Dieu, qui ne désirez pas la mort des pécheurs, mais leur pénitence, regardez avec bonté votre peuple qui revient vers vous ; et, tandis qu’il vous est dévoué, écartez de lui, dans votre clémence, les fléaux de votre colère.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: '2 Rois 24, 15-19 et 25',
+      titre_la: 'Léctio libri Regum.',
+      titre_fr: 'Lecture du livre des Rois.',
+      la: 'In diébus illis : Immísit Dóminus pestiléntiam in Israël, de mane usque ad tempus constitútum, et mórtui sunt ex pópulo, a Dan usque ad Bersabée, septuagínta mília virórum. Cumque extendísset manum suam Ángelus Dómini super Ierúsalem, ut dispérderet eam, misértus est Dóminus super afflictióne, et ait Ángelo percutiénti pópulum : Súfficit : nunc cóntine manum tuam. Erat autem Ángelus Dómini iuxta áream Aréuna Iebusǽi. Dixítque David ad Dóminum, cum vidísset Ángelum cædéntem pópulum : Ego sum qui peccávi, ego iníque egi : isti, qui oves sunt, quid fecérunt ? Vertátur, óbsecro, manus tua contra me, et contra domum patris mei. Venit autem Gad prophéta ad David in die illa, et dixit ei : Ascénde, et constítue altáre Dómino in área Aréuna Iebusǽi. Et ascéndit David iuxta sermónem Gad, quem præcéperat ei Dóminus. Et ædificávit altáre Dómino, et óbtulit holocáusta et pacífica : et propitiátus est Dóminus terræ, et cohíbita est plaga ab Israël.',
+      fr: 'En ces jours-là, le Seigneur envoya la peste dans Israël, depuis le matin de ce jour-là jusqu’au temps arrêté ; et depuis Dan jusqu’à Bersabée, il mourut du peuple soixante-dix mille personnes. Et comme l’ange du Seigneur étendait déjà sa main sur Jérusalem pour la ravager, Dieu eut compassion de tant de maux, et il dit à l’ange exterminateur : C’est assez ; retenez votre main. L’ange du Seigneur était alors près de l’aire d’Areuna le Jébuséen. Et David, voyant l’ange qui frappait le peuple, dit au Seigneur : C’est moi qui ai péché, c’est moi qui suis le coupable ; ceux-ci, qui ne sont que des brebis, qu’ont-ils fait ? Que votre main, je vous prie, se tourne contre moi et contre la maison de mon père. Or le prophète Gad vint en ce jour-là vers David, et lui dit : Montez, et dressez un autel au Seigneur dans l’aire d’Areuna le Jébuséen. David monta suivant l’ordre que Gad lui donnait de la part de Dieu. Et il dressa au Seigneur un autel sur lequel il offrit des holocaustes et des hosties pacifiques. Alors le Seigneur fut réconcilié avec le pays, et la plaie se retira d’Israël.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 106, 20-21',
+      la: 'Misit Dóminus verbum suum, et sanávit eos : et erípuit eos de morte eórum.\n℣. Confiteántur Dómino misericórdiæ eius : et mirabília eius fíliis hóminum.',
+      fr: 'Le Seigneur a envoyé sa parole, et il les a guéris ; et il les a arrachés à la mort.\n℣. Que les miséricordes du Seigneur le louent, et ses merveilles envers les enfants des hommes.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 68, 2',
+      la: 'Allelúia, allelúia.\n℣. Salvum me fac, Deus, quóniam intravérunt aquæ usque ad ánimam meam. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. Sauvez-moi, ô Dieu, car les eaux sont entrées jusqu’à mon âme. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 102, 10 ; 78, 8-9',
+      la: 'Dómine, non secúndum peccáta nostra, quæ fécimus nos : neque secúndum iniquitátes nostras retríbuas nobis.\n℣. Dómine, ne memíneris iniquitátum nostrárum antiquárum : cito antícipent nos misericórdiæ tuæ, quia páuperes facti sumus nimis.\n℣. Ádiuva nos, Deus salutáris noster : et propter glóriam nóminis tui, Dómine, líbera nos, et propítius esto peccátis nostris, propter nomen tuum.',
+      fr: 'Seigneur, ne nous rendez pas selon les péchés que nous avons commis, ni selon nos iniquités.\n℣. Seigneur, ne vous souvenez pas de nos anciennes iniquités ; que vos miséricordes nous préviennent sans tarder, car nous sommes devenus bien pauvres.\n℣. Aidez-nous, ô Dieu notre Sauveur ; et pour la gloire de votre nom, Seigneur, délivrez-nous ; et soyez propice à nos péchés, à cause de votre nom.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Psaume 68, 2 ; Zacharie 8, 7 et 8',
+        la: 'Allelúia, allelúia.\n℣. Salvum me fac, Deus, quóniam intravérunt aquæ usque ad ánimam meam. Allelúia.\n℣. Salvábo pópulum meum Israël in die malo, et ero eis in Deum, in veritáte et iustítia. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Sauvez-moi, ô Dieu, car les eaux sont entrées jusqu’à mon âme. Alléluia.\n℣. Je sauverai mon peuple d’Israël au jour mauvais, et je serai leur Dieu, dans la vérité et la justice. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Luc 4, 38-44',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Surgens Iesus de synagóga, introívit in domum Simónis. Socrus autem Simónis tenebátur magnis fébribus : et rogavérunt illum pro ea. Et stans super illam, imperávit febri : et dimísit illam. Et contínuo surgens, ministrábat illis. Cum autem sol occidísset, omnes qui habébant infírmos váriis languóribus, ducébant illos ad eum. At ille síngulis manus impónens, curábat eos. Exíbant autem dæmónia a multis, clamántia, et dicéntia : Quia tu es Fílius Dei : et íncrepans non sinébat ea loqui, quia sciébant ipsum esse Christum. Facta autem die egréssus ibat in desértum locum, et turbæ requirébant eum, et venérunt usque ad ipsum : et detinébant illum ne discéderet ab eis. Quibus ille ait : Quia et áliis civitátibus opórtet me evangelizáre regnum Dei : quia ídeo missus sum. Et erat prǽdicans in synagógis Galilǽæ.',
+      fr: 'En ce temps-là, étant sorti de la synagogue, Jésus entra dans la maison de Simon. Or la belle-mère de Simon était retenue par une forte fièvre ; et ils le prièrent pour elle. Alors, debout auprès d’elle, il commanda à la fièvre, et la fièvre la quitta. Et se levant aussitôt, elle les servait. Lorsque le soleil fut couché, tous ceux qui avaient des malades atteints de diverses maladies les lui amenaient. Et lui, imposant les mains sur chacun d’eux, les guérissait. Et les démons sortaient d’un grand nombre, criant et disant : Vous êtes le Fils de Dieu. Mais il les menaçait, et il ne leur permettait pas de dire qu’ils savaient qu’il était le Christ. Lorsqu’il fut jour, il sortit et alla dans un lieu désert ; et les foules le cherchaient, et elles vinrent jusqu’à lui, et elles voulaient le retenir, de peur qu’il ne les quittât. Il leur dit : Il faut que j’annonce aussi aux autres villes la bonne nouvelle du royaume de Dieu ; car c’est pour cela que j’ai été envoyé. Et il prêchait dans les synagogues de Galilée.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Nombres 16, 48',
+      la: 'Stetit póntifex inter mórtuos et vivos, habens thuríbulum áureum in manu sua : et ófferens incénsi sacrifícium, placávit iram Dei, et cessávit quassátio a Dómino. ({T. P.} Allelúia.)',
+      fr: 'Le pontife se tint entre les morts et les vivants, un encensoir d’or à la main ; et, offrant le sacrifice de l’encens, il apaisa la colère de Dieu, et le fléau envoyé par le Seigneur cessa. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Subvéniat nobis, quǽsumus, Dómine, sacrifícii præséntis oblátio : quæ nos et ab erróribus univérsis poténter absólvat, et a totíus erípiat perditiónis incúrsu.',
+      fr: 'Que l’oblation de ce sacrifice nous vienne en aide, nous vous en prions, Seigneur ; qu’elle nous délivre puissamment de toutes nos erreurs, et nous arrache aux assauts de toute perdition.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Luc 6, 17, 18 et 19',
+      la: 'Multitúdo languéntium, et qui vexabántur a spirítibus immúndis, veniébant ad eum : quia virtus de illo exíbat, et sanábat omnes. ({T. P.} Allelúia.)',
+      fr: 'Une multitude de malades, et ceux que tourmentaient des esprits impurs, venaient à lui ; car une vertu sortait de lui, et il les guérissait tous. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Exáudi nos, Deus salutáris noster : et pópulum tuum ab iracúndiæ tuæ terróribus líberum, et misericórdiæ tuæ fac largitáte secúrum.',
+      fr: 'Exaucez-nous, ô Dieu notre Sauveur ; et faites que votre peuple soit délivré des terreurs de votre colère, et mis en sûreté par la largesse de votre miséricorde.',
       conclusion: 'per-dominum',
       origine_texte: 'source',
       origine_fr: 'claude',
@@ -2371,6 +3489,117 @@ var MISSEL_PROPRE_VOTIVES = [
           niveau: 'rubrique'
         }
       ]
+    }
+  },
+  {
+    code: 'votive-bonne-mort',
+    titre_la: 'Ad postulándam grátiam bene moriéndi',
+    titre_fr: 'Messe votive pour demander la grâce d’une bonne mort',
+    preface: 'commune',
+    introit: {
+      reference: 'Psaume 12, 4 et 1',
+      la: 'Illúmina óculos meos, ne umquam obdórmiam in morte, ne quando dicat inimícus meus : Præválui advérsus eum. ({T. P.} Allelúia, allelúia.)\nPs. Úsquequo, Dómine, obliviscéris me in finem ? úsquequo avértis fáciem tuam a me ?\n℣. Glória Patri.',
+      fr: 'Éclairez mes yeux, afin que je ne m’endorme jamais dans la mort, de peur que mon ennemi ne dise un jour : J’ai prévalu contre lui. ({T. P.} Alléluia, alléluia.)\nPs. Jusques à quand, Seigneur, m’oublierez-vous sans fin ? Jusques à quand détournerez-vous de moi votre face ?\n℣. Gloire au Père.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    collecte: {
+      la: 'Omnípotens et miséricors Deus, qui humáno géneri et salútis remédia, et vitæ ætérnæ múnera contulísti : réspice propítius nos fámulos tuos, et ánimas réfove, quas creásti ; ut in hora éxitus eárum, absque peccáti mácula tibi Creatóri suo per manus sanctórum Angelórum repræsentári mereántur.',
+      fr: 'Dieu tout-puissant et miséricordieux, qui avez donné au genre humain les remèdes du salut et les dons de la vie éternelle, regardez avec bonté vos serviteurs que nous sommes, et ranimez les âmes que vous avez créées ; afin qu’à l’heure de leur départ, elles méritent d’être présentées sans tache de péché, par les mains des saints Anges, à vous, leur Créateur.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    epitre: {
+      reference: 'Romains 14, 7-12',
+      titre_la: 'Léctio Epístolæ beáti Pauli Apóstoli ad Romános.',
+      titre_fr: 'Lecture de l’épître du bienheureux apôtre Paul aux Romains.',
+      la: 'Fratres : Nemo nostrum sibi vivit, et nemo sibi móritur. Sive enim vívimus, Dómino vívimus : sive mórimur, Dómino mórimur. Sive ergo vívimus, sive mórimur, Dómini sumus. In hoc enim Christus mórtuus est, et resurréxit : ut et mortuórum, et vivórum dominétur. Tu autem quid iúdicas fratrem tuum ? aut tu quare spernis fratrem tuum ? Omnes enim stábimus ante tribúnal Christi. Scriptum est enim : Vivo ego, dicit Dóminus, quóniam mihi flectétur omne genu : et omnis lingua confitébitur Deo. Ítaque unusquísque nostrum pro se ratiónem reddet Deo.',
+      fr: 'Mes frères, aucun de nous ne vit pour lui-même, et aucun ne meurt pour lui-même. Mais, soit que nous vivions, c’est pour le Seigneur que nous vivons ; soit que nous mourions, c’est pour le Seigneur que nous mourons. Soit donc que nous vivions, soit que nous mourions, nous sommes au Seigneur. Car c’est pour cela que le Christ est mort et qu’il est ressuscité, afin de dominer sur les morts et sur les vivants. Mais toi, pourquoi juges-tu ton frère ? et toi, pourquoi méprises-tu ton frère ? puisque nous comparaîtrons tous devant le tribunal du Christ. Car il est écrit : Aussi vrai que je vis, dit le Seigneur, tout genou fléchira devant moi, et toute langue rendra gloire à Dieu. Ainsi chacun de nous rendra compte à Dieu pour soi-même.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      niveau: 'rubrique'
+    },
+    graduel: {
+      reference: 'Psaume 22, 4',
+      la: 'Si ámbulem in médio umbræ mortis, non timébo mala : quóniam tu mecum es, Dómine.\n℣. Virga tua, et báculus tuus, ipsa me consoláta sunt.',
+      fr: 'Quand je marcherais au milieu de l’ombre de la mort, je ne craindrai aucun mal, car vous êtes avec moi, Seigneur.\n℣. Votre verge et votre bâton m’ont eux-mêmes consolé.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    alleluia: {
+      reference: 'Psaume 30, 2-3',
+      la: 'Allelúia, allelúia.\n℣. In te, Dómine, sperávi, non confúndar in ætérnum : in iustítia tua líbera me, et éripe me : inclína ad me aurem tuam, accélera, ut erípias me. Allelúia.',
+      fr: 'Alléluia, alléluia.\n℣. En vous, Seigneur, j’ai espéré ; que je ne sois pas confondu à jamais ; dans votre justice, délivrez-moi et sauvez-moi ; inclinez vers moi votre oreille, hâtez-vous de me délivrer. Alléluia.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    trait: {
+      rubrique: 'Après la Septuagésime, on omet l’*Allelúia* et son verset, et l’on dit le trait.',
+      reference: 'Psaume 24, 17-18 et 1-4',
+      la: 'De necessitátibus meis éripe me, Dómine : vide humilitátem meam, et labórem meum : et dimítte ómnia peccáta mea.\n℣. Ad te, Dómine, levávi ánimam meam : Deus meus, in te confído, non erubéscam : neque irrídeant me inimíci mei.\n℣. Étenim univérsi, qui te exspéctant, non confundéntur : confundántur omnes faciéntes vana.',
+      fr: 'Arrachez-moi, Seigneur, à mes nécessités ; voyez mon humiliation et ma peine, et remettez tous mes péchés.\n℣. Vers vous, Seigneur, j’ai élevé mon âme ; mon Dieu, en vous je mets ma confiance, je n’aurai pas à rougir ; et que mes ennemis ne se rient pas de moi.\n℣. Car tous ceux qui vous attendent ne seront pas confondus ; que soient confondus tous ceux qui font des choses vaines.',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    temps_pascal: {
+      alleluia: {
+        rubrique: 'Au temps pascal, on omet le graduel, et l’on dit à sa place :',
+        reference: 'Psaume 113, 1 ; 107, 2',
+        la: 'Allelúia, allelúia.\n℣. In éxitu Israël de Ægýpto, domus Iacob de pópulo bárbaro. Allelúia.\n℣. Parátum cor meum, Deus, parátum cor meum : cantábo, et psallam tibi, glória mea. Allelúia.',
+        fr: 'Alléluia, alléluia.\n℣. Quand Israël sortit d’Égypte, et la maison de Jacob du milieu d’un peuple barbare. Alléluia.\n℣. Mon cœur est prêt, ô Dieu, mon cœur est prêt ; je chanterai, et je vous célébrerai, ô ma gloire. Alléluia.',
+        origine_texte: 'source',
+        origine_fr: 'claude',
+        niveau: 'rubrique'
+      }
+    },
+    evangile: {
+      reference: 'Luc 21, 34-36',
+      titre_la: 'Sequéntia sancti Evangélii secúndum Lucam.',
+      titre_fr: 'Suite du saint Évangile selon saint Luc.',
+      la: 'In illo témpore : Dixit Iesus discípulis suis : Atténdite vobis, ne forte gravéntur corda vestra in crápula, et ebrietáte, et curis huius vitæ : et supervéniat in vos repentína dies illa : tamquam láqueus enim supervéniet in omnes, qui sedent super fáciem omnis terræ. Vigiláte ítaque, omni témpore orántes, ut digni habeámini fúgere ista ómnia, quæ futúra sunt, et stare ante Fílium hóminis.',
+      fr: 'En ce temps-là, Jésus dit à ses disciples : Prenez garde à vous, de peur que vos cœurs ne s’appesantissent par l’excès du manger et du boire, et par les soucis de cette vie, et que ce jour ne vienne sur vous à l’improviste ; car il viendra comme un filet sur tous ceux qui habitent sur la face de toute la terre. Veillez donc, priant en tout temps, afin que vous soyez trouvés dignes d’échapper à tous ces maux qui arriveront, et de paraître devant le Fils de l’homme.',
+      origine_texte: 'source',
+      origine_fr: 'fillion',
+      revise: true,
+      niveau: 'rubrique'
+    },
+    offertoire: {
+      reference: 'Psaume 30, 15-16',
+      la: 'In te sperávi, Dómine ; dixi : Tu es Deus meus, in mánibus tuis témpora mea. ({T. P.} Allelúia.)',
+      fr: 'En vous j’ai espéré, Seigneur ; j’ai dit : Vous êtes mon Dieu ; mes jours sont entre vos mains. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    secrete: {
+      la: 'Súscipe, quǽsumus, Dómine, hóstiam, quam tibi offérimus pro extrémo vitæ nostræ, et concéde : ut per eam univérsa nostra purgéntur delícta ; ut, qui tuæ dispositiónis flagéllis in hac vita attérimur, in futúra réquiem consequámur ætérnam.',
+      fr: 'Recevez, nous vous en prions, Seigneur, l’hostie que nous vous offrons pour le terme de notre vie ; et faites que, par elle, toutes nos fautes soient purifiées ; afin que, frappés en cette vie par les coups que vous disposez, nous obtenions dans la vie future le repos éternel.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    communion: {
+      reference: 'Psaume 70, 16-17 et 18',
+      la: 'Dómine, memorábor iustítiæ tuæ solíus : Deus, docuísti me a iuventúte mea : et usque in senéctam et sénium, Deus, ne derelínquas me. ({T. P.} Allelúia.)',
+      fr: 'Seigneur, je me souviendrai de votre seule justice ; ô Dieu, vous m’avez instruit dès ma jeunesse ; et jusqu’à la vieillesse et au grand âge, ô Dieu, ne m’abandonnez pas. ({T. P.} Alléluia.)',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
+    },
+    postcommunion: {
+      la: 'Quǽsumus cleméntiam tuam, omnípotens Deus, ut per huius virtútem sacraménti nos fámulos tuos grátia tua confirmári dignéris : ut in hora mortis nostræ non præváleat contra nos adversárius ; sed cum Ángelis tuis tránsitum habére mereámur ad vitam.',
+      fr: 'Nous implorons votre clémence, Dieu tout-puissant : par la vertu de ce sacrement, daignez nous affermir par votre grâce, nous vos serviteurs ; qu’à l’heure de notre mort, l’adversaire ne l’emporte pas sur nous, mais que nous méritions de passer à la vie avec vos Anges.',
+      conclusion: 'per-dominum',
+      origine_texte: 'source',
+      origine_fr: 'claude',
+      niveau: 'rubrique'
     }
   },
   {

@@ -204,10 +204,26 @@ module.exports = function (erreur, avertir) {
     (M.MISSEL_PREFACES || []).forEach(function (p) { a['ordinaire-preface-' + p.id] = true; });
     var CLES = ['introit', 'collecte', 'lectures', 'epitre', 'graduel', 'alleluia', 'trait', 'sequence', 'evangile',
       'offertoire', 'secrete', 'preface', 'communicantes', 'hanc_igitur', 'communion', 'postcommunion', 'oraison_sur_peuple'];
+    /* Pièce du propre : son texte est l'élément 0 (js/missel.js, data-element),
+       pièce reprise d'une autre messe (renvoi) résolue comme dans js/missel.js */
+    var MESSES_PROPRE = {};
+    (M.MISSEL_PROPRE || []).forEach(function (g) { g.messes.forEach(function (m) { MESSES_PROPRE[m.code] = m; }); });
+    function pieceDuPropre(m, c) {
+      var p = m[c], vus = {};
+      while (p && p.renvoi) {
+        if (vus[p.renvoi] || !MESSES_PROPRE[p.renvoi]) return null;
+        vus[p.renvoi] = true;
+        p = MESSES_PROPRE[p.renvoi][c];
+      }
+      return p;
+    }
+    function ancrePropre(p) {
+      return p && typeof p.la === 'string' ? { elements: [{ la: p.la, propre: true }] } : true;
+    }
     (M.MISSEL_PROPRE || []).forEach(function (g) {
       g.messes.forEach(function (m) {
-        CLES.forEach(function (c) { if (m[c]) a['propre-' + m.code + '-' + c.replace(/_/g, '-')] = true; });
-        Object.keys(m.temps_pascal || {}).forEach(function (c) { a['propre-' + m.code + '-temps-pascal-' + c.replace(/_/g, '-')] = true; });
+        CLES.forEach(function (c) { if (m[c]) a['propre-' + m.code + '-' + c.replace(/_/g, '-')] = ancrePropre(pieceDuPropre(m, c)); });
+        Object.keys(m.temps_pascal || {}).forEach(function (c) { a['propre-' + m.code + '-temps-pascal-' + c.replace(/_/g, '-')] = ancrePropre(m.temps_pascal[c]); });
       });
     });
   }
@@ -258,6 +274,21 @@ module.exports = function (erreur, avertir) {
       .replace(/<i>[^<]*<\/i>(?=\s*\((?:[^)a-mA-M]*)\))/g, '')
       .replace(/<i>[^<]*<\/i>(?=\s)/g, '')   // mention isolée devant le texte (« Ps. 50. »)
       .replace(/\([^)]*\)/g, '').replace(/<sp>[^<]*<\/sp>/g, '').replace(/<[^>]+>/g, '');
+  }
+  /* Pièce du propre du Missel : paroles comparées au latin du Missel sans
+     les signes « Ps. », ℣ et ℟ en tête de ligne ni les rubriques { } ; le
+     livre note « ij. » après le premier Allelúia (redit), ne note pas
+     l'Allelúia final de l'alléluia (reprise du premier, que le Missel
+     écrit) et ajoute aux pièces l'Allelúia du temps pascal (« T. P. »),
+     que le Missel donne à part */
+  function latinDuPropre(la) {
+    return la.replace(/\{[^}]*\}/g, ' ').replace(/(^|\n)\s*(Ps\.|℣\.|℟\.)\s*/g, '$1');
+  }
+  function memesParolesDuPropre(gabc, la) {
+    var s = lettres(latinDuPropre(la));
+    if (lettres(paroles(gabc)) === s) return true;
+    var c = lettres(paroles(gabc.replace(/<i>\s*T\.\s*P\.\s*<\/i>[\s\S]*?\(::\)/g, ''))).replace(/^alleluiaii(?=[a-z])/, 'alleluiaalleluia');
+    return c === s || (/alleluia$/.test(s) && c === s.replace(/alleluia$/, ''));
   }
   /* Reprises notées « ij. » ou « iij. » à la fin d'une phrase (Kyrie du
      Kyriale) : la phrase, depuis la double barre précédente, est chantée deux
@@ -464,6 +495,8 @@ module.exports = function (erreur, avertir) {
             var attendu = lettres(el.la), entier = lettres(latinDeLaPriere(el.cible));
             if (chante.indexOf(attendu) !== 0) erreur(ouP + ' : le texte chanté ne commence pas par celui du renvoi (« ' + el.la + ' »)');
             else if (entier && chante.length > attendu.length && entier.indexOf(chante) !== 0 && chante !== entier) erreur(ouP + ' : texte chanté différent de la prière appelée (' + el.cible + ')');
+          } else if (el.propre) {
+            if (!memesParolesDuPropre(x.gabc, el.la)) erreur(ouP + ' : texte chanté différent du latin de la pièce du propre (« ' + el.la.slice(0, 40) + '… »)');
           } else if (el.reprise) {
             // Reprise d'une antienne (Chants, reprise: true) : le livre n'en note que le début
             if (!chante || lettres(el.la).indexOf(chante) !== 0) erreur(ouP + ' : reprise : le texte chanté n’est pas le début du latin de l’élément ' + x.element);

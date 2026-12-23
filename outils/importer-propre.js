@@ -96,6 +96,13 @@ var MESSES = {
  'votive-sainte-croix votive-passion votive-sacre-coeur votive-epoux votive-vocations votive-propagation-de-la-foi votive-unite-de-l-eglise ' +
  'votive-paix votive-remission-des-peches votive-voyageurs votive-malades votive-toute-necessite 08-22-coeur-immacule-de-marie ' +
  '09-29-saint-michel').split(' ').forEach(function (code) { MESSES[code] = { composition: 'lot2' }; });
+// Lot exceptionnel (décembre 2026) : messes des défunts, votives restantes, propre de France
+('11-02-defunts-1 11-02-defunts-2 11-02-defunts-3 defunts-obseques defunts-anniversaire ' +
+  'defunts-quotidienne votive-election-du-pape votive-couronnement-du-pape ' +
+  'votive-anniversaire-de-l-eveque votive-profession-des-religieux ' +
+  'votive-profession-des-religieuses votive-garder-les-vocations votive-vocations-religieuses ' +
+  'votive-defense-de-l-eglise votive-temps-de-guerre votive-epidemie votive-bonne-mort ' +
+  'france-sainte-jeanne-d-arc france-saint-vincent-de-paul france-saint-jean-marie-vianney').split(' ').forEach(function (code) { MESSES[code] = { composition: 'lot-exceptionnel' }; });
 
 /* Pièce du site → section du fichier latin */
 var SECTIONS = {

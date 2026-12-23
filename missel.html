@@ -10,6 +10,7 @@
   <script src="js/menu.js"></script>
   <link rel="stylesheet" href="css/commun.css">
   <link rel="stylesheet" href="css/missel.css">
+  <link rel="stylesheet" href="css/gregorien.css">
   <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
   <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
   <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
@@ -66,6 +67,7 @@
           <label class="case"><input type="radio" name="affichage" value="bilingue" checked> Latin et français</label>
           <label class="case"><input type="radio" name="affichage" value="la"> Latin seul</label>
           <label class="case"><input type="radio" name="affichage" value="fr"> Français seul</label>
+          <label class="case" hidden><input type="radio" name="affichage" value="gregorien"> Partition</label>
         </fieldset>
         <fieldset id="choix-forme">
           <legend>Forme de la messe</legend>
@@ -134,14 +136,23 @@
   <script src="js/donnees-missel/propre-saints-janvier.js"></script>
   <script src="js/donnees-missel/propre-saints-aout.js"></script>
   <script src="js/donnees-missel/propre-saints-septembre.js"></script>
+  <script src="js/donnees-missel/propre-saints-novembre.js"></script>
   <script src="js/donnees-missel/propre-communs.js"></script>
   <script src="js/donnees-missel/propre-votives.js"></script>
+  <script src="js/donnees-missel/propre-defunts.js"></script>
+  <script src="js/donnees-missel/propre-france.js"></script>
   <script src="js/donnees-missel/propre.js"></script>
   <!-- Ordo (calendrier) : messe du jour de la vue Propre -->
   <script src="js/ordo/sanctoral.js"></script>
   <script src="js/ordo/ordo.js"></script>
   <!-- Mise en forme des textes, partagée avec les Prières -->
   <script src="js/textes.js"></script>
+  <!-- Partitions grégoriennes du propre : avant le script de la page, qui
+       propose la case « Partition » pour une messe qui en a -->
+  <script src="js/gregorien/missel.js"></script>
   <script src="js/missel.js"></script>
+  <script src="js/exsurge/exsurge.min.js"></script>
+  <script src="js/chant-player.js"></script>
+  <script src="js/gregorien.js"></script>
 </body>
 </html>

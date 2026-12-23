@@ -293,6 +293,18 @@
 /* Titre d'une lecture (« Léctio Isaíæ Prophétæ. ») : en italique */
 .bilingue.titre-lecture > p { font-style: italic; }
 .piece-propre .bilingue { margin-bottom: var(--espace-2); }
+/* Affichage « Partition » (css/gregorien.css) : le mode d'emploi de la
+   lecture une fois, sous le titre de la messe, au lieu de celui que
+   js/chant-player.js pose sur chaque pièce ; chaque pièce garde son bouton
+   « Réglages de lecture » */
+.avis-partition-propre { display: none; }
+.affichage-gregorien .avis-partition-propre {
+  display: block;
+  margin: var(--espace-1) 0 0;
+  font-style: italic;
+  color: var(--encre-douce);
+}
+.piece-propre .avis-lecture-gregorienne { display: none; }
 /* « Ps. » en tête de ligne : rouge et en romain, comme ℣ et ℟ */
 .signe-psaume { color: var(--rouge); font-style: normal; }
 /* Leçons des Quatre-Temps et autres textes permis */

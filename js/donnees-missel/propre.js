@@ -2,7 +2,7 @@
    propre.js — Liste unique du propre de la messe
    -------------------------------------------------------------------------
    Réunit les fichiers du propre (un par période, chargés avant celui-ci)
-   en quatre groupes, dans l'ordre du missel. Pour ajouter un fichier : le
+   en six groupes, dans l'ordre du missel. Pour ajouter un fichier : le
    charger dans missel.html avant propre.js, l'ajouter ici, puis lancer
    node outils/generer-index-missel.js (index pour l'Ordo de l'accueil).
    ========================================================================= */
@@ -28,7 +28,8 @@ var MISSEL_PROPRE = [
       MISSEL_PROPRE_SAINTS_DECEMBRE,
       MISSEL_PROPRE_SAINTS_JANVIER,
       MISSEL_PROPRE_SAINTS_AOUT,
-      MISSEL_PROPRE_SAINTS_SEPTEMBRE
+      MISSEL_PROPRE_SAINTS_SEPTEMBRE,
+      MISSEL_PROPRE_SAINTS_NOVEMBRE
     )
   },
   {
@@ -46,6 +47,27 @@ var MISSEL_PROPRE = [
     titre_la: 'Missæ votívæ',
     messes: [].concat(
       MISSEL_PROPRE_VOTIVES
+    )
+  },
+  {
+    /* Messes des défunts hors du 2 novembre (celles-ci sont dans le propre
+       des saints) : l'Ordo ne les donne jamais */
+    groupe: 'defunts',
+    titre: 'Messes des défunts',
+    titre_la: 'Missæ defunctórum',
+    messes: [].concat(
+      MISSEL_PROPRE_DEFUNTS
+    )
+  },
+  {
+    /* Messes que le Missel donne « pour quelques lieux » et qui se disent en
+       France. L'Ordo, au calendrier général, ne les donne pas ; elles ne
+       remplacent pas la messe du même saint au propre des saints. */
+    groupe: 'france',
+    titre: 'Propre de France',
+    titre_la: 'Missæ pro áliquibus locis',
+    messes: [].concat(
+      MISSEL_PROPRE_FRANCE
     )
   }
 ];
