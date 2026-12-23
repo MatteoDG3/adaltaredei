@@ -21,7 +21,44 @@ var CHANTS_AUTRES = {
         { type: 'paroles', numero: 2, fr: "À Bethléem, les cieux chantaient\nQue le meilleur de vos bienfaits\nC’était le don de votre paix.\nLe monde la dédaigne :\nPartout les cœurs sont divisés !\nQu’arrive votre règne !\nVenez, venez, venez !" },
         { type: 'paroles', numero: 3, fr: "Vous êtes né pour les pécheurs,\nQue votre grâce, ô Dieu Sauveur,\nDissipe en nous la nuit, la peur !\nSeigneur, que votre enfance\nNous fasse vivre en la clarté,\nSoyez la délivrance,\nVenez, venez, venez !" }
       ]
+    },    {
+      id: 'venez-tous-accourez',
+      groupe: 'Noël',
+      fr: 'Venez tous, accourez',
+      elements: [
+        { type: 'partition', piece: 'venez-tous-accourez' }
+      ]
     },
+    {
+      id: 'la-marche-des-rois',
+      groupe: 'Noël',
+      fr: 'La marche des rois',
+      elements: [
+        { type: 'partition', piece: 'la-marche-des-rois' }
+      ]
+    },
+    {
+      id: 'iesu-salvator-mundi',
+      groupe: 'Saint Nom de Jésus',
+      la: 'Iesu, Salvátor mundi',
+      fr: 'Jésus, Sauveur du monde',
+      elements: [
+        { type: 'partition', piece: 'iesu-salvator-mundi' }
+      ]
+    },
+    {
+      id: 'iesu-rex-admirabilis',
+      groupe: 'Saint Nom de Jésus',
+      la: 'Iesu, Rex admirábilis',
+      fr: 'Jésus, Roi admirable',
+      elements: [
+        { type: 'partition', piece: 'iesu-rex-admirabilis' },
+        { type: 'paroles', numero: 4, la: "Jésu, dulcédo córdium,\nFons vívus, lúmen méntium,\nExcédens ómne gáudium,\nEt ómne desidérium. (bis)" },
+        { type: 'paroles', numero: 5, la: "Jésum ómnes agnóscite,\nAmórem éjus póscite:\nJésum ardénter quǽrite,\nQuæréndo inardéscite. (bis)" },
+        { type: 'paroles', numero: 6, la: "Te nóstra, Jésu, vox sónet,\nNóstri te móres exprímant,\nTe córda nóstra dilígant,\nEt nunc et in perpétuum. (bis)" }
+      ]
+    },
+
     {
       id: 'vous-etes-dans-mon-ame',
       groupe: 'Saint-Sacrement',
@@ -54,7 +91,18 @@ var CHANTS_AUTRES = {
       elements: [
         { type: 'partition', piece: 'hymne-des-cherubins' }
       ]
+    },    {
+      id: 'je-n-ai-d-autre-desir',
+      groupe: 'Saint-Sacrement',
+      fr: 'Je n’ai d’autre désir',
+      elements: [
+        { type: 'partition', piece: 'je-n-ai-d-autre-desir' },
+        { type: 'paroles', numero: 2, fr: "Je n’ai d’autre secours\nQue renaître à l’amour\nEt soumettre ma vie (soumettre ma vie)\nAu souffle de l’Esprit.\nJe n’ai d’autre secours\nQue renaître à l’amour." },
+        { type: 'paroles', numero: 3, fr: "Je n’ai d’autre espérance\nQue m’offrir en silence\nAu don de ton amour (au don de l’amour)\nM’offrir jour après jour.\nJe n’ai d’autre espérance\nQue m’offrir en silence." },
+        { type: 'paroles', numero: 4, fr: "Je n’ai d’autre raison\nQue l’amour de ton nom\nMon bonheur est de vivre (mon bonheur : te suivre)\nÔ Jésus pour te suivre.\nJe n’ai d’autre raison\nQue l’amour de ton nom." }
+      ]
     },
+
     {
       id: 'chez-nous-soyez-reine',
       groupe: 'Sainte Vierge',
@@ -86,6 +134,14 @@ var CHANTS_AUTRES = {
         { type: 'paroles', numero: 5, fr: "Pour tant de mains pansant les plaies en mémoire de tes douleurs,\nPour l’amitié donnée aux pauvres, comme étant plus près de ton Cœur." },
         { type: 'paroles', numero: 6, fr: "Pour tant de pas aux plaines longues, à la quête des égarés,\nPour tant de mains lavant les âmes aux fontaines du Sang versé." },
         { type: 'paroles', numero: 7, fr: "Pour tant d’espoir et tant de joie, plus tenaces que nos méfaits,\nPour tant d’élans vers ta justice, tant d’efforts tendus vers ta paix." }
+      ]
+    },
+    {
+      id: 'aujourd-hui-est-jour-de-fete',
+      groupe: 'Toussaint',
+      fr: 'Aujourd’hui est jour de fête',
+      elements: [
+        { type: 'partition', piece: 'aujourd-hui-est-jour-de-fete' }
       ]
     }
   ]
