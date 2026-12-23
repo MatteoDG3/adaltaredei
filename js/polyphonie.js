@@ -155,6 +155,19 @@
   var PX_PAR_NOTE = 38;
   function notesParLigne(largeur) { return Math.max(4, Math.floor((largeur - 60) / PX_PAR_NOTE)); }
 
+  /* Place des paroles d'une unité, comptée en notes : environ 7 px par
+     lettre de son plus long couplet. Une note de récitation porte souvent
+     plusieurs mots (« Quand~tu~te~cachais… », versets sur un ton) : sans
+     ce compte, des mesures de peu de notes mais de long texte seraient
+     réunies sur une ligne trop étroite pour leurs paroles. */
+  var PX_PAR_LETTRE = 7;
+  function placeDesParoles(paroles) {
+    var lettres = Math.max.apply(null, paroles.map(function (w) {
+      return w.replace(/\\-/g, '-').replace(/(^|\s)[_*](?=\s|$)/g, ' ').replace(/~/g, ' ').replace(/\s+/g, ' ').trim().length;
+    }).concat(0));
+    return Math.ceil(lettres * PX_PAR_LETTRE / PX_PAR_NOTE);
+  }
+
   function regrouper(abc, n, maxNotes) {
     var lignes = abc.split('\n');
     var k = lignes.findIndex(function (l) { return /^K:/.test(l); });
@@ -190,7 +203,7 @@
       voix.forEach(function (v) {
         var u = v.unites[i];
         if (u) {
-          m = Math.max(m, u.mesures); sg = Math.max(sg, u.signes);
+          m = Math.max(m, u.mesures); sg = Math.max(sg, u.signes, placeDesParoles(u.paroles));
           if (/(\|\||\|\])\s*$/.test(u.musique)) doubleBarre = true;
         }
       });

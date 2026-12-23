@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'ab61794b6ac7';
+const VERSION = '1523bd7c1487';
 const FICHIERS = [
   ['./ceremonial.html', 'bcd5520ce8c3'],
   ['./chants.html', 'e93ae73b2f8a'],
@@ -61,11 +61,11 @@ const FICHIERS = [
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/chant-player.js', '687898a20a37'],
   ['./js/chants.js', '0abf0adff0cf'],
-  ['./js/chants/autres.js', '0d434d879ff6'],
+  ['./js/chants/autres.js', 'f487e716d803'],
   ['./js/chants/chants.js', 'c7aa05f54d26'],
   ['./js/chants/gregoriens.js', '16ff818c72eb'],
   ['./js/chants/kyriale.js', 'b4bdbab383be'],
-  ['./js/chants/paroles.js', 'cb55cbb5d190'],
+  ['./js/chants/paroles.js', '5f2e97e6149b'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
   ['./js/donnees-missel/ordinaire.js', '1e0ba691abd3'],
   ['./js/donnees-missel/prefaces.js', '726ccc4bf3b3'],
@@ -100,8 +100,8 @@ const FICHIERS = [
   ['./js/ordo/ordo.js', 'd28fc23e3144'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
-  ['./js/polyphonie.js', 'c17d7fabb77d'],
-  ['./js/polyphonie/chants.js', 'b329550dbb46'],
+  ['./js/polyphonie.js', '9ecc88fbc22d'],
+  ['./js/polyphonie/chants.js', '0455090a4f23'],
   ['./js/prieres.js', '0bd08cac354a'],
   ['./js/prieres/benedictions.js', '80d8b3a84c26'],
   ['./js/prieres/communion.js', '53bb9faa0732'],

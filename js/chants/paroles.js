@@ -216,5 +216,131 @@ var PAROLES_CHANTS = {
     { titre: 'Refrain', fr: 'Aujourd’hui est jour de fête,\nGrande joie au cœur de Dieu !\nAvançons pleins d’allégresse,\nAcclamons le Roi des cieux !' },
     { numero: 1, fr: 'Tous les saints de notre Église\nRendent gloire au Dieu vivant :\nLeurs louanges, leurs musiques,\nPortent jusqu’à lui nos chants.' },
     { numero: 2, fr: 'L’univers exulte et danse\nEn l’honneur du Dieu Très-Haut,\nQuand il voit la foule immense\nProsternée devant l’Agneau.' }
+  ],
+
+  'mystere-du-calvaire': [
+    { numero: 1, fr: 'Mystère du Calvaire,\nScandale de la Croix :\nLe Maître de la terre,\nEsclave sur ce bois !\nVictime dérisoire,\nToi seul es le Sauveur,\nToi seul, le Roi de gloire,\nAu rang des malfaiteurs.' },
+    { numero: 2, fr: 'Tu sais combien les hommes\nIgnorent ce qu’ils font.\nTu n’as jugé personne,\nTu donnes ton pardon,\nPartout des pauvres pleurent,\nPartout on fait souffrir,\nPitié pour ceux qui meurent\nEt ceux qui font mourir.' },
+    { numero: 3, fr: 'Afin que vienne l’heure\nPromise à toute chair,\nSeigneur, ta Croix demeure\nDressée sur l’univers,\nSommet de notre terre\nOù meurt la mort vaincue,\nOù Dieu se montre Père\nEn nous donnant Jésus.' }
+  ],
+
+  'viens-remplir-de-ton-feu': [
+    { titre: 'Refrain', fr: 'Viens, Esprit Saint, t’emparer de mon cœur,\nViens remplir de ton feu mon âme, ô mon Dieu.\nFais descendre du ciel un rayon de ta grâce\nEt que brille sur moi la lumière de ta gloire.' },
+    { titre: 'Contre-chant 1', fr: 'Viens, Esprit Saint, au profond de nos âmes,\nFais de nous la demeure du Père et du Fils,\nÔ puissance éternelle et sagesse de Dieu,\nViens guérir nos blessures et répandre ton amour.' },
+    { titre: 'Contre-chant 2', fr: 'Viens combler nos cœurs de ta joie,\nToi le don du Père et du Fils.\nGarde-nous, Seigneur, à l’ombre de tes ailes,\nEsprit Saint Paraclet, sanctifie ton Église,\nOuvre-nous le chemin du Royaume des cieux.' }
+  ],
+
+  'le-royaume-est-proche': [
+    { titre: 'Refrain', fr: 'Le Royaume est proche,\nQue l’Esprit descende,\nEt que se répande\nL’amour dans le monde.' },
+    { numero: 1, fr: 'Le monde a soif du Dieu vivant.\nIl trouvera sa paix\nDans les plaies de son Seigneur.\nLaissez-vous plonger dans la mort\nEt la résurrection du Christ.\nLui seul est votre Dieu et votre Roi.\nAdorez-Le !\nVeni, Sancte Spiritus,\nVeni, veni, Sancte Spiritus !' },
+    { numero: 2, fr: 'Que vienne ici l’Esprit de vie\nEt qu’il répande en vous\nSes dons en plénitude !\nNul ne peut entrer dans le Royaume\nS’il ne renaît de l’eau et de l’Esprit\nEt s’il ne croit en Jésus Christ.' },
+    { numero: 3, fr: 'Soyez marqués du don de Dieu,\nLe Saint-Esprit,\nSagesse et puissance de Dieu.\nIl est votre Force, votre Science\nEt votre Intelligence.\nPar lui vous recevrez Conseil et Piété\nEt le don de Crainte !' },
+    { numero: 4, fr: 'Ouvrez vos cœurs aux Écritures\nEt qu’à jamais la voix du Père\nEn vous résonne :\n« Je suis ton Seigneur et ton Dieu.\nEn toi, je mets tout mon amour.\nN’éteins pas la flamme de l’Esprit\nDont je te marque. »' },
+    { numero: 5, fr: '« Approche-toi, ô mon enfant.\nNe crains pas !\nJe vais oindre ton front de l’huile sainte.\nComme une colombe, mon Esprit\nDéploie sur toi ses ailes.\nPar lui, je te consacre\nPrêtre, prophète et roi. »' },
+    { numero: 6, fr: '« Il vous faut naître de l’Esprit\nPour devenir des Fils de la Lumière.\nAllez maintenant dire par le monde\nQue je suis vivant.\nAllez et proclamez l’Évangile\nParmi les nations ! »' }
+  ],
+
+  'la-sagesse-a-dresse-une-table': [
+    { titre: 'Refrain', fr: 'La Sagesse a dressé une table,\nElle invite les hommes au festin.\nVenez au banquet du Fils de l’Homme,\nMangez et buvez la Pâque de Dieu.' },
+    { numero: 1, fr: 'Je bénirai le Seigneur en tout temps,\nSa louange est sans cesse à mes lèvres.\nEn Dieu mon âme trouve sa gloire,\nQue les pauvres m’entendent et soient en fête !' },
+    { numero: 2, fr: 'Proclamez avec moi que le Seigneur est grand,\nExaltons tous ensemble son Nom !\nJ’ai cherché le Seigneur et il m’a répondu,\nDe toutes mes terreurs Il m’a délivré.' },
+    { numero: 3, fr: 'Tournez-vous vers le Seigneur et vous serez illuminés,\nVotre visage ne sera pas couvert de honte.\nUn pauvre a crié, et Dieu a entendu,\nLe Seigneur l’a sauvé de toutes ses angoisses.' },
+    { numero: 4, fr: 'L’ange du Seigneur a établi son camp,\nIl entoure et délivre ceux qui le craignent.\nGoûtez et voyez que le Seigneur est doux,\nBienheureux l’homme qui trouve en Lui son abri !' },
+    { couplet: 5 },
+    { couplet: 6 },
+    { couplet: 7 },
+    { couplet: 8 },
+    { couplet: 9 },
+    { couplet: 10 },
+    { couplet: 11 },
+    { couplet: 12 }
+  ],
+
+  'transformation': [
+    { titre: 'Refrain', fr: 'Par amour, ô Jésus, tu te donnes tout entier ;\nDans cet amour, tu viens me transformer.\nMême la mort fait place à la vie ;\nEn moi se lève ta Résurrection.' },
+    { titre: 'Contre-chant 1', fr: 'Fais-nous devenir, Seigneur, des hommes de la vérité et du droit,\nDes hommes de bonté, des hommes du pardon,\nRayonnants de ta miséricorde.' },
+    { titre: 'Contre-chant 2', fr: 'Qui pourrait bien nous sauver, Seigneur ?\nQui pourrait bien nous sauver, sinon l’amour ?\nSinon toi, mon Dieu qui es Amour ?' }
+  ],
+
+  'dieu-eternel-et-bon': [
+    { numero: 1, fr: 'Dieu éternel et bon, nous nous approchons\nDe tes saints mystères,\nSacrement de la nouvelle Alliance\nScellée par Jésus, ton Fils,\nSauveur de tous les hommes,\nOffert sur la Croix en sacrifice.' },
+    { numero: 2, fr: 'Toi, médecin de vie, garde-nous du mal,\nGuéris nos blessures.\nNe nous juge pas selon nos fautes.\nMais dis seulement un mot\nAux serviteurs indignes,\nInsuffle en eux ton Esprit de Vie.' },
+    { numero: 3, fr: 'Toi, source de l’amour, purifie nos cœurs,\nAbreuve nos âmes\nAu torrent de la vie éternelle.\nApaise nos soifs, Seigneur,\nConsole nos tristesses :\nVoici l’heure où tu répands ta grâce.' },
+    { numero: 4, fr: 'Toi, l’astre sur nos routes, illumine nos yeux,\nSois notre guide\nPour que nous soyons de vrais disciples.\nLumière du monde, éclaire-nous\nDans nos ténèbres,\nConduis tes enfants jusqu’au Royaume.' },
+    { numero: 5, fr: 'Ô Roi de tous les rois, Père tendre\nQui accueille les pauvres,\nRevêts-nous du Christ ton Fils unique.\nNous t’en supplions, Seigneur,\nPour le Festin de Noces\nVêts-nous d’une robe de lumière.' },
+    { numero: 6, fr: 'Ô Père très aimant, à toi la louange\nDans tous les siècles,\nPour l’Agneau vainqueur qui ressuscite.\nSon Corps immolé sur ton autel\nVa prendre place :\nMystère de foi pour ton Église.' },
+    { numero: 7, fr: 'Que cette communion à ton Corps, ton Sang\nNourrisse ma vie,\nÔ Seigneur Jésus né de Marie.\nFais-moi membre de ton Corps,\nDécouvre-moi le Père,\nSous le voile saint du pain des anges.' }
+  ],
+
+  'chercher-avec-toi-marie': [
+    { titre: 'Refrain', fr: 'Chercher avec toi dans nos vies\nLes pas de Dieu, Vierge Marie.\nPar toi accueillir aujourd’hui\nLe don de Dieu, Vierge Marie.' },
+    { numero: 1, fr: 'Puisque tu chantes avec nous\nMagnificat, Vierge Marie,\nPermets la Pâque sur nos pas,\nNous ferons tout ce qu’il dira.' },
+    { numero: 2, fr: 'Puisque tu souffres avec nous\nGethsémani, Vierge Marie,\nSoutiens nos croix de l’aujourd’hui,\nEntre tes mains voici ma vie.' },
+    { numero: 3, fr: 'Puisque tu demeures avec nous\nPour l’Angélus, Vierge Marie,\nGuide nos pas dans l’inconnu,\nCar tu es celle qui a cru.' }
+  ],
+
+  'ave-maria-de-fatima': [
+    { numero: 1, fr: 'Dans la lande claire\nSous un arbrisseau\nLa Dame en lumière\nParle aux pastoureaux.' },
+    { titre: 'Refrain', fr: 'Ave, ave, ave Maria !\nAve, ave, ave Maria !' },
+    { couplet: 2 },
+    { couplet: 3 },
+    { couplet: 4 },
+    { couplet: 5 },
+    { couplet: 6 },
+    { couplet: 7 },
+    { couplet: 8 },
+    { couplet: 9 }
+  ],
+
+  'peuple-de-dieu': [
+    { titre: 'Refrain', fr: 'Peuple de Dieu, cité de l’Emmanuel,\nPeuple de Dieu, sauvé dans le sang du Christ,\nPeuple de baptisés, Église du Seigneur,\nLouange à toi !' },
+    { numero: 1, fr: 'Peuple choisi pour être ami de Dieu,\nRappelle-toi l’alliance avec Moïse,\nEt la promesse faite à ceux qui croient\nDans le Seigneur.' },
+    { numero: 2, fr: 'Peuple choisi pour être ami de Dieu,\nRappelle-toi l’annonce du Baptiste :\n« Dieu va venir, prépare le chemin,\nChange ton cœur ! »' },
+    { numero: 3, fr: 'Peuple choisi pour être ami de Dieu,\nRappelle-toi Marie comblée de grâce,\nHumble servante nous montrant sa foi\nDans l’Éternel.' },
+    { numero: 4, fr: 'Peuple choisi pour être ami de Dieu,\nRappelle-toi le temps de sa visite,\nChez les plus pauvres vient le Fils de Dieu\nPour te sauver.' },
+    { numero: 5, fr: 'Peuple choisi pour être ami de Dieu,\nRappelle-toi la croix du Fils unique :\nDans sa tendresse Dieu nous a sauvés\nEn Jésus Christ.' },
+    { numero: 6, fr: 'Peuple choisi pour être ami de Dieu,\nRappelle-toi le Christ et l’Évangile :\n« Restez en moi, vivez de mon amour ! »\nDit le Seigneur.' },
+    { numero: 7, fr: 'Peuple choisi pour être ami de Dieu,\nRappelle-toi l’Église du silence :\nÀ son exemple, fortifie ta foi\nDans le Seigneur !' },
+    { numero: 8, fr: 'Peuple choisi pour être ami de Dieu,\nRappelle-toi l’effort de ceux qui luttent\nPour plus d’amour, de paix, de charité\nDans l’univers.' },
+    { couplet: 9 }
+  ],
+
+  'dieu-est-a-l-oeuvre': [
+    { numero: 1, fr: 'Dieu est à l’œuvre en cet âge,\nCes temps sont les derniers.\nDieu est à l’œuvre en cet âge,\nSon jour va se lever.\nNe doutons pas du Jour qui vient,\nLa nuit touche à sa fin,\nEt l’éclat du Seigneur remplira l’univers\nMieux que l’eau ne couvre les mers !' },
+    { numero: 2, fr: 'Quelle est la tâche des hommes\nQue Dieu vient rassembler,\nAfin de bâtir le Royaume\nDu prince de la Paix ?\nQue peut-on faire\nPour hâter ce jour tant espéré,\nOù l’éclat du Seigneur remplira l’univers\nMieux que l’eau ne couvre les mers !' },
+    { numero: 3, fr: 'Pour que ce jour ne nous perde,\nCe jour comme un voleur,\nNe dormons pas aux ténèbres,\nVeillons dans le Seigneur.\nComme l’éclair part du Levant\nEt va jusqu’au couchant,\nIl viendra dans sa gloire au-dessus des nuées,\nLe Seigneur qui est Dieu d’amour.' },
+    { numero: 4, fr: 'Que notre marche s’éclaire\nAu signe de Jésus !\nLui seul peut sauver notre terre\nOù l’homme n’aime plus.\nIl faut défendre l’exploité,\nOuvrir au prisonnier,\nEt l’éclat du Seigneur remplira l’univers\nMieux que l’eau ne couvre les mers !' },
+    { numero: 5, fr: 'Dieu est amour pour son peuple,\nIl aime pardonner.\nDieu est amour pour son peuple,\nIl veut sa liberté.\nNe doutons pas du Jour qui vient,\nLa nuit touche à sa fin.\nDéchirons notre cœur, revenons au Seigneur,\nCar il est le Dieu qui revient !' }
+  ],
+
+  'ecoute-la-voix-du-seigneur': [
+    { numero: 1, fr: 'Écoute la voix du Seigneur,\nPrête l’oreille de ton cœur.\nQui que tu sois, ton Dieu t’appelle,\nQui que tu sois, il est ton père.' },
+    { titre: 'Refrain', fr: 'Toi qui aimes la vie,\nÔ toi qui veux le bonheur,\nRéponds en fidèle ouvrier\nDe sa très douce volonté.\nRéponds en fidèle ouvrier\nDe l’Évangile et de sa paix.' },
+    { couplet: 2 },
+    { couplet: 3 },
+    { couplet: 4 },
+    { couplet: 5 }
+  ],
+
+  'mon-chant-d-aujourd-hui': [
+    { numero: 1, fr: 'Ma vie n’est qu’un instant,\nUne heure passagère.\nMa vie n’est qu’un seul jour\nQui m’échappe et qui fuit.\nTu le sais, ô mon Dieu !\nPour t’aimer sur la terre,\nJe n’ai rien qu’aujourd’hui !\nJe n’ai rien qu’aujourd’hui !\nRien qu’aujourd’hui ! Rien qu’aujourd’hui !' },
+    { numero: 2, fr: 'Oh ! Je t’aime, Jésus !\nVers Toi, mon âme aspire.\nPour un jour seulement\nReste mon doux appui.\nViens régner dans mon cœur,\nDonne-moi ton sourire,\nRien que pour aujourd’hui !\nRien que pour aujourd’hui !\nRien qu’aujourd’hui ! Rien qu’aujourd’hui !' },
+    { numero: 3, fr: 'Que m’importe, Seigneur,\nSi l’avenir est sombre ?\nTe prier pour demain,\nOh non, je ne le puis !…\nConserve mon cœur pur,\nCouvre-moi de ton ombre,\nRien que pour aujourd’hui !\nRien que pour aujourd’hui !\nRien qu’aujourd’hui ! Rien qu’aujourd’hui !' },
+    { numero: 4, fr: 'Si je songe à demain,\nJe crains mon inconstance.\nJe sens naître en mon cœur\nLa tristesse et l’ennui.\nMais je veux bien, mon Dieu,\nL’épreuve, la souffrance,\nRien que pour aujourd’hui !\nRien que pour aujourd’hui !\nRien qu’aujourd’hui ! Rien qu’aujourd’hui !' }
+  ],
+
+  'la-voix-du-bien-aime': [
+    { numero: 1, fr: 'Le voici, Il se tient derrière la fenêtre,\nIl regarde, me fait entrer dans la maison du vin,\nSa bannière sur moi, c’est l’Amour !\nCar l’hiver est passé, la pluie déjà s’en est allée !\nLes grenadiers et les vignes en fleurs exhalent leurs parfums !' },
+    { numero: 2, fr: 'Dans la nuit, j’ai cherché Celui que mon cœur a choisi,\nJe l’ai saisi et ne l’ai pas lâché,\nJe sais que mon bonheur, c’est Lui !\nDans les lieux escarpés, toujours du regard Il me suit !\nIl est pour moi une branche d’henné des vignes d’Enguédi !' },
+    { numero: 3, fr: 'Dans la nuit je dormais, mais mon cœur était réveillé :\nC’est la voix du Bien-aimé qui heurte,\nDu désert mon âme tressaille…\nÀ mon ombre regarde les sources coulant du Liban,\nDans ce jardin de myrrhe et de safran, céleste Jérusalem !' }
+  ],
+
+  'j-espere-en-silence': [
+    { titre: 'Refrain', fr: 'J’espère en silence ton salut, Seigneur.\nJ’élève mon âme vers Toi, mon Dieu,\nSans fin je Te cherche.' },
+    { numero: 1, fr: 'Quand tu te cachais au jardin, je t’ai cherché : « Où es-tu ? »\nTu avais peur de moi parce que tu étais nu.\nAlors je fis une tunique et t’en revêtis,\nEt à la descendance de la femme je confie ton salut.' },
+    { numero: 2, fr: '« En Égypte j’ai vu ta misère, oh mon peuple !\nJ’ai entendu ton cri devant tes oppresseurs.\nJe suis descendu te délivrer de leur main. »\nJ’ai fendu la mer en deux et t’ai libéré.' },
+    { numero: 3, fr: '« Que pourrais-je faire encore pour ma vigne ? »\nJe l’ai bêchée, j’en ai ôté les pierres, j’y ai planté du raisin de choix.\nJ’y ai bâti une tour de garde et creusé un pressoir.\nMaison d’Israël, c’est toi ma vigne, le plant que j’ai aimé.' },
+    { numero: 4, fr: 'Tu m’étais infidèle, aussi je te conduirai au désert\nPour parler à ton cœur.\nJe te fiancerai à Moi pour toujours\nDans la tendresse et la miséricorde.' }
   ]
+
 };
