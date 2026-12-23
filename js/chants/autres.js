@@ -3,7 +3,7 @@
    -------------------------------------------------------------------------
    Chants à plusieurs voix ou en français, repris des partitions des
    dossiers de chorale de l’utilisateur (accord des ayants droit, CLAUDE.md,
-   droits sur les contenus). Chacun montre sa partition (élément « partition », pièce de
+   droits sur les contenus) ou d’éditions libres de CPDL. Chacun montre sa partition (élément « partition », pièce de
    js/polyphonie/chants.js) ; un couplet écrit sous la partition est un
    élément « paroles ». Format : js/chants/chants.js.
    ========================================================================= */
@@ -38,6 +38,31 @@ var CHANTS_AUTRES = {
       ]
     },
     {
+      id: 'gaudete',
+      groupe: 'Noël',
+      la: 'Gaudéte',
+      fr: 'Réjouissez-vous',
+      elements: [
+        { type: 'partition', piece: 'gaudete' }
+      ]
+    },
+    {
+      id: 'minuit-chretiens',
+      groupe: 'Noël',
+      fr: 'Minuit, chrétiens',
+      elements: [
+        { type: 'partition', piece: 'minuit-chretiens' }
+      ]
+    },
+    {
+      id: 'joseph-est-bien-marie',
+      groupe: 'Noël',
+      fr: 'Joseph est bien marié',
+      elements: [
+        { type: 'partition', piece: 'joseph-est-bien-marie' }
+      ]
+    },
+    {
       id: 'iesu-salvator-mundi',
       groupe: 'Saint Nom de Jésus',
       la: 'Iesu, Salvátor mundi',
@@ -59,6 +84,14 @@ var CHANTS_AUTRES = {
       ]
     },
 
+    {
+      id: 'a-toi-la-gloire',
+      groupe: 'Pâques',
+      fr: 'À toi la gloire',
+      elements: [
+        { type: 'partition', piece: 'a-toi-la-gloire' }
+      ]
+    },
     {
       id: 'vous-etes-dans-mon-ame',
       groupe: 'Saint-Sacrement',
@@ -120,6 +153,23 @@ var CHANTS_AUTRES = {
         { type: 'paroles', numero: 2, fr: "Sainte Vierge Marie, asile des pécheurs,\nPrenez ma part, je vous prie, à mes justes frayeurs :\nVous êtes mon refuge, votre Fils et mon Roi,\nMais Il sera mon juge, intercédez pour moi." },
         { type: 'paroles', numero: 3, fr: "Ah ! Soyez-moi propice avant que de mourir,\nApaisez sa justice, je crains de la subir :\nMère pleine de zèle, protégez votre enfant,\nJe vous serai fidèle jusqu’au dernier instant." },
         { type: 'paroles', numero: 4, fr: "À dessein de vous plaire, ô Reine de mon cœur !\nJe promets de rien faire qui blesse votre honneur :\nJe veux que, par hommage, ceux qui me sont sujets,\nEn tous lieux, à tous âges prennent vos intérêts." }
+      ]
+    },
+    {
+      id: 'o-mere-bien-aimee',
+      groupe: 'Sainte Vierge',
+      fr: 'Ô Mère bien-aimée',
+      elements: [
+        { type: 'partition', piece: 'o-mere-bien-aimee' }
+      ]
+    },
+    {
+      id: 'o-clemens-maria',
+      groupe: 'Sainte Vierge',
+      la: 'O clemens María',
+      fr: 'Ô clémente Marie',
+      elements: [
+        { type: 'partition', piece: 'o-clemens-maria' }
       ]
     },
     {
