@@ -91,6 +91,26 @@ var PAROLES_CHANTS = {
     { numero: 4, fr: 'Peuple fidèle,\nEn ce jour de fête,\nProclame la gloire\nDe ton Seigneur.\nDieu se fait homme\nPour montrer qu’il t’aime.' }
   ],
 
+  'les-anges-dans-nos-campagnes': [
+    { numero: 1, fr: 'Les anges dans nos campagnes\nOnt entonné l’hymne des cieux,\nEt l’écho de nos montagnes\nRedit ce chant mélodieux :' },
+    { titre: 'Refrain', fr: 'Gloria in excelsis Deo !\nGloria in excelsis Deo !' },
+    { numero: 2, fr: 'Bergers, quittez vos retraites,\nUnissez-vous à leurs concerts,\nEt que vos tendres musettes\nFassent retentir les airs !' }
+  ],
+
+  'douce-nuit': [
+    { numero: 1, fr: 'Douce nuit, sainte nuit !\nDans les cieux, l’astre luit.\nLe mystère annoncé s’accomplit.\nCet enfant, sur la paille endormi,\nC’est l’amour infini !\nC’est l’amour infini !' },
+    { numero: 2, fr: 'Saint enfant, doux agneau !\nQu’il est grand ! Qu’il est beau !\nEntendez résonner les pipeaux\nDes bergers conduisant leurs troupeaux\nVers son humble berceau !\nVers son humble berceau !' },
+    { numero: 3, fr: 'C’est vers nous qu’il accourt,\nEn un don sans retour !\nDe ce monde ignorant de l’amour,\nOù commence aujourd’hui son séjour,\nQu’il soit Roi pour toujours !\nQu’il soit Roi pour toujours !' },
+    { numero: 4, fr: 'Quel accueil pour un roi !\nPoint d’abri, point de toit !\nDans sa crèche il grelotte de froid.\nÔ pécheur, sans attendre la croix,\nJésus souffre pour toi !\nJésus souffre pour toi !' },
+    { numero: 5, fr: 'Paix à tous ! Gloire au ciel !\nGloire au sein maternel,\nQui, pour nous, en ce jour de Noël,\nEnfanta le Sauveur éternel,\nQu’attendait Israël !\nQu’attendait Israël !' }
+  ],
+
+  'dans-une-etable-obscure': [
+    { numero: 1, fr: 'Dans une étable obscure,\nSous le ciel étoilé,\nEt d’une Vierge pure,\nUn doux Sauveur est né :\nLe Seigneur Jésus-Christ est né dans une crèche\nQuand a sonné minuit.' },
+    { numero: 2, fr: 'Tandis que les Rois mages,\nTandis que les bergers\nLui portent leurs hommages,\nOffrons-Lui nos baisers :\nLe Seigneur Jésus-Christ saura bien nous sourire\nEn cette heureuse nuit.' },
+    { numero: 3, fr: 'Plein d’une foi profonde,\nLe monde est à genoux !\nFrêle Majesté blonde,\nÉtends les mains sur nous.\nÔ Jésus tout petit, Le monde entier T’acclame\nDans l’adorable nuit.' }
+  ],
+
   'iesu-salvator-mundi': [
     { la: 'Iesu, Salvátor mundi,\ntuis fámulis súbveni,\nquos pretióso sánguine redemísti.',
       fr: 'Jésus, Sauveur du monde,\nsecourez vos serviteurs,\nque vous avez rachetés par votre précieux sang.' }

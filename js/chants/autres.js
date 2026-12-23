@@ -79,6 +79,30 @@ var CHANTS_AUTRES = {
       ]
     },
     {
+      id: 'les-anges-dans-nos-campagnes',
+      groupe: 'Noël',
+      fr: 'Les anges dans nos campagnes',
+      elements: [
+        { type: 'partition', piece: 'les-anges-dans-nos-campagnes' }
+      ]
+    },
+    {
+      id: 'douce-nuit',
+      groupe: 'Noël',
+      fr: 'Douce nuit',
+      elements: [
+        { type: 'partition', piece: 'douce-nuit' }
+      ]
+    },
+    {
+      id: 'dans-une-etable-obscure',
+      groupe: 'Noël',
+      fr: 'Dans une étable obscure',
+      elements: [
+        { type: 'partition', piece: 'dans-une-etable-obscure' }
+      ]
+    },
+    {
       id: 'iesu-salvator-mundi',
       groupe: 'Saint Nom de Jésus',
       la: 'Iesu, Salvátor mundi',
