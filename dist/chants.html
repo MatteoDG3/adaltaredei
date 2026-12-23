@@ -4913,7 +4913,33 @@ var CHANTS_GREGORIENS = (function () {
       ['Saisi, vous l’innocent, emmené sans résistance,', 'condamné pour les impies sur de faux témoignages,', 'gardez, ô Christ, ceux que vous avez rachetés.'])
   ];
 
-  var UBI_CARITAS = { la: 'Ubi cáritas et amor, Deus ibi est.', fr: 'Là où sont la charité et l’amour, Dieu est présent.' };
+  /* Lot 2 de la liste de l'utilisateur (23/12) : Media vita (Cantus selecti,
+     1957) et O Redémptor (Liber Usualis, 1961) ; français rédigé pour le site */
+  var MEDIA_VITA_REPRISE = {
+    la: 'Sancte Deus, Sancte fortis, Sancte miséricors Salvátor, amáræ morti ne tradas nos.',
+    fr: 'Dieu saint, Dieu fort, Sauveur saint et miséricordieux, ne nous livrez pas à la mort amère.' };
+  var O_REDEMPTOR = strophe(['O Redémptor, sume carmen', 'Temet concinéntium.'],
+    ['Ô Rédempteur, recevez le chant', 'De ceux qui vous célèbrent.']);
+  var O_REDEMPTOR_STROPHES = [
+    strophe(['Audi, iudex mortuórum,', 'Una spes mortálium,', 'Audi voces proferéntum', 'Donum pacis prǽvium.'],
+      ['Écoutez, juge des morts,', 'Unique espérance des mortels,', 'Écoutez la voix de ceux qui apportent', 'Le don qui annonce la paix.']),
+    strophe(['Arbor fœta alma luce', 'Hoc sacrándum prótulit,', 'Fert hoc prona præsens turba', 'Salvatóri sǽculi.'],
+      ['L’arbre fécondé par la douce lumière', 'A produit ce qui doit être consacré ;', 'La foule ici présente, prosternée, l’offre', 'Au Sauveur du monde.']),
+    strophe(['Stans ad aram imo supplex', 'Infulátus Póntifex', 'Débitum persólvit omne', 'Consecráto Chrísmate.'],
+      ['Debout à l’autel, profondément incliné, suppliant,', 'Le Pontife revêtu de la mitre', 'Accomplit tout son office', 'En consacrant le chrême.']),
+    strophe(['Consecráre tu dignáre,', 'Rex perénnis pátriæ,', 'Hoc olívum, signum vivum,', 'Iura contra dǽmonum.'],
+      ['Daignez consacrer,', 'Roi de l’éternelle patrie,', 'Cette huile, signe vivant', 'Contre le pouvoir des démons.']),
+    strophe(['Ut novétur sexus omnis', 'Unctióne Chrísmatis :', 'Ut sanétur sauciáta', 'Dignitátis glória.'],
+      ['Afin que l’un et l’autre sexe soient renouvelés', 'Par l’onction du chrême,', 'Afin que soit guérie', 'La gloire blessée de notre dignité.']),
+    strophe(['Lota mente sacro fonte', 'Aufugántur crímina,', 'Uncta fronte sacrosáncta', 'Ínfluunt charísmata.'],
+      ['L’âme lavée à la source sacrée,', 'Les fautes s’enfuient ;', 'Sur le front oint descendent', 'Les dons très saints de la grâce.']),
+    strophe(['Corde natus ex Paréntis,', 'Alvum implens Vírginis,', 'Præsta lucem, claude mortem', 'Chrísmatis consórtibus.'],
+      ['Vous qui êtes né du cœur du Père', 'Et avez rempli le sein de la Vierge,', 'Donnez la lumière, fermez la porte à la mort', 'À ceux qui ont part au chrême.']),
+    strophe(['Sit hæc dies festa nobis', 'Sæculórum sǽculis,', 'Sit sacráta digna laude,', 'Nec senéscat témpore.'],
+      ['Que ce jour soit pour nous une fête', 'Dans les siècles des siècles ;', 'Qu’il soit consacré par une digne louange', 'Et ne vieillisse jamais.'])
+  ];
+
+  var UBI_CARITAS = { la:'Ubi cáritas et amor, Deus ibi est.', fr: 'Là où sont la charité et l’amour, Dieu est présent.' };
   var UBI_CARITAS_VERSETS = [
     strophe(['Congregávit nos in unum Christi amor.', 'Exsultémus, et in ipso iucundémur.', 'Timeámus, et amémus Deum vivum.', 'Et ex corde diligámus nos sincéro.'],
       ['L’amour du Christ nous a rassemblés.', 'Exultons, et réjouissons-nous en lui.', 'Craignons et aimons le Dieu vivant,', 'Et aimons-nous d’un cœur sincère.']),
@@ -5183,10 +5209,28 @@ var CHANTS_GREGORIENS = (function () {
       chant('attende-domine', CAREME, 'Atténde, Dómine', 'Attende, Domine',
         'Carême ; salut du Saint-Sacrement',
         refrainEtStrophes(ATTENDE, ATTENDE_VERSETS)),
+      chant('media-vita', CAREME, 'Média vita', 'Media vita',
+        'Carême',
+        [{ type: 'rubrique', niveau: 'usage_courant',
+           fr: 'Répons ancien du temps du Carême ; le Missel et le Bréviaire romains ne le prescrivent pas.' },
+         texte({ la: 'Média vita in morte sumus : quem quǽrimus adiutórem, nisi te, Dómine ? qui pro peccátis nostris iuste irásceris : Sancte Deus, Sancte fortis, Sancte miséricors Salvátor, amáræ morti ne tradas nos.',
+                 fr: 'Au milieu de la vie, nous sommes dans la mort : quel secours chercherons-nous, sinon vous, Seigneur, qui êtes justement irrité à cause de nos péchés ? Dieu saint, Dieu fort, Sauveur saint et miséricordieux, ne nous livrez pas à la mort amère.' }),
+         { type: 'texte', signe: 'versicule', la: 'In te speravérunt patres nostri ; speravérunt, et liberásti eos.',
+           fr: 'En vous nos pères ont espéré ; ils ont espéré, et vous les avez délivrés.' },
+         reprise(MEDIA_VITA_REPRISE),
+         { type: 'texte', signe: 'versicule', la: 'Ad te clamavérunt patres nostri ; clamavérunt, et non sunt confúsi.',
+           fr: 'Vers vous nos pères ont crié ; ils ont crié, et ils n’ont pas été confondus.' },
+         reprise(MEDIA_VITA_REPRISE),
+         { type: 'texte', la: 'Glória Patri, et Fílio, et Spirítui Sancto.',
+           fr: 'Gloire au Père, et au Fils, et au Saint-Esprit.' },
+         reprise(MEDIA_VITA_REPRISE)]),
       chant('ubi-caritas', CAREME, 'Ubi cáritas', 'Ubi caritas',
         'Jeudi saint, au lavement des pieds',
         [texte(UBI_CARITAS), texte(UBI_CARITAS_VERSETS[0]), reprise(UBI_CARITAS),
          texte(UBI_CARITAS_VERSETS[1]), reprise(UBI_CARITAS), texte(UBI_CARITAS_VERSETS[2], AMEN)]),
+      chant('o-redemptor', CAREME, 'O Redémptor', 'O Redemptor',
+        'Jeudi saint, messe chrismale, procession des saintes huiles',
+        refrainEtStrophes(O_REDEMPTOR, O_REDEMPTOR_STROPHES)),
       chant('vexilla-regis', CAREME, 'Vexílla Regis', 'Vexilla Regis',
         'Temps de la Passion, hymne des vêpres',
         strophes(VEXILLA_REGIS, AMEN)),
@@ -12700,6 +12744,50 @@ transcriber: Andrew Hinkley;`,
 <sc>ú</sc>(ghg)<sc>ni</sc>(f)<sc>ca,</sc>(e[ll:1]d..) (;) 
 Hoc(g) Pas(g')si(h)ó(fd)nis(f) tém(ef)po(d)re(cd..) (:) Pi(d)is(d') ad(f)áu(dc)ge(f) grá(fgh)ti(g)am,(gf..) (;) Re(f)ís(ixfh!ivHG')que(h) de(fd)le(f) crí(ef)mi(d)na.(cd..) (::)` },
       { element: 6, gabc: String.raw`7. Te,(f) fons(gh) sa(ixi)lú(hvGF')tis(g) Trí(ghg)ni(f)tas,(e[ll:1]d..) (;) Col(g)láu(g')det(h) o(fd)mnis(f) spí(ef)ri(d)tus :(cd..) (:) Qui(d)bus(d') Cru(f)cis(dc) vi(f)ctó(fgh)ri(g)am(gf..) (;) Lar(f)gí(ixfh!ivHG')ris,(h) ad(fd)de(f) praé(ef)mi(d)um.(cd..) (::) A(ded)men.(cd..) (::)` }
+    ]
+  },
+  {
+    ancre: 'media-vita',
+    titre: 'Média vita, répons, mode IV',
+    origine: { type: 'gregobase', numero: 3973, livre: 'Cantus selecti, 1957', fichier: 'gregobase-3973.gabc' },
+    entete: String.raw`name: Media vita;
+office-part: Responsorium;
+mode: 4;
+annotation: Resp.;
+annotation: 4.;
+book: Cantus selecti, 1957;
+transcriber: MarkM;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`ME(d)di(e)a(f') vi(g)ta(fe..) (,) * in(dh) mor(h)te(gf) su(ghg'ge)mus :(e.) (;) quem(dh) quaé(h')ri(g)mus(ghg) ad(fe)ju(fgf)tó(g.)rem,(g.) (;) ni(gvFD)si(fgh) te(gh) Dó(gf)mi(egff)ne?(eef.) (:) qui(d) pro(e') pec(f)cá(g')tis(f) no(ffvE'D)stris(e[ll:1]d..) (;) ju(d!f'h)ste(g.) i(g)rá(g_[oh:h]f/gh)sce(egff)ris :(fe..) (:) * San(h_)cte(ixg./hiHG'gvFD.1) De(efg)us,(fe..) (;) San(h_)cte(ixg./hiHG'gvFD.1) for(efg)tis,(fe..) (;) San(h_)cte(ixg./hiHG'g) mi(d)sé(e')ri(f)cors(g') Sal(f)vá(fvED)tor,(e[ll:1]d..) (;) a(f')má(h)rae(g') mor(g)ti(d'_) (,) ne(g) tra(g_[oh:h]f/gh)das(egff) nos.(fe..) (::)` },
+      { element: 2, gabc: String.raw`<sp>V/</sp>. 1. In(dh) te(gh) spe(h)ra(h)vé(ixivHG.hi!jvIH)runt(h.) (,) pa(fh)tres(hgh) no(fv_ED'e)stri;(d.) (;) spe(fvED)ra(ef)vé(gh)runt,(g.) (,) et(h) li(hj)be(h)rá(hvGF'ED'g)sti(g_[oh:h]f/gh) e(egff)os.(fe..) (::)` },
+      { element: 3, gabc: String.raw`* San(h_)cte.(ixg./hiHG'gvFD.1) (::)` },
+      { element: 4, gabc: String.raw`<sp>V/</sp>. 2. Ad(dh) te(gh) cla(h)ma(h)vé(ixivHG.hi!jvIH)runt(h.) (,) pa(fh)tres(hgh) no(fv_ED'e)stri;(d.) (;) cla(fvED)ma(ef)vé(gh)runt,(g.) (,) et(hj) non(h) sunt(hvGF'ED'g) con(g_[oh:h]f/gh)fú(egff)si.(fe..) (::)` },
+      { element: 5, gabc: String.raw`* San(h_)cte.(ixg./hiHG'gvFD.1) (::)` },
+      { element: 6, gabc: String.raw`Gló(dh)ri(gh)a(h) Pa(ixivHG.hi!jvIH)tri,(h.) (,) et(fh) Fí(hgh)li(fv_ED'e)o,(d.) (;) et(fvED) Spi(ef)rí(gh)tu(g)i(g_[oh:h]f/gh) San(egff)cto.(fe..) (::)` },
+      { element: 7, gabc: String.raw`* San(h_)cte.(ixg./hiHG'gvFD.1) (::)` }
+    ]
+  },
+  {
+    ancre: 'o-redemptor',
+    titre: 'O Redémptor, hymne de la messe chrismale',
+    origine: { type: 'gregobase', numero: 8754, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8754.gabc' },
+    entete: String.raw`name: O Redemptor;
+office-part: Responsorium;
+annotation: Resp.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'f3',
+    pieces: [
+      { element: 0, gabc: String.raw`O(f) Red(h)ém(fe~)ptor,(e) su(f)me(h) car(hi)men(h.) (,) Te(hg)met(e) con(f)ci(h)nén(f)ti(ef)um.(f.) (::) (z-)` },
+      { element: 2, gabc: String.raw`Au(f)di(e) ju(f)dex(h) mor(i)tu(h)ó(ij)rum,(j.) (,) U(j)na(i) spes(j) mor(ih)tá(ij)li(ih)um,(h.) (;) Au(h)di(ij) vo(j)ces(ih) pro(ij)fe(hg)rén(fh~)tum(h.) (,) Do(hg)num(f) pa(ef)cis(hih') praé(f)vi(ef)um.(f.) (::) (Z-)` },
+      { element: 4, gabc: String.raw`Ar(f)bor(e) foe(f)ta(h) al(i)ma(h) lu(ij)ce(j.) (,) Hoc(j) sa(i)crán(j)dum(ih) pró(ij)tu(ih)lit,(h.) (;) Fert(h) hoc(ij) pro(j)na(ih) prae(ij)sens(hg) tur(fh~)ba(h.) (,) Sal(hg)va(f)tó(ef)ri(hih') saé(f)cu(ef)li.(f.) (::) (Z-)` },
+      { element: 6, gabc: String.raw`Stans(f) ad(e) a(f)ram(h) i(i)mo(h) sup(ij)plex(j.) (,) In(j)fu(i)lá(j)tus(ih) Pón(ij)ti(ih)fex(h.) (;) Dé(h)bi(ij)tum(j) per(ih)sól(ij)vit(hg) o(fh~)mne(h.) (,) Con(hg)se(f)crá(ef)to(hih') Chrí(f)sma(ef)te.(f.) (::) (Z-)` },
+      { element: 8, gabc: String.raw`Con(f)se(e)crá(f)re(h) tu(i) di(h)gná(ij)re,(j.) (,) Rex(j) per(i)én(j)nis(ih) pá(ij)tri(ih)ae,(h.) (;) Hoc(h) o(ij)lí(j)vum,(ih) si(ij)gnum(hg) vi(fh)vum,(h.) (,) Ju(hg)ra(f) con(ef)tra(hih') daé(f)mo(ef)num.(f.) (::) (Z-)` },
+      { element: 10, gabc: String.raw`Ut(f) no(e)vé(f)tur(h) se(i)xus(h) o(ij)mnis(j.) (,) Un(j)cti(i)ó(j)ne(ih) Chrí(ij)sma(ih)tis :(h.) (;) Ut(h) sa(ij)né(j)tur(ih) sau(ij)ci(hg)á(fh)ta(h.) (,) di(hg)gni(f)tá(ef)tis(hih') gló(f)ri(ef)a.(f.) (::) (Z-)` },
+      { element: 12, gabc: String.raw`Lo(f)ta(e) men(f)te(h) sa(i)cro(h) fon(ij)te(j.) (,) Au(j)fu(i)gán(j)tur(ih) crí(ij)mi(ih)na,(h.) (;) Un(h)cta(ij) fron(j)te(ih) sa(ij)cro(hg)sán(fh~)cta(h.) (,) In(hg)flu(f)unt(ef) cha(hih')rí(f)sma(ef)ta.(f.) (::) (Z-)` },
+      { element: 14, gabc: String.raw`Cor(f)de(e) na(f)tus(h) ex(i) Pa(h)rén(ij)tis(j.) (,) Al(j)vum(i) im(j)plens(ih) Vír(ij)gi(ih)nis,(h.) (;) Prae(h)sta(ij) lu(j)cem,(ih) clau(ij)de(hg) mor(fh~)tem(h.) (,) Chrí(hg)sma(f)tis(ef) con(hih')sór(f)ti(ef)bus.(f.) (::) (Z-)` },
+      { element: 16, gabc: String.raw`Sit(f) haec(e) di(f)es(h) fe(i)sta(h) no(ij)bis,(j.) (,) Sae(j)cu(i)ló(j)rum(ih) saé(ij)cu(ih)lis(h.) (;) Sit(h) sa(ij)crá(j)ta(ih) di(ij)gna(hg) lau(fh~)de,(h.) (,) Nec(hg) se(f)né(ef)scat(hih') tém(f)po(ef)re.(f.) (::)` }
     ]
   },
   {

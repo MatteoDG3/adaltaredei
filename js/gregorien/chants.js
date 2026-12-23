@@ -3443,6 +3443,50 @@ Hoc(g) Pas(g')si(h)ó(fd)nis(f) tém(ef)po(d)re(cd..) (:) Pi(d)is(d') ad(f)áu(d
     ]
   },
   {
+    ancre: 'media-vita',
+    titre: 'Média vita, répons, mode IV',
+    origine: { type: 'gregobase', numero: 3973, livre: 'Cantus selecti, 1957', fichier: 'gregobase-3973.gabc' },
+    entete: String.raw`name: Media vita;
+office-part: Responsorium;
+mode: 4;
+annotation: Resp.;
+annotation: 4.;
+book: Cantus selecti, 1957;
+transcriber: MarkM;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`ME(d)di(e)a(f') vi(g)ta(fe..) (,) * in(dh) mor(h)te(gf) su(ghg'ge)mus :(e.) (;) quem(dh) quaé(h')ri(g)mus(ghg) ad(fe)ju(fgf)tó(g.)rem,(g.) (;) ni(gvFD)si(fgh) te(gh) Dó(gf)mi(egff)ne?(eef.) (:) qui(d) pro(e') pec(f)cá(g')tis(f) no(ffvE'D)stris(e[ll:1]d..) (;) ju(d!f'h)ste(g.) i(g)rá(g_[oh:h]f/gh)sce(egff)ris :(fe..) (:) * San(h_)cte(ixg./hiHG'gvFD.1) De(efg)us,(fe..) (;) San(h_)cte(ixg./hiHG'gvFD.1) for(efg)tis,(fe..) (;) San(h_)cte(ixg./hiHG'g) mi(d)sé(e')ri(f)cors(g') Sal(f)vá(fvED)tor,(e[ll:1]d..) (;) a(f')má(h)rae(g') mor(g)ti(d'_) (,) ne(g) tra(g_[oh:h]f/gh)das(egff) nos.(fe..) (::)` },
+      { element: 2, gabc: String.raw`<sp>V/</sp>. 1. In(dh) te(gh) spe(h)ra(h)vé(ixivHG.hi!jvIH)runt(h.) (,) pa(fh)tres(hgh) no(fv_ED'e)stri;(d.) (;) spe(fvED)ra(ef)vé(gh)runt,(g.) (,) et(h) li(hj)be(h)rá(hvGF'ED'g)sti(g_[oh:h]f/gh) e(egff)os.(fe..) (::)` },
+      { element: 3, gabc: String.raw`* San(h_)cte.(ixg./hiHG'gvFD.1) (::)` },
+      { element: 4, gabc: String.raw`<sp>V/</sp>. 2. Ad(dh) te(gh) cla(h)ma(h)vé(ixivHG.hi!jvIH)runt(h.) (,) pa(fh)tres(hgh) no(fv_ED'e)stri;(d.) (;) cla(fvED)ma(ef)vé(gh)runt,(g.) (,) et(hj) non(h) sunt(hvGF'ED'g) con(g_[oh:h]f/gh)fú(egff)si.(fe..) (::)` },
+      { element: 5, gabc: String.raw`* San(h_)cte.(ixg./hiHG'gvFD.1) (::)` },
+      { element: 6, gabc: String.raw`Gló(dh)ri(gh)a(h) Pa(ixivHG.hi!jvIH)tri,(h.) (,) et(fh) Fí(hgh)li(fv_ED'e)o,(d.) (;) et(fvED) Spi(ef)rí(gh)tu(g)i(g_[oh:h]f/gh) San(egff)cto.(fe..) (::)` },
+      { element: 7, gabc: String.raw`* San(h_)cte.(ixg./hiHG'gvFD.1) (::)` }
+    ]
+  },
+  {
+    ancre: 'o-redemptor',
+    titre: 'O Redémptor, hymne de la messe chrismale',
+    origine: { type: 'gregobase', numero: 8754, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8754.gabc' },
+    entete: String.raw`name: O Redemptor;
+office-part: Responsorium;
+annotation: Resp.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Sebastian Malton;`,
+    cle: 'f3',
+    pieces: [
+      { element: 0, gabc: String.raw`O(f) Red(h)ém(fe~)ptor,(e) su(f)me(h) car(hi)men(h.) (,) Te(hg)met(e) con(f)ci(h)nén(f)ti(ef)um.(f.) (::) (z-)` },
+      { element: 2, gabc: String.raw`Au(f)di(e) ju(f)dex(h) mor(i)tu(h)ó(ij)rum,(j.) (,) U(j)na(i) spes(j) mor(ih)tá(ij)li(ih)um,(h.) (;) Au(h)di(ij) vo(j)ces(ih) pro(ij)fe(hg)rén(fh~)tum(h.) (,) Do(hg)num(f) pa(ef)cis(hih') praé(f)vi(ef)um.(f.) (::) (Z-)` },
+      { element: 4, gabc: String.raw`Ar(f)bor(e) foe(f)ta(h) al(i)ma(h) lu(ij)ce(j.) (,) Hoc(j) sa(i)crán(j)dum(ih) pró(ij)tu(ih)lit,(h.) (;) Fert(h) hoc(ij) pro(j)na(ih) prae(ij)sens(hg) tur(fh~)ba(h.) (,) Sal(hg)va(f)tó(ef)ri(hih') saé(f)cu(ef)li.(f.) (::) (Z-)` },
+      { element: 6, gabc: String.raw`Stans(f) ad(e) a(f)ram(h) i(i)mo(h) sup(ij)plex(j.) (,) In(j)fu(i)lá(j)tus(ih) Pón(ij)ti(ih)fex(h.) (;) Dé(h)bi(ij)tum(j) per(ih)sól(ij)vit(hg) o(fh~)mne(h.) (,) Con(hg)se(f)crá(ef)to(hih') Chrí(f)sma(ef)te.(f.) (::) (Z-)` },
+      { element: 8, gabc: String.raw`Con(f)se(e)crá(f)re(h) tu(i) di(h)gná(ij)re,(j.) (,) Rex(j) per(i)én(j)nis(ih) pá(ij)tri(ih)ae,(h.) (;) Hoc(h) o(ij)lí(j)vum,(ih) si(ij)gnum(hg) vi(fh)vum,(h.) (,) Ju(hg)ra(f) con(ef)tra(hih') daé(f)mo(ef)num.(f.) (::) (Z-)` },
+      { element: 10, gabc: String.raw`Ut(f) no(e)vé(f)tur(h) se(i)xus(h) o(ij)mnis(j.) (,) Un(j)cti(i)ó(j)ne(ih) Chrí(ij)sma(ih)tis :(h.) (;) Ut(h) sa(ij)né(j)tur(ih) sau(ij)ci(hg)á(fh)ta(h.) (,) di(hg)gni(f)tá(ef)tis(hih') gló(f)ri(ef)a.(f.) (::) (Z-)` },
+      { element: 12, gabc: String.raw`Lo(f)ta(e) men(f)te(h) sa(i)cro(h) fon(ij)te(j.) (,) Au(j)fu(i)gán(j)tur(ih) crí(ij)mi(ih)na,(h.) (;) Un(h)cta(ij) fron(j)te(ih) sa(ij)cro(hg)sán(fh~)cta(h.) (,) In(hg)flu(f)unt(ef) cha(hih')rí(f)sma(ef)ta.(f.) (::) (Z-)` },
+      { element: 14, gabc: String.raw`Cor(f)de(e) na(f)tus(h) ex(i) Pa(h)rén(ij)tis(j.) (,) Al(j)vum(i) im(j)plens(ih) Vír(ij)gi(ih)nis,(h.) (;) Prae(h)sta(ij) lu(j)cem,(ih) clau(ij)de(hg) mor(fh~)tem(h.) (,) Chrí(hg)sma(f)tis(ef) con(hih')sór(f)ti(ef)bus.(f.) (::) (Z-)` },
+      { element: 16, gabc: String.raw`Sit(f) haec(e) di(f)es(h) fe(i)sta(h) no(ij)bis,(j.) (,) Sae(j)cu(i)ló(j)rum(ih) saé(ij)cu(ih)lis(h.) (;) Sit(h) sa(ij)crá(j)ta(ih) di(ij)gna(hg) lau(fh~)de,(h.) (,) Nec(hg) se(f)né(ef)scat(hih') tém(f)po(ef)re.(f.) (::)` }
+    ]
+  },
+  {
     ancre: 'o-vos-omnes',
     titre: 'O vos omnes, répons, mode VIII',
     origine: { type: 'gregobase', numero: 3325, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3325.gabc' },

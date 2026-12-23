@@ -417,7 +417,33 @@ var CHANTS_GREGORIENS = (function () {
       ['Saisi, vous l’innocent, emmené sans résistance,', 'condamné pour les impies sur de faux témoignages,', 'gardez, ô Christ, ceux que vous avez rachetés.'])
   ];
 
-  var UBI_CARITAS = { la: 'Ubi cáritas et amor, Deus ibi est.', fr: 'Là où sont la charité et l’amour, Dieu est présent.' };
+  /* Lot 2 de la liste de l'utilisateur (23/12) : Media vita (Cantus selecti,
+     1957) et O Redémptor (Liber Usualis, 1961) ; français rédigé pour le site */
+  var MEDIA_VITA_REPRISE = {
+    la: 'Sancte Deus, Sancte fortis, Sancte miséricors Salvátor, amáræ morti ne tradas nos.',
+    fr: 'Dieu saint, Dieu fort, Sauveur saint et miséricordieux, ne nous livrez pas à la mort amère.' };
+  var O_REDEMPTOR = strophe(['O Redémptor, sume carmen', 'Temet concinéntium.'],
+    ['Ô Rédempteur, recevez le chant', 'De ceux qui vous célèbrent.']);
+  var O_REDEMPTOR_STROPHES = [
+    strophe(['Audi, iudex mortuórum,', 'Una spes mortálium,', 'Audi voces proferéntum', 'Donum pacis prǽvium.'],
+      ['Écoutez, juge des morts,', 'Unique espérance des mortels,', 'Écoutez la voix de ceux qui apportent', 'Le don qui annonce la paix.']),
+    strophe(['Arbor fœta alma luce', 'Hoc sacrándum prótulit,', 'Fert hoc prona præsens turba', 'Salvatóri sǽculi.'],
+      ['L’arbre fécondé par la douce lumière', 'A produit ce qui doit être consacré ;', 'La foule ici présente, prosternée, l’offre', 'Au Sauveur du monde.']),
+    strophe(['Stans ad aram imo supplex', 'Infulátus Póntifex', 'Débitum persólvit omne', 'Consecráto Chrísmate.'],
+      ['Debout à l’autel, profondément incliné, suppliant,', 'Le Pontife revêtu de la mitre', 'Accomplit tout son office', 'En consacrant le chrême.']),
+    strophe(['Consecráre tu dignáre,', 'Rex perénnis pátriæ,', 'Hoc olívum, signum vivum,', 'Iura contra dǽmonum.'],
+      ['Daignez consacrer,', 'Roi de l’éternelle patrie,', 'Cette huile, signe vivant', 'Contre le pouvoir des démons.']),
+    strophe(['Ut novétur sexus omnis', 'Unctióne Chrísmatis :', 'Ut sanétur sauciáta', 'Dignitátis glória.'],
+      ['Afin que l’un et l’autre sexe soient renouvelés', 'Par l’onction du chrême,', 'Afin que soit guérie', 'La gloire blessée de notre dignité.']),
+    strophe(['Lota mente sacro fonte', 'Aufugántur crímina,', 'Uncta fronte sacrosáncta', 'Ínfluunt charísmata.'],
+      ['L’âme lavée à la source sacrée,', 'Les fautes s’enfuient ;', 'Sur le front oint descendent', 'Les dons très saints de la grâce.']),
+    strophe(['Corde natus ex Paréntis,', 'Alvum implens Vírginis,', 'Præsta lucem, claude mortem', 'Chrísmatis consórtibus.'],
+      ['Vous qui êtes né du cœur du Père', 'Et avez rempli le sein de la Vierge,', 'Donnez la lumière, fermez la porte à la mort', 'À ceux qui ont part au chrême.']),
+    strophe(['Sit hæc dies festa nobis', 'Sæculórum sǽculis,', 'Sit sacráta digna laude,', 'Nec senéscat témpore.'],
+      ['Que ce jour soit pour nous une fête', 'Dans les siècles des siècles ;', 'Qu’il soit consacré par une digne louange', 'Et ne vieillisse jamais.'])
+  ];
+
+  var UBI_CARITAS = { la:'Ubi cáritas et amor, Deus ibi est.', fr: 'Là où sont la charité et l’amour, Dieu est présent.' };
   var UBI_CARITAS_VERSETS = [
     strophe(['Congregávit nos in unum Christi amor.', 'Exsultémus, et in ipso iucundémur.', 'Timeámus, et amémus Deum vivum.', 'Et ex corde diligámus nos sincéro.'],
       ['L’amour du Christ nous a rassemblés.', 'Exultons, et réjouissons-nous en lui.', 'Craignons et aimons le Dieu vivant,', 'Et aimons-nous d’un cœur sincère.']),
@@ -687,10 +713,28 @@ var CHANTS_GREGORIENS = (function () {
       chant('attende-domine', CAREME, 'Atténde, Dómine', 'Attende, Domine',
         'Carême ; salut du Saint-Sacrement',
         refrainEtStrophes(ATTENDE, ATTENDE_VERSETS)),
+      chant('media-vita', CAREME, 'Média vita', 'Media vita',
+        'Carême',
+        [{ type: 'rubrique', niveau: 'usage_courant',
+           fr: 'Répons ancien du temps du Carême ; le Missel et le Bréviaire romains ne le prescrivent pas.' },
+         texte({ la: 'Média vita in morte sumus : quem quǽrimus adiutórem, nisi te, Dómine ? qui pro peccátis nostris iuste irásceris : Sancte Deus, Sancte fortis, Sancte miséricors Salvátor, amáræ morti ne tradas nos.',
+                 fr: 'Au milieu de la vie, nous sommes dans la mort : quel secours chercherons-nous, sinon vous, Seigneur, qui êtes justement irrité à cause de nos péchés ? Dieu saint, Dieu fort, Sauveur saint et miséricordieux, ne nous livrez pas à la mort amère.' }),
+         { type: 'texte', signe: 'versicule', la: 'In te speravérunt patres nostri ; speravérunt, et liberásti eos.',
+           fr: 'En vous nos pères ont espéré ; ils ont espéré, et vous les avez délivrés.' },
+         reprise(MEDIA_VITA_REPRISE),
+         { type: 'texte', signe: 'versicule', la: 'Ad te clamavérunt patres nostri ; clamavérunt, et non sunt confúsi.',
+           fr: 'Vers vous nos pères ont crié ; ils ont crié, et ils n’ont pas été confondus.' },
+         reprise(MEDIA_VITA_REPRISE),
+         { type: 'texte', la: 'Glória Patri, et Fílio, et Spirítui Sancto.',
+           fr: 'Gloire au Père, et au Fils, et au Saint-Esprit.' },
+         reprise(MEDIA_VITA_REPRISE)]),
       chant('ubi-caritas', CAREME, 'Ubi cáritas', 'Ubi caritas',
         'Jeudi saint, au lavement des pieds',
         [texte(UBI_CARITAS), texte(UBI_CARITAS_VERSETS[0]), reprise(UBI_CARITAS),
          texte(UBI_CARITAS_VERSETS[1]), reprise(UBI_CARITAS), texte(UBI_CARITAS_VERSETS[2], AMEN)]),
+      chant('o-redemptor', CAREME, 'O Redémptor', 'O Redemptor',
+        'Jeudi saint, messe chrismale, procession des saintes huiles',
+        refrainEtStrophes(O_REDEMPTOR, O_REDEMPTOR_STROPHES)),
       chant('vexilla-regis', CAREME, 'Vexílla Regis', 'Vexilla Regis',
         'Temps de la Passion, hymne des vêpres',
         strophes(VEXILLA_REGIS, AMEN)),
