@@ -44,10 +44,10 @@ Points de l'application web (`.claude/rules/application.md`), à confirmer sur u
 | G13 | `js/chants/gregoriens.js` (`popule-meus`) | Seule la première partie des impropères est donnée (*Pópule meus* et le verset *Quia edúxi te*), sans le *Trisagion* (*Hágios o Theós*) ni les versets suivants : faut-il compléter ? |
 | G14 | `js/chants/gregoriens.js` (`puer-natus-in-bethlehem`) | *Puer natus in Béthlehem* : seules la première strophe et le refrain *In cordis iúbilo* sont notés (GregoBase n° 3039, *Chants of the Church*, 1956) ; les strophes 2 à 14 sont reprises du texte imprimé sous la portée dans ce même livre (données de GregoBase). Le nombre et l'ordre des strophes concordent-ils avec le livre ? |
 | G15 | `js/chants/gregoriens.js` (lot 6) | Usages et rubriques à confirmer : *Ecce lignum Crucis* chanté trois fois, chaque fois plus haut, tous s'agenouillant un instant ensuite ; *Ecce sacérdos magnus* chanté à l'arrivée de l'évêque (classé usage courant) ; *Christus factus est*, graduel de la messe du soir du Jeudi saint ; *Te lucis* de Complies, ton des dimanches et féries. |
-| G16 | `js/gregorien/missel.js` (propre) | Pièces dont le texte chanté du *Graduale Romanum* (1961, ou 1908 quand 1961 manque) diffère du Missel de 1962, laissées sans partition : alléluia du 4e dimanche de l'Avent (n° 1454, sans *Israël*) ; graduel de la messe de l'aurore de Noël (n° 217, sans *istud*) ; introït (n° 1321, *Etenim sedérunt*) et communion (n° 920, ajoute *quia nésciunt quid fáciunt*) de saint Étienne ; communion des saints Innocents (n° 136, sans *et* devant *nóluit*) ; alléluia de l'octave de Noël (n° 1645, sans *pátribus*) ; offertoires des 1er et 2e dimanches après l'Épiphanie (n° 718 et 937, première phrase redite) ; alléluia (n° 538, *Laudáte Deum* au lieu de *Dóminum*) et communion (n° 230, *vinum bonum* au lieu de *bonum vinum*) du 2e dimanche après l'Épiphanie ; alléluia de saint Michel (n° 1103, *proélio* au lieu de *prǽlio*). Le chant suit-il ici le Graduel, et faut-il donner ces partitions avec leur texte propre (champ `note`) ? |
+| G16 | `js/gregorien/missel.js` (propre) | Pièces dont le texte chanté du *Graduale Romanum* (1961, ou 1908 quand 1961 manque) diffère du Missel de 1962, laissées sans partition : alléluia du 4e dimanche de l'Avent (n° 1454, sans *Israël*) ; graduel de la messe de l'aurore de Noël (n° 217, sans *istud*) ; introït (n° 1321, *Etenim sedérunt*) et communion (n° 920, ajoute *quia nésciunt quid fáciunt*) de saint Étienne ; communion des saints Innocents (n° 136, sans *et* devant *nóluit*) ; alléluia de l'octave de Noël (n° 1645, sans *pátribus*) ; offertoires des 1er et 2e dimanches après l'Épiphanie (n° 718 et 937, première phrase redite) ; alléluia (n° 538, *Laudáte Deum* au lieu de *Dóminum*) et communion (n° 230, *vinum bonum* au lieu de *bonum vinum*) du 2e dimanche après l'Épiphanie . Le chant suit-il ici le Graduel, et faut-il donner ces partitions avec leur texte propre (champ `note`) ? |
 | G17 | `js/gregorien/missel.js` (propre) | Aucune transcription de 1962 au plus sur GregoBase pour l'offertoire *Deus firmávit* (messe de l'aurore de Noël, dimanche dans l'octave de Noël) ni pour l'introït *Exsúltat gáudio* (Sainte Famille) : seulement le *Graduale* dominicain de 1950, refusé. Quel livre de 1962 au plus les note (*Graduale Romanum* de 1961 en photo) ? |
 
-Points antérieurs (G01–G05) résolus le 22/12 ; voir « Points résolus des partitions grégoriennes ».
+Points antérieurs (G01–G05) résolus le 22/12, G18 le 23/12 ; voir « Points résolus des partitions grégoriennes ».
 
 ### Autres chants (C…)
 
@@ -324,6 +324,12 @@ Détail et sources : `sources/reponses-M12-G01-G05.md`.
 | G03 | Saint Nom de Jésus : mélodie sur un ton des litanies de Lorette, d'après un *Cantuale* de Solesmes de 1906 (choix de l'utilisateur), à transcrire d'après une image du livre. Précieux Sang : aucune mélodie antérieure à 1962, adaptation des litanies des Saints maintenue. Saint Michel : adaptation maintenue. | `js/gregorien/prieres.js` (en attente de l'image) |
 | G04 | Dimanche des Rameaux : pas d'aspersion (Missel de 1962, *omissa aspersione aquæ*) ; le *Glória Patri* est omis au temps de la Passion. La rubrique de l'Ordinaire reprenait la mention antérieure à 1955. | `ordinaire.js` (rubrique de l'aspersion), `js/chants/kyriale.js` |
 | G05 | Confirmé : en grégorien, le Sanctus et le Benedictus se chantent à la suite ; sinon, le Benedictus après la consécration (instruction *De musica sacra*, 1958, n. 27 d). | `js/chants/kyriale.js` (« à vérifier » retiré) |
+
+## Point résolu des partitions grégoriennes (réponse du 23 décembre 2026)
+
+| N° | Réponse retenue | Appliqué dans |
+|---|---|---|
+| G18 | Graphies œ et æ tenues pour égales dans la comparaison des pièces du propre (accord de l'utilisateur, 23/12) : offertoire *Dómine Iesu Christe* des six messes des défunts (*pœnis*, Missel *pænis* ; reprise *Quam olim* notée par son début) et alléluia de saint Michel (*proélio*, Missel *prǽlio*) intégrés. | `js/gregorien/missel.js`, `outils/verifier-gregorien.js` |
 
 ## Point résolu des Prières (réponse du 22 décembre 2026)
 

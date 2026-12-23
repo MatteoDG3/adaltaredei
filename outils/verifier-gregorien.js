@@ -217,13 +217,13 @@ module.exports = function (erreur, avertir) {
       }
       return p;
     }
-    function ancrePropre(p) {
-      return p && typeof p.la === 'string' ? { elements: [{ la: p.la, propre: true }] } : true;
+    function ancrePropre(p, c) {
+      return p && typeof p.la === 'string' ? { elements: [{ la: p.la, propre: c }] } : true;
     }
     (M.MISSEL_PROPRE || []).forEach(function (g) {
       g.messes.forEach(function (m) {
-        CLES.forEach(function (c) { if (m[c]) a['propre-' + m.code + '-' + c.replace(/_/g, '-')] = ancrePropre(pieceDuPropre(m, c)); });
-        Object.keys(m.temps_pascal || {}).forEach(function (c) { a['propre-' + m.code + '-temps-pascal-' + c.replace(/_/g, '-')] = ancrePropre(m.temps_pascal[c]); });
+        CLES.forEach(function (c) { if (m[c]) a['propre-' + m.code + '-' + c.replace(/_/g, '-')] = ancrePropre(pieceDuPropre(m, c), c); });
+        Object.keys(m.temps_pascal || {}).forEach(function (c) { a['propre-' + m.code + '-temps-pascal-' + c.replace(/_/g, '-')] = ancrePropre(m.temps_pascal[c], c); });
       });
     });
   }
@@ -280,14 +280,29 @@ module.exports = function (erreur, avertir) {
      livre note « ij. » après le premier Allelúia (redit), ne note pas
      l'Allelúia final de l'alléluia (reprise du premier, que le Missel
      écrit) et ajoute aux pièces l'Allelúia du temps pascal (« T. P. »),
-     que le Missel donne à part */
+     que le Missel donne à part ; à l'introït de la messe des défunts, sans
+     Glória Patri, il note la reprise de l'antienne par son début (« Réquiem. »),
+     que le Missel prescrit par une rubrique ; de même, une reprise que le
+     Missel écrit en entier sur sa dernière ligne, redite d'un passage
+     précédent (Quam olim de l'offertoire des défunts), est notée par son
+     début. Graphies œ et æ tenues pour
+     égales (pœnis, pænis ; proélio, prǽlio : accord de l'utilisateur, 23/12) */
   function latinDuPropre(la) {
     return la.replace(/\{[^}]*\}/g, ' ').replace(/(^|\n)\s*(Ps\.|℣\.|℟\.)\s*/g, '$1');
   }
-  function memesParolesDuPropre(gabc, la) {
-    var s = lettres(latinDuPropre(la));
-    if (lettres(paroles(gabc)) === s) return true;
-    var c = lettres(paroles(gabc.replace(/<i>\s*T\.\s*P\.\s*<\/i>[\s\S]*?\(::\)/g, ''))).replace(/^alleluiaii(?=[a-z])/, 'alleluiaalleluia');
+  function lettresDuPropre(t) { return lettres(t).replace(/oe/g, 'ae'); }
+  function memesParolesDuPropre(gabc, la, piece) {
+    var s = lettresDuPropre(latinDuPropre(la));
+    var p = lettresDuPropre(paroles(gabc));
+    if (p === s) return true;
+    if (piece === 'introit' && p.indexOf(s) === 0 && p.length > s.length && s.indexOf(p.slice(s.length)) === 0) return true;
+    var lignes = latinDuPropre(la).trim().split('\n');
+    if (lignes.length > 1) {
+      var reprise = lettresDuPropre(lignes.pop()), avant = lettresDuPropre(lignes.join(' '));
+      var reste = p.slice(avant.length);
+      if (reprise && avant.indexOf(reprise) !== -1 && p.indexOf(avant) === 0 && reste && reprise.indexOf(reste) === 0) return true;
+    }
+    var c = lettresDuPropre(paroles(gabc.replace(/<i>\s*T\.\s*P\.\s*<\/i>[\s\S]*?\(::\)/g, ''))).replace(/^alleluiaii(?=[a-z])/, 'alleluiaalleluia');
     return c === s || (/alleluia$/.test(s) && c === s.replace(/alleluia$/, ''));
   }
   /* Reprises notées « ij. » ou « iij. » à la fin d'une phrase (Kyrie du
@@ -496,7 +511,7 @@ module.exports = function (erreur, avertir) {
             if (chante.indexOf(attendu) !== 0) erreur(ouP + ' : le texte chanté ne commence pas par celui du renvoi (« ' + el.la + ' »)');
             else if (entier && chante.length > attendu.length && entier.indexOf(chante) !== 0 && chante !== entier) erreur(ouP + ' : texte chanté différent de la prière appelée (' + el.cible + ')');
           } else if (el.propre) {
-            if (!memesParolesDuPropre(x.gabc, el.la)) erreur(ouP + ' : texte chanté différent du latin de la pièce du propre (« ' + el.la.slice(0, 40) + '… »)');
+            if (!memesParolesDuPropre(x.gabc, el.la, el.propre)) erreur(ouP + ' : texte chanté différent du latin de la pièce du propre (« ' + el.la.slice(0, 40) + '… »)');
           } else if (el.reprise) {
             // Reprise d'une antienne (Chants, reprise: true) : le livre n'en note que le début
             if (!chante || lettres(el.la).indexOf(chante) !== 0) erreur(ouP + ' : reprise : le texte chanté n’est pas le début du latin de l’élément ' + x.element);
