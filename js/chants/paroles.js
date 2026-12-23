@@ -76,6 +76,21 @@ var PAROLES_CHANTS = {
     { numero: 6, fr: 'À Noël, sur la minuit, (bis)\nLa Vierge enfanta son fruit, (bis)\nSans lit, traversin ni couche,\nDe ce lieu elle ne bouge,\nOù son âme était lié,\nJoseph est bien marié !' }
   ],
 
+  'entre-le-boeuf': [
+    { numero: 1, fr: 'Entre le bœuf et l’âne gris\nDort, dort, dort le tout petit ;\nMille anges divins, mille séraphins\nVolent à l’entour de ce grand Dieu d’amour.' },
+    { numero: 2, fr: 'Entre les pastoureaux jolis\nDort, dort, dort le tout petit ;\nMille anges divins, mille séraphins\nVolent à l’entour de ce grand Dieu d’amour.' },
+    { numero: 3, fr: 'Entre les roses et les lys\nDort, dort, dort le tout petit ;\nMille anges divins, mille séraphins\nVolent à l’entour de ce grand Dieu d’amour.' },
+    { numero: 4, fr: 'Entre les deux bras de Marie\nDort, dort, dort le tout petit ;\nMille anges divins, mille séraphins\nVolent à l’entour de ce grand Dieu d’amour.\nRoi des anges dort.' }
+  ],
+
+  'peuple-fidele': [
+    { numero: 1, fr: 'Peuple fidèle,\nLe Seigneur t’appelle :\nC’est fête sur terre,\nLe Christ est né.\nViens à la crèche\nVoir le roi du monde.' },
+    { titre: 'Refrain', fr: 'En lui viens reconnaître, (ter)\nTon Dieu, ton Sauveur.' },
+    { numero: 2, fr: 'Verbe, Lumière,\nEt Splendeur du Père,\nIl naît d’une mère,\nPetit enfant.\nDieu véritable,\nLe Seigneur fait homme.' },
+    { numero: 3, fr: 'Peuple, acclame,\nAvec tous les anges\nLe Maître des hommes\nQui vient chez toi.\nDieu qui se donne\nÀ tous ceux qu’il aime !' },
+    { numero: 4, fr: 'Peuple fidèle,\nEn ce jour de fête,\nProclame la gloire\nDe ton Seigneur.\nDieu se fait homme\nPour montrer qu’il t’aime.' }
+  ],
+
   'iesu-salvator-mundi': [
     { la: 'Iesu, Salvátor mundi,\ntuis fámulis súbveni,\nquos pretióso sánguine redemísti.',
       fr: 'Jésus, Sauveur du monde,\nsecourez vos serviteurs,\nque vous avez rachetés par votre précieux sang.' }
@@ -150,6 +165,25 @@ var PAROLES_CHANTS = {
     { couplet: 2 },
     { couplet: 3 },
     { couplet: 4 }
+  ],
+
+  'misericordias-domini': [
+    { titre: 'Refrain',
+      la: 'Misericórdias Dómini in ætérnum cantábo.',
+      fr: 'Je chanterai à jamais les miséricordes du Seigneur.' },
+    { titre: 'Versets en latin', numero: 1,
+      la: 'In generatiónem et generatiónem\nannuntiábo veritátem tuam.',
+      fr: 'D’âge en âge\nj’annoncerai votre vérité.' },
+    { numero: 2,
+      la: 'Dómine, Deus virtútum,\nquis símilis tibi ?',
+      fr: 'Seigneur, Dieu des armées,\nqui est semblable à vous ?' },
+    { numero: 3,
+      la: 'Benedíctus Dóminus in ætérnum :\nfiat, fiat.',
+      fr: 'Béni soit le Seigneur à jamais :\nainsi soit-il, ainsi soit-il.' },
+    { titre: 'Versets en français', numero: 1, fr: 'L’amour du Seigneur à jamais je le chante.' },
+    { numero: 2, fr: 'D’âge en âge ma parole annonce ta fidélité.' },
+    { numero: 3, fr: 'J’ai dit : l’amour est bâti à jamais.\nTu as aux cieux fondé ta vérité.' },
+    { numero: 4, fr: 'Le Christ est mon amour.\nIl est toute ma vie.' }
   ],
 
   'chez-nous-soyez-reine': [

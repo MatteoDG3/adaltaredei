@@ -224,10 +224,15 @@
 
   /* Sous 480 px, le nom de chaque voix devant la portée se réduit à son
      initiale (« S. » pour « Soprano ») : la place rendue va aux notes ; les
-     boutons des voix gardent le nom entier */
+     boutons des voix gardent le nom entier. Un nom en chiffres romains
+     (« I », « II », « III », « IV ») reste entier : réduit, il se lirait
+     « I. » pour toutes les voix (essai du 23/12) */
   function nomsCourts(abc, largeur) {
     if (largeur >= 480) return abc;
-    return abc.replace(/^(V:.*\bname=")([^"])[^"]*"/gm, '$1$2."');
+    return abc.replace(/^(V:.*\bname=")([^"]*)"/gm, function (tout, debut, nom) {
+      if (/^[IVX]+$/.test(nom)) return tout;
+      return debut + nom.charAt(0) + '."';
+    });
   }
 
   /* ABC à dessiner : sans titre ni compositeur ; avec une seule voix si

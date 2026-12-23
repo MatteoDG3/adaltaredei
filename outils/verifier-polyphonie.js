@@ -163,6 +163,13 @@ module.exports = function (erreur, avertir) {
     if (champ('Q') !== null && !/^(?:"[^"]*"\s*)?\d+\/\d+\s*=\s*\d+$/.test(champ('Q'))) erreur(ou + ' : Q: s’écrit « 1/4=80 » (unité et tempo)');
     if (entete.some(function (l) { return /^V:/.test(l); })) erreur(ou + ' : les lignes V: viennent après K:');
     if (/\[V:/.test(p.abc)) erreur(ou + ' : voix en ligne ([V:…]) : écrire chaque bloc sous une ligne « V:<id> »');
+    // Champ seul sur sa ligne dans le corps (« M:2/4 ») : le site réunit les
+    // mesures en lignes de partition et le collerait devant des notes, qu'abcjs
+    // lirait alors comme un en-tête (23/12 : refrain de « Venez tous, accourez »
+    // perdu) ; un changement s'écrit dans la mesure, « [M:2/4] »
+    corps.forEach(function (l) {
+      if (/^[A-Za-z]:/.test(l) && !/^[Vw]:/.test(l)) erreur(ou + ' : ligne « ' + l + ' » dans le corps : écrire le changement dans la mesure (« [' + l + '] »)');
+    });
     if (corps.length && !/^V:/.test(corps[0])) erreur(ou + ' : le corps commence par une ligne « V:<id> »');
     var voix = [], paroles = {}, sansNom = [];
     var courante = null;

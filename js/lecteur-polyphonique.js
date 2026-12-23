@@ -143,14 +143,19 @@ var LecteurPolyphonique = (function () {
         ligne: e.line
       });
     });
-    // Secondes par ronde, au tempo de la partition : rapport entre l'instant
-    // d'un événement et le début (en rondes) d'une de ses notes
-    var parRonde = 0;
+    // Secondes par ronde, au tempo de la partition : rapport entre l'écart de
+    // deux événements (en secondes) et l'écart des débuts de leurs notes (en
+    // rondes). Un écart, et non le seul début : avec une reprise, abcjs ne
+    // compte pas les débuts depuis zéro (essai du 23/12, O clemens Maria :
+    // première note à 40,5 rondes), et le rapport direct rendait chaque
+    // note instantanée.
+    var parRonde = 0, reference = null;
     evenements.some(function (e) {
-      return e.notes.some(function (n) {
-        if (n.debut > 0 && e.temps > 0) { parRonde = e.temps / n.debut; return true; }
-        return false;
-      });
+      if (!e.notes.length) return false;
+      if (!reference) { reference = { temps: e.temps, debut: e.notes[0].debut }; return false; }
+      var ecart = e.notes[0].debut - reference.debut;
+      if (ecart > 0 && e.temps > reference.temps) { parRonde = (e.temps - reference.temps) / ecart; return true; }
+      return false;
     });
     if (!parRonde) parRonde = 2;         // pièce d'une seule note : une ronde = 2 s
     if (!fin && evenements.length) {

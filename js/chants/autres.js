@@ -63,6 +63,22 @@ var CHANTS_AUTRES = {
       ]
     },
     {
+      id: 'entre-le-boeuf',
+      groupe: 'Noël',
+      fr: 'Entre le bœuf et l’âne gris',
+      elements: [
+        { type: 'partition', piece: 'entre-le-boeuf' }
+      ]
+    },
+    {
+      id: 'peuple-fidele',
+      groupe: 'Noël',
+      fr: 'Peuple fidèle',
+      elements: [
+        { type: 'partition', piece: 'peuple-fidele' }
+      ]
+    },
+    {
       id: 'iesu-salvator-mundi',
       groupe: 'Saint Nom de Jésus',
       la: 'Iesu, Salvátor mundi',
@@ -136,6 +152,16 @@ var CHANTS_AUTRES = {
       ]
     },
 
+    {
+      id: 'misericordias-domini',
+      groupe: 'Saint-Sacrement',
+      la: 'Misericordias Domini',
+      fr: 'La miséricorde du Seigneur',
+      elements: [
+        { type: 'partition', piece: 'misericordias-domini' },
+        { type: 'partition', piece: 'misericordias-domini-versets' }
+      ]
+    },
     {
       id: 'chez-nous-soyez-reine',
       groupe: 'Sainte Vierge',
