@@ -30,6 +30,11 @@
      lecteur.getTransposition()   transposition en vigueur
      lecteur.setTempo(n)          tempo (unité de la ligne Q:), dès la note
                                   suivante, sans arrêter
+     lecteur.getTempo()           tempo en vigueur
+     lecteur.setOctave(n)         octaves ajoutées au son seul (la partition
+                                  ne change pas), dès la note suivante,
+                                  sans arrêter
+     lecteur.getOctave()          octaves ajoutées
    et, pour toute la page, LecteurPolyphonique.stop(), .isPlaying() et
    .lecteurDe(zone). Une seule lecture à la fois sur la page ; une lecture
    grégorienne en cours est arrêtée (ChantPlayer.stop), et réciproquement
@@ -108,7 +113,7 @@ var LecteurPolyphonique = (function () {
     env.connect(sortie);
     osc.start(debut);
     osc.stop(fin + 0.05);
-    return { osc: osc, env: env, fin: fin + 0.05 };
+    return { osc: osc, env: env, debut: debut, fin: fin + 0.05 };
   }
 
   /* ---------------------------------------------------------------------
@@ -164,6 +169,7 @@ var LecteurPolyphonique = (function () {
     this.fin = 0;
     this.tempoPartition = options.tempo || 0;   // valeur de la ligne Q:
     this.tempo = this.tempoPartition;
+    this.octave = 0;          // octaves ajoutées au son (partition inchangée)
     this.identifiant = 0;     // change à chaque lecture et à chaque arrêt
     this.lecture = false;
     this.index = 0;           // prochain événement à préparer
@@ -206,6 +212,20 @@ var LecteurPolyphonique = (function () {
     if (n > 0) this.tempo = n;
   };
 
+  /* Octave : le son seul monte ou descend ; les notes déjà préparées, mais
+     pas encore commencées, sont réaccordées */
+  Lecteur.prototype.getOctave = function () { return this.octave; };
+  Lecteur.prototype.setOctave = function (n) {
+    this.octave = Math.round(Number(n) || 0);
+    if (!contexteAudio) return;
+    var maintenant = contexteAudio.currentTime, octave = this.octave;
+    this.sons.forEach(function (s) {
+      if (s.debut <= maintenant + 0.005) return;
+      // Fréquence fixe, sans automatisation : la nouvelle valeur vaut aussitôt
+      s.osc.frequency.value = frequence(s.hauteur + 12 * octave);
+    });
+  };
+
   Lecteur.prototype.play = function (depuis) {
     if (enCours) enCours.stop();
     if (window.ChantPlayer && ChantPlayer.isPlaying()) ChantPlayer.stop();
@@ -243,7 +263,9 @@ var LecteurPolyphonique = (function () {
       var f = this.facteur();
       var debut = this.prochain;
       e.notes.forEach(function (n) {
-        lecteur.sons.push(jouerNote(n.hauteur, debut, n.duree * lecteur.parRonde * f, poids));
+        var son = jouerNote(n.hauteur + 12 * lecteur.octave, debut, n.duree * lecteur.parRonde * f, poids);
+        son.hauteur = n.hauteur;   // sans l'octave ajoutée (setOctave)
+        lecteur.sons.push(son);
       });
       this.programmer(identifiant, debut, (function (ev) { return function () { lecteur.surligner(ev); }; })(e));
       var suivant = this.index + 1 < this.evenements.length ? this.evenements[this.index + 1].temps : this.fin;

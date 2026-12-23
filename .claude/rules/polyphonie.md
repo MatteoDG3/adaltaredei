@@ -55,9 +55,10 @@ Ordre de chargement : `css/polyphonie.css` dans `<head>` ; à la fin de `<body>`
 
 - Au-dessus de la partition : mode d'emploi (même phrase que le grégorien), boutons des voix (`aria-pressed`), réglages de lecture repliés sous un bouton qui en donne le résumé (même motif que le grégorien).
 - Transposition : menu de 6 demi-tons plus bas à 6 demi-tons plus haut ; la partition est redessinée transposée (`visualTranspose`) et le son suit (`midiTranspose` : abcjs 6.7.3 ne transpose pas toutes les voix du son avec la seule `visualTranspose`, essai du 22/12).
+- Octave (demande de l'utilisateur, 23/12) : boutons « Plus grave » et « Plus aiguë », comme pour le grégorien : ± une octave, deux au plus de part et d'autre, bouton grisé à la limite, état écrit (« octave écrite », « une octave plus bas »…), rappelé dans le résumé des réglages quand elle change. Le son seul change, dès la note suivante, sans arrêter la lecture ; la partition n'est pas redessinée. S'ajoute à la transposition ; vaut pour la voix choisie comme pour toutes.
 - La ligne `Q:` règle la lecture mais n'est pas dessinée (`%%printtempo false` ajouté au dessin) ; seules les indications écrites de l'édition (« Andante ») le sont.
 - Tempo : curseur de la moitié au double de `Q:`, en battements de l'unité de `Q:` (« 72 à la noire »), bouton « Tempo de la partition » ; changer le tempo vaut dès la note suivante, sans arrêter.
-- Voix, transposition et tempo gardés pour chaque pièce sur l'appareil (`ad-altare-dei-polyphonie`, dans un `try/catch`) ; une valeur par défaut n'est pas gardée.
+- Voix, transposition, octave et tempo gardés pour chaque pièce sur l'appareil (`ad-altare-dei-polyphonie`, dans un `try/catch`) ; une valeur par défaut n'est pas gardée.
 - Dessin à la largeur de la colonne (abcjs `responsive`, `staffwidth`), redessiné quand la largeur change. Lignes faites par `js/polyphonie.js` (`regrouper`), pas par l'option `wrap` d'abcjs, qui coupe mal quand il y a des paroles (essai du 22/12 : une mesure seule, puis trois) : les lignes de notes de l'ABC se suivent sur une même ligne de partition jusqu'à 2 mesures sous 480 px, 3 sous 760 px, 4 au-delà (une mesure de plus de 4 noires en compte d'autant moins : 12/8, 2 au plus), et jusqu'à environ une note ou un silence par 38 px ; coupures communes à toutes les voix (pour chaque mesure, la voix la plus chargée décide), sans quoi les portées d'une ligne ne porteraient pas les mêmes mesures ; après une double barre (`||`, `|]`) dans une voix, la mesure suivante commence une ligne (refrain, puis couplets) ; notes réunies avec notes, couplet avec couplet, un couplet absent ou court complété par des `*`. Sous 480 px, nom de la voix devant la portée réduit à son initiale (« S. ») ; une ligne qui déborde encore élargit le cadre du dessin (`viewBox`), qui se réduit au lieu d'être coupé. Sélection d'abcjs désactivée (`selectTypes: false` : sans elle, la note touchée restait rouge) ; un redessin arrête la lecture. Police des paroles : EB Garamond. Couleur : `currentColor`, l'encre du thème.
 - Impression : réglages masqués, partition en noir.
 
@@ -68,7 +69,7 @@ Ordre de chargement : `css/polyphonie.css` dans `<head>` ; à la fin de `<body>`
 - Note touchée : l'événement dont les notes sont les plus proches du doigt (30 px en largeur, 44 px en hauteur, paroles comprises).
 - Surlignage en rouge ; la page défile quand la ligne jouée sort de l'écran (sans animation si le visiteur l'a demandé).
 - Son : contexte audio créé ou repris au premier toucher ; volume partagé entre les voix qui sonnent ensemble.
-- Interface du lecteur (la même que le grégorien) : `play(depuis)`, `stop()`, `isPlaying()`, `setTransposition(n)`, `getTransposition()`, et `setTempo(n)`, `getTempo()` ; pour la page : `LecteurPolyphonique.stop()`, `.isPlaying()`, `.lecteurDe(zone)`.
+- Interface du lecteur (la même que le grégorien) : `play(depuis)`, `stop()`, `isPlaying()`, `setTransposition(n)`, `getTransposition()`, et `setTempo(n)`, `getTempo()`, `setOctave(n)`, `getOctave()` ; pour la page : `LecteurPolyphonique.stop()`, `.isPlaying()`, `.lecteurDe(zone)`.
 
 ## Contrôles (`node outils/verifier-polyphonie.js`)
 

@@ -20,11 +20,12 @@
      - le choix de la voix : « Voir tout » puis le nom de chaque voix (champ
        name="…" de sa ligne V:), « Soprano », « Alto », « Ténor », « Basse » ;
        une voix choisie : sa seule portée, sa seule partie à l'écoute ;
-     - les réglages de lecture, repliés : transposition (demi-tons), tempo
-       (curseur, valeur de départ : ligne Q:) ;
+     - les réglages de lecture, repliés : transposition (demi-tons), octave
+       (le son seul, la partition ne change pas), tempo (curseur, valeur de
+       départ : ligne Q:) ;
      - la partition, dessinée à la largeur de la colonne, redessinée quand
        la largeur change.
-   Voix, transposition et tempo sont gardés pour chaque pièce sur
+   Voix, transposition, octave et tempo sont gardés pour chaque pièce sur
    l'appareil (localStorage, ad-altare-dei-polyphonie).
 
    Écriture ABC attendue (contrôlée) : en-tête X:, T:, C:, M:, L:, Q:,
@@ -45,6 +46,8 @@
   var CLE_MEMOIRE = 'ad-altare-dei-polyphonie';
   var DELAI_LARGEUR = 150;     // attente avant de redessiner quand la largeur change (ms)
   var TRANSPOSITION_MAX = 6;   // demi-tons, de part et d'autre du ton écrit
+  var OCTAVES_MAX = 2;         // boutons d'octave : deux au plus de part et d'autre (comme le grégorien)
+  var MOTS_OCTAVE = { '-2': 'deux octaves plus bas', '-1': 'une octave plus bas', '0': 'octave écrite', '1': 'une octave plus haut', '2': 'deux octaves plus haut' };
   /* Polices des textes de la partition : celle du site */
   var POLICES = {
     vocalfont: '"EB Garamond" 15',
@@ -244,14 +247,19 @@
   }
 
   /* ---------------------------------------------------------------------
-     Mémoire : voix, transposition, tempo de chaque pièce
+     Mémoire : voix, transposition, octave, tempo de chaque pièce
      --------------------------------------------------------------------- */
   function lireMemoire() {
     try { return JSON.parse(localStorage.getItem(CLE_MEMOIRE)) || {}; } catch (e) { return {}; }
   }
   function etatDe(id) {
     var e = lireMemoire()[id] || {};
-    return { voix: e.voix || '', transposition: typeof e.transposition === 'number' ? e.transposition : 0, tempo: e.tempo || 0 };
+    return {
+      voix: e.voix || '',
+      transposition: typeof e.transposition === 'number' ? e.transposition : 0,
+      octave: MOTS_OCTAVE[String(e.octave)] ? e.octave : 0,
+      tempo: e.tempo || 0
+    };
   }
   /* tempoPartition : valeur de la ligne Q:, qui n'est pas gardée */
   function garderEtat(id, etat, tempoPartition) {
@@ -259,6 +267,7 @@
     var t = {};
     if (etat.voix) t.voix = etat.voix;
     if (etat.transposition) t.transposition = etat.transposition;
+    if (etat.octave) t.octave = etat.octave;
     if (etat.tempo && etat.tempo !== tempoPartition) t.tempo = etat.tempo;
     if (Object.keys(t).length) m[id] = t; else delete m[id];
     try { localStorage.setItem(CLE_MEMOIRE, JSON.stringify(m)); } catch (e) { /* stockage refusé */ }
@@ -354,6 +363,31 @@
       actualiser();
     });
 
+    // Octave : une octave plus grave ou plus aiguë, à l'écoute seulement ;
+    // la lecture en cours continue
+    var octave = element('span', 'boutons-octave-polyphonique');
+    octave.setAttribute('role', 'group');
+    octave.setAttribute('aria-label', 'Octave de lecture');
+    var boutonsOctave = [[-1, 'Plus grave'], [1, 'Plus aiguë']].map(function (b) {
+      var bo = element('button', 'bouton', b[1]);
+      bo.type = 'button';
+      bo.addEventListener('click', function () {
+        if (Math.abs(etat.octave + b[0]) > OCTAVES_MAX) return;
+        etat.octave += b[0];
+        if (lecteur) lecteur.setOctave(etat.octave);
+        garderEtat(piece.id, etat, tempo.valeur);
+        actualiser();
+      });
+      octave.appendChild(bo);
+      return bo;
+    });
+    var etatOctave = element('span', 'etat-octave-polyphonique');
+    etatOctave.setAttribute('aria-live', 'polite');
+    octave.appendChild(etatOctave);
+    var ligneOctave = element('p', 'reglage-polyphonique');
+    ligneOctave.appendChild(element('span', 'etiquette-polyphonique', 'Octave'));
+    ligneOctave.appendChild(octave);
+
     // Tempo : curseur, de la moitié au double du tempo de la partition
     var curseur = element('input');
     curseur.type = 'range';
@@ -377,6 +411,7 @@
     });
 
     panneau.appendChild(ligneReglage('Transposition', menu));
+    panneau.appendChild(ligneOctave);
     if (tempo.valeur) {
       var ligneTempo = ligneReglage('Tempo', curseur);
       ligneTempo.appendChild(valeurTempo);
@@ -393,13 +428,16 @@
     function actualiser() {
       boutonsVoix.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-voix') === etat.voix)); });
       menu.value = String(etat.transposition);
+      boutonsOctave[0].disabled = etat.octave <= -OCTAVES_MAX;
+      boutonsOctave[1].disabled = etat.octave >= OCTAVES_MAX;
+      etatOctave.textContent = MOTS_OCTAVE[String(etat.octave)];
       curseur.value = String(etat.tempo);
       var mots = etat.tempo + ' ' + (NOMS_UNITES[tempo.unite] || '');
       valeurTempo.textContent = mots;
       curseur.setAttribute('aria-valuetext', mots);
       var nomVoix = etat.voix ? voix.filter(function (v) { return v.id === etat.voix; })[0].nom : (voix.length > 1 ? 'toutes les voix' : '');
       bouton.querySelector('.resume-reglages-polyphoniques').textContent =
-        [nomVoix, libelleTransposition(etat.transposition), tempo.valeur ? mots : ''].filter(Boolean).join(', ');
+        [nomVoix, libelleTransposition(etat.transposition), etat.octave ? MOTS_OCTAVE[String(etat.octave)] : '', tempo.valeur ? mots : ''].filter(Boolean).join(', ');
     }
 
     // Dessin, à la largeur de la zone ; la lecture en cours s'arrête
@@ -436,6 +474,7 @@
         changerTransposition: function () { dessiner(true); }
       });
       lecteur.setTempo(etat.tempo);
+      lecteur.setOctave(etat.octave);
     }
 
     actualiser();

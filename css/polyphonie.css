@@ -101,6 +101,9 @@
   min-height: var(--cible-tactile);
   accent-color: var(--rouge);
 }
+.boutons-octave-polyphonique { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-1) var(--espace-2); }
+.boutons-octave-polyphonique .bouton[disabled] { cursor: default; color: var(--encre-douce); border-color: var(--filet); }
+.etat-octave-polyphonique { font-style: italic; color: var(--encre-douce); }
 .valeur-tempo-polyphonique { font-style: italic; min-width: 8em; }
 
 @media print {

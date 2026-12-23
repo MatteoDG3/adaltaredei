@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '37e1d9745909';
+const VERSION = '51c243f7bdb3';
 const FICHIERS = [
   ['./ceremonial.html', '4770e6a3c0ff'],
   ['./chants.html', '228e844413b2'],
@@ -42,7 +42,7 @@ const FICHIERS = [
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', 'fbcaf8ae55ba'],
   ['./css/ordo.css', '94e0f7532d58'],
-  ['./css/polyphonie.css', 'a1c1a69ffe56'],
+  ['./css/polyphonie.css', 'fb9d45988d20'],
   ['./css/prieres.css', 'd390fa248e94'],
   ['./css/proposer.css', 'be1552ae707b'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
@@ -92,14 +92,14 @@ const FICHIERS = [
   ['./js/gregorien.js', 'e4216e24435f'],
   ['./js/gregorien/chants.js', '9b8efd3d1cd1'],
   ['./js/gregorien/prieres.js', 'aeb4d7e5c766'],
-  ['./js/lecteur-polyphonique.js', '4e8f40c14475'],
+  ['./js/lecteur-polyphonique.js', '9947752bd78c'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', 'd2ea52a510fd'],
   ['./js/ordo/index-missel.js', '62da68cac7a7'],
   ['./js/ordo/ordo.js', 'd28fc23e3144'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
-  ['./js/polyphonie.js', 'b37737a9cc6b'],
+  ['./js/polyphonie.js', '5dfc2c82aff8'],
   ['./js/polyphonie/chants.js', 'f164344cdfb8'],
   ['./js/prieres.js', '79be1e77fd66'],
   ['./js/prieres/benedictions.js', '80d8b3a84c26'],
