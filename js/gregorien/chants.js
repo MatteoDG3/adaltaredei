@@ -3674,5 +3674,874 @@ transcriber: Andrew Hinkley;`,
     pieces: [
       { element: 0, gabc: String.raw`DA(ff) pa(e')cem(f) Dó(h')mi(i)ne(h.) (,) in(g') di(h)é(i)bus(hg) no(f.)stris :(f.) (;) qui(h')a(h) non(hg) est(f) á(g')li(h)us(kxiji/jkj.) (,) qui(j') pu(j)gnet(i') pro(h) no(hi)bis,(h.) (,) ni(h')si(h) tu(g_[uh:l]h) De(i)us(hg) no(f.)ster.(f.) (::)` }
     ]
+  },
+  {
+    ancre: 'ave-maria-antienne',
+    titre: 'Ave María, antienne, mode I',
+    origine: { type: 'gregobase', numero: 2844, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2844.gabc' },
+    entete: String.raw`name: Ave Maria;
+office-part: Antiphona;
+mode: 1;
+mode-differentia: g;
+annotation: Ant.;
+annotation: 1 g.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`A(f)ve(c') Ma(d)rí(ixdh'!iv)a,(h.) *(,) grá(h)ti(g)a(f) ple(g_[uh:l]h)na :(h.) (,) Dó(h)mi(g)nus(f') te(g)cum :(d.) (;) be(g)ne(g)dí(h')cta(g) tu(f.) (,) in(ec~) mu(d)li(fe)é(d)ri(d)bus.(d.) (::) <eu>E(h) u(h) o(g) u(f) a(gh) e.</eu>(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'sub-tuum-praesidium',
+    titre: 'Sub tuum præsídium, antienne, mode VII',
+    origine: { type: 'gregobase', numero: 2064, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2064.gabc' },
+    entete: String.raw`name: Sub tuum praesidium;
+office-part: Antiphona;
+mode: 7;
+annotation: Ant.;
+annotation: 7.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Cantus selecti, 1957;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`SUB(e') tu(e)um(g') prae(h)sí(i')di(i)um(g') con(h)fú(ij)gi(j)mus,(i.) *(,) san(i)cta(i) De(h')i(f) Gé(h')ni(h)trix :(g.) (;) no(e')stras(e) de(g')pre(h)ca(i')ti(h)ó(i_[uh:l]j)nes(i.) (,) ne(j) de(i)spí(h')ci(f)as(g_[uh:l]h) in(ih) ne(f)ces(g')si(f)tá(e')ti(e)bus :(e.) (:) sed(f) a(d') per(f)í(h')cu(g)lis(f) cun(hi)ctis(i.) (,) lí(i)be(i)ra(h') nos(h) sem(iji)per,(hg/hih.) (;) Vir(f')go(e) glo(f')ri(h)ó(hi)sa(h_g) (,) et(fe) be(f!gwh_f)ne(g_[oh:h]f)dí(e.)cta.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'puer-natus-in-bethlehem',
+    titre: 'Puer natus in Béthlehem, cantique, mode I',
+    origine: { type: 'gregobase', numero: 3039, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3039.gabc' },
+    ref: 'G14',
+    entete: String.raw`name: Puer natus in Bethlehem;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`PU(d)er(f') na(f)tus(e') in(f) Béth(g')le(f)hem,(e') al(d)le(f')lú(e){ia} :(d.) (;)
+Un(d)de(f') gau(g)det(h') Je(g)rú(h')sa(g)lem,(f.) (;)
+al(f)le(f')lú(f){ia},(f') al(h)le(g')lú(f){ia}.(e.) (::)` },
+      { element: 1, gabc: String.raw`<sp>R/</sp>. In(d) cor(f')dis(g) jú(h')bi(ixi)lo(j.) (,)
+Chri(j)stum(f') na(f)tum(f') ad(h)o(g')ré(f)mus,(e.) (;)
+Cum(d) no(f')vo(f) cán(e')ti(e)co.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'hodie-christus-natus-est',
+    titre: 'Hódie Christus natus est, antienne, mode I',
+    origine: { type: 'gregobase', numero: 2486, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2486.gabc' },
+    entete: String.raw`name: Hodie Christus natus est;
+office-part: Antiphona;
+mode: 1;
+mode-differentia: g2;
+annotation: Ant.;
+annotation: 1 g2.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`HO(f)di(gh)e(h.) *(,) Chri(ixh.g!hwi)stus(h') na(g)tus(fh) est :(h.) (;) hó(f)di(fg)e(g'_[oh:h]) (,) Sal(g)vá(g)tor(g) ap(gh)pá(h)ru(gf)it :(f.) (:) hó(f)di(gh)e(h'_) (,) in(h) ter(h)ra(hg) ca(ixi)nunt(h') An(g)ge(fh)li,(h'_) (;) lae(h)tán(hg)tur(ixi) Ar(h')chán(g)ge(fh)li :(h.) (:) hó(h)di(j)e(j_kJ'IH') (,) ex(h)súl(ixh.g!hwi)tant(h') ju(g)sti,(f_h) (,) dí(f)cen(h)tes :(g_[uh:l]h) (;) Gló(g_[uh:l]h)ri(fe)a(d) in(e') ex(f)cél(g_[uh:l]h)sis(g) De(fe)o,(dc) al(d)le(fe)lú(d.){ia}.(d.) (::) <eu>E(h) u(h) o(g) u(f) a(g) e.</eu>(ghg.) (::)` }
+    ]
+  },
+  {
+    ancre: 'adeste-fideles',
+    titre: 'Adéste, fidéles, hymne, mode VI',
+    origine: { type: 'gregobase', numero: 7660, livre: 'Liber Usualis, 1961', fichier: 'gregobase-7660.gabc' },
+    ref: 'G10',
+    entete: String.raw`name: Adeste fideles;
+office-part: Hymnus;
+mode: 6;
+annotation: Hymn.;
+annotation: 6.;
+book: The Liber Usualis, 1961;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`AD-(f)és(ff)te(c) fi(f)dé(ge)les,(c.) (;) laé(h)ti,(g) tri(h)um(ixi)phán(h)tes :(g.) (:) Ve(f)ní(f)te,(e) ve(d)ní(ef)te,(g) in(hf) Béth(ed)le-(c)em : (c.) * (:) Ná(j)tum(ixi) vi(h)dé(ixi)te(h.) (;) Ré(g)gem(h) An(f)ge(g)ló(fED)rum :(c.) (:) Ve(f)ní(f)te,(e) a(f)do(g)ré(ff)mus,(c.) (;) ve(h)ní(h)te(g) a(h)do(ixi)ré(hh)mus,(g.) (;) ve(h)ní(ixi)te(h) a(g)do(f)ré(e)mus(fgw!ixhi) Dó(hg)mi(f)num.(f.) * (::)` },
+      { element: 1, gabc: String.raw`Ná(j)tum.(ixi) (::)` }
+    ]
+  },
+  {
+    ancre: 'lumen-ad-revelationem',
+    titre: 'Lumen ad revelatiónem, antienne et cantique, mode VIII',
+    origine: { type: 'gregobase', numero: 2897, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2897.gabc' },
+    entete: String.raw`name: Lumen ad revelationem;
+office-part: Antiphona;
+mode: 8;
+annotation: Ant.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`LU(h)MEN(g') *() ad(e) re(g')ve(h)la(f')ti(e)ó(f')nem(e) gén(f')ti(e)um :(d.) (;) et(d_f) gló(h')ri(h)am(ge) ple(g')bis(h) tu(f')ae(f) Is(g')ra(f)el.(e.) (::)` },
+      { element: 1, gabc: String.raw`<i>Cant.</i> N{u}nc(e) di(f)mít(h)tis(h) ser(h)vum(h) tu(h)um,(h) Dó(i)mi(h)ne,(h.) *(:) se(h)cún(h)dum(h) ver(h)bum(h) tu(h)um(g) in(h) pa(f)ce.(e.) (::)` },
+      { element: 2, gabc: String.raw`Lu(h)men.(g') *(::) (Z-)` },
+      { element: 3, gabc: String.raw`Qui(e)a(f) vi(h)dé(h)runt(h) ó(h)cu(h)li(h) me(i)i(h.) (:) * sa(h)lu(h)tá(g)re(h) tu(f)um.(e.) (::)` },
+      { element: 4, gabc: String.raw`Lumen.(h+Z-)` },
+      { element: 5, gabc: String.raw`Quod(h) pa(h)rá(i)sti(h.) (:) * an(h)te(h) fá(h)ci(h)em(h) ó(h)mni(h)um(h) po(g)pu(h)ló(f)rum.(e.) (::)` },
+      { element: 6, gabc: String.raw`Lumen.(h+Z-)` },
+      { element: 7, gabc: String.raw`Gló(e)ri(f)a(h) Pa(h)tri,(h) et(h) Fí(i)li(h)o,(h.) (:) * et(h) Spi(h)rí(h)tu(g)i(h) San(f)cto.(e.) (::)` },
+      { element: 8, gabc: String.raw`Lumen.(h+Z-)` },
+      { element: 9, gabc: String.raw`Sic(e)ut(f) e(h)rat(h) in(h) prin(h)cí(h)pi(h)o,(h) et(h) nunc,(h) et(h) sem(i)per,(h.) (:) * et(h) in(h) saé(h)cu(h)la(h) sae(h)cu(h)ló(g)rum.(h) A(f)men.(e.) (::)` },
+      { element: 10, gabc: String.raw`Lumen.(h+)` }
+    ]
+  },
+  {
+    ancre: 'parce-domine',
+    titre: 'Parce, Dómine, antienne et strophes, mode I',
+    origine: { type: 'gregobase', numero: 3038, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3038.gabc' },
+    entete: String.raw`name: Parce Domine;
+office-part: Antiphona;
+mode: 1;
+annotation: Ant.;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Cantus selecti, 1957;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`PAr(h')ce(h) Dó(h')mi(g)ne,(gf..) (,)
+par(h')ce(h) pó(h')pu(g)lo(gf) tu(gf)o :(e[ll:1]d..) (;)
+ne(f') in(e) ae(f')tér(g)num(h.) i(e')ra(f)scá(gf)ris(e) no(fe)bis.(d.) (::)` },
+      { element: 2, gabc: String.raw`<i>Repetitur :</i>( ) Parce Dómine.( Z-)` },
+      { element: 3, gabc: String.raw`1. Fle(h')ctá(h)mus(g') i(h)ram(ixi') vín(h)di(gf)cem,(f'_) (,)
+Plo(g)ré(ixi')mus(i) an(h')te(f) Jú(g')di(g)cem;(gh..) (;)
+Cla(j)mé(k')mus(h) o(ixi')re(h) súp(g')pli(f)ci,(f.) (,)
+Di(e')cá(f)mus(g') o(h)mnes(d') cér(f)nu(fe)i :(d.) (::)` },
+      { element: 4, gabc: String.raw`<sp>R/</sp>. Parce.( Z-)` },
+      { element: 5, gabc: String.raw`2. No(h')stris(h) ma(g')lis(h) of(ixi')fén(h)di(gf)mus(f'_) (,)
+Tu(g)am(ixi') De(i)us(h') cle(f)mén(g')ti(g)am(gh..) (;)
+Ef(j)fún(k')de(h) no(ixi')bis(h) dé(g')su(f)per(f.) (,)
+Re(e')mís(f)sor(g') in(h)dul(d')gén(f)ti(fe)am.(d.) (::)` },
+      { element: 6, gabc: String.raw`<sp>R/</sp>. Parce.( Z-)` },
+      { element: 7, gabc: String.raw`3. Dans(h') tem(h)pus(g') ac(h)ce(ixi')ptá(h)bi(gf)le,(f'_) (,)
+Da(g) la(ixi')cri(i)má(h')rum(f) rí(g')vu(g)lis(gh..) (;)
+La(j)vá(k')re(h) cor(ixi')dis(h) ví(g')cti(f)mam,(f.) (,)
+Quam(e') lae(f)t{<e>a</e>}(g') ad(g)ú(h)rat(d') cá(f)ri(fe)tas.(d.) (::)` },
+      { element: 8, gabc: String.raw`<sp>R/</sp>. Parce.( Z-)` },
+      { element: 9, gabc: String.raw`4. Au(h')di,(h) be(g')ní(h)gne(ixi') Cón(h)di(gf)tor,(f'_) (,)
+No(g)stras(ixi') pre(i)ces(h') cum(f) flé(g')ti(g)bus(gh..) (;)
+In(j) hoc(k') sa(h)cro(ixi') je(h)jú(g')ni(f)o(f.) (,)
+Fu(e')sas(f) qua(g')dra(h)ge(d')ná(f)ri(fe)o.(d.) (::)` },
+      { element: 10, gabc: String.raw`<sp>R/</sp>. Parce.( Z-)` },
+      { element: 11, gabc: String.raw`5. Scru(h')tá(h)tor(g') al(h)me(ixi') cór(h)di(gf)um,(f'_) (,)
+In(g)fír(ixi')ma(i) tu(h') scis(f) ví(g')ri(g)um;(gh..) (;)
+Ad(j) te(k') re(h)vér(ixi')sis(h) éx(g')hi(f)be(f.) (,)
+Re(e')mis(f)si(g')ó(h)nis(d') grá(f)ti(fe)am.(d.) (::)` },
+      { element: 12, gabc: String.raw`<sp>R/</sp>. Parce.( )` }
+    ]
+  },
+  {
+    ancre: 'hosanna-filio-david',
+    titre: 'Hosánna fílio David, antienne, mode VII',
+    origine: { type: 'gregobase', numero: 2190, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2190.gabc' },
+    entete: String.raw`name: Hosanna filio David;
+office-part: Antiphona;
+mode: 7;
+annotation: Ant.;
+annotation: 7.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`HO(e)sán(ei~)na(i.) *() fí(i')li(h)o(g') Da(h)vid :(iji.) (;) be(g)ne(h)dí(iji)ctus(hih.) (,) qui(h) ve(fe)nit(e[ll:1]d) in(fh~) nó(h_f)mi(g)ne(fg) Dó(e)mi(e)ni.(e.) (:) Rex(h) Is(hhh)ra(fh!ivHG'h)ël :(hg..) (;) Ho(e)sán(ei~)na(ijHF') in(g) ex(fg~)cél(e.)sis.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'gloria-laus',
+    titre: 'Glória, laus, hymne, mode I',
+    origine: { type: 'gregobase', numero: 8748, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8748.gabc' },
+    entete: String.raw`name: Gloria Laus;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`GLó(h)ri(g)a,(gh) laus(gg) et(f) ho(g)nor(gh) ti(f)bi(e) sit,(d.) (,) Rex(g) Chri(g_[oh:h])ste(e) Red(g)ém(gg)ptor :(f.) (:)
+Cu(fh)i(h) pu(h)e(hvGF')rí(g)le(gh) de(fe)cus(d_f) (,) prom(f)psit(fe) Ho(d)sán(dc~)na(ef) pi(d.)um.(d.) (::) (h+z-)` },
+      { element: 1, gabc: String.raw`1. Is(h)ra(g)ël(h) es(h!iwj) tu(ji) Rex,(h_g) (,) Da(gh)ví(j)dis(jk) et(j) ín(ji~)cli(h)ta(g) pro(h)les :(h.) (:)
+Nó(h)mi(h)ne(g) qui(h') in(iwj) Dó(j)mi(ji)ni,(h_g) (,) Rex(gh) be(j)ne(jk)dí(ji)cte,(h) ve(gh)nis.(h.) (::)` },
+      { element: 2, gabc: String.raw`Glória laus(h+z-)` },
+      { element: 3, gabc: String.raw`2. Coe(h)tus(g) in(h) ex(h!iwj)cél(ji)sis(h_g) (,) te(gh) lau(j)dat(jk) caé(ji)li(h)cus(g) o(h)mnis,(h.) (:)
+Et(h) mor(h)tá(g)lis(h!iwj) ho(ji)mo,(h_g) (,) et(gh) cun(j)cta(jk) cre(j)á(ji)ta(h) si(gh)mul.(h.) (::)` },
+      { element: 4, gabc: String.raw`Glória laus(h+z-)` },
+      { element: 5, gabc: String.raw`3. Plebs(h) He(g)braé(h)a(h!iwj) ti(ji)bi(h_g) (,) cum(gh) pal(j)mis(jk) ób(ji~)vi(h)a(g) ve(h)nit :(h.) (:)
+Cum(h) pre(h)ce,(g) vo(h)to,(h!iwj) hy(ji)mnis,(h_g) (,) ád(gh)su(j)mus(jk) ec(ji)ce(h) ti(gh)bi.(h.) (::)` },
+      { element: 6, gabc: String.raw`Glória laus(h+z-)` },
+      { element: 7, gabc: String.raw`4. Hi(h) ti(g)bi(h) pas(h!iwj)sú(ji)ro(h_g) (,) sol(gh)vé(j)bant(jk) mú(ji)ni(h)a(g) lau(h)dis :(h.) (:)
+Nos(h) ti(h)bi(g) re(h!iwj)gnán(ji)ti(h_g) (,) pán(gh)gi(j)mus(jk) ec(ji)ce(h) me(gh)los.(h.) (::)` },
+      { element: 8, gabc: String.raw`Glória laus(h+z-)` },
+      { element: 9, gabc: String.raw`5. Hi(h) pla(h)cu(g)é(h)re(h!iwj) ti(ji)bi,(h_g) (,) plá(gh)ce(j)at(jk) de(j)vó(ji)ti(h)o(g) no(h)stra :(h.) (:)
+Rex(h) bo(h)ne,(g) Rex(h!iwj) cle(ji)mens,(h_g) (,) c{ui}(gh) bo(j)na(jk) cun(ji~)cta(h) pla(gh)cent.(h.) (::)` },
+      { element: 10, gabc: String.raw`Glória laus(h+z-)` }
+    ]
+  },
+  {
+    ancre: 'christus-factus-est',
+    titre: 'Christus factus est, graduel, mode V',
+    origine: { type: 'gregobase', numero: 873, livre: 'Liber Usualis, 1961', fichier: 'gregobase-873.gabc' },
+    entete: String.raw`name: Christus factus est;
+office-part: Graduale;
+mode: 5;
+annotation: Grad.;
+annotation: 5.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`CHri(ffg)stus(f.) *(,) fa(fg)ctus(f) est(f') pro(f) no(ghF'ED.g_[oh:h]e/fg)bis(f.) (;) ob(f)é(hf/gh!jj/kjk)di(jij)ens(h_g) (,) us(h!jjh)que(f.) ad(ixfiH'Gh) mor(f_[oh:h]g_[oh:h]f_[oh:h])tem,(f.) (:) mor(ixf!hhi)tem(g) au(ixgjj)tem(j.h!iw!jvIG'hw!ivHG) cru(fv.ff)cis.(f_c) (,) (fg!hvGF.e!g'h//fhg/hggf.0) (z0::c3)` },
+      { element: 1, gabc: String.raw`<sp>V/</sp>. Pro(d)pter(d) quod(d) et(fe~) De(eh)us(h.) (,) ex(h)al(h)tá(h)vit(h) il(h)lum,(ihhe./h_[oh:h]i_[oh:h]h_[oh:h]/ihhe.) (,) (hi!kv//lvKI'jvHF.1) (,) (h_g/ijh'___ jvIH'jvIH'//hvGF.) (:) et(f) de(f!h'i)dit(i) il(i)li(ih/jkihhf.) (,) no(hf/hhh)men,(h.f!gwh!iv.hi/jhh/iih.0) (;) quod(d) est(d) su(d)per(d) o(dfE'D)mne(ef) * no(fhG'Fhhh)men.(hhf.) (,) (gxg_[oh:h]fgvED.fgED.fehv.hhhff//dfe/fee[ll:1]d.0) (::)` }
+    ]
+  },
+  {
+    ancre: 'popule-meus',
+    titre: 'Pópule meus, impropères',
+    origine: { type: 'gregobase', numero: 2847, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2847.gabc' },
+    ref: 'G13',
+    entete: String.raw`name: Popule meus;
+office-part: Improperia;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`PO(c)pu(de)le(efED'd) me(cd)us,(d.) (,) quid(e!fwg) fe(ggf)ci(e) ti(f_e)bi?(de..) (;) Aut(c) in(e) quo(ixgv.hihghg) con(fe~)tri(fg)stá(e)vi(fg) te?(efED'd) (;) Re(c)spón(efe)de(dc) mi(ef)hi.(d.) (::)` },
+      { element: 1, gabc: String.raw`<sp>V/</sp>. Qui(deD'C)a(c) e(e!fwg)dú(ggf)xi(ef) te(dde.) (,) de(ce) ter(g)ra(ixgv.hihghg) Æ(fe)gý(fg)pti :(e.) (;) pa(ce)rá(ixgv.hihghg)sti(e) Cru(fg)cem(ef!gvFE.) (,) Sal(fe~)va(f)tó(ghg)ri(f) tu(gf)o.(efg..) (::) (g+)` }
+    ]
+  },
+  {
+    ancre: 'ecce-lignum-crucis',
+    titre: 'Ecce lignum Crucis, antienne, mode VI',
+    origine: { type: 'gregobase', numero: 2087, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2087.gabc' },
+    entete: String.raw`name: Ecce lignum Crucis;
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`EC(f)ce(ff) li(d!ewfe)gnum(dc) Cru(f!gwhgh)cis,(gf..) (;) in(fgf~) quo(f) sa(ixghi)lus(h) mun(ghG~'F~)di(ggf.0) (,) pe(f)pén(ixghGF'gwh!iv_[oh:h]H~G~)dit.(hg..) (::) (h+) (Z-)` },
+      { element: 2, gabc: String.raw`<i>Omnes :</i> <sp>R/</sp>. V{e}(hvGF)ní(h!iwj)te,(gv.ff/ded.) (;) ad(ffe)o(g)ré(ghGF'g)mus.(gf..) (::)` }
+    ]
+  },
+  {
+    ancre: 'crux-fidelis',
+    titre: 'Crux fidélis, mode I',
+    origine: { type: 'gregobase', numero: 1128, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1128.gabc' },
+    entete: String.raw`name: Crux fidelis;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`CRux(d) fi(e)dé(gh)lis,(hg) in(h)ter(j) o(ji)mnes(h_g) (,) Ar(i)bor(j) u(kl)na(hg) nó(j)bi(ih)lis :(h.) (:) Nul(h)la(hji) sil(g)va(ge) ta(f)lem(dc) pro(de)fert,(efe.) (,) Fron(d)de,(dh) flo(hg)re,(e[ll:1]d) gér(f)mi(e[ll:1]d)ne :(d.) (:) <nlba>* Dul(h)ce(hji) </nlba>li(g)gnum,(ge) dul(f)ces(dc) cla(de)vos,(efe.) (,) Dul(d)ce(dh) pon(hg)dus(e[ll:1]d) sús(f)ti(e[ll:1]d)net.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'crux-fidelis',
+    titre: 'Pange, lingua, gloriósi prǽlium, hymne, mode I, première strophe, mode I',
+    origine: { type: 'gregobase', numero: 463, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-463.gabc' },
+    ref: 'G09',
+    entete: String.raw`name: Pange lingua... Praelium;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Graduale Romanum, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`PAn(d)ge,(e) lin(gh)gua,(hg) glo(h)ri(j)ó(ji)si(h_g) (,) Praé(i)li(j)um(kl) cer(hg~)tá(j)mi(ih)nis,(h.) (:) Et(h) su(hji)per(g) Cru(ge)cis(f) tro(dc)phaé(de)um(efe.) (,) Dic(d) tri(dh)úm(hg~)phum(e[ll:1]d) nó(f)bi(e[ll:1]d)lem :(d.:) Quá(h)li(hji)ter(g) Red(ge)ém(f)ptor(dc) or(de)bis(efe.) (,) Im(d)mo(dh)lá(hg)tus(e[ll:1]d) ví(f)ce(e[ll:1]d)rit.(d.) (::) (d+)` }
+    ]
+  },
+  {
+    ancre: 'crux-fidelis',
+    titre: 'Pange, lingua, gloriósi prǽlium, doxologie, mode I',
+    origine: { type: 'gregobase', numero: 463, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-463-3.gabc' },
+    ref: 'G09',
+    entete: String.raw`name: Pange lingua... Praelium;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Graduale Romanum, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 19, gabc: String.raw`<sp>V/</sp>  Gló(d)ri(e)a(gh) et(hg) ho(h)nor(j) De(ji)o(h_g) (,) Us(i)que(j)quá(kl)que(h) Al(g)tís(j)si(ih)mo:(h.) (:)
+U(h)na(hji) Pa(g)tri,(ge) Fi(f)li(dc)ó(de)que,(efe.) (,) In(d)cly(dh)to(hg) Pa(e[ll:1]d)rá(f)cli(e[ll:1]d)to:(d.) (:)
+Cu(h)i(hji) laus(g) est(ge) et(f) pot(dc)é(de)stas(efe.) (,) Per(d) ae(dh)tér(hg)na(e[ll:1]d) saé(f)cu(e[ll:1]d)la.(d.) (::)
+A(ded)men.(cd..) (::)` },
+      { element: 20, gabc: String.raw`(h+) * Dulce.( )` }
+    ]
+  },
+  {
+    ancre: 'o-filii-et-filiae',
+    titre: 'O fílii et fíliæ, Allelúia d’introduction, mode II',
+    origine: { type: 'gregobase', numero: 3031, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3031.gabc' },
+    entete: String.raw`name: O filii et filiae;
+office-part: Hymnus;
+mode: 2;
+annotation: Hymn.;
+annotation: 2.;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`AL(f)le(f)lú(g){ia},(fe) al(f)le(hg)lú(f){ia},(c.) (;) al(g)le(h)lú(g){ia}.(f.) (::) (Z-)` }
+    ]
+  },
+  {
+    ancre: 'o-filii-et-filiae',
+    titre: 'O fílii et fíliæ, strophes, mode II',
+    origine: { type: 'gregobase', numero: 3031, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3031-2.gabc' },
+    entete: String.raw`name: O filii et filiae;
+office-part: Hymnus;
+mode: 2;
+annotation: Hymn.;
+annotation: 2.;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 2, gabc: String.raw`1.  O(f) fí(h)li(i)i(ji) et(h) fí(ih)li(g)ae,(f.) (;)
+Rex(f) cae(h)lé(i)stis,(ji) Rex(h) gló(ih)ri(g)ae,(f.) (;)
+Mor(f)te(f) sur(g)ré(fe)xit(f) hó(hg)di(f)e,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 3, gabc: String.raw`<sp>R/</sp>. Al(f)le(f)lú(g){ia},(fe) al(f)le(hg)lú(f){ia},(c.) (;) al(g)le(h)lú(g){ia}.(f.) (::) (Z-)` },
+      { element: 4, gabc: String.raw`2. Et(f) ma(h)ne(i) pri(ji)ma(h) sáb(ih)ba(g)ti,(f.) (;)
+Ad(f) ós(h)ti(i)um(ji) mo(h)nu(ih)mén(g)ti(f.) (;)
+Ac(f)ces(f)sé(g)runt(fe) di(f)scí(hg)pu(f)li,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 5, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 6, gabc: String.raw`3. Et(f) Ma(h)rí(i)a(ji) Ma(h)gda(ih)lé(g)ne,(f.) (;)
+Et(f) Ja(h)có(i)bi,(ji) et(h) Sa(ih)ló(g)me,(f.) (;)
+Ve(f)né(f)runt(g) cor(fe)pus(f) ún(hg)ge(f)re,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 7, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 8, gabc: String.raw`4. In(f) al(h)bis(i) se(ji)dens(h) An(ih)ge(g)lus(f.) (;)
+Prae(f)dí(h)xit(i) mu(ji)li(h)é(ih)ri(g)bus :(f.) (;)
+In(f) Ga(f)li(g)laé<e>a</e>(fe) est(f) Dó(hg)mi(f)nus,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 9, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 10, gabc: String.raw`5. Et(f) Jo(h)án(i)nes(ji) A(h)pó(ih)sto(g)lus(f.) (;)
+Cu(f)cúr(h)rit(i) Pe(ji)tro(h) cí(ih)ti(g)us,(f.) (;)
+Mo(f)nu(f)mén(g)to(fe) ve(f)nit(hg) pri(f)us,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 11, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 12, gabc: String.raw`6. Di(f)scí(h)pu(i)lis(ji) ad(h)stán(ih)ti(g)bus,(f.) (;)
+In(f) mé(h)di(i)o(ji) ste(h)tit(ih) Chri(g)stus,(f.) (;)
+Di(f)cens :(f) Pax(g) vo(fe)bis(f) ó(hg)mni(f)bus,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 13, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 14, gabc: String.raw`7. Ut(f) in(h)tel(i)lé(ji)xit(h) Dí(ih)dy(g)mus,(f.) (;)
+Qui(f)a(h) sur(i)ré(ji)xe(h)rat(ih) Je(g)sus,(f.) (;)
+Re(f)mán(f)sit(g) fe(fe)re(f) dú(hg)bi(f)us,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 15, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 16, gabc: String.raw`8. Vi(f)de,(h) Tho(i)ma,(ji) vi(h)de(ih) la(g)tus,(f.) (;)
+Vi(f)de(h) pe(i)des,(ji) vi(h)de(ih) ma(g)nus,(f.) (;)
+No(f)li(f) es(g)se(fe) in(f)cré(hg)du(f)lus,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 17, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 18, gabc: String.raw`9. Quan(f)do(h) Tho(i)mas(ji) Chri(h)sti(ih) la(g)tus,(f.) (;)
+Pe(f)des(h) vi(i)dit(ji) at(h)que(ih) ma(g)nus,(f.) (;)
+Di(f)xit :(f) Tu(g) es(fe) De(f)us(hg) me(f)us,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 19, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 20, gabc: String.raw`10. Be(f)á(h)ti(i) qui(ji) non(h) vi(ih)dé(g)runt,(f.) (;)
+Et(f) fír(h)mi(i)ter(ji) cre(h)di(ih)dé(g)runt,(f.) (;)
+Vi(f)tam(f) ae(g)tér(fe)nam(f) ha(hg)bé(f)bunt,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 21, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 22, gabc: String.raw`11. In(f) hoc(h) fe(i)sto(ji) san(h)ctís(ih)si(g)mo(f.) (;)
+Sit(f) laus(h) et(i) ju(ji)bi(h)lá(ih)ti(g)o,(f.) (;)
+<sc>Be(f)ne(f)di(g)cá(fe)mus(f) Dó(hg)mi(f)no,</sc>(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 23, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 24, gabc: String.raw`12. Ex(f) quí(h)bus(i) nos(ji) hu(h)míl(ih)li(g)mas(f.) (;)
+De(f)vó(h)tas(i) at(ji)que(h) dé(ih)bi(g)tas(f.) (;)
+<sc>De(f)o</sc>(f) di(g)cá(fe)mus(f) <sc>Grá(hg)ti(f)as,</sc>(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 25, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` }
+    ]
+  },
+  {
+    ancre: 'veni-sancte-spiritus',
+    titre: 'Veni, Sancte Spíritus, séquence, mode I',
+    origine: { type: 'gregobase', numero: 68, livre: 'Liber Usualis, 1961', fichier: 'gregobase-68.gabc' },
+    entete: String.raw`name: Veni Sancte Spiritus et emitte;
+office-part: Sequentia;
+mode: 1;
+annotation: Seq.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`VE(c)ni(d) San(e)cte(f) Spí(e[ll:1]d)ri(c)tus,(d.) (;) Et(f) e(g)mít(h)te(ixi) caé(hvGF')li(g)tus(h.) (;) Lu(c)cis(d) tu(f)ae(g) rá(fvED')di(c)um.(d.) (::)` },
+      { element: 1, gabc: String.raw`Ve(c)ni(d) pa(e)ter(f) páu(e[ll:1]d)pe(c)rum,(d.) (;) Ve(f)ni(g) da(h)tor(ixi) mú(hvGF')ne(g)rum,(h.) (;) Ve(c)ni(d) lu(f)men(g) cór(fvED')di(c)um.(d.) (::)` },
+      { element: 2, gabc: String.raw`Con(h)so(j)lá(k)tor(k) ó(ji)pti(j)me,(k.) (;) Dul(j)cis(h) ho(ji)spes(g) á(fe)ni(d)mae,(c.) (;) Dul(g)ce(f) re(gh)fri(g)gé(fvED')ri(c)um.(d.) (::)` },
+      { element: 3, gabc: String.raw`In(h) la(j)bó(k)re(k) ré(ji)qui(j)es,(k.) (;) In(j) ae(h)stu(ji) tem(g)pé(fe)ri(d)es,(c.) (;) In(g) fle(f)tu(gh) so(g)lá(fvED')ti(c)um.(d.) (::)` },
+      { element: 4, gabc: String.raw`O(k) lux(k) be(ji)a(j)tís(kj)si(i)ma,(h.) (;) Re(f)ple(d) cor(c)dis(d) ín(f)ti(g)ma(f.) (;) Tu(gh)ó(ixi)rum(h) fi(g)dé(fvED')li(c)um.(d.) (::)` },
+      { element: 5, gabc: String.raw`Si(k)ne(k) tu(ji)o(j) nú(kj)mi(i)ne,(h.) (;) Ni(f)hil(d) est(c) in(d) hó(f)mi(g)ne,(f.) (;) Ni(gh)hil(ixi) est(h) in(g)nó(fvED')xi(c)um.(d.) (::)` },
+      { element: 6, gabc: String.raw`La(h)va(j) quod(ih) est(i) sór(ji)di(h)dum,(g.) (;) Ri(h)ga(h) quod(fe) est(f) á(gf)ri(e)dum,(d.) (;) Sa(e)na(g) quod(h) est(g) sáu(j)ci(i)um.(h.) (::)` },
+      { element: 7, gabc: String.raw`Fle(h)cte(j) quod(ih) est(i) rí(ji)gi(h)dum,(g.) (;) Fo(h)ve(h) quod(fe) est(f) frí(gf)gi(e)dum,(d.) (;) Re(e)ge(g) quod(h) est(g) dé(j)vi(i)um.(h.) (::)` },
+      { element: 8, gabc: String.raw`Da(k) tu(k)is(g) fi(h)dé(j)li(i)bus,(h.) (;) In(h) te(ixi) con(hg)fi(h)dén(f)ti(g)bus,(f.) (;) Sa(e)crum(g) se(h)pte(d)ná(f)ri(e)um.(d.) (::)` },
+      { element: 9, gabc: String.raw`Da(k) vir(k)tú(g)tis(h) mé(j)ri(i)tum,(h.) (;) Da(h) sa(ixi)lú(hg)tis(h) éx(f)i(g)tum,(f.) (;) Da(e) per(g)én(h)ne(d) gáu(f)di(e)um.(d.) (::) 
+
+A(ded)men.(cd..) (,) Al(c)le(f)lú(e[ll:1]d~){ia}.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'iesu-dulcis-memoria',
+    titre: 'Iesu, dulcis memória, hymne, mode I',
+    origine: { type: 'gregobase', numero: 1911, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1911.gabc' },
+    entete: String.raw`name: Jesu dulcis memoria;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`JE(h)su(h') dul(h)cis(h) me(d)mó(f')ri(e)a,(d) (,) Dans(h) ve(h')ra(i) cor(g)dis(h) gáu(j')di(i)a :(h.) (;) Sed(h) su(i')per(j) mel(k) et(j) ó(h')mni(j)a,(ivHG') (,) E(h)jus(h') dul(i)cis(g) prae(e)sén(g')ti(h)a.(h.) (::)` },
+      { element: 1, gabc: String.raw`2. Nil(h) cá(h')ni(h)tur(h) su(d)á(f')vi(e)us,(d) (,) Nil(h) au(h')dí(i)tur(g) ju(h)cún(j')di(i)us,(h.) (;) Nil(h) co(i')gi(j)tá(k)tur(j) dúl(h')ci(j)us,(ivHG') (,) Quam(h) Je(h')sus(i) De(g)i(e) Fí(g')li(h)us.(h.) (::)` },
+      { element: 2, gabc: String.raw`3. Je(h)su(h') spes(h) pae(h)ni(d)tén(f')ti(e)bus,(d) (,) Quam(h) pi(h')us(i) es(g) pe(h)tén(j')ti(i)bus!(h.) (;) Quam(h) bo(i')nus(j) te(k) quae(j)rén(h')ti(j)bus!(ivHG') (,) Sed(h) quid(h') in(i)ve(g)ni(e)én(g')ti(h)bus?(h.) (::)` },
+      { element: 3, gabc: String.raw`4. Nec(h) lin(h')gua(h) va(h)let(d) dí(f')ce(e)re,(d) (,) Nec(h) lít(h')te(i)ra(g) ex(h)prí(j')me(i)re :(h.) (;) Ex(h)pér(i')tus(j) pot(k)est(j) cré(h')de(j)re,(ivHG') (,) Quid(h) sit(h') Je(i)sum(g) di(e)lí(g')ge(h)re.(h.) (::)` },
+      { element: 4, gabc: String.raw`5. Sis(h) Je(h')su(h) no(h)strum(d) gáu(f')di(e)um,(d) (,) Qui(h) es(h') fu(i)tú(g)rus(h) praé(j')mi(i)um :(h.) (;) Sit(h) no(i')stra(j) in(k) te(j) gló(h')ri(j)a,(ivHG') (,) Per(h) cun(h')cta(i) sem(g)per(e) saé(g')cu(h)la.(h.) (::)
+A(hih)men.(gh..) (::)` }
+    ]
+  },
+  {
+    ancre: 'te-lucis-ante-terminum',
+    titre: 'Te lucis ante términum, hymne, mode VIII',
+    origine: { type: 'gregobase', numero: 1843, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1843.gabc' },
+    entete: String.raw`name: Te lucis ante terminum (in dominicis per annum);
+office-part: Hymnus;
+mode: 8;
+annotation: Hymn.;
+annotation: 8.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`TE(g) lu(i')cis(h) an(j)te(j) tér(j')mi(i)num,(h) (,) Re(h)rum(j') Cre(j)á(j)tor,(g) pó(h')sci(g)mus,(f.) (;) Ut(h) pro(h') tu(g)a(j) cle(i)mén(h')ti(g)a,(hih') (,) Sis(h) prae(h')sul(g) et(f) cu(g)stó(h')di(g)a.(g.) (::)` },
+      { element: 1, gabc: String.raw`2. Pro(g)cul(i') re(h)cé(j)dant(j) só(j')mni(i)a,(h) (,) Et(h) nó(j')cti(j)um(j) phan(g)tás(h')ma(g)ta :(f.) (;) Ho(h)stém(h')que(g) no(j)strum(i) cóm(h')pri(g)me,(hih') (,) Ne(h) pol(h')lu(g)án(f)tur(g) cór(h')po(g)ra.(g.) (::)` },
+      { element: 2, gabc: String.raw`3. Prae(g)sta,(i') Pa(h)ter(j) pi(j)ís(j')si(i)me,(h) (,) Pa(h)trí(j')que(j) com(j)par(g) U(h')ni(g)ce,(f.) (;) Cum(h) Spí(h')ri(g)tu(j) Pa(i)rá(h')cli(g)to,(hih') (,) Re(h)gnans(h') per(g) o(f)mne(g) saé(h')cu(g)lum.(g.) (::) 
+A(ghg)men.(fg..) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : introït, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 766, livre: 'Liber Usualis, 1961', fichier: 'gregobase-766.gabc' },
+    entete: String.raw`name: Requiem (Intr.);
+office-part: Introitus;
+mode: 6;
+annotation: Intr.;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`RE(ffg)qui(f)em(f) *() ae(fg'h)tér(hggfg)nam(gf..) (;) do(fg'h)na(hg) e(h)is(ixhjHG'hw!ivHG') Dó(f)mi(fg!hvGF'g)ne :(gf..) (:) et(hg~) lux(hvGF') per(h)pé(gh)tu(gf)a(f.) (;) lú(hg)ce(h)at(ixhjHG'hw!ivHG) e(fg!hvGF'g)is.(gf..) (::)` },
+      { element: 3, gabc: String.raw`<i>Ps.</i> Te(fg) de(gf)cet(gh) hy(h)mnus(h) De(h)us(h) in(h) Si(g)on,(h.) (;) et(f) ti(g)bi(h) red(h)dé(h)tur(h) vo(h)tum(h) in(h) Je(g)rú(ixi)sa(g)lem :(h.) *(:) ex(f)áu(gh~)di(h) o(h)ra(h)ti(h)ó(h)nem(h) me(h)am,(h.) (;) ad(h) te(h) o(h)mnis(h) ca(f)ro(gh) vé(g)ni(f)et.(f.) (::)` },
+      { element: 4, gabc: String.raw`Ré(ffg)qui(f)em.(f) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : Kýrie, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 541, livre: 'Liber Usualis, 1961', fichier: 'gregobase-541.gabc' },
+    entete: String.raw`name: Kyrie eleison (in Miss. def.);
+office-part: Kyriale;
+mode: 6;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 6, gabc: String.raw`KY(ixfg!hi)ri(h)e(hg..) <clear>*(,) e(hvGF'Ef)lé(g)i(f)son.(f.) <i>iij.</i>(::)
+Chri(ixfg!hi)ste(hg..) (,) e(hvGF'Ef)lé(g)i(f)son.(f.) <i>iij.</i>(::)
+Ký(ixfg!hi)ri(h)e(hg..) (,) e(hvGF'Ef)lé(g)i(f)son.(f.) <i>ij.</i>(::)
+Ký(j)ri(f)e(ixf./ji/jkJ'IHG.) <clear>*(,) e(hvGF'Ef)lé(g)i(f)son.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : graduel, mode II',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1261, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1261.gabc' },
+    entete: String.raw`name: Requiem (Grad.);
+office-part: Graduale;
+mode: 2;
+annotation: Grad.;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 8, gabc: String.raw`RE(egf)qui(f)em(f.) *() ae(f)tér(hfghvF'Ege/fg)nam(f.) (;) do(hf/hi'j)na(hvGF') e(f)is(gxfegvFE.) (,) Dó(e[ll:1]d/fef)mi(fef)ne :(fd/ef!hvvF'E//f!gwh/ihh/fgf.) (:) et(hh) lux(h) per(h)pé(hg/hi!jvHGhhg)(,)(i_[oh:h]hivHF')tu(f)a(fhF'Efhhf//hvvGF'hee[ll:1]d.0) (:) lú(de'fhvGF'g)ce(e)at(f) e(hf/h_i)is.(ih/ijI'H) (,) (jh/jkIG'hvF'E//f!gwh!iv.hi'j) (,) (ijijHF'gwhf.1) (::)` },
+      { element: 9, gabc: String.raw`<sp>V/</sp>. In(f) me(h)mó(hi)ri(i)a(i) ae(ij)tér(jvI'HG'hvF'E)(,)(ge/f!hh/ijij.)(,)(hj!kvIG'hvF'E//fgF'Ef.)(,)(i!jwk_[hl:1]jkvJI'j)na(ji..) (:) e(i!jw!kvJI'jw!kvJI)rit(ij) ju(j_hjvIH'hf//hhfhv.hhh_f)(,)(hi!jvIHjvIHif)stus :(f.) (:) ab(hh) au(h)di(h)ti(h)ó(h)ne(hi) ma(ivH'GE//fhGEfh..)(,)(gi!jvHF)la(fhF'Efhhf//hvvGF'/!hee[ll:1]d.0) <clear>*(:) non(de'fhvGF'g) ti(ef)mé(hf/h_i)bit.(i_[uh:l]jH'Ghi..) (,) (ef'hh'jIH'GF'gwhf.1) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : trait, mode VIII',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 338, livre: 'Liber Usualis, 1961', fichier: 'gregobase-338.gabc' },
+    entete: String.raw`name: Absolve;
+office-part: Tractus;
+mode: 8;
+annotation: Tract.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`AB(g)sól(g/hih)ve,(g/hhg.) (,) ~~~* Dó(gjjk)mi(h)ne,(gf/ghhg.) (;) á(gj)ni(j)mas(j) ó(j)mni(j)um(j) fi(j)dé(hj)li(j)um(j.) (,) de(j)fun(j)ctó(ik/ljjh)rum(jhhg/hg/jjh/jggf.0) (:) ab(f) o(hj)mni(igh) vín(gf/gh)cu(g)lo(g.) (,) de(g)li(gh/jij)ctó(j.h!iwj)rum.(jjjvIHivHGhg..) (::)` },
+      { element: 12, gabc: String.raw`<sp>V/</sp>. Et(g) grá(gj)ti(j)a(j) tu(j)a(j.) (,) il(j)lis(j) suc(j)cur(j)rén(ik/ljjh)te,(jhhg/hg/jjh/jggf.0) (:) me(f)re(f)án(hj)tur(igh) e(gf)vá(gh)de(g)re(g.) (,) ju(g)dí(gh)ci(g)um(g) ul(g)ti(gh/jij)ó(j.h!iwj)nis.(jjjvIHivHGhg..) (::)` },
+      { element: 13, gabc: String.raw`<sp>V/</sp>. Et(g) lu(gj)cis(j) ae(j)tér(ik/ljjh)nae(jhhg/!hg/!jjh/!jggf.0) (:) be(g)a(g)ti(g)tú(h_g/h!iwj)di(ghG'F)ne(f.) *(,) pér(f.0h!iwj'!kv)fru(j)i.(jijHGg'g/hggfg.) (,) (jjjkvJ'IH'/!hg/hjI'HG'ghf.1) (,) (h!iw!jvIH'ihhg.) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : séquence, mode I',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1198, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1198.gabc' },
+    ref: 'G11',
+    entete: String.raw`name: Dies irae;
+office-part: Sequentia;
+mode: 1;
+annotation: Seq.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 15, gabc: String.raw`DI(f)es(e) i(f)rae,(d) di(e)es(c) il(d)la,(d.) (;) Sol(f)vet(fg) sae(fe)clum(dc) in(e) fa(f)víl(e)la :(d.) (;) Te(a)ste(cd) Da(d)vid(dc) cum(e) Si(f)býl(e)la.(d.) (::)` },
+      { element: 16, gabc: String.raw`Quan(f)tus(e) tre(f)mor(d) est(e) fu(c)tú(d)rus,(d.) (;) Quan(f)do(fg) ju(fe)dex(dc) est(e) ven(f)tú(e)rus,(d.) (;) Cun(a)cta(cd) stri(d)cte(dc) dis(e)cus(f)sú(e)rus!(d.) (::)` },
+      { element: 17, gabc: String.raw`Tu(h)ba(j) mi(j)rum(igh) spar(hvGF)gens(g) so(h)num(hd..) (;) Per(f) se(e)púl(f)cra(d) re(e)gi(c)ó(d)num,(d.) (;) Co(f)get(gh) o(hvGF)mnes(evDC) an(e)te(f) thro(e)num.(d.) (::)` },
+      { element: 18, gabc: String.raw`Mors(h) stu(j)pé(j)bit(igh) et(hvGF) na(g)tú(h)ra,(hd..) (;) Cum(f) re(e)súr(f)get(d) cre(e)a(c)tú(d)ra,(d.) (;) Ju(f)di(gh)cán(hvGF)ti(evDC) re(e)spon(f)sú(e)ra.(d.) (::)` },
+      { element: 19, gabc: String.raw`Li(h)ber(gf) scri(g)ptus(h_d) pro(dc)fe(a)ré(cd)tur,(d.) (;) In(fe) quo(d) to(c)tum(a) con(c)ti(d)né(f)tur,(ecd.) (;) Un(h)de(f) mun(g)dus(d) ju(c)di(d)cé(f)tur.(ecd.) (::)` },
+      { element: 20, gabc: String.raw`Ju(h)dex(gf) er(g)go(h_d) cum(dc) se(a)dé(cd)bit,(d.) (;) Quid(fe)quid(d) la(c)tet(a) ap(c)pa(d)ré(f)bit :(ecd.) (;) Nil(h) in(f)úl(g)tum(d) re(c)ma(d)né(f)bit.(ecd.) (::)` },
+      { element: 21, gabc: String.raw`Quid(f) sum(e) mi(f)ser(d) tunc(e) di(c)ctú(d)rus?(d.) (;) Quem(f) pa(fg)tró(fe)num(dc) ro(e)ga(f)tú(e)rus?(d.) (;) Cum(a) vix(cd) ju(d)stus(dc) sit(e) se(f)cú(e)rus.(d.) (::)` },
+      { element: 22, gabc: String.raw`Rex(f) tre(e)mén(f)dae(d) ma(e)je(c)stá(d)tis,(d.) (;) Qui(f) sal(fg)ván(fe)dos(dc) sal(e)vas(f) gra(e)tis,(d.) (;) Sal(a)va(cd) me,(d) fons(dc) pi(e)e(f)tá(e)tis.(d.) (::)` },
+      { element: 23, gabc: String.raw`Re(h)cor(j)dá(j)re(igh) Je(hvGF)su(g) pi(h)e,(hd..) (;) Quod(f) sum(e) cau(f)sa(d) tu(e)ae(c) vi(d)ae :(d.) (;) Ne(f) me(gh) per(hvGF)das(evDC) il(e)la(f) di(e)e.(d.) (::)` },
+      { element: 24, gabc: String.raw`Quae(h)rens(j) me,(j) se(igh)dí(hvGF)sti(g) las(h)sus :(hd..) (;) Red(f)e(e)mí(f)sti(d) cru(e)cem(c) pas(d)sus :(d.) (;) Tan(f)tus(gh) la(hvGF)bor(evDC) non(e) sit(f) cas(e)sus.(d.) (::)` },
+      { element: 25, gabc: String.raw`Ju(h)ste(gf) ju(g)dex(h_d) ul(dc)ti(a)ó(cd)nis,(d.) (;) Do(fe)num(d) fac(c) re(a)mis(c)si(d)ó(f)nis,(ecd.) (;) An(h)te(f) di(g)em(d) ra(c)ti(d)ó(f)nis.(ecd.) (::)` },
+      { element: 26, gabc: String.raw`In(h)ge(gf)mí(g)sco,(h_d) tam(dc)quam(a) re(cd)us :(d.) (;) Cul(fe)pa(d) ru(c)bet(a) vul(c)tus(d) me(f)us :(ecd.) (;) Sup(h)pli(f)cán(g)ti(d) par(c)ce(d) De(f)us.(ecd.) (::)` },
+      { element: 27, gabc: String.raw`Qui(f) Ma(e)rí(f)am(d) ab(e)sol(c)ví(d)sti,(d.) (;) Et(f) la(fg)tró(fe)nem(dc) ex(e)au(f)dí(e)sti,(d.) (;) Mi(a)hi(cd) quo(d)que(dc) spem(e) de(f)dí(e)sti.(d.) (::)` },
+      { element: 28, gabc: String.raw`Pre(f)ces(e) me(f)ae(d) non(e) sunt(c) di(d)gnae :(d.) (;) Sed(f) tu(fg) bo(fe)nus(dc) fac(e) be(f)ní(e)gne,(d.) (;) Ne(a) per(cd)én(d)ni(dc) cre(e)mer(f) i(e)gne.(d.) (::)` },
+      { element: 29, gabc: String.raw`In(h)ter(j) o(j)ves(igh) lo(hvGF)cum(g) prae(h)sta,(hd..) (;) Et(f) ab(e) hae(f)dis(d) me(e) se(c)qué(d)stra,(d.) (;) Stá(f)tu(gh)ens(hvGF) in(evDC) par(e)te(f) dex(e)tra.(d.) (::)` },
+      { element: 30, gabc: String.raw`Con(h)fu(j)tá(j)tis(igh) ma(hvGF)le(g)dí(h)ctis,(hd..) (;) Flam(f)mis(e) á(f)cri(d)bus(e) ad(c)dí(d)ctis :(d.) (;) Vo(f)ca(gh) me(hvGF) cum(evDC) be(e)ne(f)dí(e)ctis.(d.) (::)` },
+      { element: 31, gabc: String.raw`O(h)ro(gf) sup(g)plex(h_d) et(dc) ac(a)clí(cd)nis,(d.) (;) Cor(fe) con(d)trí(c)tum(a) qua(c)si(d) ci(f)nis :(ecd.) (;) Ge(h)re(f) cu(g)ram(d) me(c)i(d) fi(f)nis.(ecd.) (::)` },
+      { element: 32, gabc: String.raw`La(d)cri(h)mó(ixhi)sa(h) di(g)es(fe) il(g)la,(h.) (;) Qua(f) re(e)súr(g)get(h.) ex(dfED'C) fa(f)víl(e)la,(d.) (::) 
+Ju(h)di(j)cán(k)dus(jvIH) ho(hvGF)mo(g) re(h)us :(hd..) (;) Hu(f)ic(e) er(g)go(h.) par(dfED'C)ce(f) De(e)us.(d.) (::)` },
+      { element: 33, gabc: String.raw`Pi(h)e(g) Je(f)su(e) Dó(g)mi(g)ne,(h.) (;) do(f)na(e) e(g)is(ede) ré(f)qui(e)em.(d.) (::) 
+A(ce!fvED)men.(cd..) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : offertoire, mode II',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1199, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1199.gabc' },
+    entete: String.raw`name: Domine Jesu Christe (Off.);
+office-part: Offertorium;
+mode: 2;
+annotation: Offert.;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'f3',
+    pieces: [
+      { element: 35, gabc: String.raw`DO(f)mi(ef)ne(f) Je(f)su(fe) Chri(f)ste,(fhffe.) (,) * Rex(hv.ghi) gló(gfh./ghf/gf)ri(ef)ae,(fhffe.) (;) lí(g)be(ef)ra(f) á(fg)ni(f)mas(f.) (,) ó(fg~)mni(f)um(f) fi(g)dé(gfh)li(fge)um(e) de(efh)fun(gh)ctó(f_[oh:h]g_[oh:h]f_[oh:h])rum(f.) (;) de(f) poe(ef)nis(f) in(f)fér(f!gwh_f)ni,(f.) (,) et(g) de(e) pro(f)fún(h)do(g) la(f_[oh:h]g_[oh:h]f_[oh:h])cu :(f.) (:) lí(g)be(e)ra(f) e(h)as(hg) de(f) o(g)re(f) le(i)ó(ivvHF'E)nis,(f!gwhg.) (;) ne(e) ab(f)sór(h)be(g)at(f) e(g)as(f.) tár(ghf)ta(ef)rus,(f.) (;) ne(f) ca(f)dant(ec~) in(e) ob(fg)scú(g.f!gwh_f)rum :(f.) (:) sed(f.g!hwi) sí(hg~)gni(fg)fer(g.) san(gf~)ctus(f!gwhg) Mí(fgf)cha(ef)el(f.) (;) re(f)prae(f)sén(hg~)tet(hi) e(ivvHF'E)as(fg..) (,) in(eg~) lu(g.f!gwh)cem(gf~) san(eg/hf~)ctam :(f.) (:) *~Quam(f) o(f)lim(ec~) A(e)bra(fg)hae(gf) pro(h)mi(hg)sí(fg)sti,(ffe.) (;) et(hi) sé(gf//hiHF'fe.//fhg/hig)(,)(fhg)mi(fge)ni(e_[oh:h]c) e(e!fwg/hf~)jus.(f.) (::)` },
+      { element: 36, gabc: String.raw`<sp>V/</sp>.~Hó(e)sti(fh)as(hhg) et(fe~) pre(fh)ces(hhg.) (,) ti(e)bi(fh) Dó(h)mi(fgF'E)ne(e.) (,) lau(gf~)dis(gh) of(gf)fé(e)ri(ef)mus :(f.) (:) tu(f.g!hwi) sús(hg)ci(fg)pe(g.) (,) pro(f) a(f)ni(e)má(fh)bus(ghg) il(f.)lis,(f.) (;) qua(ih)rum(iji') hó(h)di(gh)e(f.) (,) me(f)mó(fe)ri(f)am(hg) fá(fg)ci(fe)mus :(e.) (:) fac(fg) e(e)as,(ec) Dó(e)mi(ef)ne,(f.) (,) de(h) mor(gff)te(e) trans(ghi~)í(iih)re(gf) ad(ghg) vi(f.)tam.(f.) (::)` },
+      { element: 37, gabc: String.raw`*~Quam(f) o(f)lim.(ec~) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : Sanctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 298, livre: 'Liber Usualis, 1961', fichier: 'gregobase-298.gabc' },
+    entete: String.raw`name: Sanctus XVIII;
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 39, gabc: String.raw`SAn(g)ctus,(gf..) *(,) San(g)ctus,(gf..) (,) San(e')ctus(f) Dó(g')mi(g)nus(g') De(g)us(g') Sá(g)ba(f)oth.(g.) (:) Ple(e')ni(f) sunt(g') cae(g)li(g') et(g) ter(g)ra(f.) gló(h')ri(g)a(g') tu(f)a.(e.) (:) Ho(e')sán(f)na(g') in(g) ex(g')cél(f)sis.(g.) (:) Be(e')ne(f)dí(g)ctus(g.) qui(g) ve(g)nit(g') in(f) nó(h')mi(g)ne(f') Dó(g)mi(f)ni.(e.) (:) Ho(c)sán(ef~)na(f') in(f) ex(g)cél(fe~)sis.(ef..) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2118, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2118.gabc' },
+    entete: String.raw`name: Agnus Dei (in Miss. def.);
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Robert DeVet;`,
+    cle: 'c4',
+    pieces: [
+      { element: 41, gabc: String.raw`A(g')gnus(g) De(gh)i,(h.) (,) * qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) e(i')is(g) ré(h')qui(g)em.(g.) (::) 
+A(g')gnus(g) De(gh)i,(h.) (,) * qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) e(i')is(g) ré(h')qui(g)em.(g.) (::) 
+A(g')gnus(g) De(gh)i,(h.) (,) * qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) e(i')is(g) ré(h')qui(g)em(g') **() sem(f)pi(h)tér(hg~)nam.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : communion, mode VIII',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 241, livre: 'Liber Usualis, 1961', fichier: 'gregobase-241.gabc' },
+    entete: String.raw`name: Lux aeterna;
+office-part: Communio;
+mode: 8;
+annotation: Comm.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 43, gabc: String.raw`LUX(h) ae(gf)tér(gh)na(g.) (,) * lú(h)ce(j)at(i) e(j)is,(h) Dó(g)mi(fg)ne :(g.) (:) * Cum(h) san(j)ctis(i) tu(j)is(h) in(i) ae(j)tér(h)num,(ghg.) (,) qui(e)a(f) pi(gh)us(h) es.(g.) (::)` },
+      { element: 44, gabc: String.raw`<sp>V/</sp>. Ré(g)qui(h)em(j) ae(j)tér(j)nam(j) do(j)na(j) e(j)is(k) Dó(k)mi(j)ne,(j.) (;) et(h) lux(j) per(j)pé(j)tu(j)a(j) lú(j)ce(i)at(j) e(h)is.(g.) (::)` },
+      { element: 45, gabc: String.raw`* Cum(h) san(j)ctis(i) tu(j)is(h) in(i) ae(j)tér(h)num,(ghg.) (,) qui(e)a(f) pi(gh)us(h) es.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'libera-me',
+    titre: 'Líbera me, répons, mode I',
+    origine: { type: 'gregobase', numero: 376, livre: 'Liber Usualis, 1961', fichier: 'gregobase-376.gabc' },
+    entete: String.raw`name: Libera me Domine de morte;
+office-part: Responsorium;
+mode: 1;
+annotation: Resp.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`LI(d)be(dc)ra(d) me,(f.) Dó(e[ll:1]d/efd)mi(cd)ne,(d.) *(,) de(ef'g) mor(gf~)te(d') ae(f)tér(e[ll:1]d/ffd)na,(d.) (;) in(dec~) di(d)e(dg) il(g)la(gf'fe) tre(dc)mén(de!fvE~C~)da :(dc..) (:) * Quan(cd~)do(d) cae(ef'g)li(gvFE.) mo(ixeg/hig')vén(f)di(ef) sunt(d.) (,) et(deD'C) ter(d!ewf)ra :(e[ll:1]d..) (:) 
++ Dum(h) vé(ixhghf.0/g/higfvED)ne(e[ll:1]d)ris(d.) (,) ju(h)di(hg)cá(hjI'G)re(ghGF'ED.) saé(ef/gefe)cu(cd)lum(d.) (,) per(cfe/fg) i(g_[oh:h]c/d!ewf)gnem.(e[ll:1]d..) (::)` },
+      { element: 1, gabc: String.raw`<sp>V/</sp>. Tre(f)mens(e) fa(f')ctus(e) sum(d') e(e)go,(d.) (,) et(dc) tí(d!ewfe)me(dc)o,(c.) (;) dum(e) dis(f)cús(g')si(f)o(e') vé(f)ne(e[ll:1]d)rit,(d.) (,) at(dedd)que(c) ven(eg~)tú(ge)ra(fe) i(cd)ra.(d.) (::)` },
+      { element: 2, gabc: String.raw`* Quan(cd~)do(d) cae(ef'g)li(gvFE.) mo(ixeg/hig')vén(f)di(ef) sunt(d.) (,) et(deD'C) ter(d!ewf)ra.(e[ll:1]d..) (::)` },
+      { element: 3, gabc: String.raw`<sp>V/</sp>. Di(f)es(e') il(f)la,(d'_) di(e)es(dc) i(de)rae,(d.) (,) ca(d)la(e')mi(f)tá(g)tis(gh) et(gf~) mi(d')sé(f)ri(gf)ae,(f.) (;) di(e')es(f) ma(g)gna(f.) (,) et(fe) a(dc)má(d')ra(f) val(evD~C~)de.(d.) (::)` },
+      { element: 4, gabc: String.raw`+ Dum(h) vé(ixhghf.0/g/higfvED)ne(e[ll:1]d)ris(d.) (,) ju(h)di(hg)cá(hjI'G)re(ghGF'ED.) saé(ef/gefe)cu(cd)lum(d.) (,) per(cfe/fg) i(g_[oh:h]c/d!ewf)gnem.(e[ll:1]d..) (::)` },
+      { element: 5, gabc: String.raw`<sp>V/</sp>. Ré(f)qui(e)em(f) ae(d')tér(e)nam(d.) (,) do(d)na(e) e(f)is(g) Dó(gf)mi(dc)ne :(c.) (;) et(fh) lux(hg) per(f)pé(g)tu(fe)a(d.) (,) lú(dc)ce(e)at(fe) e(d.)is.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'in-paradisum',
+    titre: 'In paradísum, antienne, mode VII',
+    origine: { type: 'gregobase', numero: 517, livre: 'Liber Usualis, 1961', fichier: 'gregobase-517.gabc' },
+    entete: String.raw`name: In paradisum;
+office-part: Antiphona;
+mode: 7;
+annotation: Ant.;
+annotation: 7.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`IN(e) pa(g')ra(h)dí(i'_[oh:h])sum(i_[oh:h]) *(,) de(i)dú(j')cant(i) te(h') An(g)ge(hi)li :(i.) (;) in(f') tu(h)o(h') ad(h)vén(h_i)tu(h.) (,) sus(g_[uh:l]h)cí(i')pi(h)ant(g) te(f') Már(e)ty(fh)res,(hg..) (;) et(g) per(h)dú(i')cant(i) te(i'_[oh:h]) (,) in(i) ci(i')vi(i)tá(j')tem(i) san(hhi~)ctam(i_[oh:h]f) Je(g_[oh:h]f)rú(g')sa(e)lem.(e.) (::) Cho(e_[uh:l]h)rus(f) An(fe)ge(d)ló(e_[uh:l]f)rum(e.) (,) te(g_[uh:l]h) sus(iv_[oh:h]HF)cí(h')pi(h)at,(g.) (;) et(g) cum(h) Lá(i_[uh:l]j)za(h)ro(f'_) quon(h)dam(ge~) páu(f')pe(e)re(d.) (;) ae(d)tér(fe~)nam(e.f!gw!hv_GF) há(e)be(f)as(fg) ré(e')qui(e)em.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, acclamation',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`CHri(h)stus(hg) vin(h)cit,(h'_) (,) Chri(h)stus(hg) re(h)gnat,(h.) (,) Chri(h')stus(g) ím(h')pe(e)rat.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Exáudi, Christe',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-2.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 3, gabc: String.raw`EX(g)áu(hj)di,(i') Chri(j)ste.(g.) (::) Ex(g)áu(hj)di,(i') Chri(j)ste.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, pour l’Église',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-3.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`EC(e)clé(gh)si(h)ae(h') san(i)ctae(hg) De(h)i,(h'_) (,) sa(h)lus(h') per(g)pé(h')tu(e)a!(e.) (::) (Z-)
+Red(h')ém(h)ptor(hg) mun(h)di.(e.) (::) Tu(h) il(h')lam(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h)cta(h) Ma(g)rí(hg)a.(fe..) (::) Tu(h) il(h')lam(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h)cte(g) Jo(hg)seph.(fe..) (::) Tu(h) il(h')lam(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h')cte(g) Mí(h')cha(g)ël.(fe..) (::) Tu(h) il(h')lam(g) ád(h')ju(e)va.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Rex regum',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-4.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 5, gabc: String.raw`REx(gh) re(h)gum.(h.) (::)
+Rex(gh) no(h)ster.(h.) (::)
+Spes(gh) no(i)stra.(h.) (::)
+Gló(i')ri(h)a(g') no(h)stra.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Exáudi, Christe',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-5.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 6, gabc: String.raw`EX(g)áu(hj)di,(i') Chri(j)ste.(g.) (::) Ex(g)áu(hj)di,(i') Chri(j)ste.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, pour le pape',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-6.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 7, gabc: String.raw`LE(e)ó(gh)ni(h) Sum(i)mo(h') Pon(g)tí(h')fi(h)ci(h'_) (,) et(h) u(h)ni(h)ver(h)sá(g)li(h') Pa(i)pae(h.) (;) vi(i)ta(h'_) (,) et(h) sa(h)lus(h) per(g)pé(h')tu(e)a.(e.) (::) (Z-) Sal(h)vá(h)tor(hg) mun(h)di.(e.) (::) Tu(h) il(h')lum(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h')cte(g) Pe(hg)tre.(fe..) (::) Tu(h) il(h')lum(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h)cte(g) Pau(hg)le.(fe..) (::) Tu(h) il(h)lum(g) ád(h')ju(e)va.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Auxílium nostrum',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-7.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 8, gabc: String.raw`AU(h)xí(i')li(h)um(g') no(h)strum.(h.) (::) For(g)ti(h)tú(ih)do(g') no(h)stra.(h.) (::) Ar(g')ma(h) no(g')stra(h) in(i')vi(g)ctís(h')si(h)ma.(h.) (::) Mu(g)rus(h') no(h)ster(g') in(h)ex(i')pu(g)gná(h')bi(h)lis.(h.) (::z) Lux,(h'_) vi(i)a(h'_) (,) et(h) vi(h')ta(g) no(hg)stra.(fe..) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Exáudi, Christe',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-8.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 9, gabc: String.raw`EX(g)áu(hj)di,(i') Chri(j)ste.(g.) (::) Ex(g)áu(hj)di,(i') Chri(j)ste.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Ipsi soli',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-10.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`IP(g)si(h') so(i)li(h') im(g)pé(h')ri(h)um,(h'_) (,) laus(g) et(h') ju(i)bi(hg)lá(h')ti(h)o(h'_) (,) per(g) in(h')fi(i)ní(ji)ta(h') saé(i')cu(h)la(h) sae(g)cu(h)ló(ih)rum.(h.) (::) A(gh)men.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Témpora bona',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-11.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 12, gabc: String.raw`TEm(g)po(f)ra(g) bo(h')na(i) vé(j')ni(h)ant.(h.) (::) Tém(g)po(f)ra(g) bo(h')na(i) vé(j')ni(h)ant(h'_) (,) red(g)ém(h')ptis(h) sán(i')gui(h)ne(g') Chri(h)sti!(h.) (::) (Z-) Fe(g)lí(hi)ci(i)ter!(i.) (::) Fe(g)lí(hi)ci(i)ter!(i.) (::) Fe(g)lí(hi)ci(i)ter!(i.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, conclusion',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-12.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 13, gabc: String.raw`PAX(h) Chri(g')sti(h) vé(ij)ni(h)at!(h.) (::) Re(h')gnum(h) Chri(g')sti(h) vé(ij)ni(h)at!(h.) (::z) De(h')o(g) grá(h')ti(i)as.(ji__) (,) A(hgh___)men.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'ecce-sacerdos-magnus',
+    titre: 'Ecce sacérdos magnus, antienne, mode VII',
+    origine: { type: 'gregobase', numero: 1914, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1914.gabc' },
+    entete: String.raw`name: Ecce sacerdos magnus;
+office-part: Antiphona;
+mode: 7;
+mode-differentia: c;
+annotation: Ant.;
+annotation: 7 c.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 1, gabc: String.raw`EC(i)ce(i') sa(g)cér(i')dos(j) ma(i)gnus,(i'_[oh:h]) *(,) qui(i) in(i') di(g)é(h')bus(g) su(e)is(e.) (;) plá(h)cu(h)it(hf~) De(hh)o,(g'_[oh:h]) (,) et(f) in(e)vén(f'_)tus(h) est(g) ju(e.)stus.(e.) (::)` },
+      { element: 3, gabc: String.raw`<i>T. P.</i> Al(fg)le(f)lú(e.){ia}.(e.) (::) <eu>E(i) u(i) o(j) u(i) a(h) e.</eu>(gh..) (::)` }
+    ]
   }
 ];

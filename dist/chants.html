@@ -4764,6 +4764,11 @@ var CHANTS_GREGORIENS = (function () {
   var PAQUES = 'Temps pascal et Pentecôte';
   var OFFICE = 'Office divin';
   var PRIERES = 'Prières chantées';
+  /* Groupes du lot 6 (23/12/2026) */
+  var NOEL = 'Temps de Noël';
+  var SEMAINE_SAINTE = 'Semaine sainte';
+  var DEFUNTS = 'Défunts';
+  var PAPE = 'Pape et évêque';
   var AMEN_ALLELUIA = { la: ' Amen. Allelúia.', fr: ' Ainsi soit-il. Alléluia.' };
 
   /* Reprise d'un refrain : écrite en entier, la partition n'en note que le
@@ -5179,6 +5184,14 @@ var CHANTS_GREGORIENS = (function () {
           texte({ la: 'Amen. Allelúia.', fr: 'Ainsi soit-il. Alléluia.' })
         ])),
 
+      /* ---------------- Chants à la Sainte Vierge (lot 6) ---------------- */
+      chant('ave-maria-antienne', MARIE, 'Ave María', 'Ave Maria',
+        'Antienne à la Sainte Vierge',
+        [{ type: 'texte', la: 'Ave María, grátia plena : Dóminus tecum : benedícta tu in muliéribus.', fr: 'Je vous salue, Marie, pleine de grâce ; le Seigneur est avec vous ; vous êtes bénie entre les femmes.' }]),
+      chant('sub-tuum-praesidium', MARIE, 'Sub tuum præsídium', 'Sub tuum præsidium',
+        'Antienne à la Sainte Vierge',
+        [{ type: 'texte', la: 'Sub tuum præsídium confúgimus, sancta Dei Génitrix : nostras deprecatiónes ne despícias in necessitátibus : sed a perículis cunctis líbera nos semper, Virgo gloriósa et benedícta.', fr: 'Nous nous réfugions sous votre protection, sainte Mère de Dieu : ne méprisez pas les prières que nous vous adressons dans nos besoins, mais délivrez-nous toujours de tous les périls, Vierge glorieuse et bénie.' }]),
+
       /* ---------------- Chants au Saint-Sacrement (phase 7) ---------------- */
       chant('o-salutaris', SALUT, 'O salutáris Hóstia', 'O salutaris Hostia',
         'Salut du Saint-Sacrement ; deux dernières strophes de l’hymne Verbum supérnum',
@@ -5246,6 +5259,62 @@ var CHANTS_GREGORIENS = (function () {
            fr: 'Cantique latin de l’Avent, chanté hors de la liturgie, qui paraphrase les grandes antiennes « Ô » du Magnificat.' }]
           .concat(EMMANUEL.map(function (s) { return texte(s, EMMANUEL_REFRAIN); }))),
 
+      /* ---------------- Temps de Noël (lot 6) ---------------- */
+      chant('puer-natus-in-bethlehem', NOEL, 'Puer natus in Béthlehem', 'Puer natus in Bethlehem',
+        'Noël et son temps ; cantique',
+        [{ type: 'texte', la: 'Puer natus in Béthlehem, allelúia :\nUnde gaudet Ierúsalem,\nallelúia, allelúia.', fr: 'Un enfant est né à Bethléem, alléluia ;\nAussi Jérusalem est dans la joie,\nalléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Assúmpsit carnem Fílius, allelúia,\nDei Patris altíssimus, allelúia, allelúia.', fr: 'Le Fils a pris chair, alléluia,\nLui, le Très-Haut, Fils de Dieu le Père, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Per Gabriélem núntium, allelúia,\nVirgo concépit Fílium, allelúia, allelúia.', fr: 'Par Gabriel, l’envoyé de Dieu, alléluia,\nLa Vierge a conçu le Fils, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Tamquam sponsus de thálamo, allelúia,\nProcéssit Matris útero, allelúia, allelúia.', fr: 'Comme l’époux sort de la chambre nuptiale, alléluia,\nIl est sorti du sein de sa Mère, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Hic iacet in præsépio, allelúia,\nQui regnat sine término, allelúia, allelúia.', fr: 'Il est couché dans la crèche, alléluia,\nCelui qui règne sans fin, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Et Angelus pastóribus, allelúia,\nRevélat quod sit Dóminus, allelúia, allelúia.', fr: 'Et l’ange révèle aux bergers, alléluia,\nQu’il est le Seigneur, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Reges de Saba véniunt, allelúia,\nAurum, thus, myrrham ófferunt, allelúia, allelúia.', fr: 'Les rois viennent de Saba, alléluia,\nIls offrent l’or, l’encens et la myrrhe, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Intrántes domum ínvicem, allelúia,\nNovum salútant Príncipem, allelúia, allelúia.', fr: 'Entrant ensemble dans la maison, alléluia,\nIls saluent le Prince nouveau-né, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'De Matre natus Vírgine, allelúia,\nQui lumen est de lúmine, allelúia, allelúia.', fr: 'Il est né d’une Mère vierge, alléluia,\nLui qui est lumière née de la lumière, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Sine serpéntis vúlnere, allelúia,\nDe nostro venit sánguine, allelúia, allelúia.', fr: 'Sans la blessure du serpent, alléluia,\nIl est venu de notre sang, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'In carne nobis símilis, allelúia,\nPeccáto sed dissímilis, allelúia, allelúia.', fr: 'Semblable à nous par la chair, alléluia,\nMais différent de nous par le péché, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Ut rédderet nos hómines, allelúia,\nDeo et sibi símiles, allelúia, allelúia.', fr: 'Pour nous rendre, nous les hommes, alléluia,\nSemblables à Dieu et à lui-même, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'In hoc natáli gáudio, allelúia,\nBenedicámus Dómino, allelúia, allelúia.', fr: 'En cette joie de Noël, alléluia,\nBénissons le Seigneur, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' },
+         { type: 'texte', la: 'Laudétur sancta Trínitas, allelúia,\nDeo dicámus grátias, allelúia, allelúia.', fr: 'Louée soit la sainte Trinité, alléluia,\nRendons grâces à Dieu, alléluia, alléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'In cordis iúbilo\nChristum natum adorémus,\nCum novo cántico.', fr: 'Dans la jubilation du cœur,\nAdorons le Christ nouveau-né\nPar un cantique nouveau.' }]),
+      chant('hodie-christus-natus-est', NOEL, 'Hódie Christus natus est', 'Hodie Christus natus est',
+        'Noël, antienne du Magnificat aux secondes vêpres',
+        [{ type: 'texte', la: 'Hódie Christus natus est : hódie Salvátor appáruit : hódie in terra canunt Angeli, lætántur Archángeli : hódie exsúltant iusti, dícentes : Glória in excélsis Deo, allelúia.', fr: 'Aujourd’hui le Christ est né ; aujourd’hui le Sauveur est apparu ; aujourd’hui sur la terre chantent les anges et se réjouissent les archanges ; aujourd’hui les justes exultent, disant : Gloire à Dieu au plus haut des cieux, alléluia.' }]),
+      chant('adeste-fideles', NOEL, 'Adéste, fidéles', 'Adeste, fideles',
+        'Noël et son temps ; hymne',
+        [{ type: 'texte', la: 'Adéste, fidéles, læti, triumphántes :\nVeníte, veníte in Béthleem :\nNatum vidéte Regem Angelórum :\nVeníte, adorémus, veníte, adorémus, veníte, adorémus Dóminum.', fr: 'Venez, fidèles, joyeux et triomphants,\nVenez, venez à Bethléem :\nVoyez le Roi des anges qui vient de naître :\nVenez, adorons, venez, adorons, venez, adorons le Seigneur.' },
+         { type: 'texte', reprise: true, gregorien: true, la: 'Natum vidéte Regem Angelórum.', fr: 'Voyez le Roi des anges qui vient de naître.' },
+         { type: 'rubrique', niveau: 'rubrique', fr: 'Les strophes suivantes se chantent sur la même mélodie.' },
+         { type: 'texte', la: 'Deum de Deo, lumen de lúmine,\nGestant puéllæ víscera :\nDeum verum, génitum non factum :\nVeníte, adorémus, veníte, adorémus, veníte, adorémus Dóminum.', fr: 'Dieu né de Dieu, lumière née de la lumière,\nLe sein d’une vierge le porte :\nVrai Dieu, engendré, non pas créé :\nVenez, adorons, venez, adorons, venez, adorons le Seigneur.' },
+         { type: 'texte', la: 'Cantet nunc io chorus angelórum,\nCantet nunc aula cæléstium :\nGlória, glória in excélsis Deo :\nVeníte, adorémus, veníte, adorémus, veníte, adorémus Dóminum.', fr: 'Qu’il chante à présent, le chœur des anges,\nQu’elle chante, la cour des habitants du ciel :\nGloire, gloire à Dieu au plus haut des cieux :\nVenez, adorons, venez, adorons, venez, adorons le Seigneur.' },
+         { type: 'texte', la: 'Ergo qui natus die hodiérna,\nIesu, tibi sit glória :\nPatris ætérni Verbum caro factum :\nVeníte, adorémus, veníte, adorémus, veníte, adorémus Dóminum.', fr: 'À vous donc qui êtes né en ce jour,\nÔ Jésus, soit la gloire :\nVerbe du Père éternel, fait chair :\nVenez, adorons, venez, adorons, venez, adorons le Seigneur.' }]),
+      chant('lumen-ad-revelationem', NOEL, 'Lumen ad revelatiónem', 'Lumen ad revelationem',
+        'Purification de la Sainte Vierge (2 février), pendant la distribution des cierges ; antienne et cantique de Siméon',
+        [{ type: 'texte', la: 'Lumen ad revelatiónem géntium : et glóriam plebis tuæ Israel.', fr: 'Lumière pour éclairer les nations, et gloire d’Israël, votre peuple.' },
+         { type: 'texte', la: 'Nunc dimíttis servum tuum, Dómine, secúndum verbum tuum in pace.', fr: 'Maintenant, Seigneur, vous laissez votre serviteur s’en aller en paix, selon votre parole.' },
+         { type: 'texte', reprise: true, la: 'Lumen ad revelatiónem géntium : et glóriam plebis tuæ Israel.', fr: 'Lumière pour éclairer les nations, et gloire d’Israël, votre peuple.' },
+         { type: 'texte', la: 'Quia vidérunt óculi mei salutáre tuum.', fr: 'Car mes yeux ont vu votre salut,' },
+         { type: 'texte', reprise: true, la: 'Lumen ad revelatiónem géntium : et glóriam plebis tuæ Israel.', fr: 'Lumière pour éclairer les nations, et gloire d’Israël, votre peuple.' },
+         { type: 'texte', la: 'Quod parásti ante fáciem ómnium populórum.', fr: 'Que vous avez préparé à la face de tous les peuples.' },
+         { type: 'texte', reprise: true, la: 'Lumen ad revelatiónem géntium : et glóriam plebis tuæ Israel.', fr: 'Lumière pour éclairer les nations, et gloire d’Israël, votre peuple.' },
+         { type: 'texte', la: 'Glória Patri, et Fílio, et Spirítui Sancto.', fr: 'Gloire au Père, et au Fils, et au Saint-Esprit.' },
+         { type: 'texte', reprise: true, la: 'Lumen ad revelatiónem géntium : et glóriam plebis tuæ Israel.', fr: 'Lumière pour éclairer les nations, et gloire d’Israël, votre peuple.' },
+         { type: 'texte', la: 'Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.', fr: 'Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.' },
+         { type: 'texte', reprise: true, la: 'Lumen ad revelatiónem géntium : et glóriam plebis tuæ Israel.', fr: 'Lumière pour éclairer les nations, et gloire d’Israël, votre peuple.' }]),
+
       /* ---------------- Carême et Passion (phase 8) ---------------- */
       chant('attende-domine', CAREME, 'Atténde, Dómine', 'Attende, Domine',
         'Carême ; salut du Saint-Sacrement',
@@ -5282,6 +5351,75 @@ var CHANTS_GREGORIENS = (function () {
          { type: 'texte', signe: 'versicule', la: 'Atténdite, univérsi pópuli, et vidéte dolórem meum.', fr: 'Regardez, vous tous, peuples, et voyez ma douleur.' },
          reprise({ la: 'Si est dolor símilis sicut dolor meus.', fr: 'S’il est une douleur semblable à ma douleur.' })]),
 
+      /* ---------------- Carême, puis Semaine sainte (lot 6) ---------------- */
+      chant('parce-domine', CAREME, 'Parce, Dómine', 'Parce, Domine',
+        'Carême ; salut du Saint-Sacrement',
+        [{ type: 'texte', la: 'Parce Dómine,\nparce pópulo tuo :\nne in ætérnum irascáris nobis.', fr: 'Pardonnez, Seigneur,\nPardonnez à votre peuple :\nNe soyez pas irrité contre nous à jamais.' },
+         { type: 'rubrique', niveau: 'rubrique', fr: 'On répète l’antienne.' },
+         { type: 'texte', reprise: true, la: 'Parce, Dómine, parce pópulo tuo : ne in ætérnum irascáris nobis.', fr: 'Pardonnez, Seigneur, pardonnez à votre peuple : ne soyez pas irrité contre nous à jamais.' },
+         { type: 'texte', la: 'Flectámus iram víndicem,\nPlorémus ante Iúdicem ;\nClamémus ore súpplici,\nDicámus omnes cérnui :', fr: 'Fléchissons la colère vengeresse,\nPleurons devant le Juge,\nCrions d’une voix suppliante,\nDisons tous, prosternés :' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Parce, Dómine, parce pópulo tuo : ne in ætérnum irascáris nobis.', fr: 'Pardonnez, Seigneur, pardonnez à votre peuple : ne soyez pas irrité contre nous à jamais.' },
+         { type: 'texte', la: 'Nostris malis offéndimus\nTuam, Deus, cleméntiam :\nEffúnde nobis désuper,\nRemíssor, indulgéntiam.', fr: 'Par nos fautes nous avons offensé\nVotre clémence, ô Dieu :\nRépandez sur nous d’en haut,\nVous qui remettez les péchés, votre pardon.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Parce, Dómine, parce pópulo tuo : ne in ætérnum irascáris nobis.', fr: 'Pardonnez, Seigneur, pardonnez à votre peuple : ne soyez pas irrité contre nous à jamais.' },
+         { type: 'texte', la: 'Dans tempus acceptábile,\nDa lacrimárum rívulis\nLaváre cordis víctimam,\nQuam læta adúrat cáritas.', fr: 'Vous qui donnez le temps favorable,\nDonnez-nous, par des ruisseaux de larmes,\nDe laver la victime de notre cœur,\nQue consumera une joyeuse charité.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Parce, Dómine, parce pópulo tuo : ne in ætérnum irascáris nobis.', fr: 'Pardonnez, Seigneur, pardonnez à votre peuple : ne soyez pas irrité contre nous à jamais.' },
+         { type: 'texte', la: 'Audi, benígne Cónditor,\nNostras preces cum flétibus\nIn hoc sacro ieiúnio\nFusas quadragenário.', fr: 'Écoutez, Créateur bienveillant,\nNos prières mêlées de larmes,\nRépandues en ce saint jeûne\nDe quarante jours.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Parce, Dómine, parce pópulo tuo : ne in ætérnum irascáris nobis.', fr: 'Pardonnez, Seigneur, pardonnez à votre peuple : ne soyez pas irrité contre nous à jamais.' },
+         { type: 'texte', la: 'Scrutátor alme córdium,\nInfírma tu scis vírium ;\nAd te revérsis éxhibe\nRemissiónis grátiam.', fr: 'Vous qui scrutez les cœurs avec bonté,\nVous connaissez la faiblesse de nos forces :\nÀ ceux qui reviennent à vous,\nAccordez la grâce du pardon.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Parce, Dómine, parce pópulo tuo : ne in ætérnum irascáris nobis.', fr: 'Pardonnez, Seigneur, pardonnez à votre peuple : ne soyez pas irrité contre nous à jamais.' }]),
+      chant('hosanna-filio-david', SEMAINE_SAINTE, 'Hosánna fílio David', 'Hosanna filio David',
+        'Dimanche des Rameaux, avant la bénédiction des rameaux',
+        [{ type: 'texte', la: 'Hosánna fílio David : benedíctus qui venit in nómine Dómini. Rex Israël : Hosánna in excélsis.', fr: 'Hosanna au fils de David ; béni soit celui qui vient au nom du Seigneur. Ô Roi d’Israël, hosanna au plus haut des cieux.' }]),
+      chant('gloria-laus', SEMAINE_SAINTE, 'Glória, laus', 'Gloria, laus',
+        'Dimanche des Rameaux, procession',
+        [{ type: 'texte', la: 'Glória, laus et honor tibi sit, Rex Christe Redémptor :\nCui pueríle decus prompsit Hosánna pium.', fr: 'Gloire, louange et honneur à vous, ô Christ, Roi rédempteur,\nÀ qui la ferveur des enfants chanta un pieux Hosanna.' },
+         { type: 'texte', la: 'Israël es tu Rex, Davídis et ínclita proles :\nNómine qui in Dómini, Rex benedícte, venis.', fr: 'Vous êtes le Roi d’Israël, l’illustre descendant de David,\nRoi béni, qui venez au nom du Seigneur.' },
+         { type: 'texte', reprise: true, la: 'Glória, laus et honor tibi sit, Rex Christe Redémptor :\nCui pueríle decus prompsit Hosánna pium.', fr: 'Gloire, louange et honneur à vous, ô Christ, Roi rédempteur,\nÀ qui la ferveur des enfants chanta un pieux Hosanna.' },
+         { type: 'texte', la: 'Cœtus in excélsis te laudat cǽlicus omnis,\nEt mortális homo, et cuncta creáta simul.', fr: 'Toute l’armée céleste vous loue au plus haut des cieux,\nEt l’homme mortel, et toutes les créatures ensemble.' },
+         { type: 'texte', reprise: true, la: 'Glória, laus et honor tibi sit, Rex Christe Redémptor :\nCui pueríle decus prompsit Hosánna pium.', fr: 'Gloire, louange et honneur à vous, ô Christ, Roi rédempteur,\nÀ qui la ferveur des enfants chanta un pieux Hosanna.' },
+         { type: 'texte', la: 'Plebs Hebrǽa tibi cum palmis óbvia venit :\nCum prece, voto, hymnis, ádsumus ecce tibi.', fr: 'Le peuple hébreu vint à votre rencontre avec des palmes ;\nAvec nos prières, nos vœux et nos hymnes, nous voici devant vous.' },
+         { type: 'texte', reprise: true, la: 'Glória, laus et honor tibi sit, Rex Christe Redémptor :\nCui pueríle decus prompsit Hosánna pium.', fr: 'Gloire, louange et honneur à vous, ô Christ, Roi rédempteur,\nÀ qui la ferveur des enfants chanta un pieux Hosanna.' },
+         { type: 'texte', la: 'Hi tibi passúro solvébant múnia laudis :\nNos tibi regnánti pángimus ecce melos.', fr: 'Ils vous offraient l’hommage de leur louange, à vous qui alliez souffrir ;\nNous, voici que nous chantons pour vous qui régnez.' },
+         { type: 'texte', reprise: true, la: 'Glória, laus et honor tibi sit, Rex Christe Redémptor :\nCui pueríle decus prompsit Hosánna pium.', fr: 'Gloire, louange et honneur à vous, ô Christ, Roi rédempteur,\nÀ qui la ferveur des enfants chanta un pieux Hosanna.' },
+         { type: 'texte', la: 'Hi placuére tibi, pláceat devótio nostra :\nRex bone, Rex clemens, cui bona cuncta placent.', fr: 'Ils vous ont plu : que notre dévotion vous plaise aussi,\nRoi bon, Roi clément, à qui plaît tout ce qui est bon.' },
+         { type: 'texte', reprise: true, la: 'Glória, laus et honor tibi sit, Rex Christe Redémptor :\nCui pueríle decus prompsit Hosánna pium.', fr: 'Gloire, louange et honneur à vous, ô Christ, Roi rédempteur,\nÀ qui la ferveur des enfants chanta un pieux Hosanna.' }]),
+      chant('christus-factus-est', SEMAINE_SAINTE, 'Christus factus est', 'Christus factus est',
+        'Jeudi saint, graduel de la messe du soir',
+        [{ type: 'texte', la: 'Christus factus est pro nobis obédiens usque ad mortem, mortem autem crucis.', fr: 'Le Christ s’est fait pour nous obéissant jusqu’à la mort, et à la mort de la croix.' },
+         { type: 'texte', signe: 'versicule', la: 'Propter quod et Deus exaltávit illum, et dedit illi nomen, quod est super omne nomen.', fr: 'C’est pourquoi Dieu l’a exalté et lui a donné le nom qui est au-dessus de tout nom.' }]),
+      chant('popule-meus', SEMAINE_SAINTE, 'Pópule meus', 'Popule meus',
+        'Vendredi saint, impropères, pendant l’adoration de la Croix',
+        [{ type: 'texte', la: 'Pópule meus, quid feci tibi ? Aut in quo contristávi te ? Respónde mihi.', fr: 'Mon peuple, que t’ai-je fait ? En quoi t’ai-je contristé ? Réponds-moi.' },
+         { type: 'texte', signe: 'versicule', la: 'Quia edúxi te de terra Ægýpti : parásti Crucem Salvatóri tuo.', fr: 'Parce que je t’ai fait sortir de la terre d’Égypte, tu as préparé une croix à ton Sauveur.' }]),
+      chant('ecce-lignum-crucis', SEMAINE_SAINTE, 'Ecce lignum Crucis', 'Ecce lignum Crucis',
+        'Vendredi saint, présentation de la Croix',
+        [{ type: 'texte', la: 'Ecce lignum Crucis, in quo salus mundi pepéndit.', fr: 'Voici le bois de la Croix, auquel a été suspendu le salut du monde.' },
+         { type: 'rubrique', niveau: 'rubrique', fr: 'Le célébrant le chante trois fois, chaque fois sur un ton plus élevé ; chaque fois, tous répondent, puis s’agenouillent un instant en silence.' },
+         { type: 'texte', signe: 'repons', la: 'Veníte, adorémus.', fr: 'Venez, adorons.' }]),
+      chant('crux-fidelis', SEMAINE_SAINTE, 'Crux fidélis', 'Crux fidelis',
+        'Vendredi saint, pendant l’adoration de la Croix ; avec l’hymne Pange, lingua, gloriósi prǽlium',
+        [{ type: 'texte', la: 'Crux fidélis, inter omnes\nArbor una nóbilis :\nNulla silva talem profert,\nFronde, flore, gérmine :\nDulce lignum, dulces clavos,\nDulce pondus sústinet.', fr: 'Croix fidèle, entre tous les arbres\nL’arbre unique en noblesse :\nAucune forêt n’en produit de pareil\nEn feuillage, en fleur, en fruit :\nDoux bois, doux clous,\nQui portent un si doux fardeau !' },
+         { type: 'texte', la: 'Pange, lingua, gloriósi\nPrǽlium certáminis,\nEt super Crucis trophǽum\nDic triúmphum nóbilem :\nQuáliter Redémptor orbis\nImmolátus vícerit.', fr: 'Chante, ô ma langue, le combat\nD’une lutte glorieuse,\nEt sur le trophée de la Croix\nProclame le noble triomphe :\nComment le Rédempteur du monde,\nImmolé, a remporté la victoire.' },
+         { type: 'texte', reprise: true, la: 'Crux fidélis, inter omnes\nArbor una nóbilis :\nNulla silva talem profert,\nFronde, flore, gérmine :\nDulce lignum, dulces clavos,\nDulce pondus sústinet.', fr: 'Croix fidèle, entre tous les arbres\nL’arbre unique en noblesse :\nAucune forêt n’en produit de pareil\nEn feuillage, en fleur, en fruit :\nDoux bois, doux clous,\nQui portent un si doux fardeau !' },
+         { type: 'texte', la: 'De paréntis protoplásti\nFraude Factor cóndolens,\nQuando pomi noxiális\nMorsu in mortem córruit :\nIpse lignum tunc notávit,\nDamna ligni ut sólveret.', fr: 'Le Créateur, plein de pitié\nPour notre premier père trompé,\nQuand, mordant le fruit funeste,\nIl tomba dans la mort,\nDésigna lui-même alors un arbre\nPour réparer les ravages de l’arbre.' },
+         { type: 'texte', reprise: true, la: 'Dulce lignum, dulces clavos, Dulce pondus sústinet.', fr: 'Doux bois, doux clous, qui portent un si doux fardeau !' },
+         { type: 'texte', la: 'Hoc opus nostræ salútis\nOrdo depopóscerat :\nMultifórmis proditóris\nArs ut artem fálleret :\nEt medélam ferret inde,\nHostis unde lǽserat.', fr: 'Cette œuvre de notre salut,\nL’ordre divin l’avait exigée :\nQue l’art du traître aux mille ruses\nFût déjoué par un art plus grand,\nEt que le remède vînt\nDe là même où l’ennemi avait blessé.' },
+         { type: 'texte', reprise: true, la: 'Crux fidélis, inter omnes\nArbor una nóbilis :\nNulla silva talem profert,\nFronde, flore, gérmine :\nDulce lignum, dulces clavos,\nDulce pondus sústinet.', fr: 'Croix fidèle, entre tous les arbres\nL’arbre unique en noblesse :\nAucune forêt n’en produit de pareil\nEn feuillage, en fleur, en fruit :\nDoux bois, doux clous,\nQui portent un si doux fardeau !' },
+         { type: 'texte', la: 'Quando venit ergo sacri\nPlenitúdo témporis,\nMissus est ab arce Patris\nNatus, orbis Cónditor :\nAtque ventre virgináli\nCaro factus pródiit.', fr: 'Quand vint donc la plénitude\nDu temps sacré,\nIl fut envoyé du trône du Père,\nLe Fils, Créateur du monde,\nEt du sein d’une vierge\nIl sortit, fait chair.' },
+         { type: 'texte', reprise: true, la: 'Dulce lignum, dulces clavos, Dulce pondus sústinet.', fr: 'Doux bois, doux clous, qui portent un si doux fardeau !' },
+         { type: 'texte', la: 'Vagit infans inter arcta\nCónditus præsépia :\nMembra pannis involúta\nVirgo Mater álligat :\nEt manus pedésque et crura\nStricta cingit fáscia.', fr: 'Il vagit, petit enfant,\nCouché dans l’étroite crèche ;\nLa Vierge Mère enveloppe\nSes membres de langes,\nEt une bande serrée\nLie ses mains, ses pieds et ses jambes.' },
+         { type: 'texte', reprise: true, la: 'Crux fidélis, inter omnes\nArbor una nóbilis :\nNulla silva talem profert,\nFronde, flore, gérmine :\nDulce lignum, dulces clavos,\nDulce pondus sústinet.', fr: 'Croix fidèle, entre tous les arbres\nL’arbre unique en noblesse :\nAucune forêt n’en produit de pareil\nEn feuillage, en fleur, en fruit :\nDoux bois, doux clous,\nQui portent un si doux fardeau !' },
+         { type: 'texte', la: 'Lustra sex qui iam perácta,\nTempus implens córporis,\nSe volénte, natus ad hoc,\nPassióni déditus,\nAgnus in Crucis levátur\nImmolándus stípite.', fr: 'Trente années étant accomplies,\nAchevant le temps de sa vie mortelle,\nDe son plein gré, né pour cela,\nLivré à la Passion,\nL’Agneau est élevé sur le bois de la Croix\nPour y être immolé.' },
+         { type: 'texte', reprise: true, la: 'Dulce lignum, dulces clavos, Dulce pondus sústinet.', fr: 'Doux bois, doux clous, qui portent un si doux fardeau !' },
+         { type: 'texte', la: 'Hic acétum, fel, arúndo,\nSputa, clavi, láncea :\nMite corpus perforátur,\nSanguis, unda prófluit :\nTerra, pontus, astra, mundus\nQuo lavántur flúmine !', fr: 'Voici le vinaigre, le fiel, le roseau,\nLes crachats, les clous, la lance ;\nSon doux corps est transpercé,\nLe sang et l’eau en jaillissent :\nTerre, mer, astres, univers,\nSont lavés dans ce fleuve !' },
+         { type: 'texte', reprise: true, la: 'Crux fidélis, inter omnes\nArbor una nóbilis :\nNulla silva talem profert,\nFronde, flore, gérmine :\nDulce lignum, dulces clavos,\nDulce pondus sústinet.', fr: 'Croix fidèle, entre tous les arbres\nL’arbre unique en noblesse :\nAucune forêt n’en produit de pareil\nEn feuillage, en fleur, en fruit :\nDoux bois, doux clous,\nQui portent un si doux fardeau !' },
+         { type: 'texte', la: 'Flecte ramos, arbor alta,\nTensa laxa víscera,\nEt rigor lentéscat ille,\nQuem dedit natívitas :\nUt supérni membra Regis\nMiti tendas stípite.', fr: 'Incline tes branches, arbre élevé,\nDétends tes fibres raidies,\nQue s’assouplisse la dureté\nQue t’a donnée la nature,\nAfin d’offrir aux membres du Roi du ciel\nUn tronc plus doux.' },
+         { type: 'texte', reprise: true, la: 'Dulce lignum, dulces clavos, Dulce pondus sústinet.', fr: 'Doux bois, doux clous, qui portent un si doux fardeau !' },
+         { type: 'texte', la: 'Sola digna tu fuísti\nFerre sæcli prétium :\nAtque portum præparáre\nNauta mundo náufrago :\nQuam sacer cruor perúnxit,\nFusus Agni córpore.', fr: 'Toi seul fus digne\nDe porter la rançon du monde\nEt, comme un pilote, de préparer un port\nAu monde naufragé,\nToi qu’a oint le sang sacré\nRépandu du corps de l’Agneau.' },
+         { type: 'texte', reprise: true, la: 'Crux fidélis, inter omnes\nArbor una nóbilis :\nNulla silva talem profert,\nFronde, flore, gérmine :\nDulce lignum, dulces clavos,\nDulce pondus sústinet.', fr: 'Croix fidèle, entre tous les arbres\nL’arbre unique en noblesse :\nAucune forêt n’en produit de pareil\nEn feuillage, en fleur, en fruit :\nDoux bois, doux clous,\nQui portent un si doux fardeau !' },
+         { type: 'texte', la: 'Glória et honor Deo\nUsquequáque Altíssimo :\nUna Patri, Filióque,\nÍnclyto Paráclito :\nCui laus est et potéstas\nPer ætérna sǽcula. Amen.', fr: 'Gloire et honneur à Dieu,\nAu Très-Haut, en tout lieu :\nGloire égale au Père, au Fils\nEt à l’illustre Paraclet :\nÀ lui la louange et la puissance\nDans les siècles éternels. Ainsi soit-il.' },
+         { type: 'texte', reprise: true, la: 'Dulce lignum, dulces clavos, Dulce pondus sústinet.', fr: 'Doux bois, doux clous, qui portent un si doux fardeau !' }]),
+
       /* ---------------- Temps pascal et Pentecôte (phase 8) ---------------- */
       chant('victimae-paschali', PAQUES, 'Víctimæ pascháli laudes', 'Victimæ paschali laudes',
         'Pâques et son octave, séquence de la messe',
@@ -5293,6 +5431,48 @@ var CHANTS_GREGORIENS = (function () {
       chant('confirma-hoc', PAQUES, 'Confírma hoc, Deus', 'Confirma hoc, Deus',
         'Confirmation, après l’onction du saint chrême',
         [texte(CONFIRMA), texte(GLORIA_PATRI), texte(SICUT_ERAT), reprise(CONFIRMA)]),
+
+      /* ---------------- Temps pascal et Pentecôte (lot 6) ---------------- */
+      chant('o-filii-et-filiae', PAQUES, 'O fílii et fíliæ', 'O filii et filiæ',
+        'Temps pascal ; salut du Saint-Sacrement',
+        [{ type: 'texte', la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'rubrique', niveau: 'rubrique', fr: 'Le chœur répète l’Allelúia.' },
+         { type: 'texte', la: 'O fílii et fíliæ,\nRex cæléstis, Rex glóriæ,\nMorte surréxit hódie,\nallelúia.', fr: 'Ô fils et filles,\nLe Roi du ciel, le Roi de gloire\nEst ressuscité des morts aujourd’hui,\nalléluia.' },
+         { type: 'texte', signe: 'repons', la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'Et mane prima sábbati,\nAd óstium monuménti\nAccessérunt discípuli,\nallelúia.', fr: 'Et au matin du premier jour de la semaine,\nÀ l’entrée du tombeau\nVinrent les disciples,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'Et María Magdaléne,\nEt Iacóbi, et Salóme,\nVenérunt corpus úngere,\nallelúia.', fr: 'Et Marie-Madeleine,\nEt Marie, mère de Jacques, et Salomé\nVinrent pour embaumer le corps,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'In albis sedens Angelus\nPrædíxit muliéribus :\nIn Galilǽa est Dóminus,\nallelúia.', fr: 'Un ange vêtu de blanc, assis,\nAnnonça aux femmes :\nLe Seigneur est en Galilée,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'Et Ioánnes Apóstolus\nCucúrrit Petro cítius,\nMonuménto venit prius,\nallelúia.', fr: 'Et l’apôtre Jean\nCourut plus vite que Pierre\nEt arriva le premier au tombeau,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'Discípulis adstántibus,\nIn médio stetit Christus,\nDicens : Pax vobis ómnibus,\nallelúia.', fr: 'Les disciples étant réunis,\nLe Christ se tint au milieu d’eux,\nDisant : La paix soit avec vous tous,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'Ut intelléxit Dídymus,\nQuia surréxerat Iesus,\nRemánsit fere dúbius,\nallelúia.', fr: 'Quand Didyme apprit\nQue Jésus était ressuscité,\nIl resta dans le doute,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'Vide, Thoma, vide latus,\nVide pedes, vide manus,\nNoli esse incrédulus,\nallelúia.', fr: 'Vois, Thomas, vois mon côté,\nVois mes pieds, vois mes mains,\nNe sois pas incrédule,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'Quando Thomas Christi latus,\nPedes vidit atque manus,\nDixit : Tu es Deus meus,\nallelúia.', fr: 'Quand Thomas vit le côté du Christ,\nSes pieds et ses mains,\nIl dit : Vous êtes mon Dieu,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'Beáti qui non vidérunt,\nEt fírmiter credidérunt,\nVitam ætérnam habébunt,\nallelúia.', fr: 'Heureux ceux qui n’ont pas vu\nEt qui ont cru fermement :\nIls auront la vie éternelle,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'In hoc festo sanctíssimo\nSit laus et iubilátio,\nBenedicámus Dómino,\nallelúia.', fr: 'En cette fête très sainte,\nQue soient la louange et la jubilation :\nBénissons le Seigneur,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' },
+         { type: 'texte', la: 'Ex quíbus nos humíllimas\nDevótas atque débitas\nDeo dicámus grátias,\nallelúia.', fr: 'Pour toutes ces grâces, rendons à Dieu\nDes actions de grâces très humbles,\nDévotes et dues,\nalléluia.' },
+         { type: 'texte', signe: 'repons', reprise: true, la: 'Allelúia, allelúia, allelúia.', fr: 'Alléluia, alléluia, alléluia.' }]),
+      chant('veni-sancte-spiritus', PAQUES, 'Veni, Sancte Spíritus', 'Veni, Sancte Spiritus',
+        'Pentecôte et son octave, séquence de la messe',
+        [{ type: 'texte', la: 'Veni, Sancte Spíritus,\nEt emítte cǽlitus\nLucis tuæ rádium.', fr: 'Venez, Esprit-Saint,\nEt envoyez du ciel\nUn rayon de votre lumière.' },
+         { type: 'texte', la: 'Veni pater páuperum,\nVeni dator múnerum,\nVeni lumen córdium.', fr: 'Venez, père des pauvres,\nVenez, dispensateur des dons,\nVenez, lumière des cœurs.' },
+         { type: 'texte', la: 'Consolátor óptime,\nDulcis hospes ánimæ,\nDulce refrigérium.', fr: 'Consolateur souverain,\nDoux hôte de l’âme,\nDouce fraîcheur.' },
+         { type: 'texte', la: 'In labóre réquies,\nIn æstu tempéries,\nIn fletu solátium.', fr: 'Dans le labeur, le repos ;\nDans la chaleur, la fraîcheur ;\nDans les pleurs, le réconfort.' },
+         { type: 'texte', la: 'O lux beatíssima,\nReple cordis íntima\nTuórum fidélium.', fr: 'Ô lumière bienheureuse,\nRemplissez jusqu’au plus intime\nLe cœur de vos fidèles.' },
+         { type: 'texte', la: 'Sine tuo númine,\nNihil est in hómine,\nNihil est innóxium.', fr: 'Sans votre puissance divine,\nIl n’est rien en l’homme,\nRien qui ne soit coupable.' },
+         { type: 'texte', la: 'Lava quod est sórdidum,\nRiga quod est áridum,\nSana quod est sáucium.', fr: 'Lavez ce qui est souillé,\nArrosez ce qui est aride,\nGuérissez ce qui est blessé.' },
+         { type: 'texte', la: 'Flecte quod est rígidum,\nFove quod est frígidum,\nRege quod est dévium.', fr: 'Assouplissez ce qui est raide,\nRéchauffez ce qui est froid,\nRedressez ce qui s’égare.' },
+         { type: 'texte', la: 'Da tuis fidélibus,\nIn te confidéntibus,\nSacrum septenárium.', fr: 'Donnez à vos fidèles,\nQui se confient en vous,\nLes sept dons sacrés.' },
+         { type: 'texte', la: 'Da virtútis méritum,\nDa salútis éxitum,\nDa perénne gáudium. Amen. Allelúia.', fr: 'Donnez le mérite de la vertu,\nDonnez une fin qui sauve,\nDonnez la joie éternelle. Ainsi soit-il. Alléluia.' }]),
 
       /* ---------------- Office divin (phase 8) ---------------- */
       chant('magnificat', OFFICE, 'Magníficat', 'Magnificat',
@@ -5310,13 +5490,112 @@ var CHANTS_GREGORIENS = (function () {
         'Saint Nom de Jésus, hymne des laudes',
         strophes(IESU_DECUS, AMEN)),
 
+      /* ---------------- Office divin (lot 6) ---------------- */
+      chant('iesu-dulcis-memoria', OFFICE, 'Iesu, dulcis memória', 'Iesu, dulcis memoria',
+        'Saint Nom de Jésus, hymne des vêpres',
+        [{ type: 'texte', la: 'Iesu, dulcis memória,\nDans vera cordis gáudia :\nSed super mel et ómnia,\nEius dulcis præséntia.', fr: 'Jésus, doux souvenir,\nQui donne au cœur les vraies joies ;\nMais plus douce que le miel et que tout\nEst sa présence.' },
+         { type: 'texte', la: 'Nil cánitur suávius,\nNil audítur iucúndius,\nNil cogitátur dúlcius,\nQuam Iesus Dei Fílius.', fr: 'On ne chante rien de plus suave,\nOn n’entend rien de plus joyeux,\nOn ne pense rien de plus doux\nQue Jésus, Fils de Dieu.' },
+         { type: 'texte', la: 'Iesu spes pæniténtibus,\nQuam pius es peténtibus !\nQuam bonus te quæréntibus !\nSed quid inveniéntibus ?', fr: 'Jésus, espérance des pénitents,\nQue vous êtes bon pour ceux qui vous prient !\nQue vous êtes bon pour ceux qui vous cherchent !\nMais que serez-vous pour ceux qui vous trouvent ?' },
+         { type: 'texte', la: 'Nec lingua valet dícere,\nNec líttera exprímere :\nExpértus potest crédere,\nQuid sit Iesum dilígere.', fr: 'Nulle langue ne peut le dire,\nNul écrit ne peut l’exprimer :\nCelui qui l’a éprouvé peut seul croire\nCe que c’est que d’aimer Jésus.' },
+         { type: 'texte', la: 'Sis, Iesu, nostrum gáudium,\nQui es futúrus prǽmium :\nSit nostra in te glória,\nPer cuncta semper sǽcula. Amen.', fr: 'Soyez notre joie, ô Jésus,\nVous qui serez notre récompense :\nQue notre gloire soit en vous\nDans tous les siècles, à jamais. Ainsi soit-il.' }]),
+      chant('te-lucis-ante-terminum', OFFICE, 'Te lucis ante términum', 'Te lucis ante terminum',
+        'Complies, hymne des dimanches et des féries',
+        [{ type: 'texte', la: 'Te lucis ante términum,\nRerum Creátor, póscimus,\nUt pro tua cleméntia,\nSis præsul et custódia.', fr: 'Avant la fin du jour,\nCréateur de toutes choses, nous vous prions\nQue, dans votre clémence,\nVous soyez notre protecteur et notre gardien.' },
+         { type: 'texte', la: 'Procul recédant sómnia,\nEt nóctium phantásmata :\nHostémque nostrum cómprime,\nNe polluántur córpora.', fr: 'Que s’éloignent les songes\nEt les fantômes de la nuit ;\nRéprimez notre ennemi,\nAfin que nos corps ne soient pas souillés.' },
+         { type: 'texte', la: 'Præsta, Pater piíssime,\nPatríque compar Unice,\nCum Spíritu Paráclito,\nRegnans per omne sǽculum. Amen.', fr: 'Accordez-le, Père très bon,\nEt vous, Fils unique, égal au Père,\nQui régnez avec l’Esprit Paraclet\nDans tous les siècles. Ainsi soit-il.' }]),
+
       /* ---------------- Prières chantées (phase 8) ---------------- */
       chant('sancte-michael', PRIERES, 'Sancte Míchael Archángele', 'Sancte Michael Archangele',
         'Prière de Léon XIII, dite après la messe basse ; mélodie des Cantus varii franciscains (1902)',
         [texte(SANCTE_MICHAEL)]),
       chant('da-pacem', PRIERES, 'Da pacem, Dómine', 'Da pacem, Domine',
         'Pour la paix ; salut du Saint-Sacrement',
-        [texte(DA_PACEM)])
+        [texte(DA_PACEM)]),
+
+      /* ---------------- Défunts (lot 6) ---------------- */
+      chant('missa-pro-defunctis', DEFUNTS, 'Missa pro defúnctis', 'Missa pro defunctis',
+        'Messe des morts : Commémoraison des fidèles défunts (2 novembre), funérailles, anniversaires',
+        [{ type: 'rubrique', niveau: 'rubrique', fr: 'Ni *Glória* ni *Credo* ; un trait remplace l’*Allelúia*. La séquence se dit le 2 novembre et à la messe des funérailles ; aux autres messes des morts, elle est facultative.' },
+         { type: 'intertitre', fr: 'Introït' },
+         { type: 'texte', la: 'Réquiem ætérnam dona eis, Dómine : et lux perpétua lúceat eis.', fr: 'Donnez-leur, Seigneur, le repos éternel, et que la lumière éternelle les éclaire.' },
+         { type: 'texte', la: 'Te decet hymnus, Deus, in Sion, et tibi reddétur votum in Ierúsalem : exáudi oratiónem meam, ad te omnis caro véniet.', fr: 'À vous, ô Dieu, convient la louange dans Sion ; à vous on rendra des vœux dans Jérusalem : exaucez ma prière ; toute chair viendra à vous.' },
+         { type: 'texte', reprise: true, la: 'Réquiem ætérnam dona eis, Dómine : et lux perpétua lúceat eis.', fr: 'Donnez-leur, Seigneur, le repos éternel, et que la lumière éternelle les éclaire.' },
+         { type: 'intertitre', fr: 'Kyrie' },
+         { type: 'texte', la: 'Kýrie, eléison. Kýrie, eléison. Kýrie, eléison.\nChriste, eléison. Christe, eléison. Christe, eléison.\nKýrie, eléison. Kýrie, eléison. Kýrie, eléison.', fr: 'Seigneur, ayez pitié. Seigneur, ayez pitié. Seigneur, ayez pitié.\nÔ Christ, ayez pitié. Ô Christ, ayez pitié. Ô Christ, ayez pitié.\nSeigneur, ayez pitié. Seigneur, ayez pitié. Seigneur, ayez pitié.' },
+         { type: 'intertitre', fr: 'Graduel' },
+         { type: 'texte', la: 'Réquiem ætérnam dona eis, Dómine : et lux perpétua lúceat eis.', fr: 'Donnez-leur, Seigneur, le repos éternel, et que la lumière éternelle les éclaire.' },
+         { type: 'texte', signe: 'versicule', la: 'In memória ætérna erit iustus : ab auditióne mala non timébit.', fr: 'La mémoire du juste sera éternelle : il ne craindra pas d’entendre une parole mauvaise.' },
+         { type: 'intertitre', fr: 'Trait' },
+         { type: 'texte', la: 'Absólve, Dómine, ánimas ómnium fidélium defunctórum ab omni vínculo delictórum.', fr: 'Délivrez, Seigneur, les âmes de tous les fidèles défunts de tous les liens de leurs péchés.' },
+         { type: 'texte', signe: 'versicule', la: 'Et grátia tua illis succurrénte, mereántur evádere iudícium ultiónis.', fr: 'Et, avec le secours de votre grâce, qu’elles méritent d’échapper au jugement de votre vengeance.' },
+         { type: 'texte', signe: 'versicule', la: 'Et lucis ætérnæ beatitúdine pérfrui.', fr: 'Et de jouir de la béatitude de la lumière éternelle.' },
+         { type: 'intertitre', fr: 'Séquence' },
+         { type: 'texte', la: 'Dies iræ, dies illa,\nSolvet sæclum in favílla :\nTeste David cum Sibýlla.', fr: 'Jour de colère que ce jour-là,\nOù le monde sera réduit en cendres,\nSelon le témoignage de David et de la Sibylle.' },
+         { type: 'texte', la: 'Quantus tremor est futúrus,\nQuando iudex est ventúrus,\nCuncta stricte discussúrus !', fr: 'Quelle terreur alors,\nQuand le juge viendra\nTout examiner avec rigueur !' },
+         { type: 'texte', la: 'Tuba mirum spargens sonum\nPer sepúlcra regiónum,\nCoget omnes ante thronum.', fr: 'La trompette, répandant son appel merveilleux\nSur les tombeaux de toutes les contrées,\nRassemblera tous les hommes devant le trône.' },
+         { type: 'texte', la: 'Mors stupébit et natúra,\nCum resúrget creatúra,\nIudicánti responsúra.', fr: 'La mort et la nature seront dans la stupeur,\nQuand la créature ressuscitera\nPour répondre à son juge.' },
+         { type: 'texte', la: 'Liber scriptus proferétur,\nIn quo totum continétur,\nUnde mundus iudicétur.', fr: 'Le livre écrit sera apporté,\nOù tout est contenu,\nD’après quoi le monde sera jugé.' },
+         { type: 'texte', la: 'Iudex ergo cum sedébit,\nQuidquid latet apparébit :\nNil inúltum remanébit.', fr: 'Quand donc le juge siégera,\nTout ce qui est caché paraîtra,\nRien ne demeurera impuni.' },
+         { type: 'texte', la: 'Quid sum miser tunc dictúrus ?\nQuem patrónum rogatúrus ?\nCum vix iustus sit secúrus.', fr: 'Que dirai-je alors, misérable que je suis ?\nQuel protecteur invoquerai-je,\nQuand le juste lui-même sera à peine en sûreté ?' },
+         { type: 'texte', la: 'Rex treméndæ maiestátis,\nQui salvándos salvas gratis,\nSalva me, fons pietátis.', fr: 'Roi d’une majesté redoutable,\nQui sauvez par grâce ceux qui doivent être sauvés,\nSauvez-moi, source de bonté.' },
+         { type: 'texte', la: 'Recordáre Iesu pie,\nQuod sum causa tuæ viæ :\nNe me perdas illa die.', fr: 'Souvenez-vous, ô bon Jésus,\nQue je suis la cause de votre venue :\nNe me perdez pas en ce jour.' },
+         { type: 'texte', la: 'Quærens me, sedísti lassus :\nRedemísti crucem passus :\nTantus labor non sit cassus.', fr: 'En me cherchant, vous vous êtes assis de fatigue,\nVous m’avez racheté en souffrant la croix :\nQue tant de peine ne soit pas perdue.' },
+         { type: 'texte', la: 'Iuste iudex ultiónis,\nDonum fac remissiónis,\nAnte diem ratiónis.', fr: 'Juste juge des châtiments,\nAccordez-moi le don du pardon\nAvant le jour des comptes.' },
+         { type: 'texte', la: 'Ingemísco, tamquam reus :\nCulpa rubet vultus meus :\nSupplicánti parce Deus.', fr: 'Je gémis comme un coupable,\nLa honte de ma faute colore mon visage :\nÉpargnez, ô Dieu, celui qui vous supplie.' },
+         { type: 'texte', la: 'Qui Maríam absolvísti,\nEt latrónem exaudísti,\nMihi quoque spem dedísti.', fr: 'Vous qui avez absous Marie\nEt exaucé le larron,\nÀ moi aussi vous avez donné l’espérance.' },
+         { type: 'texte', la: 'Preces meæ non sunt dignæ :\nSed tu bonus fac benígne,\nNe perénni cremer igne.', fr: 'Mes prières ne sont pas dignes d’être exaucées,\nMais vous, qui êtes bon, faites dans votre bonté\nQue je ne brûle pas dans le feu éternel.' },
+         { type: 'texte', la: 'Inter oves locum præsta,\nEt ab hædis me sequéstra,\nStátuens in parte dextra.', fr: 'Donnez-moi une place parmi les brebis,\nSéparez-moi des boucs,\nEn me plaçant à votre droite.' },
+         { type: 'texte', la: 'Confutátis maledíctis,\nFlammis ácribus addíctis :\nVoca me cum benedíctis.', fr: 'Quand les maudits seront confondus\nEt livrés aux flammes dévorantes,\nAppelez-moi avec les bénis.' },
+         { type: 'texte', la: 'Oro supplex et acclínis,\nCor contrítum quasi cinis :\nGere curam mei finis.', fr: 'Suppliant et prosterné, je vous prie,\nLe cœur broyé comme de la cendre :\nPrenez soin de ma fin.' },
+         { type: 'texte', la: 'Lacrimósa dies illa,\nQua resúrget ex favílla\nIudicándus homo reus :\nHuic ergo parce, Deus.', fr: 'Jour de larmes que ce jour-là,\nOù, de la cendre, ressuscitera\nL’homme coupable, pour être jugé :\nÉpargnez-le donc, ô Dieu.' },
+         { type: 'texte', la: 'Pie Iesu Dómine,\ndona eis réquiem. Amen.', fr: 'Doux Jésus, Seigneur,\nDonnez-leur le repos. Ainsi soit-il.' },
+         { type: 'intertitre', fr: 'Offertoire' },
+         { type: 'texte', la: 'Dómine Iesu Christe, Rex glóriæ, líbera ánimas ómnium fidélium defunctórum de pœnis inférni, et de profúndo lacu : líbera eas de ore leónis, ne absórbeat eas tártarus, ne cadant in obscúrum : sed sígnifer sanctus Míchael repræséntet eas in lucem sanctam : Quam olim Abrahæ promisísti, et sémini eius.', fr: 'Seigneur Jésus-Christ, Roi de gloire, délivrez les âmes de tous les fidèles défunts des peines de l’enfer et de l’abîme sans fond ; délivrez-les de la gueule du lion, que l’enfer ne les engloutisse pas, qu’elles ne tombent pas dans les ténèbres ; mais que saint Michel, le porte-étendard, les introduise dans la sainte lumière, que vous avez promise autrefois à Abraham et à sa descendance.' },
+         { type: 'texte', signe: 'versicule', la: 'Hóstias et preces tibi Dómine laudis offérimus : tu súscipe pro animábus illis, quarum hódie memóriam fácimus : fac eas, Dómine, de morte transíre ad vitam.', fr: 'Nous vous offrons, Seigneur, le sacrifice et les prières de notre louange : recevez-les pour les âmes dont nous faisons mémoire aujourd’hui ; faites-les, Seigneur, passer de la mort à la vie,' },
+         { type: 'texte', reprise: true, la: 'Quam olim Abrahæ promisísti, et sémini eius.', fr: 'Que vous avez promise autrefois à Abraham et à sa descendance.' },
+         { type: 'intertitre', fr: 'Sanctus' },
+         { type: 'texte', la: 'Sanctus, Sanctus, Sanctus Dóminus Deus Sábaoth.\nPleni sunt cæli et terra glória tua.\nHosánna in excélsis.\nBenedíctus qui venit in nómine Dómini.\nHosánna in excélsis.', fr: 'Saint, saint, saint le Seigneur, Dieu des armées.\nLe ciel et la terre sont remplis de votre gloire.\nHosanna au plus haut des cieux.\nBéni soit celui qui vient au nom du Seigneur.\nHosanna au plus haut des cieux.' },
+         { type: 'intertitre', fr: 'Agnus Dei' },
+         { type: 'texte', la: 'Agnus Dei, qui tollis peccáta mundi : dona eis réquiem.\nAgnus Dei, qui tollis peccáta mundi : dona eis réquiem.\nAgnus Dei, qui tollis peccáta mundi : dona eis réquiem sempitérnam.', fr: 'Agneau de Dieu, qui ôtez les péchés du monde, donnez-leur le repos.\nAgneau de Dieu, qui ôtez les péchés du monde, donnez-leur le repos.\nAgneau de Dieu, qui ôtez les péchés du monde, donnez-leur le repos éternel.' },
+         { type: 'intertitre', fr: 'Communion' },
+         { type: 'texte', la: 'Lux ætérna lúceat eis, Dómine : Cum sanctis tuis in ætérnum, quia pius es.', fr: 'Que la lumière éternelle les éclaire, Seigneur, avec vos saints, à jamais, car vous êtes bon.' },
+         { type: 'texte', signe: 'versicule', la: 'Réquiem ætérnam dona eis, Dómine : et lux perpétua lúceat eis.', fr: 'Donnez-leur, Seigneur, le repos éternel, et que la lumière éternelle les éclaire.' },
+         { type: 'texte', reprise: true, la: 'Cum sanctis tuis in ætérnum, quia pius es.', fr: 'Avec vos saints, à jamais, car vous êtes bon.' }]),
+      chant('libera-me', DEFUNTS, 'Líbera me', 'Libera me',
+        'Absoute, après la messe des morts',
+        [{ type: 'texte', la: 'Líbera me, Dómine, de morte ætérna, in die illa treménda : Quando cæli movéndi sunt et terra : Dum véneris iudicáre sǽculum per ignem.', fr: 'Délivrez-moi, Seigneur, de la mort éternelle, en ce jour redoutable, quand les cieux et la terre seront ébranlés, lorsque vous viendrez juger le monde par le feu.' },
+         { type: 'texte', signe: 'versicule', la: 'Tremens factus sum ego, et tímeo, dum discússio vénerit, atque ventúra ira.', fr: 'Je suis saisi de tremblement et je crains, à l’approche du jugement et de la colère qui doit venir.' },
+         { type: 'texte', reprise: true, la: 'Quando cæli movéndi sunt et terra.', fr: 'Quand les cieux et la terre seront ébranlés.' },
+         { type: 'texte', signe: 'versicule', la: 'Dies illa, dies iræ, calamitátis et misériæ, dies magna et amára valde.', fr: 'Ce jour-là, jour de colère, de calamité et de misère, jour grand et plein d’amertume.' },
+         { type: 'texte', reprise: true, la: 'Dum véneris iudicáre sǽculum per ignem.', fr: 'Lorsque vous viendrez juger le monde par le feu.' },
+         { type: 'texte', signe: 'versicule', la: 'Réquiem ætérnam dona eis, Dómine : et lux perpétua lúceat eis.', fr: 'Donnez-leur, Seigneur, le repos éternel, et que la lumière éternelle les éclaire.' }]),
+      chant('in-paradisum', DEFUNTS, 'In paradísum', 'In paradisum',
+        'Funérailles, quand on porte le corps au cimetière',
+        [{ type: 'texte', la: 'In paradísum dedúcant te Angeli : in tuo advéntu suscípiant te Mártyres, et perdúcant te in civitátem sanctam Ierúsalem. Chorus Angelórum te suscípiat, et cum Lázaro quondam páupere ætérnam hábeas réquiem.', fr: 'Que les anges vous conduisent au paradis ; qu’à votre arrivée les martyrs vous accueillent et vous introduisent dans la cité sainte, Jérusalem. Que le chœur des anges vous reçoive, et qu’avec Lazare, autrefois pauvre, vous ayez le repos éternel.' }]),
+
+      /* ---------------- Pape et évêque (lot 6) ---------------- */
+      chant('christus-vincit', PAPE, 'Christus vincit', 'Christus vincit',
+        'Acclamations solennelles au Christ, pour l’Église, le pape et l’évêque',
+        [{ type: 'rubrique', niveau: 'rubrique', fr: 'La schola chante chaque acclamation ; le chœur répond.' },
+         { type: 'rubrique', niveau: 'usage_courant', fr: 'On nomme le pape régnant et l’évêque du lieu.' },
+         { type: 'texte', la: 'Christus vincit, Christus regnat, Christus ímperat.', fr: 'Le Christ est vainqueur, le Christ règne, le Christ commande.' },
+         { type: 'texte', la: 'Exáudi, Christe. Exáudi, Christe.', fr: 'Exaucez-nous, ô Christ. Exaucez-nous, ô Christ.' },
+         { type: 'texte', la: 'Ecclésiæ sanctæ Dei, salus perpétua !\nRedémptor mundi. Tu illam ádiuva.\nSancta María. Tu illam ádiuva.\nSancte Ioseph. Tu illam ádiuva.\nSancte Míchael. Tu illam ádiuva.', fr: 'À la sainte Église de Dieu, salut perpétuel !\nRédempteur du monde : secourez-la.\nSainte Marie : secourez-la.\nSaint Joseph : secourez-la.\nSaint Michel : secourez-la.' },
+         { type: 'texte', la: 'Rex regum. Rex noster. Spes nostra. Glória nostra.', fr: 'Roi des rois ! Notre Roi ! Notre espérance ! Notre gloire !' },
+         { type: 'texte', la: 'Exáudi, Christe. Exáudi, Christe.', fr: 'Exaucez-nous, ô Christ. Exaucez-nous, ô Christ.' },
+         { type: 'texte', la: 'Leóni Summo Pontífici et universáli Papæ vita et salus perpétua.\nSalvátor mundi. Tu illum ádiuva.\nSancte Petre. Tu illum ádiuva.\nSancte Paule. Tu illum ádiuva.', fr: 'À Léon, souverain pontife et pape universel, vie et salut perpétuels !\nSauveur du monde : secourez-le.\nSaint Pierre : secourez-le.\nSaint Paul : secourez-le.' },
+         { type: 'texte', la: 'Auxílium nostrum. Fortitúdo nostra. Arma nostra invictíssima. Murus noster inexpugnábilis. Lux, via et vita nostra.', fr: 'Notre secours ! Notre force ! Nos armes invincibles ! Notre rempart imprenable ! Notre lumière, notre voie et notre vie !' },
+         { type: 'texte', la: 'Exáudi, Christe. Exáudi, Christe.', fr: 'Exaucez-nous, ô Christ. Exaucez-nous, ô Christ.' },
+         { type: 'texte', la: 'N. Epíscopo et omni clero sibi commísso pax et virtus, plúrima merces.\nSancte N. Tu illum ádiuva.\nSancte N. Tu illum ádiuva.', fr: 'À N., notre évêque, et à tout le clergé qui lui est confié, paix, force et récompense abondante !\nSaint N. : secourez-le.\nSaint N. : secourez-le.' },
+         { type: 'texte', la: 'Ipsi soli impérium, laus et iubilátio per infiníta sǽcula sæculórum. Amen.', fr: 'À lui seul l’empire, la louange et la jubilation, dans les siècles des siècles sans fin. Ainsi soit-il.' },
+         { type: 'texte', la: 'Témpora bona véniant. Témpora bona véniant redémptis sánguine Christi ! Felíciter ! Felíciter ! Felíciter !', fr: 'Que viennent des temps heureux ! Que viennent des temps heureux pour ceux qu’a rachetés le sang du Christ ! Bonheur ! Bonheur ! Bonheur !' },
+         { type: 'texte', la: 'Pax Christi véniat ! Regnum Christi véniat ! Deo grátias. Amen.', fr: 'Que vienne la paix du Christ ! Que vienne le règne du Christ ! Rendons grâces à Dieu. Ainsi soit-il.' }]),
+      chant('ecce-sacerdos-magnus', PAPE, 'Ecce sacérdos magnus', 'Ecce sacerdos magnus',
+        'Commun d’un confesseur pontife, antienne',
+        [{ type: 'rubrique', niveau: 'usage_courant', fr: 'On la chante aussi à l’arrivée de l’évêque.' },
+         { type: 'texte', la: 'Ecce sacérdos magnus, qui in diébus suis plácuit Deo, et invéntus est iustus.', fr: 'Voici le grand prêtre qui, en ses jours, a plu à Dieu et a été trouvé juste.' },
+         { type: 'rubrique', niveau: 'rubrique', fr: 'Au temps pascal, on ajoute :' },
+         { type: 'texte', la: 'Allelúia.', fr: 'Alléluia.' }])
     ]
   };
 })();
@@ -18661,6 +18940,875 @@ transcriber: Andrew Hinkley;`,
     cle: 'f3',
     pieces: [
       { element: 0, gabc: String.raw`DA(ff) pa(e')cem(f) Dó(h')mi(i)ne(h.) (,) in(g') di(h)é(i)bus(hg) no(f.)stris :(f.) (;) qui(h')a(h) non(hg) est(f) á(g')li(h)us(kxiji/jkj.) (,) qui(j') pu(j)gnet(i') pro(h) no(hi)bis,(h.) (,) ni(h')si(h) tu(g_[uh:l]h) De(i)us(hg) no(f.)ster.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'ave-maria-antienne',
+    titre: 'Ave María, antienne, mode I',
+    origine: { type: 'gregobase', numero: 2844, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2844.gabc' },
+    entete: String.raw`name: Ave Maria;
+office-part: Antiphona;
+mode: 1;
+mode-differentia: g;
+annotation: Ant.;
+annotation: 1 g.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`A(f)ve(c') Ma(d)rí(ixdh'!iv)a,(h.) *(,) grá(h)ti(g)a(f) ple(g_[uh:l]h)na :(h.) (,) Dó(h)mi(g)nus(f') te(g)cum :(d.) (;) be(g)ne(g)dí(h')cta(g) tu(f.) (,) in(ec~) mu(d)li(fe)é(d)ri(d)bus.(d.) (::) <eu>E(h) u(h) o(g) u(f) a(gh) e.</eu>(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'sub-tuum-praesidium',
+    titre: 'Sub tuum præsídium, antienne, mode VII',
+    origine: { type: 'gregobase', numero: 2064, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2064.gabc' },
+    entete: String.raw`name: Sub tuum praesidium;
+office-part: Antiphona;
+mode: 7;
+annotation: Ant.;
+annotation: 7.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Cantus selecti, 1957;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`SUB(e') tu(e)um(g') prae(h)sí(i')di(i)um(g') con(h)fú(ij)gi(j)mus,(i.) *(,) san(i)cta(i) De(h')i(f) Gé(h')ni(h)trix :(g.) (;) no(e')stras(e) de(g')pre(h)ca(i')ti(h)ó(i_[uh:l]j)nes(i.) (,) ne(j) de(i)spí(h')ci(f)as(g_[uh:l]h) in(ih) ne(f)ces(g')si(f)tá(e')ti(e)bus :(e.) (:) sed(f) a(d') per(f)í(h')cu(g)lis(f) cun(hi)ctis(i.) (,) lí(i)be(i)ra(h') nos(h) sem(iji)per,(hg/hih.) (;) Vir(f')go(e) glo(f')ri(h)ó(hi)sa(h_g) (,) et(fe) be(f!gwh_f)ne(g_[oh:h]f)dí(e.)cta.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'puer-natus-in-bethlehem',
+    titre: 'Puer natus in Béthlehem, cantique, mode I',
+    origine: { type: 'gregobase', numero: 3039, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3039.gabc' },
+    ref: 'G14',
+    entete: String.raw`name: Puer natus in Bethlehem;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`PU(d)er(f') na(f)tus(e') in(f) Béth(g')le(f)hem,(e') al(d)le(f')lú(e){ia} :(d.) (;)
+Un(d)de(f') gau(g)det(h') Je(g)rú(h')sa(g)lem,(f.) (;)
+al(f)le(f')lú(f){ia},(f') al(h)le(g')lú(f){ia}.(e.) (::)` },
+      { element: 1, gabc: String.raw`<sp>R/</sp>. In(d) cor(f')dis(g) jú(h')bi(ixi)lo(j.) (,)
+Chri(j)stum(f') na(f)tum(f') ad(h)o(g')ré(f)mus,(e.) (;)
+Cum(d) no(f')vo(f) cán(e')ti(e)co.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'hodie-christus-natus-est',
+    titre: 'Hódie Christus natus est, antienne, mode I',
+    origine: { type: 'gregobase', numero: 2486, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2486.gabc' },
+    entete: String.raw`name: Hodie Christus natus est;
+office-part: Antiphona;
+mode: 1;
+mode-differentia: g2;
+annotation: Ant.;
+annotation: 1 g2.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`HO(f)di(gh)e(h.) *(,) Chri(ixh.g!hwi)stus(h') na(g)tus(fh) est :(h.) (;) hó(f)di(fg)e(g'_[oh:h]) (,) Sal(g)vá(g)tor(g) ap(gh)pá(h)ru(gf)it :(f.) (:) hó(f)di(gh)e(h'_) (,) in(h) ter(h)ra(hg) ca(ixi)nunt(h') An(g)ge(fh)li,(h'_) (;) lae(h)tán(hg)tur(ixi) Ar(h')chán(g)ge(fh)li :(h.) (:) hó(h)di(j)e(j_kJ'IH') (,) ex(h)súl(ixh.g!hwi)tant(h') ju(g)sti,(f_h) (,) dí(f)cen(h)tes :(g_[uh:l]h) (;) Gló(g_[uh:l]h)ri(fe)a(d) in(e') ex(f)cél(g_[uh:l]h)sis(g) De(fe)o,(dc) al(d)le(fe)lú(d.){ia}.(d.) (::) <eu>E(h) u(h) o(g) u(f) a(g) e.</eu>(ghg.) (::)` }
+    ]
+  },
+  {
+    ancre: 'adeste-fideles',
+    titre: 'Adéste, fidéles, hymne, mode VI',
+    origine: { type: 'gregobase', numero: 7660, livre: 'Liber Usualis, 1961', fichier: 'gregobase-7660.gabc' },
+    ref: 'G10',
+    entete: String.raw`name: Adeste fideles;
+office-part: Hymnus;
+mode: 6;
+annotation: Hymn.;
+annotation: 6.;
+book: The Liber Usualis, 1961;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`AD-(f)és(ff)te(c) fi(f)dé(ge)les,(c.) (;) laé(h)ti,(g) tri(h)um(ixi)phán(h)tes :(g.) (:) Ve(f)ní(f)te,(e) ve(d)ní(ef)te,(g) in(hf) Béth(ed)le-(c)em : (c.) * (:) Ná(j)tum(ixi) vi(h)dé(ixi)te(h.) (;) Ré(g)gem(h) An(f)ge(g)ló(fED)rum :(c.) (:) Ve(f)ní(f)te,(e) a(f)do(g)ré(ff)mus,(c.) (;) ve(h)ní(h)te(g) a(h)do(ixi)ré(hh)mus,(g.) (;) ve(h)ní(ixi)te(h) a(g)do(f)ré(e)mus(fgw!ixhi) Dó(hg)mi(f)num.(f.) * (::)` },
+      { element: 1, gabc: String.raw`Ná(j)tum.(ixi) (::)` }
+    ]
+  },
+  {
+    ancre: 'lumen-ad-revelationem',
+    titre: 'Lumen ad revelatiónem, antienne et cantique, mode VIII',
+    origine: { type: 'gregobase', numero: 2897, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2897.gabc' },
+    entete: String.raw`name: Lumen ad revelationem;
+office-part: Antiphona;
+mode: 8;
+annotation: Ant.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`LU(h)MEN(g') *() ad(e) re(g')ve(h)la(f')ti(e)ó(f')nem(e) gén(f')ti(e)um :(d.) (;) et(d_f) gló(h')ri(h)am(ge) ple(g')bis(h) tu(f')ae(f) Is(g')ra(f)el.(e.) (::)` },
+      { element: 1, gabc: String.raw`<i>Cant.</i> N{u}nc(e) di(f)mít(h)tis(h) ser(h)vum(h) tu(h)um,(h) Dó(i)mi(h)ne,(h.) *(:) se(h)cún(h)dum(h) ver(h)bum(h) tu(h)um(g) in(h) pa(f)ce.(e.) (::)` },
+      { element: 2, gabc: String.raw`Lu(h)men.(g') *(::) (Z-)` },
+      { element: 3, gabc: String.raw`Qui(e)a(f) vi(h)dé(h)runt(h) ó(h)cu(h)li(h) me(i)i(h.) (:) * sa(h)lu(h)tá(g)re(h) tu(f)um.(e.) (::)` },
+      { element: 4, gabc: String.raw`Lumen.(h+Z-)` },
+      { element: 5, gabc: String.raw`Quod(h) pa(h)rá(i)sti(h.) (:) * an(h)te(h) fá(h)ci(h)em(h) ó(h)mni(h)um(h) po(g)pu(h)ló(f)rum.(e.) (::)` },
+      { element: 6, gabc: String.raw`Lumen.(h+Z-)` },
+      { element: 7, gabc: String.raw`Gló(e)ri(f)a(h) Pa(h)tri,(h) et(h) Fí(i)li(h)o,(h.) (:) * et(h) Spi(h)rí(h)tu(g)i(h) San(f)cto.(e.) (::)` },
+      { element: 8, gabc: String.raw`Lumen.(h+Z-)` },
+      { element: 9, gabc: String.raw`Sic(e)ut(f) e(h)rat(h) in(h) prin(h)cí(h)pi(h)o,(h) et(h) nunc,(h) et(h) sem(i)per,(h.) (:) * et(h) in(h) saé(h)cu(h)la(h) sae(h)cu(h)ló(g)rum.(h) A(f)men.(e.) (::)` },
+      { element: 10, gabc: String.raw`Lumen.(h+)` }
+    ]
+  },
+  {
+    ancre: 'parce-domine',
+    titre: 'Parce, Dómine, antienne et strophes, mode I',
+    origine: { type: 'gregobase', numero: 3038, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3038.gabc' },
+    entete: String.raw`name: Parce Domine;
+office-part: Antiphona;
+mode: 1;
+annotation: Ant.;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Cantus selecti, 1957;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`PAr(h')ce(h) Dó(h')mi(g)ne,(gf..) (,)
+par(h')ce(h) pó(h')pu(g)lo(gf) tu(gf)o :(e[ll:1]d..) (;)
+ne(f') in(e) ae(f')tér(g)num(h.) i(e')ra(f)scá(gf)ris(e) no(fe)bis.(d.) (::)` },
+      { element: 2, gabc: String.raw`<i>Repetitur :</i>( ) Parce Dómine.( Z-)` },
+      { element: 3, gabc: String.raw`1. Fle(h')ctá(h)mus(g') i(h)ram(ixi') vín(h)di(gf)cem,(f'_) (,)
+Plo(g)ré(ixi')mus(i) an(h')te(f) Jú(g')di(g)cem;(gh..) (;)
+Cla(j)mé(k')mus(h) o(ixi')re(h) súp(g')pli(f)ci,(f.) (,)
+Di(e')cá(f)mus(g') o(h)mnes(d') cér(f)nu(fe)i :(d.) (::)` },
+      { element: 4, gabc: String.raw`<sp>R/</sp>. Parce.( Z-)` },
+      { element: 5, gabc: String.raw`2. No(h')stris(h) ma(g')lis(h) of(ixi')fén(h)di(gf)mus(f'_) (,)
+Tu(g)am(ixi') De(i)us(h') cle(f)mén(g')ti(g)am(gh..) (;)
+Ef(j)fún(k')de(h) no(ixi')bis(h) dé(g')su(f)per(f.) (,)
+Re(e')mís(f)sor(g') in(h)dul(d')gén(f)ti(fe)am.(d.) (::)` },
+      { element: 6, gabc: String.raw`<sp>R/</sp>. Parce.( Z-)` },
+      { element: 7, gabc: String.raw`3. Dans(h') tem(h)pus(g') ac(h)ce(ixi')ptá(h)bi(gf)le,(f'_) (,)
+Da(g) la(ixi')cri(i)má(h')rum(f) rí(g')vu(g)lis(gh..) (;)
+La(j)vá(k')re(h) cor(ixi')dis(h) ví(g')cti(f)mam,(f.) (,)
+Quam(e') lae(f)t{<e>a</e>}(g') ad(g)ú(h)rat(d') cá(f)ri(fe)tas.(d.) (::)` },
+      { element: 8, gabc: String.raw`<sp>R/</sp>. Parce.( Z-)` },
+      { element: 9, gabc: String.raw`4. Au(h')di,(h) be(g')ní(h)gne(ixi') Cón(h)di(gf)tor,(f'_) (,)
+No(g)stras(ixi') pre(i)ces(h') cum(f) flé(g')ti(g)bus(gh..) (;)
+In(j) hoc(k') sa(h)cro(ixi') je(h)jú(g')ni(f)o(f.) (,)
+Fu(e')sas(f) qua(g')dra(h)ge(d')ná(f)ri(fe)o.(d.) (::)` },
+      { element: 10, gabc: String.raw`<sp>R/</sp>. Parce.( Z-)` },
+      { element: 11, gabc: String.raw`5. Scru(h')tá(h)tor(g') al(h)me(ixi') cór(h)di(gf)um,(f'_) (,)
+In(g)fír(ixi')ma(i) tu(h') scis(f) ví(g')ri(g)um;(gh..) (;)
+Ad(j) te(k') re(h)vér(ixi')sis(h) éx(g')hi(f)be(f.) (,)
+Re(e')mis(f)si(g')ó(h)nis(d') grá(f)ti(fe)am.(d.) (::)` },
+      { element: 12, gabc: String.raw`<sp>R/</sp>. Parce.( )` }
+    ]
+  },
+  {
+    ancre: 'hosanna-filio-david',
+    titre: 'Hosánna fílio David, antienne, mode VII',
+    origine: { type: 'gregobase', numero: 2190, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2190.gabc' },
+    entete: String.raw`name: Hosanna filio David;
+office-part: Antiphona;
+mode: 7;
+annotation: Ant.;
+annotation: 7.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`HO(e)sán(ei~)na(i.) *() fí(i')li(h)o(g') Da(h)vid :(iji.) (;) be(g)ne(h)dí(iji)ctus(hih.) (,) qui(h) ve(fe)nit(e[ll:1]d) in(fh~) nó(h_f)mi(g)ne(fg) Dó(e)mi(e)ni.(e.) (:) Rex(h) Is(hhh)ra(fh!ivHG'h)ël :(hg..) (;) Ho(e)sán(ei~)na(ijHF') in(g) ex(fg~)cél(e.)sis.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'gloria-laus',
+    titre: 'Glória, laus, hymne, mode I',
+    origine: { type: 'gregobase', numero: 8748, livre: 'Liber Usualis, 1961', fichier: 'gregobase-8748.gabc' },
+    entete: String.raw`name: Gloria Laus;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`GLó(h)ri(g)a,(gh) laus(gg) et(f) ho(g)nor(gh) ti(f)bi(e) sit,(d.) (,) Rex(g) Chri(g_[oh:h])ste(e) Red(g)ém(gg)ptor :(f.) (:)
+Cu(fh)i(h) pu(h)e(hvGF')rí(g)le(gh) de(fe)cus(d_f) (,) prom(f)psit(fe) Ho(d)sán(dc~)na(ef) pi(d.)um.(d.) (::) (h+z-)` },
+      { element: 1, gabc: String.raw`1. Is(h)ra(g)ël(h) es(h!iwj) tu(ji) Rex,(h_g) (,) Da(gh)ví(j)dis(jk) et(j) ín(ji~)cli(h)ta(g) pro(h)les :(h.) (:)
+Nó(h)mi(h)ne(g) qui(h') in(iwj) Dó(j)mi(ji)ni,(h_g) (,) Rex(gh) be(j)ne(jk)dí(ji)cte,(h) ve(gh)nis.(h.) (::)` },
+      { element: 2, gabc: String.raw`Glória laus(h+z-)` },
+      { element: 3, gabc: String.raw`2. Coe(h)tus(g) in(h) ex(h!iwj)cél(ji)sis(h_g) (,) te(gh) lau(j)dat(jk) caé(ji)li(h)cus(g) o(h)mnis,(h.) (:)
+Et(h) mor(h)tá(g)lis(h!iwj) ho(ji)mo,(h_g) (,) et(gh) cun(j)cta(jk) cre(j)á(ji)ta(h) si(gh)mul.(h.) (::)` },
+      { element: 4, gabc: String.raw`Glória laus(h+z-)` },
+      { element: 5, gabc: String.raw`3. Plebs(h) He(g)braé(h)a(h!iwj) ti(ji)bi(h_g) (,) cum(gh) pal(j)mis(jk) ób(ji~)vi(h)a(g) ve(h)nit :(h.) (:)
+Cum(h) pre(h)ce,(g) vo(h)to,(h!iwj) hy(ji)mnis,(h_g) (,) ád(gh)su(j)mus(jk) ec(ji)ce(h) ti(gh)bi.(h.) (::)` },
+      { element: 6, gabc: String.raw`Glória laus(h+z-)` },
+      { element: 7, gabc: String.raw`4. Hi(h) ti(g)bi(h) pas(h!iwj)sú(ji)ro(h_g) (,) sol(gh)vé(j)bant(jk) mú(ji)ni(h)a(g) lau(h)dis :(h.) (:)
+Nos(h) ti(h)bi(g) re(h!iwj)gnán(ji)ti(h_g) (,) pán(gh)gi(j)mus(jk) ec(ji)ce(h) me(gh)los.(h.) (::)` },
+      { element: 8, gabc: String.raw`Glória laus(h+z-)` },
+      { element: 9, gabc: String.raw`5. Hi(h) pla(h)cu(g)é(h)re(h!iwj) ti(ji)bi,(h_g) (,) plá(gh)ce(j)at(jk) de(j)vó(ji)ti(h)o(g) no(h)stra :(h.) (:)
+Rex(h) bo(h)ne,(g) Rex(h!iwj) cle(ji)mens,(h_g) (,) c{ui}(gh) bo(j)na(jk) cun(ji~)cta(h) pla(gh)cent.(h.) (::)` },
+      { element: 10, gabc: String.raw`Glória laus(h+z-)` }
+    ]
+  },
+  {
+    ancre: 'christus-factus-est',
+    titre: 'Christus factus est, graduel, mode V',
+    origine: { type: 'gregobase', numero: 873, livre: 'Liber Usualis, 1961', fichier: 'gregobase-873.gabc' },
+    entete: String.raw`name: Christus factus est;
+office-part: Graduale;
+mode: 5;
+annotation: Grad.;
+annotation: 5.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`CHri(ffg)stus(f.) *(,) fa(fg)ctus(f) est(f') pro(f) no(ghF'ED.g_[oh:h]e/fg)bis(f.) (;) ob(f)é(hf/gh!jj/kjk)di(jij)ens(h_g) (,) us(h!jjh)que(f.) ad(ixfiH'Gh) mor(f_[oh:h]g_[oh:h]f_[oh:h])tem,(f.) (:) mor(ixf!hhi)tem(g) au(ixgjj)tem(j.h!iw!jvIG'hw!ivHG) cru(fv.ff)cis.(f_c) (,) (fg!hvGF.e!g'h//fhg/hggf.0) (z0::c3)` },
+      { element: 1, gabc: String.raw`<sp>V/</sp>. Pro(d)pter(d) quod(d) et(fe~) De(eh)us(h.) (,) ex(h)al(h)tá(h)vit(h) il(h)lum,(ihhe./h_[oh:h]i_[oh:h]h_[oh:h]/ihhe.) (,) (hi!kv//lvKI'jvHF.1) (,) (h_g/ijh'___ jvIH'jvIH'//hvGF.) (:) et(f) de(f!h'i)dit(i) il(i)li(ih/jkihhf.) (,) no(hf/hhh)men,(h.f!gwh!iv.hi/jhh/iih.0) (;) quod(d) est(d) su(d)per(d) o(dfE'D)mne(ef) * no(fhG'Fhhh)men.(hhf.) (,) (gxg_[oh:h]fgvED.fgED.fehv.hhhff//dfe/fee[ll:1]d.0) (::)` }
+    ]
+  },
+  {
+    ancre: 'popule-meus',
+    titre: 'Pópule meus, impropères',
+    origine: { type: 'gregobase', numero: 2847, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2847.gabc' },
+    ref: 'G13',
+    entete: String.raw`name: Popule meus;
+office-part: Improperia;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`PO(c)pu(de)le(efED'd) me(cd)us,(d.) (,) quid(e!fwg) fe(ggf)ci(e) ti(f_e)bi?(de..) (;) Aut(c) in(e) quo(ixgv.hihghg) con(fe~)tri(fg)stá(e)vi(fg) te?(efED'd) (;) Re(c)spón(efe)de(dc) mi(ef)hi.(d.) (::)` },
+      { element: 1, gabc: String.raw`<sp>V/</sp>. Qui(deD'C)a(c) e(e!fwg)dú(ggf)xi(ef) te(dde.) (,) de(ce) ter(g)ra(ixgv.hihghg) Æ(fe)gý(fg)pti :(e.) (;) pa(ce)rá(ixgv.hihghg)sti(e) Cru(fg)cem(ef!gvFE.) (,) Sal(fe~)va(f)tó(ghg)ri(f) tu(gf)o.(efg..) (::) (g+)` }
+    ]
+  },
+  {
+    ancre: 'ecce-lignum-crucis',
+    titre: 'Ecce lignum Crucis, antienne, mode VI',
+    origine: { type: 'gregobase', numero: 2087, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2087.gabc' },
+    entete: String.raw`name: Ecce lignum Crucis;
+office-part: Antiphona;
+mode: 6;
+annotation: Ant.;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`EC(f)ce(ff) li(d!ewfe)gnum(dc) Cru(f!gwhgh)cis,(gf..) (;) in(fgf~) quo(f) sa(ixghi)lus(h) mun(ghG~'F~)di(ggf.0) (,) pe(f)pén(ixghGF'gwh!iv_[oh:h]H~G~)dit.(hg..) (::) (h+) (Z-)` },
+      { element: 2, gabc: String.raw`<i>Omnes :</i> <sp>R/</sp>. V{e}(hvGF)ní(h!iwj)te,(gv.ff/ded.) (;) ad(ffe)o(g)ré(ghGF'g)mus.(gf..) (::)` }
+    ]
+  },
+  {
+    ancre: 'crux-fidelis',
+    titre: 'Crux fidélis, mode I',
+    origine: { type: 'gregobase', numero: 1128, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1128.gabc' },
+    entete: String.raw`name: Crux fidelis;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`CRux(d) fi(e)dé(gh)lis,(hg) in(h)ter(j) o(ji)mnes(h_g) (,) Ar(i)bor(j) u(kl)na(hg) nó(j)bi(ih)lis :(h.) (:) Nul(h)la(hji) sil(g)va(ge) ta(f)lem(dc) pro(de)fert,(efe.) (,) Fron(d)de,(dh) flo(hg)re,(e[ll:1]d) gér(f)mi(e[ll:1]d)ne :(d.) (:) <nlba>* Dul(h)ce(hji) </nlba>li(g)gnum,(ge) dul(f)ces(dc) cla(de)vos,(efe.) (,) Dul(d)ce(dh) pon(hg)dus(e[ll:1]d) sús(f)ti(e[ll:1]d)net.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'crux-fidelis',
+    titre: 'Pange, lingua, gloriósi prǽlium, hymne, mode I, première strophe, mode I',
+    origine: { type: 'gregobase', numero: 463, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-463.gabc' },
+    ref: 'G09',
+    entete: String.raw`name: Pange lingua... Praelium;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Graduale Romanum, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`PAn(d)ge,(e) lin(gh)gua,(hg) glo(h)ri(j)ó(ji)si(h_g) (,) Praé(i)li(j)um(kl) cer(hg~)tá(j)mi(ih)nis,(h.) (:) Et(h) su(hji)per(g) Cru(ge)cis(f) tro(dc)phaé(de)um(efe.) (,) Dic(d) tri(dh)úm(hg~)phum(e[ll:1]d) nó(f)bi(e[ll:1]d)lem :(d.:) Quá(h)li(hji)ter(g) Red(ge)ém(f)ptor(dc) or(de)bis(efe.) (,) Im(d)mo(dh)lá(hg)tus(e[ll:1]d) ví(f)ce(e[ll:1]d)rit.(d.) (::) (d+)` }
+    ]
+  },
+  {
+    ancre: 'crux-fidelis',
+    titre: 'Pange, lingua, gloriósi prǽlium, doxologie, mode I',
+    origine: { type: 'gregobase', numero: 463, livre: 'Graduale Romanum, 1961', fichier: 'gregobase-463-3.gabc' },
+    ref: 'G09',
+    entete: String.raw`name: Pange lingua... Praelium;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: Graduale Romanum, 1961;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 19, gabc: String.raw`<sp>V/</sp>  Gló(d)ri(e)a(gh) et(hg) ho(h)nor(j) De(ji)o(h_g) (,) Us(i)que(j)quá(kl)que(h) Al(g)tís(j)si(ih)mo:(h.) (:)
+U(h)na(hji) Pa(g)tri,(ge) Fi(f)li(dc)ó(de)que,(efe.) (,) In(d)cly(dh)to(hg) Pa(e[ll:1]d)rá(f)cli(e[ll:1]d)to:(d.) (:)
+Cu(h)i(hji) laus(g) est(ge) et(f) pot(dc)é(de)stas(efe.) (,) Per(d) ae(dh)tér(hg)na(e[ll:1]d) saé(f)cu(e[ll:1]d)la.(d.) (::)
+A(ded)men.(cd..) (::)` },
+      { element: 20, gabc: String.raw`(h+) * Dulce.( )` }
+    ]
+  },
+  {
+    ancre: 'o-filii-et-filiae',
+    titre: 'O fílii et fíliæ, Allelúia d’introduction, mode II',
+    origine: { type: 'gregobase', numero: 3031, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3031.gabc' },
+    entete: String.raw`name: O filii et filiae;
+office-part: Hymnus;
+mode: 2;
+annotation: Hymn.;
+annotation: 2.;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`AL(f)le(f)lú(g){ia},(fe) al(f)le(hg)lú(f){ia},(c.) (;) al(g)le(h)lú(g){ia}.(f.) (::) (Z-)` }
+    ]
+  },
+  {
+    ancre: 'o-filii-et-filiae',
+    titre: 'O fílii et fíliæ, strophes, mode II',
+    origine: { type: 'gregobase', numero: 3031, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3031-2.gabc' },
+    entete: String.raw`name: O filii et filiae;
+office-part: Hymnus;
+mode: 2;
+annotation: Hymn.;
+annotation: 2.;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 2, gabc: String.raw`1.  O(f) fí(h)li(i)i(ji) et(h) fí(ih)li(g)ae,(f.) (;)
+Rex(f) cae(h)lé(i)stis,(ji) Rex(h) gló(ih)ri(g)ae,(f.) (;)
+Mor(f)te(f) sur(g)ré(fe)xit(f) hó(hg)di(f)e,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 3, gabc: String.raw`<sp>R/</sp>. Al(f)le(f)lú(g){ia},(fe) al(f)le(hg)lú(f){ia},(c.) (;) al(g)le(h)lú(g){ia}.(f.) (::) (Z-)` },
+      { element: 4, gabc: String.raw`2. Et(f) ma(h)ne(i) pri(ji)ma(h) sáb(ih)ba(g)ti,(f.) (;)
+Ad(f) ós(h)ti(i)um(ji) mo(h)nu(ih)mén(g)ti(f.) (;)
+Ac(f)ces(f)sé(g)runt(fe) di(f)scí(hg)pu(f)li,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 5, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 6, gabc: String.raw`3. Et(f) Ma(h)rí(i)a(ji) Ma(h)gda(ih)lé(g)ne,(f.) (;)
+Et(f) Ja(h)có(i)bi,(ji) et(h) Sa(ih)ló(g)me,(f.) (;)
+Ve(f)né(f)runt(g) cor(fe)pus(f) ún(hg)ge(f)re,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 7, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 8, gabc: String.raw`4. In(f) al(h)bis(i) se(ji)dens(h) An(ih)ge(g)lus(f.) (;)
+Prae(f)dí(h)xit(i) mu(ji)li(h)é(ih)ri(g)bus :(f.) (;)
+In(f) Ga(f)li(g)laé<e>a</e>(fe) est(f) Dó(hg)mi(f)nus,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 9, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 10, gabc: String.raw`5. Et(f) Jo(h)án(i)nes(ji) A(h)pó(ih)sto(g)lus(f.) (;)
+Cu(f)cúr(h)rit(i) Pe(ji)tro(h) cí(ih)ti(g)us,(f.) (;)
+Mo(f)nu(f)mén(g)to(fe) ve(f)nit(hg) pri(f)us,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 11, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 12, gabc: String.raw`6. Di(f)scí(h)pu(i)lis(ji) ad(h)stán(ih)ti(g)bus,(f.) (;)
+In(f) mé(h)di(i)o(ji) ste(h)tit(ih) Chri(g)stus,(f.) (;)
+Di(f)cens :(f) Pax(g) vo(fe)bis(f) ó(hg)mni(f)bus,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 13, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 14, gabc: String.raw`7. Ut(f) in(h)tel(i)lé(ji)xit(h) Dí(ih)dy(g)mus,(f.) (;)
+Qui(f)a(h) sur(i)ré(ji)xe(h)rat(ih) Je(g)sus,(f.) (;)
+Re(f)mán(f)sit(g) fe(fe)re(f) dú(hg)bi(f)us,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 15, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 16, gabc: String.raw`8. Vi(f)de,(h) Tho(i)ma,(ji) vi(h)de(ih) la(g)tus,(f.) (;)
+Vi(f)de(h) pe(i)des,(ji) vi(h)de(ih) ma(g)nus,(f.) (;)
+No(f)li(f) es(g)se(fe) in(f)cré(hg)du(f)lus,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 17, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 18, gabc: String.raw`9. Quan(f)do(h) Tho(i)mas(ji) Chri(h)sti(ih) la(g)tus,(f.) (;)
+Pe(f)des(h) vi(i)dit(ji) at(h)que(ih) ma(g)nus,(f.) (;)
+Di(f)xit :(f) Tu(g) es(fe) De(f)us(hg) me(f)us,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 19, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 20, gabc: String.raw`10. Be(f)á(h)ti(i) qui(ji) non(h) vi(ih)dé(g)runt,(f.) (;)
+Et(f) fír(h)mi(i)ter(ji) cre(h)di(ih)dé(g)runt,(f.) (;)
+Vi(f)tam(f) ae(g)tér(fe)nam(f) ha(hg)bé(f)bunt,(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 21, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 22, gabc: String.raw`11. In(f) hoc(h) fe(i)sto(ji) san(h)ctís(ih)si(g)mo(f.) (;)
+Sit(f) laus(h) et(i) ju(ji)bi(h)lá(ih)ti(g)o,(f.) (;)
+<sc>Be(f)ne(f)di(g)cá(fe)mus(f) Dó(hg)mi(f)no,</sc>(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 23, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` },
+      { element: 24, gabc: String.raw`12. Ex(f) quí(h)bus(i) nos(ji) hu(h)míl(ih)li(g)mas(f.) (;)
+De(f)vó(h)tas(i) at(ji)que(h) dé(ih)bi(g)tas(f.) (;)
+<sc>De(f)o</sc>(f) di(g)cá(fe)mus(f) <sc>Grá(hg)ti(f)as,</sc>(c.) (;)
+al(g)le(h)lú(g){ia}.(f.) (::)` },
+      { element: 25, gabc: String.raw`<sp>R/</sp>. Allelúia.( Z-)` }
+    ]
+  },
+  {
+    ancre: 'veni-sancte-spiritus',
+    titre: 'Veni, Sancte Spíritus, séquence, mode I',
+    origine: { type: 'gregobase', numero: 68, livre: 'Liber Usualis, 1961', fichier: 'gregobase-68.gabc' },
+    entete: String.raw`name: Veni Sancte Spiritus et emitte;
+office-part: Sequentia;
+mode: 1;
+annotation: Seq.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`VE(c)ni(d) San(e)cte(f) Spí(e[ll:1]d)ri(c)tus,(d.) (;) Et(f) e(g)mít(h)te(ixi) caé(hvGF')li(g)tus(h.) (;) Lu(c)cis(d) tu(f)ae(g) rá(fvED')di(c)um.(d.) (::)` },
+      { element: 1, gabc: String.raw`Ve(c)ni(d) pa(e)ter(f) páu(e[ll:1]d)pe(c)rum,(d.) (;) Ve(f)ni(g) da(h)tor(ixi) mú(hvGF')ne(g)rum,(h.) (;) Ve(c)ni(d) lu(f)men(g) cór(fvED')di(c)um.(d.) (::)` },
+      { element: 2, gabc: String.raw`Con(h)so(j)lá(k)tor(k) ó(ji)pti(j)me,(k.) (;) Dul(j)cis(h) ho(ji)spes(g) á(fe)ni(d)mae,(c.) (;) Dul(g)ce(f) re(gh)fri(g)gé(fvED')ri(c)um.(d.) (::)` },
+      { element: 3, gabc: String.raw`In(h) la(j)bó(k)re(k) ré(ji)qui(j)es,(k.) (;) In(j) ae(h)stu(ji) tem(g)pé(fe)ri(d)es,(c.) (;) In(g) fle(f)tu(gh) so(g)lá(fvED')ti(c)um.(d.) (::)` },
+      { element: 4, gabc: String.raw`O(k) lux(k) be(ji)a(j)tís(kj)si(i)ma,(h.) (;) Re(f)ple(d) cor(c)dis(d) ín(f)ti(g)ma(f.) (;) Tu(gh)ó(ixi)rum(h) fi(g)dé(fvED')li(c)um.(d.) (::)` },
+      { element: 5, gabc: String.raw`Si(k)ne(k) tu(ji)o(j) nú(kj)mi(i)ne,(h.) (;) Ni(f)hil(d) est(c) in(d) hó(f)mi(g)ne,(f.) (;) Ni(gh)hil(ixi) est(h) in(g)nó(fvED')xi(c)um.(d.) (::)` },
+      { element: 6, gabc: String.raw`La(h)va(j) quod(ih) est(i) sór(ji)di(h)dum,(g.) (;) Ri(h)ga(h) quod(fe) est(f) á(gf)ri(e)dum,(d.) (;) Sa(e)na(g) quod(h) est(g) sáu(j)ci(i)um.(h.) (::)` },
+      { element: 7, gabc: String.raw`Fle(h)cte(j) quod(ih) est(i) rí(ji)gi(h)dum,(g.) (;) Fo(h)ve(h) quod(fe) est(f) frí(gf)gi(e)dum,(d.) (;) Re(e)ge(g) quod(h) est(g) dé(j)vi(i)um.(h.) (::)` },
+      { element: 8, gabc: String.raw`Da(k) tu(k)is(g) fi(h)dé(j)li(i)bus,(h.) (;) In(h) te(ixi) con(hg)fi(h)dén(f)ti(g)bus,(f.) (;) Sa(e)crum(g) se(h)pte(d)ná(f)ri(e)um.(d.) (::)` },
+      { element: 9, gabc: String.raw`Da(k) vir(k)tú(g)tis(h) mé(j)ri(i)tum,(h.) (;) Da(h) sa(ixi)lú(hg)tis(h) éx(f)i(g)tum,(f.) (;) Da(e) per(g)én(h)ne(d) gáu(f)di(e)um.(d.) (::) 
+
+A(ded)men.(cd..) (,) Al(c)le(f)lú(e[ll:1]d~){ia}.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'iesu-dulcis-memoria',
+    titre: 'Iesu, dulcis memória, hymne, mode I',
+    origine: { type: 'gregobase', numero: 1911, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1911.gabc' },
+    entete: String.raw`name: Jesu dulcis memoria;
+office-part: Hymnus;
+mode: 1;
+annotation: Hymn.;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`JE(h)su(h') dul(h)cis(h) me(d)mó(f')ri(e)a,(d) (,) Dans(h) ve(h')ra(i) cor(g)dis(h) gáu(j')di(i)a :(h.) (;) Sed(h) su(i')per(j) mel(k) et(j) ó(h')mni(j)a,(ivHG') (,) E(h)jus(h') dul(i)cis(g) prae(e)sén(g')ti(h)a.(h.) (::)` },
+      { element: 1, gabc: String.raw`2. Nil(h) cá(h')ni(h)tur(h) su(d)á(f')vi(e)us,(d) (,) Nil(h) au(h')dí(i)tur(g) ju(h)cún(j')di(i)us,(h.) (;) Nil(h) co(i')gi(j)tá(k)tur(j) dúl(h')ci(j)us,(ivHG') (,) Quam(h) Je(h')sus(i) De(g)i(e) Fí(g')li(h)us.(h.) (::)` },
+      { element: 2, gabc: String.raw`3. Je(h)su(h') spes(h) pae(h)ni(d)tén(f')ti(e)bus,(d) (,) Quam(h) pi(h')us(i) es(g) pe(h)tén(j')ti(i)bus!(h.) (;) Quam(h) bo(i')nus(j) te(k) quae(j)rén(h')ti(j)bus!(ivHG') (,) Sed(h) quid(h') in(i)ve(g)ni(e)én(g')ti(h)bus?(h.) (::)` },
+      { element: 3, gabc: String.raw`4. Nec(h) lin(h')gua(h) va(h)let(d) dí(f')ce(e)re,(d) (,) Nec(h) lít(h')te(i)ra(g) ex(h)prí(j')me(i)re :(h.) (;) Ex(h)pér(i')tus(j) pot(k)est(j) cré(h')de(j)re,(ivHG') (,) Quid(h) sit(h') Je(i)sum(g) di(e)lí(g')ge(h)re.(h.) (::)` },
+      { element: 4, gabc: String.raw`5. Sis(h) Je(h')su(h) no(h)strum(d) gáu(f')di(e)um,(d) (,) Qui(h) es(h') fu(i)tú(g)rus(h) praé(j')mi(i)um :(h.) (;) Sit(h) no(i')stra(j) in(k) te(j) gló(h')ri(j)a,(ivHG') (,) Per(h) cun(h')cta(i) sem(g)per(e) saé(g')cu(h)la.(h.) (::)
+A(hih)men.(gh..) (::)` }
+    ]
+  },
+  {
+    ancre: 'te-lucis-ante-terminum',
+    titre: 'Te lucis ante términum, hymne, mode VIII',
+    origine: { type: 'gregobase', numero: 1843, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1843.gabc' },
+    entete: String.raw`name: Te lucis ante terminum (in dominicis per annum);
+office-part: Hymnus;
+mode: 8;
+annotation: Hymn.;
+annotation: 8.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`TE(g) lu(i')cis(h) an(j)te(j) tér(j')mi(i)num,(h) (,) Re(h)rum(j') Cre(j)á(j)tor,(g) pó(h')sci(g)mus,(f.) (;) Ut(h) pro(h') tu(g)a(j) cle(i)mén(h')ti(g)a,(hih') (,) Sis(h) prae(h')sul(g) et(f) cu(g)stó(h')di(g)a.(g.) (::)` },
+      { element: 1, gabc: String.raw`2. Pro(g)cul(i') re(h)cé(j)dant(j) só(j')mni(i)a,(h) (,) Et(h) nó(j')cti(j)um(j) phan(g)tás(h')ma(g)ta :(f.) (;) Ho(h)stém(h')que(g) no(j)strum(i) cóm(h')pri(g)me,(hih') (,) Ne(h) pol(h')lu(g)án(f)tur(g) cór(h')po(g)ra.(g.) (::)` },
+      { element: 2, gabc: String.raw`3. Prae(g)sta,(i') Pa(h)ter(j) pi(j)ís(j')si(i)me,(h) (,) Pa(h)trí(j')que(j) com(j)par(g) U(h')ni(g)ce,(f.) (;) Cum(h) Spí(h')ri(g)tu(j) Pa(i)rá(h')cli(g)to,(hih') (,) Re(h)gnans(h') per(g) o(f)mne(g) saé(h')cu(g)lum.(g.) (::) 
+A(ghg)men.(fg..) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : introït, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 766, livre: 'Liber Usualis, 1961', fichier: 'gregobase-766.gabc' },
+    entete: String.raw`name: Requiem (Intr.);
+office-part: Introitus;
+mode: 6;
+annotation: Intr.;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`RE(ffg)qui(f)em(f) *() ae(fg'h)tér(hggfg)nam(gf..) (;) do(fg'h)na(hg) e(h)is(ixhjHG'hw!ivHG') Dó(f)mi(fg!hvGF'g)ne :(gf..) (:) et(hg~) lux(hvGF') per(h)pé(gh)tu(gf)a(f.) (;) lú(hg)ce(h)at(ixhjHG'hw!ivHG) e(fg!hvGF'g)is.(gf..) (::)` },
+      { element: 3, gabc: String.raw`<i>Ps.</i> Te(fg) de(gf)cet(gh) hy(h)mnus(h) De(h)us(h) in(h) Si(g)on,(h.) (;) et(f) ti(g)bi(h) red(h)dé(h)tur(h) vo(h)tum(h) in(h) Je(g)rú(ixi)sa(g)lem :(h.) *(:) ex(f)áu(gh~)di(h) o(h)ra(h)ti(h)ó(h)nem(h) me(h)am,(h.) (;) ad(h) te(h) o(h)mnis(h) ca(f)ro(gh) vé(g)ni(f)et.(f.) (::)` },
+      { element: 4, gabc: String.raw`Ré(ffg)qui(f)em.(f) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : Kýrie, mode VI',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 541, livre: 'Liber Usualis, 1961', fichier: 'gregobase-541.gabc' },
+    entete: String.raw`name: Kyrie eleison (in Miss. def.);
+office-part: Kyriale;
+mode: 6;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 6, gabc: String.raw`KY(ixfg!hi)ri(h)e(hg..) <clear>*(,) e(hvGF'Ef)lé(g)i(f)son.(f.) <i>iij.</i>(::)
+Chri(ixfg!hi)ste(hg..) (,) e(hvGF'Ef)lé(g)i(f)son.(f.) <i>iij.</i>(::)
+Ký(ixfg!hi)ri(h)e(hg..) (,) e(hvGF'Ef)lé(g)i(f)son.(f.) <i>ij.</i>(::)
+Ký(j)ri(f)e(ixf./ji/jkJ'IHG.) <clear>*(,) e(hvGF'Ef)lé(g)i(f)son.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : graduel, mode II',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1261, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1261.gabc' },
+    entete: String.raw`name: Requiem (Grad.);
+office-part: Graduale;
+mode: 2;
+annotation: Grad.;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 8, gabc: String.raw`RE(egf)qui(f)em(f.) *() ae(f)tér(hfghvF'Ege/fg)nam(f.) (;) do(hf/hi'j)na(hvGF') e(f)is(gxfegvFE.) (,) Dó(e[ll:1]d/fef)mi(fef)ne :(fd/ef!hvvF'E//f!gwh/ihh/fgf.) (:) et(hh) lux(h) per(h)pé(hg/hi!jvHGhhg)(,)(i_[oh:h]hivHF')tu(f)a(fhF'Efhhf//hvvGF'hee[ll:1]d.0) (:) lú(de'fhvGF'g)ce(e)at(f) e(hf/h_i)is.(ih/ijI'H) (,) (jh/jkIG'hvF'E//f!gwh!iv.hi'j) (,) (ijijHF'gwhf.1) (::)` },
+      { element: 9, gabc: String.raw`<sp>V/</sp>. In(f) me(h)mó(hi)ri(i)a(i) ae(ij)tér(jvI'HG'hvF'E)(,)(ge/f!hh/ijij.)(,)(hj!kvIG'hvF'E//fgF'Ef.)(,)(i!jwk_[hl:1]jkvJI'j)na(ji..) (:) e(i!jw!kvJI'jw!kvJI)rit(ij) ju(j_hjvIH'hf//hhfhv.hhh_f)(,)(hi!jvIHjvIHif)stus :(f.) (:) ab(hh) au(h)di(h)ti(h)ó(h)ne(hi) ma(ivH'GE//fhGEfh..)(,)(gi!jvHF)la(fhF'Efhhf//hvvGF'/!hee[ll:1]d.0) <clear>*(:) non(de'fhvGF'g) ti(ef)mé(hf/h_i)bit.(i_[uh:l]jH'Ghi..) (,) (ef'hh'jIH'GF'gwhf.1) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : trait, mode VIII',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 338, livre: 'Liber Usualis, 1961', fichier: 'gregobase-338.gabc' },
+    entete: String.raw`name: Absolve;
+office-part: Tractus;
+mode: 8;
+annotation: Tract.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`AB(g)sól(g/hih)ve,(g/hhg.) (,) ~~~* Dó(gjjk)mi(h)ne,(gf/ghhg.) (;) á(gj)ni(j)mas(j) ó(j)mni(j)um(j) fi(j)dé(hj)li(j)um(j.) (,) de(j)fun(j)ctó(ik/ljjh)rum(jhhg/hg/jjh/jggf.0) (:) ab(f) o(hj)mni(igh) vín(gf/gh)cu(g)lo(g.) (,) de(g)li(gh/jij)ctó(j.h!iwj)rum.(jjjvIHivHGhg..) (::)` },
+      { element: 12, gabc: String.raw`<sp>V/</sp>. Et(g) grá(gj)ti(j)a(j) tu(j)a(j.) (,) il(j)lis(j) suc(j)cur(j)rén(ik/ljjh)te,(jhhg/hg/jjh/jggf.0) (:) me(f)re(f)án(hj)tur(igh) e(gf)vá(gh)de(g)re(g.) (,) ju(g)dí(gh)ci(g)um(g) ul(g)ti(gh/jij)ó(j.h!iwj)nis.(jjjvIHivHGhg..) (::)` },
+      { element: 13, gabc: String.raw`<sp>V/</sp>. Et(g) lu(gj)cis(j) ae(j)tér(ik/ljjh)nae(jhhg/!hg/!jjh/!jggf.0) (:) be(g)a(g)ti(g)tú(h_g/h!iwj)di(ghG'F)ne(f.) *(,) pér(f.0h!iwj'!kv)fru(j)i.(jijHGg'g/hggfg.) (,) (jjjkvJ'IH'/!hg/hjI'HG'ghf.1) (,) (h!iw!jvIH'ihhg.) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : séquence, mode I',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1198, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1198.gabc' },
+    ref: 'G11',
+    entete: String.raw`name: Dies irae;
+office-part: Sequentia;
+mode: 1;
+annotation: Seq.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 15, gabc: String.raw`DI(f)es(e) i(f)rae,(d) di(e)es(c) il(d)la,(d.) (;) Sol(f)vet(fg) sae(fe)clum(dc) in(e) fa(f)víl(e)la :(d.) (;) Te(a)ste(cd) Da(d)vid(dc) cum(e) Si(f)býl(e)la.(d.) (::)` },
+      { element: 16, gabc: String.raw`Quan(f)tus(e) tre(f)mor(d) est(e) fu(c)tú(d)rus,(d.) (;) Quan(f)do(fg) ju(fe)dex(dc) est(e) ven(f)tú(e)rus,(d.) (;) Cun(a)cta(cd) stri(d)cte(dc) dis(e)cus(f)sú(e)rus!(d.) (::)` },
+      { element: 17, gabc: String.raw`Tu(h)ba(j) mi(j)rum(igh) spar(hvGF)gens(g) so(h)num(hd..) (;) Per(f) se(e)púl(f)cra(d) re(e)gi(c)ó(d)num,(d.) (;) Co(f)get(gh) o(hvGF)mnes(evDC) an(e)te(f) thro(e)num.(d.) (::)` },
+      { element: 18, gabc: String.raw`Mors(h) stu(j)pé(j)bit(igh) et(hvGF) na(g)tú(h)ra,(hd..) (;) Cum(f) re(e)súr(f)get(d) cre(e)a(c)tú(d)ra,(d.) (;) Ju(f)di(gh)cán(hvGF)ti(evDC) re(e)spon(f)sú(e)ra.(d.) (::)` },
+      { element: 19, gabc: String.raw`Li(h)ber(gf) scri(g)ptus(h_d) pro(dc)fe(a)ré(cd)tur,(d.) (;) In(fe) quo(d) to(c)tum(a) con(c)ti(d)né(f)tur,(ecd.) (;) Un(h)de(f) mun(g)dus(d) ju(c)di(d)cé(f)tur.(ecd.) (::)` },
+      { element: 20, gabc: String.raw`Ju(h)dex(gf) er(g)go(h_d) cum(dc) se(a)dé(cd)bit,(d.) (;) Quid(fe)quid(d) la(c)tet(a) ap(c)pa(d)ré(f)bit :(ecd.) (;) Nil(h) in(f)úl(g)tum(d) re(c)ma(d)né(f)bit.(ecd.) (::)` },
+      { element: 21, gabc: String.raw`Quid(f) sum(e) mi(f)ser(d) tunc(e) di(c)ctú(d)rus?(d.) (;) Quem(f) pa(fg)tró(fe)num(dc) ro(e)ga(f)tú(e)rus?(d.) (;) Cum(a) vix(cd) ju(d)stus(dc) sit(e) se(f)cú(e)rus.(d.) (::)` },
+      { element: 22, gabc: String.raw`Rex(f) tre(e)mén(f)dae(d) ma(e)je(c)stá(d)tis,(d.) (;) Qui(f) sal(fg)ván(fe)dos(dc) sal(e)vas(f) gra(e)tis,(d.) (;) Sal(a)va(cd) me,(d) fons(dc) pi(e)e(f)tá(e)tis.(d.) (::)` },
+      { element: 23, gabc: String.raw`Re(h)cor(j)dá(j)re(igh) Je(hvGF)su(g) pi(h)e,(hd..) (;) Quod(f) sum(e) cau(f)sa(d) tu(e)ae(c) vi(d)ae :(d.) (;) Ne(f) me(gh) per(hvGF)das(evDC) il(e)la(f) di(e)e.(d.) (::)` },
+      { element: 24, gabc: String.raw`Quae(h)rens(j) me,(j) se(igh)dí(hvGF)sti(g) las(h)sus :(hd..) (;) Red(f)e(e)mí(f)sti(d) cru(e)cem(c) pas(d)sus :(d.) (;) Tan(f)tus(gh) la(hvGF)bor(evDC) non(e) sit(f) cas(e)sus.(d.) (::)` },
+      { element: 25, gabc: String.raw`Ju(h)ste(gf) ju(g)dex(h_d) ul(dc)ti(a)ó(cd)nis,(d.) (;) Do(fe)num(d) fac(c) re(a)mis(c)si(d)ó(f)nis,(ecd.) (;) An(h)te(f) di(g)em(d) ra(c)ti(d)ó(f)nis.(ecd.) (::)` },
+      { element: 26, gabc: String.raw`In(h)ge(gf)mí(g)sco,(h_d) tam(dc)quam(a) re(cd)us :(d.) (;) Cul(fe)pa(d) ru(c)bet(a) vul(c)tus(d) me(f)us :(ecd.) (;) Sup(h)pli(f)cán(g)ti(d) par(c)ce(d) De(f)us.(ecd.) (::)` },
+      { element: 27, gabc: String.raw`Qui(f) Ma(e)rí(f)am(d) ab(e)sol(c)ví(d)sti,(d.) (;) Et(f) la(fg)tró(fe)nem(dc) ex(e)au(f)dí(e)sti,(d.) (;) Mi(a)hi(cd) quo(d)que(dc) spem(e) de(f)dí(e)sti.(d.) (::)` },
+      { element: 28, gabc: String.raw`Pre(f)ces(e) me(f)ae(d) non(e) sunt(c) di(d)gnae :(d.) (;) Sed(f) tu(fg) bo(fe)nus(dc) fac(e) be(f)ní(e)gne,(d.) (;) Ne(a) per(cd)én(d)ni(dc) cre(e)mer(f) i(e)gne.(d.) (::)` },
+      { element: 29, gabc: String.raw`In(h)ter(j) o(j)ves(igh) lo(hvGF)cum(g) prae(h)sta,(hd..) (;) Et(f) ab(e) hae(f)dis(d) me(e) se(c)qué(d)stra,(d.) (;) Stá(f)tu(gh)ens(hvGF) in(evDC) par(e)te(f) dex(e)tra.(d.) (::)` },
+      { element: 30, gabc: String.raw`Con(h)fu(j)tá(j)tis(igh) ma(hvGF)le(g)dí(h)ctis,(hd..) (;) Flam(f)mis(e) á(f)cri(d)bus(e) ad(c)dí(d)ctis :(d.) (;) Vo(f)ca(gh) me(hvGF) cum(evDC) be(e)ne(f)dí(e)ctis.(d.) (::)` },
+      { element: 31, gabc: String.raw`O(h)ro(gf) sup(g)plex(h_d) et(dc) ac(a)clí(cd)nis,(d.) (;) Cor(fe) con(d)trí(c)tum(a) qua(c)si(d) ci(f)nis :(ecd.) (;) Ge(h)re(f) cu(g)ram(d) me(c)i(d) fi(f)nis.(ecd.) (::)` },
+      { element: 32, gabc: String.raw`La(d)cri(h)mó(ixhi)sa(h) di(g)es(fe) il(g)la,(h.) (;) Qua(f) re(e)súr(g)get(h.) ex(dfED'C) fa(f)víl(e)la,(d.) (::) 
+Ju(h)di(j)cán(k)dus(jvIH) ho(hvGF)mo(g) re(h)us :(hd..) (;) Hu(f)ic(e) er(g)go(h.) par(dfED'C)ce(f) De(e)us.(d.) (::)` },
+      { element: 33, gabc: String.raw`Pi(h)e(g) Je(f)su(e) Dó(g)mi(g)ne,(h.) (;) do(f)na(e) e(g)is(ede) ré(f)qui(e)em.(d.) (::) 
+A(ce!fvED)men.(cd..) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : offertoire, mode II',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 1199, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1199.gabc' },
+    entete: String.raw`name: Domine Jesu Christe (Off.);
+office-part: Offertorium;
+mode: 2;
+annotation: Offert.;
+annotation: 2.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'f3',
+    pieces: [
+      { element: 35, gabc: String.raw`DO(f)mi(ef)ne(f) Je(f)su(fe) Chri(f)ste,(fhffe.) (,) * Rex(hv.ghi) gló(gfh./ghf/gf)ri(ef)ae,(fhffe.) (;) lí(g)be(ef)ra(f) á(fg)ni(f)mas(f.) (,) ó(fg~)mni(f)um(f) fi(g)dé(gfh)li(fge)um(e) de(efh)fun(gh)ctó(f_[oh:h]g_[oh:h]f_[oh:h])rum(f.) (;) de(f) poe(ef)nis(f) in(f)fér(f!gwh_f)ni,(f.) (,) et(g) de(e) pro(f)fún(h)do(g) la(f_[oh:h]g_[oh:h]f_[oh:h])cu :(f.) (:) lí(g)be(e)ra(f) e(h)as(hg) de(f) o(g)re(f) le(i)ó(ivvHF'E)nis,(f!gwhg.) (;) ne(e) ab(f)sór(h)be(g)at(f) e(g)as(f.) tár(ghf)ta(ef)rus,(f.) (;) ne(f) ca(f)dant(ec~) in(e) ob(fg)scú(g.f!gwh_f)rum :(f.) (:) sed(f.g!hwi) sí(hg~)gni(fg)fer(g.) san(gf~)ctus(f!gwhg) Mí(fgf)cha(ef)el(f.) (;) re(f)prae(f)sén(hg~)tet(hi) e(ivvHF'E)as(fg..) (,) in(eg~) lu(g.f!gwh)cem(gf~) san(eg/hf~)ctam :(f.) (:) *~Quam(f) o(f)lim(ec~) A(e)bra(fg)hae(gf) pro(h)mi(hg)sí(fg)sti,(ffe.) (;) et(hi) sé(gf//hiHF'fe.//fhg/hig)(,)(fhg)mi(fge)ni(e_[oh:h]c) e(e!fwg/hf~)jus.(f.) (::)` },
+      { element: 36, gabc: String.raw`<sp>V/</sp>.~Hó(e)sti(fh)as(hhg) et(fe~) pre(fh)ces(hhg.) (,) ti(e)bi(fh) Dó(h)mi(fgF'E)ne(e.) (,) lau(gf~)dis(gh) of(gf)fé(e)ri(ef)mus :(f.) (:) tu(f.g!hwi) sús(hg)ci(fg)pe(g.) (,) pro(f) a(f)ni(e)má(fh)bus(ghg) il(f.)lis,(f.) (;) qua(ih)rum(iji') hó(h)di(gh)e(f.) (,) me(f)mó(fe)ri(f)am(hg) fá(fg)ci(fe)mus :(e.) (:) fac(fg) e(e)as,(ec) Dó(e)mi(ef)ne,(f.) (,) de(h) mor(gff)te(e) trans(ghi~)í(iih)re(gf) ad(ghg) vi(f.)tam.(f.) (::)` },
+      { element: 37, gabc: String.raw`*~Quam(f) o(f)lim.(ec~) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : Sanctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 298, livre: 'Liber Usualis, 1961', fichier: 'gregobase-298.gabc' },
+    entete: String.raw`name: Sanctus XVIII;
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 39, gabc: String.raw`SAn(g)ctus,(gf..) *(,) San(g)ctus,(gf..) (,) San(e')ctus(f) Dó(g')mi(g)nus(g') De(g)us(g') Sá(g)ba(f)oth.(g.) (:) Ple(e')ni(f) sunt(g') cae(g)li(g') et(g) ter(g)ra(f.) gló(h')ri(g)a(g') tu(f)a.(e.) (:) Ho(e')sán(f)na(g') in(g) ex(g')cél(f)sis.(g.) (:) Be(e')ne(f)dí(g)ctus(g.) qui(g) ve(g)nit(g') in(f) nó(h')mi(g)ne(f') Dó(g)mi(f)ni.(e.) (:) Ho(c)sán(ef~)na(f') in(f) ex(g)cél(fe~)sis.(ef..) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2118, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2118.gabc' },
+    entete: String.raw`name: Agnus Dei (in Miss. def.);
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Robert DeVet;`,
+    cle: 'c4',
+    pieces: [
+      { element: 41, gabc: String.raw`A(g')gnus(g) De(gh)i,(h.) (,) * qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) e(i')is(g) ré(h')qui(g)em.(g.) (::) 
+A(g')gnus(g) De(gh)i,(h.) (,) * qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) e(i')is(g) ré(h')qui(g)em.(g.) (::) 
+A(g')gnus(g) De(gh)i,(h.) (,) * qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) e(i')is(g) ré(h')qui(g)em(g') **() sem(f)pi(h)tér(hg~)nam.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'missa-pro-defunctis',
+    titre: 'Messe des morts : communion, mode VIII',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 241, livre: 'Liber Usualis, 1961', fichier: 'gregobase-241.gabc' },
+    entete: String.raw`name: Lux aeterna;
+office-part: Communio;
+mode: 8;
+annotation: Comm.;
+annotation: 8.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 43, gabc: String.raw`LUX(h) ae(gf)tér(gh)na(g.) (,) * lú(h)ce(j)at(i) e(j)is,(h) Dó(g)mi(fg)ne :(g.) (:) * Cum(h) san(j)ctis(i) tu(j)is(h) in(i) ae(j)tér(h)num,(ghg.) (,) qui(e)a(f) pi(gh)us(h) es.(g.) (::)` },
+      { element: 44, gabc: String.raw`<sp>V/</sp>. Ré(g)qui(h)em(j) ae(j)tér(j)nam(j) do(j)na(j) e(j)is(k) Dó(k)mi(j)ne,(j.) (;) et(h) lux(j) per(j)pé(j)tu(j)a(j) lú(j)ce(i)at(j) e(h)is.(g.) (::)` },
+      { element: 45, gabc: String.raw`* Cum(h) san(j)ctis(i) tu(j)is(h) in(i) ae(j)tér(h)num,(ghg.) (,) qui(e)a(f) pi(gh)us(h) es.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'libera-me',
+    titre: 'Líbera me, répons, mode I',
+    origine: { type: 'gregobase', numero: 376, livre: 'Liber Usualis, 1961', fichier: 'gregobase-376.gabc' },
+    entete: String.raw`name: Libera me Domine de morte;
+office-part: Responsorium;
+mode: 1;
+annotation: Resp.;
+annotation: 1.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 0, gabc: String.raw`LI(d)be(dc)ra(d) me,(f.) Dó(e[ll:1]d/efd)mi(cd)ne,(d.) *(,) de(ef'g) mor(gf~)te(d') ae(f)tér(e[ll:1]d/ffd)na,(d.) (;) in(dec~) di(d)e(dg) il(g)la(gf'fe) tre(dc)mén(de!fvE~C~)da :(dc..) (:) * Quan(cd~)do(d) cae(ef'g)li(gvFE.) mo(ixeg/hig')vén(f)di(ef) sunt(d.) (,) et(deD'C) ter(d!ewf)ra :(e[ll:1]d..) (:) 
++ Dum(h) vé(ixhghf.0/g/higfvED)ne(e[ll:1]d)ris(d.) (,) ju(h)di(hg)cá(hjI'G)re(ghGF'ED.) saé(ef/gefe)cu(cd)lum(d.) (,) per(cfe/fg) i(g_[oh:h]c/d!ewf)gnem.(e[ll:1]d..) (::)` },
+      { element: 1, gabc: String.raw`<sp>V/</sp>. Tre(f)mens(e) fa(f')ctus(e) sum(d') e(e)go,(d.) (,) et(dc) tí(d!ewfe)me(dc)o,(c.) (;) dum(e) dis(f)cús(g')si(f)o(e') vé(f)ne(e[ll:1]d)rit,(d.) (,) at(dedd)que(c) ven(eg~)tú(ge)ra(fe) i(cd)ra.(d.) (::)` },
+      { element: 2, gabc: String.raw`* Quan(cd~)do(d) cae(ef'g)li(gvFE.) mo(ixeg/hig')vén(f)di(ef) sunt(d.) (,) et(deD'C) ter(d!ewf)ra.(e[ll:1]d..) (::)` },
+      { element: 3, gabc: String.raw`<sp>V/</sp>. Di(f)es(e') il(f)la,(d'_) di(e)es(dc) i(de)rae,(d.) (,) ca(d)la(e')mi(f)tá(g)tis(gh) et(gf~) mi(d')sé(f)ri(gf)ae,(f.) (;) di(e')es(f) ma(g)gna(f.) (,) et(fe) a(dc)má(d')ra(f) val(evD~C~)de.(d.) (::)` },
+      { element: 4, gabc: String.raw`+ Dum(h) vé(ixhghf.0/g/higfvED)ne(e[ll:1]d)ris(d.) (,) ju(h)di(hg)cá(hjI'G)re(ghGF'ED.) saé(ef/gefe)cu(cd)lum(d.) (,) per(cfe/fg) i(g_[oh:h]c/d!ewf)gnem.(e[ll:1]d..) (::)` },
+      { element: 5, gabc: String.raw`<sp>V/</sp>. Ré(f)qui(e)em(f) ae(d')tér(e)nam(d.) (,) do(d)na(e) e(f)is(g) Dó(gf)mi(dc)ne :(c.) (;) et(fh) lux(hg) per(f)pé(g)tu(fe)a(d.) (,) lú(dc)ce(e)at(fe) e(d.)is.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'in-paradisum',
+    titre: 'In paradísum, antienne, mode VII',
+    origine: { type: 'gregobase', numero: 517, livre: 'Liber Usualis, 1961', fichier: 'gregobase-517.gabc' },
+    entete: String.raw`name: In paradisum;
+office-part: Antiphona;
+mode: 7;
+annotation: Ant.;
+annotation: 7.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 0, gabc: String.raw`IN(e) pa(g')ra(h)dí(i'_[oh:h])sum(i_[oh:h]) *(,) de(i)dú(j')cant(i) te(h') An(g)ge(hi)li :(i.) (;) in(f') tu(h)o(h') ad(h)vén(h_i)tu(h.) (,) sus(g_[uh:l]h)cí(i')pi(h)ant(g) te(f') Már(e)ty(fh)res,(hg..) (;) et(g) per(h)dú(i')cant(i) te(i'_[oh:h]) (,) in(i) ci(i')vi(i)tá(j')tem(i) san(hhi~)ctam(i_[oh:h]f) Je(g_[oh:h]f)rú(g')sa(e)lem.(e.) (::) Cho(e_[uh:l]h)rus(f) An(fe)ge(d)ló(e_[uh:l]f)rum(e.) (,) te(g_[uh:l]h) sus(iv_[oh:h]HF)cí(h')pi(h)at,(g.) (;) et(g) cum(h) Lá(i_[uh:l]j)za(h)ro(f'_) quon(h)dam(ge~) páu(f')pe(e)re(d.) (;) ae(d)tér(fe~)nam(e.f!gw!hv_GF) há(e)be(f)as(fg) ré(e')qui(e)em.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, acclamation',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`CHri(h)stus(hg) vin(h)cit,(h'_) (,) Chri(h)stus(hg) re(h)gnat,(h.) (,) Chri(h')stus(g) ím(h')pe(e)rat.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Exáudi, Christe',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-2.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 3, gabc: String.raw`EX(g)áu(hj)di,(i') Chri(j)ste.(g.) (::) Ex(g)áu(hj)di,(i') Chri(j)ste.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, pour l’Église',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-3.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`EC(e)clé(gh)si(h)ae(h') san(i)ctae(hg) De(h)i,(h'_) (,) sa(h)lus(h') per(g)pé(h')tu(e)a!(e.) (::) (Z-)
+Red(h')ém(h)ptor(hg) mun(h)di.(e.) (::) Tu(h) il(h')lam(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h)cta(h) Ma(g)rí(hg)a.(fe..) (::) Tu(h) il(h')lam(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h)cte(g) Jo(hg)seph.(fe..) (::) Tu(h) il(h')lam(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h')cte(g) Mí(h')cha(g)ël.(fe..) (::) Tu(h) il(h')lam(g) ád(h')ju(e)va.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Rex regum',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-4.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 5, gabc: String.raw`REx(gh) re(h)gum.(h.) (::)
+Rex(gh) no(h)ster.(h.) (::)
+Spes(gh) no(i)stra.(h.) (::)
+Gló(i')ri(h)a(g') no(h)stra.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Exáudi, Christe',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-5.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 6, gabc: String.raw`EX(g)áu(hj)di,(i') Chri(j)ste.(g.) (::) Ex(g)áu(hj)di,(i') Chri(j)ste.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, pour le pape',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-6.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 7, gabc: String.raw`LE(e)ó(gh)ni(h) Sum(i)mo(h') Pon(g)tí(h')fi(h)ci(h'_) (,) et(h) u(h)ni(h)ver(h)sá(g)li(h') Pa(i)pae(h.) (;) vi(i)ta(h'_) (,) et(h) sa(h)lus(h) per(g)pé(h')tu(e)a.(e.) (::) (Z-) Sal(h)vá(h)tor(hg) mun(h)di.(e.) (::) Tu(h) il(h')lum(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h')cte(g) Pe(hg)tre.(fe..) (::) Tu(h) il(h')lum(g) ád(h')ju(e)va.(e.) (::) (Z-)
+San(h)cte(g) Pau(hg)le.(fe..) (::) Tu(h) il(h)lum(g) ád(h')ju(e)va.(e.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Auxílium nostrum',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-7.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 8, gabc: String.raw`AU(h)xí(i')li(h)um(g') no(h)strum.(h.) (::) For(g)ti(h)tú(ih)do(g') no(h)stra.(h.) (::) Ar(g')ma(h) no(g')stra(h) in(i')vi(g)ctís(h')si(h)ma.(h.) (::) Mu(g)rus(h') no(h)ster(g') in(h)ex(i')pu(g)gná(h')bi(h)lis.(h.) (::z) Lux,(h'_) vi(i)a(h'_) (,) et(h) vi(h')ta(g) no(hg)stra.(fe..) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Exáudi, Christe',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-8.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 9, gabc: String.raw`EX(g)áu(hj)di,(i') Chri(j)ste.(g.) (::) Ex(g)áu(hj)di,(i') Chri(j)ste.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Ipsi soli',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-10.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 11, gabc: String.raw`IP(g)si(h') so(i)li(h') im(g)pé(h')ri(h)um,(h'_) (,) laus(g) et(h') ju(i)bi(hg)lá(h')ti(h)o(h'_) (,) per(g) in(h')fi(i)ní(ji)ta(h') saé(i')cu(h)la(h) sae(g)cu(h)ló(ih)rum.(h.) (::) A(gh)men.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, Témpora bona',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-11.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 12, gabc: String.raw`TEm(g)po(f)ra(g) bo(h')na(i) vé(j')ni(h)ant.(h.) (::) Tém(g)po(f)ra(g) bo(h')na(i) vé(j')ni(h)ant(h'_) (,) red(g)ém(h')ptis(h) sán(i')gui(h)ne(g') Chri(h)sti!(h.) (::) (Z-) Fe(g)lí(hi)ci(i)ter!(i.) (::) Fe(g)lí(hi)ci(i)ter!(i.) (::) Fe(g)lí(hi)ci(i)ter!(i.) (::)` }
+    ]
+  },
+  {
+    ancre: 'christus-vincit',
+    titre: 'Christus vincit, conclusion',
+    origine: { type: 'gregobase', numero: 3012, livre: 'Chants of the Church, 1956', fichier: 'gregobase-3012-12.gabc' },
+    ref: 'G12',
+    entete: String.raw`name: Christus vincit;
+office-part: Varia;
+book: Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 13, gabc: String.raw`PAX(h) Chri(g')sti(h) vé(ij)ni(h)at!(h.) (::) Re(h')gnum(h) Chri(g')sti(h) vé(ij)ni(h)at!(h.) (::z) De(h')o(g) grá(h')ti(i)as.(ji__) (,) A(hgh___)men.(h.) (::)` }
+    ]
+  },
+  {
+    ancre: 'ecce-sacerdos-magnus',
+    titre: 'Ecce sacérdos magnus, antienne, mode VII',
+    origine: { type: 'gregobase', numero: 1914, livre: 'Liber Usualis, 1961', fichier: 'gregobase-1914.gabc' },
+    entete: String.raw`name: Ecce sacerdos magnus;
+office-part: Antiphona;
+mode: 7;
+mode-differentia: c;
+annotation: Ant.;
+annotation: 7 c.;
+book: The Liber Usualis, 1961 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 1, gabc: String.raw`EC(i)ce(i') sa(g)cér(i')dos(j) ma(i)gnus,(i'_[oh:h]) *(,) qui(i) in(i') di(g)é(h')bus(g) su(e)is(e.) (;) plá(h)cu(h)it(hf~) De(hh)o,(g'_[oh:h]) (,) et(f) in(e)vén(f'_)tus(h) est(g) ju(e.)stus.(e.) (::)` },
+      { element: 3, gabc: String.raw`<i>T. P.</i> Al(fg)le(f)lú(e.){ia}.(e.) (::) <eu>E(i) u(i) o(j) u(i) a(h) e.</eu>(gh..) (::)` }
     ]
   }
 ];

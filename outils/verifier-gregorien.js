@@ -359,7 +359,7 @@ module.exports = function (erreur, avertir) {
      la dit) ; « Repeat the Ant. » du Confírma hoc (la reprise est écrite en
      entier) */
   function harmoniser(s) { return s.replace(/j/g, 'i').replace(/J/g, 'I'); }
-  function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' ').replace(/<v>[^<]*<\/v>/g, '').replace(/<i>at Mass only\.<\/i>/g, '').replace(/<i>Repeat the Ant\. *<\/i> */g, ''); }
+  function sansAltAnglais(s) { return s.replace(/<alt>[^<]*\b(?:the|while|is|are|all|here)\b[^<]*<\/alt>\s*|<alt>(?:Schola|Choir)\b[^<]*<\/alt>\s*/gi, '').replace(/^ +/, ' ').replace(/<v>[^<]*<\/v>/g, '').replace(/<i>at Mass only\.<\/i>/g, '').replace(/<i>Repeat the Ant\. *<\/i> */g, ''); }
 
   function comparer(p, ou, fichier) {
     // Code LaTeX <v>…</v> ôté avant la découpe : il peut contenir une parenthèse
