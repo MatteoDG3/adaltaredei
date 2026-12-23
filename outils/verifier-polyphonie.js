@@ -129,7 +129,8 @@ module.exports = function (erreur, avertir) {
       bac.__d.forEach(function (p, k) {
         var ou = rel + ', pièce ' + (k + 1) + (p && p.id ? ' (' + p.id + ')' : '');
         Object.keys(p).forEach(function (c) { if (CHAMPS_PIECE.indexOf(c) === -1) erreur(ou + ' : champ inconnu « ' + c + ' »'); });
-        CHAMPS_PIECE.forEach(function (c) { if (typeof p[c] !== 'string' || !p[c].trim()) erreur(ou + ' : champ « ' + c + ' » manquant ou vide'); });
+        // compositeur : chaîne vide quand l'édition ne nomme personne (l'ABC n'a alors pas de ligne C:)
+        CHAMPS_PIECE.forEach(function (c) { if (typeof p[c] !== 'string' || (c !== 'compositeur' && !p[c].trim())) erreur(ou + ' : champ « ' + c + ' » manquant' + (c === 'compositeur' ? '' : ' ou vide')); });
         if (typeof p.id !== 'string' || typeof p.abc !== 'string') return;
         if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id)) erreur(ou + ' : id non valable (minuscules, chiffres, tirets)');
         if (pieces[p.id]) erreur(ou + ' : id déjà employé dans ' + fichierDe[p.id]);
@@ -150,7 +151,13 @@ module.exports = function (erreur, avertir) {
       return l.length === 1 ? l[0].slice(2).trim() : null;
     }
     if (entete[0] !== 'X:1') erreur(ou + ' : l’ABC commence par « X:1 »');
-    ['T', 'C', 'M', 'L', 'Q'].forEach(function (c) { if (champ(c) === null) erreur(ou + ' : en-tête : une ligne ' + c + ': (et une seule)'); });
+    ['T', 'C', 'M', 'L', 'Q'].forEach(function (c) {
+      if (c === 'C' && !String(p.compositeur || '').trim()) {
+        if (entete.some(function (x) { return x.indexOf('C:') === 0; })) erreur(ou + ' : ligne C: sans compositeur dans les données');
+        return;
+      }
+      if (champ(c) === null) erreur(ou + ' : en-tête : une ligne ' + c + ': (et une seule)');
+    });
     if (champ('T') !== null && champ('T') !== p.titre) erreur(ou + ' : T: différent du champ titre');
     if (champ('C') !== null && champ('C') !== p.compositeur) erreur(ou + ' : C: différent du champ compositeur');
     if (champ('Q') !== null && !/^(?:"[^"]*"\s*)?\d+\/\d+\s*=\s*\d+$/.test(champ('Q'))) erreur(ou + ' : Q: s’écrit « 1/4=80 » (unité et tempo)');
@@ -170,11 +177,13 @@ module.exports = function (erreur, avertir) {
         return;
       }
       if (/^w:/.test(l) && courante) paroles[courante] = true;
+      // voix que l’édition laisse sans paroles (bourdon, ison) : commentaire « % sans paroles » dans son bloc
+      if (/^%\s*sans paroles/.test(l) && courante) paroles[courante] = true;
     });
     /* Le nom d'une voix sert au bouton qui la choisit : obligatoire s'il y a
        plusieurs voix ; une pièce à une voix n'en a pas besoin */
     if (voix.length > 1) sansNom.forEach(function (v) { erreur(ou + ' : voix ' + v + ' : sa première ligne V: porte name="…"'); });
-    voix.forEach(function (v) { if (!paroles[v]) erreur(ou + ' : voix ' + v + ' sans paroles (lignes w:)'); });
+    voix.forEach(function (v) { if (!paroles[v]) erreur(ou + ' : voix ' + v + ' sans paroles (lignes w:, ou « % sans paroles » si l’édition n’en donne pas)'); });
     if (voix.length > 1) {
       var score = entete.filter(function (l) { return /^%%score\b/.test(l); });
       if (score.length !== 1) erreur(ou + ' : plusieurs voix : une ligne %%score dans l’en-tête');

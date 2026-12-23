@@ -48,6 +48,14 @@ var CHANTS_AUTRES = {
       ]
     },
     {
+      id: 'hymne-des-cherubins',
+      groupe: 'Saint-Sacrement',
+      fr: 'Hymne des chérubins',
+      elements: [
+        { type: 'partition', piece: 'hymne-des-cherubins' }
+      ]
+    },
+    {
       id: 'chez-nous-soyez-reine',
       groupe: 'Sainte Vierge',
       fr: 'Chez nous soyez Reine',
@@ -64,6 +72,20 @@ var CHANTS_AUTRES = {
         { type: 'paroles', numero: 2, fr: "Sainte Vierge Marie, asile des pécheurs,\nPrenez ma part, je vous prie, à mes justes frayeurs :\nVous êtes mon refuge, votre Fils et mon Roi,\nMais Il sera mon juge, intercédez pour moi." },
         { type: 'paroles', numero: 3, fr: "Ah ! Soyez-moi propice avant que de mourir,\nApaisez sa justice, je crains de la subir :\nMère pleine de zèle, protégez votre enfant,\nJe vous serai fidèle jusqu’au dernier instant." },
         { type: 'paroles', numero: 4, fr: "À dessein de vous plaire, ô Reine de mon cœur !\nJe promets de rien faire qui blesse votre honneur :\nJe veux que, par hommage, ceux qui me sont sujets,\nEn tous lieux, à tous âges prennent vos intérêts." }
+      ]
+    },
+    {
+      id: 'dieu-nous-te-louons',
+      groupe: 'Toussaint',
+      fr: 'Dieu, nous te louons',
+      elements: [
+        { type: 'partition', piece: 'dieu-nous-te-louons' },
+        { type: 'paroles', numero: 2, fr: "Par les Pontifes qui gardèrent ton Église dans l’unité,\nEt par la grâce de tes Vierges, qui révèle ta sainteté." },
+        { type: 'paroles', numero: 3, fr: "Par les Docteurs en qui rayonne la lumière de ton Esprit,\nPar les Abbés aux ruches pleines célébrant ton nom jour et nuit." },
+        { type: 'paroles', numero: 4, fr: "Avec les saints de tous les âges, comme autant de frères aînés,\nEn qui sans trêve se répandent tous les dons de ta charité." },
+        { type: 'paroles', numero: 5, fr: "Pour tant de mains pansant les plaies en mémoire de tes douleurs,\nPour l’amitié donnée aux pauvres, comme étant plus près de ton Cœur." },
+        { type: 'paroles', numero: 6, fr: "Pour tant de pas aux plaines longues, à la quête des égarés,\nPour tant de mains lavant les âmes aux fontaines du Sang versé." },
+        { type: 'paroles', numero: 7, fr: "Pour tant d’espoir et tant de joie, plus tenaces que nos méfaits,\nPour tant d’élans vers ta justice, tant d’efforts tendus vers ta paix." }
       ]
     }
   ]
