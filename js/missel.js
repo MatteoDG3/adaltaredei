@@ -414,33 +414,72 @@
 
   var AVIS_PROPRE = '<p class="avis-traduction discret">Texte latin du Missel romain de 1962. Épîtres et évangiles : traduction de l’abbé Fillion, ajustée au texte du Missel. Rubriques en rouge.</p>';
 
-  /* Messes du jour d'après l'Ordo (js/ordo/ordo.js), si la page le charge */
-  function ordoDuJour() {
+  /* Messes d'un jour (aujourd'hui par défaut) d'après l'Ordo
+     (js/ordo/ordo.js), si la page le charge */
+  function ordoDuJour(date) {
     if (typeof Ordo === 'undefined') return null;
-    var d = new Date();
+    var d = date || new Date();
     return Ordo.jour(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+
+  /* Date choisie à côté de « Messe du jour » ; null : aujourd'hui. Gardée
+     jusqu'au rechargement, pour retrouver ce jour en revenant d'une messe.
+     L'Ordinaire (« Introït du jour ») n'en dépend pas. */
+  var dateChoisie = null;
+
+  /* Date au format du champ : AAAA-MM-JJ */
+  function dateIso(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  /* Le jour choisi : date, nom, puis les messes en ligne */
+  function rendreJour(r) {
+    var h = '<p>' + echapper(r.dateTexte) + ' : ' + echapper(r.nom) + '.</p>';
+    if (!r.messe) return h + '<p>Pas de messe ce jour.</p>';
+    var enLigne = r.messes.filter(function (c) { return MESSES[c]; });
+    if (enLigne.length) {
+      h += '<ul class="liste-messes">' + enLigne.map(function (c) { return '<li>' + lienMesse(c) + '</li>'; }).join('') + '</ul>';
+    }
+    if (enLigne.length < r.messes.length) {
+      h += '<p class="discret">' + (enLigne.length ? 'Les autres messes de ce jour ne sont' : 'La messe de ce jour n’est') + ' pas encore en ligne.</p>';
+    }
+    return h;
+  }
+
+  /* Change de jour sans reconstruire la liste : le champ garde le focus */
+  function choisirDate(d) {
+    dateChoisie = d && dateIso(d) !== dateIso(new Date()) ? d : null;
+    $('jour-choisi').innerHTML = rendreJour(ordoDuJour(dateChoisie));
+    $('retour-aujourdhui').hidden = !dateChoisie;
+  }
+
+  function brancherDate() {
+    $('contenu-propre').addEventListener('change', function (e) {
+      if (e.target.id !== 'choix-date-messe') return;
+      if (!e.target.value) { choisirDate(null); return; }   // champ effacé
+      var v = /^(\d{4})-(\d{2})-(\d{2})$/.exec(e.target.value);
+      /* Année en cours de frappe (« 0002 ») ou d'avant le calendrier grégorien */
+      if (!v || +v[1] < 1583) return;
+      choisirDate(new Date(+v[1], +v[2] - 1, +v[3]));
+    });
+    $('contenu-propre').addEventListener('click', function (e) {
+      if (e.target.id !== 'retour-aujourdhui') return;
+      choisirDate(null);
+      $('choix-date-messe').value = dateIso(new Date());
+      $('choix-date-messe').focus();   // le bouton vient de disparaître
+    });
   }
 
   function rendreListe(avis) {
     var h = '<h2 id="titre-propre" class="titre-vue">Propre de la messe<small lang="la">Próprium Missæ</small></h2>';
     if (avis) h += '<p class="avis-propre">' + avis + '</p>';
-    var r = ordoDuJour();
+    var r = ordoDuJour(dateChoisie);
     if (r) {
       h += '<section class="messe-du-jour" aria-labelledby="titre-messe-du-jour">' +
-        '<h3 id="titre-messe-du-jour" class="titre-partie-messe">Messe du jour</h3>' +
-        '<p>' + echapper(r.dateTexte) + ' : ' + echapper(r.nom) + '.</p>';
-      if (!r.messe) {
-        h += '<p>Pas de messe ce jour.</p>';
-      } else {
-        var enLigne = r.messes.filter(function (c) { return MESSES[c]; });
-        if (enLigne.length) {
-          h += '<ul class="liste-messes">' + enLigne.map(function (c) { return '<li>' + lienMesse(c) + '</li>'; }).join('') + '</ul>';
-        }
-        if (enLigne.length < r.messes.length) {
-          h += '<p class="discret">' + (enLigne.length ? 'Les autres messes de ce jour ne sont' : 'La messe de ce jour n’est') + ' pas encore en ligne.</p>';
-        }
-      }
-      h += '</section>';
+        '<div class="tete-messe-du-jour"><h3 id="titre-messe-du-jour" class="titre-partie-messe">Messe du jour</h3>' +
+        '<div class="choix-date-messe"><button type="button" id="retour-aujourdhui"' + (dateChoisie ? '' : ' hidden') + '>Aujourd’hui</button>' +
+        '<input type="date" id="choix-date-messe" aria-label="Choisir une autre date" value="' + dateIso(dateChoisie || new Date()) + '"></div></div>' +
+        '<div id="jour-choisi" aria-live="polite">' + rendreJour(r) + '</div></section>';
     }
     h += '<h3 class="titre-partie-messe" id="propre-liste">Messes en ligne</h3>';
     PROPRE.forEach(function (g) {
@@ -699,6 +738,7 @@
   rendreOrdinaire();
   brancherReglages();
   brancherFenetre();
+  brancherDate();
   appliquerAffichage();
   afficherVue();
   window.addEventListener('hashchange', afficherVue);

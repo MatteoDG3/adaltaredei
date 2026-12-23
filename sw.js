@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '1b0096ecd779';
+const VERSION = '08149e783307';
 const FICHIERS = [
   ['./ceremonial.html', 'bcd5520ce8c3'],
   ['./chants.html', 'e93ae73b2f8a'],
@@ -40,7 +40,7 @@ const FICHIERS = [
   ['./css/commun.css', 'e900a9c99768'],
   ['./css/gregorien.css', '9b69e9415f94'],
   ['./css/installer.css', 'ee70441d68d5'],
-  ['./css/missel.css', 'bbe2b1249ed9'],
+  ['./css/missel.css', 'c2c8e97896f1'],
   ['./css/ordo.css', '94e0f7532d58'],
   ['./css/polyphonie.css', 'b8032350dd8f'],
   ['./css/prieres.css', '88d26b5aaa25'],
@@ -99,7 +99,7 @@ const FICHIERS = [
   ['./js/gregorien/prieres.js', '8bae32847e50'],
   ['./js/lecteur-polyphonique.js', '9402171524a8'],
   ['./js/menu.js', 'de74bc2aea58'],
-  ['./js/missel.js', 'ad89ec4135ca'],
+  ['./js/missel.js', 'b4a38d20169f'],
   ['./js/ordo/index-missel.js', '6e463f14d8ff'],
   ['./js/ordo/ordo.js', 'd28fc23e3144'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],

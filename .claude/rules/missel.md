@@ -29,7 +29,7 @@ Deux vues, partagées par un bouton :
 | 4 | textes rédigés : aspersion, prières léonines, préfaces | validée le 20/12 ; préfaces chrismale, des Saints et de la Dédicace ajoutées le 22/12 (M12 à M14) |
 | 5 | collationnement, unité du style, impression, `dist/missel.html`, activation dans la navigation et sur l'accueil | validée et publiée le 20/12 |
 
-Propre de la messe (prompt du 20/12) : phase 1, codes de l'Ordo ; phase 2, Ordinaire et préfaces relus sur le Missel de 1962 (publiées le 20/12) ; phase 3, vue Propre, index et liens de l'Ordo, pilote de huit messes et du commun des docteurs (publiée le 20/12) ; phase 4, lot 1, 25 messes et quatre communs (publiée le 21/12) ; phase 5, lot 2, 25 messes dont les vingt votives (publiée le 21/12) ; lot exceptionnel, étape A, 20 messes (écrite le 23/12) ; ensuite un lot par phase.
+Propre de la messe (prompt du 20/12) : phase 1, codes de l'Ordo ; phase 2, Ordinaire et préfaces relus sur le Missel de 1962 (publiées le 20/12) ; phase 3, vue Propre, index et liens de l'Ordo, pilote de huit messes et du commun des docteurs (publiée le 20/12) ; phase 4, lot 1, 25 messes et quatre communs (publiée le 21/12) ; phase 5, lot 2, 25 messes dont les vingt votives (publiée le 21/12) ; lot exceptionnel, étape A, 20 messes (publiée le 23/12) ; ensuite un lot par phase.
 
 Une phase par échange, validée par l'utilisateur. Section activée en phase 5 : liens dans la navigation de toutes les pages et dans la liste des sections de l'accueil.
 
@@ -202,7 +202,7 @@ Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconn
 - Paroles de la consécration en capitales, comme dans la source.
 - Au rechargement, la page va elle-même à l'ancre de l'adresse (le contenu est construit par le script), puis y retourne une fois la police chargée.
 - Impression A4 : textes en regard, rubriques en rouge avec un signe lisible en noir et blanc, sans réglages ni sommaire.
-- Vue Propre : réglages dans la même colonne, sans la forme de messe (sans effet sur le propre) ; sommaire des pièces de la messe, ou des groupes de la liste. Titre de la messe (français, latin en dessous), station, avis sur les traductions, rubrique générale, puis les pièces sous leur titre (français et latin), référence en italique, titre de la lecture, texte en regard ; préface : lien vers son texte à l'Ordinaire ; *Communicantes* : lien « Suite à l'Ordinaire » ; liens vers l'Ordinaire et la liste en fin de messe. Liste : messe du jour (date, nom, liens ; « pas encore en ligne » sinon), puis les six groupes.
+- Vue Propre : réglages dans la même colonne, sans la forme de messe (sans effet sur le propre) ; sommaire des pièces de la messe, ou des groupes de la liste. Titre de la messe (français, latin en dessous), station, avis sur les traductions, rubrique générale, puis les pièces sous leur titre (français et latin), référence en italique, titre de la lecture, texte en regard ; préface : lien vers son texte à l'Ordinaire ; *Communicantes* : lien « Suite à l'Ordinaire » ; liens vers l'Ordinaire et la liste en fin de messe. Liste : messe du jour (date, nom, liens ; « pas encore en ligne » sinon), avec un champ de date à côté du titre (demande de l'utilisateur, 23/12/2026) : aujourd'hui à l'ouverture, bouton « Aujourd'hui » dès qu'un autre jour est choisi, date gardée jusqu'au rechargement et sans effet sur les emplacements « … du jour » de l'Ordinaire ; puis les six groupes.
 
 ## Points « à vérifier »
 

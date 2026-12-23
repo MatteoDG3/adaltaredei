@@ -1010,6 +1010,48 @@ div.fenetre {
 /* Messe du jour et liste des messes en ligne */
 .avis-propre { margin: var(--espace-3) 0; font-style: italic; }
 .messe-du-jour { margin: var(--espace-4) 0; }
+/* Titre et choix de la date sur une ligne, au-dessus du même filet rouge */
+.tete-messe-du-jour {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--espace-3);
+  padding-bottom: var(--espace-1);
+  border-bottom: 1px solid var(--rouge);
+  margin-bottom: var(--espace-3);
+}
+.tete-messe-du-jour .titre-partie-messe { margin: 0; padding: 0; border: 0; }
+.choix-date-messe { display: flex; align-items: center; margin-left: auto; font-size: var(--taille-petite); }
+.choix-date-messe input {
+  min-height: var(--cible-tactile);
+  padding: 0 var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+  color-scheme: light;
+}
+:root[data-theme="sombre"] .choix-date-messe input { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) .choix-date-messe input { color-scheme: dark; }
+}
+.choix-date-messe button {
+  min-height: var(--cible-tactile);
+  padding: 0 var(--espace-2);
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  font-style: italic;
+  cursor: pointer;
+}
+.choix-date-messe button:hover { color: var(--encre); text-decoration: underline; text-decoration-color: var(--rouge); }
+/* Téléphone : le champ reste à côté du titre, « Aujourd'hui » passe dessous */
+@media (max-width: 767px) {
+  .choix-date-messe { display: contents; }
+  .choix-date-messe input { font-size: var(--taille-petite); }
+  .choix-date-messe button { order: 1; margin-left: auto; padding-right: 0; font-size: var(--taille-petite); }
+}
 .titre-groupe {
   margin: var(--espace-4) 0 var(--espace-1);
   font-size: 1em;
@@ -1101,7 +1143,7 @@ div.fenetre {
 @media print {
   @page { size: A4; margin: 15mm 16mm; }
   body { font-size: 10.5pt; }
-  .colonne-missel, .choix-vue, .lien-rubrique, .propre .discret, .liens-propre, .fenetre-piece { display: none !important; }
+  .colonne-missel, .choix-vue, .lien-rubrique, .propre .discret, .liens-propre, .fenetre-piece, .choix-date-messe { display: none !important; }
   .tete-missel { padding: 0 0 var(--espace-2); }
   .texte-missel { padding: 0; max-width: none; }
   /* Toujours le latin et le français en regard */
@@ -16387,33 +16429,72 @@ transcriber: Andrew Hinkley;`,
 
   var AVIS_PROPRE = '<p class="avis-traduction discret">Texte latin du Missel romain de 1962. Épîtres et évangiles : traduction de l’abbé Fillion, ajustée au texte du Missel. Rubriques en rouge.</p>';
 
-  /* Messes du jour d'après l'Ordo (js/ordo/ordo.js), si la page le charge */
-  function ordoDuJour() {
+  /* Messes d'un jour (aujourd'hui par défaut) d'après l'Ordo
+     (js/ordo/ordo.js), si la page le charge */
+  function ordoDuJour(date) {
     if (typeof Ordo === 'undefined') return null;
-    var d = new Date();
+    var d = date || new Date();
     return Ordo.jour(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+
+  /* Date choisie à côté de « Messe du jour » ; null : aujourd'hui. Gardée
+     jusqu'au rechargement, pour retrouver ce jour en revenant d'une messe.
+     L'Ordinaire (« Introït du jour ») n'en dépend pas. */
+  var dateChoisie = null;
+
+  /* Date au format du champ : AAAA-MM-JJ */
+  function dateIso(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  /* Le jour choisi : date, nom, puis les messes en ligne */
+  function rendreJour(r) {
+    var h = '<p>' + echapper(r.dateTexte) + ' : ' + echapper(r.nom) + '.</p>';
+    if (!r.messe) return h + '<p>Pas de messe ce jour.</p>';
+    var enLigne = r.messes.filter(function (c) { return MESSES[c]; });
+    if (enLigne.length) {
+      h += '<ul class="liste-messes">' + enLigne.map(function (c) { return '<li>' + lienMesse(c) + '</li>'; }).join('') + '</ul>';
+    }
+    if (enLigne.length < r.messes.length) {
+      h += '<p class="discret">' + (enLigne.length ? 'Les autres messes de ce jour ne sont' : 'La messe de ce jour n’est') + ' pas encore en ligne.</p>';
+    }
+    return h;
+  }
+
+  /* Change de jour sans reconstruire la liste : le champ garde le focus */
+  function choisirDate(d) {
+    dateChoisie = d && dateIso(d) !== dateIso(new Date()) ? d : null;
+    $('jour-choisi').innerHTML = rendreJour(ordoDuJour(dateChoisie));
+    $('retour-aujourdhui').hidden = !dateChoisie;
+  }
+
+  function brancherDate() {
+    $('contenu-propre').addEventListener('change', function (e) {
+      if (e.target.id !== 'choix-date-messe') return;
+      if (!e.target.value) { choisirDate(null); return; }   // champ effacé
+      var v = /^(\d{4})-(\d{2})-(\d{2})$/.exec(e.target.value);
+      /* Année en cours de frappe (« 0002 ») ou d'avant le calendrier grégorien */
+      if (!v || +v[1] < 1583) return;
+      choisirDate(new Date(+v[1], +v[2] - 1, +v[3]));
+    });
+    $('contenu-propre').addEventListener('click', function (e) {
+      if (e.target.id !== 'retour-aujourdhui') return;
+      choisirDate(null);
+      $('choix-date-messe').value = dateIso(new Date());
+      $('choix-date-messe').focus();   // le bouton vient de disparaître
+    });
   }
 
   function rendreListe(avis) {
     var h = '<h2 id="titre-propre" class="titre-vue">Propre de la messe<small lang="la">Próprium Missæ</small></h2>';
     if (avis) h += '<p class="avis-propre">' + avis + '</p>';
-    var r = ordoDuJour();
+    var r = ordoDuJour(dateChoisie);
     if (r) {
       h += '<section class="messe-du-jour" aria-labelledby="titre-messe-du-jour">' +
-        '<h3 id="titre-messe-du-jour" class="titre-partie-messe">Messe du jour</h3>' +
-        '<p>' + echapper(r.dateTexte) + ' : ' + echapper(r.nom) + '.</p>';
-      if (!r.messe) {
-        h += '<p>Pas de messe ce jour.</p>';
-      } else {
-        var enLigne = r.messes.filter(function (c) { return MESSES[c]; });
-        if (enLigne.length) {
-          h += '<ul class="liste-messes">' + enLigne.map(function (c) { return '<li>' + lienMesse(c) + '</li>'; }).join('') + '</ul>';
-        }
-        if (enLigne.length < r.messes.length) {
-          h += '<p class="discret">' + (enLigne.length ? 'Les autres messes de ce jour ne sont' : 'La messe de ce jour n’est') + ' pas encore en ligne.</p>';
-        }
-      }
-      h += '</section>';
+        '<div class="tete-messe-du-jour"><h3 id="titre-messe-du-jour" class="titre-partie-messe">Messe du jour</h3>' +
+        '<div class="choix-date-messe"><button type="button" id="retour-aujourdhui"' + (dateChoisie ? '' : ' hidden') + '>Aujourd’hui</button>' +
+        '<input type="date" id="choix-date-messe" aria-label="Choisir une autre date" value="' + dateIso(dateChoisie || new Date()) + '"></div></div>' +
+        '<div id="jour-choisi" aria-live="polite">' + rendreJour(r) + '</div></section>';
     }
     h += '<h3 class="titre-partie-messe" id="propre-liste">Messes en ligne</h3>';
     PROPRE.forEach(function (g) {
@@ -16672,6 +16753,7 @@ transcriber: Andrew Hinkley;`,
   rendreOrdinaire();
   brancherReglages();
   brancherFenetre();
+  brancherDate();
   appliquerAffichage();
   afficherVue();
   window.addEventListener('hashchange', afficherVue);

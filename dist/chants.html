@@ -1011,6 +1011,48 @@ div.fenetre {
 /* Messe du jour et liste des messes en ligne */
 .avis-propre { margin: var(--espace-3) 0; font-style: italic; }
 .messe-du-jour { margin: var(--espace-4) 0; }
+/* Titre et choix de la date sur une ligne, au-dessus du même filet rouge */
+.tete-messe-du-jour {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--espace-3);
+  padding-bottom: var(--espace-1);
+  border-bottom: 1px solid var(--rouge);
+  margin-bottom: var(--espace-3);
+}
+.tete-messe-du-jour .titre-partie-messe { margin: 0; padding: 0; border: 0; }
+.choix-date-messe { display: flex; align-items: center; margin-left: auto; font-size: var(--taille-petite); }
+.choix-date-messe input {
+  min-height: var(--cible-tactile);
+  padding: 0 var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+  color-scheme: light;
+}
+:root[data-theme="sombre"] .choix-date-messe input { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) .choix-date-messe input { color-scheme: dark; }
+}
+.choix-date-messe button {
+  min-height: var(--cible-tactile);
+  padding: 0 var(--espace-2);
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  font-style: italic;
+  cursor: pointer;
+}
+.choix-date-messe button:hover { color: var(--encre); text-decoration: underline; text-decoration-color: var(--rouge); }
+/* Téléphone : le champ reste à côté du titre, « Aujourd'hui » passe dessous */
+@media (max-width: 767px) {
+  .choix-date-messe { display: contents; }
+  .choix-date-messe input { font-size: var(--taille-petite); }
+  .choix-date-messe button { order: 1; margin-left: auto; padding-right: 0; font-size: var(--taille-petite); }
+}
 .titre-groupe {
   margin: var(--espace-4) 0 var(--espace-1);
   font-size: 1em;
@@ -1102,7 +1144,7 @@ div.fenetre {
 @media print {
   @page { size: A4; margin: 15mm 16mm; }
   body { font-size: 10.5pt; }
-  .colonne-missel, .choix-vue, .lien-rubrique, .propre .discret, .liens-propre, .fenetre-piece { display: none !important; }
+  .colonne-missel, .choix-vue, .lien-rubrique, .propre .discret, .liens-propre, .fenetre-piece, .choix-date-messe { display: none !important; }
   .tete-missel { padding: 0 0 var(--espace-2); }
   .texte-missel { padding: 0; max-width: none; }
   /* Toujours le latin et le français en regard */
