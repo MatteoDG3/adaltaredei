@@ -44,7 +44,9 @@
    partir d'elle ; pendant la lecture, un toucher n'importe où sur une
    partition arrête tout (son coupé, surlignage effacé, retour au début) ;
    de même à la fin de la pièce. Les notes jouées sont en rouge ; la page
-   défile quand leur ligne sort de l'écran. Clavier : la zone se focalise,
+   défile quand leur ligne sort de l'écran, jusqu'à ce que le visiteur défile
+   lui-même : un bouton « Revenir au passage joué » rétablit alors le suivi.
+   Clavier : la zone se focalise,
    Entrée ou Espace lit depuis le début ou arrête.
 
    Son : synthèse par la Web Audio API (aucun fichier, aucune requête), le
@@ -59,7 +61,7 @@ var LecteurPolyphonique = (function () {
   /* ---------------------------------------------------------------------
      Réglages
      --------------------------------------------------------------------- */
-  var VOLUME = 0.3;             // volume général
+  var VOLUME = 0.9;             // volume général, partagé entre les voix : au-dessous de 1, sans saturation
   var AVANCE = 0.25;            // notes préparées à l'avance (s)
   var PAS_BOUCLE = 60;          // intervalle de la boucle de préparation (ms)
   var DISTANCE_X = 30;          // distance horizontale maximale entre le doigt et la note (px)
@@ -159,6 +161,83 @@ var LecteurPolyphonique = (function () {
   }
 
   /* ---------------------------------------------------------------------
+     Suivi de la lecture : la page défile avec la note jouée. Un défilement
+     du visiteur (molette, doigt, clavier, barre de défilement) le suspend et
+     fait paraître le bouton « Revenir au passage joué », qui le rétablit ;
+     une nouvelle lecture le rétablit aussi.
+     --------------------------------------------------------------------- */
+  var suivi = (function () {
+    var actif = true, bouton = null;
+    // Un défilement compte comme celui du visiteur jusqu'à cet instant (ms) :
+    // ceux de la lecture ou d'une mise en page ne suivent aucun geste
+    var geste = 0;
+    var TOUCHES = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
+
+    function noter(ms) { geste = Date.now() + ms; }
+    function dansUnChamp(e) { return /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || ''); }
+    var discret = { passive: true };
+    window.addEventListener('wheel', function (e) { if (!e.ctrlKey) noter(1000); }, discret);
+    window.addEventListener('touchmove', function (e) { if (!dansUnChamp(e)) noter(1000); }, discret);
+    window.addEventListener('keydown', function (e) {
+      if (TOUCHES.indexOf(e.key) !== -1 && !dansUnChamp(e)) noter(1000);
+    });
+    // Barre de défilement tenue, ou clic du milieu : jusqu'au relâchement
+    window.addEventListener('mousedown', function (e) {
+      if (e.button === 1 || e.target === document.documentElement) geste = Infinity;
+    });
+    window.addEventListener('mouseup', function () { if (geste === Infinity) noter(300); });
+    window.addEventListener('scroll', function () {
+      if (!enCours || !actif || Date.now() > geste) return;
+      actif = false;
+      montrer(true);
+    }, discret);
+
+    function montrer(oui) {
+      if (!bouton) {
+        if (!oui) return;
+        bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.className = 'bouton bouton-suivi-polyphonique';
+        bouton.textContent = 'Revenir au passage joué';
+        bouton.addEventListener('click', function () {
+          if (!enCours) return;
+          retablir();
+          enCours.recentrer();
+        });
+        document.body.appendChild(bouton);
+      }
+      bouton.hidden = !oui;
+    }
+    function retablir() { actif = true; geste = 0; montrer(false); }
+
+    return {
+      actif: function () { return actif; },
+      retablir: retablir,       // au début et à la fin d'une lecture
+      // Met le milieu d'un rectangle (coordonnées de l'écran) au milieu de l'écran
+      centrer: function (r) {
+        var haut = window.innerHeight || document.documentElement.clientHeight;
+        var doux = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        window.scrollTo({ top: window.pageYOffset + (r.top + r.bottom) / 2 - haut / 2, behavior: doux ? 'smooth' : 'auto' });
+      },
+      horsEcran: function (r) {
+        return r.top < 0 || r.bottom > (window.innerHeight || document.documentElement.clientHeight);
+      }
+    };
+  })();
+
+  /* Notes qui sonnent ensemble, au plus : celles qui commencent et celles
+     qui durent encore (le volume se partage entre elles, sans saturer) */
+  function voixEnsemble(evenements, parRonde) {
+    var tenues = [], plus = 1;
+    evenements.forEach(function (e) {
+      tenues = tenues.filter(function (fin) { return fin > e.temps + 0.01; });
+      e.notes.forEach(function (n) { tenues.push(e.temps + n.duree * parRonde); });
+      plus = Math.max(plus, tenues.length);
+    });
+    return plus;
+  }
+
+  /* ---------------------------------------------------------------------
      Lecteur d'une pièce
      --------------------------------------------------------------------- */
   function Lecteur(zone, options) {
@@ -179,6 +258,7 @@ var LecteurPolyphonique = (function () {
     this.boucle = 0;
     this.surlignes = [];
     this.ligne = null;
+    this.repere = [];         // dernières notes surlignées (bouton du suivi)
     this.voix = 1;            // voix qui sonnent ensemble, au plus
   }
 
@@ -188,9 +268,7 @@ var LecteurPolyphonique = (function () {
     this.evenements = d.evenements;
     this.parRonde = d.parRonde;
     this.fin = d.fin;
-    var voix = 1;
-    d.evenements.forEach(function (e) { voix = Math.max(voix, e.notes.length); });
-    this.voix = voix;
+    this.voix = voixEnsemble(d.evenements, d.parRonde);
   };
 
   /* Facteur des durées : tempo de la partition / tempo choisi */
@@ -235,6 +313,7 @@ var LecteurPolyphonique = (function () {
     this.identifiant++;
     this.lecture = true;
     enCours = this;
+    suivi.retablir();
     this.index = depuis;
     this.zone.classList.add('en-lecture');
     // Son suspendu jusqu'au premier toucher : repris ici (pendant le
@@ -314,6 +393,7 @@ var LecteurPolyphonique = (function () {
     this.index = 0;
     this.zone.classList.remove('en-lecture');
     this.surligner(null);
+    suivi.retablir();
   };
 
   /* Notes de l'instant en rouge ; la page défile si leur ligne sort de
@@ -321,18 +401,22 @@ var LecteurPolyphonique = (function () {
   Lecteur.prototype.surligner = function (evenement) {
     this.surlignes.forEach(function (el) { el.classList.remove('note-jouee'); });
     this.surlignes = [];
-    if (!evenement) { this.ligne = null; return; }
+    if (!evenement) { this.ligne = null; this.repere = []; return; }
     // Un silence n'efface pas le rouge de la note précédente qui dure encore
     this.surlignes = evenement.elements.filter(function (el) { return document.body.contains(el); });
     this.surlignes.forEach(function (el) { el.classList.add('note-jouee'); });
-    if (!this.surlignes.length || evenement.ligne === this.ligne) return;
+    if (!this.surlignes.length) return;
+    this.repere = this.surlignes;
+    if (evenement.ligne === this.ligne) return;
     this.ligne = evenement.ligne;
     var r = rectangle(this.surlignes);
-    var haut = window.innerHeight || document.documentElement.clientHeight;
-    if (r && (r.top < 0 || r.bottom > haut)) {
-      var doux = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      window.scrollTo({ top: window.pageYOffset + (r.top + r.bottom) / 2 - haut / 2, behavior: doux ? 'smooth' : 'auto' });
-    }
+    if (r && suivi.actif() && suivi.horsEcran(r)) suivi.centrer(r);
+  };
+
+  /* Notes jouées remises au milieu de l'écran */
+  Lecteur.prototype.recentrer = function () {
+    var r = rectangle(this.repere);
+    if (r) suivi.centrer(r);
   };
 
   /* Rectangle qui contient des éléments (coordonnées de l'écran) */

@@ -141,11 +141,25 @@
 .boutons-octave .bouton[disabled] { cursor: default; color: var(--encre-douce); border-color: var(--filet); }
 .etat-octave-gregorienne { font-style: italic; color: var(--encre-douce); }
 
+/* Suivi suspendu par le visiteur : bouton en bas de l’écran, tant que la
+   lecture dure ; sous le menu plein écran du téléphone (z-index 20) */
+.bouton-suivi-gregorien {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--espace-3) + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-color: var(--encre);
+  background: var(--papier);
+}
+.bouton-suivi-gregorien[hidden] { display: none; }
+
 /* Impression : l'affichage « Grégorien » s'imprime tel quel (pièces et
    rubriques), coupure possible entre deux lignes de portée */
 @media print {
   .piece-gregorienne svg { break-inside: avoid; }
   .piece-gregorienne use.note-jouee { fill: var(--encre); }
-  .lecture-gregorienne { display: none !important; }
+  .lecture-gregorienne, .bouton-suivi-gregorien { display: none !important; }
   .affichage-gregorien .a-piece-gregorienne { break-inside: auto; }
 }

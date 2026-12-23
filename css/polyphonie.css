@@ -106,8 +106,22 @@
 .etat-octave-polyphonique { font-style: italic; color: var(--encre-douce); }
 .valeur-tempo-polyphonique { font-style: italic; min-width: 8em; }
 
+/* Suivi suspendu par le visiteur : bouton en bas de l’écran, tant que la
+   lecture dure ; sous le menu plein écran du téléphone (z-index 20) */
+.bouton-suivi-polyphonique {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--espace-3) + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-color: var(--encre);
+  background: var(--papier);
+}
+.bouton-suivi-polyphonique[hidden] { display: none; }
+
 @media print {
-  .lecture-polyphonique { display: none !important; }
+  .lecture-polyphonique, .bouton-suivi-polyphonique { display: none !important; }
   .partition-polyphonique { color: #000; }
   .partition-polyphonique .note-jouee,
   .partition-polyphonique .note-jouee path { color: inherit; fill: currentColor; }

@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'a2e1221abbfb';
+const VERSION = '3849809c7147';
 const FICHIERS = [
   ['./ceremonial.html', '4770e6a3c0ff'],
   ['./chants.html', '228e844413b2'],
@@ -38,11 +38,11 @@ const FICHIERS = [
   ['./css/ceremonial.css', '28f67cecf887'],
   ['./css/chants.css', 'e2e98272c39b'],
   ['./css/commun.css', '18eb89bf22d0'],
-  ['./css/gregorien.css', 'e40a7ef75777'],
+  ['./css/gregorien.css', 'b7366de999b3'],
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', 'fbcaf8ae55ba'],
   ['./css/ordo.css', '94e0f7532d58'],
-  ['./css/polyphonie.css', 'fb9d45988d20'],
+  ['./css/polyphonie.css', 'b8032350dd8f'],
   ['./css/prieres.css', 'd390fa248e94'],
   ['./css/proposer.css', 'be1552ae707b'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
@@ -59,7 +59,7 @@ const FICHIERS = [
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
   ['./js/app.js', '0fe28a3e68e5'],
   ['./js/application.js', '202fdd32a9b3'],
-  ['./js/chant-player.js', '70ab70a3b6be'],
+  ['./js/chant-player.js', '482b95c01c3a'],
   ['./js/chants.js', '99db061a23a7'],
   ['./js/chants/autres.js', '7603e37a15de'],
   ['./js/chants/chants.js', '0ce5aeb0e8e5'],
@@ -92,7 +92,7 @@ const FICHIERS = [
   ['./js/gregorien.js', 'e4216e24435f'],
   ['./js/gregorien/chants.js', '749f17725e22'],
   ['./js/gregorien/prieres.js', 'aeb4d7e5c766'],
-  ['./js/lecteur-polyphonique.js', '9947752bd78c'],
+  ['./js/lecteur-polyphonique.js', '30264e79b466'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', 'd2ea52a510fd'],
   ['./js/ordo/index-missel.js', '62da68cac7a7'],
