@@ -178,17 +178,22 @@
 
     // 2. Coupures, communes à toutes les voix (sans quoi les portées d'une
     //    ligne ne porteraient pas les mêmes mesures) : pour chaque unité, la
-    //    voix la plus chargée décide
+    //    voix la plus chargée décide ; après une double barre (fin du refrain
+    //    ou des couplets), la partie suivante commence une nouvelle ligne
     var total = Math.max.apply(null, voix.map(function (v) { return v.unites.length; }).concat(0));
-    var debuts = [], mesures = 0, signes = 0;
+    var debuts = [], mesures = 0, signes = 0, finPartie = false;
     for (var i = 0; i < total; i++) {
-      var m = 0, sg = 0;
+      var m = 0, sg = 0, doubleBarre = false;
       voix.forEach(function (v) {
         var u = v.unites[i];
-        if (u) { m = Math.max(m, u.mesures); sg = Math.max(sg, u.signes); }
+        if (u) {
+          m = Math.max(m, u.mesures); sg = Math.max(sg, u.signes);
+          if (/(\|\||\|\])\s*$/.test(u.musique)) doubleBarre = true;
+        }
       });
-      if (i === 0 || mesures + m > n || signes + sg > maxNotes) { debuts.push(i); mesures = 0; signes = 0; }
+      if (i === 0 || finPartie || mesures + m > n || signes + sg > maxNotes) { debuts.push(i); mesures = 0; signes = 0; }
       mesures += m; signes += sg;
+      finPartie = doubleBarre;
     }
 
     // 3. Écriture : notes réunies avec notes, couplet avec couplet ; un

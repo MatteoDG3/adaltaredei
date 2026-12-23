@@ -44,6 +44,23 @@ var CHANTS_AUTRES = {
       ]
     },
     {
+      id: 'anima-christi',
+      groupe: 'Saint-Sacrement',
+      la: 'Anima Christi',
+      fr: 'Âme du Christ',
+      elements: [
+        { type: 'partition', piece: 'anima-christi' }
+      ]
+    },
+    {
+      id: 'chez-nous-soyez-reine',
+      groupe: 'Sainte Vierge',
+      fr: 'Chez nous soyez Reine',
+      elements: [
+        { type: 'partition', piece: 'chez-nous-soyez-reine' }
+      ]
+    },
+    {
       id: 'je-mets-ma-confiance',
       groupe: 'Sainte Vierge',
       fr: 'Je mets ma confiance',

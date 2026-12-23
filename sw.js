@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'c8c615a07f82';
+const VERSION = '57bcd190e21d';
 const FICHIERS = [
   ['./ceremonial.html', '4770e6a3c0ff'],
   ['./chants.html', '228e844413b2'],
@@ -61,7 +61,7 @@ const FICHIERS = [
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/chant-player.js', '70ab70a3b6be'],
   ['./js/chants.js', '99db061a23a7'],
-  ['./js/chants/autres.js', '84bb25fda4bd'],
+  ['./js/chants/autres.js', 'b6b7a8514a61'],
   ['./js/chants/chants.js', '0ce5aeb0e8e5'],
   ['./js/chants/gregoriens.js', 'ff31993295e3'],
   ['./js/chants/kyriale.js', 'b4bdbab383be'],
@@ -99,8 +99,8 @@ const FICHIERS = [
   ['./js/ordo/ordo.js', 'd28fc23e3144'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
-  ['./js/polyphonie.js', '7f02797974e7'],
-  ['./js/polyphonie/chants.js', 'aa6c60d73da8'],
+  ['./js/polyphonie.js', 'b37737a9cc6b'],
+  ['./js/polyphonie/chants.js', 'f0d88655b6f7'],
   ['./js/prieres.js', '79be1e77fd66'],
   ['./js/prieres/benedictions.js', '80d8b3a84c26'],
   ['./js/prieres/communion.js', '53bb9faa0732'],
