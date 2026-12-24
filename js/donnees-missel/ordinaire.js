@@ -1639,7 +1639,7 @@ var MISSEL_ORDINAIRE = (function () {
           fr: 'Sainte Marie, Mère de Dieu, priez pour nous, pécheurs, maintenant et à l’heure de notre mort. Ainsi soit-il.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { id: 'salve-regina', type: 'texte', qui: 'tous', formes: ['basse'], voix: 'haute',
-          la: 'Salve, Regína, Mater misericórdiæ, vita, dulcédo et spes nostra, salve. Ad te clamámus, éxsules fílii Evæ. Ad te suspirámus geméntes et flentes in hac lacrimárum valle. Eia ergo, advocáta nostra, illos tuos misericórdes óculos ad nos convérte. Et Iesum, benedíctum fructum ventris tui, nobis post hoc exsílium osténde. O clemens, o pia, o dulcis Virgo María.',
+          la: 'Salve, Regína, Mater misericórdiæ, vita, dulcédo et spes nostra, salve. Ad te clamámus, éxsules fílii Hevæ. Ad te suspirámus geméntes et flentes in hac lacrimárum valle. Eia ergo, advocáta nostra, illos tuos misericórdes óculos ad nos convérte. Et Iesum, benedíctum fructum ventris tui, nobis post hoc exsílium osténde. O clemens, o pia, o dulcis Virgo María.',
           fr: 'Salut, ô Reine, Mère de miséricorde, notre vie, notre douceur et notre espérance, salut. Vers vous nous crions, enfants d’Ève exilés. Vers vous nous soupirons, gémissant et pleurant dans cette vallée de larmes. Ô vous, notre avocate, tournez vers nous vos regards miséricordieux. Et, après cet exil, montrez-nous Jésus, le fruit béni de vos entrailles. Ô clémente, ô miséricordieuse, ô douce Vierge Marie.',
           niveau: 'rubrique', origine_texte: 'claude' },
         { id: 'ora-pro-nobis', type: 'texte', qui: 'pretre', signe: 'versicule', formes: ['basse'], voix: 'haute',

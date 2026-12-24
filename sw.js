@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '02983a635320';
+const VERSION = 'd5fbc8bae0d1';
 const FICHIERS = [
   ['./ceremonial.html', 'bcd5520ce8c3'],
   ['./chants.html', 'e93ae73b2f8a'],
@@ -68,7 +68,7 @@ const FICHIERS = [
   ['./js/chants/kyriale.js', 'b4bdbab383be'],
   ['./js/chants/paroles.js', 'f6e0663274d6'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
-  ['./js/donnees-missel/ordinaire.js', '1e0ba691abd3'],
+  ['./js/donnees-missel/ordinaire.js', '4456c33af1f3'],
   ['./js/donnees-missel/prefaces.js', '726ccc4bf3b3'],
   ['./js/donnees-missel/propre-communs.js', '917edc5db2ec'],
   ['./js/donnees-missel/propre-defunts.js', '010c8cd708ea'],
@@ -88,7 +88,7 @@ const FICHIERS = [
   ['./js/donnees/aspersion.js', '14be4e1ff02f'],
   ['./js/donnees/basse.js', 'a86a488482a0'],
   ['./js/donnees/chantee.js', 'c353d6475d36'],
-  ['./js/donnees/commun.js', '448322996031'],
+  ['./js/donnees/commun.js', '4accddbdffd8'],
   ['./js/donnees/pontificale.js', 'df0a968f24a3'],
   ['./js/donnees/solennelle.js', '37bc83607c32'],
   ['./js/envoi.js', '0f1794605ac7'],
