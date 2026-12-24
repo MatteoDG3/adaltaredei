@@ -17,13 +17,13 @@ Une session par étape, chacune validée par l'utilisateur avant la suivante.
 | Étape | Contenu | État |
 |---|---|---|
 | 1 | liste des réponses tirée du Missel, comparaison avec le Cérémonial, page avec le mode « Lire » | validée le 24/12 |
-| 2 | mode « S'exercer » : réponse cachée puis révélée, « Su » ou « À revoir » ; textes longs découpés par phrases ; progression gardée sur l'appareil, avec un bouton pour l'effacer | livrée le 24/12, à valider |
-| 3 | mode « Dérouler la messe » ; liens depuis le Cérémonial et le Missel | à faire |
+| 2 | mode « S'exercer » : réponse cachée puis révélée, « Su » ou « À revoir » ; textes longs découpés par phrases ; progression gardée sur l'appareil, avec un bouton pour l'effacer | validée le 24/12 |
+| 3 | mode « Dérouler la messe » : toutes les réponses d'une messe, une par une, sans aide ; liens depuis le Cérémonial et le Missel | validée le 24/12 |
 | 4 | contrôle automatique, règles définitives, accessibilité, hors ligne, relecture d'ensemble | à faire |
 
 ## Source unique
 
-- Le Missel est la seule source : `MISSEL_ORDINAIRE` (`js/donnees-missel/ordinaire.js`) et `MISSEL_CONCLUSIONS` (`conclusions.js`, pour l'*Amen* des oraisons). Aucun texte liturgique dans `js/reponses.js`, `js/reponses-exercice.js` ni `reponses.html` : une correction se fait dans le Missel.
+- Le Missel est la seule source : `MISSEL_ORDINAIRE` (`js/donnees-missel/ordinaire.js`) et `MISSEL_CONCLUSIONS` (`conclusions.js`, pour l'*Amen* des oraisons). Aucun texte liturgique dans `js/reponses.js`, `js/reponses-exercice.js`, `js/reponses-derouler.js` ni `reponses.html` : une correction se fait dans le Missel.
 - Les réponses du Cérémonial (`js/donnees/commun.js`) sont une autre liste, que la page ne lit pas. Leurs écarts avec le Missel sont tranchés par l'utilisateur.
 
 ## Choix
@@ -42,7 +42,7 @@ Une session par étape, chacune validée par l'utilisateur avant la suivante.
 | Épître, évangile | pas de phrase du prêtre : « À la fin de l'épître : », « À la fin de l'évangile : » (`FINS_DE_LECTURE`) |
 | Prières léonines | `peuple` devient « Servant, avec le peuple » ; `tous`, « Tous ensemble » |
 | *Confíteor* avant la communion des fidèles | sous la rubrique d'usage courant du Missel, reprise des trois réponses du bas de l'autel (`REPRISE`) |
-| Psaume 42 omis, octave de Pâques, *Benedicámus Dómino*, messes des défunts | toutes les formes sont données à leur place, chacune sous la rubrique du Missel |
+| Psaume 42 omis, octave de Pâques, *Benedicámus Dómino*, messes des défunts | « Lire » et « S'exercer » : toutes les formes à leur place, chacune sous la rubrique du Missel ; « Dérouler la messe » : la seule forme de la messe choisie |
 
 ## Format
 
@@ -50,7 +50,7 @@ Une session par étape, chacune validée par l'utilisateur avant la suivante.
 
 Un échange : `{ id, avant, pretre, entre, reponse, qui, usage, apres }`, décrit en tête de `js/reponses.js`. `id` est celui de la réponse dans le Missel (suivi de `-communion` pour une reprise ; `amen-collecte`, `amen-postcommunion` pour les oraisons) : unique, il sert de clé à la progression et ne change plus une fois publié.
 
-Ancres : `#lire`, `#reponses-<partie>` (partie du Missel sans `ordinaire-`) et `#reponse-<id>` ouvrent « Lire » ; `#exercer` (choix), `#exercer-messe` et `#exercer-<partie>` ouvrent « S'exercer ». Une partie inconnue ramène au choix.
+Ancres : `#lire`, `#reponses-<partie>` (partie du Missel sans `ordinaire-`) et `#reponse-<id>` ouvrent « Lire » ; `#exercer` (choix), `#exercer-messe` et `#exercer-<partie>` ouvrent « S'exercer » ; `#derouler` (choix de la messe) et `#derouler-messe` (messe en cours, reprise là où elle s'est arrêtée) ouvrent « Dérouler la messe ». Une partie inconnue ramène au choix.
 
 ## Mode « S'exercer » (`js/reponses-exercice.js`)
 
@@ -82,9 +82,49 @@ Chargé avant `js/reponses.js`, qui choisit le mode d'après l'adresse et appell
 
 **Accessibilité** : nouvel écran ou nouvelle question, focus sur le titre ; réponse révélée, focus sur le bloc « Réponse » (jamais sur « Su », qu'une touche maintenue déclencherait), dont le contenu est une zone `aria-live`. Boutons et liens d'au moins 44 px.
 
+## Mode « Dérouler la messe » (`js/reponses-derouler.js`)
+
+Chargé après `js/reponses-exercice.js`, dont il emploie la présentation (`ExerciceReponses.ecran`), et avant `js/reponses.js`. `DeroulerReponses.composer(parties, choix)` ne touche pas à la page et se lance sous Node.js.
+
+**Déroulement**
+- Tous les échanges de la messe choisie, dans l'ordre : une réponse identique revient à chacun de ses moments, un texte long est demandé en entier. « Trois fois » (*Ave María*, *Cor Iesu*) reste un seul échange, sous la rubrique qui le dit.
+- Avant la réponse : la phrase du prêtre seule ; à défaut, la dernière rubrique (« À la fin de l'épître : ») ; à défaut, l'échange précédent (*Salve Regína*, *Sancte Míchaël*). La réponse révélée, l'échange paraît entier, avec ses rubriques, comme dans « Lire ».
+- En tête : division de la messe, rang de la réponse (« réponse 27 sur 49 » : une place, jamais un score), titre de la partie. « Réponse précédente » à chaque écran, réponse de nouveau cachée ; aussi à la fin de la messe.
+
+**Messes** (`MESSES`) : une seule liste, plutôt que des cases à combiner, pour n'offrir que des messes dont les rubriques fixent tout.
+
+| Messe | Sans | Renvoi | Échanges |
+|---|---|---|---|
+| courante (par défaut) | — | *Ite, Missa est* | 49 |
+| du temps, du dimanche de la Passion au Jeudi saint | psaume 42 | *Ite, Missa est* | 44 |
+| de l'octave de Pâques | — | deux *allelúia* | 49 |
+| suivie d'une procession | bénédiction, dernier évangile, prières léonines | *Benedicámus Dómino* | 39 |
+| des défunts | psaume 42, bénédiction | *Requiéscant in pace* | 43 |
+| des défunts, suivie de l'absoute | de même, dernier évangile, prières léonines | *Requiéscant in pace* | 34 |
+
+- Source : rubriques de l'Ordinaire du Missel, contrôlées sur la couche de texte du Missel de 1962 (psaume 42, renvoi, bénédiction, dernier évangile). Le psaume 42 omis, l'antienne et *Ad Deum qui lætíficat* restent.
+- Deux cases : *Confíteor* avant la communion des fidèles (décoché : supprimé en 1962, usage courant ; trois échanges de plus) ; prières léonines (cochées ; case masquée quand une procession ou l'absoute suit).
+- Hors du réglage : points R01 et R02 de `A_VERIFIER.md` ; troisième messe de Noël, sans dernier évangile, pas proposée.
+
+**Lien avec la progression** : après la réponse, « À revoir » marque la réponse et passe à la suivante ; elle vient alors en tête de « S'exercer » (`ExerciceReponses.marquerARevoir`, comme « À revoir » de l'exercice : tous les moments de la réponse, texte long entier). « Réponse suivante » n'écrit rien dans la progression : dérouler ne rend jamais une réponse « sue ». Format de `ad-altare-dei-reponses` inchangé.
+
+**Messe en cours** : `localStorage`, clé `ad-altare-dei-derouler` :
+
+    { "version": 1, "messe": "courante", "confiteor": false, "leonines": true, "ici": "<id de l'échange>" }
+
+- `ici` : `''` sans messe commencée, `fin` quand elle est achevée. Un `id` ou un code de messe inconnu est ignoré. Écrite par « Commencer » et à chaque passage : changer les réglages sans commencer garde la messe en cours, proposée par « Reprendre : <partie> ». Stockage refusé : la place vaut jusqu'à la fermeture de la page, et la page le dit.
+
+**Accessibilité** : comme « S'exercer » ; le titre, qui reçoit le focus, est décrit par la phrase du prêtre (`aria-describedby`).
+
+## Liens vers la page
+
+- Cérémonial : « Apprendre ces réponses », en tête des « Réponses latines » des fiches de la messe basse seulement (`lienReponses`, `js/app.js`).
+- Missel : « Apprendre les réponses du servant », une fois, en tête de l'Ordinaire, en messe basse seulement (`rendreOrdinaire`, `js/missel.js`).
+- Les deux mènent à `reponses.html` (« Lire »). Produits par script, ils sont absents des fichiers uniques de `dist/` (attribut `data-fichier-unique`), où la page n'existe pas, et de l'impression (`.lien-reponses`).
+
 ## Interface
 
 - Composants de `css/missel.css` et `js/textes.js` réutilisés ; `css/reponses.css` n'ajoute que la distinction du prêtre et du servant, et la mise en page de l'exercice.
 - Celui qui parle se reconnaît sans la couleur : son nom, le signe ℣ ou ℟, et le filet vertical avec retrait devant ce que dit le servant.
-- Latin et français en regard dès 768 px, à la suite sur téléphone ; sommaire des parties, repliable sous 1024 px, masqué dans « S'exercer ».
+- Latin et français en regard dès 768 px, à la suite sur téléphone ; sommaire des parties, repliable sous 1024 px, masqué dans les deux autres modes. Sur téléphone, le bouton du troisième mode dit « Dérouler ».
 - Les `note` du Missel ne sont pas affichées.

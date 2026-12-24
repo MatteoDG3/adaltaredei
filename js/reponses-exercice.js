@@ -340,10 +340,11 @@ var ExerciceReponses = (function () {
   /* Place le focus sur un bloc et amène à l'écran ce bloc et ce qui le suit
      jusqu'aux boutons, sans jamais faire sortir le début du bloc */
   function montrer(bloc) {
+    var vue = bloc.closest('.vue');
     bloc.focus({ preventScroll: true });
     var marge = 16;
-    var haut = (bloc.closest('.question') && bloc.tagName === 'H2' ? zone : bloc).getBoundingClientRect().top - marge;
-    var actions = zone.querySelector('.actions') || bloc;
+    var haut = (bloc.closest('.question') && bloc.tagName === 'H2' ? vue : bloc).getBoundingClientRect().top - marge;
+    var actions = vue.querySelector('.actions') || bloc;
     var bas = actions.getBoundingClientRect().bottom + marge - window.innerHeight;
     if (haut < 0) window.scrollBy(0, haut);
     else if (bas > 0) window.scrollBy(0, Math.min(bas, haut));
@@ -531,10 +532,25 @@ var ExerciceReponses = (function () {
     return true;
   }
 
+  /* Pour le mode « Dérouler la messe » (js/reponses-derouler.js) : une
+     réponse manquée devient « à revoir », à tous ses moments, comme ici */
+  function marquerARevoir(id) {
+    var unite = toutes.filter(function (u) { return u.ids.indexOf(id) !== -1; })[0];
+    if (unite) noter({ unite: unite, passage: 0 }, false);
+  }
+  function resteARevoir() {
+    lireProgression();
+    return toutes.some(function (u) { return etat(u.ids) === A_REVOIR; });
+  }
+
   return {
     unites: unites,
     installer: installer,
     ouvrir: ouvrir,
+    marquerARevoir: marquerARevoir,
+    resteARevoir: resteARevoir,
+    /* Présentation partagée avec le mode « Dérouler la messe » */
+    ecran: { ecrire: ecrire, bouton: bouton, montrer: montrer, rappel: rendreRappel },
     montrerTitre: function () { montrer(zone.querySelector('h2')); }
   };
 })();

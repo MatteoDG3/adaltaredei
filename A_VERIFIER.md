@@ -1,6 +1,6 @@
 # Points à vérifier auprès d'un cérémoniaire
 
-Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel ; P : application ; Q : Prières ; G : partitions grégoriennes) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
+Chaque point porte un numéro (V : Cérémonial et Ordo ; M : Missel ; P : application ; Q : Prières ; G : partitions grégoriennes ; R : apprendre les réponses) repris dans les fichiers. « Fichier » indique où la réponse sera appliquée. Les réponses détaillées déjà obtenues, avec leurs sources, sont dans `sources/reponses-V01-V19.md`.
 
 ## Points ouverts
 
@@ -29,6 +29,15 @@ Points de l'application web (`.claude/rules/application.md`), à confirmer sur u
 | P08 | `installer.html` (iPhone : données séparées, copie effacée) | Sur iPhone, l'application installée garde-t-elle un thème et une sélection du Cérémonial distincts de Safari, et effacer les données de Safari laisse-t-il intacte sa copie hors ligne ? Dans Safari seul, la copie hors ligne disparaît-elle après quelques semaines sans visite ? | iPhone, Safari et application installée |
 | P09 | `installer.html`, `js/application.js` (bouton d'installation) | Sur Android avec Chrome, le bouton « Installer l'application » d'`installer.html` apparaît-il après une visite, ouvre-t-il la fenêtre d'installation du navigateur, et disparaît-il une fois l'application installée ? | Android (Chrome), ordinateur (Chrome, Edge) |
 | P03 | `outils/icones.js` (version simplifiée) | Dans la barre d'onglets, l'icône de 32 px et le SVG (prêtre seul, hostie, chasuble à croix) se lisent-ils, sur barre claire et sur barre sombre ? | Chrome et Safari, ordinateur et téléphone |
+
+### Apprendre les réponses (R…)
+
+Cas que les rubriques de l'Ordinaire en ligne ne tranchent pas ; le mode « Dérouler la messe » ne les propose pas.
+
+| N° | Fichier | Question |
+|---|---|---|
+| R01 | `js/reponses-derouler.js` (`MESSES`) | Messe basse suivie d'une procession pendant l'octave de Pâques : dit-on *Benedicámus Dómino* seul, ou avec les deux *allelúia* ajoutés à *Ite, Missa est* ? Le Code des rubriques ne parle d'*allelúia* que pour l'*Ite* et son *Deo grátias*. |
+| R02 | `js/reponses-derouler.js` (`MESSES`) | Messe basse des jours où on lit la Passion (Rameaux, mardi et mercredi saints) et des Quatre-Temps : que répond exactement le servant avant et après la Passion, à la fin de chaque leçon et à *Flectámus génua* ? L'Ordinaire en ligne ne donne que l'épître et l'évangile habituels. |
 
 ### Partitions grégoriennes (G…)
 

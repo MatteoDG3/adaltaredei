@@ -51,6 +51,7 @@
     <div class="choix-vue" role="group" aria-label="Mode">
       <a href="#lire" id="mode-lire" class="bouton-vue" aria-current="true">Lire</a>
       <a href="#exercer" id="mode-exercer" class="bouton-vue">S’exercer</a>
+      <a href="#derouler" id="mode-derouler" class="bouton-vue">Dérouler<span class="suite-mode">&nbsp;la messe</span></a>
     </div>
   </div>
 
@@ -74,6 +75,11 @@
       <section id="exercer" class="vue" aria-label="S’exercer" hidden>
         <div id="exercice"></div>
       </section>
+
+      <!-- Mode « Dérouler la messe » : rempli par js/reponses-derouler.js -->
+      <section id="derouler" class="vue" aria-label="Dérouler la messe" hidden>
+        <div id="deroulement"></div>
+      </section>
     </main>
   </div>
 
@@ -87,11 +93,13 @@
   </footer>
 
   <!-- Textes du Missel, source unique des réponses ; mise en forme partagée ;
-       puis mode « S'exercer », liste des réponses et mode « Lire » -->
+       puis modes « S'exercer » et « Dérouler la messe », liste des réponses et
+       mode « Lire » -->
   <script src="js/donnees-missel/ordinaire.js"></script>
   <script src="js/donnees-missel/conclusions.js"></script>
   <script src="js/textes.js"></script>
   <script src="js/reponses-exercice.js"></script>
+  <script src="js/reponses-derouler.js"></script>
   <script src="js/reponses.js"></script>
 </body>
 </html>

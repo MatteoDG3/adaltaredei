@@ -193,6 +193,7 @@ Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconn
 - Réglages mémorisés (`localStorage`, dans un `try/catch`) : affichage (latin et français, latin seul, français seul) et forme de messe (basse, chantée, solennelle).
 - Téléphone : réglages dans un panneau repliable en haut, sommaire par un bouton, une colonne, latin puis français. Ordinateur : sommaire à gauche, texte en regard au centre.
 - Composants de `commun.css` utilisés tels quels : `.bilingue`, `.rubrique`, `.rubrique-marque`, `.titre-partie-messe`, `.signe-versicule`, `.signe-repons`, `.signe-croix`. Le latin d'un texte suivi est en romain.
+- En tête de l'Ordinaire, en messe basse seulement, un lien « Apprendre les réponses du servant » vers `reponses.html` ; absent du fichier unique et de l'impression (`.claude/rules/reponses.md`).
 - Réponses distinguées du texte du prêtre par le signe ℟ et la typographie, jamais par la couleur seule.
 - Croix : `+` dans les données ; la police n'a ni ✠ ni ✛. Une croix que le Missel imprime suit sa place, même au milieu d'un mot (*bene+dicáris*) ou en tête (*+ Inítium*) ; en français, elle précède le mot qui porte la bénédiction (décision de l'utilisateur, 22/12/2026, M16).
 - Une ligne en petites capitales (« Prêtre · à voix haute ») dit qui parle et de quelle voix, chaque fois que cela change.

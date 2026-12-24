@@ -546,6 +546,15 @@
     return DONNEES_COMMUN.roles[id] ? DONNEES_COMMUN.roles[id].nom : id;
   }
 
+  /* Page « Apprendre les réponses » : elle traite la messe basse seule, et
+     n'existe pas à côté du fichier unique (dist/, outils/assembler.js) */
+  function lienReponses(type) {
+    var fichierUnique = typeof document !== 'undefined' && document.documentElement &&
+      document.documentElement.hasAttribute('data-fichier-unique');
+    if (type !== 'basse' || fichierUnique) return '';
+    return '<p class="lien-reponses"><a href="reponses.html">Apprendre ces réponses</a></p>';
+  }
+
   var EN_PREPARATION = 'Contenu en préparation';
 
   var Rendu = {
@@ -656,7 +665,7 @@
       // 4. Réponses latines
       if (f.reponses.length) {
         h += '<section id="section-reponses" class="section-fiche"><h3>Réponses latines</h3>';
-        h += '<p>Le servant répond quand le prêtre a achevé sa phrase. Les réponses marquées « ensemble » sont dites avec le prêtre et les fidèles.</p>';
+        h += '<p>Le servant répond quand le prêtre a achevé sa phrase. Les réponses marquées « ensemble » sont dites avec le prêtre et les fidèles.</p>' + lienReponses(etat.type);
         var titres = {};
         f.parties.forEach(function (p) { titres[p.id] = p.titre; });
         var courante = null;

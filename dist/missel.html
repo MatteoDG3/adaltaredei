@@ -884,6 +884,9 @@ div.fenetre {
 .vue[hidden] { display: none; }
 .titre-vue { font-size: 1.6rem; margin: var(--espace-3) 0 var(--espace-2); }
 .avis-traduction { font-size: var(--taille-petite); font-style: italic; }
+/* Lien vers « Apprendre les réponses », en tête de l'Ordinaire (messe basse) */
+.lien-reponses { margin: 0; }
+.lien-reponses a { display: inline-flex; align-items: center; min-height: var(--cible-tactile); }
 
 /* Grande division (Messe des catéchumènes…) : petites capitales centrées */
 .section-missel {
@@ -1143,7 +1146,7 @@ div.fenetre {
 @media print {
   @page { size: A4; margin: 15mm 16mm; }
   body { font-size: 10.5pt; }
-  .colonne-missel, .choix-vue, .lien-rubrique, .propre .discret, .liens-propre, .fenetre-piece, .choix-date-messe { display: none !important; }
+  .colonne-missel, .choix-vue, .lien-rubrique, .lien-reponses, .propre .discret, .liens-propre, .fenetre-piece, .choix-date-messe { display: none !important; }
   .tete-missel { padding: 0 0 var(--espace-2); }
   .texte-missel { padding: 0; max-width: none; }
   /* Toujours le latin et le français en regard */
@@ -16402,7 +16405,10 @@ transcriber: Andrew Hinkley;`,
      --------------------------------------------------------------------- */
   function rendreOrdinaire() {
     var forme = reglages.forme;
-    var html = '';
+    /* Une fois, en tête : la page des réponses, faite pour la messe basse ;
+       elle n'existe pas à côté du fichier unique (dist/) */
+    var html = forme === 'basse' && !Textes.FICHIER_UNIQUE
+      ? '<p class="lien-reponses"><span >Apprendre les réponses du servant</span></p>' : '';
     var sommaire = '';
     var sectionCourante = null;
     var listeOuverte = false;

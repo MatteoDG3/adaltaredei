@@ -153,7 +153,10 @@
      --------------------------------------------------------------------- */
   function rendreOrdinaire() {
     var forme = reglages.forme;
-    var html = '';
+    /* Une fois, en tête : la page des réponses, faite pour la messe basse ;
+       elle n'existe pas à côté du fichier unique (dist/) */
+    var html = forme === 'basse' && !Textes.FICHIER_UNIQUE
+      ? '<p class="lien-reponses"><a href="reponses.html">Apprendre les réponses du servant</a></p>' : '';
     var sommaire = '';
     var sectionCourante = null;
     var listeOuverte = false;

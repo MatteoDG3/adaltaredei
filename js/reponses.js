@@ -8,7 +8,8 @@
       lancé seul, par un outil de contrôle.
    2. Le reste du fichier affiche cette liste (mode « Lire ») et choisit le
       mode d'après l'adresse. Le mode « S'exercer » est dans
-      js/reponses-exercice.js, chargé avant ce fichier.
+      js/reponses-exercice.js et le mode « Dérouler la messe » dans
+      js/reponses-derouler.js, chargés avant ce fichier.
 
    Aucun texte liturgique ici : le Missel est la seule source. Les éléments
    particuliers sont désignés par leur identifiant dans ordinaire.js.
@@ -227,28 +228,34 @@ var Reponses = (function () {
     $('sommaire').innerHTML = '<ol>' + sommaire + '</ol></li></ol>';
   }
 
-  /* Mode d'après l'adresse : « #exercer », « #exercer-messe » et
-     « #exercer-<partie> » ouvrent l'exercice ; toute autre ancre, ou aucune,
-     le mode « Lire ». */
+  /* Modes autres que « Lire », par le début de leur ancre : « #exercer… »
+     (choix, « #exercer-messe », « #exercer-<partie> ») et « #derouler… »
+     (choix de la messe, « #derouler-messe »). Toute autre ancre, ou aucune,
+     ouvre le mode « Lire ». */
+  var MODES = { exercer: ExerciceReponses, derouler: DeroulerReponses };
+
+  function modeDe(ancre) {
+    var debut = ancre.split('-')[0];
+    return MODES.hasOwnProperty(debut) ? debut : 'lire';
+  }
+
   function afficherMode() {
     var ancre = window.location.hash.slice(1);
-    var exercer = /^exercer(-|$)/.test(ancre);
-    /* On passe d'un écran de l'exercice à un autre : le focus suit */
-    var suite = exercer && !$('exercer').hidden;
+    var choisi = modeDe(ancre);
+    /* On passe d'un écran d'un mode à un autre écran du même : le focus suit */
+    var suite = !$(choisi).hidden;
 
-    $('lire').hidden = exercer;
-    $('exercer').hidden = !exercer;
-    document.querySelector('.colonne-missel').hidden = exercer;   // sommaire du mode « Lire »
-    ['lire', 'exercer'].forEach(function (mode) {
+    ['lire', 'exercer', 'derouler'].forEach(function (mode) {
       var b = $('mode-' + mode);
-      if ((mode === 'exercer') === exercer) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      $(mode).hidden = mode !== choisi;
+      if (mode === choisi) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
+    document.querySelector('.colonne-missel').hidden = choisi !== 'lire';   // sommaire du mode « Lire »
 
-    if (exercer) {
-      ExerciceReponses.ouvrir(ancre);
-      if (suite) ExerciceReponses.montrerTitre();
-      else document.querySelector('.tete-missel').scrollIntoView();
-    } else allerALAncre();
+    if (choisi === 'lire') { allerALAncre(); return; }
+    MODES[choisi].ouvrir(ancre);
+    if (suite) MODES[choisi].montrerTitre();
+    else document.querySelector('.tete-missel').scrollIntoView();
   }
 
   /* Le contenu est construit par le script : la page va elle-même à l'ancre
@@ -256,13 +263,14 @@ var Reponses = (function () {
      mode montre le haut de la page. */
   function allerALAncre() {
     var ancre = window.location.hash.slice(1);
-    var cible = ancre === 'lire' || /^exercer(-|$)/.test(ancre) ? document.querySelector('.tete-missel') : ancre && $(ancre);
+    var cible = ancre === 'lire' || modeDe(ancre) !== 'lire' ? document.querySelector('.tete-missel') : ancre && $(ancre);
     if (cible) cible.scrollIntoView();
   }
 
   var parties = Reponses.lister(MISSEL_ORDINAIRE, MISSEL_CONCLUSIONS);
   afficher(parties);
   ExerciceReponses.installer(parties);
+  DeroulerReponses.installer(parties);
   Textes.basculer($('bouton-sommaire'), $('sommaire'));
   /* Téléphone : le sommaire se referme quand on y choisit une partie */
   $('sommaire').addEventListener('click', function (evt) {

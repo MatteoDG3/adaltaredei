@@ -342,6 +342,8 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
   font-size: 1em;
   margin: var(--espace-4) 0 var(--espace-1);
 }
+.lien-reponses { margin: 0; }
+.lien-reponses a { display: inline-flex; align-items: center; min-height: var(--cible-tactile); }
 .liste-reponses { margin: 0; }
 .liste-reponses dt { margin-top: var(--espace-3); color: var(--encre-douce); }
 .liste-reponses dd { margin: 0.1em 0 0; }
@@ -551,7 +553,7 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
   @page { size: A4; margin: 16mm 15mm; }
   :root { --taille-texte: 10.5pt; }
   body { font-size: 10.5pt; }
-  .parametres, .colonne-plan, .zone-sommaire, .fenetre, .emplacement-plan, .plan { display: none !important; }
+  .parametres, .colonne-plan, .zone-sommaire, .fenetre, .emplacement-plan, .plan, .lien-reponses { display: none !important; }
   .seulement-impression { display: block; font-size: 8.5pt; font-variant-caps: all-small-caps; letter-spacing: 0.06em; color: #333; border-bottom: 1px solid #999; margin: 0 0 8pt; padding-bottom: 2pt; }
   .mise-en-page { display: block; }
   .centre { padding: 0; container-type: normal; }

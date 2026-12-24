@@ -66,7 +66,7 @@ La dernière sélection est mémorisée (`localStorage`, dans un `try/catch`).
    - pour le clergé : premiers mots du texte latin, `voix` (chanté, voix haute, voix basse, en secret) et livre où se trouve le texte ;
      « En secret » : ce que le célébrant dit seul sans être entendu (offertoire, Canon, prières de l'encensement, *Per evangelica dicta*…). « À voix basse », à la messe chantée et à la messe solennelle : Kyrie, Gloria, Credo, Sanctus, Agnus Dei et textes du propre lus pendant que le chœur les chante, ce qui se dit avec les ministres, et l'*Amen* après le *Suscipiat*. À la messe basse, ces textes se disent à voix haute, sauf cet *Amen*. À l'aspersion, le psaume est chanté par le chœur, jamais récité à part par le célébrant et les servants. Décisions de l'utilisateur, 21/12/2026 ;
    - `niveau` : `rubrique`, `usage` (« usage courant ») ou `verifier` (« à vérifier », avec `ref` = numéro Vnn d'`A_VERIFIER.md`).
-4. Pour les rôles qui répondent au célébrant (surtout le servant de messe basse) : toutes les réponses latines de l'Ordo Missae, avec leur traduction française (source de la traduction notée, voir `CLAUDE.md` § 6).
+4. Pour les rôles qui répondent au célébrant (surtout le servant de messe basse) : toutes les réponses latines de l'Ordo Missae, avec leur traduction française (source de la traduction notée, voir `CLAUDE.md` § 6). À la messe basse, un lien « Apprendre ces réponses » vers `reponses.html` les précède ; absent du fichier unique et de l'impression (`.claude/rules/reponses.md`).
 5. Points d'attention : erreurs fréquentes, moments délicats, coordination avec les autres rôles.
 
 Règles d'écriture :

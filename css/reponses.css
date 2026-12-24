@@ -7,7 +7,8 @@
 
    Trois marques, sans compter la couleur : le nom de celui qui parle, le
    signe ℣ ou ℟, et le filet vertical avec retrait devant ce que dit le
-   servant. Le mode « S'exercer » (js/reponses-exercice.js) reprend ces marques.
+   servant. Les modes « S'exercer » (js/reponses-exercice.js) et « Dérouler la
+   messe » (js/reponses-derouler.js) reprennent ces marques.
    ========================================================================= */
 
 /* Un échange : la phrase du prêtre, puis la réponse */
@@ -37,11 +38,11 @@
 }
 
 
-/* ---------- Mode « S'exercer » ---------- */
+/* ---------- Modes « S'exercer » et « Dérouler la messe » ---------- */
 
-#exercice { max-width: 52rem; }
-#exercice .titre-vue { margin-top: 0; }
-#exercice > p:not(.actions), #effacement p { max-width: var(--mesure); }
+#exercice, #deroulement { max-width: 52rem; }
+#exercice .titre-vue, #deroulement .titre-vue { margin-top: 0; }
+#exercice > p:not(.actions), #effacement p, #deroulement > p:not(.actions) { max-width: var(--mesure); }
 
 /* Choix d'une partie : une ligne par partie, son état en italique au bout */
 .liste-exercice { list-style: none; margin: 0; padding: 0; max-width: var(--mesure); }
@@ -99,7 +100,26 @@
 }
 .bouton-discret:hover { color: var(--encre); text-decoration: underline; text-decoration-color: var(--rouge); }
 
+/* Choix de la messe à dérouler */
+#deroulement > .actions + .note-commune { margin-top: var(--espace-2); }
+.choix-messe { margin: var(--espace-4) 0; max-width: var(--mesure); }
+.choix-messe fieldset { margin: 0 0 var(--espace-3); padding: 0; border: 0; }
+.choix-messe legend {
+  padding: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+.choix-messe .case { padding: var(--espace-1) 0; }
+.choix-messe small { display: block; font-size: var(--taille-petite); font-style: italic; color: var(--encre-douce); }
+
+/* Téléphone : les trois modes tiennent sur une ligne, « Dérouler » en abrégé */
+@media (max-width: 767px) {
+  .bouton-vue { padding: 0 0.7rem; }
+  .suite-mode { display: none; }
+}
+
 @media print {
+  .choix-messe { display: none; }
   .echange { break-inside: avoid; }
   .actions, .tete-serie a, #effacement { display: none; }
 }
