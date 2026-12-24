@@ -112,9 +112,20 @@
 
   function optionsMysteres(serie, choisi) {
     return serie.mysteres.map(function (m, i) {
-      var nom = m[1].charAt(0).toUpperCase() + m[1].slice(1);
-      return '<option value="' + i + '"' + (i === choisi ? ' selected' : '') + '>' + (i + 1) + '. ' + echapper(nom) + '</option>';
+      return '<option value="' + i + '"' + (i === choisi ? ' selected' : '') + '>' + (i + 1) + '. ' + echapper(m[4]) + '</option>';
     }).join('');
+  }
+
+  /* Menu dont le choix s'écrit en entier, sur plusieurs lignes s'il le faut
+     (css/commun.css, .menu-lisible) */
+  function menuLisible(attributs, options, choisi) {
+    return '<span class="menu-lisible"><span class="texte-menu" aria-hidden="true">' + choisi + '</span><select ' + attributs + '>' + options + '</select></span>';
+  }
+  function ecrireMenus(racine) {
+    Array.prototype.forEach.call(racine.querySelectorAll('.menu-lisible'), function (m) {
+      var choix = m.querySelector('select');
+      m.querySelector('.texte-menu').textContent = choix.options[choix.selectedIndex].text;
+    });
   }
 
   /* Annonce du mystère (formule des données), puis la dizaine ; au dernier
@@ -146,9 +157,9 @@
     return '<div class="element mysteres" data-mysteres="' + n + '">' +
       '<div class="choix-mysteres">' +
         '<p><label class="petites-capitales" for="choix-serie-' + n + '">Mystères</label>' +
-        '<select id="choix-serie-' + n + '" data-serie>' + series + '</select></p>' +
+        menuLisible('id="choix-serie-' + n + '" data-serie', series, echapper(el.series[s].fr + ' (' + el.series[s].precision + ')')) + '</p>' +
         '<p><label class="petites-capitales" for="choix-mystere-' + n + '">Mystère</label>' +
-        '<select id="choix-mystere-' + n + '" data-mystere>' + optionsMysteres(el.series[s], 0) + '</select></p>' +
+        menuLisible('id="choix-mystere-' + n + '" data-mystere', optionsMysteres(el.series[s], 0), '1. ' + echapper(el.series[s].mysteres[0][4])) + '</p>' +
       '</div>' +
       '<div class="dizaine">' + rendreDizaine(el, s, 0) + '</div></div>';
   }
@@ -167,6 +178,7 @@
         m = Math.min(m + 1, el.series[s].mysteres.length - 1);
         choixMystere.value = String(m);
       }
+      ecrireMenus(bloc);
       bloc.querySelector('.dizaine').innerHTML = rendreDizaine(el, s, m);
     }
     contenu.addEventListener('change', function (e) {

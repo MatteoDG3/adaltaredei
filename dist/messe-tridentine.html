@@ -627,6 +627,29 @@ select, .bouton {
   background: var(--papier);
   color: var(--encre);
 }
+
+/* Menu dont le choix s'écrit en entier, sur plusieurs lignes s'il le faut : le
+   vrai menu, transparent, couvre le texte. overflow: hidden est nécessaire sur
+   iPhone : un choix plus long que la case y élargirait toute la page. */
+.menu-lisible {
+  position: relative;
+  display: flex; align-items: center;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-1) 2rem var(--espace-1) var(--espace-2);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  overflow: hidden;
+  line-height: 1.3;
+}
+.menu-lisible::after {
+  content: ''; position: absolute; right: 0.9rem; top: 50%;
+  width: 0.45rem; height: 0.45rem; margin-top: -0.4rem;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.menu-lisible select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.menu-lisible:has(select:focus-visible) { outline: 2px solid var(--encre); outline-offset: 2px; }
+
 .bouton { cursor: pointer; }
 .bouton:hover { border-color: var(--encre); }
 input[type="checkbox"], input[type="range"] { accent-color: var(--rouge); }
@@ -819,7 +842,6 @@ a.terme:hover { text-decoration-style: solid; text-decoration-color: var(--rouge
 }
 .champ-form strong { font-weight: 400; font-variant-caps: normal; font-variant-numeric: lining-nums; }
 .champ-form .discret { font-variant-caps: normal; letter-spacing: 0; font-style: italic; font-size: var(--taille-petite); }
-.formulaire select { width: 100%; }
 .formulaire input[type="range"] { width: 100%; min-height: var(--cible-tactile); margin: 0; }
 
 .case {
@@ -1338,7 +1360,7 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
         <h1 class="titre-ordinateur">Cérémonial<small>Missel romain de 1962</small></h1>
 
         <label class="champ-form" for="choix-type">Type de messe</label>
-        <select id="choix-type"></select>
+        <span class="menu-lisible"><span id="texte-type" aria-hidden="true"></span><select id="choix-type"></select></span>
 
         <label class="case"><input type="checkbox" id="choix-eveque"> Évêque diocésain présent</label>
         <p id="explication-eveque" class="explication" hidden></p>
@@ -1351,7 +1373,7 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
         <p id="composition" class="composition"></p>
 
         <label class="champ-form" for="choix-role">Fonction</label>
-        <select id="choix-role"></select>
+        <span class="menu-lisible"><span id="texte-role" aria-hidden="true"></span><select id="choix-role"></select></span>
 
         <div class="boutons">
           <button type="button" id="bouton-glossaire">Glossaire</button>
@@ -12470,6 +12492,12 @@ var PlanChoeur = (function () {
         '<optgroup label="Clergé">' + dispo.clerge.map(option).join('') + '</optgroup>' +
         '<optgroup label="Servants">' + dispo.servants.map(option).join('') + '</optgroup>';
       Interface.$('choix-role').value = etat.role;
+
+      // Le choix de chaque menu, écrit en entier (css/commun.css, .menu-lisible)
+      ['type', 'role'].forEach(function (nom) {
+        var menu = Interface.$('choix-' + nom);
+        Interface.$('texte-' + nom).textContent = menu.options[menu.selectedIndex].text;
+      });
 
       // Composition, en clair, sous le curseur
       var comp = Moteur.composition(etat);

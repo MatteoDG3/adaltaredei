@@ -48,7 +48,7 @@
      series    liste : { id, la, fr, precision (entre parenthèses dans le
                menu), jours (0 = dimanche ; série proposée ces jours-là),
                adjectif: { la, fr }, mysteres : cinq [énoncé latin, énoncé
-               français, fruit latin, fruit français] }
+               français, fruit latin, fruit français, nom court du menu] }
      dizaine   éléments dits après l'annonce, à chaque mystère
 
    Conventions d'écriture : celles de js/donnees-missel/ordinaire.js.

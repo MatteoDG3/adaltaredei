@@ -76,50 +76,50 @@ var PRIERES_ROSAIRE = (function () {
               fr: ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième']
             },
             /* Chaque mystère : [énoncé latin, énoncé français, fruit latin
-               (génitif), fruit français (avec « de »)] */
+               (génitif), fruit français (avec « de »), nom court pour le menu] */
             series: [
               {
                 id: 'joyeux', la: 'Mystéria gaudiósa', fr: 'Mystères joyeux', precision: 'lundi et jeudi', jours: [1, 4],
                 adjectif: { la: 'gaudióso', fr: 'joyeux' },
                 mysteres: [
-                  ['Annuntiátio Archángeli Gabriélis beátæ Maríæ Vírgini', 'l’Annonciation de l’archange Gabriel à la bienheureuse Vierge Marie', 'humilitátis', 'de l’humilité'],
-                  ['Visitátio beátæ Maríæ Vírginis', 'la Visitation de la bienheureuse Vierge Marie', 'caritátis erga próximum', 'de la charité envers le prochain'],
-                  ['Natívitas Dómini nostri Iesu Christi', 'la Nativité de notre Seigneur Jésus-Christ', 'paupertátis spíritus', 'de la pauvreté d’esprit'],
-                  ['Præsentátio Dómini nostri Iesu Christi in templo', 'la Présentation de notre Seigneur Jésus-Christ au Temple', 'obœdiéntiæ et puritátis', 'de l’obéissance et de la pureté'],
-                  ['Invéntio Dómini nostri Iesu Christi in templo', 'le Recouvrement de notre Seigneur Jésus-Christ au Temple', 'quæréndi Deum in ómnibus', 'de la recherche de Dieu en toutes choses']
+                  ['Annuntiátio Archángeli Gabriélis beátæ Maríæ Vírgini', 'l’Annonciation de l’archange Gabriel à la bienheureuse Vierge Marie', 'humilitátis', 'de l’humilité', 'L’Annonciation'],
+                  ['Visitátio beátæ Maríæ Vírginis', 'la Visitation de la bienheureuse Vierge Marie', 'caritátis erga próximum', 'de la charité envers le prochain', 'La Visitation'],
+                  ['Natívitas Dómini nostri Iesu Christi', 'la Nativité de notre Seigneur Jésus-Christ', 'paupertátis spíritus', 'de la pauvreté d’esprit', 'La Nativité'],
+                  ['Præsentátio Dómini nostri Iesu Christi in templo', 'la Présentation de notre Seigneur Jésus-Christ au Temple', 'obœdiéntiæ et puritátis', 'de l’obéissance et de la pureté', 'La Présentation au Temple'],
+                  ['Invéntio Dómini nostri Iesu Christi in templo', 'le Recouvrement de notre Seigneur Jésus-Christ au Temple', 'quæréndi Deum in ómnibus', 'de la recherche de Dieu en toutes choses', 'Le Recouvrement au Temple']
                 ]
               },
               {
                 id: 'douloureux', la: 'Mystéria dolorósa', fr: 'Mystères douloureux', precision: 'mardi et vendredi', jours: [2, 5],
                 adjectif: { la: 'doloróso', fr: 'douloureux' },
                 mysteres: [
-                  ['Agonía Dómini nostri Iesu Christi in horto Gethsémani', 'l’Agonie de notre Seigneur Jésus-Christ au jardin de Gethsémani', 'contritiónis peccatórum nostrórum', 'de la contrition de nos péchés'],
-                  ['Flagellátio Dómini nostri Iesu Christi', 'la Flagellation de notre Seigneur Jésus-Christ', 'mortificatiónis sénsuum', 'de la mortification des sens'],
-                  ['Coronátio spínea Dómini nostri Iesu Christi', 'le Couronnement d’épines de notre Seigneur Jésus-Christ', 'mortificatiónis amóris próprii', 'de la mortification de l’amour-propre'],
-                  ['Via Crucis Dómini nostri Iesu Christi', 'le Chemin de croix de notre Seigneur Jésus-Christ', 'patiéntiæ in advérsis', 'de la patience dans les épreuves'],
-                  ['Crucifíxio et mors Dómini nostri Iesu Christi', 'le Crucifiement et la mort de notre Seigneur Jésus-Christ', 'amóris sacratíssimi Cordis Iesu', 'de l’amour du très saint Cœur de Jésus']
+                  ['Agonía Dómini nostri Iesu Christi in horto Gethsémani', 'l’Agonie de notre Seigneur Jésus-Christ au jardin de Gethsémani', 'contritiónis peccatórum nostrórum', 'de la contrition de nos péchés', 'L’Agonie'],
+                  ['Flagellátio Dómini nostri Iesu Christi', 'la Flagellation de notre Seigneur Jésus-Christ', 'mortificatiónis sénsuum', 'de la mortification des sens', 'La Flagellation'],
+                  ['Coronátio spínea Dómini nostri Iesu Christi', 'le Couronnement d’épines de notre Seigneur Jésus-Christ', 'mortificatiónis amóris próprii', 'de la mortification de l’amour-propre', 'Le Couronnement d’épines'],
+                  ['Via Crucis Dómini nostri Iesu Christi', 'le Chemin de croix de notre Seigneur Jésus-Christ', 'patiéntiæ in advérsis', 'de la patience dans les épreuves', 'Le Chemin de croix'],
+                  ['Crucifíxio et mors Dómini nostri Iesu Christi', 'le Crucifiement et la mort de notre Seigneur Jésus-Christ', 'amóris sacratíssimi Cordis Iesu', 'de l’amour du très saint Cœur de Jésus', 'Le Crucifiement']
                 ]
               },
               {
                 id: 'glorieux', la: 'Mystéria gloriósa', fr: 'Mystères glorieux', precision: 'mercredi, samedi et dimanche', jours: [3, 6, 0],
                 adjectif: { la: 'glorióso', fr: 'glorieux' },
                 mysteres: [
-                  ['Resurréctio Dómini nostri Iesu Christi', 'la Résurrection de notre Seigneur Jésus-Christ', 'fídei', 'de la foi'],
-                  ['Ascénsio Dómini nostri Iesu Christi in cælum', 'l’Ascension de notre Seigneur Jésus-Christ au ciel', 'desidérii cæli', 'du désir du ciel'],
-                  ['Descénsus Spíritus Sancti Parácliti', 'la Descente du Saint-Esprit Paraclet', 'donórum Spíritus Sancti', 'des dons du Saint-Esprit'],
-                  ['Assúmptio beátæ Maríæ Vírginis in cælum', 'l’Assomption de la bienheureuse Vierge Marie au ciel', 'grátiæ bonæ mortis', 'de la grâce d’une bonne mort'],
-                  ['Coronátio beátæ Maríæ Vírginis in cælo', 'le Couronnement de la bienheureuse Vierge Marie au ciel', 'fidúciæ in María et devotiónis erga ipsam', 'de la confiance en Marie et de la dévotion envers elle']
+                  ['Resurréctio Dómini nostri Iesu Christi', 'la Résurrection de notre Seigneur Jésus-Christ', 'fídei', 'de la foi', 'La Résurrection'],
+                  ['Ascénsio Dómini nostri Iesu Christi in cælum', 'l’Ascension de notre Seigneur Jésus-Christ au ciel', 'desidérii cæli', 'du désir du ciel', 'L’Ascension'],
+                  ['Descénsus Spíritus Sancti Parácliti', 'la Descente du Saint-Esprit Paraclet', 'donórum Spíritus Sancti', 'des dons du Saint-Esprit', 'La Descente du Saint-Esprit'],
+                  ['Assúmptio beátæ Maríæ Vírginis in cælum', 'l’Assomption de la bienheureuse Vierge Marie au ciel', 'grátiæ bonæ mortis', 'de la grâce d’une bonne mort', 'L’Assomption'],
+                  ['Coronátio beátæ Maríæ Vírginis in cælo', 'le Couronnement de la bienheureuse Vierge Marie au ciel', 'fidúciæ in María et devotiónis erga ipsam', 'de la confiance en Marie et de la dévotion envers elle', 'Le Couronnement de Marie']
                 ]
               },
               {
                 id: 'lumineux', la: 'Mystéria luminósa', fr: 'Mystères lumineux', precision: 'ajoutés en 2002', jours: [],
                 adjectif: { la: 'luminóso', fr: 'lumineux' },
                 mysteres: [
-                  ['Baptísmus Dómini nostri Iesu Christi in Iordáne', 'le Baptême de notre Seigneur Jésus-Christ au Jourdain', 'grátiæ baptismális', 'de la grâce du baptême'],
-                  ['Miráculum Dómini nostri Iesu Christi in núptiis Canæ', 'le Miracle de notre Seigneur Jésus-Christ aux noces de Cana', 'fidúciæ in Deo', 'de la confiance en Dieu'],
-                  ['Prædicátio regni Dei', 'la Prédication du royaume de Dieu', 'conversiónis', 'de la conversion'],
-                  ['Transfigurátio Dómini nostri Iesu Christi', 'la Transfiguration de notre Seigneur Jésus-Christ', 'grátiæ vitæ interióris', 'de la grâce d’une vie intérieure'],
-                  ['Institútio sanctíssimæ Eucharístiæ', 'l’Institution de la très sainte Eucharistie', 'amóris erga sanctíssimam Eucharístiam', 'de l’amour de la très sainte Eucharistie']
+                  ['Baptísmus Dómini nostri Iesu Christi in Iordáne', 'le Baptême de notre Seigneur Jésus-Christ au Jourdain', 'grátiæ baptismális', 'de la grâce du baptême', 'Le Baptême de Jésus'],
+                  ['Miráculum Dómini nostri Iesu Christi in núptiis Canæ', 'le Miracle de notre Seigneur Jésus-Christ aux noces de Cana', 'fidúciæ in Deo', 'de la confiance en Dieu', 'Les noces de Cana'],
+                  ['Prædicátio regni Dei', 'la Prédication du royaume de Dieu', 'conversiónis', 'de la conversion', 'La Prédication du royaume'],
+                  ['Transfigurátio Dómini nostri Iesu Christi', 'la Transfiguration de notre Seigneur Jésus-Christ', 'grátiæ vitæ interióris', 'de la grâce d’une vie intérieure', 'La Transfiguration'],
+                  ['Institútio sanctíssimæ Eucharístiæ', 'l’Institution de la très sainte Eucharistie', 'amóris erga sanctíssimam Eucharístiam', 'de l’amour de la très sainte Eucharistie', 'L’Institution de l’Eucharistie']
                 ]
               }
             ],

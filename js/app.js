@@ -928,6 +928,12 @@
         '<optgroup label="Servants">' + dispo.servants.map(option).join('') + '</optgroup>';
       Interface.$('choix-role').value = etat.role;
 
+      // Le choix de chaque menu, écrit en entier (css/commun.css, .menu-lisible)
+      ['type', 'role'].forEach(function (nom) {
+        var menu = Interface.$('choix-' + nom);
+        Interface.$('texte-' + nom).textContent = menu.options[menu.selectedIndex].text;
+      });
+
       // Composition, en clair, sous le curseur
       var comp = Moteur.composition(etat);
       Interface.$('composition').innerHTML = comp.roles.map(function (r) {

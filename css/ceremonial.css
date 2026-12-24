@@ -79,7 +79,6 @@ a.terme:hover { text-decoration-style: solid; text-decoration-color: var(--rouge
 }
 .champ-form strong { font-weight: 400; font-variant-caps: normal; font-variant-numeric: lining-nums; }
 .champ-form .discret { font-variant-caps: normal; letter-spacing: 0; font-style: italic; font-size: var(--taille-petite); }
-.formulaire select { width: 100%; }
 .formulaire input[type="range"] { width: 100%; min-height: var(--cible-tactile); margin: 0; }
 
 .case {

@@ -55,7 +55,7 @@
         <h1 class="titre-ordinateur">Cérémonial<small>Missel romain de 1962</small></h1>
 
         <label class="champ-form" for="choix-type">Type de messe</label>
-        <select id="choix-type"></select>
+        <span class="menu-lisible"><span id="texte-type" aria-hidden="true"></span><select id="choix-type"></select></span>
 
         <label class="case"><input type="checkbox" id="choix-eveque"> Évêque diocésain présent</label>
         <p id="explication-eveque" class="explication" hidden></p>
@@ -68,7 +68,7 @@
         <p id="composition" class="composition"></p>
 
         <label class="champ-form" for="choix-role">Fonction</label>
-        <select id="choix-role"></select>
+        <span class="menu-lisible"><span id="texte-role" aria-hidden="true"></span><select id="choix-role"></select></span>
 
         <div class="boutons">
           <button type="button" id="bouton-glossaire">Glossaire</button>

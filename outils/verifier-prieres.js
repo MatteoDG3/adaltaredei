@@ -347,10 +347,11 @@ module.exports = function (erreur, avertir) {
       serie.mysteres.forEach(function (m, k) {
         var om = os + ', mystère ' + (k + 1);
         bilan.textes++;
-        if (m.length !== 4 || m.some(function (t) { return !t || /\betc\b|…|\.\.\.|\n/.test(t); })) { erreur(om + ' : quatre textes complets attendus'); return; }
+        if (m.length !== 5 || m.some(function (t) { return !t || /\betc\b|…|\.\.\.|\n/.test(t); })) { erreur(om + ' : cinq textes complets attendus'); return; }
         controlerLatin(m[0], om);
         controlerLatin(m[2], om + ', fruit');
         if (!/^(de |du |des )/.test(m[3])) erreur(om + ' : fruit français à écrire avec « de »');
+        if (m[4].length > 30) erreur(om + ' : nom court trop long pour le menu');
       });
     });
     if (jours.length !== 7) erreur(oe + ' : chaque jour de la semaine doit avoir sa série (' + jours.length + ' sur 7)');
