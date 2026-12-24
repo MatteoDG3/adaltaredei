@@ -136,7 +136,6 @@ DONNEES_TYPES.solennelle = {
        ===================================================================== */
     'celebrant': {
       resume: 'Le prêtre qui célèbre la messe solennelle, assisté du diacre et du sous-diacre. Il chante ce que les rubriques lui réservent (intonations du Gloria et du Credo, oraisons, préface, Pater) et lit à voix basse ce que chante le chœur ; il n’accomplit pas lui-même ce qui revient aux ministres : le diacre lui présente la navette, l’encensoir, la patène et le calice, chante l’évangile et l’*Ite, missa est* ; le sous-diacre chante l’épître et transporte le missel.',
-      reponses: 'messe-solennelle-ministres',
       vetements: [{ si: { sans: ['aspersion'] }, texte: 'Soutane ; [[amict]], [[aube]], [[cordon]], [[manipule]], [[etole|étole]] croisée sur la poitrine, [[chasuble]] de la couleur du jour ; [[barrette]] pour aller à l’autel, en revenir et à la banquette.' }, { si: { avec: ['aspersion'] }, texte: 'Soutane ; [[amict]], [[aube]], [[cordon]], [[etole|étole]] croisée sur la poitrine et, pour l’aspersion, [[chape]], sans manipule ; puis [[manipule]] et [[chasuble]] de la couleur du jour, préparés à la banquette ; [[barrette]] pour aller à l’autel, en revenir et à la banquette.' }],
       objets: 'Aucun : le calice reste à la crédence jusqu’à l’offertoire ; le sous-diacre l’apporte.',
       placeDebut: 'Sacristie.',
@@ -432,7 +431,6 @@ DONNEES_TYPES.solennelle = {
        ===================================================================== */
     'diacre': {
       resume: 'Premier ministre sacré : il se tient à la droite du célébrant et le sert à l’autel. Il présente la navette, l’encensoir, la patène et le calice, encense le célébrant, chante l’évangile et l’*Ite, missa est*, étend le corporal, donne la paix au sous-diacre et tourne les pages du missel pendant le Canon.',
-      reponses: 'messe-solennelle-ministres',
       vetements: [{ si: { sans: ['aspersion'] }, texte: 'Soutane ; [[amict]], [[aube]], [[cordon]], [[manipule]], [[etole|étole]] portée sur l’épaule gauche et nouée sous le bras droit, [[dalmatique]] de la couleur du jour ; [[barrette]].' }, { si: { avec: ['aspersion'] }, texte: 'Soutane ; [[amict]], [[aube]], [[cordon]], [[etole|étole]] portée sur l’épaule gauche et nouée sous le bras droit, [[dalmatique]] de la couleur du jour ; [[barrette]]. Pas de [[manipule]] avant la messe : il le prend à la banquette.' }],
       objets: 'Aucun en entrant ; pendant la messe : l’[[evangeliaire|évangéliaire]], la bourse du corporal, la navette et l’encensoir.',
       placeDebut: 'Sacristie, à la droite du célébrant.',
@@ -481,7 +479,7 @@ DONNEES_TYPES.solennelle = {
           },
           position: { sansEveque: 'bas-epitre', avecEveque: 'arriere-celebrant-diacre' },
           actions: [
-            { si: { eveque: false }, moment: 'debut', signal: 'Le célébrant commence *In nomine Patris*.', action: 'Il se signe avec lui et répond avec le sous-diacre, à voix haute (réponses ci-dessous).', position: 'bas-epitre', niveau: 'rubrique' },
+            { si: { eveque: false }, moment: 'debut', signal: 'Le célébrant commence *In nomine Patris*.', action: 'Il se signe avec lui et répond avec le sous-diacre, à voix haute.', position: 'bas-epitre', niveau: 'rubrique' },
             { si: { eveque: false }, signal: 'Le célébrant a dit son Confiteor.', action: 'Incliné, tourné un peu vers lui, il dit avec le sous-diacre *Misereatur tui* ; puis, profondément incliné, le Confiteor, en se tournant vers le célébrant à *tibi, pater* et *te, pater*, et en se frappant la poitrine trois fois.', position: 'bas-epitre', voix: 'haute', niveau: 'rubrique' },
             { si: { eveque: false }, signal: '*Indulgentiam*.', action: 'Il se redresse et se signe ; il s’incline légèrement pendant les versets.', position: 'bas-epitre', niveau: 'rubrique' },
             { si: { eveque: false }, moment: 'montee', signal: 'Le célébrant dit *Oremus* et monte à l’autel.', action: 'Il monte avec lui, à sa droite, en soulevant légèrement de la main gauche le devant de son aube, et se tient sur le marchepied à sa droite pendant qu’il baise l’autel.', position: 'marchepied-droite', niveau: 'usage' },
@@ -742,7 +740,6 @@ DONNEES_TYPES.solennelle = {
        ===================================================================== */
     'sous-diacre': {
       resume: 'Second ministre sacré : il se tient à la gauche du célébrant, ou *in plano* derrière le diacre. Il chante l’épître, transporte le missel, tient le livre pendant l’évangile, apporte le calice sous le voile huméral, verse l’eau à l’offertoire, tient la patène de l’offertoire au Pater, porte la paix au chœur et purifie le calice après les ablutions.',
-      reponses: 'messe-solennelle-ministres',
       vetements: [{ si: { sans: ['aspersion'] }, texte: 'Soutane ; [[amict]], [[aube]], [[cordon]], [[manipule]], [[tunique]] de la couleur du jour, sans étole ; [[barrette]]. [[voile-humeral|Voile huméral]] de l’offertoire au Pater.' }, { si: { avec: ['aspersion'] }, texte: 'Soutane ; [[amict]], [[aube]], [[cordon]], [[tunique]] de la couleur du jour, sans étole ; [[barrette]]. Pas de [[manipule]] avant la messe. [[voile-humeral|Voile huméral]] de l’offertoire au Pater.' }],
       objets: 'Pendant la messe : l’[[epistolier|épistolier]], le missel, l’évangéliaire, le calice, la burette d’eau, la patène.',
       placeDebut: 'Sacristie, à la gauche du célébrant.',
@@ -2696,29 +2693,6 @@ DONNEES_TYPES.solennelle = {
     }
   }
 };
-
-/* -------------------------------------------------------------------------
-   Réponses des ministres sacrés : reprises des réponses de la messe chantée
-   pour les parties où le diacre et le sous-diacre répondent au célébrant
-   (prières au bas de l'autel, Kyrie, Orate fratres, dernier évangile,
-   aspersion), avec « les ministres » à la place du servant.
-   ------------------------------------------------------------------------- */
-(function () {
-  if (!DONNEES_COMMUN.reponses || !DONNEES_COMMUN.reponses['messe-chantee']) return;
-  var parties = ['aspersion', 'prieres-bas', 'introit-kyrie', 'lavabo', 'dernier-evangile'];
-  function adapter(texte) {
-    return texte && texte
-      .replace(/(le porte-bénitier|le servant) dit/g, 'les ministres disent')
-      .replace(/le porte-bénitier|le servant|les servants/g, 'les ministres');
-  }
-  DONNEES_COMMUN.reponses['messe-solennelle-ministres'] = DONNEES_COMMUN.reponses['messe-chantee']
-    .filter(function (r) { return parties.indexOf(r.partie) !== -1; })
-    .map(function (r) {
-      var copie = {};
-      Object.keys(r).forEach(function (k) { copie[k] = (typeof r[k] === 'string') ? adapter(r[k]) : r[k]; });
-      return copie;
-    });
-})();
 
 /* -------------------------------------------------------------------------
    PORTE-FLAMBEAUX (messe solennelle, 2, 4 ou 6 selon le nombre de servants).

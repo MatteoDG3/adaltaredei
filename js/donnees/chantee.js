@@ -495,7 +495,6 @@ DONNEES_TYPES.chantee = {
       vetements: 'Soutane et [[surplis]].',
       objets: 'Aucun en entrant. À la [[credence|crédence]] : [[burettes]], bassin du lavabo, [[manuterge]], [[clochette]], [[plateau-communion|plateau de communion]].',
       placeDebut: 'Sacristie, près de la porte, devant le célébrant.',
-      reponses: 'messe-chantee',
       attention: [
         'Il fait seul tout ce que font, aux messes plus solennelles, le cérémoniaire et les deux acolytes ; ces fonctions sont décrites dans le déroulé.',
         'Il ne répond pas ce que chante le chœur (*Et cum spiritu tuo*, *Amen*, *Gloria tibi, Domine*…) ; il dit les réponses des prières au bas de l’autel, le Kyrie en alternance avec le célébrant, *Suscipiat*, *Laus tibi, Christe* et les réponses du dernier évangile.',
@@ -735,7 +734,6 @@ DONNEES_TYPES.chantee = {
       vetements: 'Soutane et [[surplis]].',
       objets: [{ si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, texte: 'Son [[chandeliers-acolytes|chandelier d’acolyte]] (entrée, évangile, sortie). À la [[credence|crédence]] : burette de vin, manuterge, clochette, plateau de communion.' }, { si: { rolePresent: 'ceremoniaire', aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, texte: 'La [[croix-procession|croix de procession]]. À la [[credence|crédence]] : burette de vin, manuterge, clochette, plateau de communion.' }, { si: { roleAbsent: 'ceremoniaire' }, texte: 'À la [[credence|crédence]] : burette de vin, manuterge, clochette, plateau de communion.' }],
       placeDebut: 'Sacristie, à droite du second acolyte.',
-      reponses: 'messe-chantee',
       attention: [
         { si: { rolePresent: 'ceremoniaire' }, texte: 'Sa place est près de la banquette, du côté de l’autel. Il ne la quitte que pour le chandelier à l’entrée et à l’évangile, les burettes, le lavabo et, de la fin de la préface jusqu’à sa communion, pour s’agenouiller sur la marche inférieure, côté Épître, face au canon d’autel.' },
         { si: { roleAbsent: 'ceremoniaire' }, texte: 'Sa place est près de la banquette, du côté de l’autel.' },
@@ -1022,7 +1020,6 @@ DONNEES_TYPES.chantee = {
       vetements: 'Soutane et [[surplis]].',
       objets: [{ si: { unDesRoles: ['naviculaire', 'porte-flambeau-1'] }, texte: 'Son [[chandeliers-acolytes|chandelier d’acolyte]] (entrée, évangile, sortie). À la [[credence|crédence]] : burette d’eau, bassin du lavabo.' }, { si: { aucunDesRoles: ['naviculaire', 'porte-flambeau-1'] }, texte: 'À la [[credence|crédence]] : burette d’eau, bassin du lavabo.' }],
       placeDebut: 'Sacristie, à gauche du premier acolyte.',
-      reponses: 'messe-chantee',
       attention: [
         { si: { rolePresent: 'ceremoniaire' }, texte: 'Sa place est près de la banquette, du côté de la nef. Il ne la quitte que pour le chandelier, les burettes, le lavabo, le voile et la bourse, et, de la fin de la préface jusqu’à sa communion, pour s’agenouiller sur la marche inférieure, côté Évangile, face au canon d’autel.' },
         { si: { roleAbsent: 'ceremoniaire' }, texte: 'Sa place est près de la banquette, du côté de la nef.' },
@@ -1256,7 +1253,6 @@ DONNEES_TYPES.chantee = {
       vetements: 'Soutane et [[surplis]].',
       objets: [{ si: { sans: ['aspersion'] }, texte: 'Aucun en entrant. Il prépare le missel et vérifie la crédence avant la messe.' }, { si: { avec: ['aspersion'] }, texte: 'Le [[benitier|bénitier]] et l’aspersoir en entrant. Il prépare le missel et vérifie la crédence avant la messe.' }],
       placeDebut: 'Sacristie, immédiatement devant le célébrant.',
-      reponses: 'messe-chantee',
       attention: [
         'Il connaît toute la cérémonie et prévient chaque mouvement par un signe discret (inclination, geste de la main), sans parler.',
         'Il se tient près du célébrant sans le gêner : à sa droite aux prières au bas de l’autel, au missel du côté de l’Épître et pour l’encensement ; à partir de son propre encensement, à l’offertoire, à sa gauche, du côté de l’Évangile, pour tourner les pages, et à genoux à sa gauche sur le marchepied à la consécration.',

@@ -197,16 +197,6 @@ Object.keys(C.positions).forEach(function (p) {
 });
 verifierTextes(C.glossaire, 'Glossaire');
 verifierTextes(C.parties, 'Parties');
-Object.keys(C.reponses).forEach(function (cle) {
-  C.reponses[cle].forEach(function (r, i) {
-    var ou = 'Réponses ' + cle + ' ' + (i + 1);
-    if (!idsParties[r.partie]) erreur(ou + ' : partie inconnue « ' + r.partie + ' »');
-    if (!r.reponse || !r.traduction) erreur(ou + ' : réponse ou traduction manquante');
-    if (r.si) Object.keys(r.si).forEach(function (k) { if (CLES_SI.indexOf(k) === -1) erreur(ou + ' : condition inconnue « ' + k + ' »'); });
-    ((r.si && r.si.avec) || []).concat((r.si && r.si.sans) || []).forEach(function (f) { if (!FACULTATIVES[f]) erreur(ou + ' : partie facultative inconnue « ' + f + ' »'); });
-  });
-  verifierTextes(C.reponses[cle], 'Réponses ' + cle);
-});
 
 Object.keys(TYPES).forEach(function (t) {
   var T = TYPES[t];
@@ -266,7 +256,6 @@ Object.keys(TYPES).forEach(function (t) {
     ['resume', 'vetements', 'objets', 'placeDebut'].forEach(function (champ) {
       if (!d[champ]) erreur(lieu + ' : champ « ' + champ + ' » manquant');
     });
-    if (d.reponses && !C.reponses[d.reponses]) erreur(lieu + ' : jeu de réponses inconnu « ' + d.reponses + ' »');
     verifierDeroule(d.deroule || {}, lieu);
     verifierTextes(d, lieu);
   });
@@ -430,7 +419,6 @@ function controlerConditions(f, etat, lieu) {
     p.actions.forEach(function (a) { ['signal', 'action', 'note', 'texte'].forEach(function (c) { tester(p.id + ' (' + c + ')', a[c]); }); });
   });
   (f.attention || []).forEach(function (a) { tester('attention', a.texte); });
-  (f.reponses || []).forEach(function (x) { tester('réponses', x.note); tester('réponses', x.pretre); });
 }
 
 function controlerHtml(html, lieu) {

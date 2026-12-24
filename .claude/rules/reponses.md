@@ -117,7 +117,7 @@ Chargé après `js/reponses-exercice.js`, dont il emploie la présentation (`Exe
 
 ## Liens vers la page
 
-- Cérémonial : « Apprendre ces réponses », en tête des « Réponses latines » des fiches de la messe basse seulement (`lienReponses`, `js/app.js`).
+- Cérémonial : « Apprendre les réponses », à la fin de l'en-tête des fiches des servants, à la messe basse seulement (`lienReponses`, `js/app.js`).
 - Missel : « Apprendre les réponses du servant », une fois, en tête de l'Ordinaire, en messe basse seulement (`rendreOrdinaire`, `js/missel.js`).
 - Les deux mènent à `reponses.html` (« Lire »). Produits par script, ils sont absents des fichiers uniques de `dist/` (attribut `data-fichier-unique`), où la page n'existe pas, et de l'impression (`.lien-reponses`).
 

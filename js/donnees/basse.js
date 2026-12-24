@@ -17,7 +17,7 @@
      remplacements: { rôle absent: rôle à afficher à sa place },
      roles: {
        identifiant: {
-         resume, vetements, objets, placeDebut, reponses (jeu de réponses),
+         resume, vetements, objets, placeDebut,
          attention: [ … ],
          deroule: {
            identifiantDePartie: {
@@ -432,7 +432,6 @@ DONNEES_TYPES.basse = {
       vetements: 'Soutane et [[surplis]].',
       objets: 'Aucun en entrant. Il trouve à la [[credence|crédence]] les [[burettes]], le bassin du lavabo, le [[manuterge]], la [[clochette]] et la [[plateau-communion|plateau de communion]].',
       placeDebut: 'Sacristie, près de la porte, devant le célébrant.',
-      reponses: 'messe-basse',
       attention: [
         'Règle de place : il se tient toujours du côté opposé au missel — côté Évangile jusqu’à l’épître, côté Épître de l’évangile aux ablutions, côté Évangile ensuite.',
         'Chaque fois qu’il passe devant le milieu de l’autel, il fait la [[genuflexion|génuflexion]] [[in-plano|*in plano*]], jamais sur les marches, même en portant le missel.',
@@ -473,7 +472,7 @@ DONNEES_TYPES.basse = {
           posture: 'À genoux *in plano*, à gauche du célébrant et un peu en arrière, mains jointes.',
           position: 'bas-evangile',
           actions: [
-            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe avec lui, puis répond à l’antienne et au psaume (voir « Réponses latines ») ; il incline la tête au *Gloria Patri*.', position: 'bas-evangile', niveau: 'rubrique' },
+            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe avec lui, puis répond à l’antienne et au psaume ; il incline la tête au *Gloria Patri*.', position: 'bas-evangile', niveau: 'rubrique' },
             { signal: 'Le célébrant dit *Adjutorium nostrum*.', action: 'Il se signe et répond *Qui fecit caelum et terram*.', position: 'bas-evangile', niveau: 'rubrique' },
             { signal: 'Le célébrant achève son Confiteor (*… orare pro me ad Dominum Deum nostrum*).', action: 'Un peu incliné et tourné vers le célébrant, il dit *Misereatur tui*.', position: 'bas-evangile', niveau: 'rubrique' },
             { si: { eveque: false }, signal: 'Le célébrant a répondu *Amen* et s’est redressé.', action: 'Profondément incliné, il dit le Confiteor ; il se tourne un peu vers le célébrant à *tibi, pater* et à *te, pater* ; il se frappe trois fois la poitrine à *mea culpa, mea culpa, mea maxima culpa* ; il reste incliné pendant le *Misereatur vestri* et répond *Amen*.', position: 'bas-evangile', niveau: 'rubrique' },
@@ -715,7 +714,6 @@ DONNEES_TYPES.basse = {
       vetements: 'Soutane et [[surplis]].',
       objets: 'Aucun en entrant ; burettes, bassin, manuterge, clochette et plateau de communion à la [[credence|crédence]].',
       placeDebut: 'Sacristie, à droite du second servant, devant le célébrant.',
-      reponses: 'messe-basse',
       attention: [
         'Jusqu’à la communion, les deux servants se partagent les gestes comme indiqué ici ; après la communion, le premier verse le vin et transporte le missel, le second verse l’eau, porte le voile et présente la bourse. Suivre l’usage du lieu s’il diffère.',
         'Les deux servants répondent ensemble, d’une seule voix, sans devancer le prêtre.',
@@ -744,7 +742,7 @@ DONNEES_TYPES.basse = {
         'prieres-bas': {
           posture: 'À genoux *in plano*, à droite du célébrant et un peu en arrière, mains jointes.', position: 'bas-epitre',
           actions: [
-            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe et répond avec le second servant à l’antienne, au psaume, au Confiteor et aux versets (voir « Réponses latines »), en s’inclinant et en se frappant la poitrine comme un servant seul ; au Confiteor, il se tourne un peu vers le célébrant à *tibi, pater* et à *te, pater*.', position: 'bas-epitre', niveau: 'rubrique' },
+            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe et répond avec le second servant à l’antienne, au psaume, au Confiteor et aux versets, en s’inclinant et en se frappant la poitrine comme un servant seul ; au Confiteor, il se tourne un peu vers le célébrant à *tibi, pater* et à *te, pater*.', position: 'bas-epitre', niveau: 'rubrique' },
             { signal: 'Le célébrant dit *Oremus* et monte à l’autel.', action: 'Il s’agenouille sur la marche inférieure, côté Épître.', position: 'marche-inf-epitre', niveau: 'usage' }
           ]
         },
@@ -895,7 +893,7 @@ DONNEES_TYPES.basse = {
         'prieres-apres': {
           posture: 'À genoux *in plano*, à droite du célébrant.', position: 'bas-epitre',
           actions: [
-            { signal: 'Le célébrant commence l’*Ave Maria*.', action: 'Il répond aux prières avec le second servant et les fidèles (voir « Réponses latines »).', position: 'bas-epitre', niveau: 'rubrique' }
+            { signal: 'Le célébrant commence l’*Ave Maria*.', action: 'Il répond aux prières avec le second servant et les fidèles.', position: 'bas-epitre', niveau: 'rubrique' }
           ]
         },
         'retour-sacristie': {
@@ -917,7 +915,6 @@ DONNEES_TYPES.basse = {
       vetements: 'Soutane et [[surplis]].',
       objets: 'Aucun.',
       placeDebut: 'Sacristie, à gauche du premier servant, devant le célébrant.',
-      reponses: 'messe-basse',
       attention: [
         'Les deux servants se partagent les gestes comme indiqué ici. Suivre l’usage du lieu s’il diffère.',
         'Quand il porte le missel, il fait la génuflexion au milieu, *in plano*, jamais sur les marches.',
@@ -944,7 +941,7 @@ DONNEES_TYPES.basse = {
         'prieres-bas': {
           posture: 'À genoux *in plano*, à gauche du célébrant et un peu en arrière, mains jointes.', position: 'bas-evangile',
           actions: [
-            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe et répond avec le premier servant à l’antienne, au psaume, au Confiteor et aux versets (voir « Réponses latines ») ; au Confiteor, profondément incliné, il se tourne un peu vers le célébrant à *tibi, pater* et à *te, pater*.', position: 'bas-evangile', niveau: 'rubrique' },
+            { signal: 'Le célébrant se signe : *In nomine Patris…*', action: 'Il se signe et répond avec le premier servant à l’antienne, au psaume, au Confiteor et aux versets ; au Confiteor, profondément incliné, il se tourne un peu vers le célébrant à *tibi, pater* et à *te, pater*.', position: 'bas-evangile', niveau: 'rubrique' },
             { signal: 'Le célébrant dit *Oremus* et monte à l’autel.', action: 'Il s’agenouille sur la marche inférieure, côté Évangile.', position: 'marche-inf-evangile', niveau: 'usage' }
           ]
         },
@@ -1090,7 +1087,7 @@ DONNEES_TYPES.basse = {
         'prieres-apres': {
           posture: 'À genoux *in plano*, à gauche du célébrant.', position: 'bas-evangile',
           actions: [
-            { signal: 'Le célébrant commence l’*Ave Maria*.', action: 'Il répond aux prières avec le premier servant et les fidèles (voir « Réponses latines »).', position: 'bas-evangile', niveau: 'rubrique' }
+            { signal: 'Le célébrant commence l’*Ave Maria*.', action: 'Il répond aux prières avec le premier servant et les fidèles.', position: 'bas-evangile', niveau: 'rubrique' }
           ]
         },
         'retour-sacristie': {

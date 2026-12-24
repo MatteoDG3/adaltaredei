@@ -61,7 +61,7 @@ Le contenu se trouve dans les fichiers de données. Le moteur (`js/app.js`) ne c
 
 | Fichier | Contenu |
 |---|---|
-| `js/donnees/commun.js` | parties de la cérémonie, positions du plan du chœur (avec leurs coordonnées), noms des rôles, glossaire, réponses latines |
+| `js/donnees/commun.js` | parties de la cérémonie, positions du plan du chœur (avec leurs coordonnées), noms des rôles, glossaire |
 | `js/donnees/aspersion.js` | aspersion avant la messe (partie facultative) |
 | `js/donnees/basse.js`, `chantee.js`, `solennelle.js`, `pontificale.js` | configurations (rôles, nombre de servants, cumuls) et fiches de chaque rôle |
 

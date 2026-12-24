@@ -335,23 +335,11 @@ ol.actions { list-style: none; margin: 0; padding: 0; counter-reset: action; }
 .attention .fonction { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: var(--espacement-capitales); margin-right: 0.3em; }
 
 
-/* ---------- Réponses latines ---------- */
-.reponses h4 {
-  font-variant-caps: all-small-caps;
-  letter-spacing: var(--espacement-capitales);
-  font-size: 1em;
-  margin: var(--espace-4) 0 var(--espace-1);
-}
+/* Lien vers « Apprendre les réponses », messe basse */
 .lien-reponses { margin: 0; }
 .lien-reponses a { display: inline-flex; align-items: center; min-height: var(--cible-tactile); }
-.liste-reponses { margin: 0; }
-.liste-reponses dt { margin-top: var(--espace-3); color: var(--encre-douce); }
-.liste-reponses dd { margin: 0.1em 0 0; }
-.reponse-latine { margin: 0; }
-/* ℟ en rouge devant la réponse, comme au missel */
-.reponse-latine::before { content: "\211F.\2002"; color: var(--rouge); font-style: normal; }
-.traduction { margin: 0.1em 0 0; color: var(--encre-douce); padding-left: 1.5em; }
-.pretre, .ensemble { font-variant-caps: all-small-caps; letter-spacing: var(--espacement-capitales); }
+
+/* ---------- Points d'attention ---------- */
 .attention { padding-left: 1.2em; }
 .attention li { margin: 0 0 var(--espace-2); }
 .attention li::marker { color: var(--rouge); }

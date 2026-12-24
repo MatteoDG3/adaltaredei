@@ -89,7 +89,7 @@ PARTIES_FACULTATIVES.aspersion = {
                 { si: { eveque: true }, signal: 'Le célébrant se lève pour aller présenter l’aspersoir à l’évêque.', action: 'Il se lève et l’accompagne devant le prie-Dieu de l’évêque, à sa droite, avec le bénitier ; quand l’évêque les asperge, il se signe ; puis il suit le célébrant vers les fidèles.', position: 'prie-dieu', niveau: 'usage' },
                 { signal: 'Le célébrant va asperger les fidèles.', action: 'Il l’accompagne à sa droite, le bénitier dans la main droite, en soulevant de la main gauche le bord droit de la chape.', position: 'nef', niveau: 'usage' },
                 { signal: 'Revenus au bas des marches.', action: 'Il reçoit l’aspersoir (baisers d’usage : la main, puis l’aspersoir), fait la génuflexion *in plano* avec le célébrant, pose le bénitier sur la crédence et revient à sa droite avec le carton des versets, qu’il lui présente.', position: 'bas-epitre', niveau: 'usage' },
-                { signal: 'Le célébrant lit les versets et l’oraison.', action: 'Il répond (voir « Réponses latines »).', position: 'bas-epitre', niveau: 'rubrique' },
+                { signal: 'Le célébrant lit les versets et l’oraison.', action: 'Il répond.', position: 'bas-epitre', niveau: 'rubrique' },
                 { signal: 'Le célébrant va à la banquette après l’oraison.', action: 'Il l’accompagne, l’aide à quitter la chape et à revêtir le manipule et la chasuble ; puis il revient au milieu (génuflexion *in plano*) et s’agenouille à gauche de la place du célébrant, pour les prières au bas de l’autel.', position: 'bas-evangile', niveau: 'usage' }
               ]
             }

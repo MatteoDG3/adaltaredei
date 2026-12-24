@@ -311,19 +311,6 @@
         return resultat;
       });
 
-      // Réponses latines : celles du rôle, ou à défaut d'un rôle absorbé.
-      var cleReponses = donnees && donnees.reponses;
-      absorbes.forEach(function (r) {
-        if (!cleReponses && T.roles[r] && T.roles[r].reponses) cleReponses = T.roles[r].reponses;
-      });
-      var idsParties = parties.map(function (p) { return p.id; });
-      var reponses = [];
-      if (cleReponses && DONNEES_COMMUN.reponses[cleReponses]) {
-        reponses = DONNEES_COMMUN.reponses[cleReponses].filter(function (r) {
-          return idsParties.indexOf(r.partie) !== -1 && Moteur.conditionVraie(r.si, etat, presents);
-        });
-      }
-
       // Points d'attention : ceux du rôle, puis ceux des fonctions reprises.
       // Un point est un texte, ou { si: {…}, texte: '…' } s'il dépend d'une condition.
       var attention = [];
@@ -351,7 +338,6 @@
         integres: integres,
         enPreparation: enPreparation,
         parties: parties,
-        reponses: reponses,
         attention: attention
       };
     },
@@ -548,11 +534,11 @@
 
   /* Page « Apprendre les réponses » : elle traite la messe basse seule, et
      n'existe pas à côté du fichier unique (dist/, outils/assembler.js) */
-  function lienReponses(type) {
+  function lienReponses(type, role) {
     var fichierUnique = typeof document !== 'undefined' && document.documentElement &&
       document.documentElement.hasAttribute('data-fichier-unique');
-    if (type !== 'basse' || fichierUnique) return '';
-    return '<p class="lien-reponses"><a href="reponses.html">Apprendre ces réponses</a></p>';
+    if (type !== 'basse' || !/^servant/.test(role) || fichierUnique) return '';
+    return '<p class="lien-reponses"><a href="reponses.html">Apprendre les réponses</a></p>';
   }
 
   var EN_PREPARATION = 'Contenu en préparation';
@@ -629,7 +615,7 @@
         h += '<dt>Vêtements</dt><dd>' + formater(d.vetements) + '</dd>';
         h += '<dt>Objets portés</dt><dd>' + formater(d.objets) + '</dd>';
         h += '<dt>Place au début</dt><dd>' + formater(d.placeDebut) + '</dd>';
-        h += '</dl>';
+        h += '</dl>' + lienReponses(etat.type, f.roleId);
       }
       h += '</header>';
 
@@ -662,31 +648,7 @@
       f.parties.forEach(function (p) { h += Rendu.partie(p); });
       h += '</section>';
 
-      // 4. Réponses latines
-      if (f.reponses.length) {
-        h += '<section id="section-reponses" class="section-fiche"><h3>Réponses latines</h3>';
-        h += '<p>Le servant répond quand le prêtre a achevé sa phrase. Les réponses marquées « ensemble » sont dites avec le prêtre et les fidèles.</p>' + lienReponses(etat.type);
-        var titres = {};
-        f.parties.forEach(function (p) { titres[p.id] = p.titre; });
-        var courante = null;
-        h += '<div class="reponses">';
-        f.reponses.forEach(function (r) {
-          if (r.partie !== courante) {
-            if (courante !== null) h += '</dl>';
-            h += '<h4>' + echapper(titres[r.partie] || r.partie) + '</h4><dl class="liste-reponses">';
-            courante = r.partie;
-          }
-          h += '<dt>' + (r.ensemble ? '<span class="ensemble">ensemble</span> ' : '<span class="pretre">Prêtre :</span> ') + formater(r.pretre) + '</dt>';
-          h += '<dd><p class="reponse-latine" lang="la">' + formater(r.reponse) + '</p>';
-          h += '<p class="traduction">' + formater(r.traduction) + '</p>';
-          if (r.note) h += '<p class="note">' + formater(r.note) + '</p>';
-          h += '</dd>';
-        });
-        if (courante !== null) h += '</dl>';
-        h += '</div></section>';
-      }
-
-      // 5. Points d'attention
+      // 4. Points d'attention
       h += '<section id="section-attention" class="section-fiche"><h3>Points d’attention</h3>';
       if (f.attention.length) {
         h += '<ul class="attention">';
@@ -713,7 +675,6 @@
         h += '<li><a href="#partie-' + echapper(p.id) + '" data-ouvrir="' + echapper(p.id) + '">' + echapper(p.titre) + '</a></li>';
       });
       h += '</ol></li>';
-      if (f.reponses.length) h += '<li><a href="#section-reponses">Réponses latines</a></li>';
       h += '<li><a href="#section-attention">Points d’attention</a></li>';
       h += '</ol></details>';
       return h;
@@ -986,7 +947,7 @@
       if (etat.role === 'ensemble') {
         var e = Moteur.ensemble(etat);
         zone.innerHTML = Rendu.ensemble(etat, e);
-        sommaire.innerHTML = Rendu.sommaire({ parties: e.parties.map(function (p) { return { id: p.id, titre: p.titre }; }), reponses: [] })
+        sommaire.innerHTML = Rendu.sommaire({ parties: e.parties.map(function (p) { return { id: p.id, titre: p.titre }; }) })
           .replace(/<li><a href="#section-cumuls">[^<]*<\/a><\/li>/, '')
           .replace(/<li><a href="#section-attention">[^<]*<\/a><\/li>/, '')
           .replace('#section-deroule', '#section-entete');

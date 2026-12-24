@@ -25,7 +25,7 @@ Compétence attendue en plus de celles de `CLAUDE.md` : cérémoniaire chevronn�
 | `ceremonial.html`, `css/ceremonial.css` | page et styles propres (dont l'impression A4 des fiches et le plan du chœur) |
 | `js/app.js` | moteur : lit les paramètres, calcule les rôles et les cumuls, affiche fiches et vue d'ensemble ; aucun texte liturgique |
 | `js/plan-choeur.js` | dessin du plan du chœur en SVG |
-| `js/donnees/commun.js` | parties de la cérémonie, positions du plan et leurs coordonnées, noms des rôles, glossaire, réponses latines |
+| `js/donnees/commun.js` | parties de la cérémonie, positions du plan et leurs coordonnées, noms des rôles, glossaire |
 | `js/donnees/aspersion.js` | aspersion (partie facultative) |
 | `js/donnees/basse.js`, `chantee.js`, `solennelle.js`, `pontificale.js` | configurations et fiches de chaque type de messe |
 | `outils/verifier.js`, `outils/assembler.js` | vérification ; fichier unique `dist/messe-tridentine.html` |
@@ -57,7 +57,7 @@ La dernière sélection est mémorisée (`localStorage`, dans un `try/catch`).
 
 ## Contenu d'une fiche, dans cet ordre
 
-1. En-tête : nom français et latin, résumé en 2 ou 3 phrases, vêtements, objets portés, place au début.
+1. En-tête : nom français et latin, résumé en 2 ou 3 phrases, vêtements, objets portés, place au début. À la messe basse, pour les servants, un lien « Apprendre les réponses » vers `reponses.html` la termine ; absent du fichier unique et de l'impression (`.claude/rules/reponses.md`). Les réponses latines ne sont pas données dans la fiche (section retirée à la demande de l'utilisateur, 24/12) : elles se lisent sur cette page et dans le Missel.
 2. Fonctions cumulées dans la configuration choisie.
 3. Déroulé, partie par partie, de la sacristie (habillement, prières) au retour à la sacristie, aspersion en tête si elle est cochée. Pour chaque partie, la posture d'abord (debout, à genoux, assis ; tête couverte ou découverte pour le clergé), même si le rôle n'a rien d'autre à faire. Puis, pour chaque action :
    - `signal` : ce que le rôle voit ou entend ;
@@ -66,11 +66,10 @@ La dernière sélection est mémorisée (`localStorage`, dans un `try/catch`).
    - pour le clergé : premiers mots du texte latin, `voix` (chanté, voix haute, voix basse, en secret) et livre où se trouve le texte ;
      « En secret » : ce que le célébrant dit seul sans être entendu (offertoire, Canon, prières de l'encensement, *Per evangelica dicta*…). « À voix basse », à la messe chantée et à la messe solennelle : Kyrie, Gloria, Credo, Sanctus, Agnus Dei et textes du propre lus pendant que le chœur les chante, ce qui se dit avec les ministres, et l'*Amen* après le *Suscipiat*. À la messe basse, ces textes se disent à voix haute, sauf cet *Amen*. À l'aspersion, le psaume est chanté par le chœur, jamais récité à part par le célébrant et les servants. Décisions de l'utilisateur, 21/12/2026 ;
    - `niveau` : `rubrique`, `usage` (« usage courant ») ou `verifier` (« à vérifier », avec `ref` = numéro Vnn d'`A_VERIFIER.md`).
-4. Pour les rôles qui répondent au célébrant (surtout le servant de messe basse) : toutes les réponses latines de l'Ordo Missae, avec leur traduction française (source de la traduction notée, voir `CLAUDE.md` § 6). À la messe basse, un lien « Apprendre ces réponses » vers `reponses.html` les précède ; absent du fichier unique et de l'impression (`.claude/rules/reponses.md`).
-5. Points d'attention : erreurs fréquentes, moments délicats, coordination avec les autres rôles.
+4. Points d'attention : erreurs fréquentes, moments délicats, coordination avec les autres rôles.
 
 Règles d'écriture :
-- Textes du prêtre (Canon, préfaces, oraisons, Ordo Missae) : jamais recopiés dans une fiche ; premiers mots, voix et livre seulement. Seules les réponses des servants sont données en entier.
+- Textes du prêtre (Canon, préfaces, oraisons, Ordo Missae) : jamais recopiés dans une fiche ; premiers mots, voix et livre seulement. Les réponses des servants non plus.
 - Aucune consigne floue (« au moment opportun », « se placer convenablement ») : toujours un signal observable et une position nommée.
 - Aucune tournure conditionnelle (« en présence de l'évêque », « avec l'aspersion », « sans cérémoniaire », « à 4 servants ») : une action, ou une variante `{ si, texte }`, par cas.
 - Aucun renvoi à une autre messe (« comme à la messe basse ») ; une fiche ne détaille pas les gestes des autres rôles.
