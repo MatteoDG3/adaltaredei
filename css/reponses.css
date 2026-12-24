@@ -1,0 +1,41 @@
+/* =========================================================================
+   reponses.css — Page « Apprendre les réponses »
+   -------------------------------------------------------------------------
+   La page emploie les composants de commun.css et de missel.css (titres,
+   sommaire, texte en regard, rubriques) ; cette feuille n'ajoute que ce qui
+   distingue le prêtre du servant. À charger après missel.css.
+
+   Trois marques, sans compter la couleur : le nom de celui qui parle, le
+   signe ℣ ou ℟, et le filet vertical avec retrait devant ce que dit le
+   servant.
+   ========================================================================= */
+
+/* Un échange : la phrase du prêtre, puis la réponse */
+.echange { margin: 0 0 var(--espace-4); scroll-margin-top: var(--espace-3); }
+.echange .element, .echange .bilingue { margin-bottom: 0; }
+.echange .rubrique-missel { margin: 0 0 var(--espace-2); }
+.echange .qui-voix { margin: 0; }
+
+/* Ce que dit le servant : filet vertical dans la marge et retrait */
+.parole-servant {
+  margin: var(--espace-2) 0 0 var(--espace-3);
+  padding-left: var(--espace-3);
+  border-left: 2px solid var(--filet-fort);
+}
+.parole-servant .reponse .bilingue { padding-left: 0; }   /* le retrait de missel.css est déjà pris */
+.parole-servant .qui-voix { color: var(--encre); }
+.parole-servant + .parole-pretre, .parole-pretre + .rubrique-missel { margin-top: var(--espace-2); }
+
+/* Ordinateur : le sommaire est seul dans la colonne, sans réglages au-dessus */
+@media (min-width: 1024px) {
+  .sommaire-missel { margin-top: 0; border-top: 0; }
+}
+
+/* Téléphone et tablette : liens du sommaire d'au moins 44 px de haut */
+@media (max-width: 1023px) {
+  .sommaire-missel a { display: flex; align-items: center; min-height: var(--cible-tactile); }
+}
+
+@media print {
+  .echange { break-inside: avoid; }
+}

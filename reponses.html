@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Apprendre les réponses — Ad altare Dei</title>
+  <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
+  <script src="js/theme.js"></script>
+  <!-- Menu plein écran du téléphone -->
+  <script src="js/menu.js"></script>
+  <link rel="stylesheet" href="css/commun.css">
+  <!-- Composants partagés avec le Missel, puis ce qui est propre à la page -->
+  <link rel="stylesheet" href="css/missel.css">
+  <link rel="stylesheet" href="css/reponses.css">
+  <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Ad altare Dei">
+  <script src="js/application.js" defer></script>
+  <script src="js/envoi.js" defer></script>
+  <!-- FIN APPLICATION -->
+</head>
+<body>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="entete-site">
+    <a class="nom-site" href="index.html">Ad altare Dei</a>
+    <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-site"><span class="visuellement-cache">Menu</span><span class="traits-menu" aria-hidden="true"></span></button>
+    <div class="menu-site" id="menu-site">
+      <nav class="nav-site" aria-label="Sections du site">
+        <ul>
+          <li><a href="ceremonial.html">Cérémonial</a></li>
+          <li><a href="missel.html">Missel</a></li>
+          <li><a href="prieres.html">Prières</a></li>
+          <li><a href="chants.html">Chants</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-theme">Thème sombre</button>
+    </div>
+  </header>
+
+  <!-- En-tête imprimé seulement -->
+  <p class="seulement-impression">Ad altare Dei · Réponses du servant à la messe basse</p>
+
+  <!-- Le choix du mode (Lire, S'exercer, Dérouler la messe) viendra sous le
+       titre, avec le composant .choix-vue du Missel, quand il y aura plus
+       d'un mode ; chaque mode a sa <section class="vue"> dans <main>. -->
+  <div class="tete-missel">
+    <h1 class="titre-missel">Apprendre les réponses<small>Le servant à la messe basse</small></h1>
+  </div>
+
+  <div class="mise-en-page-missel">
+
+    <!-- Colonne de gauche (ordinateur) / panneau repliable en haut (téléphone) -->
+    <aside class="colonne-missel">
+      <button type="button" id="bouton-sommaire" class="bouton-sommaire" aria-controls="sommaire" aria-expanded="false">Sommaire</button>
+      <nav id="sommaire" class="sommaire-missel" aria-label="Parties de la messe"></nav>
+    </aside>
+
+    <main class="texte-missel">
+      <!-- Mode « Lire » : rempli par js/reponses.js -->
+      <section id="lire" class="vue" aria-label="Réponses, dans l’ordre de la messe">
+        <p class="avis-traduction discret">Latin du Missel romain de 1962. D’un texte long du prêtre, seuls les derniers mots sont donnés, après des points de suspension.</p>
+        <div id="contenu-reponses"></div>
+        <noscript><p>L’affichage des réponses demande JavaScript.</p></noscript>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pied de page commun -->
+  <footer class="pied-site">
+    <p>Sources : <i lang="la">Missale Romanum</i> de 1962 ; Code des rubriques de 1960.</p>
+    <!-- DEBUT APPLICATION (liens vers proposer.html, signaler.html et installer.html ; outils/assembler.js les retire du fichier unique) -->
+    <p class="lien-proposer"><a href="proposer.html">Proposer un chant</a> <a href="signaler.html">Signaler un problème</a></p>
+    <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
+    <!-- FIN APPLICATION -->
+  </footer>
+
+  <!-- Textes du Missel, source unique des réponses ; mise en forme partagée ;
+       puis liste des réponses et affichage -->
+  <script src="js/donnees-missel/ordinaire.js"></script>
+  <script src="js/donnees-missel/conclusions.js"></script>
+  <script src="js/textes.js"></script>
+  <script src="js/reponses.js"></script>
+</body>
+</html>
