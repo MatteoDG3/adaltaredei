@@ -6,7 +6,9 @@
       MISSEL_CONCLUSIONS (js/donnees-missel/conclusions.js, pour l'Amen qui
       suit les oraisons). Ce calcul ne touche pas à la page : il peut être
       lancé seul, par un outil de contrôle.
-   2. Le reste du fichier affiche cette liste (mode « Lire »).
+   2. Le reste du fichier affiche cette liste (mode « Lire ») et choisit le
+      mode d'après l'adresse. Le mode « S'exercer » est dans
+      js/reponses-exercice.js, chargé avant ce fichier.
 
    Aucun texte liturgique ici : le Missel est la seule source. Les éléments
    particuliers sont désignés par leur identifiant dans ordinaire.js.
@@ -170,19 +172,22 @@ var Reponses = (function () {
     return parties;
   }
 
-  return { lister: lister };
+  /* Nom de celui qui répond, dans tous les modes */
+  var NOMS_QUI = { servant: 'Servant', peuple: 'Servant, avec le peuple', tous: 'Tous ensemble' };
+
+  return { lister: lister, NOMS_QUI: NOMS_QUI };
 })();
 
 
 /* =========================================================================
-   Affichage : mode « Lire »
+   Affichage : mode « Lire », et choix du mode
    ========================================================================= */
 (function () {
   'use strict';
 
   if (typeof document === 'undefined') return;   // calcul seul (outil de contrôle)
 
-  var NOMS_QUI = { servant: 'Servant', peuple: 'Servant, avec le peuple', tous: 'Tous ensemble' };
+  var NOMS_QUI = Reponses.NOMS_QUI;
 
   function $(id) { return document.getElementById(id); }
 
@@ -201,10 +206,10 @@ var Reponses = (function () {
     return h + '</div>';
   }
 
-  function afficher() {
+  function afficher(parties) {
     var html = '', sommaire = '', section = null;
 
-    Reponses.lister(MISSEL_ORDINAIRE, MISSEL_CONCLUSIONS).forEach(function (p) {
+    parties.forEach(function (p) {
       if (p.section !== section) {
         if (section !== null) sommaire += '</ol></li>';
         section = p.section;
@@ -222,14 +227,42 @@ var Reponses = (function () {
     $('sommaire').innerHTML = '<ol>' + sommaire + '</ol></li></ol>';
   }
 
+  /* Mode d'après l'adresse : « #exercer », « #exercer-messe » et
+     « #exercer-<partie> » ouvrent l'exercice ; toute autre ancre, ou aucune,
+     le mode « Lire ». */
+  function afficherMode() {
+    var ancre = window.location.hash.slice(1);
+    var exercer = /^exercer(-|$)/.test(ancre);
+    /* On passe d'un écran de l'exercice à un autre : le focus suit */
+    var suite = exercer && !$('exercer').hidden;
+
+    $('lire').hidden = exercer;
+    $('exercer').hidden = !exercer;
+    document.querySelector('.colonne-missel').hidden = exercer;   // sommaire du mode « Lire »
+    ['lire', 'exercer'].forEach(function (mode) {
+      var b = $('mode-' + mode);
+      if ((mode === 'exercer') === exercer) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+
+    if (exercer) {
+      ExerciceReponses.ouvrir(ancre);
+      if (suite) ExerciceReponses.montrerTitre();
+      else document.querySelector('.tete-missel').scrollIntoView();
+    } else allerALAncre();
+  }
+
   /* Le contenu est construit par le script : la page va elle-même à l'ancre
-     de l'adresse, puis y retourne une fois la police chargée */
+     de l'adresse, puis y retourne une fois la police chargée. L'ancre d'un
+     mode montre le haut de la page. */
   function allerALAncre() {
-    var cible = window.location.hash && $(window.location.hash.slice(1));
+    var ancre = window.location.hash.slice(1);
+    var cible = ancre === 'lire' || /^exercer(-|$)/.test(ancre) ? document.querySelector('.tete-missel') : ancre && $(ancre);
     if (cible) cible.scrollIntoView();
   }
 
-  afficher();
+  var parties = Reponses.lister(MISSEL_ORDINAIRE, MISSEL_CONCLUSIONS);
+  afficher(parties);
+  ExerciceReponses.installer(parties);
   Textes.basculer($('bouton-sommaire'), $('sommaire'));
   /* Téléphone : le sommaire se referme quand on y choisit une partie */
   $('sommaire').addEventListener('click', function (evt) {
@@ -237,6 +270,7 @@ var Reponses = (function () {
     $('sommaire').classList.remove('ouvert');
     $('bouton-sommaire').setAttribute('aria-expanded', 'false');
   });
-  allerALAncre();
+  afficherMode();
+  window.addEventListener('hashchange', afficherMode);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(allerALAncre);
 })();

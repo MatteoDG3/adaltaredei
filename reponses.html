@@ -44,11 +44,14 @@
   <!-- En-tête imprimé seulement -->
   <p class="seulement-impression">Ad altare Dei · Réponses du servant à la messe basse</p>
 
-  <!-- Le choix du mode (Lire, S'exercer, Dérouler la messe) viendra sous le
-       titre, avec le composant .choix-vue du Missel, quand il y aura plus
-       d'un mode ; chaque mode a sa <section class="vue"> dans <main>. -->
+  <!-- Titre de la page et choix du mode (composant .choix-vue du Missel) ;
+       chaque mode a sa <section class="vue"> dans <main> -->
   <div class="tete-missel">
     <h1 class="titre-missel">Apprendre les réponses<small>Le servant à la messe basse</small></h1>
+    <div class="choix-vue" role="group" aria-label="Mode">
+      <a href="#lire" id="mode-lire" class="bouton-vue" aria-current="true">Lire</a>
+      <a href="#exercer" id="mode-exercer" class="bouton-vue">S’exercer</a>
+    </div>
   </div>
 
   <div class="mise-en-page-missel">
@@ -66,6 +69,11 @@
         <div id="contenu-reponses"></div>
         <noscript><p>L’affichage des réponses demande JavaScript.</p></noscript>
       </section>
+
+      <!-- Mode « S'exercer » : rempli par js/reponses-exercice.js -->
+      <section id="exercer" class="vue" aria-label="S’exercer" hidden>
+        <div id="exercice"></div>
+      </section>
     </main>
   </div>
 
@@ -79,10 +87,11 @@
   </footer>
 
   <!-- Textes du Missel, source unique des réponses ; mise en forme partagée ;
-       puis liste des réponses et affichage -->
+       puis mode « S'exercer », liste des réponses et mode « Lire » -->
   <script src="js/donnees-missel/ordinaire.js"></script>
   <script src="js/donnees-missel/conclusions.js"></script>
   <script src="js/textes.js"></script>
+  <script src="js/reponses-exercice.js"></script>
   <script src="js/reponses.js"></script>
 </body>
 </html>

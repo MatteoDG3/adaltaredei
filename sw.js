@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'd5fbc8bae0d1';
+const VERSION = 'be90440f9ca8';
 const FICHIERS = [
   ['./ceremonial.html', 'bcd5520ce8c3'],
   ['./chants.html', 'e93ae73b2f8a'],
@@ -45,7 +45,7 @@ const FICHIERS = [
   ['./css/polyphonie.css', 'b8032350dd8f'],
   ['./css/prieres.css', '88d26b5aaa25'],
   ['./css/proposer.css', '38b26ae8548a'],
-  ['./css/reponses.css', '332b9a31a953'],
+  ['./css/reponses.css', '9207718c2cb5'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
   ['./fonts/eb-garamond-romain.woff2', 'd92a036bd165'],
@@ -68,7 +68,7 @@ const FICHIERS = [
   ['./js/chants/kyriale.js', 'b4bdbab383be'],
   ['./js/chants/paroles.js', 'f6e0663274d6'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
-  ['./js/donnees-missel/ordinaire.js', '4456c33af1f3'],
+  ['./js/donnees-missel/ordinaire.js', 'b1797fa84097'],
   ['./js/donnees-missel/prefaces.js', '726ccc4bf3b3'],
   ['./js/donnees-missel/propre-communs.js', '917edc5db2ec'],
   ['./js/donnees-missel/propre-defunts.js', '010c8cd708ea'],
@@ -118,14 +118,15 @@ const FICHIERS = [
   ['./js/prieres/rosaire.js', 'd9462cb5b929'],
   ['./js/prieres/usuelles.js', 'cb5c6881bf38'],
   ['./js/proposer.js', '402cf6bef6a6'],
-  ['./js/reponses.js', 'a841d04c9edf'],
+  ['./js/reponses-exercice.js', 'e897dbed25a6'],
+  ['./js/reponses.js', '73024fda3c29'],
   ['./js/textes.js', 'e431d26ff5a4'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
   ['./missel.html', '2ad89fbb0c82'],
   ['./prieres.html', '8ed03829b46c'],
   ['./proposer.html', '843567b332a1'],
-  ['./reponses.html', 'a82c864f062b'],
+  ['./reponses.html', '63772bcb1f23'],
   ['./signaler.html', '0e6f7cd635ec']
 ];
 // FIN LISTE GENEREE

@@ -7,7 +7,7 @@
 
    Trois marques, sans compter la couleur : le nom de celui qui parle, le
    signe ℣ ou ℟, et le filet vertical avec retrait devant ce que dit le
-   servant.
+   servant. Le mode « S'exercer » (js/reponses-exercice.js) reprend ces marques.
    ========================================================================= */
 
 /* Un échange : la phrase du prêtre, puis la réponse */
@@ -36,6 +36,70 @@
   .sommaire-missel a { display: flex; align-items: center; min-height: var(--cible-tactile); }
 }
 
+
+/* ---------- Mode « S'exercer » ---------- */
+
+#exercice { max-width: 52rem; }
+#exercice .titre-vue { margin-top: 0; }
+#exercice > p:not(.actions), #effacement p { max-width: var(--mesure); }
+
+/* Choix d'une partie : une ligne par partie, son état en italique au bout */
+.liste-exercice { list-style: none; margin: 0; padding: 0; max-width: var(--mesure); }
+.liste-exercice li { border-bottom: 1px solid var(--filet); }
+.liste-exercice a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  min-height: var(--cible-tactile);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.liste-exercice a:hover { color: inherit; }
+.liste-exercice a:hover span:first-child { text-decoration: underline; text-decoration-color: var(--rouge); }
+.etat-partie { flex: none; font-style: italic; font-size: var(--taille-petite); color: var(--encre-douce); }
+#exercice > .note-commune { margin-top: var(--espace-4); }
+
+/* Ligne au-dessus de la question : étendue de l'exercice et questions qui restent */
+.tete-serie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--espace-3);
+  font-size: var(--taille-petite);
+  font-style: italic;
+  color: var(--encre-douce);
+}
+.tete-serie p { margin: 0; }
+.tete-serie a { display: inline-flex; align-items: center; min-height: var(--cible-tactile); }
+.question .titre-partie-messe { margin-top: var(--espace-2); }
+.question .element, .question .bilingue { margin-bottom: 0; }
+.question .rubrique-missel { margin: 0 0 var(--espace-2); }
+.question .qui-voix { margin: 0; }
+.question .note-commune { margin-top: var(--espace-2); }
+.question .rappel { margin: 0 0 var(--espace-3); font-style: normal; color: var(--encre-douce); }
+.question .parole-servant { margin-top: var(--espace-3); }
+.question .parole-servant ~ .rubrique-missel { margin-top: var(--espace-2); }
+/* Place de la réponse, tant qu'elle est cachée */
+.attente { margin: 0; font-style: italic; color: var(--encre-douce); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2) var(--espace-3); margin: var(--espace-4) 0 0; }
+.actions .bouton { min-width: 8rem; padding: var(--espace-1) var(--espace-3); }
+.actions a.bouton { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.actions a.bouton:hover { color: var(--encre); }
+.bouton-discret {
+  min-height: var(--cible-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  font-style: italic;
+  cursor: pointer;
+}
+.bouton-discret:hover { color: var(--encre); text-decoration: underline; text-decoration-color: var(--rouge); }
+
 @media print {
   .echange { break-inside: avoid; }
+  .actions, .tete-serie a, #effacement { display: none; }
 }
