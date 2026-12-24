@@ -30,13 +30,13 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '146d12f42477';
+const VERSION = '20deb7c209c3';
 const FICHIERS = [
   ['./ceremonial.html', 'bcd5520ce8c3'],
-  ['./chants.html', 'e93ae73b2f8a'],
+  ['./chants.html', 'd21f87e693bb'],
   ['./css/accueil.css', 'fe644f895837'],
   ['./css/ceremonial.css', '6b19df3a9729'],
-  ['./css/chants.css', 'b890b51ac1fe'],
+  ['./css/chants.css', 'f3822789970c'],
   ['./css/commun.css', 'e900a9c99768'],
   ['./css/gregorien.css', '9b69e9415f94'],
   ['./css/installer.css', 'ee70441d68d5'],
@@ -60,10 +60,11 @@ const FICHIERS = [
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
   ['./js/app.js', '12d0ad1a16f2'],
   ['./js/application.js', '202fdd32a9b3'],
-  ['./js/chant-player.js', 'adbd0360bce2'],
-  ['./js/chants.js', '0abf0adff0cf'],
+  ['./js/chant-player.js', '1002609c3bcb'],
+  ['./js/chants.js', '38f2db7c6c75'],
   ['./js/chants/autres.js', '52602b18df26'],
   ['./js/chants/chants.js', 'c7aa05f54d26'],
+  ['./js/chants/ecoute.js', 'bd688ddcf867'],
   ['./js/chants/gregoriens.js', 'd101311c026e'],
   ['./js/chants/kyriale.js', 'b4bdbab383be'],
   ['./js/chants/paroles.js', 'f6e0663274d6'],

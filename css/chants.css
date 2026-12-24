@@ -149,6 +149,19 @@
   text-decoration-color: var(--rouge);
 }
 .ligne-favori { margin: 0 0 var(--espace-2); }
+
+/* Liens « Écouter » (js/chants/ecoute.js) : une ligne sous le bouton des
+   favoris, « Écouter » en petites capitales comme l'usage, puis le nom des
+   plateformes, liens ordinaires du site séparés par des points médians */
+.ecoute-chant { margin: 0 0 var(--espace-4); color: var(--encre-douce); line-height: 2; }
+.titre-ecoute {
+  margin-right: var(--espace-1);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+/* Cible tactile agrandie par un remplissage qui ne change pas la hauteur des
+   lignes ; un nom de plateforme ne se coupe pas */
+.ecoute-chant a { padding: 0.6em 0; white-space: nowrap; }
 .etoile-favori { color: var(--rouge); font-variant-caps: normal; }
 
 
@@ -324,6 +337,6 @@ body:not(.affichage-gregorien) .paroles-chant { display: none; }
 @media print {
   .suite-chants, .tous-chants, .fil-chants { display: none; }
   details.partie-texte > summary::after { content: none; }
-  .recherche-sommaire, .etat-recherche, .resultats-recherche, .favoris, .ligne-favori { display: none; }
+  .recherche-sommaire, .etat-recherche, .resultats-recherche, .favoris, .ligne-favori, .ecoute-chant { display: none; }
   .vue-une-rubrique .rubrique-sommaire { columns: 2; }
 }

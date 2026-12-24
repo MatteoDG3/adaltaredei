@@ -10,7 +10,8 @@
         ses résultats prennent la place de la liste ;
      2. affiche un seul chant quand l'adresse porte son ancre
         (chants.html#messe-1) : fil d'Ariane, titre, usage, bouton des
-        favoris (localStorage, dans un try/catch), texte, chant
+        favoris (localStorage, dans un try/catch), liens « Écouter »
+        (js/chants/ecoute.js), texte, chant
         précédent et suivant ; dans la colonne de gauche, les chants de sa
         rubrique. Le bouton « retour » du navigateur ramène au sommaire ;
      3. applique l'affichage choisi et le mémorise (localStorage, dans un
@@ -287,6 +288,20 @@
   /* ---------------------------------------------------------------------
      Vue 2 : un chant
      --------------------------------------------------------------------- */
+  /* Liens « Écouter » (js/chants/ecoute.js) : simples liens vers les
+     plateformes, ouverts dans un nouvel onglet, sans adresse de provenance ;
+     le site ne contacte aucune d'elles */
+  function rendreEcoute(c) {
+    if (typeof ECOUTE_CHANTS === 'undefined') return '';
+    var nom = nomCourt(c);
+    return '<p class="ecoute-chant"><span class="titre-ecoute">Écouter</span> ' +
+      ECOUTE_CHANTS.liens(c, RUBRIQUE_DE[c.id].id).map(function (l) {
+        var action = l.precis ? 'Écouter « ' + nom + ' » sur ' : 'Chercher « ' + nom + ' » sur ';
+        return '<a href="' + echapper(l.href) + '" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"' +
+          ' aria-label="' + echapper(action + l.nom) + ' (nouvel onglet)">' + echapper(l.nom) + '</a>';
+      }).join('<span class="separateur-ecoute" aria-hidden="true"> · </span>') + '</p>';
+  }
+
   function lienVoisin(c, sens, classe) {
     if (!c) return '<span></span>';
     return '<a class="' + classe + '" href="#' + c.id + '"><span class="sens">' + sens + '</span>' +
@@ -306,6 +321,7 @@
         '<h1 class="titre-chant" id="titre-' + c.id + '">' + titre + '</h1>' +
         (c.usage ? '<p class="usage-chant">' + echapper(c.usage) + '</p>' : '') +
         FavorisRecherche.bouton(c.id, favoris.contient(c.id)) +
+        rendreEcoute(c) +
         rendreTexteDuChant(c) +
         rendreElements(c) +
       '</article>' +

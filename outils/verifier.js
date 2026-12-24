@@ -497,13 +497,18 @@ fichiersSite().forEach(function (rel) {
 /* Seul fichier du site qui contacte un autre hôte : le tableur Google de
    l'auteur du site (compteur d'installations, propositions de chants, signalements). */
 var FICHIER_ENVOI = 'js/envoi.js';
+/* Seul fichier du site qui écrit l'adresse d'un autre site, dans de simples
+   liens (CLAUDE.md, accord du 24/12/2026) : les liens « Écouter » des Chants,
+   vers YouTube, Spotify, Deezer et Apple Music. Contrôlé plus bas ; la forme
+   des enregistrements choisis l'est dans outils/verifier-chants.js. */
+var FICHIER_ECOUTE = 'js/chants/ecoute.js';
 
 var INTERDITS = [
   // js/envoi.js : seule exception (CLAUDE.md, accord du 22/12/2026), contrôlée plus bas
-  { motif: /https?:\/\//i, message: 'adresse Internet', sauf: [FICHIER_ENVOI] },
+  { motif: /https?:\/\//i, message: 'adresse Internet', sauf: [FICHIER_ENVOI, FICHIER_ECOUTE] },
   // Dans les partitions (js/gregorien/), les groupes de notes du GABC sont ôtés
   // avant ce contrôle : « (kj//mvLKJ.ixij/kj) » n'est pas une adresse
-  { motif: /\/\/[a-z0-9-]+\.[a-z]{2,}\//i, message: 'adresse Internet sans protocole', sansNotesGabc: true, sauf: [FICHIER_ENVOI] },
+  { motif: /\/\/[a-z0-9-]+\.[a-z]{2,}\//i, message: 'adresse Internet sans protocole', sansNotesGabc: true, sauf: [FICHIER_ENVOI, FICHIER_ECOUTE] },
   // fetch() : seul sw.js y a droit, pour demander au site les fichiers de sa liste
   { motif: /\bfetch\s*\(/, message: 'appel fetch()', sauf: ['sw.js'] },
   { motif: /^\s*import[\s{*]/m, message: 'import de module' },
@@ -562,6 +567,20 @@ fichiersSite().forEach(function (rel) {
     erreur(FICHIER_ENVOI + ' : une seule adresse Internet permise, celle de ADRESSE_TABLEUR');
   }
   if (!/withCredentials = false/.test(envoi)) erreur(FICHIER_ENVOI + ' : les requêtes doivent partir sans les cookies du visiteur (withCredentials = false)');
+})();
+
+/* js/chants/ecoute.js : adresses des quatre plateformes seulement, en https,
+   et aucun moyen de les contacter (pas de requête : de simples liens) */
+(function () {
+  if (!fs.existsSync(path.join(RACINE, FICHIER_ECOUTE))) return;
+  var ecoute = lire(FICHIER_ECOUTE);
+  var PERMISES = /^https:\/\/(www\.youtube\.com|youtu\.be|open\.spotify\.com|www\.deezer\.com|music\.apple\.com)\//;
+  (ecoute.match(/[a-z]+:\/\/[^\s'"]*/gi) || []).forEach(function (a) {
+    if (!PERMISES.test(a)) erreur(FICHIER_ECOUTE + ' : adresse non permise « ' + a + ' » (YouTube, Spotify, Deezer, Apple Music, en https)');
+  });
+  if (/XMLHttpRequest|\bfetch\b|sendBeacon|new\s+(Image|Audio)\b|\.src\s*=|<(img|iframe|script|link)\b/i.test(ecoute)) {
+    erreur(FICHIER_ECOUTE + ' : ce fichier ne contient que des liens, aucune requête ni ressource chargée');
+  }
 })();
 
 /* 7. Ordo (js/ordo/) : contrôles détaillés dans outils/verifier-ordo.js */

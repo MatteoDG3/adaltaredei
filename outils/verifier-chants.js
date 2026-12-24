@@ -198,6 +198,10 @@ module.exports = function (erreur, avertir) {
         erreur('Chants : ' + c.id + ' : choix d’affichage proposés : ' + choix.join(', '));
       }
       if (html.indexOf('data-favori="' + c.id + '"') === -1) erreur('Chants : ' + c.id + ' : bouton des favoris absent');
+      // Liens « Écouter » : un par plateforme, dans un nouvel onglet, sans provenance
+      var ecoute = (html.match(/<p class="ecoute-chant">[\s\S]*?<\/p>/) || [''])[0];
+      var nbLiens = (ecoute.match(/<a href="https:\/\/[^"]+" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"/g) || []).length;
+      if (nbLiens !== ((ctx.ECOUTE_CHANTS || {}).PLATEFORMES || []).length || !nbLiens) erreur('Chants : ' + c.id + ' : liens « Écouter » absents ou incomplets');
       // Chaque intertitre ouvre une partie repliable, ouverte au départ
       var nbIntertitres = c.elements.filter(function (e) { return e.type === 'intertitre'; }).length;
       if ((html.match(/<details class="partie-texte[^"]*" open/g) || []).length !== nbIntertitres) erreur('Chants : ' + c.id + ' : une partie repliable par intertitre');
@@ -337,6 +341,40 @@ module.exports = function (erreur, avertir) {
       });
     });
   });
+
+  /* ---- Liens « Écouter » (js/chants/ecoute.js) ---- */
+  (function () {
+    var E = ctx.ECOUTE_CHANTS;
+    if (!E) { erreur('Chants : ECOUTE_CHANTS absent (js/chants/ecoute.js)'); return; }
+    /* Forme permise d'un enregistrement choisi, par plateforme */
+    var FORMES = {
+      'youtube': /^https:\/\/(www\.youtube\.com\/(watch\?v=[\w-]{11}|playlist\?list=[\w-]+)|youtu\.be\/[\w-]{11})$/,
+      'spotify': /^https:\/\/open\.spotify\.com\/(track|album|playlist)\/[A-Za-z0-9]{22}$/,
+      'deezer': /^https:\/\/www\.deezer\.com\/([a-z]{2}\/)?(track|album|playlist)\/\d+$/,
+      'apple-music': /^https:\/\/music\.apple\.com\/[a-z]{2}\/(album|song|playlist)\/[\w%.-]+\/(pl\.)?[\w.-]+(\?i=\d+)?$/
+    };
+    var ids = (E.PLATEFORMES || []).map(function (p) { return p.id; });
+    if (ids.join(' ') !== Object.keys(FORMES).join(' ')) erreur('Chants : plateformes d’écoute attendues : ' + Object.keys(FORMES).join(', '));
+    (E.PLATEFORMES || []).forEach(function (p) {
+      if (!/^https:\/\/[^\s?#]+\/(search\/|results\?search_query=|search\?term=)$/.test(p.recherche || '')) erreur('Chants : adresse de recherche invalide pour ' + p.id);
+    });
+    var tous = {};
+    CHANTS.forEach(function (r) { (r.chants || []).forEach(function (c) { tous[c.id] = r.id; }); });
+    Object.keys(E.COMPLEMENTS || {}).forEach(function (id) {
+      if (!tous[id]) erreur('Chants : complément de recherche pour un chant inconnu « ' + id + ' »');
+    });
+    Object.keys(E.PRECIS || {}).forEach(function (id) {
+      if (!tous[id]) { erreur('Chants : enregistrement choisi pour un chant inconnu « ' + id + ' »'); return; }
+      Object.keys(E.PRECIS[id]).forEach(function (pl) {
+        if (!FORMES[pl]) erreur('Chants : ' + id + ' : plateforme inconnue « ' + pl + ' »');
+        else if (!FORMES[pl].test(E.PRECIS[id][pl])) erreur('Chants : ' + id + ' : adresse ' + pl + ' de forme inattendue « ' + E.PRECIS[id][pl] + ' »');
+      });
+    });
+    Object.keys(tous).forEach(function (id) {
+      var q = E.requete({ id: id, la: null, fr: 'x' }, tous[id]);
+      if (!q) erreur('Chants : ' + id + ' : requête d’écoute vide');
+    });
+  })();
 
   return bilan;
 };

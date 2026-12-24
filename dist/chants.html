@@ -1319,6 +1319,19 @@ div.fenetre {
   text-decoration-color: var(--rouge);
 }
 .ligne-favori { margin: 0 0 var(--espace-2); }
+
+/* Liens « Écouter » (js/chants/ecoute.js) : une ligne sous le bouton des
+   favoris, « Écouter » en petites capitales comme l'usage, puis le nom des
+   plateformes, liens ordinaires du site séparés par des points médians */
+.ecoute-chant { margin: 0 0 var(--espace-4); color: var(--encre-douce); line-height: 2; }
+.titre-ecoute {
+  margin-right: var(--espace-1);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+/* Cible tactile agrandie par un remplissage qui ne change pas la hauteur des
+   lignes ; un nom de plateforme ne se coupe pas */
+.ecoute-chant a { padding: 0.6em 0; white-space: nowrap; }
 .etoile-favori { color: var(--rouge); font-variant-caps: normal; }
 
 
@@ -1494,7 +1507,7 @@ body:not(.affichage-gregorien) .paroles-chant { display: none; }
 @media print {
   .suite-chants, .tous-chants, .fil-chants { display: none; }
   details.partie-texte > summary::after { content: none; }
-  .recherche-sommaire, .etat-recherche, .resultats-recherche, .favoris, .ligne-favori { display: none; }
+  .recherche-sommaire, .etat-recherche, .resultats-recherche, .favoris, .ligne-favori, .ecoute-chant { display: none; }
   .vue-une-rubrique .rubrique-sommaire { columns: 2; }
 }
 
@@ -6471,6 +6484,100 @@ var PAROLES_CHANTS = {
   ]
 
 };
+
+</script>
+  <script>
+/* ---- js/chants/ecoute.js ---- */
+/* =========================================================================
+   ecoute.js — Liens « Écouter » de la page des Chants
+   -------------------------------------------------------------------------
+   Seul fichier du site qui écrit l'adresse d'un autre site (exception de
+   CLAUDE.md, accord de l'utilisateur du 24/12/2026, contrôlée par
+   outils/verifier.js et outils/verifier-chants.js) : sous chaque chant, un
+   lien vers YouTube, Spotify, Deezer et Apple Music. Ce sont de simples
+   liens : le site ne contacte aucune de ces plateformes ; le navigateur
+   n'ouvre la plateforme que si le visiteur touche le lien.
+
+   Chaque lien mène à l'enregistrement choisi pour ce chant (PRECIS) s'il y
+   en a un, sinon à la recherche de la plateforme sur le titre du chant.
+
+   PLATEFORMES  dans l'ordre affiché :
+     id         clé de PRECIS
+     nom        nom affiché
+     recherche  début de l'adresse de recherche ; la requête est ajoutée
+                à la fin, encodée (encodeURIComponent)
+
+   COMPLEMENTS  mots ajoutés à la requête d'un chant (par id), quand son
+                titre seul ne suffit pas à le trouver (compositeur, le plus
+                souvent)
+
+   PRECIS       enregistrements choisis, par id de chant, puis par
+                plateforme : { 'salve-regina': { youtube: 'https://www.youtube.com/watch?v=…' } } ;
+                forme des adresses permises : outils/verifier-chants.js
+
+   requete(chant, rubrique)  texte cherché sur les plateformes : titre latin
+                sans accents toniques, æ et œ en ae et oe (sinon titre
+                français, accents gardés), sans virgules, puis le complément ;
+                « Missa » devant le nom d'une messe du Kyriale ; « gregorian »
+                après un chant du Kyriale ou des Chants grégoriens (mot des
+                fiches des plateformes)
+   ========================================================================= */
+
+var ECOUTE_CHANTS = (function () {
+  'use strict';
+
+  var PLATEFORMES = [
+    { id: 'youtube', nom: 'YouTube', recherche: 'https://www.youtube.com/results?search_query=' },
+    { id: 'spotify', nom: 'Spotify', recherche: 'https://open.spotify.com/search/' },
+    { id: 'deezer', nom: 'Deezer', recherche: 'https://www.deezer.com/search/' },
+    { id: 'apple-music', nom: 'Apple Music', recherche: 'https://music.apple.com/fr/search?term=' }
+  ];
+
+  var COMPLEMENTS = {
+    'messe-royale': 'Du Mont',
+    'gaudete': 'Piae Cantiones',
+    'minuit-chretiens': 'Adam',
+    'iesu-salvator-mundi': 'Menegali',
+    'iesu-rex-admirabilis': 'Palestrina',
+    'viens-remplir-de-ton-feu': 'Binachon',
+    'le-royaume-est-proche': 'Binachon',
+    'anima-christi': 'Frisina',
+    'je-n-ai-d-autre-desir': 'Chemin Neuf',
+    'la-sagesse-a-dresse-une-table': 'Gouzes',
+    'transformation': 'du Jonchay',
+    'o-clemens-maria': 'Binachon',
+    'chercher-avec-toi-marie': 'Gianadda',
+    'dieu-eternel-et-bon': 'Bebenek',
+    'mon-chant-d-aujourd-hui': 'Fromant',
+    'j-espere-en-silence': 'Scernovicz'
+  };
+
+  var PRECIS = {};
+
+  /* Latin : accents toniques ôtés, ligatures écrites en deux lettres */
+  function latinSimple(s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/æ/g, 'ae').replace(/Æ/g, 'Ae').replace(/œ/g, 'oe').replace(/Œ/g, 'Oe');
+  }
+
+  function requete(chant, rubrique) {
+    var titre = (chant.la ? latinSimple(chant.la) : chant.fr).replace(/’/g, "'").replace(/,/g, '');
+    var gregorien = rubrique === 'kyriale' || rubrique === 'chants-gregoriens';
+    if (/^messe-\d+$/.test(chant.id) && !/^Missa\b/.test(titre)) titre = 'Missa ' + titre;
+    return [titre, COMPLEMENTS[chant.id], gregorien ? 'gregorian' : ''].filter(Boolean).join(' ');
+  }
+
+  /* Liens d'un chant : [{ nom, href, precis }], dans l'ordre des plateformes */
+  function liens(chant, rubrique) {
+    var choisis = PRECIS[chant.id] || {};
+    var q = encodeURIComponent(requete(chant, rubrique));
+    return PLATEFORMES.map(function (p) {
+      return { nom: p.nom, href: choisis[p.id] || p.recherche + q, precis: !!choisis[p.id] };
+    });
+  }
+
+  return { PLATEFORMES: PLATEFORMES, COMPLEMENTS: COMPLEMENTS, PRECIS: PRECIS, requete: requete, liens: liens };
+})();
 
 </script>
   <script>
@@ -21146,7 +21253,8 @@ transcriber: Andrew Hinkley;`,
         ses résultats prennent la place de la liste ;
      2. affiche un seul chant quand l'adresse porte son ancre
         (chants.html#messe-1) : fil d'Ariane, titre, usage, bouton des
-        favoris (localStorage, dans un try/catch), texte, chant
+        favoris (localStorage, dans un try/catch), liens « Écouter »
+        (js/chants/ecoute.js), texte, chant
         précédent et suivant ; dans la colonne de gauche, les chants de sa
         rubrique. Le bouton « retour » du navigateur ramène au sommaire ;
      3. applique l'affichage choisi et le mémorise (localStorage, dans un
@@ -21423,6 +21531,20 @@ transcriber: Andrew Hinkley;`,
   /* ---------------------------------------------------------------------
      Vue 2 : un chant
      --------------------------------------------------------------------- */
+  /* Liens « Écouter » (js/chants/ecoute.js) : simples liens vers les
+     plateformes, ouverts dans un nouvel onglet, sans adresse de provenance ;
+     le site ne contacte aucune d'elles */
+  function rendreEcoute(c) {
+    if (typeof ECOUTE_CHANTS === 'undefined') return '';
+    var nom = nomCourt(c);
+    return '<p class="ecoute-chant"><span class="titre-ecoute">Écouter</span> ' +
+      ECOUTE_CHANTS.liens(c, RUBRIQUE_DE[c.id].id).map(function (l) {
+        var action = l.precis ? 'Écouter « ' + nom + ' » sur ' : 'Chercher « ' + nom + ' » sur ';
+        return '<a href="' + echapper(l.href) + '" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"' +
+          ' aria-label="' + echapper(action + l.nom) + ' (nouvel onglet)">' + echapper(l.nom) + '</a>';
+      }).join('<span class="separateur-ecoute" aria-hidden="true"> · </span>') + '</p>';
+  }
+
   function lienVoisin(c, sens, classe) {
     if (!c) return '<span></span>';
     return '<a class="' + classe + '" href="#' + c.id + '"><span class="sens">' + sens + '</span>' +
@@ -21442,6 +21564,7 @@ transcriber: Andrew Hinkley;`,
         '<h1 class="titre-chant" id="titre-' + c.id + '">' + titre + '</h1>' +
         (c.usage ? '<p class="usage-chant">' + echapper(c.usage) + '</p>' : '') +
         FavorisRecherche.bouton(c.id, favoris.contient(c.id)) +
+        rendreEcoute(c) +
         rendreTexteDuChant(c) +
         rendreElements(c) +
       '</article>' +
@@ -22218,8 +22341,10 @@ var ChantPlayer = (function () {
     bloc.appendChild(bouton);
     bloc.appendChild(panneau);
     // Sous le titre, ou sous la ligne qui le suit (avis d'adaptation des
-    // litanies, bouton des favoris, usage d'un chant de la page des Chants)
-    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('.ligne-favori') ||
+    // litanies, liens « Écouter » ou bouton des favoris, usage d'un chant de
+    // la page des Chants)
+    var apres = article.querySelector('.avis-adaptation-gregorienne') || article.querySelector('.ecoute-chant') ||
+      article.querySelector('.ligne-favori') ||
       article.querySelector('.usage-chant') || article.querySelector('h1, h2') ||
       article.querySelector('h3');   // pièce du propre du Missel (section sous un titre h3)
     if (apres) apres.parentNode.insertBefore(bloc, apres.nextSibling);
