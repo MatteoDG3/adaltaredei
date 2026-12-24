@@ -239,11 +239,11 @@ var Reponses = (function () {
     return MODES.hasOwnProperty(debut) ? debut : 'lire';
   }
 
-  function afficherMode() {
+  /* premier : true à l'ouverture de la page, où le focus reste en tête */
+  function afficherMode(premier) {
     var ancre = window.location.hash.slice(1);
     var choisi = modeDe(ancre);
-    /* On passe d'un écran d'un mode à un autre écran du même : le focus suit */
-    var suite = !$(choisi).hidden;
+    var suite = !$(choisi).hidden;       // autre écran du même mode
 
     ['lire', 'exercer', 'derouler'].forEach(function (mode) {
       var b = $('mode-' + mode);
@@ -252,10 +252,18 @@ var Reponses = (function () {
     });
     document.querySelector('.colonne-missel').hidden = choisi !== 'lire';   // sommaire du mode « Lire »
 
-    if (choisi === 'lire') { allerALAncre(); return; }
-    MODES[choisi].ouvrir(ancre);
-    if (suite) MODES[choisi].montrerTitre();
-    else document.querySelector('.tete-missel').scrollIntoView();
+    if (choisi !== 'lire') {
+      MODES[choisi].ouvrir(ancre);
+      if (suite) { MODES[choisi].montrerTitre(); return; }
+    }
+    /* On change de mode : le lien choisi menait à une section encore masquée,
+       et le navigateur perd le focus. Il va au titre du nouveau mode ; dans
+       « Lire », il reste sur le choix du mode. */
+    if (!premier && !suite) {
+      if (choisi !== 'lire') $(choisi).querySelector('h2').focus({ preventScroll: true });
+      else if (ancre === '' || ancre === 'lire') $('mode-lire').focus({ preventScroll: true });
+    }
+    allerALAncre();
   }
 
   /* Le contenu est construit par le script : la page va elle-même à l'ancre
@@ -278,7 +286,7 @@ var Reponses = (function () {
     $('sommaire').classList.remove('ouvert');
     $('bouton-sommaire').setAttribute('aria-expanded', 'false');
   });
-  afficherMode();
-  window.addEventListener('hashchange', afficherMode);
+  afficherMode(true);
+  window.addEventListener('hashchange', function () { afficherMode(false); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(allerALAncre);
 })();

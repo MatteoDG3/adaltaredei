@@ -27,13 +27,22 @@
 .parole-servant .qui-voix { color: var(--encre); }
 .parole-servant + .parole-pretre, .parole-pretre + .rubrique-missel { margin-top: var(--espace-2); }
 
+/* Texte très agrandi : les modes passent à la ligne et un titre trop long se
+   coupe, au lieu de sortir de l'écran */
+.choix-vue { flex-wrap: wrap; }
+.section-missel, .titre-partie-messe { overflow-wrap: break-word; }
+
+/* L'ancre d'un mode (« #exercer ») montre le haut de la page, et non la
+   section : le titre et le choix du mode restent à l'écran */
+.vue { scroll-margin-top: 100vh; }
+
 /* Ordinateur : le sommaire est seul dans la colonne, sans réglages au-dessus */
 @media (min-width: 1024px) {
   .sommaire-missel { margin-top: 0; border-top: 0; }
 }
 
-/* Téléphone et tablette : liens du sommaire d'au moins 44 px de haut */
-@media (max-width: 1023px) {
+/* Petit écran, ou écran tactile : liens du sommaire d'au moins 44 px de haut */
+@media (max-width: 1023px), (pointer: coarse) {
   .sommaire-missel a { display: flex; align-items: center; min-height: var(--cible-tactile); }
 }
 
@@ -51,7 +60,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espace-3);
+  flex-wrap: wrap;         /* texte très agrandi : l'état passe sous le nom */
+  column-gap: var(--espace-3);
   min-height: var(--cible-tactile);
   line-height: 1.3;
   text-decoration: none;
@@ -121,5 +131,8 @@
 @media print {
   .choix-messe { display: none; }
   .echange { break-inside: avoid; }
+  .titre-groupe, .section-missel { break-after: avoid; }
+  .liste-exercice li { break-inside: avoid; }
+  :focus-visible { outline: none; }     /* le titre d'un écran a souvent le focus */
   .actions, .tete-serie a, #effacement { display: none; }
 }

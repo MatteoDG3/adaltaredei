@@ -23,8 +23,9 @@
      6. les chemins : chaque fichier appelé par une page (href, src) ou
         par une feuille de style (url()) existe dans le dossier.
      7. l'Ordo (js/ordo/) : voir outils/verifier-ordo.js ; le Missel, les
-        Prières et les Chants : verifier-missel.js, verifier-prieres.js et
-        verifier-chants.js.
+        Prières, les Chants et « Apprendre les réponses » :
+        verifier-missel.js, verifier-prieres.js, verifier-chants.js et
+        verifier-reponses.js.
      8. l'application web (sw.js à jour, manifeste, icônes, balises des
         pages publiques, comportement du service worker, dist/ sans
         référence d'application) : voir outils/verifier-application.js.
@@ -592,6 +593,9 @@ var resultatPrieres = require('./verifier-prieres.js')(erreur, avertir);
 /* 7 ter bis. Chants (js/chants/) : contrôles détaillés dans outils/verifier-chants.js */
 var resultatChants = require('./verifier-chants.js')(erreur, avertir);
 
+/* 7 ter quater. Apprendre les réponses (reponses.html) : contrôles détaillés dans outils/verifier-reponses.js */
+var resultatReponses = require('./verifier-reponses.js')(erreur);
+
 /* 7 quater. Partitions grégoriennes : contrôles détaillés dans outils/verifier-gregorien.js */
 var resultatGregorien = require('./verifier-gregorien.js')(erreur, avertir);
 
@@ -626,6 +630,9 @@ function terminer() {
   }
   if (typeof resultatChants !== 'undefined') {
     console.log('Chants : ' + resultatChants.rubriques + ' rubriques, ' + resultatChants.chants + ' chants, ' + resultatChants.textes + ' textes.');
+  }
+  if (typeof resultatReponses !== 'undefined') {
+    console.log('Réponses : ' + resultatReponses.echanges + ' échanges, ' + resultatReponses.unites + ' réponses à apprendre, ' + resultatReponses.messes + ' messes à dérouler.');
   }
   if (typeof resultatGregorien !== 'undefined') {
     console.log('Grégorien : ' + resultatGregorien.partitions + ' partition(s) ; ' + resultatGregorien.pages + ' page(s) chargent exsurge.');

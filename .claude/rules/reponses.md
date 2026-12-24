@@ -4,22 +4,25 @@ paths:
   - "css/reponses.css"
   - "js/reponses.js"
   - "js/reponses-exercice.js"
+  - "js/reponses-derouler.js"
+  - "outils/verifier-reponses.js"
 ---
 
 # Règles propres à « Apprendre les réponses »
 
-La page `reponses.html` aide un servant à apprendre les réponses de la messe basse. Ces règles complètent `CLAUDE.md`, qui reste valable. Version courte, à compléter à l'étape 4.
+La page `reponses.html` aide un servant à apprendre les réponses de la messe basse. Ces règles complètent `CLAUDE.md`, qui reste valable.
 
-## Étapes
+Réalisée le 24/12/2026 en quatre étapes : mode « Lire » ; mode « S'exercer » ; mode « Dérouler la messe » et liens vers la page ; contrôle automatique, accessibilité, hors ligne et relecture. Tout travail ultérieur est une correction ou un ajout demandé par l'utilisateur.
 
-Une session par étape, chacune validée par l'utilisateur avant la suivante.
+## Fichiers
 
-| Étape | Contenu | État |
-|---|---|---|
-| 1 | liste des réponses tirée du Missel, comparaison avec le Cérémonial, page avec le mode « Lire » | validée le 24/12 |
-| 2 | mode « S'exercer » : réponse cachée puis révélée, « Su » ou « À revoir » ; textes longs découpés par phrases ; progression gardée sur l'appareil, avec un bouton pour l'effacer | validée le 24/12 |
-| 3 | mode « Dérouler la messe » : toutes les réponses d'une messe, une par une, sans aide ; liens depuis le Cérémonial et le Missel | validée le 24/12 |
-| 4 | contrôle automatique, règles définitives, accessibilité, hors ligne, relecture d'ensemble | à faire |
+| Fichier | Rôle |
+|---|---|
+| `reponses.html`, `css/reponses.css` | page et styles propres ; le reste vient de `css/missel.css` et de `js/textes.js` |
+| `js/reponses.js` | liste des réponses tirée du Missel, mode « Lire », choix du mode |
+| `js/reponses-exercice.js` | mode « S'exercer », progression, présentation partagée des écrans |
+| `js/reponses-derouler.js` | mode « Dérouler la messe » |
+| `outils/verifier-reponses.js` | contrôles, appelés par `outils/verifier.js` |
 
 ## Source unique
 
@@ -30,7 +33,7 @@ Une session par étape, chacune validée par l'utilisateur avant la suivante.
 
 - Messe basse seulement. Ni son, ni score, ni pourcentage, ni félicitation.
 - Aucune entrée dans la navigation ni dans la liste des sections de l'accueil.
-- Choix du mode sous le titre (`.choix-vue` du Missel), chaque mode dans sa `<section class="vue">` ; « Lire » s'ouvre par défaut. Tant qu'un mode n'existe pas, rien ne l'annonce sur la page.
+- Choix du mode sous le titre (`.choix-vue` du Missel), chaque mode dans sa `<section class="vue">` ; « Lire » s'ouvre par défaut.
 - La phrase du prêtre est celle qui précède immédiatement la réponse, avec les rubriques placées juste avant elle. D'un texte long (`FINS_SEULES` : *Confíteor* du prêtre, *Pater*, *Deus, refúgium*), seuls les derniers mots sont donnés, après « … ».
 
 ## Cas particuliers (`js/reponses.js`)
@@ -80,8 +83,6 @@ Chargé avant `js/reponses.js`, qui choisit le mode d'après l'adresse et appell
 - État d'une partie, en mots : « non commencée », « commencée », « à revoir » (dès qu'une réponse l'est), « sue ».
 - « Effacer la progression » : absent s'il n'y a rien à effacer ; confirmation sur place, focus sur « Annuler ».
 
-**Accessibilité** : nouvel écran ou nouvelle question, focus sur le titre ; réponse révélée, focus sur le bloc « Réponse » (jamais sur « Su », qu'une touche maintenue déclencherait), dont le contenu est une zone `aria-live`. Boutons et liens d'au moins 44 px.
-
 ## Mode « Dérouler la messe » (`js/reponses-derouler.js`)
 
 Chargé après `js/reponses-exercice.js`, dont il emploie la présentation (`ExerciceReponses.ecran`), et avant `js/reponses.js`. `DeroulerReponses.composer(parties, choix)` ne touche pas à la page et se lance sous Node.js.
@@ -114,8 +115,6 @@ Chargé après `js/reponses-exercice.js`, dont il emploie la présentation (`Exe
 
 - `ici` : `''` sans messe commencée, `fin` quand elle est achevée. Un `id` ou un code de messe inconnu est ignoré. Écrite par « Commencer » et à chaque passage : changer les réglages sans commencer garde la messe en cours, proposée par « Reprendre : <partie> ». Stockage refusé : la place vaut jusqu'à la fermeture de la page, et la page le dit.
 
-**Accessibilité** : comme « S'exercer » ; le titre, qui reçoit le focus, est décrit par la phrase du prêtre (`aria-describedby`).
-
 ## Liens vers la page
 
 - Cérémonial : « Apprendre ces réponses », en tête des « Réponses latines » des fiches de la messe basse seulement (`lienReponses`, `js/app.js`).
@@ -128,3 +127,24 @@ Chargé après `js/reponses-exercice.js`, dont il emploie la présentation (`Exe
 - Celui qui parle se reconnaît sans la couleur : son nom, le signe ℣ ou ℟, et le filet vertical avec retrait devant ce que dit le servant.
 - Latin et français en regard dès 768 px, à la suite sur téléphone ; sommaire des parties, repliable sous 1024 px, masqué dans les deux autres modes. Sur téléphone, le bouton du troisième mode dit « Dérouler ».
 - Les `note` du Missel ne sont pas affichées.
+- Impression : l'écran du mode ouvert, sans boutons ni formulaire ; un échange n'est pas coupé, un titre ne reste pas seul en bas de page, le cadre du focus ne s'imprime pas.
+
+## Accessibilité
+
+- Changement de mode : focus sur le titre du nouveau mode ; dans « Lire », sur le choix du mode. À l'ouverture de la page, le focus reste en tête.
+- Nouvel écran ou nouvelle question : focus sur le titre, décrit dans « Dérouler la messe » par la phrase du prêtre (`aria-describedby`). Réponse révélée : focus sur le bloc « Réponse » (jamais sur « Su », qu'une touche maintenue déclencherait), dont le contenu est une zone `aria-live`.
+- L'ancre d'un mode montre le haut de la page (`scroll-margin-top` sur `.vue`).
+- Boutons et liens d'au moins 44 px ; ceux du sommaire, sur ordinateur, seulement avec un écran tactile. Texte à 200 % et écran de 320 px : rien ne sort de l'écran. Aucune animation.
+- Essayé le 24/12 avec Edge sur ordinateur (clavier, arbre d'accessibilité), non avec un lecteur d'écran ni sur un téléphone.
+
+## Contrôle automatique (`outils/verifier-reponses.js`)
+
+Appelé par `outils/verifier.js` ; se lance aussi seul. Il relit l'Ordinaire de son côté et le compare aux trois calculs :
+
+- la liste : chaque texte du servant à la messe basse, dans l'ordre, latin et français identiques à ceux du Missel, avec la phrase du prêtre qui le précède ;
+- les identifiants : ceux de `PUBLIES`, uniques ; les clés de `localStorage`. Une réponse ajoutée au Missel s'ajoute à `PUBLIES`. Un identifiant publié ne se retire ni ne change sans l'accord de l'utilisateur ;
+- `PASSAGES` : nombre de mots du Missel, et tout texte de plus de quinze mots latins découpé ;
+- « S'exercer » : chaque échange dans une seule réponse à apprendre, de même texte et appelée par les mêmes mots ;
+- `MESSES` : un seul renvoi, omissions et nombre d'échanges du tableau ci-dessus (`MESSES_ATTENDUES`, à changer avec lui) ;
+- aucun texte du Missel dans la page ni ses scripts (suites de trois mots latins ou de six mots français, réponse courte entière) ;
+- liens vers la page : un seul à la messe basse dans le Cérémonial et dans le Missel, aucun aux autres messes, dans `dist/` ni dans une autre page.

@@ -520,16 +520,14 @@ var ExerciceReponses = (function () {
   }
 
   /* Ouvre l'écran d'une adresse : « exercer » (choix), « exercer-messe » ou
-     « exercer-<partie> ». Renvoie true si une série s'ouvre. Une partie
-     inconnue ramène au choix. */
+     « exercer-<partie> ». Une partie inconnue ramène au choix. */
   function ouvrir(ancre) {
     var nom = ancre.replace(/^exercer-?/, '');
     var partie = parties.filter(function (p) { return p.id === 'reponses-' + nom; })[0] || null;
-    if (!partie && nom !== 'messe') { afficherChoix(); return false; }
+    if (!partie && nom !== 'messe') { afficherChoix(); return; }
     lireProgression();
     commencer(partie, false);
     if (exercice.file.length) afficherQuestion(); else afficherFin();
-    return true;
   }
 
   /* Pour le mode « Dérouler la messe » (js/reponses-derouler.js) : une
@@ -544,6 +542,7 @@ var ExerciceReponses = (function () {
   }
 
   return {
+    PASSAGES: PASSAGES,       // lu par outils/verifier-reponses.js
     unites: unites,
     installer: installer,
     ouvrir: ouvrir,

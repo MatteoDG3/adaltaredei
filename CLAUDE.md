@@ -16,7 +16,7 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
 | Missel (textes de la messe, latin et français) | `missel.html` | Ordinaire et préfaces en ligne ; propre en ligne par lots | `.claude/rules/missel.md` |
 | Prières (prières du chrétien et du prêtre, latin et français) | `prieres.html` | terminé | `.claude/rules/prieres.md` |
 | Chants (Kyriale, chants grégoriens, autres chants ; partitions, latin et français) | `chants.html` | en cours | `.claude/rules/chants.md` |
-| Apprendre les réponses (réponses du servant à la messe basse), sans entrée dans la navigation ni sur l'accueil | `reponses.html` | en cours, par étapes | `.claude/rules/reponses.md` |
+| Apprendre les réponses (réponses du servant à la messe basse), sans entrée dans la navigation ni sur l'accueil | `reponses.html` | terminé | `.claude/rules/reponses.md` |
 
 - Le site est aussi une application web, installable depuis le navigateur et utilisable hors ligne après une première visite (règles : `.claude/rules/application.md`). Il reste entièrement utilisable sans elle, en ligne comme par double-clic.
 - L'Ordo n'a pas de page propre : il s'affiche sur l'accueil. Pour le jour choisi (aujourd'hui par défaut), il présente la date, la fête, son rang, la couleur liturgique, le *Gloria* et le *Credo* quand ils se disent, la préface, le *Communicantes* propre et le jeûne ou l'abstinence du jour, avec un lien vers la messe et la préface dans le Missel quand leur texte est en ligne. Il n'affiche que ce qui a lieu ce jour-là (jamais « non », « commun » ni « ni jeûne ni abstinence »).
@@ -69,7 +69,7 @@ Fichiers communs :
 | `installer.html` + `css/installer.css` | aide à l'installation de l'application, liée depuis le pied de page de chaque page |
 | `proposer.html`, `signaler.html` + `css/proposer.css` + `js/proposer.js` | formulaires « Proposer un chant » et « Signaler un problème », liés depuis le pied de page de chaque page |
 | `js/envoi.js`, `outils/tableur-google.gs` | seul fichier du site qui contacte un autre hôte (compteur d'installations, propositions et signalements, vers le tableur Google de l'auteur du site) ; script du tableur, collé par l'utilisateur dans son compte Google |
-| `outils/verifier.js` | vérification automatique (contrôles communs, Cérémonial ; Ordo, Missel, Prières et application dans `verifier-ordo.js`, `verifier-missel.js`, `verifier-prieres.js` et `verifier-application.js`) |
+| `outils/verifier.js` | vérification automatique (contrôles communs, Cérémonial ; Ordo, Missel, Prières, Chants, partitions, Apprendre les réponses et application dans `verifier-ordo.js`, `verifier-missel.js`, `verifier-prieres.js`, `verifier-chants.js`, `verifier-gregorien.js`, `verifier-polyphonie.js`, `verifier-reponses.js` et `verifier-application.js`) |
 | `outils/generer-sw.js`, `outils/icones.js`, `outils/serveur.js` | liste du cache de `sw.js` ; pictogramme et icônes ; serveur local de test (`http://localhost:8080/adaltaredei/`) |
 | `js/ordo/index-missel.js`, `outils/generer-index-missel.js` | codes et titres des messes et des préfaces en ligne dans le Missel, seules données du Missel chargées par l'accueil ; outil qui les produit |
 | `outils/contrastes.js` | contrastes WCAG des deux thèmes |

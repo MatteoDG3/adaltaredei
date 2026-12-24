@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '17da253e54ad';
+const VERSION = '146d12f42477';
 const FICHIERS = [
   ['./ceremonial.html', 'bcd5520ce8c3'],
   ['./chants.html', 'e93ae73b2f8a'],
@@ -45,7 +45,7 @@ const FICHIERS = [
   ['./css/polyphonie.css', 'b8032350dd8f'],
   ['./css/prieres.css', '88d26b5aaa25'],
   ['./css/proposer.css', '38b26ae8548a'],
-  ['./css/reponses.css', '882833ddd4c2'],
+  ['./css/reponses.css', '63b29895e5ea'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
   ['./fonts/eb-garamond-italique.woff2', '082012d1050b'],
   ['./fonts/eb-garamond-romain.woff2', 'd92a036bd165'],
@@ -119,8 +119,8 @@ const FICHIERS = [
   ['./js/prieres/usuelles.js', 'cb5c6881bf38'],
   ['./js/proposer.js', '402cf6bef6a6'],
   ['./js/reponses-derouler.js', '023c70d87c35'],
-  ['./js/reponses-exercice.js', '40f4e9023059'],
-  ['./js/reponses.js', '4cfbab010933'],
+  ['./js/reponses-exercice.js', 'c6a1ca6cb79d'],
+  ['./js/reponses.js', '02157c3436d7'],
   ['./js/textes.js', 'e431d26ff5a4'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
