@@ -172,7 +172,7 @@ module.exports = function (erreur) {
   if (!piedReference) erreur(PAGE_REFERENCE + ' : bloc « DEBUT APPLICATION … FIN APPLICATION » introuvable dans le pied de page');
   else {
     if (!/<p class="lien-installer"><a href="installer\.html">Installer l’application<\/a><\/p>/.test(piedReference)) erreur(PAGE_REFERENCE + ' : lien « Installer l’application » vers installer.html absent du pied de page');
-    ['proposer.html', 'signaler.html'].forEach(function (p) {
+    ['proposer.html', 'signaler.html', 'a-propos.html'].forEach(function (p) {
       if (piedReference.indexOf('<a href="' + p + '">') === -1) erreur(PAGE_REFERENCE + ' : lien vers ' + p + ' absent du pied de page');
     });
     pagesPubliques().forEach(function (p) {
@@ -209,7 +209,7 @@ module.exports = function (erreur) {
   /* ---------- 7. dist/ sans référence d'application ---------- */
   fs.readdirSync(path.join(RACINE, 'dist')).filter(function (n) { return /\.html$/.test(n); }).forEach(function (n) {
     var t = lire('dist/' + n);
-    ['manifest.webmanifest', 'js/application.js', 'serviceWorker', 'sw.js', 'DEBUT APPLICATION', 'theme-color', 'apple-touch-icon', 'icones/', 'installer.html', 'proposer.html', 'signaler.html', 'js/envoi.js', 'ADRESSE_TABLEUR'].forEach(function (motif) {
+    ['manifest.webmanifest', 'js/application.js', 'serviceWorker', 'sw.js', 'DEBUT APPLICATION', 'theme-color', 'apple-touch-icon', 'icones/', 'installer.html', 'proposer.html', 'signaler.html', 'a-propos.html', 'js/envoi.js', 'ADRESSE_TABLEUR'].forEach(function (motif) {
       if (t.indexOf(motif) !== -1) erreur('dist/' + n + ' : référence d’application « ' + motif + ' » (relancer node outils/assembler.js)');
     });
   });

@@ -499,8 +499,8 @@ div.fenetre {
    requête display-mode). Ce fichier est aussi intégré au fichier unique de
    dist/ : ses commentaires ne nomment pas les fichiers de l'application. Le lien
    « Proposer un chant » et « Signaler un problème », côte à côte juste
-   au-dessus, ont la même zone de 44 px mais restent visibles dans
-   l'application installée. */
+   au-dessus, et « À propos », tout en bas, ont la même zone de 44 px mais
+   restent visibles dans l'application installée. */
 .lien-proposer {
   display: flex;
   flex-wrap: wrap;
@@ -508,7 +508,8 @@ div.fenetre {
   column-gap: var(--espace-4);
 }
 .lien-proposer a,
-.lien-installer a {
+.lien-installer a,
+.lien-a-propos a {
   display: inline-flex;
   align-items: center;
   min-height: var(--cible-tactile);

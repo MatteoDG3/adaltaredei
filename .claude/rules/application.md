@@ -11,6 +11,7 @@ paths:
   - "css/proposer.css"
   - "js/proposer.js"
   - "signaler.html"
+  - "a-propos.html"
   - "outils/tableur-google.gs"
   - "outils/generer-sw.js"
   - "outils/icones.js"
@@ -35,7 +36,7 @@ Le site est aussi une application web installable depuis le navigateur (sans mag
 | `js/application.js` | lien du manifeste (hors `file://`), couleur de la barre système, classe `mode-autonome`, bouton d'installation d'`installer.html`, enregistrement du service worker, avis de mise à jour, rechargement au changement de version, vérification au retour au premier plan | à la main |
 | `icones/` | `icone-512.png`, `icone-192.png`, `icone-maskable-512.png`, `apple-touch-icon-180.png`, `icone-32.png` et `icone.svg` (onglet) | `node outils/icones.js` |
 | `.gitattributes` | fichiers texte toujours enregistrés en LF : le contenu publié, sur lequel portent les empreintes | à la main |
-| `installer.html`, `css/installer.css` | page d'aide à l'installation ; sa feuille ne contient que la mise en page (titres, bouton et notes viennent de `css/commun.css`) | à la main |
+| `installer.html`, `a-propos.html`, `css/installer.css` | page d'aide à l'installation et page « À propos » (sources, données recueillies) ; sa feuille ne contient que la mise en page (titres, bouton et notes viennent de `css/commun.css`) | à la main |
 | `js/envoi.js` | **seul fichier du site qui contacte un autre hôte** : `ADRESSE_TABLEUR` (application Web du tableur Google, ou vide), `envoyerAuTableur(champs, rappel)` et compteur d'installations | à la main (adresse donnée par l'utilisateur) |
 | `proposer.html`, `signaler.html`, `css/proposer.css`, `js/proposer.js` | pages « Proposer un chant » (titre, genre, source, remarque) et « Signaler un problème » (partie du site, endroit, problème) ; même feuille et même script | à la main |
 | `outils/tableur-google.gs` | script Google Apps Script du tableur de l'auteur du site : réception, compteur, résumé par courriel ; jamais servi par le site (hors du cache) | à la main, collé par l'utilisateur dans son tableur |
@@ -96,14 +97,15 @@ Le lien du manifeste n'est **pas** écrit dans la page : sous `file://`, Chrome 
 
 Balise viewport : `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`, sans blocage du zoom.
 
-Deux dernières lignes du pied de page, entre les mêmes repères (retirées du fichier unique) :
+Trois dernières lignes du pied de page, entre les mêmes repères (retirées du fichier unique) :
 
-    <!-- DEBUT APPLICATION (liens vers proposer.html, signaler.html et installer.html ; outils/assembler.js les retire du fichier unique) -->
+    <!-- DEBUT APPLICATION (liens vers proposer.html, signaler.html, installer.html et a-propos.html ; outils/assembler.js les retire du fichier unique) -->
     <p class="lien-proposer"><a href="proposer.html">Proposer un chant</a> <a href="signaler.html">Signaler un problème</a></p>
     <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
+    <p class="lien-a-propos"><a href="a-propos.html">À propos</a></p>
     <!-- FIN APPLICATION -->
 
-« Proposer un chant » et « Signaler un problème », côte à côte, restent visibles partout. « Installer l'application » est masquée en mode autonome (classe `mode-autonome` posée par `js/application.js`, et requête `display-mode: standalone`).
+« Proposer un chant » et « Signaler un problème », côte à côte, et « À propos », tout en bas (demande de l'utilisateur, 24/12), restent visibles partout. « Installer l'application » est masquée en mode autonome (classe `mode-autonome` posée par `js/application.js`, et requête `display-mode: standalone`).
 
 ## Avis de mise à jour et installation
 
@@ -122,7 +124,7 @@ Demande de l'utilisateur du 22/12/2026 : compter les installations, sans rien re
 - **Propositions** : `proposer.html`, page publique sans entrée dans la navigation, liée du pied de page. Champs : titre (obligatoire, 200 signes), genre (grégorien ou polyphonique, obligatoire), compositeur, livre ou partition (300), remarque (1000), champ piège invisible `site`. Ni nom ni adresse du visiteur. État de l'envoi dans une zone `role="status"` ; réponses gardées en cas d'échec.
 - **Signalements** (demande de l'utilisateur, 23/12, « même fonctionnement que Proposer un chant ») : `signaler.html`, même page, mêmes règles (`js/proposer.js` sert les deux : `data-type` sur le formulaire, `data-manque` sur chaque champ obligatoire). Champs : partie du site (obligatoire ; Ordo du jour, Cérémonial, Missel, Prières, Chants, Application, Autre ; choisie d'avance d'après la page du site d'où l'on vient, sans rien envoyer), messe, prière, chant ou date (200), problème constaté (obligatoire, 1500), champ piège. Envoi `type=signalement`, feuille « Signalements ». Ni l'appareil ni le navigateur ne sont relevés : la page invite à les écrire pour un défaut d'affichage ou de son. La liste des parties est la même dans `signaler.html` et dans `SECTIONS` du script du tableur (contrôlé).
 - **Script du tableur** : refuse un genre ou une partie du site inconnus, un titre ou un problème vides, ignore un envoi dont le champ piège est rempli, coupe aux longueurs maximales, neutralise un texte qui commencerait par `=`, `+`, `-` ou `@` (formule), limite à 30 propositions, 30 signalements et 300 installations par heure. Résumé (`resumer`, déclencheur tous les trois jours vers 8 heures, créé par `preparer`) envoyé à l'adresse du compte qui a installé le script, seulement s'il y a du nouveau. Aucune adresse électronique n'est écrite dans le dépôt. Une modification du script ne vaut qu'une fois recollée par l'utilisateur et redéployée (« Nouvelle version ») : la publier sur le site après, jamais avant.
-- **Transparence** : « À propos » de l'accueil, `installer.html` et la note de `proposer.html` et de `signaler.html` disent ce qui est envoyé, sans nommer le tableur ni l'auteur du site (demande de l'utilisateur, 23/12 : aucun texte visible ne parle des coulisses du site).
+- **Transparence** : « À propos » (`a-propos.html`, texte retiré de l'accueil le 24/12), `installer.html` et la note de `proposer.html` et de `signaler.html` disent ce qui est envoyé, sans nommer le tableur ni l'auteur du site (demande de l'utilisateur, 23/12 : aucun texte visible ne parle des coulisses du site).
 
 ## Cibles tactiles et zones sûres
 
@@ -210,4 +212,4 @@ Application native ou emballage pour magasin (Capacitor, TWA, Cordova) ; bibliot
 - Comportement de `sw.js`, joué hors du navigateur (bac à sable `vm`, avec la liste recalculée) : installation complète avec `cache: 'reload'` et sans `skipWaiting()` ; mise à jour qui ne retélécharge que le fichier modifié ; échec si une empreinte est fausse ; activation qui ne supprime que les caches `adaltaredei-` d'une autre version ; réponse pour les adresses de la liste seulement (portée seule, paramètres, ancre), jamais pour un autre hôte, un autre projet, un fichier hors liste ou une requête POST ; repli vers le site si un fichier manque ; message « activer ».
 - Aucune référence d'application dans `dist/` ; `references/` dans `.gitignore`.
 - Contrôles communs de `verifier.js`, qui parcourt aussi `sw.js` et le manifeste : adresses Internet, modules, citations ; `fetch(` interdit partout sauf dans `sw.js` (seule exception) ; adresse Internet et `XMLHttpRequest` interdits partout sauf dans `js/envoi.js`, dont l'unique adresse doit être vide ou celle d'une application Web Google et dont les requêtes partent sans cookies ; `sendBeacon`, `WebSocket`, `EventSource` interdits partout.
-- `dist/` : ni `proposer.html`, ni `signaler.html`, ni `js/envoi.js`, ni `ADRESSE_TABLEUR`.
+- `dist/` : ni `proposer.html`, ni `signaler.html`, ni `a-propos.html`, ni `js/envoi.js`, ni `ADRESSE_TABLEUR`.

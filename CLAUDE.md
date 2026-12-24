@@ -67,6 +67,7 @@ Fichiers communs :
 | `DESIGN.md` | charte graphique |
 | `manifest.webmanifest`, `sw.js`, `js/application.js`, `icones/` | application web : manifeste, service worker (liste du cache générée), enregistrement, couleur de la barre système, avis de mise à jour, icônes |
 | `installer.html` + `css/installer.css` | aide à l'installation de l'application, liée depuis le pied de page de chaque page |
+| `a-propos.html` (feuille `css/installer.css`) | page « À propos » (sources, données recueillies), liée tout en bas du pied de page de chaque page |
 | `proposer.html`, `signaler.html` + `css/proposer.css` + `js/proposer.js` | formulaires « Proposer un chant » et « Signaler un problème », liés depuis le pied de page de chaque page |
 | `js/envoi.js`, `outils/tableur-google.gs` | seul fichier du site qui contacte un autre hôte (compteur d'installations, propositions et signalements, vers le tableur Google de l'auteur du site) ; script du tableur, collé par l'utilisateur dans son compte Google |
 | `outils/verifier.js` | vérification automatique (contrôles communs, Cérémonial ; Ordo, Missel, Prières, Chants, partitions, Apprendre les réponses et application dans `verifier-ordo.js`, `verifier-missel.js`, `verifier-prieres.js`, `verifier-chants.js`, `verifier-gregorien.js`, `verifier-polyphonie.js`, `verifier-reponses.js` et `verifier-application.js`) |

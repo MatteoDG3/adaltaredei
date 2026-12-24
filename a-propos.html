@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>À propos — Ad altare Dei</title>
+  <!-- Thème : avant les feuilles de style, pour éviter tout clignotement -->
+  <script src="js/theme.js"></script>
+  <!-- Menu plein écran du téléphone -->
+  <script src="js/menu.js"></script>
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/installer.css">
+  <!-- DEBUT APPLICATION (balises de l'application web ; outils/assembler.js les retire du fichier unique) -->
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Ad altare Dei">
+  <script src="js/application.js" defer></script>
+  <script src="js/envoi.js" defer></script>
+  <!-- FIN APPLICATION -->
+</head>
+<body>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="entete-site">
+    <a class="nom-site" href="index.html">Ad altare Dei</a>
+    <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-site"><span class="visuellement-cache">Menu</span><span class="traits-menu" aria-hidden="true"></span></button>
+    <div class="menu-site" id="menu-site">
+      <nav class="nav-site" aria-label="Sections du site">
+        <ul>
+          <li><a href="ceremonial.html">Cérémonial</a></li>
+          <li><a href="missel.html">Missel</a></li>
+          <li><a href="prieres.html">Prières</a></li>
+          <li><a href="chants.html">Chants</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-theme">Thème sombre</button>
+    </div>
+  </header>
+
+  <main class="page-aide">
+    <h1>À propos</h1>
+    <p><i lang="la">Ad altare Dei</i> aide à apprendre et à enseigner la messe tridentine selon le Missel romain de 1962. Cérémonies d’après Fortescue, O’Connell et Reid, <i>The Ceremonies of the Roman Rite Described</i> ; vocabulaire d’après Le Vavasseur, Haegy et Stercky, <i>Manuel de liturgie et cérémonial selon le rit romain</i> ; fonctions de l’évêque d’après le <i lang="la">Caeremoniale Episcoporum</i>. L’ordo suit le calendrier général de 1962, avec les préfaces de l’Avent, des Saints et du Saint-Sacrement en usage en France. Le jeûne et l’abstinence sont ceux du droit commun de 1962 : cette discipline n’est plus en vigueur, mais reste vivement encouragée.</p>
+    <p>Le site ne recueille aucune donnée, sauf un signal anonyme à la première ouverture de l’application, pour compter les installations, et ce que vous envoyez vous-même depuis les pages <a href="proposer.html">Proposer un chant</a> et <a href="signaler.html">Signaler un problème</a>.</p>
+  </main>
+
+  <!-- Pied de page commun -->
+  <footer class="pied-site">
+    <p><i lang="la">Ad altare Dei</i> · Missel romain de 1962</p>
+    <!-- DEBUT APPLICATION (liens vers proposer.html, signaler.html, installer.html et a-propos.html ; outils/assembler.js les retire du fichier unique) -->
+    <p class="lien-proposer"><a href="proposer.html">Proposer un chant</a> <a href="signaler.html">Signaler un problème</a></p>
+    <p class="lien-installer"><a href="installer.html">Installer l’application</a></p>
+    <p class="lien-a-propos"><a href="a-propos.html">À propos</a></p>
+    <!-- FIN APPLICATION -->
+  </footer>
+</body>
+</html>

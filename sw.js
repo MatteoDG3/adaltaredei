@@ -30,16 +30,17 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '73c9bffe6d4b';
+const VERSION = 'b37ae423ca60';
 const FICHIERS = [
-  ['./ceremonial.html', 'bcd5520ce8c3'],
-  ['./chants.html', 'd21f87e693bb'],
-  ['./css/accueil.css', 'fe644f895837'],
+  ['./a-propos.html', '6a649fda0c0c'],
+  ['./ceremonial.html', 'd31717960a9c'],
+  ['./chants.html', 'afb052f2fa0a'],
+  ['./css/accueil.css', 'd0ba046d9e9b'],
   ['./css/ceremonial.css', '2e655505441d'],
   ['./css/chants.css', 'f3822789970c'],
-  ['./css/commun.css', 'e900a9c99768'],
+  ['./css/commun.css', '06d31e35adfb'],
   ['./css/gregorien.css', '9b69e9415f94'],
-  ['./css/installer.css', 'ee70441d68d5'],
+  ['./css/installer.css', '07e1f6c54f84'],
   ['./css/missel.css', '0470ee19d6cc'],
   ['./css/ordo.css', '901c9e0de2ac'],
   ['./css/polyphonie.css', 'b8032350dd8f'],
@@ -55,8 +56,8 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '0bda69d5f84f'],
-  ['./installer.html', 'fedee2491e56'],
+  ['./index.html', '6b7558726fab'],
+  ['./installer.html', '44c769572d5c'],
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
   ['./js/app.js', '49b4bcd9aeae'],
   ['./js/application.js', '202fdd32a9b3'],
@@ -126,11 +127,11 @@ const FICHIERS = [
   ['./js/textes.js', 'e431d26ff5a4'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', '69ff9c02438c'],
-  ['./prieres.html', '8ed03829b46c'],
-  ['./proposer.html', '843567b332a1'],
-  ['./reponses.html', '704b32f2cad0'],
-  ['./signaler.html', '0e6f7cd635ec']
+  ['./missel.html', 'd64a75c968ed'],
+  ['./prieres.html', '4d5dc7f80668'],
+  ['./proposer.html', 'abb21ba21805'],
+  ['./reponses.html', '411b18af6d46'],
+  ['./signaler.html', 'e218370cb2dc']
 ];
 // FIN LISTE GENEREE
 

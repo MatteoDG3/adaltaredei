@@ -1,8 +1,9 @@
 /* =========================================================================
-   installer.css — Page d'aide à l'installation (installer.html)
+   installer.css — Pages d'aide à l'installation (installer.html)
+   et « À propos » (a-propos.html)
    -------------------------------------------------------------------------
    Une colonne de lecture, comme une page de notice. Seule la mise en page
-   est propre à cette page : titres de section (.titre-partie-messe),
+   est propre à ces pages : titres de section (.titre-partie-messe),
    bouton (.bouton), notes (.note-commune, .discret) et pied de page
    viennent de css/commun.css. Règles : .claude/rules/application.md.
    ========================================================================= */

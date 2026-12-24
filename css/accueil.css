@@ -83,17 +83,6 @@
   margin-left: 0.4em;
 }
 
-/* À propos */
-.a-propos { margin-top: var(--espace-5); }
-.a-propos h2 {
-  font-size: 1em;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.12em;
-  text-align: center;
-  margin-bottom: var(--espace-3);
-}
-.a-propos p { hyphens: auto; text-align: justify; }
-
 @media (min-width: 768px) {
   .page-titre { padding-top: 5rem; }
   .titre-livre { font-size: 3rem; }
