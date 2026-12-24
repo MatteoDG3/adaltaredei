@@ -7,9 +7,10 @@
    ici, sans connexion. Deux parties :
 
      1. Ordo (moteur, sans affichage) : Ordo.jour(annee, mois, jour)
-        renvoie un objet ; il sert aussi à outils/verifier.js.
-     2. L'affichage sur la page d'accueil (bloc #ordo), lancé seulement
-        si ce bloc existe.
+        renvoie un objet, Ordo.mois(annee, mois) les semaines d'un mois ;
+        il sert aussi à outils/verifier.js.
+     2. L'affichage sur la page d'accueil (bloc #ordo : le jour,
+        puis le calendrier du mois), lancé seulement si ce bloc existe.
 
    Règles suivies (code des rubriques de 1960, Missel de 1962) :
    - temps liturgique calculé à partir de Pâques et du premier dimanche
@@ -560,19 +561,37 @@ var Ordo = (function () {
     return r;
   }
 
+  /* Les semaines d'un mois, du dimanche au samedi : listes de sept jours,
+     null pour une case hors du mois */
+  function mois(a, m) {
+    var premier = num(a, m, 1), fin = num(a, m + 1, 1);
+    var semaines = [];
+    for (var n = dimancheAvant(premier); n < fin; n += 7) {
+      var semaine = [];
+      for (var k = n; k < n + 7; k++) semaine.push(k < premier || k >= fin ? null : jour(a, m, k - premier + 1));
+      semaines.push(semaine);
+    }
+    return semaines;
+  }
+
+  /* Classe en chiffres romains : « Ire », « IIIe » */
+  function classe(r) { return r.classe === 1 ? 'Ire' : ROMAINS[r.classe] + 'e'; }
+
   /* Libellé du rang : « Fête de IIIe classe », « Dimanche de Ire classe »… */
   function rang(r) {
-    var classe = r.classe === 1 ? 'Ire' : ROMAINS[r.classe] + 'e';
     var debut = { fete: 'Fête', dimanche: 'Dimanche', ferie: 'Férie', vigile: 'Vigile', octave: 'Jour d’octave' }[r.type];
-    return debut ? debut + ' de ' + classe + ' classe' : classe + ' classe';
+    return debut ? debut + ' de ' + classe(r) + ' classe' : classe(r) + ' classe';
   }
 
   return {
     jour: jour,
+    mois: mois,
+    classe: classe,
     rang: rang,
     paques: function (a) { var d = decomposer(paques(a)); return d; },
     PREFACES: PREFACES,
-    MOIS: MOIS
+    MOIS: MOIS,
+    JOURS: JOURS
   };
 })();
 
@@ -600,11 +619,50 @@ var Ordo = (function () {
   }
 
   var aujourdhui = new Date();
-  var courant = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
+  aujourdhui = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
+  var courant = aujourdhui;          // jour affiché
+  var moisAffiche = premierDuMois(aujourdhui);   // mois du calendrier
 
+  function premierDuMois(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+  function deuxChiffres(n) { return ('0' + n).slice(-2); }
+  function isoMois(d) { return d.getFullYear() + '-' + deuxChiffres(d.getMonth() + 1); }
+  function isoJour(d) { return isoMois(d) + '-' + deuxChiffres(d.getDate()); }
+
+  /* Le calendrier suit le jour affiché ; ses flèches changent seulement de mois */
   function afficher() {
+    moisAffiche = premierDuMois(courant);
+    afficherJour();
+    afficherMois();
+  }
+
+  /* Calendrier du mois : une colonne par jour de la semaine ; dans chaque
+     case, colorée tout entière, le quantième et la classe. La case est un
+     lien vers le jour. Les noms de la fête et de la couleur sont dans le
+     libellé du lien, pour les lecteurs d'écran ; à l'écran, l'ordo du jour
+     les donne. Le jour affiché au-dessus est encadré ; aujourd'hui est en
+     demi-gras, souligné. */
+  function afficherMois() {
+    var a = moisAffiche.getFullYear(), m = moisAffiche.getMonth() + 1;
+    var nomMois = Ordo.MOIS[m - 1];
+    $('ordo-mois-nom').textContent = nomMois.charAt(0).toUpperCase() + nomMois.slice(1) + ' ' + a;
+    $('ordo-semaines').innerHTML = Ordo.mois(a, m).map(function (semaine) {
+      return '<tr>' + semaine.map(function (r) {
+        if (!r) return '<td></td>';
+        var iso = a + '-' + deuxChiffres(m) + '-' + deuxChiffres(r.date.jour);
+        var estAujourdhui = iso === isoJour(aujourdhui);
+        var libelle = (estAujourdhui ? 'Aujourd’hui, ' : '') + r.dateTexte + ', ' + r.nom + ', ' + NOMS_COULEURS[r.couleur].toLowerCase() + ', ' + Ordo.classe(r) + ' classe';
+        return '<td class="liturgie-' + r.couleur + '"><a href="#ordo-' + iso + '" aria-label="' + echapper(libelle) + '"' +
+          (estAujourdhui ? ' class="est-aujourdhui"' : '') + (iso === isoJour(courant) ? ' aria-current="true"' : '') + '>' +
+          '<span class="quantieme">' + r.date.jour + '</span>' +
+          '<span class="classe-jour">' + exposants(Ordo.classe(r)) + ' cl.</span></a></td>';
+      }).join('') + '</tr>';
+    }).join('');
+    $('ordo-ce-mois').disabled = isoMois(moisAffiche) === isoMois(aujourdhui);
+  }
+
+  function afficherJour() {
     var r = Ordo.jour(courant.getFullYear(), courant.getMonth() + 1, courant.getDate());
-    var estAujourdhui = courant.getTime() === new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate()).getTime();
+    var estAujourdhui = courant.getTime() === aujourdhui.getTime();
     $('ordo-quand').textContent = estAujourdhui ? 'Ordo du jour' : 'Ordo';
     $('ordo-date').innerHTML = exposants(r.dateTexte);
     $('ordo-nom').innerHTML = exposants(r.nom);
@@ -652,28 +710,73 @@ var Ordo = (function () {
     $('ordo-note').innerHTML = exposants(notes);
     $('ordo-note').hidden = !notes;
 
-    var iso = courant.getFullYear() + '-' + ('0' + (courant.getMonth() + 1)).slice(-2) + '-' + ('0' + courant.getDate()).slice(-2);
-    $('ordo-choix-date').value = iso;
+    $('ordo-choix-date').value = isoJour(courant);
     $('ordo-aujourdhui').disabled = estAujourdhui;
   }
 
-  function decaler(jours) {
-    courant = new Date(courant.getFullYear(), courant.getMonth(), courant.getDate() + jours);
+  /* ---------- Adresse ----------
+     « #ordo-2027-03-19 » ouvre un jour ; toute autre ancre, ou aucune,
+     aujourd'hui. Un jour touché dans le calendrier est un lien : le bouton
+     « retour » ramène au précédent. Veille, lendemain et autre date
+     remplacent seulement l'adresse. */
+  function lireAdresse() {
+    var x = /^#ordo-(\d{4})-(\d{2})-(\d{2})$/.exec(window.location.hash);
+    var d = x && new Date(+x[1], +x[2] - 1, +x[3]);
+    var juste = d && isoJour(d) === x[0].slice(6);   // faux pour un 31 février
+    courant = juste ? d : aujourdhui;
+    return !!juste;
+  }
+  function noterAdresse() {
+    var ancre = courant.getTime() === aujourdhui.getTime() ? '' : '#ordo-' + isoJour(courant);
+    try { window.history.replaceState(null, '', window.location.pathname + window.location.search + ancre); }
+    catch (err) { /* adresse inchangée : l'affichage n'en dépend pas */ }
+  }
+  /* Le jour s'affiche au-dessus du calendrier : on y ramène l'écran et le focus */
+  function montrerJour() {
+    lireAdresse();
     afficher();
+    $('ordo-quand').focus({ preventScroll: true });
+    bloc.scrollIntoView();
+  }
+  window.addEventListener('hashchange', montrerJour);
+  /* Jour déjà dans l'adresse : le navigateur ne signale aucun changement */
+  $('ordo-semaines').addEventListener('click', function (evt) {
+    var lien = evt.target.closest('a');
+    if (lien && lien.getAttribute('href') === window.location.hash) { evt.preventDefault(); montrerJour(); }
+  });
+
+  function changerDeMois(n) {
+    moisAffiche = n ? new Date(moisAffiche.getFullYear(), moisAffiche.getMonth() + n, 1) : premierDuMois(aujourdhui);
+    afficherMois();
+  }
+  $('ordo-mois-precedent').addEventListener('click', function () { changerDeMois(-1); });
+  $('ordo-mois-suivant').addEventListener('click', function () { changerDeMois(1); });
+  $('ordo-ce-mois').addEventListener('click', function () { changerDeMois(0); });
+
+  function allerAu(date) {
+    courant = date;
+    noterAdresse();
+    afficher();
+  }
+  function decaler(jours) {
+    allerAu(new Date(courant.getFullYear(), courant.getMonth(), courant.getDate() + jours));
   }
   $('ordo-veille').addEventListener('click', function () { decaler(-1); });
   $('ordo-lendemain').addEventListener('click', function () { decaler(1); });
-  $('ordo-aujourdhui').addEventListener('click', function () {
-    courant = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
-    afficher();
-  });
+  $('ordo-aujourdhui').addEventListener('click', function () { allerAu(aujourdhui); });
   $('ordo-choix-date').addEventListener('change', function () {
     var v = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.value);
     if (!v) return;
-    courant = new Date(+v[1], +v[2] - 1, +v[3]);
-    afficher();
+    allerAu(new Date(+v[1], +v[2] - 1, +v[3]));
   });
 
+  /* En-tête du calendrier : lettres à l'écran, mots pour les lecteurs d'écran */
+  $('ordo-jours-semaine').innerHTML = Ordo.JOURS.map(function (nom) {
+    return '<th scope="col"><abbr title="' + nom + '">' + nom.slice(0, 3).toLowerCase() + '.</abbr></th>';
+  }).join('');
+
   bloc.classList.add('ordo-pret');
+  var parAdresse = lireAdresse();
   afficher();
+  if (parAdresse) bloc.scrollIntoView();
 })();

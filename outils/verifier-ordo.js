@@ -275,6 +275,24 @@ module.exports = function (erreur) {
     if (r.penitenceNom !== x[1]) erreur('ordo ' + x[0] + ' (' + r.nom + ') : « ' + r.penitenceNom + ' » au lieu de « ' + x[1] + ' »');
   });
 
+  /* Calendrier du mois : semaines du dimanche au samedi, chaque jour du mois
+     une fois, dans sa colonne, et le même que Ordo.jour() */
+  for (var an = 2024; an <= 2030; an++) {
+    for (var mo = 1; mo <= 12; mo++) {
+      var ou = 'calendrier ' + an + '-' + mo, attendu = 1;
+      Ordo.mois(an, mo).forEach(function (semaine) {
+        if (semaine.length !== 7 || !semaine.some(Boolean)) erreur(ou + ' : semaine incomplète ou vide');
+        semaine.forEach(function (r, colonne) {
+          if (!r) { if (attendu > 1 && attendu <= new Date(an, mo, 0).getDate()) erreur(ou + ' : case vide avant le ' + attendu); return; }
+          if (r.date.jour !== attendu || r.date.mois !== mo || r.date.semaine !== colonne) erreur(ou + ' : ' + r.dateTexte + ' mal placé');
+          if (JSON.stringify(r) !== JSON.stringify(Ordo.jour(an, mo, attendu))) erreur(ou + ' : ' + r.dateTexte + ' diffère de l’ordo du jour');
+          attendu++;
+        });
+      });
+      if (attendu !== new Date(an, mo, 0).getDate() + 1) erreur(ou + ' : ' + (attendu - 1) + ' jours');
+    }
+  }
+
   /* Vendredi saint : pas de messe */
   var vs = Ordo.jour(2027, 3, 26);
   if (vs.messe !== false || vs.couleur !== 'noir') erreur('ordo 2027-03-26 : le Vendredi saint doit être sans messe, en noir');

@@ -91,5 +91,14 @@ console.log('\nCouleurs liturgiques (pastille ou son filet contre le papier, 3:1
   });
 });
 
+/* Calendrier du mois (css/ordo.css) : le quantième et la classe sur la case
+   colorée, encre sur le blanc et le rose, blanc sur les autres */
+console.log('\nCases du calendrier (texte sur la couleur liturgique, 4,5:1 attendu)');
+['blanc', 'rouge', 'vert', 'violet', 'rose', 'noir'].forEach(function (c) {
+  var r = rapport(c === 'blanc' || c === 'rose' ? clair.encre : '#ffffff', clair['liturgie-' + c]);
+  if (r < 4.5) echecs++;
+  console.log(('  ' + c).padEnd(20) + r.toFixed(2) + ':1' + (r < 4.5 ? '  ÉCHEC' : ''));
+});
+
 console.log('\n' + (echecs ? echecs + ' paire(s) sous le seuil.' : 'Toutes les paires obligatoires atteignent le seuil AA.'));
 process.exit(echecs ? 1 : 0);

@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '20deb7c209c3';
+const VERSION = 'ec6f78a44040';
 const FICHIERS = [
   ['./ceremonial.html', 'bcd5520ce8c3'],
   ['./chants.html', 'd21f87e693bb'],
@@ -41,7 +41,7 @@ const FICHIERS = [
   ['./css/gregorien.css', '9b69e9415f94'],
   ['./css/installer.css', 'ee70441d68d5'],
   ['./css/missel.css', '059447e0474f'],
-  ['./css/ordo.css', '94e0f7532d58'],
+  ['./css/ordo.css', '2ee7d3aae4b0'],
   ['./css/polyphonie.css', 'b8032350dd8f'],
   ['./css/prieres.css', '88d26b5aaa25'],
   ['./css/proposer.css', '38b26ae8548a'],
@@ -55,7 +55,7 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '1cb1b37f8b98'],
+  ['./index.html', '7b0a4aa29843'],
   ['./installer.html', 'fedee2491e56'],
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
   ['./js/app.js', '12d0ad1a16f2'],
@@ -103,7 +103,7 @@ const FICHIERS = [
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/missel.js', 'b2b87086ec77'],
   ['./js/ordo/index-missel.js', '6e463f14d8ff'],
-  ['./js/ordo/ordo.js', 'd28fc23e3144'],
+  ['./js/ordo/ordo.js', '88a8b3ed2682'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/polyphonie.js', '9ecc88fbc22d'],

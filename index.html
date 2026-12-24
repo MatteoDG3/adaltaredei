@@ -47,11 +47,11 @@
     <p class="epigraphe" lang="la"><span class="signe-versicule">℣.</span> Introíbo ad altáre Dei.<br><span class="signe-repons">℟.</span> Ad Deum qui lætíficat juventútem meam.</p>
     <p class="presentation">Apprendre la messe tridentine selon le Missel romain de 1962 : ses cérémonies, ses textes et son calendrier.</p>
 
-    <!-- Ordo du jour : calculé par js/ordo/ordo.js -->
-    <section class="ordo" id="ordo" aria-labelledby="ordo-quand" aria-live="polite">
-      <h2 id="ordo-quand">Ordo du jour</h2>
+    <!-- Ordo du jour et calendrier du mois : calculés par js/ordo/ordo.js -->
+    <section class="ordo" id="ordo" aria-labelledby="ordo-quand">
+      <h2 id="ordo-quand" tabindex="-1">Ordo du jour</h2>
       <noscript><p class="ordo-sans-script">L’ordo est calculé dans le navigateur : activez JavaScript pour l’afficher.</p></noscript>
-      <div class="ordo-contenu">
+      <div class="ordo-contenu" aria-live="polite">
         <p class="ordo-date" id="ordo-date"></p>
         <p class="ordo-nom" id="ordo-nom"></p>
         <p class="ordo-qualite" id="ordo-qualite"></p>
@@ -70,6 +70,19 @@
           <button type="button" id="ordo-aujourdhui">Aujourd’hui</button>
           <button type="button" id="ordo-lendemain">Lendemain →</button>
           <label class="ordo-choix">Autre date <input type="date" id="ordo-choix-date"></label>
+        </div>
+      </div>
+      <!-- Calendrier du mois : une colonne par jour de la semaine -->
+      <div class="ordo-contenu ordo-mois">
+        <h3 id="ordo-mois-nom" aria-live="polite"></h3>
+        <table class="calendrier" aria-labelledby="ordo-mois-nom">
+          <thead><tr id="ordo-jours-semaine"></tr></thead>
+          <tbody id="ordo-semaines"></tbody>
+        </table>
+        <div class="ordo-navigation">
+          <button type="button" id="ordo-mois-precedent">← Mois précédent</button>
+          <button type="button" id="ordo-ce-mois">Ce mois-ci</button>
+          <button type="button" id="ordo-mois-suivant">Mois suivant →</button>
         </div>
       </div>
     </section>

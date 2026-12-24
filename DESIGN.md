@@ -38,7 +38,7 @@ Une seule couleur d'accent : le **rouge des rubriques**. Tout le reste est papie
 
 Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments graphiques. Vérification : `node outils/contrastes.js`.
 
-**Couleurs liturgiques** (réservées à l'Ordo) : blanc `#ffffff`, rouge `#b3241b`, vert `#2f6b3a`, violet `#5b2a6e`, rose `#d98aa6`, noir `#111111`. Elles ne servent qu'au bandeau `.bandeau-liturgique` : une pastille carrée cerclée de `--filet-fort`, **et le nom de la couleur écrit en toutes lettres**. Elles ne colorent jamais du texte.
+**Couleurs liturgiques** (réservées à l'Ordo) : blanc `#ffffff`, rouge `#b3241b`, vert `#2f6b3a`, violet `#5b2a6e`, rose `#d98aa6`, noir `#111111`. Elles servent au bandeau `.bandeau-liturgique` : une pastille carrée cerclée de `--filet-fort`, **et le nom de la couleur écrit en toutes lettres**. Seule exception, demandée par l'utilisateur (24/12) : les cases du calendrier du mois (`.calendrier`), colorées tout entières et sans nom de couleur ni légende ; le nom est dans le libellé du lien, pour les lecteurs d'écran, et dans l'ordo du jour qu'il ouvre. Texte de la case : encre `#161514` sur le blanc et le rose, blanc sur les autres (4,5:1 au moins, `node outils/contrastes.js`). Elles ne colorent jamais du texte.
 
 **Interdits** : crème jaunâtre, bordeaux, couleurs d'interface « tech » (violet, indigo, bleu électrique, turquoise), or en aplat ou en dégradé, dégradés, verre dépoli, ombres portées diffuses, coins arrondis au-delà de 2 px, émojis, icônes décoratives.
 
@@ -78,6 +78,7 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 | `.bilingue` | Un enfant `lang="la"` puis un enfant `lang="fr"` : en regard dès 768 px, à la suite sur téléphone. |
 | `.signe-versicule`, `.signe-repons`, `.signe-croix` | ℣, ℟ et croix en rouge. |
 | `.bandeau-liturgique` + `.liturgie-blanc` (`-rouge`, `-vert`, `-violet`, `-rose`, `-noir`) | Bandeau de couleur liturgique de l'Ordo. Dans la liste de l'Ordo du jour (`css/ordo.css`), il perd ses filets et devient une simple ligne : pastille puis nom de la couleur. |
+| `.calendrier` (`css/ordo.css`) | Calendrier du mois de l'Ordo : sept colonnes, du dimanche au samedi ; case entière à la couleur liturgique, cernée de `--filet-fort`, avec le quantième et la classe seulement. Jour affiché : cadre intérieur ; aujourd'hui : quantième demi-gras souligné. Case hors du mois : vide, sans cadre. |
 | `select`, `.bouton`, cases, curseurs | Filet `--filet-fort`, coins de 2 px, hauteur d'au moins 44 px ; cases et curseurs en rouge (`accent-color`). |
 | `.petites-capitales`, `.discret`, `.note-commune`, `.visuellement-cache` | Utilitaires. |
 
@@ -92,7 +93,7 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 ## 6. Accessibilité
 
 - Contraste AA dans les deux thèmes, contrôlé par `outils/contrastes.js`.
-- **Jamais d'information par la couleur seule** : le rouge s'accompagne toujours de petites capitales, d'italique, d'un signe ou d'un mot ; les couleurs liturgiques sont nommées.
+- **Jamais d'information par la couleur seule** : le rouge s'accompagne toujours de petites capitales, d'italique, d'un signe ou d'un mot ; les couleurs liturgiques sont nommées (exception du calendrier du mois : § 2).
 - Zones cliquables d'au moins 44 px ; focus clavier visible (trait d'encre de 2 px) ; boutons libellés par des mots (« Replier », « Fermer », « Thème sombre ») ; exceptions, nommées pour les lecteurs d'écran : les trois traits du menu (« Menu ») et la croix de la fenêtre du Missel (« Fermer »).
 - Aucun défilement horizontal sur téléphone.
 

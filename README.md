@@ -15,7 +15,7 @@ Le site est statique et fonctionne hors ligne : aucun serveur, aucune connexion,
 | Missel | `missel.html` | en ligne | l’Ordinaire de la messe en latin et en français, avec ses rubriques et les préfaces ; le propre de la messe, mis en ligne par lots et lié à l’Ordo |
 | Prières | `prieres.html` | en ligne | les prières du chrétien et du prêtre en latin et en français : prières usuelles, Angélus, Regina cæli, Veni Creator, Te Deum, rosaire, litanies, sacrement de pénitence (avec un examen de conscience), sainte communion, prières du prêtre, bénédictions |
 | Chants | `chants.html` | en cours | le Kyriale (aspersion et messes), les chants grégoriens et d’autres chants : partitions grégoriennes du *Liber Usualis* de 1961, avec le latin et le français et une lecture audio des notes |
-| Ordo | `index.html` (bloc « Ordo du jour ») | en ligne | pour chaque jour : fête, classe, couleur, Gloria, Credo, préface, jeûne et abstinence, calculés dans le navigateur |
+| Ordo | `index.html` (bloc « Ordo du jour ») | en ligne | pour chaque jour : fête, classe, couleur, Gloria, Credo, préface, jeûne et abstinence ; calendrier du mois ; calculés dans le navigateur |
 
 ### Le Cérémonial
 
@@ -37,7 +37,7 @@ Vue « Ordinaire » : tout l’Ordinaire de 1962, de l’aspersion aux prières 
 
 ### L’Ordo
 
-Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défaut, avec veille, lendemain ou toute autre date), il donne la fête ou la férie, sa classe, la couleur des ornements, la préface et, seulement quand ils ont lieu, le Gloria, le Credo, le *Communicantes* propre (avec le *Hanc igitur* propre le cas échéant), le jeûne et l’abstinence selon le droit commun de l’Église en 1962 (sans les dispenses des diocèses). Il suit le calendrier général du Missel romain de 1962 et le code des rubriques de 1960 ; les préfaces de l’Avent, des Saints et du Saint-Sacrement (Fête-Dieu) suivent l’usage de France. Chaque jour porte aussi le code de sa messe (`Ordo.jour(…).messes`), le même que dans le propre du Missel ; quand cette messe est en ligne, l’Ordo y mène par un lien. Tout est calculé dans le navigateur (`js/ordo/ordo.js`), à partir des fêtes fixes de `js/ordo/sanctoral.js`.
+Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défaut, avec veille, lendemain ou toute autre date), il donne la fête ou la férie, sa classe, la couleur des ornements, la préface et, seulement quand ils ont lieu, le Gloria, le Credo, le *Communicantes* propre (avec le *Hanc igitur* propre le cas échéant), le jeûne et l’abstinence selon le droit commun de l’Église en 1962 (sans les dispenses des diocèses). Le calendrier du mois donne, en sept colonnes, la couleur et la classe de chaque jour ; un jour touché ouvre son ordo. Il suit le calendrier général du Missel romain de 1962 et le code des rubriques de 1960 ; les préfaces de l’Avent, des Saints et du Saint-Sacrement (Fête-Dieu) suivent l’usage de France. Chaque jour porte aussi le code de sa messe (`Ordo.jour(…).messes`), le même que dans le propre du Missel ; quand cette messe est en ligne, l’Ordo y mène par un lien. Tout est calculé dans le navigateur (`js/ordo/ordo.js`), à partir des fêtes fixes de `js/ordo/sanctoral.js`.
 
 ## Sources et droits
 

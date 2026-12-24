@@ -27,6 +27,15 @@ Pour le jour choisi (aujourd'hui à l'ouverture ; veille, lendemain ou autre dat
 
 Seul ce qui a lieu ce jour-là est affiché, jamais « non », « commun » ou « ni jeûne ni abstinence » (demande de l'utilisateur, 21/12/2026). Les commémoraisons ne sont pas affichées. Les liens (soulignés, zone tactile de 44 px) suivent `js/ordo/index-missel.js` (`MISSEL_INDEX`, produit par `node outils/generer-index-missel.js`) : codes et titres seulement, aucun texte du Missel n'est chargé par l'accueil.
 
+## Calendrier du mois
+
+Demande de l'utilisateur (24/12/2026) : sous l'ordo du jour, dans le même bloc, toujours visible, sans bouton pour l'ouvrir.
+- Sept colonnes, du dimanche au samedi (semaine liturgique). Chaque case porte **seulement** le quantième et la classe, sur la couleur liturgique du jour ; ni nom de couleur, ni légende, ni nom de fête. Le nom de la fête et celui de la couleur sont dans le libellé du lien (`aria-label`).
+- Une case est un lien (`#ordo-2027-03-19`) : l'ordo de ce jour s'affiche au-dessus, l'écran et le focus y remontent, et « retour » ramène au jour précédent. Cette adresse ouvre aussi le jour directement ; une date impossible ouvre aujourd'hui. Veille, lendemain et autre date remplacent l'adresse sans ajouter d'étape à l'historique.
+- Le calendrier suit le jour affiché. « Mois précédent », « Ce mois-ci » et « Mois suivant » ne changent que le calendrier.
+- Jour affiché : cadre intérieur (`aria-current`) ; aujourd'hui : quantième demi-gras souligné.
+- Calcul : `Ordo.mois(annee, mois)`, semaines de sept jours (`null` hors du mois), tirés d'`Ordo.jour()` ; contrôlé de 2024 à 2030 par `verifier-ordo.js`.
+
 ## Sources et règles liturgiques
 
 - Calendrier général du Missel romain de 1962 et code des rubriques de 1960 (classes, préséance, transferts, vigiles, Quatre-Temps, Gloria, Credo, préfaces).
@@ -82,7 +91,7 @@ Seul ce qui a lieu ce jour-là est affiché, jamais « non », « commun » ou �
 | Fichier | Contenu |
 |---|---|
 | `js/ordo/sanctoral.js` | fêtes fixes de Ire, IIe et IIIe classe et vigiles (`DONNEES_SANCTORAL`), champs décrits en tête du fichier |
-| `js/ordo/ordo.js` | moteur (`Ordo.jour(annee, mois, jour)`) : temps liturgique, préséance, transferts, Gloria, Credo, préface, jeûne et abstinence ; puis l'affichage du bloc `#ordo` |
+| `js/ordo/ordo.js` | moteur (`Ordo.jour(annee, mois, jour)`) : temps liturgique, préséance, transferts, Gloria, Credo, préface, jeûne et abstinence ; puis l'affichage du bloc `#ordo` (jour et calendrier du mois, `Ordo.mois`) |
 | `js/ordo/index-missel.js` | messes et préfaces en ligne dans le Missel (`MISSEL_INDEX`), produit par `node outils/generer-index-missel.js`, jamais modifié à la main ; chargé avant `ordo.js` |
 | `css/ordo.css` | présentation du bloc, selon `DESIGN.md` |
 | `outils/verifier-ordo.js` | contrôles appelés par `outils/verifier.js` : données, codes uniques, chaque jour de 1990 à 2100 (célébration, codes de messe, jeûne et abstinence), jours de référence |
