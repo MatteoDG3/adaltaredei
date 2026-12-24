@@ -102,3 +102,7 @@ Demande de l'utilisateur (24/12/2026) : sous l'ordo du jour, dans le même bloc,
 - Pour corriger une fête fixe, on modifie `sanctoral.js` ; pour une règle du temps ou de préséance, `ordo.js`, puis on ajoute le jour corrigé aux jours de référence de `verifier-ordo.js`.
 - Un point douteux reçoit un numéro Vnn dans `A_VERIFIER.md` et le champ `verifier` (données) ou la propriété `verifier` (moteur).
 - Aucune donnée réseau : tout est calculé dans le navigateur.
+
+## Impression (24/12)
+
+Bouton « Imprimer » sous le calendrier : jour affiché, sa semaine, le mois jour par jour, le calendrier en couleurs (`js/ordo/ordo.js` ; règles : `.claude/rules/impression.md`). Sur le papier comme à l'écran, seulement ce qui a lieu.

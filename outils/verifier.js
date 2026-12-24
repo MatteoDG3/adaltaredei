@@ -32,6 +32,8 @@
      8 bis. les partitions grégoriennes et la bibliothèque exsurge : voir
         outils/verifier-gregorien.js ; les partitions polyphoniques et la
         bibliothèque abcjs : voir outils/verifier-polyphonie.js.
+     8 ter. l'outil « Imprimer » et la fiche pour la messe : voir
+        outils/verifier-impression.js.
      9. l'en-tête : le même dans toutes les pages de la racine (nom, bouton
         du menu, navigation, thème), à la page courante près ; js/menu.js
         chargé juste après js/theme.js.
@@ -81,6 +83,10 @@ var TYPES = contexte.DONNEES_TYPES;
 var FACULTATIVES = contexte.PARTIES_FACULTATIVES;
 var Moteur = contexte.Moteur;
 var Rendu = contexte.Rendu;
+
+/* Outil « Imprimer » : contrôles détaillés dans outils/verifier-impression.js */
+var impression = require('./verifier-impression.js')(erreur, contexte, lire,
+  fs.readdirSync(RACINE).filter(function (f) { return /\.html$/.test(f); }));
 
 /* Points présents dans A_VERIFIER.md (ouverts ou résolus). */
 var aVerifier = lire('A_VERIFIER.md');
@@ -148,6 +154,7 @@ function verifierAction(a, ou) {
     if (!a.ref) erreur(ou + ' : action « à vérifier » sans référence (ref)');
     else if (!pointsConnus[a.ref]) erreur(ou + ' : point ' + a.ref + ' absent de A_VERIFIER.md');
   }
+  impression.action(a, ou);
   if (a.ref) refsUtilisees[a.ref] = true;
   if (a.si) {
     Object.keys(a.si).forEach(function (k) {
@@ -161,7 +168,7 @@ function verifierAction(a, ou) {
     });
   }
   Object.keys(a).forEach(function (k) {
-    if (['signal', 'action', 'position', 'voix', 'texte', 'livre', 'niveau', 'ref', 'note', 'si', 'moment', 'positionApres', 'parcours', 'horsPlan'].indexOf(k) === -1) {
+    if (['signal', 'action', 'position', 'voix', 'texte', 'livre', 'niveau', 'ref', 'note', 'si', 'moment', 'positionApres', 'parcours', 'horsPlan', 'fiche'].indexOf(k) === -1) {
       erreur(ou + ' : champ inconnu « ' + k + ' »');
     }
   });
@@ -358,6 +365,7 @@ Moteur.listeTypes().forEach(function (t) {
             if (etatRole.role !== r) erreur(lieu + ' : le rôle « ' + r + ' » proposé n’est pas retenu');
             var f = Moteur.fiche(etatRole, r);
             var html = Rendu.fiche(etatRole, f);
+            impression.feuille(etatRole, r, lieu + ' / ' + r);
             controlerHtml(html, lieu + ' / ' + r);
             var aContenu = f.parties.some(function (p) { return p.actions.length > 0; });
             if (!aContenu && html.indexOf(Rendu.EN_PREPARATION) === -1) erreur(lieu + ' / ' + r + ' : fiche vide sans mention « ' + Rendu.EN_PREPARATION + ' »');
@@ -571,6 +579,8 @@ fichiersSite().forEach(function (rel) {
   }
 })();
 
+var resultatImpression = impression.conclure();
+
 /* 7. Ordo (js/ordo/) : contrôles détaillés dans outils/verifier-ordo.js */
 /* ---------------------------------------------------------------------
    En-tête commun : même contenu dans toutes les pages de la racine
@@ -625,6 +635,9 @@ function terminer() {
   console.log('------------------------------------------');
   if (typeof nbConfigurations !== 'undefined') {
     console.log('Configurations contrôlées : ' + nbConfigurations + ' ; fiches contrôlées : ' + nbFiches + '.');
+  }
+  if (typeof resultatImpression !== 'undefined') {
+    console.log('Impression : ' + resultatImpression.pages + ' pages ; ' + resultatImpression.feuilles + ' fiches pour la messe, la plus pleine à ' + Math.round(resultatImpression.pleine * 100) + ' % (' + resultatImpression.laPlusPleine + ').');
   }
   if (typeof resultatOrdo !== 'undefined') {
     console.log('Ordo : ' + resultatOrdo.jours + ' jours calculés (1990–2100) ; ' + resultatOrdo.references + ' jours de référence.');

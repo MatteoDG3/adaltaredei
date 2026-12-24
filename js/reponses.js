@@ -275,10 +275,52 @@ var Reponses = (function () {
     if (cible) cible.scrollIntoView();
   }
 
+  /* Impression (js/imprimer.js) : les réponses, une partie de la messe par
+     case ; toutes sont cochées au départ */
+  function brancherImpression(parties) {
+    if (typeof Impression === 'undefined') return;
+    Impression.installer({
+      place: document.querySelector('.tete-missel'),
+      sortes: function () { return [{ id: 'reponses', nom: 'Réponses' }]; },
+      options: function () {
+        return [
+          { cle: 'affichage', titre: 'Affichage', choix: [
+            { id: 'bilingue', nom: 'Latin et français' }, { id: 'la', nom: 'Latin seul' }
+          ], valeur: 'bilingue' },
+          Impression.TAILLE
+        ];
+      },
+      groupes: function () {
+        var groupes = [];
+        parties.forEach(function (p) {
+          var g = groupes[groupes.length - 1];
+          if (!g || g.titre !== p.section) groupes.push(g = { titre: p.section, choix: [] });
+          g.choix.push({ id: p.id, nom: p.fr, coche: true });
+        });
+        return groupes;
+      },
+      composer: function (sorte, ids, options) {
+        var section = null;
+        var html = parties.filter(function (p) { return ids.indexOf(p.id) !== -1; }).map(function (p) {
+          var titre = p.section !== section ? '<h2 class="section-missel">' + Textes.echapper(p.section) + '</h2>' : '';
+          section = p.section;
+          return titre + '<section class="partie-missel"><h3 class="titre-partie-messe">' + Textes.echapper(p.fr) +
+            '<span class="reference" lang="la">' + Textes.echapper(p.la) + '</span></h3>' + p.echanges.map(rendreEchange).join('') + '</section>';
+        }).join('');
+        return {
+          titre: 'Réponses du servant à la messe basse',
+          html: Impression.entete('Réponses du servant à la messe basse, Missel romain de 1962') +
+            Impression.morceau(html, options.affichage).outerHTML
+        };
+      }
+    });
+  }
+
   var parties = Reponses.lister(MISSEL_ORDINAIRE, MISSEL_CONCLUSIONS);
   afficher(parties);
   ExerciceReponses.installer(parties);
   DeroulerReponses.installer(parties);
+  brancherImpression(parties);
   Textes.basculer($('bouton-sommaire'), $('sommaire'));
   /* Téléphone : le sommaire se referme quand on y choisit une partie */
   $('sommaire').addEventListener('click', function (evt) {

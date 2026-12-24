@@ -53,7 +53,7 @@ La dernière sélection est mémorisée (`localStorage`, dans un `try/catch`).
 - La vue d'ensemble : pour chaque moment, ce que fait chaque rôle au même instant (tableau sur ordinateur, liste par moment sur téléphone), construite à partir des mêmes données que les fiches.
 - Le plan du chœur pour l'étape choisie.
 - Le glossaire, accessible depuis chaque terme souligné.
-- Une version imprimable A4 de chaque fiche, toutes sections dépliées.
+- Un bouton « Imprimer » (`js/fiche-messe.js`, règles : `.claude/rules/impression.md`) : la fiche pour la messe, une feuille A4 recto verso par fonction ; la fiche détaillée, parties au choix ; la vue d'ensemble.
 
 ## Contenu d'une fiche, dans cet ordre
 
@@ -66,6 +66,7 @@ La dernière sélection est mémorisée (`localStorage`, dans un `try/catch`).
    - pour le clergé : premiers mots du texte latin, `voix` (chanté, voix haute, voix basse, en secret) et livre où se trouve le texte ;
      « En secret » : ce que le célébrant dit seul sans être entendu (offertoire, Canon, prières de l'encensement, *Per evangelica dicta*…). « À voix basse », à la messe chantée et à la messe solennelle : Kyrie, Gloria, Credo, Sanctus, Agnus Dei et textes du propre lus pendant que le chœur les chante, ce qui se dit avec les ministres, et l'*Amen* après le *Suscipiat*. À la messe basse, ces textes se disent à voix haute, sauf cet *Amen*. À l'aspersion, le psaume est chanté par le chœur, jamais récité à part par le célébrant et les servants. Décisions de l'utilisateur, 21/12/2026 ;
    - `niveau` : `rubrique`, `usage` (« usage courant ») ou `verifier` (« à vérifier », avec `ref` = numéro Vnn d'`A_VERIFIER.md`).
+   - `fiche` (facultatif) : le geste sur la fiche pour la messe, `false` s'il n'y paraît pas, ou son texte abrégé, en style bref (`**mots dits**`, `*mots entendus*`) ; à corriger avec l'action (`.claude/rules/impression.md`). Signaux abrégés : `signauxCourts`, dans `commun.js`.
 4. Points d'attention : erreurs fréquentes, moments délicats, coordination avec les autres rôles.
 
 Règles d'écriture :

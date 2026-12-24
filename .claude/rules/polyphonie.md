@@ -74,3 +74,7 @@ Ordre de chargement : `css/polyphonie.css` dans `<head>` ; à la fin de `<body>`
 ## Contrôles (`node outils/verifier-polyphonie.js`)
 
 Empreinte d'abcjs, licence et provenance, aucun autre fichier dans `js/abcjs/` ; aucun fichier du site n'appelle le son d'abcjs (`ABCJS.synth`, `CreateSynth`, `SynthController`, `soundFontUrl`…) ; interface du lecteur ; données (variable connue de `js/polyphonie.js`, champs, id unique) ; écriture ABC ci-dessus ; analyse par abcjs sous Node sans avertissement, pièce entière et chaque voix seule ; pages (ordre des scripts, feuille, chaque `data-polyphonie` connu des données chargées). `outils/verifier.js` admet dans `js/abcjs/abcjs-basic-min.js` seul `XMLHttpRequest` et les adresses de son site et de ses banques de sons.
+
+## Impression par la fenêtre « Imprimer » (24/12)
+
+`Polyphonie.dessinerDans(racine)` dessine les pièces d'une zone, toutes voix, au ton écrit, sans réglages ni lecture. La partition est composée 1,4 fois plus large que le papier puis réduite (`REDUCTION`), pour une gravure de la taille d'un livre ; les hauteurs fixes qu'abcjs pose sont retirées, sinon le dernier système est coupé (`.claude/rules/impression.md`).

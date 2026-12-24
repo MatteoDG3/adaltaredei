@@ -266,3 +266,7 @@ Pour le propre, il applique le tableau de `SOURCES-MISSEL.md` (partie 12) à `so
 - Charger un texte du Missel dans `index.html` : seulement `js/ordo/index-missel.js`.
 - Fixer les règles d'emploi des préfaces.
 - Recopier dans une rubrique le détail des gestes du Cérémonial.
+
+## Impression (24/12)
+
+Bouton « Imprimer » à côté du choix de la vue : Ordinaire (parties et préfaces au choix, forme de la messe), propre d'une ou de plusieurs messes, ou messe du jour (`js/missel.js` ; règles : `.claude/rules/impression.md`).

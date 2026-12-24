@@ -64,7 +64,9 @@ var PRIERES_ROSAIRE = (function () {
           GLORIA,
           { type: 'intertitre', fr: 'Les mystères', ancre: 'rosaire-mysteres' },
           rubrique('À chaque dizaine, on annonce le mystère, puis on dit un *Pater*, dix *Ave* et un *Glória Patri*, en méditant le mystère.'),
-          rubrique('Mystères selon le jour : joyeux le lundi et le jeudi, douloureux le mardi et le vendredi, glorieux le mercredi, le samedi et le dimanche. La page propose ceux du jour, d’après la date de l’appareil ; les menus permettent d’en choisir d’autres. Les mystères lumineux, ajoutés en 2002, ne font pas partie du rosaire de 1962 : ils sont proposés en option. Le fruit de chaque mystère est celui que donne l’usage.', 'usage_courant'),
+          { type: 'rubrique', niveau: 'usage_courant',
+            fr: 'Mystères selon le jour : joyeux le lundi et le jeudi, douloureux le mardi et le vendredi, glorieux le mercredi, le samedi et le dimanche. La page propose ceux du jour, d’après la date de l’appareil ; les menus permettent d’en choisir d’autres. Les mystères lumineux, ajoutés en 2002, ne font pas partie du rosaire de 1962 : ils sont proposés en option. Le fruit de chaque mystère est celui que donne l’usage.',
+            imprime: 'Mystères selon le jour : joyeux le lundi et le jeudi, douloureux le mardi et le vendredi, glorieux le mercredi, le samedi et le dimanche. Les mystères lumineux, ajoutés en 2002, ne font pas partie du rosaire de 1962. Le fruit de chaque mystère est celui que donne l’usage.' },
           {
             type: 'mysteres',
             formule: {

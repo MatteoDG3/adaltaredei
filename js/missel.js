@@ -17,7 +17,8 @@
         composée par js/messe-du-jour.js ;
      5. ouvre dans une fenêtre la pièce du propre demandée depuis
         l'Ordinaire (« Introït du jour ») ;
-     6. mémorise les réglages (localStorage, dans un try/catch).
+     6. mémorise les réglages (localStorage, dans un try/catch) ;
+     7. donne à js/imprimer.js ce qui peut s'imprimer.
    Aucun texte liturgique ici : tout vient des fichiers de données.
    Les fonctions de mise en forme communes sont dans js/textes.js.
    ========================================================================= */
@@ -889,6 +890,178 @@
   }
 
   /* ---------------------------------------------------------------------
+     Impression (js/imprimer.js) : l'Ordinaire, le propre d'une ou de
+     plusieurs messes, ou la messe du jour ; la vue ouverte est proposée
+     d'abord
+     --------------------------------------------------------------------- */
+  var PREFACES = (typeof MISSEL_PREFACES !== 'undefined') ? MISSEL_PREFACES : [];
+
+  /* Parties de l'Ordinaire dites dans cette forme : [{ partie, elements }] */
+  function partiesOrdinaire(forme) {
+    return MISSEL_ORDINAIRE.map(function (partie) {
+      return { partie: partie, elements: partie.elements.filter(function (el) { return applicable(el, forme); }) };
+    }).filter(function (x) { return x.elements.length; });
+  }
+
+  /* Messe du jour ouverte, ou celle d'aujourd'hui : { jour, code, situation,
+     parties } ; parties vide si elle ne peut pas être suivie */
+  function messeAImprimer(forme) {
+    var a = lireAncreMesse(vueCourante === 'messe' ? vueDepuisAdresse().ancre : 'messe'), r = ordoDuJour(a.date);
+    var m = { jour: r, code: r.messes.indexOf(a.code) !== -1 ? a.code : r.messes[0] || '', situation: null, parties: [] };
+    if (!r.messe) return m;
+    m.situation = MesseDuJour.situation(r, m.code);
+    if (!m.situation.particuliere) {
+      m.parties = MesseDuJour.composer(MISSEL_ORDINAIRE, m.situation, forme, propreDuJour(m.code), PIECE_DE_L_ORDINAIRE)
+        .filter(function (x) { return x.elements.length; });
+    }
+    return m;
+  }
+
+  /* Parties en groupes de cases, une section de la messe par groupe */
+  function groupesDeParties(parties) {
+    var groupes = [];
+    parties.forEach(function (x) {
+      var g = groupes[groupes.length - 1];
+      if (!g || g.titre !== x.partie.section) groupes.push(g = { titre: x.partie.section, choix: [] });
+      g.choix.push({ id: 'partie:' + x.partie.id, nom: x.partie.fr, coche: true });
+    });
+    return groupes;
+  }
+
+  function choisies(parties, ids) {
+    return parties.filter(function (x) { return ids.indexOf('partie:' + x.partie.id) !== -1; });
+  }
+  function identite(partie) { return partie.id; }
+
+  function imprimerOrdinaire(ids, options) {
+    var forme = options.forme;
+    var etiquette = ligneQui(PREFACE_DITE, forme);
+    var prefaces = PREFACES.filter(function (p) { return ids.indexOf('preface:' + p.id) !== -1; }).map(function (p) {
+      return rendrePreface(p, etiquette, 'preface-' + p.id);
+    }).join('');
+    var suivies = ids.indexOf('partie:ordinaire-preface') !== -1;   // les préfaces suivent leur dialogue
+    var h = rendreParties(choisies(partiesOrdinaire(forme), ids), forme, identite, function (partie) {
+      return suivies && partie.id === 'ordinaire-preface' ? prefaces : '';
+    }).html;
+    return h + (suivies ? '' : prefaces);
+  }
+
+  /* Propre d'une messe ; cles : pièces choisies (null : toutes). La préface
+     est donnée en entier. */
+  function imprimerPropre(messe, cles, options) {
+    var h = '<h2 class="titre-morceau">' + echapper(messe.titre_fr) + '<small lang="la">' + echapper(messe.titre_la) + '</small></h2>';
+    if (messe.station) h += '<p class="station-propre">Station ' + echapper(messe.station) + '</p>';
+    if (messe.rubrique) h += '<div class="element rubrique-missel"><p class="rubrique">' + formaterRubrique(messe.rubrique) + '</p></div>';
+    PIECES.forEach(function (def) {
+      if (!cles || cles.indexOf(def.cle) !== -1) {
+        var p = def.cle === 'preface' && PREFACES.filter(function (x) { return x.id === messe.preface; })[0];
+        if (p) h += rendrePreface(p, ligneQui(PREFACE_DITE, reglages.forme), 'preface-' + p.id);
+        else if (def.cle === 'preface') h += rendrePrefacePropre(messe);
+        else h += rendrePiece(messe, def);
+      }
+      var pascales = (def.cle === 'trait' ? CHANTS : CHANTS.indexOf(def.cle) === -1 ? [def.cle] : []);
+      h += rendreTempsPascal(messe, pascales.filter(function (c) { return !cles || cles.indexOf(c) !== -1; }));
+    });
+    var affichage = options.affichage === 'gregorien' && !aPartition(messe.code) ? 'bilingue' : options.affichage;
+    var m = Impression.morceau(h, affichage);
+    /* Renvois qui ne servent qu'à l'écran */
+    Impression.chaque(m, '.renvoi-propre a[href^="#ordinaire"]', function (a) { a.parentNode.parentNode.removeChild(a.parentNode); });
+    return m.outerHTML;
+  }
+
+  /* Pièces qu'une messe possède, au temps pascal compris */
+  function piecesDe(messe) {
+    return PIECES.filter(function (def) {
+      return def.cle === 'preface' ? !!messe.preface : !!resoudre(messe, def.cle) || !!(messe.temps_pascal && messe.temps_pascal[def.cle]);
+    });
+  }
+
+  function messePropreOuverte() {
+    return vueCourante === 'propre' && MESSES[messeAffichee] ? MESSES[messeAffichee].messe : null;
+  }
+
+  var SORTES_IMPRIMEES = { ordinaire: 'Ordinaire de la messe', propre: 'Propre d’une ou de plusieurs messes', messe: 'Messe du jour : Ordinaire et propre réunis' };
+
+  function brancherImpression() {
+    if (typeof Impression === 'undefined') return;
+    Impression.installer({
+      place: document.querySelector('.tete-missel'),
+      sortes: function () {
+        return [vueCourante].concat(['ordinaire', 'propre', 'messe'].filter(function (v) { return v !== vueCourante; }))
+          .map(function (v) { return { id: v, nom: SORTES_IMPRIMEES[v] }; });
+      },
+      options: function (sorte) {
+        var affichages = Textes.AFFICHAGES.map(function (a) { return { id: a, nom: { bilingue: 'Latin et français', la: 'Latin seul', fr: 'Français seul' }[a] }; });
+        if (sorte === 'propre' && typeof GREGORIEN_MISSEL !== 'undefined') affichages.push({ id: 'gregorien', nom: 'Partition des chants, le reste en latin' });
+        var connu = affichages.some(function (a) { return a.id === reglages.affichage; });
+        var o = [{ cle: 'affichage', titre: 'Affichage', choix: affichages, valeur: connu ? reglages.affichage : 'bilingue' }];
+        if (sorte !== 'propre') {
+          o.unshift({ cle: 'forme', titre: 'Forme de la messe', choix: FORMES.map(function (f) { return { id: f, nom: NOMS_FORMES[f] }; }), valeur: reglages.forme });
+        }
+        o.push(Impression.TAILLE);
+        if (sorte === 'propre') o.push({ cle: 'saut', nom: 'Commencer chaque messe sur une nouvelle page', valeur: true });
+        return o;
+      },
+      avis: function (sorte, options) {
+        if (sorte === 'propre') {
+          return messePropreOuverte() ? '' : 'Pour choisir pièce par pièce, ouvrez d’abord la messe sur la page.';
+        }
+        if (sorte !== 'messe') return '';
+        var m = messeAImprimer(options.forme);
+        return m.jour.dateTexte + ' : ' + m.jour.nom + '. ' + (m.parties.length ? 'Pour un autre jour, choisissez-le d’abord dans « Messe du jour ».'
+          : m.jour.messe ? 'La messe de ce jour ne peut pas encore être suivie ici.' : 'Pas de messe ce jour.');
+      },
+      groupes: function (sorte, options) {
+        if (sorte === 'messe') return groupesDeParties(messeAImprimer(options.forme).parties);
+        if (sorte === 'ordinaire') {
+          return groupesDeParties(partiesOrdinaire(options.forme)).concat({ titre: 'Préfaces', choix: PREFACES.map(function (p) {
+            return { id: 'preface:' + p.id, nom: p.fr, coche: p.id === 'commune' };
+          }) });
+        }
+        var ouverte = messePropreOuverte(), code = ouverte ? '' : cibleOrdinaire();
+        return (ouverte ? [{ titre: ouverte.titre_fr, choix: piecesDe(ouverte).map(function (d) { return { id: 'piece:' + d.cle, nom: d.fr, coche: true }; }) }] : [])
+          .concat(PROPRE.map(function (g) {
+            return { titre: g.titre, choix: g.messes.filter(function (m) { return m !== ouverte; }).map(function (m) {
+              return { id: 'messe:' + m.code, nom: m.titre_fr, coche: m.code === code };
+            }) };
+          }).filter(function (g) { return g.choix.length; }));
+      },
+      composer: function (sorte, ids, options) {
+        var avant = { vue: vueCourante, messe: messeOuverte };
+        var resultat = {};
+        vueCourante = sorte;   // rendreElement en dépend
+        try {
+          if (sorte === 'ordinaire') {
+            resultat.titre = 'Ordinaire de la messe';
+            resultat.html = Impression.entete('Ordinaire de la messe, Missel romain de 1962 · ' + NOMS_FORMES[options.forme]) +
+              Impression.morceau(imprimerOrdinaire(ids, options), options.affichage).outerHTML;
+          } else if (sorte === 'messe') {
+            vueCourante = avant.vue;   // messeAImprimer lit la vue ouverte
+            var m = messeAImprimer(options.forme);
+            vueCourante = 'messe';
+            messeOuverte = { code: m.code, situation: m.situation };
+            resultat.titre = m.jour.nom;
+            resultat.html = Impression.entete('Missel romain de 1962 · ' + NOMS_FORMES[options.forme] + ' · ' + m.jour.dateTexte) +
+              Impression.morceau('<h2 class="titre-morceau">' + echapper(m.jour.nom) + '</h2>' +
+                rendreParties(choisies(m.parties, ids), options.forme, identite).html, options.affichage).outerHTML;
+          } else {
+            vueCourante = avant.vue;
+            var ouverte = messePropreOuverte();
+            var cles = ids.filter(function (i) { return /^piece:/.test(i); }).map(function (i) { return i.slice(6); });
+            var messes = ids.filter(function (i) { return /^messe:/.test(i); }).map(function (i) { return MESSES[i.slice(6)].messe; });
+            resultat.titre = !cles.length && messes.length === 1 ? messes[0].titre_fr : !messes.length ? ouverte.titre_fr : 'Propre de la messe';
+            resultat.html = Impression.entete('Propre de la messe, Missel romain de 1962') +
+              (cles.length ? imprimerPropre(ouverte, cles, options) : '') +
+              messes.map(function (x) { return imprimerPropre(x, null, options); }).join('');
+            resultat.apres = Impression.partitions;
+          }
+        } finally { vueCourante = avant.vue; messeOuverte = avant.messe; }
+        return resultat;
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      Démarrage
      --------------------------------------------------------------------- */
   /* Le contenu est construit par ce script : la position de défilement que
@@ -904,6 +1077,7 @@
   brancherMesse();
   appliquerAffichage();
   afficherVue();
+  brancherImpression();
   window.addEventListener('hashchange', afficherVue);
 
   /* Quand la police est chargée, le texte se recompose et la cible se

@@ -74,11 +74,25 @@
   /* Prière appelée par une autre : son début, en lien. Un clic l'ouvre dans
      une fenêtre ; sans <dialog>, le lien mène à son texte dans la page. */
   function rendreRenvoi(el) {
+    if (appelees) return rendreAppelee(el);
     function lien(langue) {
       return '<p lang="' + langue + '"><a class="lien-priere" href="#' + el.cible + '" data-priere="' + el.cible + '">' +
         Textes.formaterTexte(el[langue]) + '</a></p>';
     }
     return '<div class="element texte"><div class="bilingue">' + lien('la') + lien('fr') + '</div></div>';
+  }
+
+  /* À l'impression, un lien ne s'ouvre pas : la prière appelée est écrite en
+     entier la première fois ; ensuite, son début suffit. appelees : prières
+     déjà écrites dans le morceau en cours d'impression (null à l'écran). */
+  var appelees = null;
+  function rendreAppelee(el) {
+    var p = PAR_ID[el.cible];
+    if (!appelees[el.cible]) {
+      appelees[el.cible] = true;
+      return '<div class="element texte"><div class="texte-appele">' + rendreListe(p.elements) + '</div></div>';
+    }
+    return Textes.rendreTexte({ type: 'texte', la: el.la, fr: el.fr }, '');
   }
 
   /* Série d'invocations d'une litanie. Le répons n'est écrit qu'à la première
@@ -128,10 +142,9 @@
     });
   }
 
-  /* Annonce du mystère (formule des données), puis la dizaine ; au dernier
-     mystère, un lien mène à la fin du rosaire */
-  function rendreDizaine(el, s, m) {
-    var serie = el.series[s], mystere = serie.mysteres[m];
+  /* Annonce d'un mystère, d'après la formule des données */
+  function rendreAnnonce(el, serie, m) {
+    var mystere = serie.mysteres[m];
     function annonce(langue, k) {
       return el.formule[langue]
         .replace('{ordinal}', el.ordinaux[langue][m])
@@ -139,15 +152,33 @@
         .replace('{mystere}', mystere[k])
         .replace('{fruit}', mystere[k + 2]);
     }
-    var suite = m < serie.mysteres.length - 1
+    return Textes.rendreTexte({ type: 'texte', la: annonce('la', 0), fr: annonce('fr', 1) }, '');
+  }
+
+  /* L'annonce du mystère, puis la dizaine ; au dernier mystère, un lien mène
+     à la fin du rosaire */
+  function rendreDizaine(el, s, m) {
+    var suite = m < el.series[s].mysteres.length - 1
       ? '<button type="button" class="bouton" data-suivant>Mystère suivant</button>'
       : '<a class="bouton" href="#rosaire-fin">Fin du rosaire</a>';
-    return Textes.rendreTexte({ type: 'texte', la: annonce('la', 0), fr: annonce('fr', 1) }, '') +
+    return rendreAnnonce(el, el.series[s], m) +
       rendreListe(el.dizaine) +
       '<p class="suite-mysteres">' + suite + '</p>';
   }
 
+  /* Rosaire imprimé : l'annonce de tous les mystères, série par série, puis
+     la dizaine une fois ; sans menus */
+  function rendreMysteresImprimes(el) {
+    var serieImprimee = function (serie) {
+      return '<section class="serie-imprimee"><h5 class="titre-questions">' + echapper(serie.fr) + ' (' + echapper(serie.precision) + ')</h5>' +
+        serie.mysteres.map(function (m, i) { return rendreAnnonce(el, serie, i); }).join('') + '</section>';
+    };
+    return '<div class="element mysteres">' + el.series.map(serieImprimee).join('') +
+      '<h5 class="titre-questions">À chaque dizaine</h5>' + rendreListe(el.dizaine) + '</div>';
+  }
+
   function rendreMysteres(el) {
+    if (appelees) return rendreMysteresImprimes(el);
     var n = MYSTERES.length, s = serieDuJour(el);
     MYSTERES.push(el);
     var series = el.series.map(function (serie, i) {
@@ -227,7 +258,8 @@
 
   function rendreElement(el) {
     if (el.traduction) return Textes.rendreTexte(el, '').replace(/<\/div>$/, boutonTraduction(el) + '</div>');
-    if (el.type === 'rubrique') return Textes.rendreRubrique(el);
+    /* imprime : la rubrique sans ce qui ne vaut qu'à l'écran (rosaire) */
+    if (el.type === 'rubrique') return Textes.rendreRubrique(appelees && el.imprime ? { type: 'rubrique', niveau: el.niveau, fr: el.imprime } : el);
     if (el.type === 'renvoi') return rendreRenvoi(el);
     if (el.type === 'invocations') return rendreInvocations(el);
     if (el.type === 'mysteres') return rendreMysteres(el);
@@ -513,6 +545,58 @@
   }
 
   /* ---------------------------------------------------------------------
+     Impression (js/imprimer.js) : une ou plusieurs prières ; celle qui est
+     ouverte est cochée
+     --------------------------------------------------------------------- */
+  function imprimerPriere(p, affichage) {
+    appelees = {};
+    appelees[p.id] = true;   // une prière ne s'écrit pas dans elle-même
+    try {
+      var titre = memeTitre(p)
+        ? '<span lang="la">' + echapper(p.la) + '</span>'
+        : echapper(p.fr) + '<small lang="la">' + echapper(p.la) + '</small>';
+      var m = Impression.morceau('<h2 class="titre-morceau">' + titre + '</h2>' + rendreElements(p, true),
+        affichage === 'gregorien' && !aPartition(p.id) ? 'bilingue' : affichage);
+      m.setAttribute('data-priere', p.id);
+      Impression.chaque(m, '.lien-traduction', function (el) { el.parentNode.removeChild(el); });
+      return m.outerHTML;
+    } finally { appelees = null; }
+  }
+
+  function brancherImpression() {
+    if (typeof Impression === 'undefined') return;
+    Impression.installer({
+      place: document.querySelector('.tete-missel'),
+      sortes: function () { return [{ id: 'prieres', nom: 'Prières' }]; },
+      options: function () {
+        return [
+          { cle: 'affichage', titre: 'Affichage', choix: [
+            { id: 'bilingue', nom: 'Latin et français' }, { id: 'la', nom: 'Latin seul' }, { id: 'fr', nom: 'Français seul' },
+            { id: 'gregorien', nom: 'Partition, s’il y en a une' }
+          ], valeur: reglages.affichage },
+          Impression.TAILLE,
+          { cle: 'saut', nom: 'Commencer chaque prière sur une nouvelle page', valeur: false }
+        ];
+      },
+      groupes: function () {
+        return PRIERES.map(function (r) {
+          return { titre: r.fr, choix: r.prieres.map(function (p) {
+            return { id: p.id, nom: memeTitre(p) ? p.la : p.fr, langue: memeTitre(p) ? 'la' : '', coche: p.id === priereAffichee };
+          }) };
+        });
+      },
+      composer: function (sorte, ids, options) {
+        var choisies = ORDRE.filter(function (p) { return ids.indexOf(p.id) !== -1; });
+        return {
+          titre: choisies.length === 1 ? (memeTitre(choisies[0]) ? choisies[0].la : choisies[0].fr) : 'Prières',
+          html: Impression.entete('Prières') + choisies.map(function (p) { return imprimerPriere(p, options.affichage); }).join(''),
+          apres: Impression.partitions
+        };
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      Démarrage
      --------------------------------------------------------------------- */
   if ('scrollRestoration' in window.history && window.location.hash) window.history.scrollRestoration = 'manual';
@@ -524,6 +608,7 @@
   $('recherche').addEventListener('input', rechercher);
   brancherFenetre();
   brancherMysteres();
+  brancherImpression();
   /* À l'impression, les parties repliées s'ouvrent : la page imprimée donne
      tout le texte */
   window.addEventListener('beforeprint', function () { Textes.ouvrirParties('details.partie-texte'); });

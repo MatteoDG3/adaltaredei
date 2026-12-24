@@ -511,7 +511,7 @@
      qu'abcjs donne au dessin (viewBox) : on élargit le cadre jusqu'au bout
      du dessin, qui se réduit d'autant, au lieu d'être coupé */
   function contenir(zone) {
-    var svg = zone.querySelector('svg');
+    var svg = zone.tagName === 'svg' ? zone : zone.querySelector('svg');
     if (!svg || !svg.viewBox || !svg.viewBox.baseVal || !svg.getBBox) return;
     var vb = svg.viewBox.baseVal, bb;
     try { bb = svg.getBBox(); } catch (e) { return; }
@@ -520,6 +520,37 @@
       svg.setAttribute('viewBox', [vb.x, vb.y, droite - vb.x, vb.height].join(' '));
     }
   }
+
+  /* Impression (js/imprimer.js) : dessine dans « racine », sans réglages ni
+     lecture, toutes les voix au ton écrit ; un dessin par ligne de portées,
+     pour que la page puisse se couper entre deux lignes */
+  var REDUCTION = 1.4;
+  function dessinerDans(racine) {
+    Array.prototype.forEach.call(racine.querySelectorAll('[data-polyphonie]'), function (hote) {
+      var piece = pieces[hote.getAttribute('data-polyphonie')];
+      hote.polyphonieConstruite = true;
+      hote.classList.add('piece-polyphonique');
+      if (!piece || !window.ABCJS) return;
+      var zone = element('div', 'partition-polyphonique');
+      hote.appendChild(zone);
+      /* Gravure plus fine qu'à l'écran : la partition est composée plus large
+         que le papier, puis réduite. Elle suit la taille de texte choisie
+         (16 px = 12 points, taille normale). */
+      var corps = parseFloat(window.getComputedStyle(racine).fontSize) || 16;
+      var w = Math.floor(zone.clientWidth * REDUCTION * 16 / corps);
+      ABCJS.renderAbc(zone, regrouper(nomsCourts(abcAffiche(piece.abc, ''), w), mesuresParLigne(w, piece.abc), notesParLigne(w)), {
+        oneSvgPerLine: true, add_classes: true, staffwidth: w - 10,
+        paddingtop: 0, paddingbottom: 0, paddingleft: 0, paddingright: 0,
+        foregroundColor: 'currentColor', format: POLICES
+      });
+      // abcjs fixe la hauteur du cadre avant la réduction : le bas serait coupé
+      Array.prototype.forEach.call([zone].concat(Array.prototype.slice.call(zone.querySelectorAll('div'))), function (cadre) {
+        cadre.style.height = cadre.style.overflow = cadre.style.paddingBottom = '';
+      });
+      Array.prototype.forEach.call(zone.querySelectorAll('svg'), contenir);
+    });
+  }
+  window.Polyphonie = { dessinerDans: dessinerDans };
 
   function ligneReglage(texte, controle) {
     var p = element('p', 'reglage-polyphonique');

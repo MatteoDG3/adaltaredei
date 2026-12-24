@@ -38,7 +38,7 @@ var CHAMPS_RUBRIQUE = ['id', 'fr', 'prieres'];
 var CHAMPS_PRIERE = ['id', 'la', 'fr', 'origine', 'elements'];
 var CHAMPS_ELEMENT = {
   texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction', 'gregorien', 'reprise'],
-  rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
+  rubrique: ['type', 'fr', 'imprime', 'niveau', 'ref', 'note', 'lien'],   // imprime : texte de la rubrique sur le papier
   renvoi: ['type', 'cible', 'la', 'fr'],
   invocations: ['type', 'lignes', 'repons'],
   mysteres: ['type', 'formule', 'ordinaux', 'series', 'dizaine'],

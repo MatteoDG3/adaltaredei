@@ -41,6 +41,10 @@ Vue « Messe du jour » : toute la messe du jour choisi, du début à la fin, l�
 
 Il figure sur la page d’accueil. Pour le jour choisi (aujourd’hui par défaut, avec veille, lendemain ou toute autre date), il donne la fête ou la férie, sa classe, la couleur des ornements, la préface et, seulement quand ils ont lieu, le Gloria, le Credo, le *Communicantes* propre (avec le *Hanc igitur* propre le cas échéant), le jeûne et l’abstinence selon le droit commun de l’Église en 1962 (sans les dispenses des diocèses). Le calendrier du mois donne, en sept colonnes, la couleur et la classe de chaque jour ; un jour touché ouvre son ordo. Il suit le calendrier général du Missel romain de 1962 et le code des rubriques de 1960 ; les préfaces de l’Avent, des Saints et du Saint-Sacrement (Fête-Dieu) suivent l’usage de France. Chaque jour porte aussi le code de sa messe (`Ordo.jour(…).messes`), le même que dans le propre du Missel ; quand cette messe est en ligne, l’Ordo y mène par un lien. Tout est calculé dans le navigateur (`js/ordo/ordo.js`), à partir des fêtes fixes de `js/ordo/sanctoral.js`.
 
+### Imprimer
+
+Chaque page de contenu a un bouton « Imprimer » : on coche ce qu’on veut (parties de la messe, propre d’une messe, prières, chants avec leurs partitions, réponses, ordo du jour, de la semaine ou du mois), on choisit l’affichage et la taille du texte. Au Cérémonial, il propose d’abord la « fiche pour la messe » : l’essentiel d’une fonction en style bref, sur une feuille A4 recto verso, les autres en gris et soi en noir. Règles : `.claude/rules/impression.md`.
+
 ## Sources et droits
 
 - Rubriques du Missel romain de 1962, qui priment sur toute autre source.
@@ -79,6 +83,7 @@ Chaque action a la forme suivante :
 Champs facultatifs :
 
 - `voix`, `texte` et `livre` : pour le clergé ;
+- `fiche` : le geste sur la fiche à imprimer pour la messe, `false` s’il n’y paraît pas, ou son texte abrégé, `**mots dits**` et `*mots entendus*` (sans ce champ, il y est en entier) ;
 - `ref` : obligatoire si le niveau est `'verifier'` ; c’est le numéro du point dans `A_VERIFIER.md` ;
 - `note` : une précision courte, écrite directement (pas de renvoi à une source, à un point Vnn ni à un choix) ;
 - `si` : une condition, par exemple `{ eveque: true }`, `{ avec: ['aspersion'] }` ou `{ roleAbsent: 'naviculaire' }` ;

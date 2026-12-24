@@ -141,11 +141,11 @@
     if (occupe || !file.length) return;
     occupe = true;
     var piece = file.shift();
-    rendre(piece, function () { occupe = false; suivant(); });
+    rendre(piece, function () { occupe = false; if (piece.fini) piece.fini(); suivant(); });
   }
 
   function rendre(piece, fin) {
-    var zone = zoneDe(piece.cle);
+    var zone = piece.zone || zoneDe(piece.cle);   // zone imprimée, ou celle de la page
     var largeur = zone ? Math.floor(zone.clientWidth) : 0;
     // Zone retirée ou masquée (autre affichage) : rien à dessiner
     if (!largeur || largeur === piece.largeur && zone.firstChild) { fin(); return; }
@@ -171,7 +171,7 @@
             });
             piece.largeur = largeur;
             // Lecture audio (js/chant-player.js) : notes et toucher de la zone
-            if (window.ChantPlayer) ChantPlayer.brancher(zone, piece.score, { ancre: piece.ancre, separee: piece.lectureSeparee, hauteurDo: piece.hauteurDo });
+            if (window.ChantPlayer && !piece.zone) ChantPlayer.brancher(zone, piece.score, { ancre: piece.ancre, separee: piece.lectureSeparee, hauteurDo: piece.hauteurDo });
             fin();
           });
         } catch (err) { echec(zone, err); fin(); }
@@ -250,6 +250,42 @@
     var apres = derniers.length ? derniers[derniers.length - 1] : legende;
     element.insertBefore(zone, apres.nextSibling);
   }
+
+  /* ---------------------------------------------------------------------
+     Impression (js/imprimer.js) : dessine les partitions des passages que
+     contient « racine », hors de la page, à la largeur de racine. fini() est
+     appelé quand toutes le sont. Le script de la page a marqué les éléments
+     (data-element) ; une ancre y est un data-id, un data-priere ou un
+     data-chant. Ni lecture audio, ni recalcul.
+     --------------------------------------------------------------------- */
+  function dessinerDans(racine, fini) {
+    var restent = 1;
+    function une() { if (!--restent) fini(); }
+    Object.keys(pieces).forEach(function (cle) {
+      var piece = pieces[cle], a = '="' + piece.ancre + '"]';
+      Array.prototype.forEach.call(racine.querySelectorAll('[data-id' + a + ', [data-priere' + a + ', [data-chant' + a), function (cible) {
+        var element = cible.querySelector('[data-element="' + piece.element + '"]');
+        if (!element) return;
+        // Seulement dans un morceau imprimé avec ses partitions
+        var morceau = cible.closest('.affichage-gregorien');
+        if (!morceau || !racine.contains(morceau)) return;
+        var zone = document.createElement('div');
+        zone.className = 'piece-gregorienne';
+        if (piece.adaptation) signalerAdaptation(cible);
+        if (piece.modele) placerModele(element, zone);
+        else {
+          element.classList.add('a-piece-gregorienne');
+          element.appendChild(zone);
+        }
+        restent++;
+        // Copie de la pièce : l'état de celle de la page ne change pas
+        file.push({ zone: zone, gabc: piece.gabc, score: null, corps: 0, largeur: 0, fini: une });
+      });
+    });
+    suivant();
+    une();
+  }
+  window.Gregorien = { dessinerDans: dessinerDans };
 
   /* ---------------------------------------------------------------------
      Largeur : dessin quand la zone devient visible ou change de largeur

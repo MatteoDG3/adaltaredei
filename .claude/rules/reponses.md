@@ -148,3 +148,7 @@ Appelé par `outils/verifier.js` ; se lance aussi seul. Il relit l'Ordinaire de 
 - `MESSES` : un seul renvoi, omissions et nombre d'échanges du tableau ci-dessus (`MESSES_ATTENDUES`, à changer avec lui) ;
 - aucun texte du Missel dans la page ni ses scripts (suites de trois mots latins ou de six mots français, réponse courte entière) ;
 - liens vers la page : un seul à la messe basse dans le Cérémonial et dans le Missel, aucun aux autres messes, dans `dist/` ni dans une autre page.
+
+## Impression par la fenêtre « Imprimer » (24/12)
+
+Parties au choix du mode « Lire », latin et français ou latin seul (`js/reponses.js` ; règles : `.claude/rules/impression.md`).

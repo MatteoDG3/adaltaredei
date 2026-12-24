@@ -773,6 +773,67 @@ var Ordo = (function () {
     allerAu(new Date(+v[1], +v[2] - 1, +v[3]));
   });
 
+  /* ---------- Impression (js/imprimer.js) ----------
+     L'ordo du jour affiché, celui de sa semaine ou du mois du calendrier (un
+     jour par ligne), et le calendrier du mois en couleurs */
+  function premiereLettre(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function minuscule(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+
+  /* Une ligne du tableau : comme à l'écran, seul ce qui a lieu ce jour-là */
+  function ligneImprimee(r) {
+    var propre = [r.gloria && '<i lang="la">Gloria</i>', r.credo && '<i lang="la">Credo</i>', r.messe && 'préface ' + echapper(minuscule(r.prefaceNom)),
+      r.communicantes && '<i lang="la">Communicantes</i> ' + echapper(minuscule(r.communicantesNom)), r.hancIgitur && '<i lang="la">Hanc igitur</i> propre'].filter(Boolean).join(', ');
+    var penitence = r.jeune || r.abstinence ? '<br>' + exposants(r.penitenceNom) : '';
+    return '<tr><th scope="row">' + Ordo.JOURS[r.date.semaine].slice(0, 3).toLowerCase() + '. ' + r.date.jour + '</th>' +
+      '<td><b>' + exposants(r.nom) + '</b>' + (r.qualite ? ', ' + exposants(r.qualite) : '') + '<br><i>' + exposants(Ordo.rang(r) + (r.transfereDu ? ', transférée du ' + r.transfereDu : '')) + '</i></td>' +
+      '<td>' + NOMS_COULEURS[r.couleur] + '</td><td>' + premiereLettre(propre) + (propre ? penitence : penitence.replace('<br>', '')) + '</td></tr>';
+  }
+  function tableauImprime(titre, jours) {
+    return '<article class="morceau"><h2 class="titre-morceau">' + exposants(titre) + '</h2><table class="ordo-imprime"><thead><tr>' +
+      ['Jour', 'Célébration', 'Couleur', 'À la messe'].map(function (t) { return '<th scope="col">' + t + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + jours.map(ligneImprimee).join('') + '</tbody></table></article>';
+  }
+  function nomDuMois() { return Ordo.MOIS[moisAffiche.getMonth()] + ' ' + moisAffiche.getFullYear(); }
+  function semaineAffichee() {
+    return [0, 1, 2, 3, 4, 5, 6].map(function (k) {
+      var d = new Date(courant.getFullYear(), courant.getMonth(), courant.getDate() - courant.getDay() + k);
+      return Ordo.jour(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    });
+  }
+
+  if (typeof Impression !== 'undefined') Impression.installer({
+    place: bloc,
+    sortes: function () { return [{ id: 'ordo', nom: 'Ordo' }]; },
+    options: function () { return [Impression.TAILLE, { cle: 'saut', nom: 'Commencer chaque élément sur une nouvelle page', valeur: false }]; },
+    avis: function () { return 'Pour un autre jour ou un autre mois, choisissez-le d’abord sur la page.'; },
+    groupes: function () {
+      var semaine = semaineAffichee();
+      return [{ titre: 'Ordo', choix: [
+        { id: 'jour', nom: 'Le jour affiché : ' + minuscule(Ordo.jour(courant.getFullYear(), courant.getMonth() + 1, courant.getDate()).dateTexte), coche: true },
+        { id: 'semaine', nom: 'La semaine du ' + minuscule(semaine[0].dateTexte) },
+        { id: 'mois', nom: 'Le mois, jour par jour : ' + nomDuMois() },
+        { id: 'calendrier', nom: 'Le calendrier en couleurs : ' + nomDuMois() }
+      ] }];
+    },
+    composer: function (sorte, ids) {
+      var h = Impression.entete('Ordo, calendrier romain de 1962');
+      var blocs = bloc.querySelectorAll('.ordo-contenu');
+      function copie(n) { return '<article class="morceau ordo ordo-pret"><div class="' + blocs[n].className + '">' + blocs[n].innerHTML + '</div></article>'; }
+      if (ids.indexOf('jour') !== -1) h += copie(0);
+      if (ids.indexOf('semaine') !== -1) {
+        var semaine = semaineAffichee();
+        h += tableauImprime('Semaine du ' + minuscule(semaine[0].dateTexte), semaine);
+      }
+      if (ids.indexOf('mois') !== -1) {
+        h += tableauImprime(premiereLettre(nomDuMois()), Ordo.mois(moisAffiche.getFullYear(), moisAffiche.getMonth() + 1)
+          .reduce(function (l, s) { return l.concat(s); }, []).filter(Boolean));
+      }
+      /* Ni jour choisi, ni aujourd'hui sur le papier */
+      if (ids.indexOf('calendrier') !== -1) h += copie(1).replace(/ aria-current="true"/g, '').replace(/ class="est-aujourdhui"/g, '');
+      return { titre: 'Ordo', html: h };
+    }
+  });
+
   /* En-tête du calendrier : lettres à l'écran, mots pour les lecteurs d'écran */
   $('ordo-jours-semaine').innerHTML = Ordo.JOURS.map(function (nom) {
     return '<th scope="col"><abbr title="' + nom + '">' + nom.slice(0, 3).toLowerCase() + '.</abbr></th>';

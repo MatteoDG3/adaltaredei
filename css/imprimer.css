@@ -1,0 +1,292 @@
+/* =========================================================================
+   imprimer.css — Outil « Imprimer » (js/imprimer.js)
+   -------------------------------------------------------------------------
+   Commun à toutes les pages qui ont le bouton « Imprimer » ; chargée après
+   la feuille de la page. Règles : .claude/rules/impression.md ; charte :
+   DESIGN.md, « Impression ».
+     1. Bouton et fenêtre (écran)
+     2. Zone imprimée : mise en page commune
+     3. Fiche pour la messe (Cérémonial, js/fiche-messe.js)
+     4. Impression
+   ========================================================================= */
+
+
+/* ---------- 1. Bouton et fenêtre ---------- */
+
+.bouton-imprimer { margin-top: var(--espace-3); padding: 0 var(--espace-3); min-height: var(--cible-tactile); }
+.boutons > .bouton-imprimer { margin-top: 0; }
+.choix-vue + .bouton-imprimer { margin-left: var(--espace-3); vertical-align: top; }
+@media (max-width: 479px) {
+  .choix-vue + .bouton-imprimer { margin-left: 0; display: block; }
+}
+
+/* Même dessin que la fenêtre d'une pièce du Missel */
+.fenetre-impression {
+  width: min(42rem, calc(100% - 2 * var(--espace-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--arrondi);
+  background: var(--papier);
+  color: var(--encre);
+}
+.fenetre-impression::backdrop { background: var(--voile, rgba(0, 0, 0, 0.55)); }
+.cadre-impression { display: flex; flex-direction: column; max-height: 88vh; max-height: 88dvh; }
+.tete-impression {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 var(--marge-page);
+  padding: var(--espace-2) 0;
+  border-bottom: 1px solid var(--rouge);
+}
+.tete-impression h2 { font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.12em; }
+.fermer-impression {
+  position: relative;
+  width: var(--cible-tactile);
+  height: var(--cible-tactile);
+  margin-right: -10px;       /* la croix s'aligne sur la marge du texte */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.fermer-impression::before, .fermer-impression::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 21px;
+  width: 24px;
+  height: 2px;
+  background: var(--encre);
+  transform: rotate(45deg);
+}
+.fermer-impression::after { transform: rotate(-45deg); }
+.corps-impression {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--espace-2) var(--marge-page) var(--espace-3);
+}
+.avis-impression { margin: var(--espace-3) 0 0; font-style: italic; color: var(--encre-douce); }
+
+.choix-impression { border: 0; margin: var(--espace-3) 0 0; padding: 0; min-width: 0; }
+.choix-impression legend {
+  padding: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+.choix-impression.en-ligne { display: flex; flex-wrap: wrap; column-gap: var(--espace-4); }
+.choix-impression.en-ligne legend { float: left; width: 100%; }
+.case-impression {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: var(--cible-tactile);
+  line-height: 1.25;
+  cursor: pointer;
+}
+.case-impression input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--rouge); }
+
+/* Un groupe : repliable, avec le nombre de cases cochées */
+.groupe-impression { border-bottom: 1px solid var(--filet); }
+.groupe-impression:first-of-type { margin-top: var(--espace-3); border-top: 1px solid var(--filet); }
+.groupe-impression:first-child { margin-top: 0; border-top: 0; }
+.groupe-impression > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  min-height: var(--cible-tactile);
+  list-style: none;
+  cursor: pointer;
+}
+.groupe-impression > summary::-webkit-details-marker { display: none; }
+.groupe-impression > summary::after { content: "+"; font-size: 1.3em; line-height: 1; color: var(--encre-douce); }
+.groupe-impression[open] > summary::after { content: "\2212"; }
+.nom-groupe-impression {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--espacement-capitales);
+}
+.compte-impression { flex: none; font-size: var(--taille-petite); font-style: italic; color: var(--encre-douce); }
+.tout-impression {
+  min-height: var(--cible-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--rouge);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.cases-impression { padding-bottom: var(--espace-2); }
+@media (min-width: 640px) {
+  .cases-impression { columns: 2; column-gap: var(--espace-4); }
+  .case-impression { break-inside: avoid; }
+}
+
+.pied-impression {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2) var(--espace-3);
+  margin: 0 var(--marge-page);
+  padding: var(--espace-3) 0;
+  border-top: 1px solid var(--filet);
+}
+.etat-impression { margin: 0; font-style: italic; color: var(--encre-douce); }
+.lancer-impression { min-height: var(--cible-tactile); padding: 0 var(--espace-4); }
+.lancer-impression:disabled { color: var(--encre-douce); border-color: var(--filet); cursor: default; }
+@media (max-width: 1023px) {
+  body:has(.fenetre-impression[open]) { overflow: hidden; }
+}
+
+
+/* ---------- 2. Zone imprimée ----------
+   Composée à l'écran, sans être vue, à la largeur du papier : les
+   partitions et la fiche pour la messe y sont mesurées. */
+
+.zone-impression {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 180mm;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-size: 12pt;
+  line-height: 1.36;
+}
+.zone-impression.impression-grande { font-size: 15pt; }
+.zone-impression.impression-tres-grande { font-size: 19pt; line-height: 1.32; }
+
+.entete-imprimee {
+  margin: 0 0 1em;
+  padding-bottom: 0.2em;
+  border-bottom: 0.5pt solid var(--filet);
+  font-size: 9.5pt;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--encre-douce);
+}
+.zone-impression .morceau { margin: 0 0 1.6em; }
+.zone-impression .titre-morceau { margin: 0 0 0.5em; font-size: 1.5em; line-height: 1.15; break-after: avoid; }
+.zone-impression .titre-morceau small { display: block; margin-top: 0.15em; font-size: 0.65em; font-style: italic; color: var(--encre-douce); }
+.zone-impression .titre-morceau > [lang="la"] { font-style: normal; }
+.zone-impression .titre-morceau > small[lang="la"] { font-style: italic; }
+.zone-impression .usage-chant { margin: -0.3em 0 0.6em; }
+.zone-impression p { orphans: 2; widows: 2; }
+/* Les tailles de css/missel.css et des autres feuilles suivent celle de la zone */
+.zone-impression .preface { margin-top: 1.2em; }
+.zone-impression .partie-missel { padding: 0; margin: 0 0 1.1em; border: 0; max-width: none; }
+
+/* L'affichage choisi vaut pour la zone, quel que soit celui de la page */
+.zone-impression .bilingue { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; }
+.zone-impression .bilingue > [lang] { display: block !important; margin-top: 0; }
+.zone-impression .une-langue .bilingue { display: block; }
+.zone-impression .une-langue .bilingue > [lang="fr"] { color: var(--encre); }
+.zone-impression .texte-chant, .zone-impression .partition-chant,
+.zone-impression .paroles-chant, .zone-impression [data-gregorien-seul] { display: block !important; }
+
+/* Parties repliables (Prières, Chants, Cérémonial) : toujours ouvertes */
+.zone-impression details.partie-texte { margin: 0.8em 0 0; border: 0; }
+.zone-impression details > summary { min-height: 0; padding: 0.2em 0; list-style: none; break-after: avoid; cursor: auto; }
+.zone-impression details > summary::after { content: none !important; }
+.zone-impression .corps-partie-texte { padding: 0; }
+.zone-impression .partition-polyphonique { cursor: auto; }
+.zone-impression .partition-polyphonique svg { width: 100%; margin-bottom: 0.6em; }
+/* Une ligne de texte sous chaque prière appelée et chaque annonce : serrées */
+.zone-impression .texte-appele > :first-child { margin-top: 0; }
+
+/* Ordo : semaine ou mois, un jour par ligne */
+.ordo .bouton-imprimer { margin-top: var(--espace-4); }
+.zone-impression .ordo-messe dd a { min-height: 0; text-decoration: none; }
+.zone-impression .bandeau-liturgique::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ordo-imprime sup { font-size: 0.7em; line-height: 0; }
+.ordo-imprime { width: 100%; border-collapse: collapse; font-size: 0.9em; line-height: 1.2; }
+.ordo-imprime th, .ordo-imprime td { padding: 0.25em 0.9em 0.25em 0; border-bottom: 0.5pt solid var(--filet); text-align: left; vertical-align: baseline; font-weight: 400; }
+.ordo-imprime thead th { border-bottom: 0.7pt solid var(--rouge); font-variant-caps: all-small-caps; letter-spacing: 0.06em; color: var(--encre-douce); }
+.ordo-imprime tbody th { white-space: nowrap; }
+.ordo-imprime td:nth-child(2) { width: 45%; }
+.ordo-imprime b { font-weight: 600; }
+.ordo-imprime tr { break-inside: avoid; }
+
+
+/* ---------- 3. Fiche pour la messe ----------
+   Une feuille A4 recto verso par fonction : deux pages de deux colonnes,
+   remplies par js/fiche-messe.js. Hauteur un peu moindre que celle de la
+   page (marges de 10 mm : 277 mm), par sûreté. */
+
+.page-fiche {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  column-gap: 6mm;
+  width: 190mm;
+  height: 272mm;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.zone-impression .page-fiche p { margin: 0; }
+.tete-fiche {
+  flex: none;
+  width: 100%;
+  height: 8mm;
+  overflow: hidden;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5mm;
+  border-bottom: 0.7pt solid var(--rouge);
+}
+.tete-fiche strong { font-size: 15pt; font-weight: 400; white-space: nowrap; }
+.tete-fiche span { font-size: 10pt; font-style: italic; color: var(--encre-douce); text-align: right; }
+.colonne-fiche { width: 92mm; height: 262mm; margin-top: 1.5mm; overflow: hidden; }
+
+/* Titre de partie : petites capitales grasses, puis l'attitude en italique */
+.partie-fiche { margin: 0.55em 0 0.15em; font-size: 1em; line-height: 1.1; border-bottom: 0.5pt solid var(--rouge); }
+.partie-fiche b { font-size: 0.84em; text-transform: uppercase; letter-spacing: 0.04em; }
+.colonne-fiche > :first-child { margin-top: 0; }
+.posture-fiche { font-style: italic; font-weight: 400; }
+.zone-impression .page-fiche .geste-fiche { padding-left: 0.9em; text-indent: -0.9em; margin-top: 0.14em; }
+/* Deux voix : les autres en gris, soi en noir ; ses paroles en gras */
+.page-fiche { --gris-fiche: #6b6b6b; color: #000; }
+.page-fiche .voix-autre { color: var(--gris-fiche); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.zone-impression .page-fiche b[lang="la"], .legende-fiche b { font-weight: 600; font-style: normal; }
+.fonction-fiche { font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
+.zone-impression .page-fiche .legende-fiche { margin-top: 0.8em; padding-top: 0.2em; border-top: 0.5pt solid var(--filet); font-size: 0.9em; font-style: italic; }
+
+
+/* ---------- 4. Impression ---------- */
+
+@media print {
+  .bouton-imprimer, .fenetre-impression { display: none !important; }
+
+  .impression-choisie body > :not(.zone-impression) { display: none !important; }
+  .impression-choisie body { padding: 0; overflow: visible; }
+  .zone-impression {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    visibility: visible;
+  }
+  .impression-saut .morceau + .morceau { break-before: page; }
+  .zone-impression .morceau { break-inside: auto; }
+  .zone-impression .element, .zone-impression .texte-chante { break-inside: auto; }
+  .zone-impression .bilingue, .zone-impression .strophe-chant, .zone-impression .paroles-chant { break-inside: avoid; }
+  .zone-impression .section-missel, .zone-impression .titre-partie-messe,
+  .zone-impression .intertitre-prieres, .zone-impression .intertitre-chants,
+  .zone-impression .titre-questions, .zone-impression .titre-strophe, .zone-impression .auteur-chant { break-after: avoid; }
+  .page-fiche { break-inside: avoid; }
+  .page-fiche + .page-fiche { break-before: page; }
+}

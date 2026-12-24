@@ -86,3 +86,7 @@ Texte d'un chant à plusieurs voix : `js/chants/paroles.js` (`PAROLES_CHANTS`, f
 ## Contrôles (`node outils/verifier-chants.js`)
 
 Fichiers de `js/chants/` tous chargés, après l'Ordinaire ; `gregorien` vaut `true` s'il est présent ; rubriques dans `CHANTS` ; ancres valables et uniques ; accueil (une entrée par rubrique) et liste de chaque rubrique conformes, phrase des rubriques vides ; recherche (chant connu trouvé, mot absent signalé) ; bouton des favoris et quatre liens « Écouter » sur chaque chant ; adresses de `js/chants/ecoute.js` (hôtes, forme, ids) ; cases d'affichage proposées ; texte de chaque chant à plusieurs voix ; chaque ancre affiche son chant seul, éléments numérotés dans l'ordre ; champs et valeurs ; éléments du Missel existants et pourvus d'un texte ; latin et français de même nombre de lignes ; liens internes existants ; `a_verifier` avec un point G ouvert.
+
+## Impression (24/12)
+
+Bouton « Imprimer » : chants au choix, partition ou texte, sans les liens « Écouter » (`brancherImpression`, `js/chants.js` ; règles : `.claude/rules/impression.md`).

@@ -109,6 +109,11 @@ Seuils WCAG AA : 4,5:1 pour le texte, 3:1 pour le gros texte et les éléments g
 
 A4, marges de 15 à 16 mm, 10,5 pt, papier blanc pur. Sont masqués : l'en-tête et le pied du site, le panneau des paramètres, le plan, le sommaire. Toutes les parties sont dépliées et une ligne d'en-tête rappelle la configuration. Le niveau des actions reste dans la marge.
 
+**Outil « Imprimer »** (`js/imprimer.js`, `css/imprimer.css`, `.claude/rules/impression.md`) :
+- Bouton `.bouton` « Imprimer », en tête de page ou sous l'Ordo ; fenêtre `.fenetre-impression`, au dessin de `.fenetre-piece` : papier du thème, filet `--filet-fort`, sans ombre ; groupes repliables en petites capitales avec leur compte, cases et choix d'au moins 44 px, bouton « Imprimer » toujours visible en bas.
+- Papier : trois tailles de texte (normale, grande, très grande) ; couleurs du thème clair ; couleurs liturgiques imprimées pour le seul calendrier de l'Ordo et le filet du jour.
+- Fiche pour la messe : A4 recto verso, marges de 10 mm, deux colonnes par face, de 13 à 11 points ; titres de partie en capitales, soulignés de rouge. Deux voix : les autres en gris (`--gris-fiche` #6b6b6b, 5,3 pour 1 sur papier blanc, pour cette seule feuille), avant une flèche ; soi en noir, ses paroles en gras droit.
+
 ## 9. Ajouter une section (Missel)
 
 L'Ordo n'a pas de page propre : il est sur l'accueil (bloc `#ordo`, `css/ordo.css`, `js/ordo/`), sans entrée dans la navigation ni dans le sommaire des sections (demande de l'utilisateur, 14/12).

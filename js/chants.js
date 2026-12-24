@@ -410,6 +410,61 @@
   }
 
   /* ---------------------------------------------------------------------
+     Impression (js/imprimer.js) : un ou plusieurs chants ; celui qui est
+     ouvert est coché. Sans liens « Écouter ».
+     --------------------------------------------------------------------- */
+  function imprimerChant(c, voulu) {
+    var choix = affichagesDe(c);
+    var titre = memeTitre(c)
+      ? '<span lang="la">' + echapper(c.la) + '</span>'
+      : echapper(c.fr) + (c.la ? '<small lang="la">' + echapper(c.la) + '</small>' : '');
+    var m = Impression.morceau('<h2 class="titre-morceau">' + titre + '</h2>' +
+      (c.usage ? '<p class="usage-chant">' + echapper(c.usage) + '</p>' : '') +
+      rendreTexteDuChant(c) + rendreElements(c), choix.indexOf(voulu) !== -1 ? voulu : choix[0]);
+    m.setAttribute('data-chant', c.id);
+    Impression.chaque(m, '.ecoute-chant', function (el) { el.parentNode.removeChild(el); });
+    return m.outerHTML;
+  }
+
+  function brancherImpression() {
+    if (typeof Impression === 'undefined') return;
+    Impression.installer({
+      place: document.querySelector('.tete-missel'),
+      sortes: function () { return [{ id: 'chants', nom: 'Chants' }]; },
+      options: function () {
+        return [
+          { cle: 'affichage', titre: 'Affichage', choix: [
+            { id: 'gregorien', nom: 'Partition' }, { id: 'bilingue', nom: 'Texte, avec le français' }, { id: 'la', nom: 'Texte latin seul' }
+          ], valeur: reglages.affichage === 'fr' ? 'bilingue' : reglages.affichage },
+          Impression.TAILLE,
+          { cle: 'saut', nom: 'Commencer chaque chant sur une nouvelle page', valeur: false }
+        ];
+      },
+      /* Un groupe par rubrique, ou par intertitre de rubrique */
+      groupes: function () {
+        var groupes = [];
+        CHANTS.forEach(function (r) {
+          var g = null;
+          r.chants.forEach(function (c) {
+            var titre = r.fr + (c.groupe ? ' : ' + c.groupe : '');
+            if (!g || g.titre !== titre) groupes.push(g = { titre: titre, choix: [] });
+            g.choix.push({ id: c.id, nom: nomCourt(c), langue: memeTitre(c) ? 'la' : '', coche: c === chantAffiche });
+          });
+        });
+        return groupes;
+      },
+      composer: function (sorte, ids, options) {
+        var choisis = ORDRE.filter(function (c) { return ids.indexOf(c.id) !== -1; });
+        return {
+          titre: choisis.length === 1 ? nomCourt(choisis[0]) : 'Chants',
+          html: Impression.entete('Chants') + choisis.map(function (c) { return imprimerChant(c, options.affichage); }).join(''),
+          apres: Impression.partitions
+        };
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      Démarrage
      --------------------------------------------------------------------- */
   if ('scrollRestoration' in window.history && window.location.hash) window.history.scrollRestoration = 'manual';
@@ -418,6 +473,7 @@
   brancherReglages();
   brancherFavoris();
   $('recherche').addEventListener('input', rechercher);
+  brancherImpression();
   /* À l'impression, les parties repliées s'ouvrent */
   window.addEventListener('beforeprint', function () { Textes.ouvrirParties('details.partie-texte'); });
   afficherVue();
