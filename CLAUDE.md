@@ -92,7 +92,7 @@ Toute modification visuelle suit `DESIGN.md`. En bref :
 - thèmes clair et sombre : le site suit le réglage de l'appareil, le bouton mémorise le choix, sans clignotement au chargement ;
 - police EB Garamond intégrée (`fonts/`), contraste WCAG AA dans les deux thèmes (`node outils/contrastes.js` après tout changement de couleur), jamais d'information par la couleur seule.
 
-Les couleurs liturgiques sont réservées à l'Ordo et toujours nommées en toutes lettres.
+Les couleurs liturgiques sont réservées à l'Ordo et toujours nommées en toutes lettres, sauf dans les cases du calendrier du mois.
 
 ## 6. Exactitude et droits sur les contenus
 

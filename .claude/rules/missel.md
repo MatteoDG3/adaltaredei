@@ -3,6 +3,7 @@ paths:
   - "missel.html"
   - "css/missel.css"
   - "js/missel.js"
+  - "js/messe-du-jour.js"
   - "js/donnees-missel/**"
   - "outils/verifier-missel.js"
   - "outils/collationner-missel.js"
@@ -14,9 +15,10 @@ paths:
 
 Le Missel (`missel.html`) donne les textes de la messe en latin et en français, avec leurs rubriques, selon le Missel romain de 1962. Contrairement au Cérémonial, il publie les textes du prêtre en entier, Canon compris. Ces règles complètent `CLAUDE.md`, qui reste valable. Les sources, les corrections, les révisions et le plan des parties sont dans `SOURCES-MISSEL.md` : le lire avant de toucher aux textes.
 
-Deux vues, partagées par un bouton :
+Trois vues, partagées par un bouton :
 - **Ordinaire** (`missel.html#ordinaire`) : tout l'Ordinaire, avec l'aspersion avant la messe et les prières léonines après la messe basse.
 - **Propre** (`missel.html#propre`) : la messe du jour (d'après l'Ordo) et la liste des messes en ligne ; `missel.html#propre-<code>` ouvre une messe.
+- **Messe du jour** (`missel.html#messe`) : la messe d'un jour du début à la fin, Ordinaire et propre réunis (voir « Messe du jour »).
 
 ## État
 
@@ -39,6 +41,7 @@ Une phase par échange, validée par l'utilisateur. Section activée en phase 5 
 |---|---|
 | `missel.html`, `css/missel.css`, `js/missel.js` | page, styles propres, affichage et réglages |
 | `js/textes.js` | mise en forme des textes, partagée avec les Prières (`.claude/rules/prieres.md`) |
+| `js/messe-du-jour.js` | `MesseDuJour` : ce qui se dit à la messe d'un jour, dans l'ordre ; ni affichage ni texte liturgique ; chargé avant `js/missel.js` |
 | `js/donnees-missel/ordinaire.js` | `MISSEL_ORDINAIRE` : les parties, dans l'ordre |
 | `js/donnees-missel/prefaces.js` | `MISSEL_PREFACES` |
 | `js/donnees-missel/propre*.js`, `conclusions.js` | propre de la messe (voir « Propre de la messe ») |
@@ -98,6 +101,10 @@ Partie : `{ id, la, fr, section, elements }`. `id` est l'ancre (`ordinaire-…`)
 | `revise` | `true` si la traduction de la source a été révisée |
 | `note` | facultative |
 | `lien` | rubrique seulement : `{ href: 'ceremonial.html', texte: '…' }` |
+| `jour` | condition, ou liste de conditions toutes requises, de la vue « Messe du jour » ; aussi sur une partie ; absent : se dit toujours |
+| `fr_jour`, `fr_defunts` | rubrique seulement : son texte dans cette vue, le choix étant fait ; et à une messe des défunts |
+
+La vue Ordinaire ignore `jour`, `fr_jour` et `fr_defunts` : elle garde tous les cas et leurs rubriques.
 
 - `voix` (décision de l'utilisateur, 21/12/2026) : `secret` pour ce que le prêtre dit seul sans être entendu (offertoire, Canon, prières de l'encensement, *Per evangélica dicta*…) ; `basse`, à la messe chantée et à la messe solennelle, pour le Kyrie, le Gloria, le Credo, le Sanctus, l'Agnus Dei et les textes du propre que le prêtre lit pendant que le chœur les chante, pour ce qui se dit avec les ministres ou les servants, et pour l'*Amen* après le *Suscípiat* ; tous ces textes sont à voix haute à la messe basse, sauf cet *Amen*. La formule de communion des fidèles se dit à voix haute. À l'aspersion, le psaume est chanté par le chœur, jamais récité à part par le célébrant et les servants.
 - `qui` et `voix` acceptent aussi un objet par forme : `{ basse: 'servant', chantee: 'choeur', solennelle: 'choeur' }`. Ainsi un texte n'est jamais écrit deux fois.
@@ -170,6 +177,24 @@ Les données d'un lot s'écrivent dans `sources/propre/` (hors de git), jamais d
 
 `communicantes` et `hanc_igitur` propres se rangent dans le propre ; l'Ordinaire garde le texte commun et ses onze emplacements « … du jour », sans texte.
 
+## Messe du jour
+
+Demande de l'utilisateur, 24/12/2026. Une seule page suit toute la messe du jour choisi, sans choix laissé au lecteur : ce qui ne se dit pas ce jour-là est absent, sans mention.
+
+- **Source** : `MISSEL_ORDINAIRE`, le propre et les préfaces ; aucun texte recopié. Le jour, le *Glória*, le *Credo*, la préface, le *Communicántes* et le *Hanc ígitur* viennent de l'Ordo (jamais du champ `preface` de la messe, qui diffère en semaine).
+- **Conditions** du champ `jour` : `CONDITIONS` de `js/messe-du-jour.js` (`gloria`, `credo`, `defunts`, `hors-defunts`, `psaume-42`, `hors-passion`, `asperges-me`, `vidi-aquam`, `octave-paques`…). `jamais` : rubrique qui n'annonce qu'un choix, ou *Benedicámus Dómino*.
+- **Chants** : au temps pascal, ceux de `temps_pascal` ; une messe qui a l'alléluia et le trait donne le trait de la Septuagésime à Pâques, l'alléluia sinon ; ni alléluia aux féries de l'Avent et à la vigile de Noël en semaine, ni trait aux féries qui reprennent la Septuagésime, la Sexagésime ou la Quinquagésime.
+- ***Communicántes* propre** : continué par le texte commun à partir de « sed et beáti Ioseph » (« puis celle du bienheureux Joseph ») ; ces mots ne changent pas dans l'Ordinaire sans `suiteDuCommunicantes`.
+- **Messes des défunts** : Ritus servandus XIII (ni psaume 42, ni bénédiction, eau non bénite, *Requiéscant in pace*…).
+- **Rubrique d'omission** (prières au bas de l'autel) : Cendres, Rameaux, Purification, quand le rite précède la messe (`RITE_AVANT`).
+- **Pas encore suivies** (`PARTICULIERES`) : Jeudi saint, mercredi et samedi des Quatre-Temps de Pentecôte ; une phrase et un lien vers l'Ordinaire. À traiter avec le lot de leur propre.
+- **Propre pas en ligne** : l'Ordinaire du jour avec, à leur place, le nom des pièces ; un seul avis, en tête.
+- **Hors de cette vue** : messe suivie d'une procession ou de l'absoute, messes votives, partitions (affichage « Partition » : latin et français).
+
+Interface : champ de date et « Aujourd'hui » à côté du titre ; nom du jour ; choix de la messe s'il y en a plusieurs (Noël, 2 novembre) ; réglages communs, forme de la messe comprise ; sommaire des parties du jour, qui défile sans changer l'adresse, pour que celle-ci garde le jour. Identifiants `messe-partie-…`, distincts de ceux de l'Ordinaire. Sur téléphone, le bouton dit « Du jour ».
+
+Contrôle (`verifierMesseDuJour`, `outils/verifier-missel.js`) : conditions connues ; pour chaque jour de 2024 à 2035 et chaque forme, un seul renvoi, une seule préface en ligne, *Glória* et *Credo* selon l'Ordo, pièces obligatoires une seule fois, leçons, séquence et oraison sur le peuple présentes, ni alléluia de la Septuagésime à Pâques, ni trait au temps pascal.
+
 ## Adresses et liens
 
 | Adresse | Ouvre |
@@ -180,16 +205,18 @@ Les données d'un lot s'écrivent dans `sources/propre/` (hors de git), jamais d
 | `missel.html#propre-<code>` | une messe du propre ; un code absent ouvre la liste, avec une phrase |
 | `missel.html#propre-<code>-<pièce>` | une pièce (`-introit`, `-lectures`, `-oraison-sur-peuple`…) |
 | `missel.html#propre-liste` | la liste des messes en ligne |
+| `missel.html#messe` | la messe d'aujourd'hui, du début à la fin |
+| `missel.html#messe-2027-01-17` | celle d'un autre jour ; suivie de `-<code>` quand il y en a plusieurs (`#messe-2026-12-25-noel-aurore`) ; date impossible : aujourd'hui |
 
-Le début de l'ancre (`ordinaire` ou `propre`) choisit la vue ; une ancre inconnue ouvre l'Ordinaire.
+Le début de l'ancre (`ordinaire`, `propre` ou `messe`) choisit la vue ; une ancre inconnue ouvre l'Ordinaire.
 
-**Liens depuis l'Ordo** : toujours `missel.html#propre-<code>` pour la messe et `missel.html#ordinaire-preface-<code>` pour la préface, avec les codes des données, d'après `MISSEL_INDEX`. L'Ordo ne recopie aucun texte du Missel. Un lien n'est affiché que si l'entrée existe.
+**Liens depuis l'Ordo** : toujours `missel.html#propre-<code>` pour la messe et `missel.html#ordinaire-preface-<code>` pour la préface, avec les codes des données, d'après `MISSEL_INDEX`. « Suivre la messe » mène à `missel.html#messe-<date>`. L'Ordo ne recopie aucun texte du Missel. Un lien n'est affiché que si l'entrée existe.
 
 **Depuis l'Ordinaire** : un emplacement « … du jour » ouvre dans une fenêtre la seule pièce demandée (demande de l'utilisateur, 21/12/2026), prise dans la dernière messe consultée le jour même, sinon dans la première messe du jour en ligne ; la mention qui suit le lien nomme la messe. La fenêtre (`<dialog id="fenetre-piece">`) a une croix en haut et, en bas, « Voir tout le propre », qui ouvre `#propre-<code>` ; le retour du navigateur ramène à la partie de l'Ordinaire quittée. Elle se ferme aussi avec Échap ou d'un clic à côté. Pièce absente : une phrase le dit ; aucune messe en ligne : « Voir les messes en ligne » ; leçons, séquence ou oraison sur le peuple, sans emplacement à l'Ordinaire, sont signalées par une phrase. Le lien garde son adresse vers le propre (nouvel onglet, navigateur sans `<dialog>`).
 
 ## Interface
 
-- Sous le titre, bouton à deux positions « Ordinaire | Propre » : texte et filet, sans pastille colorée ; clavier et toucher.
+- Sous le titre, bouton à trois positions « Ordinaire | Propre | Messe du jour » : texte et filet, sans pastille colorée ; clavier et toucher.
 - Réglages mémorisés (`localStorage`, dans un `try/catch`) : affichage (latin et français, latin seul, français seul) et forme de messe (basse, chantée, solennelle).
 - Téléphone : réglages dans un panneau repliable en haut, sommaire par un bouton, une colonne, latin puis français. Ordinateur : sommaire à gauche, texte en regard au centre.
 - Composants de `commun.css` utilisés tels quels : `.bilingue`, `.rubrique`, `.rubrique-marque`, `.titre-partie-messe`, `.signe-versicule`, `.signe-repons`, `.signe-croix`. Le latin d'un texte suivi est en romain.

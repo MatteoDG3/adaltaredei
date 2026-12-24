@@ -27,7 +27,9 @@
         et réunis, codes uniques et donnés par l'Ordo, champs et valeurs,
         latin et français, renvois existants et sans boucle, conclusions,
         préfaces, pièces obligatoires, lots livrés complets, index de l'Ordo
-        à jour, aucun texte du Missel sur l'accueil.
+        à jour, aucun texte du Missel sur l'accueil ;
+     9. la messe du jour (voir verifierMesseDuJour) : la suite de la messe,
+        composée pour chaque jour de 2024 à 2035 et chaque forme.
    ========================================================================= */
 
 'use strict';
@@ -48,8 +50,8 @@ var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
 var ORIGINES_TEXTE = ['source', 'claude'];
 var ORIGINES_PREFACE = ['missel_1962', 'propre_france'];
 var SIGNES = ['versicule', 'repons'];
-var CHAMPS_PARTIE = ['id', 'section', 'la', 'fr', 'reference', 'elements'];
-var CHAMPS_ELEMENT = ['id', 'type', 'qui', 'signe', 'la', 'fr', 'formes', 'voix', 'niveau', 'ref', 'origine_texte', 'revise', 'note', 'lien'];
+var CHAMPS_PARTIE = ['id', 'jour', 'section', 'la', 'fr', 'reference', 'elements'];
+var CHAMPS_ELEMENT = ['id', 'type', 'qui', 'signe', 'la', 'fr', 'formes', 'voix', 'niveau', 'ref', 'origine_texte', 'revise', 'note', 'lien', 'jour', 'fr_jour', 'fr_defunts'];
 var CHAMPS_PREFACE = ['id', 'la', 'fr', 'origine', 'origine_texte', 'niveau', 'ref', 'note', 'revise', 'texte_la', 'texte_fr'];
 
 /* Parties qui ne concernent que certaines formes de messe */
@@ -243,6 +245,9 @@ module.exports = function (erreur, avertir, codesOrdo) {
 
   /* ---- 8. Propre de la messe ---- */
   var resultatPropre = verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsPrefaces, lire, RACINE);
+
+  /* ---- 9. Messe du jour ---- */
+  verifierMesseDuJour(erreur);
 
   /* ---- 4. Points M ouverts non employés ---- */
   Object.keys(ouverts).forEach(function (m) {
@@ -499,6 +504,96 @@ function verifierPropre(erreur, avertir, codesOrdo, employerPoint, ouverts, idsP
   return { messes: Object.keys(messes).length, pieces: nbPieces, prefacesEmployees: prefacesEmployees };
 }
 
+/* Messe du jour (js/messe-du-jour.js) : conditions connues, puis la messe de
+   chaque jour de douze années, dans les trois formes. */
+function verifierMesseDuJour(erreur) {
+  var RACINE = path.join(__dirname, '..');
+  var ctx = {}, vues = {}, nb = 0;
+  vm.createContext(ctx);
+  var page = fs.readFileSync(path.join(RACINE, 'missel.html'), 'utf8');
+  var scripts = (page.match(/<script src="[^"]+"/g) || []).map(function (s) { return s.slice(13, -1); });
+  if (scripts.indexOf('js/messe-du-jour.js') === -1 || scripts.indexOf('js/messe-du-jour.js') > scripts.indexOf('js/missel.js')) {
+    erreur('Messe du jour : missel.html doit charger js/messe-du-jour.js avant js/missel.js');
+    return 0;
+  }
+  scripts.filter(function (f) { return /^js\/(donnees-missel|ordo)\/|^js\/messe-du-jour\.js$/.test(f); }).forEach(function (f) {
+    vm.runInContext(fs.readFileSync(path.join(RACINE, f), 'utf8'), ctx, { filename: f });
+  });
+  var M = ctx.MesseDuJour, ORDINAIRE = ctx.MISSEL_ORDINAIRE;
+  function dire(t) { if (!vues[t]) { vues[t] = true; erreur('Messe du jour : ' + t); } }
+
+  /* Conditions des données */
+  ORDINAIRE.forEach(function (p) {
+    [p].concat(p.elements).forEach(function (el) {
+      [].concat(el.jour || []).forEach(function (c) { if (!M.CONDITIONS[c]) dire(p.id + ' : condition inconnue « ' + c + ' »'); });
+      if ((el.fr_jour || el.fr_defunts) && el.type !== 'rubrique') dire(p.id + ' : fr_jour et fr_defunts sont réservés aux rubriques');
+    });
+  });
+  if (Object.keys(vues).length) return 0;
+  var communicantes;
+  ORDINAIRE.forEach(function (p) { p.elements.forEach(function (el) { if (el.id === 'communicantes') communicantes = el; }); });
+  if (!communicantes || !M.suiteDuCommunicantes(communicantes)) dire('« sed et beáti Ioseph » introuvable dans le Communicantes commun');
+
+  /* Emplacements de l'Ordinaire, comme dans js/missel.js */
+  var source = fs.readFileSync(path.join(RACINE, 'js/missel.js'), 'utf8');
+  var emplacements = vm.runInNewContext('(' + /var PIECE_DE_L_ORDINAIRE = (\{[\s\S]*?\})/.exec(source)[1] + ')');
+  var messes = {};
+  ctx.MISSEL_PROPRE.forEach(function (g) { g.messes.forEach(function (m) { messes[m.code] = m; }); });
+  function resoudre(m, cle) { while (m && m[cle] && m[cle].renvoi) m = messes[m[cle].renvoi]; return m && m[cle]; }
+
+  for (var d = new Date(Date.UTC(2024, 0, 1)); d.getUTCFullYear() < 2036; d.setUTCDate(d.getUTCDate() + 1)) {
+    var r = ctx.Ordo.jour(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+    if (!r.messe) continue;
+    r.messes.forEach(function (code) {
+      var s = M.situation(r, code), m = messes[code];
+      if (s.particuliere) return;
+      var evangile = m && resoudre(m, 'evangile');
+      var propre = {
+        enLigne: !!m,
+        a: function (cle, pascal) { return !!m && (pascal ? !!(m.temps_pascal && m.temps_pascal[cle]) : !!resoudre(m, cle)); },
+        titreEvangile: evangile ? { la: evangile.titre_la, fr: evangile.titre_fr } : null
+      };
+      FORMES.forEach(function (forme) {
+        var ou = code + ' (' + d.toISOString().slice(0, 10) + ', ' + forme + ')';
+        var suite = M.composer(ORDINAIRE, s, forme, propre, emplacements);
+        var ids = {}, pieces = [], prefaces = [], textes = 0;
+        nb++;
+        suite.forEach(function (x) {
+          ids[x.partie.id] = true;
+          x.elements.forEach(function (el) {
+            if (el.id) { if (ids[el.id]) dire(ou + ' : texte « ' + el.id + ' » en double'); ids[el.id] = true; }
+            if (el.type === 'piece') pieces.push(el.cle);
+            if (el.type === 'preface') prefaces.push(el.id);
+            if (el.type === 'communicantes') ids.communicantes = true;
+            if (el.type === 'propre' && m) dire(ou + ' : emplacement « ' + el.fr + ' » laissé vide');
+            if (el.type === 'rubrique' && /\bjour a un \*/.test(el.fr) && m) dire(ou + ' : ' + el.fr);
+          });
+        });
+        /* Un seul renvoi, une seule préface, publiée */
+        var renvois = Object.keys(ids).filter(function (id) { return /^(ite-missa-est|requiescant|benedicamus)/.test(id); });
+        if (renvois.length !== 1) dire(ou + ' : renvoi « ' + renvois.join(', ') + ' »');
+        if (s.defunts !== !!renvois.filter(function (id) { return /^requiescant/.test(id); }).length) dire(ou + ' : renvoi des défunts');
+        if (renvois.some(function (id) { return /^benedicamus/.test(id); })) dire(ou + ' : Benedicamus Domino');
+        if (prefaces.length !== 1 || !ctx.MISSEL_PREFACES.some(function (p) { return p.id === prefaces[0]; })) dire(ou + ' : préface « ' + prefaces.join(', ') + ' »');
+        /* Gloria et Credo selon l'Ordo */
+        if (!!ids['ordinaire-gloria'] !== !!r.gloria) dire(ou + ' : Gloria');
+        if (!!ids['ordinaire-credo'] !== !!r.credo) dire(ou + ' : Credo');
+        if (!ids.communicantes && m && !r.communicantes) dire(ou + ' : sans Communicantes');
+        if (!m) return;
+        /* Pièces de la messe */
+        ['introit', 'collecte', 'epitre', 'evangile', 'offertoire', 'secrete', 'communion', 'postcommunion'].forEach(function (cle) {
+          if (pieces.filter(function (c) { return c === cle; }).length !== 1) dire(ou + ' : pièce « ' + cle + ' » absente ou en double');
+        });
+        ['lectures', 'sequence', 'oraison_sur_peuple'].forEach(function (cle) {
+          if (propre.a(cle) !== (pieces.indexOf(cle) !== -1)) dire(ou + ' : pièce « ' + cle + ' »');
+        });
+        if (pieces.indexOf('alleluia') !== -1 && (s.septuagesime || s.defunts)) dire(ou + ' : alléluia hors de son temps');
+        if (pieces.indexOf('trait') !== -1 && s.tempsPascal) dire(ou + ' : trait au temps pascal');
+      });
+    });
+  }
+  return nb;
+}
 
 /* Lancement seul : node outils/verifier-missel.js */
 if (require.main === module) {

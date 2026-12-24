@@ -692,6 +692,9 @@ var Ordo = (function () {
     $('ordo-lien-messe').innerHTML = enLigne.map(function (c) {
       return '<a href="missel.html#propre-' + c + '">' + echapper(INDEX.propres[c]) + '</a>';
     }).join('<br>');
+    /* Toute la messe de ce jour, du début à la fin (vue « Messe du jour ») */
+    $('ordo-suivre').hidden = !enLigne.length;
+    $('ordo-lien-suivre').href = 'missel.html#messe-' + isoJour(courant);
 
     if (r.messe) {
       $('ordo-chants').textContent = chants.join(', ');

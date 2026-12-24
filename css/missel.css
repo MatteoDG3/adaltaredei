@@ -47,6 +47,11 @@
   border-bottom: 2px solid transparent;
 }
 .bouton-vue + .bouton-vue { border-left: 1px solid var(--filet-fort); }
+/* Téléphone : « Du jour », pour garder les trois vues sur une ligne */
+@media (max-width: 479px) {
+  .tete-missel:has(#vue-messe) .bouton-vue { padding: 0 var(--espace-2); }
+  #vue-messe .mot-long { display: none; }
+}
 .bouton-vue:hover { color: var(--encre); }
 .bouton-vue[aria-current="true"] { color: var(--encre); border-bottom-color: var(--rouge); }
 
@@ -54,7 +59,7 @@
 /* ---------- Colonne : réglages et sommaire ---------- */
 
 .colonne-missel { border-bottom: 1px solid var(--filet); }
-.colonne-missel[hidden] { display: none; }
+.colonne-missel[hidden], .bouton-sommaire[hidden] { display: none !important; }
 
 /* Téléphone : barre repliable avec un résumé d'une ligne */
 .bouton-reglages, .bouton-sommaire {
@@ -316,6 +321,18 @@
   .choix-date-messe input { font-size: var(--taille-petite); }
   .choix-date-messe button { order: 1; margin-left: auto; padding-right: 0; font-size: var(--taille-petite); }
 }
+
+/* ---------- Vue « Messe du jour » ---------- */
+
+.tete-messe-du-jour .titre-vue { margin: 0; }
+.date-messe { margin: 0; font-variant-caps: all-small-caps; letter-spacing: var(--espacement-capitales); color: var(--encre-douce); }
+.nom-messe { margin: 0 0 var(--espace-2); font-size: 1.5em; line-height: 1.25; font-weight: normal; }
+.messes-du-jour ul { list-style: none; margin: 0 0 var(--espace-2); padding: 0; }
+.messes-du-jour a { display: inline-block; padding: 0.4em 0; }
+.messes-du-jour a[aria-current] { color: var(--encre); font-weight: 600; text-decoration: none; }
+.piece-du-jour .bilingue { margin-bottom: var(--espace-2); }
+.piece-du-jour + .piece-du-jour { margin-top: var(--espace-3); }
+
 .titre-groupe {
   margin: var(--espace-4) 0 var(--espace-1);
   font-size: 1em;
@@ -407,7 +424,7 @@
 @media print {
   @page { size: A4; margin: 15mm 16mm; }
   body { font-size: 10.5pt; }
-  .colonne-missel, .choix-vue, .lien-rubrique, .lien-reponses, .propre .discret, .liens-propre, .fenetre-piece, .choix-date-messe { display: none !important; }
+  .colonne-missel, .choix-vue, .lien-rubrique, .lien-reponses, .propre .discret, .liens-propre, .liens-messe, .messes-du-jour, .fenetre-piece, .choix-date-messe { display: none !important; }
   .tete-missel { padding: 0 0 var(--espace-2); }
   .texte-missel { padding: 0; max-width: none; }
   /* Toujours le latin et le français en regard */
@@ -421,6 +438,6 @@
   .element, .titre-partie-messe, .preface .bilingue, .piece-propre .bilingue { break-inside: avoid; }
   .renvoi-propre a { min-height: 0; line-height: inherit; }
   .liste-prefaces { display: none; }
-  .titre-partie-messe, .titre-lecture, .reference-propre, .rubrique-propre { break-after: avoid; }
+  .section-missel, .titre-partie-messe, .titre-lecture, .reference-propre, .rubrique-propre, .rubrique-missel, .qui-voix { break-after: avoid; }
   a { text-decoration: none; }
 }

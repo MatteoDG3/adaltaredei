@@ -11,8 +11,10 @@
         dont des chants ont leur partition grégorienne : GREGORIEN_MISSEL,
         js/gregorien/missel.js, dessinée par js/gregorien.js) ;
      3. construit le sommaire (seulement les parties qui ont du contenu) ;
-     4. gère les deux vues, « Ordinaire » et « Propre », d'après l'adresse :
-        missel.html#ordinaire, missel.html#propre, missel.html#ordinaire-kyrie ;
+     4. gère les trois vues, « Ordinaire », « Propre » et « Messe du jour »,
+        d'après l'adresse : missel.html#ordinaire, missel.html#propre,
+        missel.html#messe, missel.html#ordinaire-kyrie ; la messe du jour est
+        composée par js/messe-du-jour.js ;
      5. ouvre dans une fenêtre la pièce du propre demandée depuis
         l'Ordinaire (« Introït du jour ») ;
      6. mémorise les réglages (localStorage, dans un try/catch).
@@ -112,7 +114,8 @@
   function rendreElement(el, forme, etiquette) {
     if (el.type === 'texte' || el.type === 'renvoi') return rendreTexte(el, etiquette);
     if (el.type === 'rubrique') return rendreRubrique(el);
-    if (el.type === 'propre') return rendrePropre(el);
+    if (PIECES_DU_JOUR[el.type]) return PIECES_DU_JOUR[el.type](el, forme);
+    if (el.type === 'propre') return vueCourante === 'messe' ? rendreAbsent(el) : rendrePropre(el);
     return '';
   }
 
@@ -121,31 +124,36 @@
      Le choix de la préface du jour relève de l'Ordo : la page les donne
      toutes, chacune sous son ancre (#ordinaire-preface-commune).
      --------------------------------------------------------------------- */
+  var PREFACE_DITE = { qui: 'pretre', voix: { basse: 'haute', chantee: 'chante', solennelle: 'chante' } };
+
   function rendrePrefaces(forme) {
     var prefaces = (typeof MISSEL_PREFACES !== 'undefined') ? MISSEL_PREFACES : [];
     if (!prefaces.length) return '';
-    var etiquette = ligneQui({ qui: 'pretre', voix: { basse: 'haute', chantee: 'chante', solennelle: 'chante' } }, forme);
+    var etiquette = ligneQui(PREFACE_DITE, forme);
     var h = '<div class="prefaces">';
     if (prefaces.length > 1) {
       h += '<nav class="liste-prefaces" aria-label="Préfaces"><ul>' + prefaces.map(function (p) {
         return '<li><a href="#ordinaire-preface-' + p.id + '">' + echapper(p.fr) + '</a></li>';
       }).join('') + '</ul></nav>';
     }
-    prefaces.forEach(function (p) {
-      h += '<section class="preface" id="ordinaire-preface-' + p.id + '" aria-labelledby="titre-preface-' + p.id + '">' +
-        '<h4 class="titre-preface" id="titre-preface-' + p.id + '">' + echapper(p.fr) +
-        ' <span class="reference" lang="la">' + echapper(p.la) + '</span></h4>';
-      if (p.origine === 'propre_france') h += '<p class="marque-france">Propre à la France</p>';
-      h += '<p class="qui-voix">' + echapper(etiquette) + '</p>';
-      var la = p.texte_la.split('\n'), fr = p.texte_fr.split('\n');
-      for (var i = 0; i < Math.max(la.length, fr.length); i++) {
-        h += '<div class="bilingue">' +
-          '<p lang="la">' + formaterTexte(la[i] || '') + '</p>' +
-          '<p lang="fr">' + formaterTexte(fr[i] || '') + '</p></div>';
-      }
-      h += marqueNiveau(p) + '</section>';
-    });
+    prefaces.forEach(function (p) { h += rendrePreface(p, etiquette, 'preface-' + p.id); });
     return h + '</div>';
+  }
+
+  /* Une préface ; repere : fin des identifiants, propre à chaque vue */
+  function rendrePreface(p, etiquette, repere) {
+    var h = '<section class="preface" id="ordinaire-' + repere + '" aria-labelledby="titre-' + repere + '">' +
+      '<h4 class="titre-preface" id="titre-' + repere + '">' + echapper(p.fr) +
+      ' <span class="reference" lang="la">' + echapper(p.la) + '</span></h4>';
+    if (p.origine === 'propre_france') h += '<p class="marque-france">Propre à la France</p>';
+    h += '<p class="qui-voix">' + echapper(etiquette) + '</p>';
+    var la = p.texte_la.split('\n'), fr = p.texte_fr.split('\n');
+    for (var i = 0; i < Math.max(la.length, fr.length); i++) {
+      h += '<div class="bilingue">' +
+        '<p lang="la">' + formaterTexte(la[i] || '') + '</p>' +
+        '<p lang="fr">' + formaterTexte(fr[i] || '') + '</p></div>';
+    }
+    return h + marqueNiveau(p) + '</section>';
   }
 
   /* ---------------------------------------------------------------------
@@ -155,14 +163,32 @@
     var forme = reglages.forme;
     /* Une fois, en tête : la page des réponses, faite pour la messe basse ;
        elle n'existe pas à côté du fichier unique (dist/) */
-    var html = forme === 'basse' && !Textes.FICHIER_UNIQUE
+    var lien = forme === 'basse' && !Textes.FICHIER_UNIQUE
       ? '<p class="lien-reponses"><a href="reponses.html">Apprendre les réponses du servant</a></p>' : '';
+    var rendu = rendreParties(MISSEL_ORDINAIRE.map(function (partie) {
+      return { partie: partie, elements: partie.elements.filter(function (el) { return applicable(el, forme); }) };
+    }), forme, function (partie) { return partie.id; }, function (partie) {
+      return partie.id === 'ordinaire-preface' ? rendrePrefaces(forme) : '';
+    });
+
+    $('contenu-ordinaire').innerHTML = lien + rendu.html;
+    sommaireOrdinaire = rendu.sommaire;
+    if (vueCourante === 'ordinaire') $('sommaire').innerHTML = sommaireOrdinaire;
+    majLiensPropre();
+  }
+
+  /* Parties de la messe et leur sommaire : { html, sommaire }.
+       parties   [{ partie, elements }], dans l'ordre ; sans élément : omise
+       idDe      identifiant (ancre) d'une partie dans cette vue
+       apres     facultatif : HTML ajouté à la fin d'une partie */
+  function rendreParties(parties, forme, idDe, apres) {
+    var html = '';
     var sommaire = '';
     var sectionCourante = null;
     var listeOuverte = false;
 
-    MISSEL_ORDINAIRE.forEach(function (partie) {
-      var elements = partie.elements.filter(function (el) { return applicable(el, forme); });
+    parties.forEach(function (x) {
+      var partie = x.partie, elements = x.elements, id = idDe(partie);
       if (!elements.length) return;   // partie sans objet pour cette forme (ex. prières léonines)
 
       if (partie.section !== sectionCourante) {
@@ -173,8 +199,8 @@
         listeOuverte = true;
       }
 
-      html += '<section class="partie-missel" id="' + partie.id + '" aria-labelledby="titre-' + partie.id + '">';
-      html += '<h3 class="titre-partie-messe" id="titre-' + partie.id + '">' + echapper(partie.fr) +
+      html += '<section class="partie-missel" id="' + id + '" aria-labelledby="titre-' + id + '">';
+      html += '<h3 class="titre-partie-messe" id="titre-' + id + '">' + echapper(partie.fr) +
         '<span class="reference" lang="la">' + echapper(partie.la) + '</span></h3>';
 
       var derniereEtiquette = '';
@@ -184,7 +210,7 @@
           var e = ligneQui(el, forme);
           if (e !== derniereEtiquette) etiquette = e;
           derniereEtiquette = e;
-        }
+        } else if (PIECES_DU_JOUR[el.type]) derniereEtiquette = '';   // après un texte du propre, on redit qui parle
         /* Plusieurs éléments « usage courant » à la suite : la marque n'est
            affichée qu'une fois, après le dernier (copie de l'élément sans
            niveau pour les précédents ; les données ne changent pas). */
@@ -194,17 +220,13 @@
         }
         html += rendreElement(el, forme, etiquette);
       });
-      if (partie.id === 'ordinaire-preface') html += rendrePrefaces(forme);
+      if (apres) html += apres(partie);
       html += '</section>';
 
-      sommaire += '<li><a href="#' + partie.id + '">' + echapper(partie.fr) + '</a></li>';
+      sommaire += '<li><a href="#' + id + '">' + echapper(partie.fr) + '</a></li>';
     });
     if (listeOuverte) sommaire += '</ol></li>';
-
-    $('contenu-ordinaire').innerHTML = html;
-    sommaireOrdinaire = '<ol>' + sommaire + '</ol>';
-    if (vueCourante === 'ordinaire') $('sommaire').innerHTML = sommaireOrdinaire;
-    majLiensPropre();
+    return { html: html, sommaire: '<ol>' + sommaire + '</ol>' };
   }
 
   /* ---------------------------------------------------------------------
@@ -566,6 +588,129 @@
   }
 
   /* ---------------------------------------------------------------------
+     Messe du jour : Ordinaire et propre réunis, dans l'ordre de la messe
+     ---------------------------------------------------------------------
+     Adresses : #messe (aujourd'hui) ; #messe-2027-01-17 ; suivie du code
+     d'une messe quand le jour en a plusieurs (#messe-2026-12-25-noel-aurore).
+     js/messe-du-jour.js choisit ce qui se dit ; ici, l'affichage. */
+
+  /* Éléments que l'Ordinaire seul n'a pas */
+  var PIECES_DU_JOUR = {
+    piece: function (el) {
+      var messe = MESSES[messeOuverte.code].messe;
+      var def = PIECES.filter(function (d) { return d.cle === el.cle; })[0];
+      var r = el.pascal ? { piece: messe.temps_pascal[el.cle], source: messe } : resoudre(messe, el.cle);
+      /* Le titre de l'évangile est déjà dit : « Sequéntia sancti Evangélii… » */
+      if (el.cle === 'evangile' && !messeOuverte.situation.recitPassion) r = { piece: Object.assign({}, r.piece, { titre_la: '', titre_fr: '' }), source: r.source };
+      return '<div class="element piece-du-jour">' + (el.titre ? titrePiece(def.fr, def.la, 4) : '') + rendreCorpsPiece(messe, def, r) + '</div>';
+    },
+    preface: function (el, forme) {
+      var p = MISSEL_PREFACES.filter(function (x) { return x.id === el.id; })[0];
+      return p ? rendrePreface(p, ligneQui(PREFACE_DITE, forme), 'preface-du-jour') : '';
+    },
+    communicantes: function (el, forme) {
+      var p = resoudre(MESSES[messeOuverte.code].messe, 'communicantes').piece;
+      var suite = MesseDuJour.suiteDuCommunicantes(el.commun);
+      return rendreTexte(Object.assign({}, el.commun, { note: '', la: p.la + ' ' + suite.la, fr: p.fr + ' ' + suite.fr }), ligneQui(el.commun, forme));
+    }
+  };
+
+  /* Pièce d'une messe dont le propre n'est pas en ligne : son nom seul */
+  function rendreAbsent(el) {
+    return '<div class="element propre"><p class="rubrique">' + echapper(el.fr) + '</p></div>';
+  }
+
+  /* Jour affiché, messe choisie ce jour-là et sa situation */
+  var messeOuverte = null;
+  var sommaireMesse = '';
+
+  /* « messe-2026-12-25-noel-aurore » → { date, code } ; date absente ou
+     impossible : aujourd'hui */
+  function lireAncreMesse(ancre) {
+    var x = /^messe-(\d{4})-(\d{2})-(\d{2})(?:-(.+))?$/.exec(ancre);
+    var d = x && new Date(+x[1], +x[2] - 1, +x[3]);
+    if (!d || +x[1] < 1583 || dateIso(d) !== ancre.slice(6, 16)) return { date: new Date(), code: '' };
+    return { date: d, code: x[4] || '' };
+  }
+
+  function propreDuJour(code) {
+    var messe = MESSES[code] && MESSES[code].messe;
+    var evangile = messe && resoudre(messe, 'evangile');
+    return {
+      enLigne: !!messe,
+      a: function (cle, pascal) {
+        if (!messe) return false;
+        return pascal ? !!(messe.temps_pascal && messe.temps_pascal[cle]) : !!resoudre(messe, cle);
+      },
+      titreEvangile: evangile ? { la: evangile.piece.titre_la, fr: evangile.piece.titre_fr } : null
+    };
+  }
+
+  function rendreMesseDuJour(ancre) {
+    var a = lireAncreMesse(ancre), r = ordoDuJour(a.date), iso = dateIso(a.date);
+    var code = r.messes.indexOf(a.code) !== -1 ? a.code : r.messes[0] || '';
+    var h = '<p class="date-messe">' + echapper(r.dateTexte) + '</p><h3 class="nom-messe">' + echapper(r.nom) + '</h3>';
+    messeOuverte = null;
+    sommaireMesse = '';
+
+    if (r.messes.length > 1) {
+      h += '<nav class="messes-du-jour" aria-label="Messes de ce jour"><ul>' + r.messes.map(function (c) {
+        return '<li><a href="#messe-' + iso + '-' + c + '"' + (c === code ? ' aria-current="true"' : '') + '>' +
+          echapper(MESSES[c] ? MESSES[c].messe.titre_fr : c) + '</a></li>';
+      }).join('') + '</ul></nav>';
+    }
+    if (!r.messe) {
+      h += '<p>Pas de messe ce jour.</p>';
+    } else {
+      var s = MesseDuJour.situation(r, code), propre = propreDuJour(code);
+      if (s.particuliere) {
+        h += '<p>' + formaterRubrique(s.particuliere) + '. La messe de ce jour ne peut pas encore être suivie ici.</p>' +
+          '<p><a href="#ordinaire">Ordinaire de la messe</a></p>';
+      } else {
+        h += propre.enLigne
+          ? '<p class="liens-messe"><a href="#propre-' + code + '">Propre de cette messe</a></p>'
+          : '<p class="avis-propre">Le propre de cette messe n’est pas encore en ligne : ses textes sont seulement nommés, à leur place.</p>';
+        messeOuverte = { code: code, situation: s };
+        var rendu = rendreParties(MesseDuJour.composer(MISSEL_ORDINAIRE, s, reglages.forme, propre, PIECE_DE_L_ORDINAIRE),
+          reglages.forme, function (partie) { return partie.id.replace('ordinaire-', 'messe-partie-'); });
+        h += rendu.html;
+        sommaireMesse = rendu.sommaire;
+      }
+    }
+    $('contenu-messe').innerHTML = h;
+    $('date-messe').value = iso;
+    $('messe-aujourdhui').hidden = iso === dateIso(new Date());
+  }
+
+  function brancherMesse() {
+    $('date-messe').addEventListener('change', function () {
+      var v = /^(\d{4})-\d{2}-\d{2}$/.exec(this.value);
+      if (v && +v[1] >= 1583) window.location.hash = 'messe-' + this.value;
+      else if (!v) window.location.hash = 'messe';
+    });
+    $('messe-aujourdhui').addEventListener('click', function () {
+      window.location.hash = 'messe';
+      $('date-messe').focus();   // le bouton vient de disparaître
+    });
+    /* Sommaire : l'adresse garde le jour choisi, on va seulement à la partie */
+    $('sommaire').addEventListener('click', function (e) {
+      var lien = e.target.closest('a[href^="#messe-partie-"]');
+      if (!lien || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      allerA(lien.getAttribute('href').slice(1));
+    });
+  }
+
+  /* Va à une partie et y porte le focus, comme le ferait un lien */
+  function allerA(id) {
+    var cible = $(id);
+    if (!cible) return;
+    cible.setAttribute('tabindex', '-1');
+    cible.focus({ preventScroll: true });
+    cible.scrollIntoView();
+  }
+
+  /* ---------------------------------------------------------------------
      Fenêtre d'une pièce du propre, ouverte depuis l'Ordinaire
      ---------------------------------------------------------------------
      Élément <dialog> : le navigateur garde lui-même le focus dans la
@@ -674,7 +819,10 @@
         if (!champ.checked) return;
         reglages[champ.name] = champ.value;
         ecrireReglages();
-        if (champ.name === 'forme') rendreOrdinaire();
+        if (champ.name === 'forme') {
+          rendreOrdinaire();
+          if (vueCourante === 'messe') afficherMesse(vueDepuisAdresse().ancre);
+        }
         appliquerAffichage();
       });
     });
@@ -692,26 +840,36 @@
   }
 
   /* ---------------------------------------------------------------------
-     Vues Ordinaire / Propre, d'après l'adresse
+     Vues Ordinaire / Propre / Messe du jour, d'après l'adresse
      --------------------------------------------------------------------- */
   function vueDepuisAdresse() {
     var ancre = decodeURIComponent(window.location.hash.replace(/^#/, ''));
-    return { vue: /^propre(-|$)/.test(ancre) ? 'propre' : 'ordinaire', ancre: ancre };
+    var vue = /^propre(-|$)/.test(ancre) ? 'propre' : /^messe(-|$)/.test(ancre) ? 'messe' : 'ordinaire';
+    return { vue: vue, ancre: ancre };
+  }
+
+  function afficherMesse(ancre) {
+    rendreMesseDuJour(ancre);
+    $('sommaire').innerHTML = sommaireMesse;
+    $('bouton-sommaire').hidden = !sommaireMesse;
   }
 
   function afficherVue() {
     var a = vueDepuisAdresse();
     $('ordinaire').hidden = a.vue !== 'ordinaire';
     $('propre').hidden = a.vue !== 'propre';
+    $('messe').hidden = a.vue !== 'messe';
+    $('bouton-sommaire').hidden = false;
     vueCourante = a.vue;
-    /* Réglages et sommaire dans les deux vues ; la forme de la messe et le
-       sommaire de l'Ordinaire ne servent qu'à l'Ordinaire. */
-    $('choix-forme').hidden = a.vue !== 'ordinaire';
-    $('sommaire').setAttribute('aria-label', a.vue === 'propre' ? 'Sommaire du propre' : 'Sommaire de l’Ordinaire');
+    /* Réglages et sommaire dans les trois vues ; la forme de la messe ne
+       change rien au propre. */
+    $('choix-forme').hidden = a.vue === 'propre';
+    $('sommaire').setAttribute('aria-label', { propre: 'Sommaire du propre', messe: 'Sommaire de la messe du jour' }[a.vue] || 'Sommaire de l’Ordinaire');
     if (a.vue === 'propre') afficherPropre(a.ancre);
+    else if (a.vue === 'messe') afficherMesse(a.ancre);
     else { $('sommaire').innerHTML = sommaireOrdinaire; majLiensPropre(); }
     appliquerAffichage();
-    ['ordinaire', 'propre'].forEach(function (v) {
+    ['ordinaire', 'propre', 'messe'].forEach(function (v) {
       var b = $('vue-' + v);
       if (v === a.vue) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
@@ -721,7 +879,8 @@
     /* Une messe entière, une ancre inconnue : pas d'élément sous cette ancre,
        on montre le haut de la vue. */
     var messeSeule = a.vue === 'propre' && !document.getElementById(a.ancre);
-    if (a.ancre === 'ordinaire' || a.ancre === 'propre' || messeSeule) {
+    var messeEntiere = a.vue === 'messe' && !/^messe-partie-/.test(a.ancre);
+    if (a.ancre === 'ordinaire' || a.ancre === 'propre' || messeSeule || messeEntiere) {
       document.querySelector('.tete-missel').scrollIntoView();
       return;
     }
@@ -742,6 +901,7 @@
   brancherReglages();
   brancherFenetre();
   brancherDate();
+  brancherMesse();
   appliquerAffichage();
   afficherVue();
   window.addEventListener('hashchange', afficherVue);

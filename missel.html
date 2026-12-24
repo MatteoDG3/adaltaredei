@@ -43,12 +43,13 @@
   <!-- En-tête imprimé seulement -->
   <p id="entete-impression" class="seulement-impression">Ad altare Dei · Missel romain de 1962 — <span id="resume-impression"></span></p>
 
-  <!-- Titre de la page et bouton Ordinaire | Propre -->
+  <!-- Titre de la page et bouton Ordinaire | Propre | Messe du jour -->
   <div class="tete-missel">
     <h1 class="titre-missel">Missel<small lang="la">Missale Romanum, 1962</small></h1>
     <div class="choix-vue" role="group" aria-label="Vue">
       <a href="#ordinaire" id="vue-ordinaire" class="bouton-vue" aria-current="true">Ordinaire</a>
       <a href="#propre" id="vue-propre" class="bouton-vue">Propre</a>
+      <a href="#messe" id="vue-messe" class="bouton-vue" aria-label="Messe du jour"><span class="mot-long">Messe&nbsp;</span>du jour</a>
     </div>
   </div>
 
@@ -98,6 +99,20 @@
         </div>
         <noscript><p>L’affichage du propre demande JavaScript.</p></noscript>
       </section>
+
+      <!-- Vue « Messe du jour » : l'Ordinaire et le propre réunis, remplie par
+           js/missel.js (missel.html#messe-2027-01-17) -->
+      <section id="messe" class="vue" aria-labelledby="titre-messe" hidden>
+        <div class="tete-messe-du-jour">
+          <h2 id="titre-messe" class="titre-vue">Messe du jour</h2>
+          <div class="choix-date-messe">
+            <button type="button" id="messe-aujourdhui" hidden>Aujourd’hui</button>
+            <input type="date" id="date-messe" aria-label="Choisir une autre date">
+          </div>
+        </div>
+        <div id="contenu-messe"></div>
+        <noscript><p>L’affichage de la messe du jour demande JavaScript.</p></noscript>
+      </section>
     </main>
   </div>
 
@@ -142,7 +157,7 @@
   <script src="js/donnees-missel/propre-defunts.js"></script>
   <script src="js/donnees-missel/propre-france.js"></script>
   <script src="js/donnees-missel/propre.js"></script>
-  <!-- Ordo (calendrier) : messe du jour de la vue Propre -->
+  <!-- Ordo (calendrier) : messe du jour -->
   <script src="js/ordo/sanctoral.js"></script>
   <script src="js/ordo/ordo.js"></script>
   <!-- Mise en forme des textes, partagée avec les Prières -->
@@ -150,6 +165,8 @@
   <!-- Partitions grégoriennes du propre : avant le script de la page, qui
        propose la case « Partition » pour une messe qui en a -->
   <script src="js/gregorien/missel.js"></script>
+  <!-- Suite de la messe d'un jour (vue « Messe du jour ») -->
+  <script src="js/messe-du-jour.js"></script>
   <script src="js/missel.js"></script>
   <script src="js/exsurge/exsurge.min.js"></script>
   <script src="js/chant-player.js"></script>

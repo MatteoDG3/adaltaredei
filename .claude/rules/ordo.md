@@ -22,6 +22,7 @@ Pour le jour choisi (aujourd'hui à l'ouverture ; veille, lendemain ou autre dat
 - la préface (en lien vers `missel.html#ordinaire-preface-<code>` si son texte est dans le Missel) ;
 - *Communicantes*, seulement s'il est propre (Noël, Épiphanie, Jeudi saint, Pâques, Ascension, Pentecôte), avec mention du *Hanc igitur* propre (Jeudi saint, octaves de Pâques et de la Pentecôte) ;
 - la pénitence, seulement s'il y en a une, même sans messe : « Jeûne et abstinence », « Jeûne » ou « Abstinence » ;
+- « Suivre la messe », sous ces lignes (demande de l'utilisateur, 24/12/2026) : lien vers toute la messe du jour affiché, `missel.html#messe-<date>` ; masqué si aucune messe du jour n'est en ligne ;
 - une remarque pour les jours particuliers (Noël, Rameaux, Jeudi, Vendredi et Samedi saints, dimanches après l'Épiphanie reportés) ;
 - jamais de « à vérifier » : un point ouvert d'`A_VERIFIER.md` reste dans le champ `verifier`, contrôlé mais non affiché (CLAUDE.md, 22/12).
 

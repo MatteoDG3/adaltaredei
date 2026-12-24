@@ -93,6 +93,10 @@
   line-height: 1.25;
 }
 
+/* Lien vers la messe du jour, du début à la fin */
+.ordo-suivre { margin: var(--espace-2) 0 0; }
+.ordo-suivre a { display: inline-flex; align-items: center; min-height: var(--cible-tactile); }
+
 /* Remarque du jour (Vendredi saint, Noël…) et point à vérifier */
 .ordo-note {
   margin: var(--espace-2) auto 0;
@@ -205,7 +209,7 @@
 }
 
 @media print {
-  .ordo-navigation { display: none; }
+  .ordo-navigation, .ordo-suivre { display: none; }
   .calendrier td { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .ordo-mois { break-inside: avoid; }   /* le nom du mois reste avec ses semaines */
 }

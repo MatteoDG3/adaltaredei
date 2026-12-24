@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '6feb65fe1f21';
+const VERSION = '1b2f1384f60a';
 const FICHIERS = [
   ['./ceremonial.html', 'bcd5520ce8c3'],
   ['./chants.html', 'd21f87e693bb'],
@@ -40,8 +40,8 @@ const FICHIERS = [
   ['./css/commun.css', 'e900a9c99768'],
   ['./css/gregorien.css', '9b69e9415f94'],
   ['./css/installer.css', 'ee70441d68d5'],
-  ['./css/missel.css', '059447e0474f'],
-  ['./css/ordo.css', '2ee7d3aae4b0'],
+  ['./css/missel.css', '0470ee19d6cc'],
+  ['./css/ordo.css', '901c9e0de2ac'],
   ['./css/polyphonie.css', 'b8032350dd8f'],
   ['./css/prieres.css', '88d26b5aaa25'],
   ['./css/proposer.css', '38b26ae8548a'],
@@ -55,7 +55,7 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '7b0a4aa29843'],
+  ['./index.html', '0bda69d5f84f'],
   ['./installer.html', 'fedee2491e56'],
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
   ['./js/app.js', '49b4bcd9aeae'],
@@ -69,7 +69,7 @@ const FICHIERS = [
   ['./js/chants/kyriale.js', 'b4bdbab383be'],
   ['./js/chants/paroles.js', 'f6e0663274d6'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
-  ['./js/donnees-missel/ordinaire.js', 'b1797fa84097'],
+  ['./js/donnees-missel/ordinaire.js', '7db9bdd2cdd9'],
   ['./js/donnees-missel/prefaces.js', '726ccc4bf3b3'],
   ['./js/donnees-missel/propre-communs.js', '917edc5db2ec'],
   ['./js/donnees-missel/propre-defunts.js', '010c8cd708ea'],
@@ -101,9 +101,10 @@ const FICHIERS = [
   ['./js/gregorien/prieres.js', '8bae32847e50'],
   ['./js/lecteur-polyphonique.js', '9402171524a8'],
   ['./js/menu.js', 'de74bc2aea58'],
-  ['./js/missel.js', 'b2b87086ec77'],
+  ['./js/messe-du-jour.js', '761248f3a004'],
+  ['./js/missel.js', 'c948611d3f7e'],
   ['./js/ordo/index-missel.js', '6e463f14d8ff'],
-  ['./js/ordo/ordo.js', '88a8b3ed2682'],
+  ['./js/ordo/ordo.js', '2dd4fb206d76'],
   ['./js/ordo/sanctoral.js', '9988afe9b4ef'],
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/polyphonie.js', '9ecc88fbc22d'],
@@ -125,7 +126,7 @@ const FICHIERS = [
   ['./js/textes.js', 'e431d26ff5a4'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
-  ['./missel.html', '2ad89fbb0c82'],
+  ['./missel.html', '69ff9c02438c'],
   ['./prieres.html', '8ed03829b46c'],
   ['./proposer.html', '843567b332a1'],
   ['./reponses.html', '704b32f2cad0'],
