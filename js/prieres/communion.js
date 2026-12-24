@@ -24,6 +24,25 @@ var PRIERES_COMMUNION = (function () {
 
   var MISSEL_ACTION = 'Missel romain de 1962, action de grâces après la messe ; recoupé avec l’Enchiridion indulgentiarum (1952)';
 
+  /* Reprise de l'antienne Adorémus, écrite en entier ; le livre n'en note
+     que le début (reprise: true, comme dans les Chants ; contrôlé) */
+  var REPRISE_ADOREMUS = { type: 'texte', reprise: true,
+    la: 'Adorémus in ætérnum sanctíssimum Sacraméntum.', fr: 'Adorons à jamais le très saint Sacrement.' };
+
+  /* Tantum ergo, verset et oraison : dans la prière « Tantum ergo » et dans
+     la dépose du Saint-Sacrement */
+  var TANTUM_ERGO = [
+    texte('Tantum ergo Sacraméntum\nVenerémur cérnui :\nEt antíquum documéntum\nNovo cedat rítui :\nPræstet fides suppleméntum\nSénsuum deféctui.',
+      'Adorons avec un profond respect\nUn Sacrement si digne de nos hommages ;\nQue l’ancien précepte\nCède au nouveau,\nEt que la foi supplée\nÀ la faiblesse de nos sens.'),
+    texte('Genitóri, Genitóque\nLaus et iubilátio,\nSalus, honor, virtus quoque\nSit et benedíctio :\nProcedénti ab utróque\nCompar sit laudátio. Amen.',
+      'Gloire, louange,\nSalut, honneur,\nActions de grâces\nAu Père et au Fils unique ;\nGloire égale à l’Esprit-Saint,\nQui procède de l’un et de l’autre. Ainsi soit-il.'),
+    verset('Panem de cælo præstitísti eis.', 'Vous leur avez donné un pain descendu du ciel.'),
+    repons('Omne delectaméntum in se habéntem.', 'Un pain délicieux.'),
+    rubrique('Au temps pascal, on ajoute *allelúia* au verset et au répons.'),
+    texte('Orémus.\nDeus, qui nobis sub Sacraménto mirábili passiónis tuæ memóriam reliquísti : tríbue, quǽsumus, ita nos Córporis et Sánguinis tui sacra mystéria venerári ; ut redemptiónis tuæ fructum in nobis iúgiter sentiámus : Qui vivis et regnas in sǽcula sæculórum.',
+      'Prions.\nÔ Dieu, qui nous avez laissé dans un admirable Sacrement le mémorial de votre Passion, faites que nous honorions les mystères sacrés de votre Corps et de votre Sang, de manière à éprouver toujours en nous le fruit de votre Rédemption. Vous qui, étant Dieu, vivez et régnez dans les siècles des siècles.')
+  ];
+
   return {
     id: 'communion',
     fr: 'Sainte communion',
@@ -144,17 +163,45 @@ var PRIERES_COMMUNION = (function () {
         },
         elements: [
           rubrique('Deux dernières strophes de l’hymne *Pange, lingua*, des vêpres de la Fête-Dieu, avec le verset et l’oraison du Saint-Sacrement.'),
-          texte('Tantum ergo Sacraméntum\nVenerémur cérnui :\nEt antíquum documéntum\nNovo cedat rítui :\nPræstet fides suppleméntum\nSénsuum deféctui.',
-            'Adorons avec un profond respect\nUn Sacrement si digne de nos hommages ;\nQue l’ancien précepte\nCède au nouveau,\nEt que la foi supplée\nÀ la faiblesse de nos sens.'),
-          texte('Genitóri, Genitóque\nLaus et iubilátio,\nSalus, honor, virtus quoque\nSit et benedíctio :\nProcedénti ab utróque\nCompar sit laudátio. Amen.',
-            'Gloire, louange,\nSalut, honneur,\nActions de grâces\nAu Père et au Fils unique ;\nGloire égale à l’Esprit-Saint,\nQui procède de l’un et de l’autre. Ainsi soit-il.'),
-          verset('Panem de cælo præstitísti eis.', 'Vous leur avez donné un pain descendu du ciel.'),
-          repons('Omne delectaméntum in se habéntem.', 'Un pain délicieux.'),
-          rubrique('Au temps pascal, on ajoute *allelúia* au verset et au répons.'),
-          texte('Orémus.\nDeus, qui nobis sub Sacraménto mirábili passiónis tuæ memóriam reliquísti : tríbue, quǽsumus, ita nos Córporis et Sánguinis tui sacra mystéria venerári ; ut redemptiónis tuæ fructum in nobis iúgiter sentiámus : Qui vivis et regnas in sǽcula sæculórum.',
-            'Prions.\nÔ Dieu, qui nous avez laissé dans un admirable Sacrement le mémorial de votre Passion, faites que nous honorions les mystères sacrés de votre Corps et de votre Sang, de manière à éprouver toujours en nous le fruit de votre Rédemption. Vous qui, étant Dieu, vivez et régnez dans les siècles des siècles.'),
+        ].concat(TANTUM_ERGO, [
           repons('Amen.', 'Ainsi soit-il.')
-        ]
+        ])
+      },
+      {
+        /* Demande de l'utilisateur, 24/12 (brouillon D approuvé) : ordre du
+           salut d'après un paroissien français du XIXe siècle (Le Pèlerin de
+           Notre-Dame du Chêne) ; louanges : latin usuel (l'Enchiridion de
+           1952 les donne en italien), avec le Précieux Sang (AAS 1960) et
+           l'Assomption (décision de l'utilisateur) ; Adorémus et psaume 116 :
+           texte des Chants. Trois parties repliables. */
+        id: 'depose-du-saint-sacrement',
+        la: 'Benedíctio cum Sanctíssimo Sacraménto',
+        fr: 'Dépose du Saint-Sacrement',
+        origine: {
+          la: 'Tantum ergo, verset et oraison : Enchiridion (1952) ; louanges : latin usuel, traduit de l’italien de l’Enchiridion (1952), Précieux Sang : AAS 52 (1960) ; Adorémus et psaume 116 : Chants du site',
+          fr: 'Tantum ergo : version traditionnelle ; louanges : Manuel de prières et de cantiques, Québec (1897), complété pour le site ; le reste : français du site'
+        },
+        elements: [
+          { type: 'intertitre', fr: 'Avant la bénédiction' },
+          { type: 'rubrique', niveau: 'usage_courant', fr: 'En France, on prie souvent pour le pape avant le *Tantum ergo*.' },
+          { type: 'renvoi', cible: 'priere-pour-le-pape', la: 'Orémus pro Pontífice nostro N.', fr: 'Prions pour notre Pontife N.' },
+          { type: 'rubrique', niveau: 'usage_courant', fr: 'Tous s’inclinent profondément aux mots *Tantum ergo Sacraméntum venerémur cérnui*.' }
+        ].concat(TANTUM_ERGO, [
+          repons('Amen.', 'Ainsi soit-il.'),
+          { type: 'intertitre', fr: 'Bénédiction' },
+          rubrique('Le prêtre, couvert du voile huméral, prend l’ostensoir et bénit les fidèles en traçant sur eux un signe de croix, sans rien dire. Tous sont à genoux et s’inclinent.'),
+          { type: 'intertitre', fr: 'Après la bénédiction' },
+          { type: 'rubrique', niveau: 'usage_courant', fr: 'Là où c’est l’usage, on dit les louanges en réparation des blasphèmes.' },
+          texte('Benedíctus Deus.\nBenedíctum Nomen sanctum eius.\nBenedíctus Iesus Christus, verus Deus et verus homo.\nBenedíctum Nomen Iesu.\nBenedíctum Cor eius sacratíssimum.\nBenedíctus Sanguis eius pretiosíssimus.\nBenedíctus Iesus in sanctíssimo altáris Sacraménto.\nBenedícta excélsa Mater Dei, María sanctíssima.\nBenedícta sancta eius et immaculáta Concéptio.\nBenedícta eius gloriósa Assúmptio.\nBenedíctum nomen Maríæ, Vírginis et Matris.\nBenedíctus sanctus Ioseph, eius castíssimus Sponsus.\nBenedíctus Deus in Ángelis suis, et in Sanctis suis.',
+            'Dieu soit béni.\nBéni soit son saint Nom.\nBéni soit Jésus-Christ, véritablement Dieu et véritablement homme.\nBéni soit le saint nom de Jésus.\nBéni soit son Cœur sacré.\nBéni soit son très précieux Sang.\nBéni soit Jésus dans le très saint Sacrement de l’autel.\nBénie soit l’auguste Mère de Dieu, la très sainte Vierge Marie.\nBénie soit sa sainte et immaculée Conception.\nBénie soit sa glorieuse Assomption.\nBéni soit le nom de Marie, Vierge et Mère.\nBéni soit saint Joseph, son très chaste Époux.\nBéni soit Dieu dans ses anges et dans ses saints.'),
+          { type: 'rubrique', niveau: 'usage_courant', fr: 'Pendant que le prêtre replace le Saint-Sacrement dans le tabernacle, on chante l’antienne *Adorémus in ætérnum* et le psaume 116 ; l’antienne se reprend après le psaume et après le *Glória Patri*.' },
+          texte('Adorémus in ætérnum sanctíssimum Sacraméntum.', 'Adorons à jamais le très saint Sacrement.'),
+          texte('Laudáte Dóminum, omnes gentes : laudáte eum, omnes pópuli.', 'Louez le Seigneur, toutes les nations ; louez-le, tous les peuples.'),
+          texte('Quóniam confirmáta est super nos misericórdia eius : et véritas Dómini manet in ætérnum.', 'Car sa miséricorde s’est affermie sur nous, et la vérité du Seigneur demeure à jamais.'),
+          REPRISE_ADOREMUS,
+          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
+          REPRISE_ADOREMUS
+        ])
       }
     ]
   };

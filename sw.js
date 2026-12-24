@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '1b2f1384f60a';
+const VERSION = '73c9bffe6d4b';
 const FICHIERS = [
   ['./ceremonial.html', 'bcd5520ce8c3'],
   ['./chants.html', 'd21f87e693bb'],
@@ -96,9 +96,9 @@ const FICHIERS = [
   ['./js/exsurge/exsurge.min.js', 'bad3530c2be5'],
   ['./js/favoris-recherche.js', '7cb296d13f1f'],
   ['./js/gregorien.js', '7b2fbb4799ac'],
-  ['./js/gregorien/chants.js', '6e233c6d6300'],
+  ['./js/gregorien/chants.js', 'cea4855eb3f2'],
   ['./js/gregorien/missel.js', '57df17e66814'],
-  ['./js/gregorien/prieres.js', '8bae32847e50'],
+  ['./js/gregorien/prieres.js', '01817d0b6b30'],
   ['./js/lecteur-polyphonique.js', '9402171524a8'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/messe-du-jour.js', '761248f3a004'],
@@ -111,14 +111,14 @@ const FICHIERS = [
   ['./js/polyphonie/chants.js', 'b5b2ccd75aa2'],
   ['./js/prieres.js', '0bd08cac354a'],
   ['./js/prieres/benedictions.js', '80d8b3a84c26'],
-  ['./js/prieres/communion.js', '53bb9faa0732'],
+  ['./js/prieres/communion.js', 'd28f870e76bf'],
   ['./js/prieres/jour-et-annee.js', '128215ba78e3'],
   ['./js/prieres/litanies.js', 'ba4b99f8b8f3'],
   ['./js/prieres/penitence.js', '941625e637ad'],
   ['./js/prieres/pretre.js', '5731859141f9'],
   ['./js/prieres/prieres.js', '90e618b178c7'],
   ['./js/prieres/rosaire.js', 'd9462cb5b929'],
-  ['./js/prieres/usuelles.js', 'cb5c6881bf38'],
+  ['./js/prieres/usuelles.js', 'a3e62a6ae275'],
   ['./js/proposer.js', '402cf6bef6a6'],
   ['./js/reponses-derouler.js', '023c70d87c35'],
   ['./js/reponses-exercice.js', 'c6a1ca6cb79d'],

@@ -355,3 +355,10 @@ Réponses de l’utilisateur : `sources/reponses-G06-G17-C01-C34.md`. Contrôle 
 | N° | Fichier | Question | Réponse |
 |---|---|---|---|
 | Q01 | `js/prieres/penitence.js` (manière de se confesser) | Forme latine de « Bénissez-moi, mon Père, parce que j’ai péché », introuvable dans les livres consultés. | Forme donnée par l’utilisateur : *Bénedic, mihi pater, quia peccávi* (accents posés pour le site). |
+
+## Points des Prières (24 décembre 2026)
+
+| N° | Fichier | Question |
+|---|---|---|
+| Q02 | `js/prieres/communion.js` (dépose du Saint-Sacrement, louanges) | Le latin des louanges *Benedíctus Deus…* (avec le Précieux Sang et l’Assomption) est le latin usuel, retenu par l’utilisateur ; aucun livre du dépôt ne le donne (l’Enchiridion de 1952 les donne en italien). À recouper avec un livre imprimé vers 1960 (manuel de bénédiction, Collectio rituum, paroissien). |
+| Q03 | `js/prieres/communion.js` (dépose du Saint-Sacrement) | Ordre du salut tiré d’un paroissien français du XIXe siècle : prière pour le pape avant le *Tantum ergo*, louanges puis *Adorémus* et psaume 116 pendant la reposition. Un cérémoniaire confirme-t-il cet usage français de 1962 ? |

@@ -77,7 +77,8 @@ var ADAPTATIONS_PERMISES = { 'lu1961-litanies-saints.gabc': /^litanies-/ };
 /* Documents postérieurs à 1962 accordés un par un par l'utilisateur, avec la
    date de son accord ; aucun autre n'échappe à la règle « 1962 au plus » */
 var DOCUMENTS_ACCORDES = {
-  'benedictiones-mensae.pdf': '2026-12-22'   // Benedictiones mensæ, Nursie, 2008 : bénédiction de la table
+  'benedictiones-mensae.pdf': '2026-12-22',  // Benedictiones mensæ, Nursie, 2008 : bénédiction de la table
+  'tantum-ergo-dmv-776.pdf': '2026-12-24'    // Tantum ergo, DMV 776 : tous les Tantum ergo du site (demande de l'utilisateur)
 };
 /* Transcriptions GregoBase sans livre vérifiable de 1962 au plus, accordées
    une par une par l'utilisateur, avec la date de son accord : leur
@@ -98,7 +99,9 @@ var ECARTS_ACCORDES = {
   'gregobase-718.gabc': '2026-12-23', 'gregobase-937.gabc': '2026-12-23', 'gregobase-538.gabc': '2026-12-23',
   'gregobase-230.gabc': '2026-12-23', 'gregobase-979.gabc': '2026-12-23', 'gregobase-336.gabc': '2026-12-23',
   // Impropères du Vendredi saint : Liber Usualis, 1961
-  'gregobase-7808.gabc': '2026-12-23', 'gregobase-7809.gabc': '2026-12-23', 'gregobase-8749-2.gabc': '2026-12-23'
+  'gregobase-7808.gabc': '2026-12-23', 'gregobase-7809.gabc': '2026-12-23', 'gregobase-8749-2.gabc': '2026-12-23',
+  // Orémus pro Pontífice : Liber Usualis, 1961, « Leóne » pour « N. » (prière pour le pape et dépose du Saint-Sacrement)
+  'gregobase-3033.gabc': '2026-12-24'
 };
 /* Livres refusés : éditions postérieures à 1962 */
 var LIVRES_REFUSES = /triplex|novum|gregorian missal|liber cantualis|graduale simplex|1974|ordo cantus missae/i;
@@ -504,6 +507,8 @@ module.exports = function (erreur, avertir) {
         if (!p.pieces.length) erreur(ou + ' : aucune pièce');
         if (p.ancre && !elements) erreur(ou + ' : pas de liste d’éléments sous cette ancre (pièces non placées)');
         var precedent = -1;
+        // Écart accordé : au moins une pièce doit vraiment s'écarter du texte du site
+        var ecartAccorde = !!(p.origine && ECARTS_ACCORDES[p.origine.fichier]), piecesIdentiques = 0, piecesComparees = 0;
         p.pieces.forEach(function (x, k) {
           var ouP = ou + ', pièce ' + (k + 1);
           if (!x || typeof x !== 'object') { erreur(ouP + ' : pièce invalide'); return; }
@@ -544,12 +549,20 @@ module.exports = function (erreur, avertir) {
           }
           if (el.type === 'renvoi') {
             var attendu = lettres(el.la), entier = lettres(latinDeLaPriere(el.cible));
-            if (chante.indexOf(attendu) !== 0) erreur(ouP + ' : le texte chanté ne commence pas par celui du renvoi (« ' + el.la + ' »)');
+            if (p.origine && ECARTS_ACCORDES[p.origine.fichier]) {
+              // Renvoi dont le chant a un écart de mots accordé (« Leóne » pour « N. ») :
+              // note obligatoire, et la prière appelée presque identique au chant
+              if (!p.note) erreur(ouP + ' : écart de mots accordé : le dire dans note');
+              piecesComparees++;
+              if (chante === entier.slice(0, chante.length)) piecesIdentiques++;
+              if (partCommune(entier.slice(0, chante.length), chante) < 0.85) erreur(ouP + ' : texte chanté trop différent de la prière appelée (' + el.cible + ')');
+            } else if (chante.indexOf(attendu) !== 0) erreur(ouP + ' : le texte chanté ne commence pas par celui du renvoi (« ' + el.la + ' »)');
             else if (entier && chante.length > attendu.length && entier.indexOf(chante) !== 0 && chante !== entier) erreur(ouP + ' : texte chanté différent de la prière appelée (' + el.cible + ')');
           } else if (p.origine && ECARTS_ACCORDES[p.origine.fichier]) {
             // Écart de mots accordé : note obligatoire, et les deux textes presque identiques
             var identique = el.propre ? memesParolesDuPropre(x.gabc, el.la, el.propre) : chante === lettres(el.la);
-            if (identique) erreur(ouP + ' : texte chanté identique à celui du site : écart accordé sans objet (ECARTS_ACCORDES)');
+            piecesComparees++;
+            if (identique) piecesIdentiques++;
             if (!p.note) erreur(ouP + ' : écart de mots accordé : le dire dans note');
             if (partCommune(lettresSansAlleluia(latinDuPropre(el.la)), lettresSansAlleluia(paroles(x.gabc))) < 0.85) erreur(ouP + ' : texte chanté trop différent de celui du site (« ' + el.la.slice(0, 40) + '… »)');
           } else if (el.propre) {
@@ -561,6 +574,7 @@ module.exports = function (erreur, avertir) {
             erreur(ouP + ' : texte chanté différent du latin de l’élément ' + x.element + ' (« ' + el.la.slice(0, 40) + '… »)');
           }
         });
+        if (ecartAccorde && piecesComparees && piecesIdentiques === piecesComparees) erreur(ou + ' : texte chanté identique à celui du site : écart accordé sans objet (ECARTS_ACCORDES)');
       }
 
       // Ancre : existante, unique, dans le périmètre

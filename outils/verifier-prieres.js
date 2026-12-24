@@ -37,7 +37,7 @@ var vm = require('vm');
 var CHAMPS_RUBRIQUE = ['id', 'fr', 'prieres'];
 var CHAMPS_PRIERE = ['id', 'la', 'fr', 'origine', 'elements'];
 var CHAMPS_ELEMENT = {
-  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction', 'gregorien'],
+  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction', 'gregorien', 'reprise'],
   rubrique: ['type', 'fr', 'niveau', 'ref', 'note', 'lien'],
   renvoi: ['type', 'cible', 'la', 'fr'],
   invocations: ['type', 'lignes', 'repons'],

@@ -420,19 +420,109 @@ transcriber: Andrew Hinkley;`,
   },
   {
     ancre: 'tantum-ergo',
-    titre: 'Tantum ergo, chant moderne',
-    origine: { type: 'gregobase', numero: 3043, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3043.gabc' },
-    entete: String.raw`name: Tantum ergo (modern chant);
-office-part: Hymnus;
-mode: 5;
-annotation: Hymn.;
-annotation: 5.;
-book: The Liber Usualis, 1961 & Chants of the Church, 1956;
+    titre: 'Tantum ergo, DMV 776',
+    origine: {
+      type: 'document',
+      livre: 'Tantum ergo, DMV 776, feuille transmise par l’utilisateur, 2026',
+      document: 'tantum-ergo-dmv-776.pdf',
+      pages: '1',
+      fichier: 'dmv776-tantum-ergo.gabc',
+      validation: '2026-12-24'
+    },
+    note: 'Mélodie demandée par l’utilisateur pour tous les Tantum ergo du site (24/12) ; relevée sur une feuille en notation moderne : croche = punctum, noire = punctum pointé, notes liées = neume ; barres d’après les respirations et les fins de vers imprimées.',
+    entete: String.raw`name: Tantum ergo (DMV 776);
+book: Tantum ergo, DMV 776, feuille transmise par l’utilisateur, 2026;
+transcriber: Ad altare Dei, relevé sur la feuille en notation moderne (clé de sol) : do5 = do (clé d’ut 4e ligne), croche = punctum, noire = punctum pointé, notes liées = neume sur la syllabe, respirations imprimées = quart de barre, fins de vers = demi-barre et barre, reprise = double barre;
+initial-style: 0;`,
+    cle: 'c4',
+    pieces: [
+      { element: 1, gabc: String.raw`Tan(e)tum(e) er(f)go(ed) Sa(g)cra(g)mén(hj)tum(j.) (,) Ve(jk)ne(j)ré(j)mur(i) cér(h)nu(j)i :(ihg.) (;) Et(g) an(h)tí(j)quum(i) do(h)cu(g)mén(h)tum(g.) (,) No(h)vo(i) ce(g)dat(g) rí(e)tu(h)i :(h.d.) (:) Prae(e)stet(g) fi(g)des(e) sup(g)ple(h)mén(h)tum(g.) (,) Sén(h)su(i)um(g) de(hg)fé(fe)ctu(d)i.(e.) (::)` },
+      { element: 2, gabc: String.raw`2. Ge(e)ni(e)tó(f)ri,(ed) Ge(g)ni(g)tó(hj)que(j.) (,) Laus(jk) et(j) iu(j)bi(i)lá(h)ti(j)o,(ihg.) (;) Sa(g)lus,(h) ho(j)nor,(i) vir(h)tus(g) quo(h)que(g.) (,) Sit(h) et(i) be(g)ne(g)dí(e)cti(h)o :(h.d.) (:) Pro(e)ce(g)dén(g)ti(e) ab(g) u(h)tró(h)que(g.) (,) Com(h)par(i) sit(g) lau(hg)dá(fe)ti(d)o.(e.) (::) A(efe)men.(d.e.) (::)` }
+    ]
+  },,
+  {
+    ancre: 'priere-pour-le-pape',
+    titre: 'Orémus pro Pontífice',
+    origine: { type: 'gregobase', numero: 3033, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3033.gabc' },
+    note: 'Le Liber Usualis écrit « Leóne » (nom du pape) où le site écrit « N. » ; partition gardée telle quelle (accord de l’utilisateur, 24/12).',
+    entete: String.raw`name: Oremus pro Pontifice;
+office-part: Varia;
+mode: 1;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Cantus selecti, 1957;
 transcriber: Andrew Hinkley;`,
     cle: 'c4',
     pieces: [
-      { element: 1, gabc: String.raw`TAn(c)tum(d) er(de)go(dc) Sa(d)cra(eg)mén(gf)tum(e.) (,) Ve(h')ne(g)ré(gf)mur(e) cér(e[ll:1]d)nu(c)i :(c.) (;) Et(j) an(i')tí(j)quum(g.) do(h)cu(g)mén(gf)tum(e.) (,) No(h)vo(i) ce(j')dat(i) rí(ih)tu(g)i :(g.) (:) Prae(g)stet(g') fi(e)des(dc) sup(d)plé(eg)men(gf)tum(e.) (,) Sén(h)su(g)um(gf) de(e)fé(e[ll:1]d)ctu(c)i.(c.) (::) (Z-)` },
-      { element: 2, gabc: String.raw`2. Ge(c)ni(d)tó(de)ri,(dc) Ge(d)ni(eg)tó(gf)que(e.) (,) Laus(h) et(g) ju(gf)bi(e)lá(e[ll:1]d)ti(c)o,(c.) (;) Sa(j)lus,(i') ho(j)nor,(g.) vir(h)tus(g) quo(gf)que(e.) (,) Sit(h) et(i) be(j')ne(i)dí(ih)cti(g)o :(g.) (:) Pro(g)ce(g')dén(e)ti(dc) ab(d) u(eg)tró(gf)que(e.) (,) Com(h)par(g) sit(gf) lau(e)dá(e[ll:1]d)ti(c)o.(c.) (::) A(cdc)men.(bc..) (::)` }
+      { element: 0, gabc: String.raw`O(g)ré(hg)mus(gj..) pro(i') Pon(j)tí(k')fi(j)ce(ij) no(hg)stro(gh) Le(g)ó(g)ne.(ef/gee/d.) (::)` },
+      { element: 1, gabc: String.raw`<sp>R/</sp>. Dó(h)mi(g)nus(h') con(j)sér(ji)vet(hg) e(ij)um,(h.) (;)
+et(i) vi(j)ví(k')fi(j)cet(ij) e(hg)um,(gh..) (;)
+et(h) be(h')á(h)tum(hg) fá(hj)ci(g')at(g) e(gf)um(gh) in(g) ter(e.)ra,(e.) (:)
+et(f') non(e) tra(dg)dat(g') e(g)um(gf..) (;)
+in(g) á(gh)ni(g)mam(g') in(g)i(g')mi(g)có(gvFE)rum(dc) e(ef)jus.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'depose-du-saint-sacrement',
+    titre: 'Orémus pro Pontífice',
+    origine: { type: 'gregobase', numero: 3033, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3033.gabc' },
+    note: 'Le Liber Usualis écrit « Leóne » (nom du pape) où le site écrit « N. » ; partition gardée telle quelle (accord de l’utilisateur, 24/12).',
+    entete: String.raw`name: Oremus pro Pontifice;
+office-part: Varia;
+mode: 1;
+annotation: 1.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Cantus selecti, 1957;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`O(g)ré(hg)mus(gj..) pro(i') Pon(j)tí(k')fi(j)ce(ij) no(hg)stro(gh) Le(g)ó(g)ne.(ef/gee/d.) (::)
+<sp>R/</sp>. Dó(h)mi(g)nus(h') con(j)sér(ji)vet(hg) e(ij)um,(h.) (;)
+et(i) vi(j)ví(k')fi(j)cet(ij) e(hg)um,(gh..) (;)
+et(h) be(h')á(h)tum(hg) fá(hj)ci(g')at(g) e(gf)um(gh) in(g) ter(e.)ra,(e.) (:)
+et(f') non(e) tra(dg)dat(g') e(g)um(gf..) (;)
+in(g) á(gh)ni(g)mam(g') in(g)i(g')mi(g)có(gvFE)rum(dc) e(ef)jus.(d.) (::)` }
+    ]
+  },
+  {
+    ancre: 'depose-du-saint-sacrement',
+    titre: 'Tantum ergo, DMV 776',
+    origine: {
+      type: 'document',
+      livre: 'Tantum ergo, DMV 776, feuille transmise par l’utilisateur, 2026',
+      document: 'tantum-ergo-dmv-776.pdf',
+      pages: '1',
+      fichier: 'dmv776-tantum-ergo.gabc',
+      validation: '2026-12-24'
+    },
+    note: 'Mélodie demandée par l’utilisateur pour tous les Tantum ergo du site (24/12) ; relevée sur une feuille en notation moderne : croche = punctum, noire = punctum pointé, notes liées = neume ; barres d’après les respirations et les fins de vers imprimées.',
+    entete: String.raw`name: Tantum ergo (DMV 776);
+book: Tantum ergo, DMV 776, feuille transmise par l’utilisateur, 2026;
+transcriber: Ad altare Dei, relevé sur la feuille en notation moderne (clé de sol) : do5 = do (clé d’ut 4e ligne), croche = punctum, noire = punctum pointé, notes liées = neume sur la syllabe, respirations imprimées = quart de barre, fins de vers = demi-barre et barre, reprise = double barre;
+initial-style: 0;`,
+    cle: 'c4',
+    pieces: [
+      { element: 4, gabc: String.raw`Tan(e)tum(e) er(f)go(ed) Sa(g)cra(g)mén(hj)tum(j.) (,) Ve(jk)ne(j)ré(j)mur(i) cér(h)nu(j)i :(ihg.) (;) Et(g) an(h)tí(j)quum(i) do(h)cu(g)mén(h)tum(g.) (,) No(h)vo(i) ce(g)dat(g) rí(e)tu(h)i :(h.d.) (:) Prae(e)stet(g) fi(g)des(e) sup(g)ple(h)mén(h)tum(g.) (,) Sén(h)su(i)um(g) de(hg)fé(fe)ctu(d)i.(e.) (::)` },
+      { element: 5, gabc: String.raw`2. Ge(e)ni(e)tó(f)ri,(ed) Ge(g)ni(g)tó(hj)que(j.) (,) Laus(jk) et(j) iu(j)bi(i)lá(h)ti(j)o,(ihg.) (;) Sa(g)lus,(h) ho(j)nor,(i) vir(h)tus(g) quo(h)que(g.) (,) Sit(h) et(i) be(g)ne(g)dí(e)cti(h)o :(h.d.) (:) Pro(e)ce(g)dén(g)ti(e) ab(g) u(h)tró(h)que(g.) (,) Com(h)par(i) sit(g) lau(hg)dá(fe)ti(d)o.(e.) (::) A(efe)men.(d.e.) (::)` }
+    ]
+  },,
+  {
+    ancre: 'depose-du-saint-sacrement',
+    titre: 'Adorémus in ætérnum, mode V',
+    origine: { type: 'gregobase', numero: 3017, livre: 'Liber Usualis, 1961', fichier: 'gregobase-3017.gabc' },
+    entete: String.raw`name: Adoremus in aeternum;
+office-part: Antiphona;
+mode: 5;
+annotation: Ant.;
+annotation: 5.;
+book: The Liber Usualis, 1961 & Chants of the Church, 1956 & Liber antiphonarius, 1960;
+transcriber: Andrew Hinkley;`,
+    cle: 'c3',
+    pieces: [
+      { element: 17, gabc: String.raw`AD(f)o(e')ré(f)mus(e_[oh:h][ll:1]d) in(h) ae(i)tér(h_g)num(f.) (,) san(f)ctís(e')si(f)mum(e[ll:1]d) Sa(ef)cra(e)mén(d.)tum.(d.) (::)` },
+      { element: 18, gabc: String.raw`<i>Ps.</i> Lau(d)dá(f)te(h) Dó(h)mi(h)num(h) o(h)mnes(h) gen(i)tes :(h.) *(:) lau(h)dá(h)te(h) e(h)um(h) o(i')mnes(g) pó(h')pu(f)li.(f.) (::)` },
+      { element: 19, gabc: String.raw`Quó(d)ni(f)am(h) con(h)fir(h)má(h)ta(h) est(h) su(h)per(h) nos(h) mi(h)se(h)ri(h)cór(h)di(h)a(h) e(i)jus :(h.) *(:) et(h) vé(h)ri(h)tas(h) Dó(h)mi(h)ni(h) ma(h)net(h) in(i) ae(g')tér(h)num.(f.) (::)` },
+      { element: 20, gabc: String.raw`Ad(f)o(e')ré(f)mus.(e_[oh:h][ll:1]d) (::)` },
+      { element: 21, gabc: String.raw`Gló(d)ri(f)a(h) Pa(h)tri,(h) et(h) Fí(i')li(h)o,(h.) *(:) et(h) Spi(h)rí(i')tu(g)i(g') San(h)cto.(f.) (::)` + '\n' + String.raw`Sic(d)ut(f) e(h)rat(h) in(h) prin(h)cí(h)pi(h)o,(h) et(h) nunc,(h) et(h) sem(i)per :(h.) *(:) et(h) in(h) saé(h)cu(h)la(h) sae(h)cu(h)ló(i)rum.(g') A(h)men.(f.) (::)` },
+      { element: 22, gabc: String.raw`Ad(f)o(e')ré(f)mus.(e_[oh:h][ll:1]d) (::)` }
     ]
   },
   {

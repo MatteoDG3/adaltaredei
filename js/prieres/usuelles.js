@@ -353,6 +353,27 @@ var PRIERES_USUELLES = (function () {
         ]
       },
       {
+        /* Demande de l'utilisateur, 24/12 (brouillon D) */
+        id: 'priere-pour-le-pape',
+        la: 'Pro Summo Pontífice',
+        fr: 'Prière pour le pape',
+        origine: {
+          la: 'Enchiridion indulgentiarum (1952) : verset et répons « ex Breviario Romano », Pater et Ave ; oraison « ex Missali Romano » ; accents posés pour le site',
+          fr: 'verset et répons : français des litanies des Saints du site ; oraison : rédigé pour le site'
+        },
+        elements: [
+          VERSET('Orémus pro Pontífice nostro N.', 'Prions pour notre Pontife N.'),
+          REPONS('Dóminus consérvet eum, et vivíficet eum, et beátum fáciat eum in terra, et non tradat eum in ánimam inimicórum eius.',
+            'Que le Seigneur le conserve et le fasse vivre, qu’il le rende heureux sur la terre, et qu’il ne le livre pas au pouvoir de ses ennemis.'),
+          { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
+          { type: 'renvoi', cible: 'ave-maria', la: 'Ave María.', fr: 'Je vous salue, Marie.' },
+          { type: 'texte',
+            la: 'Orémus.\nDeus, ómnium fidélium pastor et rector, fámulum tuum N., quem pastórem Ecclésiæ tuæ præésse voluísti, propítius réspice : da ei, quǽsumus, verbo et exémplo, quibus præest, profícere ; ut ad vitam, una cum grege sibi crédito, pervéniat sempitérnam. Per Christum Dóminum nostrum.',
+            fr: 'Prions.\nÔ Dieu, pasteur et guide de tous les fidèles, regardez avec bonté votre serviteur N., que vous avez voulu mettre à la tête de votre Église comme pasteur ; accordez-lui, nous vous en prions, de faire avancer par sa parole et par son exemple ceux qu’il gouverne, afin qu’il parvienne à la vie éternelle avec le troupeau qui lui est confié. Par Jésus-Christ notre Seigneur.' },
+          AMEN
+        ]
+      },
+      {
         id: 'avant-le-repas',
         la: 'Bénedic, Dómine, nos',
         fr: 'Avant le repas',
