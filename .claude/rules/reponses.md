@@ -15,7 +15,7 @@ Une session par étape, chacune validée par l'utilisateur avant la suivante.
 
 | Étape | Contenu | État |
 |---|---|---|
-| 1 | liste des réponses tirée du Missel, comparaison avec le Cérémonial, page avec le mode « Lire » | livrée le 24/12, à valider |
+| 1 | liste des réponses tirée du Missel, comparaison avec le Cérémonial, page avec le mode « Lire » | validée le 24/12 |
 | 2 | mode « S'exercer » : réponse cachée puis révélée, « Su » ou « À revoir » ; textes longs découpés par phrases ; progression gardée sur l'appareil, avec un bouton pour l'effacer | à faire |
 | 3 | mode « Dérouler la messe » ; liens depuis le Cérémonial et le Missel | à faire |
 | 4 | contrôle automatique, règles définitives, accessibilité, hors ligne, relecture d'ensemble | à faire |

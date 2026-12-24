@@ -16,6 +16,7 @@ Ce fichier vaut pour tout le site. Les règles propres à une section sont dans 
 | Missel (textes de la messe, latin et français) | `missel.html` | Ordinaire et préfaces en ligne ; propre en ligne par lots | `.claude/rules/missel.md` |
 | Prières (prières du chrétien et du prêtre, latin et français) | `prieres.html` | terminé | `.claude/rules/prieres.md` |
 | Chants (Kyriale, chants grégoriens, autres chants ; partitions, latin et français) | `chants.html` | en cours | `.claude/rules/chants.md` |
+| Apprendre les réponses (réponses du servant à la messe basse), sans entrée dans la navigation ni sur l'accueil | `reponses.html` | en cours, par étapes | `.claude/rules/reponses.md` |
 
 - Le site est aussi une application web, installable depuis le navigateur et utilisable hors ligne après une première visite (règles : `.claude/rules/application.md`). Il reste entièrement utilisable sans elle, en ligne comme par double-clic.
 - L'Ordo n'a pas de page propre : il s'affiche sur l'accueil. Pour le jour choisi (aujourd'hui par défaut), il présente la date, la fête, son rang, la couleur liturgique, le *Gloria* et le *Credo* quand ils se disent, la préface, le *Communicantes* propre et le jeûne ou l'abstinence du jour, avec un lien vers la messe et la préface dans le Missel quand leur texte est en ligne. Il n'affiche que ce qui a lieu ce jour-là (jamais « non », « commun » ni « ni jeûne ni abstinence »).
