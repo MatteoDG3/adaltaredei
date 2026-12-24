@@ -30,12 +30,12 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'b37ae423ca60';
+const VERSION = '5a29e4321721';
 const FICHIERS = [
   ['./a-propos.html', '6a649fda0c0c'],
   ['./ceremonial.html', 'd31717960a9c'],
   ['./chants.html', 'afb052f2fa0a'],
-  ['./css/accueil.css', 'd0ba046d9e9b'],
+  ['./css/accueil.css', 'f46af8c319d3'],
   ['./css/ceremonial.css', '2e655505441d'],
   ['./css/chants.css', 'f3822789970c'],
   ['./css/commun.css', '06d31e35adfb'],
@@ -56,7 +56,7 @@ const FICHIERS = [
   ['./icones/icone-512.png', '703277c7a0eb'],
   ['./icones/icone-maskable-512.png', 'e46aef331c22'],
   ['./icones/icone.svg', '0d4651ffbb1d'],
-  ['./index.html', '6b7558726fab'],
+  ['./index.html', 'e578b0b72f42'],
   ['./installer.html', '44c769572d5c'],
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
   ['./js/app.js', '49b4bcd9aeae'],

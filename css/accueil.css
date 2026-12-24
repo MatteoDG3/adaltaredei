@@ -32,13 +32,9 @@
 .epigraphe {
   text-align: center;
   font-style: italic;
-  margin: 0 0 var(--espace-3);
-}
-.epigraphe .signe-versicule, .epigraphe .signe-repons { margin-right: 0.2em; }
-.presentation {
-  text-align: center;
   margin: 0 0 var(--espace-5);
 }
+.epigraphe .signe-versicule, .epigraphe .signe-repons { margin-right: 0.2em; }
 
 /* Les sections : numéro romain en rouge, nom en petites capitales */
 .sections { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
