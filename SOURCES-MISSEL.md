@@ -41,6 +41,7 @@ Emplacements du propre : introït, collecte, épître, graduel, alléluia, trait
 |---|---|---|
 | 138, 147, 171 | ligne réduite à un point | séparateur, ignoré |
 | 49-50 | *Misereátur tui* marqué ℣ et *Amen* marqué ℟ | le premier est dit par le servant, le second par le prêtre : champ `qui` corrigé, texte inchangé |
+| 469 | *Dómine, non sum dignus* de la communion des fidèles marqué ℟ | dit par le prêtre : champ `qui`, texte inchangé ; la note dit l’usage courant (les fidèles avec le prêtre) |
 | 126, 181 | Gloria et Credo en un seul bloc | découpés en versets, texte inchangé |
 | 181, 183 | « (Ici on fléchit le genou) », « (Hic genuflectitur) » | deviennent une rubrique |
 | 185, 195 | « Offertoire » écrit deux fois comme titre | une partie pour l'antienne, une pour chaque prière |
