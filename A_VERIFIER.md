@@ -362,3 +362,11 @@ Réponses de l’utilisateur : `sources/reponses-G06-G17-C01-C34.md`. Contrôle 
 |---|---|---|
 | Q02 | `js/prieres/communion.js` (dépose du Saint-Sacrement, louanges) | Le latin des louanges *Benedíctus Deus…* (avec le Précieux Sang et l’Assomption) est le latin usuel, retenu par l’utilisateur ; aucun livre du dépôt ne le donne (l’Enchiridion de 1952 les donne en italien). À recouper avec un livre imprimé vers 1960 (manuel de bénédiction, Collectio rituum, paroissien). |
 | Q03 | `js/prieres/communion.js` (dépose du Saint-Sacrement) | Ordre du salut tiré d’un paroissien français du XIXe siècle : prière pour le pape avant le *Tantum ergo*, louanges puis *Adorémus* et psaume 116 pendant la reposition. Un cérémoniaire confirme-t-il cet usage français de 1962 ? |
+
+## Points des Prières (25 décembre 2026)
+
+| N° | Fichier | Question |
+|---|---|---|
+| Q04 | `js/prieres/usuelles.js` (bénédiction de la table, Samedi saint) | Weller (1950-1952) donne la forme d'avant 1955 (*Benedícite*, *Véspere autem sábbati… allelúia*, psaume 116) ; le document de Nursie (2008) donne une forme sans chant, *Príncipes sacerdótum… cum custódibus*, psaume 50 et oraison *Concéde*, accordée à la Semaine sainte de 1955, retenue. Le Bréviaire de 1961 la donne-t-il ainsi ? |
+| Q05 | `js/prieres/usuelles.js` (bénédiction de la table, Épiphanie) | Weller annonce « In fine dicitur » sans verset ; *Omnes de Saba vénient, allelúia. ℟ Aurum et thus deferéntes, allelúia* vient du document de Nursie. À confirmer dans un Bréviaire de 1961. |
+| Q06 | `js/prieres/usuelles.js` (bénédiction de la table, durées) | Durées reprises de Weller, d'avant la suppression des octaves de l'Épiphanie et de l'Ascension (1955) : Épiphanie « et per totam Octavam », rendue par « jusqu'au 13 janvier » ; Ascension « jusqu'à la vigile de la Pentecôte ». Le Bréviaire de 1961 les garde-t-il ? |
