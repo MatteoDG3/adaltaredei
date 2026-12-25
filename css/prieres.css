@@ -247,6 +247,14 @@ body:not(.affichage-gregorien) details.partie-gregorienne > .corps-partie-texte 
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
 }
+/* Sous-intertitre dans une partie repliable (« Avant le repas »,
+   bénédiction de la table) : demi-gras, distinct des rubriques en italique */
+.sous-intertitre-prieres {
+  margin: var(--espace-4) 0 var(--espace-2);
+  font-size: 1em;
+  font-weight: 600;
+}
+.corps-partie-texte > .sous-intertitre-prieres:first-child { margin-top: var(--espace-1); }
 .titre-questions { margin: var(--espace-2) 0 var(--espace-1); font-size: 1rem; font-weight: 400; font-style: italic; }
 .questions ul { margin: 0; padding-left: 1.2em; list-style-type: '– '; }
 .questions li { margin-bottom: 0.3em; }

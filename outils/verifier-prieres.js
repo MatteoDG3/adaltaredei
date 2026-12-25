@@ -35,16 +35,21 @@ var path = require('path');
 var vm = require('vm');
 
 var CHAMPS_RUBRIQUE = ['id', 'fr', 'prieres'];
-var CHAMPS_PRIERE = ['id', 'la', 'fr', 'origine', 'elements'];
+var CHAMPS_PRIERE = ['id', 'la', 'fr', 'origine', 'elements', 'variantes'];   // variantes : selon le temps (bénédiction de la table)
 var CHAMPS_ELEMENT = {
-  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction', 'gregorien', 'reprise'],
-  rubrique: ['type', 'fr', 'imprime', 'niveau', 'ref', 'note', 'lien'],   // imprime : texte de la rubrique sur le papier
-  renvoi: ['type', 'cible', 'la', 'fr'],
+  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction', 'gregorien', 'reprise', 'cle'],
+  rubrique: ['type', 'fr', 'imprime', 'niveau', 'ref', 'note', 'lien', 'cle'],   // imprime : texte de la rubrique sur le papier
+  renvoi: ['type', 'cible', 'la', 'fr', 'cle'],
   invocations: ['type', 'lignes', 'repons'],
   mysteres: ['type', 'formule', 'ordinaux', 'series', 'dizaine'],
-  intertitre: ['type', 'fr', 'gregorien', 'ancre'],
+  intertitre: ['type', 'fr', 'gregorien', 'ancre', 'sous', 'cle'],
   questions: ['type', 'titre', 'lignes']
 };
+
+/* Temps d'une variante (bénédiction de la table, 25/12), rendus par
+   tempsDeLaTable (js/prieres.js) ; repas d'une variante */
+var TEMPS_TABLE = ['noel', 'epiphanie', 'jeudi-saint', 'vendredi-saint', 'samedi-saint', 'paques', 'temps-pascal', 'ascension', 'pentecote'];
+var REPAS = ['midi', 'soir'];
 var NIVEAUX = ['rubrique', 'usage_courant', 'a_verifier'];
 var SIGNES = ['versicule', 'repons'];
 
@@ -195,13 +200,61 @@ module.exports = function (erreur, avertir) {
       if (casesProposees() !== 'bilingue la fr' + (aPartition ? ' gregorien' : '')) erreur('Prières : ' + p.id + ' : choix d’affichage proposés : ' + casesProposees());
       if (element('contenu-prieres').innerHTML.indexOf('data-favori="' + p.id + '"') === -1) erreur('Prières : ' + p.id + ' : bouton des favoris absent');
       // Chaque intertitre ouvre une partie repliable, repliée au départ
-      var nbIntertitres = p.elements.filter(function (e) { return e.type === 'intertitre'; }).length;
+      // (sous-intertitre : titre dans la partie, sans en ouvrir une)
+      var nbIntertitres = p.elements.filter(function (e) { return e.type === 'intertitre' && !e.sous; }).length;
       var parties = element('contenu-prieres').innerHTML.match(/<details class="partie-texte[^>]*>/g) || [];
-      if (parties.length !== nbIntertitres) erreur('Prières : ' + p.id + ' : une partie repliable par intertitre');
+      if (parties.length !== nbIntertitres) erreur('Prières : ' + p.id + ' : une partie repliable par intertitre (hors sous-intertitres)');
       if (parties.some(function (d) { return / open[ >]/.test(d); })) erreur('Prières : ' + p.id + ' : partie ouverte au départ (elle doit être repliée)');
       if (releve(element('contenu-prieres').innerHTML, /<article class="partie-missel priere" data-priere="([^"]+)"/g) !== p.id || element('vue-priere').hidden) {
         erreur('Prières : l’ancre #' + p.id + ' n’affiche pas cette prière seule');
       }
+    });
+  });
+
+  // Temps de la bénédiction de la table : dates connues (Pâques 2027 : 28 mars),
+  // « midi/soir » (un seul nom si les deux repas ont le même temps)
+  var tempsReel = ctx.window.tempsDeLaTable;
+  if (typeof tempsReel !== 'function') erreur('Prières : tempsDeLaTable absent de js/prieres.js');
+  else [
+    ['2026-12-24', '-'], ['2026-12-25', 'noel'], ['2027-01-04', 'noel'], ['2027-01-05', 'noel/epiphanie'], ['2027-01-13', 'epiphanie'], ['2027-01-14', '-'],
+    ['2027-03-24', '-'], ['2027-03-25', 'jeudi-saint'], ['2027-03-26', 'vendredi-saint'], ['2027-03-27', 'samedi-saint'],
+    ['2027-03-28', 'paques'], ['2027-04-03', 'paques/temps-pascal'], ['2027-05-05', 'temps-pascal'], ['2027-05-06', 'ascension'],
+    ['2027-05-14', 'ascension'], ['2027-05-15', 'pentecote'], ['2027-05-22', 'pentecote/-'], ['2027-05-23', '-'],
+    ['2026-04-05', 'paques'], ['2026-05-14', 'ascension']
+  ].forEach(function (essai) {
+    var t = essai[0].split('-').map(Number);
+    var r = tempsReel(new Date(t[0], t[1] - 1, t[2], 12));
+    var midi = r.midi || '-', soir = r.soir || '-';
+    var obtenu = midi === soir ? midi : midi + '/' + soir;
+    if (obtenu !== essai[1]) erreur('Prières : tempsDeLaTable(' + essai[0] + ') donne « ' + obtenu + ' » au lieu de « ' + essai[1] + ' »');
+  });
+
+  // Prière selon le temps : à chaque temps, chaque variante remplace bien
+  // ses éléments de base (ils perdent leur data-element) par les siens
+  PRIERES.forEach(function (r) {
+    r.prieres.forEach(function (p) {
+      if (!p.variantes || typeof tempsReel !== 'function') return;
+      TEMPS_TABLE.forEach(function (t) {
+        ctx.window.tempsDeLaTable = function () { return { midi: t, soir: t }; };
+        ctx.window.location.hash = '#sommaire';
+        (ecouteurs.hashchange || []).forEach(function (f) { f(); });
+        ctx.window.location.hash = '#' + p.id;
+        (ecouteurs.hashchange || []).forEach(function (f) { f(); });
+        var html = element('contenu-prieres').innerHTML;
+        p.variantes.forEach(function (v, k) {
+          if (v.temps.indexOf(t) === -1) return;
+          var ou = 'Prières : ' + p.id + ', variante ' + (k + 1) + ' (' + t + ')';
+          // premier texte latin de la variante, sinon sa première rubrique (jusqu'au premier mot en italique)
+          var texte = v.par.filter(function (e) { return e.type === 'texte'; })[0] || v.par.filter(function (e) { return e.type === 'rubrique'; })[0];
+          var debut = texte && ctx.Textes.echapper((texte.la || texte.fr).split('\n')[0].split('*')[0]);
+          if (debut && html.indexOf(debut) === -1) erreur(ou + ' : son texte n’est pas affiché (« ' + debut + ' »)');
+          v.remplace.forEach(function (c) {
+            var n = p.elements.findIndex(function (e) { return e.cle === c; });
+            if (n !== -1 && p.elements[n].type !== 'intertitre' && html.indexOf('data-element="' + n + '"') !== -1) erreur(ou + ' : l’élément « ' + c + ' » reste affiché');
+          });
+        });
+      });
+      ctx.window.tempsDeLaTable = tempsReel;
     });
   });
 
@@ -271,6 +324,46 @@ module.exports = function (erreur, avertir) {
     if (repeter === -1 || repeter > p.elements.indexOf(series[0])) erreur(ou + ' : rubrique « le répons se répète après chacune » absente avant la première série');
   }
 
+  /* ---- Variantes selon le temps (bénédiction de la table, 25/12) ----
+     temps (liste), repas (partie d'intertitre de même clé), remplace (clés
+     d'éléments de base de cette partie ; une clé d'intertitre remplace
+     tout le contenu de la partie), par (éléments, contrôlés comme les autres) */
+  function controlerVariantes(p, ou) {
+    var cles = {}, partieDe = {}, partie = null;
+    p.elements.forEach(function (el, i) {
+      if (el.type === 'intertitre' && !el.sous) partie = el.cle || null;
+      if (!el.cle) return;
+      if (el.cle in cles) erreur(ou + ' : clé « ' + el.cle + ' » en double');
+      cles[el.cle] = i; partieDe[el.cle] = el.type === 'intertitre' && !el.sous ? el.cle : partie;
+    });
+    if (!Array.isArray(p.variantes) || !p.variantes.length) { erreur(ou + ' : variantes vides'); return; }
+    var utilisees = {};
+    p.variantes.forEach(function (v, k) {
+      var ov = ou + ', variante ' + (k + 1);
+      champs(v, ['temps', 'repas', 'remplace', 'par'], ov);
+      if (!Array.isArray(v.temps) || !v.temps.length || v.temps.some(function (t) { return TEMPS_TABLE.indexOf(t) === -1; })) erreur(ov + ' : temps inconnu « ' + v.temps + ' »');
+      if (REPAS.indexOf(v.repas) === -1 || !(v.repas in cles)) erreur(ov + ' : repas « ' + v.repas + ' » sans partie de cette clé');
+      if (!Array.isArray(v.remplace) || !v.remplace.length) { erreur(ov + ' : rien à remplacer'); return; }
+      var avant = -1;
+      v.remplace.forEach(function (c) {
+        if (!(c in cles)) { erreur(ov + ' : clé « ' + c + ' » inconnue'); return; }
+        if (partieDe[c] !== v.repas) erreur(ov + ' : clé « ' + c + ' » hors de la partie ' + v.repas);
+        if (cles[c] <= avant) erreur(ov + ' : clés à donner dans l’ordre de la prière');
+        avant = cles[c];
+        (v.temps || []).forEach(function (t) {
+          var u = t + ' ' + c;
+          if (utilisees[u]) erreur(ov + ' : « ' + c + ' » déjà remplacée au temps ' + t);
+          utilisees[u] = true;
+        });
+      });
+      if (!Array.isArray(v.par) || !v.par.length) { erreur(ov + ' : aucun élément de remplacement'); return; }
+      v.par.forEach(function (el, i) {
+        if (el.cle) erreur(ov + ', élément ' + (i + 1) + ' : pas de clé dans une variante');
+        controlerElement(el, ov + ', élément ' + (i + 1));
+      });
+    });
+  }
+
   /* ---- 4 et 6. Un élément ---- */
   function controlerElement(el, oe) {
       if (!CHAMPS_ELEMENT[el.type]) { erreur(oe + ' : type invalide « ' + el.type + ' »'); return; }
@@ -288,7 +381,10 @@ module.exports = function (erreur, avertir) {
         return;
       }
       if (!el.fr || !String(el.fr).trim()) { erreur(oe + ' : français vide'); return; }
-      if (el.type === 'intertitre') return;
+      if (el.type === 'intertitre') {
+        if ('sous' in el && el.sous !== true) erreur(oe + ' : sous vaut true (sous-intertitre)');
+        return;
+      }
       if (/\betc\b|…|\.\.\./i.test((el.la || '') + ' ' + el.fr)) erreur(oe + ' : texte abrégé');
       if (/[✠✛]/.test((el.la || '') + el.fr)) erreur(oe + ' : croix à écrire « + » (la police n’a pas ce signe)');
       if (el.niveau !== undefined && NIVEAUX.indexOf(el.niveau) === -1) erreur(oe + ' : niveau invalide « ' + el.niveau + ' »');
@@ -375,6 +471,7 @@ module.exports = function (erreur, avertir) {
       if (!p.elements || !p.elements.some(function (el) { return el.type === 'texte' || el.type === 'mysteres' || el.type === 'questions'; })) { erreur(ou + ' : aucun texte'); return; }
 
       p.elements.forEach(function (el, i) { controlerElement(el, ou + ', élément ' + (i + 1)); });
+      if (p.variantes) controlerVariantes(p, ou);
       if (r.id === 'litanies') controlerLitanie(p, ou);
     });
   });

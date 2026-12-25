@@ -285,7 +285,7 @@
   .zone-impression .element, .zone-impression .texte-chante { break-inside: auto; }
   .zone-impression .bilingue, .zone-impression .strophe-chant, .zone-impression .paroles-chant { break-inside: avoid; }
   .zone-impression .section-missel, .zone-impression .titre-partie-messe,
-  .zone-impression .intertitre-prieres, .zone-impression .intertitre-chants,
+  .zone-impression .intertitre-prieres, .zone-impression .sous-intertitre-prieres, .zone-impression .intertitre-chants,
   .zone-impression .titre-questions, .zone-impression .titre-strophe, .zone-impression .auteur-chant { break-after: avoid; }
   .page-fiche { break-inside: avoid; }
   .page-fiche + .page-fiche { break-before: page; }

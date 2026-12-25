@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '18d739abd93c';
+const VERSION = 'ee4977c9c3c0';
 const FICHIERS = [
   ['./a-propos.html', '6a649fda0c0c'],
   ['./ceremonial.html', '81a747ebfbf3'],
@@ -40,12 +40,12 @@ const FICHIERS = [
   ['./css/chants.css', 'a2eb5fdd9fba'],
   ['./css/commun.css', 'ae118133d7d2'],
   ['./css/gregorien.css', '9b69e9415f94'],
-  ['./css/imprimer.css', '8085eca45981'],
+  ['./css/imprimer.css', 'ce90c08b5bb0'],
   ['./css/installer.css', '07e1f6c54f84'],
   ['./css/missel.css', '0470ee19d6cc'],
   ['./css/ordo.css', '901c9e0de2ac'],
   ['./css/polyphonie.css', 'b8032350dd8f'],
-  ['./css/prieres.css', 'e624d0653f80'],
+  ['./css/prieres.css', '35edb780224d'],
   ['./css/proposer.css', '38b26ae8548a'],
   ['./css/reponses.css', '63b29895e5ea'],
   ['./fonts/eb-garamond-demi-gras.woff2', '2cd4794f6601'],
@@ -113,7 +113,7 @@ const FICHIERS = [
   ['./js/plan-choeur.js', '6c1e85f45f5c'],
   ['./js/polyphonie.js', 'f21705b07825'],
   ['./js/polyphonie/chants.js', 'b5b2ccd75aa2'],
-  ['./js/prieres.js', '310fa2a39699'],
+  ['./js/prieres.js', 'cd5a7be6d233'],
   ['./js/prieres/benedictions.js', '80d8b3a84c26'],
   ['./js/prieres/communion.js', 'd28f870e76bf'],
   ['./js/prieres/jour-et-annee.js', '128215ba78e3'],
@@ -122,12 +122,12 @@ const FICHIERS = [
   ['./js/prieres/pretre.js', '5731859141f9'],
   ['./js/prieres/prieres.js', '300152669866'],
   ['./js/prieres/rosaire.js', '4c687ea184b7'],
-  ['./js/prieres/usuelles.js', 'f312b3cdfffb'],
+  ['./js/prieres/usuelles.js', '9bb8d2366f96'],
   ['./js/proposer.js', '402cf6bef6a6'],
   ['./js/reponses-derouler.js', '023c70d87c35'],
   ['./js/reponses-exercice.js', 'c6a1ca6cb79d'],
   ['./js/reponses.js', '02f51a429f75'],
-  ['./js/textes.js', '32d235a707da'],
+  ['./js/textes.js', '085c20281230'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
   ['./missel.html', '1e9fa2bf4a5d'],

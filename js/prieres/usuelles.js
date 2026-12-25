@@ -20,6 +20,116 @@ var PRIERES_USUELLES = (function () {
   function VERSET(la, fr) { return { type: 'texte', signe: 'versicule', la: la, fr: fr }; }
   function REPONS(la, fr) { return { type: 'texte', signe: 'repons', la: la, fr: fr }; }
   var AMEN = REPONS('Amen.', 'Ainsi soit-il.');
+  /* Sous-intertitre : titre dans une partie repliable, sans en ouvrir une
+     autre (Avant le repas, Après le repas ; demande de l'utilisateur, 25/12) */
+  function SOUS(fr) { return { type: 'intertitre', sous: true, fr: fr }; }
+
+  /* Clé d'un élément de base que remplace une variante selon le temps
+     (bénédiction de la table ; demande de l'utilisateur, 25/12) */
+  function CLE(cle, el) { el.cle = cle; return el; }
+
+  /* ---------------------------------------------------------------------
+     Bénédiction de la table selon le temps (demande de l'utilisateur,
+     25/12) : la forme entière se lit toujours ; au temps présent, d'après la
+     date de l'appareil et le repas (js/prieres.js, tempsDeLaTable), les
+     éléments nommés dans remplace cèdent la place aux éléments de par.
+     Une clé d'intertitre (midi, soir) remplace tout le contenu de la partie.
+     Sources : Weller ; Samedi saint et Omnes de Saba d'après le document de
+     Nursie, conforme à la Semaine sainte de 1955 (Q04 à Q06). Les éléments
+     de base gardent leurs numéros (partitions).
+     --------------------------------------------------------------------- */
+  var GLORIA = { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' };
+  var PATER = { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' };
+
+  /* Temps où seuls changent les versets (et le psaume du Rituel), aux deux repas */
+  function versets(temps, quand, avant, apres, psaume) {
+    var liste = [];
+    ['midi', 'soir'].forEach(function (repas) {
+      liste.push({ temps: temps, repas: repas, remplace: ['conduit-' + repas, 'verset-avant-' + repas, 'gloria-avant-' + repas],
+        par: [RUB(quand + ' : celui qui conduit commence, et tous continuent :')].concat(avant, [GLORIA]) });
+      liste.push({ temps: temps, repas: repas, remplace: ['verset-apres-' + repas, 'repons-apres-' + repas, 'gloria-apres-' + repas],
+        par: apres.concat([GLORIA]) });
+      liste.push({ temps: temps, repas: repas, remplace: ['psaume-' + repas],
+        par: [RUB('Le Rituel ajoute ici ' + psaume + ', le *Kýrie*, le *Pater noster* et des versets ; cette forme courte les omet.')] });
+    });
+    return liste;
+  }
+
+  /* Jeudi, Vendredi et Samedi saints : forme propre, la même aux deux repas */
+  function triduum(temps, jour, verset, oraison, apresOraison) {
+    var par = [
+      SOUS('Avant le repas'),
+      RUB(jour + ' : on dit aussitôt, sans *Benedícite* et sans chant :'),
+      verset,
+      RUB('Puis le *Pater noster*, tout entier en secret.'),
+      PATER,
+      RUB('Le prêtre bénit alors la table d’un signe de croix, sans rien dire.'),
+      SOUS('Après le repas'),
+      RUB('On redit le verset :'),
+      verset,
+      RUB('Puis le psaume 50, *Miserére mei, Deus*, sans *Glória Patri*. Le *Pater noster* se dit tout entier en secret.'),
+      PATER,
+      RUB('Le prêtre dit ensuite l’oraison, sans *Orémus* :'),
+      oraison
+    ].concat(apresOraison);
+    return [{ temps: temps, repas: 'midi', remplace: ['midi'], par: par },
+            { temps: temps, repas: 'soir', remplace: ['soir'], par: par }];
+  }
+
+  var RESPICE = { type: 'texte',
+    la: 'Réspice, quǽsumus, Dómine, super hanc famíliam tuam, pro qua Dóminus noster Iesus Christus non dubitávit mánibus tradi nocéntium, et crucis subíre torméntum.',
+    fr: 'Regardez, Seigneur, nous vous en prions, cette famille qui est la vôtre, pour laquelle notre Seigneur Jésus-Christ n’a pas hésité à être livré aux mains des méchants et à subir le supplice de la croix.' };
+  var APRES_RESPICE = [
+    RUB('Sans conclusion ; on ne dit ni *Fidélium ánimæ* ni *Deus det nobis suam pacem* : seulement le *Pater noster*, tout entier en secret.'),
+    PATER
+  ];
+
+  var VARIANTES_TABLE = [].concat(
+    versets(['noel'], 'Temps de Noël, jusqu’au repas de midi du 5 janvier',
+      [VERSET('Verbum caro factum est, allelúia.', 'Le Verbe s’est fait chair, alléluia.'),
+       REPONS('Et habitávit in nobis, allelúia.', 'Et il a habité parmi nous, alléluia.')],
+      [VERSET('Notum fecit Dóminus, allelúia.', 'Le Seigneur a fait connaître, alléluia.'),
+       REPONS('Salutáre suum, allelúia.', 'Son salut, alléluia.')],
+      'le psaume 97, *Cantáte Dómino*, ou le psaume 116'),
+    versets(['epiphanie'], 'Épiphanie, du repas du soir du 5 janvier au 13 janvier',
+      [VERSET('Reges Tharsis et ínsulæ múnera ófferent, allelúia.', 'Les rois de Tharsis et des îles offriront des présents, alléluia.'),
+       REPONS('Reges Árabum et Saba dona addúcent, allelúia.', 'Les rois d’Arabie et de Saba apporteront des dons, alléluia.')],
+      [VERSET('Omnes de Saba vénient, allelúia.', 'Tous viendront de Saba, alléluia.'),
+       REPONS('Aurum et thus deferéntes, allelúia.', 'Apportant l’or et l’encens, alléluia.')],
+      'le psaume 71, *Deus, iudícium tuum*, ou le psaume 116'),
+    triduum(['jeudi-saint'], 'Jeudi saint',
+      VERSET('Christus factus est pro nobis obœ́diens usque ad mortem.', 'Le Christ s’est fait pour nous obéissant jusqu’à la mort.'),
+      RESPICE, APRES_RESPICE),
+    triduum(['vendredi-saint'], 'Vendredi saint',
+      VERSET('Christus factus est pro nobis obœ́diens usque ad mortem, mortem autem crucis.', 'Le Christ s’est fait pour nous obéissant jusqu’à la mort, et à la mort de la croix.'),
+      RESPICE, APRES_RESPICE),
+    triduum(['samedi-saint'], 'Samedi saint',
+      VERSET('Príncipes sacerdótum et pharisǽi muniérunt sepúlcrum, signántes lápidem, cum custódibus.', 'Les princes des prêtres et les pharisiens firent garder le sépulcre, en scellant la pierre et en y mettant des gardes.'),
+      { type: 'texte',
+        la: 'Concéde, quǽsumus, omnípotens Deus : ut, qui Fílii tui resurrectiónem devóta exspectatióne prævenímus ; eiúsdem resurrectiónis glóriam consequámur.',
+        fr: 'Accordez-nous, Dieu tout-puissant, nous vous en prions, qu’ayant devancé dans une pieuse attente la résurrection de votre Fils, nous obtenions la gloire de cette même résurrection.' },
+      [RUB('La conclusion, *Per Christum Dóminum nostrum*, se dit en secret.')]),
+    versets(['paques'], 'Octave de Pâques, jusqu’au repas de midi du samedi suivant',
+      [VERSET('Hæc dies, quam fecit Dóminus, allelúia.', 'Voici le jour que le Seigneur a fait, alléluia.'),
+       REPONS('Exsultémus, et lætémur in ea, allelúia.', 'Exultons et réjouissons-nous en ce jour, alléluia.')],
+      [VERSET('Hæc dies, quam fecit Dóminus, allelúia.', 'Voici le jour que le Seigneur a fait, alléluia.'),
+       REPONS('Exsultémus, et lætémur in ea, allelúia.', 'Exultons et réjouissons-nous en ce jour, alléluia.')],
+      'le psaume 117, *Confitémini Dómino*, ou le psaume 116'),
+    [{ temps: ['temps-pascal'], repas: 'midi', remplace: ['psaume-midi'],
+       par: [RUB('Au temps pascal, jusqu’à l’Ascension, le Rituel ajoute ici le psaume 117, *Confitémini Dómino*, au lieu du psaume 50, ou le psaume 116, puis le *Kýrie*, le *Pater noster* et des versets ; cette forme courte les omet.')] }],
+    versets(['ascension'], 'De l’Ascension à la vigile de la Pentecôte, exclue',
+      [VERSET('Ascéndit Deus in iubilatióne, allelúia.', 'Dieu est monté dans l’allégresse, alléluia.'),
+       REPONS('Et Dóminus in voce tubæ, allelúia.', 'Et le Seigneur au son de la trompette, alléluia.')],
+      [VERSET('Ascéndens Christus in altum, allelúia.', 'Le Christ, montant dans les hauteurs, alléluia.'),
+       REPONS('Captívam duxit captivitátem, allelúia.', 'A emmené la captivité captive, alléluia.')],
+      'le psaume 46, *Omnes gentes, pláudite*, ou le psaume 116'),
+    versets(['pentecote'], 'De la vigile de la Pentecôte au repas de midi du samedi suivant',
+      [VERSET('Spíritus Dómini replévit orbem terrárum, allelúia.', 'L’Esprit du Seigneur a rempli l’univers, alléluia.'),
+       REPONS('Et hoc quod cóntinet ómnia, sciéntiam habet vocis, allelúia.', 'Et lui qui contient toutes choses connaît toute parole, alléluia.')],
+      [VERSET('Repléti sunt omnes Spíritu Sancto, allelúia.', 'Tous furent remplis de l’Esprit Saint, alléluia.'),
+       REPONS('Et cœpérunt loqui, allelúia.', 'Et ils commencèrent à parler, alléluia.')],
+      'le psaume 47, *Magnus Dóminus*, ou le psaume 116')
+  );
 
   return {
     id: 'usuelles',
@@ -416,18 +526,18 @@ var PRIERES_USUELLES = (function () {
           fr: 'Bénédic et Ágimus : version traditionnelle, Paroissien romain (1866) ; Retribúere : celle des litanies des Saints (site) ; le reste rédigé pour le site'
         },
         elements: [
-          RUB('Forme du Rituel romain, où le prêtre conduit la prière et les autres répondent. Elle se garde toute l’année, sauf aux temps donnés dans les dernières parties, où changent les versets.'),
+          RUB('Forme du Rituel romain, où le prêtre conduit la prière et les autres répondent. Elle se garde toute l’année ; à certains temps, des versets changent : ceux du jour, d’après la date de l’appareil, sont donnés à leur place.'),
           { type: 'rubrique', niveau: 'usage_courant',
             fr: 'En famille, celui qui préside le repas dit la part du prêtre.' },
-          { type: 'intertitre', fr: 'Repas de midi' },
-          RUB('Avant le repas.'),
+          { cle: 'midi', type: 'intertitre', fr: 'Repas de midi' },
+          SOUS('Avant le repas'),
           VERSET('Benedícite.', 'Bénissez.'),
           REPONS('Benedícite.', 'Bénissez.'),
-          RUB('Celui qui conduit commence, et tous continuent :'),
-          { type: 'texte',
+          CLE('conduit-midi', RUB('Celui qui conduit commence, et tous continuent :')),
+          { cle: 'verset-avant-midi', type: 'texte',
             la: 'Óculi ómnium in te sperant, Dómine, et tu das escam illórum in témpore opportúno.\nÁperis tu manum tuam, et imples omne ánimal benedictióne.',
             fr: 'Les yeux de tous espèrent en vous, Seigneur, et vous leur donnez leur nourriture au temps voulu.\nVous ouvrez votre main, et vous comblez de bénédiction tout être vivant.' },
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
+          { cle: 'gloria-avant-midi', type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
           { type: 'texte',
             la: 'Kýrie, eléison. Christe, eléison. Kýrie, eléison.',
             fr: 'Seigneur, ayez pitié de nous. Christ, ayez pitié de nous. Seigneur, ayez pitié de nous.' },
@@ -444,15 +554,15 @@ var PRIERES_USUELLES = (function () {
             la: 'Mensæ cæléstis partícipes fáciat nos Rex ætérnæ glóriæ.',
             fr: 'Que le Roi de l’éternelle gloire nous fasse prendre part à la table du ciel.' },
           AMEN,
-          RUB('Après le repas.'),
-          VERSET('Confiteántur tibi, Dómine, ómnia ópera tua.', 'Que toutes vos œuvres vous louent, Seigneur.'),
-          REPONS('Et sancti tui benedícant tibi.', 'Et que vos saints vous bénissent.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
+          SOUS('Après le repas'),
+          CLE('verset-apres-midi', VERSET('Confiteántur tibi, Dómine, ómnia ópera tua.', 'Que toutes vos œuvres vous louent, Seigneur.')),
+          CLE('repons-apres-midi', REPONS('Et sancti tui benedícant tibi.', 'Et que vos saints vous bénissent.')),
+          { cle: 'gloria-apres-midi', type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
           { type: 'texte',
             la: 'Ágimus tibi grátias, omnípotens Deus, pro univérsis benefíciis tuis : qui vivis et regnas in sǽcula sæculórum.',
             fr: 'Nous vous rendons grâces de tous vos bienfaits, Dieu tout-puissant, qui vivez et régnez dans les siècles des siècles.' },
           AMEN,
-          RUB('Le Rituel ajoute ici le psaume 50 ou le psaume 116, le *Kýrie*, le *Pater noster* et des versets ; cette forme courte les omet.'),
+          CLE('psaume-midi', RUB('Le Rituel ajoute ici le psaume 50 ou le psaume 116, le *Kýrie*, le *Pater noster* et des versets ; cette forme courte les omet.')),
           { type: 'texte',
             la: 'Retribúere dignáre, Dómine, ómnibus nobis bona faciéntibus propter nomen tuum, vitam ætérnam.',
             fr: 'Daignez, Seigneur, pour la gloire de votre nom, donner en récompense la vie éternelle à tous ceux qui nous font du bien.' },
@@ -465,16 +575,16 @@ var PRIERES_USUELLES = (function () {
           { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
           VERSET('Deus det nobis suam pacem.', 'Que Dieu nous donne sa paix.'),
           AMEN,
-          { type: 'intertitre', fr: 'Repas du soir' },
+          { cle: 'soir', type: 'intertitre', fr: 'Repas du soir' },
           RUB('Quand on ne prend qu’un seul repas dans la journée, on dit cette forme.'),
-          RUB('Avant le repas.'),
+          SOUS('Avant le repas'),
           VERSET('Benedícite.', 'Bénissez.'),
           REPONS('Benedícite.', 'Bénissez.'),
-          RUB('Celui qui conduit commence, et tous continuent :'),
-          { type: 'texte',
+          CLE('conduit-soir', RUB('Celui qui conduit commence, et tous continuent :')),
+          { cle: 'verset-avant-soir', type: 'texte',
             la: 'Edent páuperes, et saturabúntur, et laudábunt Dóminum qui requírunt eum : vivent corda eórum in sǽculum sǽculi.',
             fr: 'Les pauvres mangeront et seront rassasiés, et ceux qui cherchent le Seigneur le loueront : leurs cœurs vivront dans les siècles des siècles.' },
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
+          { cle: 'gloria-avant-soir', type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
           { type: 'texte',
             la: 'Kýrie, eléison. Christe, eléison. Kýrie, eléison.',
             fr: 'Seigneur, ayez pitié de nous. Christ, ayez pitié de nous. Seigneur, ayez pitié de nous.' },
@@ -491,15 +601,15 @@ var PRIERES_USUELLES = (function () {
             la: 'Ad cœnam vitæ ætérnæ perdúcat nos Rex ætérnæ glóriæ.',
             fr: 'Que le Roi de l’éternelle gloire nous conduise au repas de la vie éternelle.' },
           AMEN,
-          RUB('Après le repas.'),
-          VERSET('Memóriam fecit mirabílium suórum miséricors et miserátor Dóminus.', 'Le Seigneur, miséricordieux et compatissant, a laissé le souvenir de ses merveilles.'),
-          REPONS('Escam dedit timéntibus se.', 'Il a donné la nourriture à ceux qui le craignent.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
+          SOUS('Après le repas'),
+          CLE('verset-apres-soir', VERSET('Memóriam fecit mirabílium suórum miséricors et miserátor Dóminus.', 'Le Seigneur, miséricordieux et compatissant, a laissé le souvenir de ses merveilles.')),
+          CLE('repons-apres-soir', REPONS('Escam dedit timéntibus se.', 'Il a donné la nourriture à ceux qui le craignent.')),
+          { cle: 'gloria-apres-soir', type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
           { type: 'texte',
             la: 'Benedíctus Deus in donis suis, et sanctus in ómnibus opéribus suis : qui vivit et regnat in sǽcula sæculórum.',
             fr: 'Béni soit Dieu dans ses dons, et saint dans toutes ses œuvres, lui qui vit et règne dans les siècles des siècles.' },
           AMEN,
-          RUB('Le Rituel ajoute ici le psaume 116, le *Kýrie*, le *Pater noster* et des versets ; cette forme courte les omet.'),
+          CLE('psaume-soir', RUB('Le Rituel ajoute ici le psaume 116, le *Kýrie*, le *Pater noster* et des versets ; cette forme courte les omet.')),
           { type: 'texte',
             la: 'Retribúere dignáre, Dómine, ómnibus nobis bona faciéntibus propter nomen tuum, vitam ætérnam.',
             fr: 'Daignez, Seigneur, pour la gloire de votre nom, donner en récompense la vie éternelle à tous ceux qui nous font du bien.' },
@@ -511,105 +621,9 @@ var PRIERES_USUELLES = (function () {
           RUB('Le *Pater noster* se dit tout entier en secret.'),
           { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
           VERSET('Deus det nobis suam pacem.', 'Que Dieu nous donne sa paix.'),
-          AMEN,
-
-          /* Variantes selon les temps (Weller ; Samedi saint et fin du
-             repas à l'Épiphanie d'après le document de Nursie, conforme à
-             la Semaine sainte de 1955 ; Q04 à Q06). Ajoutées à la fin pour
-             ne pas décaler les numéros des partitions. */
-          { type: 'intertitre', fr: 'Temps de Noël' },
-          RUB('De Noël jusqu’au repas du soir du 5 janvier, exclu, aux deux repas.'),
-          RUB('Avant le repas, au lieu d’*Óculi ómnium* ou d’*Edent páuperes* :'),
-          VERSET('Verbum caro factum est, allelúia.', 'Le Verbe s’est fait chair, alléluia.'),
-          REPONS('Et habitávit in nobis, allelúia.', 'Et il a habité parmi nous, alléluia.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
-          RUB('Le reste comme aux autres jours.'),
-          RUB('Après le repas, au lieu de *Confiteántur* ou de *Memóriam fecit* :'),
-          VERSET('Notum fecit Dóminus, allelúia.', 'Le Seigneur a fait connaître, alléluia.'),
-          REPONS('Salutáre suum, allelúia.', 'Son salut, alléluia.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
-          RUB('Le reste comme aux autres jours ; le Rituel prend le psaume 97, *Cantáte Dómino*, ou le psaume 116, qui peut toujours se dire aux solennités.'),
-
-          { type: 'intertitre', fr: 'Épiphanie' },
-          RUB('Le jour de l’Épiphanie et les jours qui suivent, jusqu’au 13 janvier.'),
-          RUB('Avant le repas, au lieu d’*Óculi ómnium* ou d’*Edent páuperes* :'),
-          VERSET('Reges Tharsis et ínsulæ múnera ófferent, allelúia.', 'Les rois de Tharsis et des îles offriront des présents, alléluia.'),
-          REPONS('Reges Árabum et Saba dona addúcent, allelúia.', 'Les rois d’Arabie et de Saba apporteront des dons, alléluia.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
-          RUB('Le reste comme aux autres jours.'),
-          RUB('Après le repas, au lieu de *Confiteántur* ou de *Memóriam fecit* :'),
-          VERSET('Omnes de Saba vénient, allelúia.', 'Tous viendront de Saba, alléluia.'),
-          REPONS('Aurum et thus deferéntes, allelúia.', 'Apportant l’or et l’encens, alléluia.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
-          RUB('Le reste comme aux autres jours ; le Rituel prend le psaume 71, *Deus, iudícium tuum*, ou le psaume 116.'),
-
-          { type: 'intertitre', fr: 'Jeudi saint et Vendredi saint' },
-          RUB('Avant le repas, on dit aussitôt, sans *Benedícite* et sans chant, le verset du jour.'),
-          RUB('Le Jeudi saint :'),
-          VERSET('Christus factus est pro nobis obœ́diens usque ad mortem.', 'Le Christ s’est fait pour nous obéissant jusqu’à la mort.'),
-          RUB('Le Vendredi saint :'),
-          VERSET('Christus factus est pro nobis obœ́diens usque ad mortem, mortem autem crucis.', 'Le Christ s’est fait pour nous obéissant jusqu’à la mort, et à la mort de la croix.'),
-          RUB('Puis le *Pater noster*, tout entier en secret.'),
-          { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
-          RUB('Le prêtre bénit alors la table d’un signe de croix, sans rien dire.'),
-          RUB('Après le repas, on redit le verset du jour, puis le psaume 50, *Miserére mei, Deus*. On ne dit pas *Glória Patri* ; le *Pater noster* se dit tout entier en secret.'),
-          { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
-          RUB('Le prêtre dit ensuite l’oraison, sans *Orémus* et sans conclusion :'),
-          { type: 'texte',
-            la: 'Réspice, quǽsumus, Dómine, super hanc famíliam tuam, pro qua Dóminus noster Iesus Christus non dubitávit mánibus tradi nocéntium, et crucis subíre torméntum.',
-            fr: 'Regardez, Seigneur, nous vous en prions, cette famille qui est la vôtre, pour laquelle notre Seigneur Jésus-Christ n’a pas hésité à être livré aux mains des méchants et à subir le supplice de la croix.' },
-          RUB('On ne dit ni *Fidélium ánimæ* ni *Deus det nobis suam pacem* : seulement le *Pater noster*, tout entier en secret.'),
-          { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
-
-          { type: 'intertitre', fr: 'Samedi saint' },
-          RUB('Avant le repas, on dit aussitôt, sans *Benedícite* et sans chant :'),
-          VERSET('Príncipes sacerdótum et pharisǽi muniérunt sepúlcrum, signántes lápidem, cum custódibus.', 'Les princes des prêtres et les pharisiens firent garder le sépulcre, en scellant la pierre et en y mettant des gardes.'),
-          RUB('Puis le *Pater noster*, tout entier en secret.'),
-          { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
-          RUB('Le prêtre bénit alors la table d’un signe de croix, sans rien dire.'),
-          RUB('Après le repas, on redit le verset, puis le psaume 50, *Miserére mei, Deus*. On ne dit pas *Glória Patri* ; le *Pater noster* se dit tout entier en secret.'),
-          { type: 'renvoi', cible: 'pater-noster', la: 'Pater noster.', fr: 'Notre Père.' },
-          RUB('Le prêtre dit ensuite l’oraison, sans *Orémus* :'),
-          { type: 'texte',
-            la: 'Concéde, quǽsumus, omnípotens Deus : ut, qui Fílii tui resurrectiónem devóta exspectatióne prævenímus ; eiúsdem resurrectiónis glóriam consequámur.',
-            fr: 'Accordez-nous, Dieu tout-puissant, nous vous en prions, qu’ayant devancé dans une pieuse attente la résurrection de votre Fils, nous obtenions la gloire de cette même résurrection.' },
-          RUB('La conclusion, *Per Christum Dóminum nostrum*, se dit en secret.'),
-
-          { type: 'intertitre', fr: 'Octave de Pâques' },
-          RUB('Du jour de Pâques jusqu’au repas du soir du samedi suivant, exclu, aux deux repas.'),
-          RUB('Avant le repas, au lieu d’*Óculi ómnium* ou d’*Edent páuperes* :'),
-          VERSET('Hæc dies, quam fecit Dóminus, allelúia.', 'Voici le jour que le Seigneur a fait, alléluia.'),
-          REPONS('Exsultémus, et lætémur in ea, allelúia.', 'Exultons et réjouissons-nous en ce jour, alléluia.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
-          RUB('Le reste comme aux autres jours. Après le repas, au lieu de *Confiteántur* ou de *Memóriam fecit*, on redit *Hæc dies* avec le *Glória Patri* ; le Rituel prend le psaume 117, *Confitémini Dómino*, ou le psaume 116.'),
-          RUB('Ensuite, jusqu’à l’Ascension, on reprend la forme des autres jours ; le Rituel y prend le psaume 117 au lieu du psaume 50.'),
-
-          { type: 'intertitre', fr: 'Ascension' },
-          RUB('De l’Ascension jusqu’à la vigile de la Pentecôte, exclue.'),
-          RUB('Avant le repas, au lieu d’*Óculi ómnium* ou d’*Edent páuperes* :'),
-          VERSET('Ascéndit Deus in iubilatióne, allelúia.', 'Dieu est monté dans l’allégresse, alléluia.'),
-          REPONS('Et Dóminus in voce tubæ, allelúia.', 'Et le Seigneur au son de la trompette, alléluia.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
-          RUB('Le reste comme aux autres jours.'),
-          RUB('Après le repas, au lieu de *Confiteántur* ou de *Memóriam fecit* :'),
-          VERSET('Ascéndens Christus in altum, allelúia.', 'Le Christ, montant dans les hauteurs, alléluia.'),
-          REPONS('Captívam duxit captivitátem, allelúia.', 'A emmené la captivité captive, alléluia.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
-          RUB('Le reste comme aux autres jours ; le Rituel prend le psaume 46, *Omnes gentes, pláudite*, ou le psaume 116.'),
-
-          { type: 'intertitre', fr: 'Pentecôte' },
-          RUB('De la vigile de la Pentecôte jusqu’au repas du soir du samedi suivant, exclu.'),
-          RUB('Avant le repas, au lieu d’*Óculi ómnium* ou d’*Edent páuperes* :'),
-          VERSET('Spíritus Dómini replévit orbem terrárum, allelúia.', 'L’Esprit du Seigneur a rempli l’univers, alléluia.'),
-          REPONS('Et hoc quod cóntinet ómnia, sciéntiam habet vocis, allelúia.', 'Et lui qui contient toutes choses connaît toute parole, alléluia.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
-          RUB('Le reste comme aux autres jours.'),
-          RUB('Après le repas, au lieu de *Confiteántur* ou de *Memóriam fecit* :'),
-          VERSET('Repléti sunt omnes Spíritu Sancto, allelúia.', 'Tous furent remplis de l’Esprit Saint, alléluia.'),
-          REPONS('Et cœpérunt loqui, allelúia.', 'Et ils commencèrent à parler, alléluia.'),
-          { type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.' },
-          RUB('Le reste comme aux autres jours ; le Rituel prend le psaume 47, *Magnus Dóminus*, ou le psaume 116.')
-        ]
+          AMEN
+        ],
+        variantes: VARIANTES_TABLE
       }
     ]
   };

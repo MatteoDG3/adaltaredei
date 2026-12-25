@@ -90,7 +90,7 @@
     var p = PAR_ID[el.cible];
     if (!appelees[el.cible]) {
       appelees[el.cible] = true;
-      return '<div class="element texte"><div class="texte-appele">' + rendreListe(p.elements) + '</div></div>';
+      return '<div class="element texte"><div class="texte-appele">' + rendreListe(selonLeTemps(p).elements) + '</div></div>';
     }
     return Textes.rendreTexte({ type: 'texte', la: el.la, fr: el.fr }, '');
   }
@@ -263,9 +263,77 @@
     if (el.type === 'renvoi') return rendreRenvoi(el);
     if (el.type === 'invocations') return rendreInvocations(el);
     if (el.type === 'mysteres') return rendreMysteres(el);
+    if (el.type === 'intertitre' && el.sous) return '<h5 class="sous-intertitre-prieres">' + echapper(el.fr) + '</h5>';
     if (el.type === 'intertitre') return '<h4 class="intertitre-prieres">' + echapper(el.fr) + '</h4>';
     if (el.type === 'questions') return rendreQuestions(el);
     return Textes.rendreTexte(el, '');
+  }
+
+  /* ---------------------------------------------------------------------
+     Prière selon le temps (champ variantes : bénédiction de la table ;
+     demande de l'utilisateur, 25/12) : la forme entière se lit toujours ;
+     au temps présent, d'après la date de l'appareil et le repas, les
+     éléments de base nommés par leur clé (cle) cèdent la place à ceux de la
+     variante. Une clé d'intertitre remplace tout le contenu de sa partie.
+     Les éléments de base gardent leur numéro (data-element : partitions) ;
+     les éléments venus d'une variante n'en ont pas.
+     --------------------------------------------------------------------- */
+  /* Dimanche de Pâques (comput grégorien), en jours depuis le 1er janvier 1970 */
+  function jourNumero(annee, mois, jour) { return Math.round(Date.UTC(annee, mois - 1, jour) / 86400000); }
+  function paques(annee) {
+    var a = annee % 19, b = Math.floor(annee / 100), c = annee % 100;
+    var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var mois = Math.floor((h + l - 7 * m + 114) / 31), jour = ((h + l - 7 * m + 114) % 31) + 1;
+    return jourNumero(annee, mois, jour);
+  }
+  /* Temps de chaque repas du jour donné : { midi: …, soir: … }, null hors
+     des temps propres. Un jour de passage (5 janvier, samedi des octaves de
+     Pâques et de la Pentecôte) change au repas du soir. */
+  function tempsDeLaTable(date) {
+    var mois = date.getMonth() + 1, jour = date.getDate();
+    var ecart = jourNumero(date.getFullYear(), mois, jour) - paques(date.getFullYear());
+    function pour(soir) {
+      if ((mois === 12 && jour >= 25) || (mois === 1 && (jour < 5 || (jour === 5 && !soir)))) return 'noel';
+      if (mois === 1 && (jour > 5 || soir) && jour <= 13) return 'epiphanie';
+      if (ecart === -3) return 'jeudi-saint';
+      if (ecart === -2) return 'vendredi-saint';
+      if (ecart === -1) return 'samedi-saint';
+      if (ecart >= 0 && (ecart < 6 || (ecart === 6 && !soir))) return 'paques';
+      if (ecart >= 6 && ecart <= 38) return 'temps-pascal';
+      if (ecart >= 39 && ecart <= 47) return 'ascension';
+      if (ecart >= 48 && (ecart < 55 || (ecart === 55 && !soir))) return 'pentecote';
+      return null;
+    }
+    return { midi: pour(false), soir: pour(true) };
+  }
+  /* Appelée par window : outils/verifier-prieres.js la remplace pour
+     essayer chaque temps */
+  window.tempsDeLaTable = tempsDeLaTable;
+
+  /* Éléments de la prière au temps présent et leurs numéros (null pour un
+     élément venu d'une variante) */
+  function selonLeTemps(priere) {
+    var elements = priere.elements;
+    if (!priere.variantes) return { elements: elements, numeros: elements.map(function (el, i) { return i; }) };
+    var temps = window.tempsDeLaTable(new Date());
+    var parCle = {}, premiere = {};
+    priere.variantes.forEach(function (v) {
+      if (v.temps.indexOf(temps[v.repas]) === -1) return;
+      v.remplace.forEach(function (c, k) { parCle[c] = v; if (!k) premiere[c] = true; });
+    });
+    var liste = [], numeros = [], sauterPartie = false;
+    elements.forEach(function (el, i) {
+      var ouvre = el.type === 'intertitre' && !el.sous;
+      if (ouvre) sauterPartie = false;
+      if (sauterPartie) return;
+      var v = el.cle && parCle[el.cle];
+      if (!v) { liste.push(el); numeros.push(i); return; }
+      if (ouvre) { liste.push(el); numeros.push(i); sauterPartie = true; }   // tout le contenu de la partie
+      if (premiere[el.cle]) v.par.forEach(function (e) { liste.push(e); numeros.push(null); });
+    });
+    return { elements: liste, numeros: numeros };
   }
 
   /* Hors de la vue seule (prière appelée par une autre), les éléments
@@ -280,13 +348,15 @@
      true : Pater noster de la messe chantée) porte aussi data-gregorien-seul,
      que css/prieres.css masque hors de l'affichage « Partition ». */
   function rendreElements(priere, numeroter) {
-    if (!numeroter) return rendreListe(priere.elements);
+    if (!numeroter) return rendreListe(selonLeTemps(priere).elements);
     /* Chaque intertitre ouvre une partie repliable (js/textes.js), repliée
        au départ (demande de l'utilisateur, 22/12) */
-    return Textes.enParties(priere.elements, function (el, i) {
-      var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
-      return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
-    }, 'h4', true);
+    var t = selonLeTemps(priere);
+    return Textes.enParties(t.elements, function (el, i) {
+      var n = t.numeros[i];
+      var attributs = (n === null ? '' : ' data-element="' + n + '"') + (el.gregorien ? ' data-gregorien-seul' : '');
+      return rendreElement(el).replace(/^<([a-z0-9]+)/, function (tout, balise) { return '<' + balise + attributs; });
+    }, 'h4', true, null, t.numeros);
   }
 
 
