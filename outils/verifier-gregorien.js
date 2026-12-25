@@ -261,6 +261,19 @@ module.exports = function (erreur, avertir) {
     var x = (ANCRES[section] || {})[ancre];
     return x && Array.isArray(x.elements) ? x.elements : null;
   }
+  /* Éléments de variante d'une prière (bénédiction de la table selon le
+     temps) qui portent un repère : « <repas>-<repère> » → élément, avec son
+     rang (ordre des variantes, puis des éléments) */
+  function reperesDe(section, ancre) {
+    var x = (ANCRES[section] || {})[ancre], r = {}, rang = 0;
+    if (!x || !Array.isArray(x.variantes)) return r;
+    x.variantes.forEach(function (v) {
+      (v.par || []).forEach(function (e) {
+        if (e.repere && !r[v.repas + '-' + e.repere]) r[v.repas + '-' + e.repere] = { el: e, rang: rang++ };
+      });
+    });
+    return r;
+  }
   function latinDeLaPriere(id) {
     var p = (ANCRES.prieres || {})[id];
     if (!p) return '';
@@ -502,6 +515,7 @@ module.exports = function (erreur, avertir) {
 
       // Pièces : sur des éléments du texte, dans l'ordre, paroles identiques
       var elements = p.ancre ? elementsDe(section, p.ancre) : null;
+      var reperes = p.ancre ? reperesDe(section, p.ancre) : {};
       if (p.pieces && !Array.isArray(p.pieces)) erreur(ou + ' : pieces doit être une liste');
       if (Array.isArray(p.pieces)) {
         if (!p.pieces.length) erreur(ou + ' : aucune pièce');
@@ -516,11 +530,16 @@ module.exports = function (erreur, avertir) {
           if (x.modele !== undefined && x.modele !== true) erreur(ouP + ' : modele vaut true ou est absent');
           if (!x.gabc) erreur(ouP + ' : gabc manquant');
           if (x.gabc && /%%|\((?:[cf]b?[1-4])\)/.test(x.gabc)) erreur(ouP + ' : la pièce ne contient ni en-tête ni clé (champs entete et cle)');
-          if (!Number.isInteger(x.element) || x.element < 0) { erreur(ouP + ' : element doit être le numéro d’un élément (entier, à partir de 0)'); return; }
-          if (x.element <= precedent) erreur(ouP + ' : éléments dans l’ordre du texte, chacun une seule fois');
-          precedent = x.element;
+          // Élément : son numéro, ou le repère d'un élément de variante
+          // (« midi-noel-verset-avant »), placé après les éléments numérotés
+          var repere = typeof x.element === 'string' ? reperes[x.element] : null;
+          if (typeof x.element === 'string' && !repere) { erreur(ouP + ' : repère « ' + x.element + ' » inconnu (élément de variante, « <repas>-<repère> »)'); return; }
+          if (!repere && (!Number.isInteger(x.element) || x.element < 0)) { erreur(ouP + ' : element doit être le numéro d’un élément (entier, à partir de 0) ou le repère d’un élément de variante'); return; }
+          var rang = repere ? 1e6 + repere.rang : x.element;
+          if (rang <= precedent) erreur(ouP + ' : éléments dans l’ordre du texte, chacun une seule fois');
+          precedent = rang;
           if (!elements) return;
-          var el = elements[x.element];
+          var el = repere ? repere.el : elements[x.element];
           if (!el) { erreur(ouP + ' : élément ' + x.element + ' inexistant'); return; }
           var serie = el.type === 'invocations' && Array.isArray(el.lignes);
           if ((!el.la && !serie) || el.type === 'rubrique' || el.type === 'intertitre') { erreur(ouP + ' : l’élément ' + x.element + ' n’a pas de texte latin à chanter'); return; }

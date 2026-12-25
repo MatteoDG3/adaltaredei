@@ -2104,11 +2104,21 @@ var PRIERES_USUELLES = (function () {
   /* Temps où seuls changent les versets (et le psaume du Rituel), aux deux repas */
   function versets(temps, quand, avant, apres, psaume) {
     var liste = [];
+    /* Repères des versets (data-element="<repas>-<repère>", où se place la
+       partition de js/gregorien/prieres.js) : « <temps>-verset-avant »… */
+    function reperer(els, quand2) {
+      els[0].repere = temps[0] + '-verset-' + quand2;
+      els[1].repere = temps[0] + '-repons-' + quand2;
+      return els.concat([{ type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.',
+        repere: temps[0] + '-gloria-' + quand2 }]);
+    }
+    avant = reperer(avant, 'avant');
+    apres = reperer(apres, 'apres');
     ['midi', 'soir'].forEach(function (repas) {
       liste.push({ temps: temps, repas: repas, remplace: ['conduit-' + repas, 'verset-avant-' + repas, 'gloria-avant-' + repas],
-        par: [RUB(quand + ' : celui qui conduit commence, et tous continuent :')].concat(avant, [GLORIA]) });
+        par: [RUB(quand + ' : celui qui conduit commence, et tous continuent :')].concat(avant) });
       liste.push({ temps: temps, repas: repas, remplace: ['verset-apres-' + repas, 'repons-apres-' + repas, 'gloria-apres-' + repas],
-        par: apres.concat([GLORIA]) });
+        par: apres });
       liste.push({ temps: temps, repas: repas, remplace: ['psaume-' + repas],
         par: [RUB('Le Rituel ajoute ici ' + psaume + ', le *Kýrie*, le *Pater noster* et des versets ; cette forme courte les omet.')] });
     });
@@ -6026,6 +6036,93 @@ initial-style: 1;`,
     ]
   },
   {
+    /* Versets propres des temps (Noël, Épiphanie, octave de Pâques,
+       Ascension, Pentecôte) : dans la bénédiction de la table, ils
+       remplacent sur place ceux des autres jours (variantes de
+       js/prieres/usuelles.js) ; chaque pièce est placée par le repère de son
+       élément, « <repas>-<temps>-<élément> », le même verset au repas de
+       midi et au repas du soir */
+    ancre: 'benediction-de-la-table',
+    titre: 'Benedíctio mensæ, versets propres des temps',
+    lecture: 'separee',
+    origine: {
+      type: 'document',
+      livre: 'Benedictiones mensæ, monastère Saint-Benoît de Nursie, 2008',
+      document: 'benedictiones-mensae.pdf',
+      pages: '25, 26, 29, 30, 39, 44, 45, 47 et 48',
+      fichier: 'benedictio-mensae-temps.gabc',
+      validation: '2026-12-25'
+    },
+    note: 'Chaque verset imprimé en une seule pièce (℣, astérisque, fin du ℟), coupée à l’astérisque entre le ℣ et le ℟ du site, comme Memóriam ; Glória Patri tel qu’imprimé : en entier à Noël avant le repas, en intonation ailleurs. Pâques : le document fait redire Hæc dies avec son Glória Patri à la fin du repas, pièces reprises telles quelles ; une note sur l’astérisque, sans barre, comme imprimée. Imprimé tel quel : Glória Patri finissant sur la récitation après Omnes de Saba ; allelúia du ℟ finissant sur la récitation à Spíritus Dómini ; óm-nia et scién-tiam en deux syllabes, prin-cí-pio en trois. Jeudi, Vendredi et Samedi saints : versets sans chant dans le document, sans pièce.',
+    entete: String.raw`name: Benedictio mensae, versus proprii temporum;
+book: Benedictiones mensae, Monasterium Sancti Benedicti, Nursia, 2008;
+transcriber: Ad altare Dei, d'après le document, versets du temps seulement, chacun recopié pour le repas de midi et pour le repas du soir;
+initial-style: 1;`,
+    cle: 'c3',
+    pieces: [
+      { element: 'midi-noel-verset-avant', gabc: String.raw`<sp>V/</sp> Ver(h)bum(h_') †() ca(h)ro(h) fac(h)tum(h) est,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'midi-noel-repons-avant', gabc: String.raw`et(h) ha(h)bi(h)tá(h)vit(h) in(h) no(h)bis,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'midi-noel-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri,(g') et(f) Fí(h)li(h)o :(h.) *(;) et(h) Spi(h)rí(h)tu(h)i(h) San(h)cto.(f.) (::) <sp>R/</sp> Si(h)cut(h) e(h)rat(h) in(h) prin(h)cí(h)pio,(h) et(h) nunc,(g) et(f) sem(h)per ;(h.) *(;) et(h) in(h) sǽ(h)cu(h)la(h) sæ(h)cu(h)ló(h)rum.(h) A(h)men.(f.) (::)` },
+      { element: 'midi-noel-verset-apres', gabc: String.raw`<sp>V/</sp> No(h)tum(h) fe(h)cit(h_') †() Dó(h)mi(h)nus,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'midi-noel-repons-apres', gabc: String.raw`sa(h)lu(h)tá(h)re(h) su(h)um,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'midi-noel-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri,(g') (::)` },
+      { element: 'soir-noel-verset-avant', gabc: String.raw`<sp>V/</sp> Ver(h)bum(h_') †() ca(h)ro(h) fac(h)tum(h) est,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'soir-noel-repons-avant', gabc: String.raw`et(h) ha(h)bi(h)tá(h)vit(h) in(h) no(h)bis,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'soir-noel-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri,(g') et(f) Fí(h)li(h)o :(h.) *(;) et(h) Spi(h)rí(h)tu(h)i(h) San(h)cto.(f.) (::) <sp>R/</sp> Si(h)cut(h) e(h)rat(h) in(h) prin(h)cí(h)pio,(h) et(h) nunc,(g) et(f) sem(h)per ;(h.) *(;) et(h) in(h) sǽ(h)cu(h)la(h) sæ(h)cu(h)ló(h)rum.(h) A(h)men.(f.) (::)` },
+      { element: 'soir-noel-verset-apres', gabc: String.raw`<sp>V/</sp> No(h)tum(h) fe(h)cit(h_') †() Dó(h)mi(h)nus,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'soir-noel-repons-apres', gabc: String.raw`sa(h)lu(h)tá(h)re(h) su(h)um,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'soir-noel-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri,(g') (::)` },
+      { element: 'midi-epiphanie-verset-avant', gabc: String.raw`<sp>V/</sp> Re(h)ges(h) Thar(h)sis(h_') †() et(h) ín(h)su(h)læ(h) mú(h)ne(h)ra(h) óf(h)fe(h)rent,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'midi-epiphanie-repons-avant', gabc: String.raw`re(h)ges(h) A(h)ra(h)bum(h) et(h) Sa(h)ba(h) do(h)na(h) ad(h)dú(h)cent,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'midi-epiphanie-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'midi-epiphanie-verset-apres', gabc: String.raw`<sp>V/</sp> O(h)mnes(h_') †() de(h) Sa(h)ba(h) vé(h)ni(h)ent,(h) al(g)le(f)lú(h)ia :(h.) *(;)` },
+      { element: 'midi-epiphanie-repons-apres', gabc: String.raw`au(h)rum(h) et(h) thus(h) de(h)fe(h)rén(h)tes,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'midi-epiphanie-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(h) (::)` },
+      { element: 'soir-epiphanie-verset-avant', gabc: String.raw`<sp>V/</sp> Re(h)ges(h) Thar(h)sis(h_') †() et(h) ín(h)su(h)læ(h) mú(h)ne(h)ra(h) óf(h)fe(h)rent,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'soir-epiphanie-repons-avant', gabc: String.raw`re(h)ges(h) A(h)ra(h)bum(h) et(h) Sa(h)ba(h) do(h)na(h) ad(h)dú(h)cent,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'soir-epiphanie-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'soir-epiphanie-verset-apres', gabc: String.raw`<sp>V/</sp> O(h)mnes(h_') †() de(h) Sa(h)ba(h) vé(h)ni(h)ent,(h) al(g)le(f)lú(h)ia :(h.) *(;)` },
+      { element: 'soir-epiphanie-repons-apres', gabc: String.raw`au(h)rum(h) et(h) thus(h) de(h)fe(h)rén(h)tes,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'soir-epiphanie-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(h) (::)` },
+      { element: 'midi-paques-verset-avant', gabc: String.raw`<sp>V/</sp> Hæc(h) di(h)es,(h_') †() quam(h) fe(h)cit(h) Dó(h)mi(h)nus,(h) al(g)le(f')lú(h)ia :(h.) *(h)` },
+      { element: 'midi-paques-repons-avant', gabc: String.raw`ex(h)sul(h)te(h)mus(h) et(h) læ(h)té(h)mur(h) in(h) e(h)a,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'midi-paques-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'midi-paques-verset-apres', gabc: String.raw`<sp>V/</sp> Hæc(h) di(h)es,(h_') †() quam(h) fe(h)cit(h) Dó(h)mi(h)nus,(h) al(g)le(f')lú(h)ia :(h.) *(h)` },
+      { element: 'midi-paques-repons-apres', gabc: String.raw`ex(h)sul(h)te(h)mus(h) et(h) læ(h)té(h)mur(h) in(h) e(h)a,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'midi-paques-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'soir-paques-verset-avant', gabc: String.raw`<sp>V/</sp> Hæc(h) di(h)es,(h_') †() quam(h) fe(h)cit(h) Dó(h)mi(h)nus,(h) al(g)le(f')lú(h)ia :(h.) *(h)` },
+      { element: 'soir-paques-repons-avant', gabc: String.raw`ex(h)sul(h)te(h)mus(h) et(h) læ(h)té(h)mur(h) in(h) e(h)a,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'soir-paques-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'soir-paques-verset-apres', gabc: String.raw`<sp>V/</sp> Hæc(h) di(h)es,(h_') †() quam(h) fe(h)cit(h) Dó(h)mi(h)nus,(h) al(g)le(f')lú(h)ia :(h.) *(h)` },
+      { element: 'soir-paques-repons-apres', gabc: String.raw`ex(h)sul(h)te(h)mus(h) et(h) læ(h)té(h)mur(h) in(h) e(h)a,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'soir-paques-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'midi-ascension-verset-avant', gabc: String.raw`<sp>V/</sp> A(h)scén(h)dit(h) De(h)us(h_') †() in(h) iu(h)bi(h)la(h)ti(h)ó(h)ne,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'midi-ascension-repons-avant', gabc: String.raw`et(h) Dó(h)mi(h)nus(h) in(h) vo(h)ce(h) tu(h)bæ,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'midi-ascension-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'midi-ascension-verset-apres', gabc: String.raw`<sp>V/</sp> A(h)scén(h)dens(h) Chri(h)stus(h_') †() in(h) al(h)tum,(h) al(g)le(f)lú(h)ia :(h.) *(;)` },
+      { element: 'midi-ascension-repons-apres', gabc: String.raw`cap(h)tí(h)vam(h) du(h)xit(h) cap(h)ti(h)vi(h)tá(h)tem,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'midi-ascension-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'soir-ascension-verset-avant', gabc: String.raw`<sp>V/</sp> A(h)scén(h)dit(h) De(h)us(h_') †() in(h) iu(h)bi(h)la(h)ti(h)ó(h)ne,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'soir-ascension-repons-avant', gabc: String.raw`et(h) Dó(h)mi(h)nus(h) in(h) vo(h)ce(h) tu(h)bæ,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'soir-ascension-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'soir-ascension-verset-apres', gabc: String.raw`<sp>V/</sp> A(h)scén(h)dens(h) Chri(h)stus(h_') †() in(h) al(h)tum,(h) al(g)le(f)lú(h)ia :(h.) *(;)` },
+      { element: 'soir-ascension-repons-apres', gabc: String.raw`cap(h)tí(h)vam(h) du(h)xit(h) cap(h)ti(h)vi(h)tá(h)tem,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'soir-ascension-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'midi-pentecote-verset-avant', gabc: String.raw`<sp>V/</sp> Spí(h)ri(h)tus(h) Dó(h)mi(h)ni(h_') †() re(h)plé(h)vit(h) or(h)bem(h) ter(h)rá(h)rum,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'midi-pentecote-repons-avant', gabc: String.raw`et(h) hoc(h) quod(h) cón(h)ti(h)net(h) óm(h)nia,(h) scién(h)tiam(h) ha(h)bet(h) vo(h)cis,(h) al(h)le(h)lú(h)ia.(h.) (:)` },
+      { element: 'midi-pentecote-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'midi-pentecote-verset-apres', gabc: String.raw`<sp>V/</sp> Re(h)plé(h)ti(h) sunt(h) om(h)nes(h_') †() Spí(h)ri(h)tu(h) San(h)cto,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'midi-pentecote-repons-apres', gabc: String.raw`et(h) cœ(h)pé(h)runt(h) lo(h)qui,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'midi-pentecote-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'soir-pentecote-verset-avant', gabc: String.raw`<sp>V/</sp> Spí(h)ri(h)tus(h) Dó(h)mi(h)ni(h_') †() re(h)plé(h)vit(h) or(h)bem(h) ter(h)rá(h)rum,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'soir-pentecote-repons-avant', gabc: String.raw`et(h) hoc(h) quod(h) cón(h)ti(h)net(h) óm(h)nia,(h) scién(h)tiam(h) ha(h)bet(h) vo(h)cis,(h) al(h)le(h)lú(h)ia.(h.) (:)` },
+      { element: 'soir-pentecote-gloria-avant', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` },
+      { element: 'soir-pentecote-verset-apres', gabc: String.raw`<sp>V/</sp> Re(h)plé(h)ti(h) sunt(h) om(h)nes(h_') †() Spí(h)ri(h)tu(h) San(h)cto,(h) al(g)le(f')lú(h)ia :(h.) *(;)` },
+      { element: 'soir-pentecote-repons-apres', gabc: String.raw`et(h) cœ(h)pé(h)runt(h) lo(h)qui,(h) al(h)le(h)lú(h)ia.(f.) (:)` },
+      { element: 'soir-pentecote-gloria-apres', gabc: String.raw`Gló(h)ri(h)a(h) Pa(h)tri.(g') (::)` }
+    ]
+  },
+  {
     ancre: 'litanies-sainte-vierge',
     titre: 'Litániæ Lauretánæ : Kýrie, Christe audi nos',
     origine: { type: 'gregobase', numero: 15538, livre: 'Liber Usualis, 1961', fichier: 'gregobase-15538.gabc' },
@@ -6872,7 +6969,8 @@ O(f)ré(ef)mus:(f) (:) Præ(f)cép(f)tis(f) sa(f)lu(f)tá(f)ri(f)bus(f) mó(f)ni
      éléments de base nommés par leur clé (cle) cèdent la place à ceux de la
      variante. Une clé d'intertitre remplace tout le contenu de sa partie.
      Les éléments de base gardent leur numéro (data-element : partitions) ;
-     les éléments venus d'une variante n'en ont pas.
+     un élément venu d'une variante n'a data-element que s'il porte un
+     repère (champ repere) : « <repas>-<repère> », pour sa partition.
      --------------------------------------------------------------------- */
   /* Dimanche de Pâques (comput grégorien), en jours depuis le 1er janvier 1970 */
   function jourNumero(annee, mois, jour) { return Math.round(Date.UTC(annee, mois - 1, jour) / 86400000); }
@@ -6908,8 +7006,9 @@ O(f)ré(ef)mus:(f) (:) Præ(f)cép(f)tis(f) sa(f)lu(f)tá(f)ri(f)bus(f) mó(f)ni
      essayer chaque temps */
   window.tempsDeLaTable = tempsDeLaTable;
 
-  /* Éléments de la prière au temps présent et leurs numéros (null pour un
-     élément venu d'une variante) */
+  /* Éléments de la prière au temps présent et leurs numéros (pour un
+     élément venu d'une variante : « <repas>-<repère> » s'il a un repère,
+     sinon null) */
   function selonLeTemps(priere) {
     var elements = priere.elements;
     if (!priere.variantes) return { elements: elements, numeros: elements.map(function (el, i) { return i; }) };
@@ -6927,7 +7026,9 @@ O(f)ré(ef)mus:(f) (:) Præ(f)cép(f)tis(f) sa(f)lu(f)tá(f)ri(f)bus(f) mó(f)ni
       var v = el.cle && parCle[el.cle];
       if (!v) { liste.push(el); numeros.push(i); return; }
       if (ouvre) { liste.push(el); numeros.push(i); sauterPartie = true; }   // tout le contenu de la partie
-      if (premiere[el.cle]) v.par.forEach(function (e) { liste.push(e); numeros.push(null); });
+      // Élément de variante : sans numéro, sauf s'il a un repère (partition) :
+      // « <repas>-<repère> », le même verset servant aux deux repas
+      if (premiere[el.cle]) v.par.forEach(function (e) { liste.push(e); numeros.push(e.repere ? v.repas + '-' + e.repere : null); });
     });
     return { elements: liste, numeros: numeros };
   }

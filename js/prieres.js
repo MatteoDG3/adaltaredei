@@ -276,7 +276,8 @@
      éléments de base nommés par leur clé (cle) cèdent la place à ceux de la
      variante. Une clé d'intertitre remplace tout le contenu de sa partie.
      Les éléments de base gardent leur numéro (data-element : partitions) ;
-     les éléments venus d'une variante n'en ont pas.
+     un élément venu d'une variante n'a data-element que s'il porte un
+     repère (champ repere) : « <repas>-<repère> », pour sa partition.
      --------------------------------------------------------------------- */
   /* Dimanche de Pâques (comput grégorien), en jours depuis le 1er janvier 1970 */
   function jourNumero(annee, mois, jour) { return Math.round(Date.UTC(annee, mois - 1, jour) / 86400000); }
@@ -312,8 +313,9 @@
      essayer chaque temps */
   window.tempsDeLaTable = tempsDeLaTable;
 
-  /* Éléments de la prière au temps présent et leurs numéros (null pour un
-     élément venu d'une variante) */
+  /* Éléments de la prière au temps présent et leurs numéros (pour un
+     élément venu d'une variante : « <repas>-<repère> » s'il a un repère,
+     sinon null) */
   function selonLeTemps(priere) {
     var elements = priere.elements;
     if (!priere.variantes) return { elements: elements, numeros: elements.map(function (el, i) { return i; }) };
@@ -331,7 +333,9 @@
       var v = el.cle && parCle[el.cle];
       if (!v) { liste.push(el); numeros.push(i); return; }
       if (ouvre) { liste.push(el); numeros.push(i); sauterPartie = true; }   // tout le contenu de la partie
-      if (premiere[el.cle]) v.par.forEach(function (e) { liste.push(e); numeros.push(null); });
+      // Élément de variante : sans numéro, sauf s'il a un repère (partition) :
+      // « <repas>-<repère> », le même verset servant aux deux repas
+      if (premiere[el.cle]) v.par.forEach(function (e) { liste.push(e); numeros.push(e.repere ? v.repas + '-' + e.repere : null); });
     });
     return { elements: liste, numeros: numeros };
   }

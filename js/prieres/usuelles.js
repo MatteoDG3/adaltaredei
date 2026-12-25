@@ -44,11 +44,21 @@ var PRIERES_USUELLES = (function () {
   /* Temps où seuls changent les versets (et le psaume du Rituel), aux deux repas */
   function versets(temps, quand, avant, apres, psaume) {
     var liste = [];
+    /* Repères des versets (data-element="<repas>-<repère>", où se place la
+       partition de js/gregorien/prieres.js) : « <temps>-verset-avant »… */
+    function reperer(els, quand2) {
+      els[0].repere = temps[0] + '-verset-' + quand2;
+      els[1].repere = temps[0] + '-repons-' + quand2;
+      return els.concat([{ type: 'renvoi', cible: 'gloria-patri', la: 'Glória Patri.', fr: 'Gloire au Père.',
+        repere: temps[0] + '-gloria-' + quand2 }]);
+    }
+    avant = reperer(avant, 'avant');
+    apres = reperer(apres, 'apres');
     ['midi', 'soir'].forEach(function (repas) {
       liste.push({ temps: temps, repas: repas, remplace: ['conduit-' + repas, 'verset-avant-' + repas, 'gloria-avant-' + repas],
-        par: [RUB(quand + ' : celui qui conduit commence, et tous continuent :')].concat(avant, [GLORIA]) });
+        par: [RUB(quand + ' : celui qui conduit commence, et tous continuent :')].concat(avant) });
       liste.push({ temps: temps, repas: repas, remplace: ['verset-apres-' + repas, 'repons-apres-' + repas, 'gloria-apres-' + repas],
-        par: apres.concat([GLORIA]) });
+        par: apres });
       liste.push({ temps: temps, repas: repas, remplace: ['psaume-' + repas],
         par: [RUB('Le Rituel ajoute ici ' + psaume + ', le *Kýrie*, le *Pater noster* et des versets ; cette forme courte les omet.')] });
     });

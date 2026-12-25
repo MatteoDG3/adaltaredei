@@ -37,9 +37,9 @@ var vm = require('vm');
 var CHAMPS_RUBRIQUE = ['id', 'fr', 'prieres'];
 var CHAMPS_PRIERE = ['id', 'la', 'fr', 'origine', 'elements', 'variantes'];   // variantes : selon le temps (bénédiction de la table)
 var CHAMPS_ELEMENT = {
-  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction', 'gregorien', 'reprise', 'cle'],
+  texte: ['type', 'signe', 'la', 'fr', 'niveau', 'ref', 'note', 'traduction', 'gregorien', 'reprise', 'cle', 'repere'],
   rubrique: ['type', 'fr', 'imprime', 'niveau', 'ref', 'note', 'lien', 'cle'],   // imprime : texte de la rubrique sur le papier
-  renvoi: ['type', 'cible', 'la', 'fr', 'cle'],
+  renvoi: ['type', 'cible', 'la', 'fr', 'cle', 'repere'],
   invocations: ['type', 'lignes', 'repons'],
   mysteres: ['type', 'formule', 'ordinaux', 'series', 'dizaine'],
   intertitre: ['type', 'fr', 'gregorien', 'ancre', 'sous', 'cle'],
@@ -337,7 +337,7 @@ module.exports = function (erreur, avertir) {
       cles[el.cle] = i; partieDe[el.cle] = el.type === 'intertitre' && !el.sous ? el.cle : partie;
     });
     if (!Array.isArray(p.variantes) || !p.variantes.length) { erreur(ou + ' : variantes vides'); return; }
-    var utilisees = {};
+    var utilisees = {}, reperes = {};
     p.variantes.forEach(function (v, k) {
       var ov = ou + ', variante ' + (k + 1);
       champs(v, ['temps', 'repas', 'remplace', 'par'], ov);
@@ -358,16 +358,25 @@ module.exports = function (erreur, avertir) {
       });
       if (!Array.isArray(v.par) || !v.par.length) { erreur(ov + ' : aucun élément de remplacement'); return; }
       v.par.forEach(function (el, i) {
-        if (el.cle) erreur(ov + ', élément ' + (i + 1) + ' : pas de clé dans une variante');
-        controlerElement(el, ov + ', élément ' + (i + 1));
+        var oe = ov + ', élément ' + (i + 1);
+        if (el.cle) erreur(oe + ' : pas de clé dans une variante');
+        // Repère : data-element="<repas>-<repère>", où se place une partition
+        if ('repere' in el) {
+          if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(el.repere || '')) erreur(oe + ' : repère en minuscules, chiffres et tirets');
+          var r = v.repas + '-' + el.repere;
+          if (reperes[r] && reperes[r] !== el) erreur(oe + ' : repère « ' + r + ' » en double');
+          reperes[r] = el;
+        }
+        controlerElement(el, oe, true);
       });
     });
   }
 
   /* ---- 4 et 6. Un élément ---- */
-  function controlerElement(el, oe) {
+  function controlerElement(el, oe, dansVariante) {
       if (!CHAMPS_ELEMENT[el.type]) { erreur(oe + ' : type invalide « ' + el.type + ' »'); return; }
       champs(el, CHAMPS_ELEMENT[el.type], oe);
+      if ('repere' in el && !dansVariante) erreur(oe + ' : repère seulement sur un élément de variante (les autres ont leur numéro)');
       if ('gregorien' in el && el.gregorien !== true) erreur(oe + ' : gregorien vaut true (élément affiché seulement en grégorien)');
       if (el.type === 'invocations') { controlerInvocations(el, oe); return; }
       if (el.type === 'mysteres') { controlerMysteres(el, oe); return; }
