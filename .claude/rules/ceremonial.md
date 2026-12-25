@@ -117,6 +117,7 @@ Contre-exemple : « Le thuriféraire encense au moment opportun. » (ni quand, n
 
 - Téléphone (moins de 768 px) : paramètres dans un panneau repliable en haut ; replié, il affiche un résumé d'une ligne (ex. « Solennelle · évêque présent · aspersion · 6 servants · Thuriféraire ») ; déroulé en sections dépliables ; plan sous l'étape ouverte.
 - Ordinateur (768 px et plus) : paramètres dans une colonne fixe à gauche, fiche au centre avec un sommaire des parties, plan à droite qui suit l'étape survolée ou choisie.
+- Un clic sur un intertitre ouvre ou referme la partie et place l’intertitre en haut de l’écran ; sur téléphone, le plan est déplacé avant le défilement.
 - Le plan se replie (bouton « Replier ») et se rouvre (bouton « Plan du chœur ») ; le choix est mémorisé.
 - Même contenu sur les deux appareils.
 - Niveau lisible sans la couleur : « rubrique » en petites capitales rouges, « usage courant » en italique (`DESIGN.md` § 5). Le niveau `verifier` ne s'affiche pas (CLAUDE.md, 22/12) : le point est suivi dans `A_VERIFIER.md`.

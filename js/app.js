@@ -1000,6 +1000,15 @@
       }
     },
 
+    /* Sur téléphone, amène le plan sous la partie qui vient de s'ouvrir. */
+    suivrePartieOuverte: function (d) {
+      if (!d.open || Interface.estOrdinateur()) return;
+      Interface.selectionFixee = false;
+      Interface.selection = { partie: d.getAttribute('data-partie'), index: null, role: null };
+      Interface.placerPlan();
+      Interface.dessinerPlan();
+    },
+
     dessinerPlan: function () {
       var etat = Interface.etat;
       var sel = Interface.selection;
@@ -1114,6 +1123,19 @@
           if (d.getBoundingClientRect().top < 0) d.scrollIntoView({ block: 'start' });
           return;
         }
+        // Intertitre : ouvre ou referme la partie, puis place l'intertitre en
+        // haut de l'écran. Tout se fait ici, dans l'ordre : le plan quitte la
+        // partie ouverte plus haut, ce qui raccourcit la page ; défiler avant
+        // ce déplacement ferait sortir l'intertitre de l'écran.
+        var intertitre = ev.target.closest('details.partie > summary');
+        if (intertitre) {
+          ev.preventDefault();
+          var partie = intertitre.parentNode;
+          partie.open = !partie.open;
+          Interface.suivrePartieOuverte(partie);
+          intertitre.scrollIntoView({ block: 'start' });
+          return;
+        }
         var el = ev.target.closest('.action, .cellule');
         if (el) Interface.montrerEtape(el, true);
       });
@@ -1121,15 +1143,14 @@
         var el = ev.target.closest('.action, .cellule');
         if (el) Interface.montrerEtape(el, true);
       });
-      // Ouverture d'une partie : sur téléphone, le plan vient sous elle
+      // Partie ouverte autrement que par un clic (recherche du navigateur dans
+      // la page) : sur téléphone, le plan vient sous elle. Après un clic, il y
+      // est déjà et rien ne bouge.
       contenu.addEventListener('toggle', function (ev) {
         var d = ev.target;
-        if (!d.matches || !d.matches('details.partie') || !d.open) return;
-        if (Interface.estOrdinateur()) return;
-        Interface.selectionFixee = false;
-        Interface.selection = { partie: d.getAttribute('data-partie'), index: null, role: null };
-        Interface.placerPlan();
-        Interface.dessinerPlan();
+        if (!d.matches || !d.matches('details.partie')) return;
+        if (d.contains(Interface.$('plan'))) return;
+        Interface.suivrePartieOuverte(d);
       }, true);
       // Plan rétractable
       Interface.replierPlan(Interface.planRepliePrecedemment());
@@ -1137,7 +1158,8 @@
       Interface.$('onglet-plan').addEventListener('click', function () { Interface.replierPlan(false); });
       // Liens du sommaire : ouvrent la partie visée et referment toutes les
       // autres. Le lien (ancre) fait ensuite défiler jusqu'à elle : comme les
-      // autres parties sont déjà refermées, la position atteinte est la bonne.
+      // autres parties sont déjà refermées et le plan déjà déplacé, la position
+      // atteinte est la bonne.
       Interface.$('sommaire').addEventListener('click', function (ev) {
         var lien = ev.target.closest('[data-ouvrir]');
         if (!lien) return;
@@ -1147,6 +1169,7 @@
           if (autre !== d) autre.open = false;
         });
         d.open = true;
+        Interface.suivrePartieOuverte(d);
       });
       // Passage téléphone ↔ ordinateur
       window.matchMedia('(min-width: ' + LARGEUR_ORDINATEUR + 'px)').addEventListener('change', function () {

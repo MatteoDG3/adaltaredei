@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'fa1ce355d6bc';
+const VERSION = 'a7f358249bd0';
 const FICHIERS = [
   ['./a-propos.html', '6a649fda0c0c'],
   ['./ceremonial.html', '81a747ebfbf3'],
@@ -60,7 +60,7 @@ const FICHIERS = [
   ['./index.html', '661bc2a8cc41'],
   ['./installer.html', '44c769572d5c'],
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
-  ['./js/app.js', '31db5f1f5abf'],
+  ['./js/app.js', '8682bb0e6318'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/chant-player.js', '1002609c3bcb'],
   ['./js/chants.js', 'a339f24b1f21'],

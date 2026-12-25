@@ -1,7 +1,7 @@
 # Suivi du projet (60 lignes au maximum)
 ## Historique du Cérémonial (terminé)
 - Phases 0 à 6 (10–13/12/2026) : RECAPITULATIF.md ; moteur, interface, outils et messe basse ; chantée ; solennelle sans puis avec évêque ; pontificale au trône sans aspersion ; relecture, fichier unique, README. 119 points « à vérifier » posés et résolus.
-- Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvoi aux sources ; aucune tournure conditionnelle ni renvoi « comme à la messe… » (contrôlé par verifier.js) ; sommaire à une seule partie ouverte.
+- Après la phase 6 (13/12) : pontificale retirée du menu (commentée) ; notes sans renvoi aux sources ; aucune tournure conditionnelle ni renvoi « comme à la messe… » (contrôlé par verifier.js) ; sommaire à une seule partie ouverte. 25/12 : un clic sur un intertitre le place en haut de l’écran (js/app.js, suivrePartieOuverte).
 - Refonte graphique (14/12) : accueil index.html, Cérémonial dans ceremonial.html, DESIGN.md, EB Garamond, thèmes clair/sombre. Site public sur GitHub Pages.
 - 14/12 : instructions réorganisées (CLAUDE.md commun, .claude/rules/ceremonial.md). Ordo du jour sur l’accueil (demande de l’utilisateur) : js/ordo/, css/ordo.css, .claude/rules/ordo.md ; Communicantes et Hanc igitur propres ; V120–V132 résolus le 14/12 (sources/reponses-V120-V132.md).
 
