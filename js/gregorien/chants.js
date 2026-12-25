@@ -2470,6 +2470,71 @@ A(ixi)gnus(hg) De(h)i,(f.) *(,) qui(e) tol(f')lis(g) pec(g')cá(f)ta(d') mun(e)d
     ]
   },
   {
+    ancre: 'messe-defunts',
+    titre: 'Messe des défunts : Kýrie',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 541, livre: 'Liber Usualis, 1961', fichier: 'gregobase-541.gabc' },
+    entete: String.raw`name: Kyrie eleison (in Miss. def.);
+office-part: Kyriale;
+mode: 6;
+annotation: 6.;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 2, gabc: String.raw`KY(ixfg!hi)ri(h)e(hg..) <clear>*(,) e(hvGF'Ef)lé(g)i(f)son.(f.) <i>iij.</i>(::)
+Chri(ixfg!hi)ste(hg..) (,) e(hvGF'Ef)lé(g)i(f)son.(f.) <i>iij.</i>(::)
+Ký(ixfg!hi)ri(h)e(hg..) (,) e(hvGF'Ef)lé(g)i(f)son.(f.) <i>ij.</i>(::)
+Ký(j)ri(f)e(ixf./ji/jkJ'IHG.) <clear>*(,) e(hvGF'Ef)lé(g)i(f)son.(f.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-defunts',
+    titre: 'Messe des défunts : Sanctus et Benedíctus',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 298, livre: 'Liber Usualis, 1961', fichier: 'gregobase-298.gabc' },
+    entete: String.raw`name: Sanctus XVIII;
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & Graduale Romanum, 1961 & The Liber Usualis, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;
+commentary: XIII. s.;`,
+    cle: 'c3',
+    pieces: [
+      { element: 5, gabc: String.raw`SAn(g)ctus,(gf..) *(,) San(g)ctus,(gf..) (,) San(e')ctus(f) Dó(g')mi(g)nus(g') De(g)us(g') Sá(g)ba(f)oth.(g.) (:) Ple(e')ni(f) sunt(g') cae(g)li(g') et(g) ter(g)ra(f.) gló(h')ri(g)a(g') tu(f)a.(e.) (:) Ho(e')sán(f)na(g') in(g) ex(g')cél(f)sis.(g.) (:) Be(e')ne(f)dí(g)ctus(g.) qui(g) ve(g)nit(g') in(f) nó(h')mi(g)ne(f') Dó(g)mi(f)ni.(e.) (:) Ho(c)sán(ef~)na(f') in(f) ex(g)cél(fe~)sis.(ef..) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-defunts',
+    titre: 'Messe des défunts : Agnus Dei',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 2118, livre: 'Liber Usualis, 1961', fichier: 'gregobase-2118.gabc' },
+    entete: String.raw`name: Agnus Dei (in Miss. def.);
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Robert DeVet;`,
+    cle: 'c4',
+    pieces: [
+      { element: 7, gabc: String.raw`A(g')gnus(g) De(gh)i,(h.) (,) * qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) e(i')is(g) ré(h')qui(g)em.(g.) (::) 
+A(g')gnus(g) De(gh)i,(h.) (,) * qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) e(i')is(g) ré(h')qui(g)em.(g.) (::) 
+A(g')gnus(g) De(gh)i,(h.) (,) * qui(h') tol(h)lis(h') pec(g)cá(h)ta(f') mun(g)di :(h.) (,) do(g')na(h) e(i')is(g) ré(h')qui(g)em(g') **() sem(f)pi(h)tér(hg~)nam.(g.) (::)` }
+    ]
+  },
+  {
+    ancre: 'messe-defunts',
+    titre: 'Messe des défunts : Requiéscant in pace',
+    lecture: 'separee',
+    origine: { type: 'gregobase', numero: 823, livre: 'Liber Usualis, 1961', fichier: 'gregobase-823.gabc' },
+    entete: String.raw`name: Requiescant;
+office-part: Kyriale;
+book: Graduale Romanum, 1961 & The Liber Usualis, 1961 & Chants of the Church, 1956;
+transcriber: Andrew Hinkley;`,
+    cle: 'c4',
+    pieces: [
+      { element: 9, gabc: String.raw`RE(g)qui(h)é(h)scant(g') in(h) pa(hg)ce.(g.) (::)` },
+      { element: 10, gabc: String.raw`<sp>R/</sp>. A(g)men.(gh..) (::)` }
+    ]
+  },
+  {
     ancre: 'messe-royale',
     titre: 'Messe royale (Du Mont) : Kýrie',
     ref: 'G06',

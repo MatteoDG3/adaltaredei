@@ -171,11 +171,17 @@
      autres affichages. */
   function rendreElements(chant) {
     /* Chaque intertitre (Kyrie, Gloria…, Ton solennel, Ton simple) ouvre une
-       partie repliable (js/textes.js) */
+       partie repliable (js/textes.js) ; en tête de la partie, ses liens
+       « Écouter » (Kyriale et Chants grégoriens), propres au grégorien si
+       l'intertitre l'est */
     return Textes.enParties(chant.elements, function (el, i) {
       var attributs = ' data-element="' + i + '"' + (el.gregorien ? ' data-gregorien-seul' : '');
       return rendreElement(el).replace(/^<([a-z0-9]+)/, function (t, balise) { return '<' + balise + attributs; });
-    }, 'h2');
+    }, 'h2', false, function (el) {
+      if (typeof ECOUTE_CHANTS === 'undefined') return '';
+      var l = ECOUTE_CHANTS.liensPiece(chant, RUBRIQUE_DE[chant.id].id, el.fr);
+      return l ? lignesEcoute(l, nomCourt(chant) + ', ' + el.fr, 'ecoute-chant ecoute-piece', el.gregorien) : '';
+    });
   }
 
   /* ---------------------------------------------------------------------
@@ -291,15 +297,26 @@
   /* Liens « Écouter » (js/chants/ecoute.js) : simples liens vers les
      plateformes, ouverts dans un nouvel onglet, sans adresse de provenance ;
      le site ne contacte aucune d'elles */
+  /* Une ligne de liens : « Écouter sur » les plateformes qui ont un
+     enregistrement choisi, « Rechercher sur » les autres, chaque groupe dans
+     l'ordre des plateformes */
+  function lignesEcoute(liens, nom, classe, gregorienSeul) {
+    function groupe(precis) {
+      var l = liens.filter(function (x) { return x.precis === precis; });
+      if (!l.length) return '';
+      return '<span class="groupe-ecoute"><span class="titre-ecoute">' + (precis ? 'Écouter sur' : 'Rechercher sur') + '</span> ' +
+        l.map(function (x) {
+          var action = (precis ? 'Écouter « ' : 'Rechercher « ') + nom + ' » sur ';
+          return '<a href="' + echapper(x.href) + '" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"' +
+            ' aria-label="' + echapper(action + x.nom) + ' (nouvel onglet)">' + echapper(x.nom) + '</a>';
+        }).join('<span class="separateur-ecoute" aria-hidden="true"> · </span>') + '</span>';
+    }
+    return '<p class="' + classe + '"' + (gregorienSeul ? ' data-gregorien-seul' : '') + '>' + groupe(true) + groupe(false) + '</p>';
+  }
+
   function rendreEcoute(c) {
     if (typeof ECOUTE_CHANTS === 'undefined') return '';
-    var nom = nomCourt(c);
-    return '<p class="ecoute-chant"><span class="titre-ecoute">Écouter</span> ' +
-      ECOUTE_CHANTS.liens(c, RUBRIQUE_DE[c.id].id).map(function (l) {
-        var action = l.precis ? 'Écouter « ' + nom + ' » sur ' : 'Chercher « ' + nom + ' » sur ';
-        return '<a href="' + echapper(l.href) + '" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"' +
-          ' aria-label="' + echapper(action + l.nom) + ' (nouvel onglet)">' + echapper(l.nom) + '</a>';
-      }).join('<span class="separateur-ecoute" aria-hidden="true"> · </span>') + '</p>';
+    return lignesEcoute(ECOUTE_CHANTS.liens(c, RUBRIQUE_DE[c.id].id), nomCourt(c), 'ecoute-chant');
   }
 
   function lienVoisin(c, sens, classe) {

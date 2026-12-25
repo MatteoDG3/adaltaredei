@@ -204,6 +204,15 @@ module.exports = function (erreur, avertir) {
       if (nbLiens !== ((ctx.ECOUTE_CHANTS || {}).PLATEFORMES || []).length || !nbLiens) erreur('Chants : ' + c.id + ' : liens « Écouter » absents ou incomplets');
       // Chaque intertitre ouvre une partie repliable, ouverte au départ
       var nbIntertitres = c.elements.filter(function (e) { return e.type === 'intertitre'; }).length;
+      // Kyriale et Chants grégoriens : une ligne « Écouter » par pièce (intertitre), quatre liens chacune
+      var pieces = html.match(/<p class="ecoute-chant ecoute-piece"[^>]*>[\s\S]*?<\/p>/g) || [];
+      var attendues = r.id === 'kyriale' || r.id === 'chants-gregoriens' ? nbIntertitres : 0;
+      if (pieces.length !== attendues) erreur('Chants : ' + c.id + ' : ' + pieces.length + ' ligne(s) « Écouter » de pièce, ' + attendues + ' attendue(s)');
+      pieces.forEach(function (p) {
+        if ((p.match(/<a href="https:\/\/[^"]+" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"/g) || []).length !== ((ctx.ECOUTE_CHANTS || {}).PLATEFORMES || []).length) {
+          erreur('Chants : ' + c.id + ' : ligne « Écouter » d’une pièce incomplète');
+        }
+      });
       if ((html.match(/<details class="partie-texte[^"]*" open/g) || []).length !== nbIntertitres) erreur('Chants : ' + c.id + ' : une partie repliable par intertitre');
       if (releve(html, /<article class="partie-missel chant" data-chant="([^"]+)"/g) !== c.id || element('vue-chant').hidden) {
         erreur('Chants : l’ancre #' + c.id + ' n’affiche pas ce chant seul');
@@ -368,6 +377,21 @@ module.exports = function (erreur, avertir) {
       Object.keys(E.PRECIS[id]).forEach(function (pl) {
         if (!FORMES[pl]) erreur('Chants : ' + id + ' : plateforme inconnue « ' + pl + ' »');
         else if (!FORMES[pl].test(E.PRECIS[id][pl])) erreur('Chants : ' + id + ' : adresse ' + pl + ' de forme inattendue « ' + E.PRECIS[id][pl] + ' »');
+      });
+    });
+    /* Pièces : « <id>#<intertitre> » d'un chant du Kyriale ou des Chants grégoriens */
+    var intertitres = {};
+    CHANTS.forEach(function (r) {
+      if (r.id !== 'kyriale' && r.id !== 'chants-gregoriens') return;
+      (r.chants || []).forEach(function (c) {
+        c.elements.forEach(function (e) { if (e.type === 'intertitre') intertitres[c.id + '#' + e.fr] = true; });
+      });
+    });
+    Object.keys(E.PIECES || {}).forEach(function (cle) {
+      if (!intertitres[cle]) { erreur('Chants : enregistrement choisi pour une pièce inconnue « ' + cle + ' »'); return; }
+      Object.keys(E.PIECES[cle]).forEach(function (pl) {
+        if (!FORMES[pl]) erreur('Chants : ' + cle + ' : plateforme inconnue « ' + pl + ' »');
+        else if (!FORMES[pl].test(E.PIECES[cle][pl])) erreur('Chants : ' + cle + ' : adresse ' + pl + ' de forme inattendue « ' + E.PIECES[cle][pl] + ' »');
       });
     });
     Object.keys(tous).forEach(function (id) {

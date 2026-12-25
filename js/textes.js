@@ -136,6 +136,8 @@ var Textes = (function () {
        rendreUn   function (el, i) : HTML d'un élément, avec ses attributs
        balise     balise du titre de partie (h2, h4…)
        repliees   true : parties repliées au départ (Prières)
+       apresTitre facultatif, function (intertitre, i) : HTML placé en tête
+                  de la partie (liens « Écouter » d'une pièce, Chants)
      La partie porte le numéro de son intertitre (data-element) et, s'il en
      a une, son ancre (data-ancre : ancienne adresse d'une page réunie à
      une autre, rosaire). Intertitre propre au grégorien (gregorien: true) :
@@ -144,7 +146,7 @@ var Textes = (function () {
      partie-gregorienne : hors de cet affichage, son titre est masqué et
      elle reste ouverte (ouvrirParties), car son texte se lit partout.
      --------------------------------------------------------------------- */
-  function enParties(elements, rendreUn, balise, repliees) {
+  function enParties(elements, rendreUn, balise, repliees, apresTitre) {
     var html = '', ouverte = false;
     elements.forEach(function (el, i) {
       if (el.type !== 'intertitre') { html += rendreUn(el, i); return; }
@@ -156,7 +158,7 @@ var Textes = (function () {
         ' data-element="' + i + '"' + (toutGregorien ? ' data-gregorien-seul' : '') +
         (el.ancre ? ' data-ancre="' + echapper(el.ancre) + '"' : '') + '>' +
         '<summary><' + balise + ' class="titre-partie-texte">' + echapper(el.fr) + '</' + balise + '></summary>' +
-        '<div class="corps-partie-texte">';
+        '<div class="corps-partie-texte">' + (apresTitre ? apresTitre(el, i) : '');
       ouverte = true;
     });
     return html + (ouverte ? '</div></details>' : '');

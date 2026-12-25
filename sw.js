@@ -30,14 +30,14 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '83fb4d660ead';
+const VERSION = 'f28367b7cdbf';
 const FICHIERS = [
   ['./a-propos.html', '6a649fda0c0c'],
   ['./ceremonial.html', '81a747ebfbf3'],
   ['./chants.html', '1300db33fed0'],
   ['./css/accueil.css', 'f46af8c319d3'],
   ['./css/ceremonial.css', '107e2ffb1c3d'],
-  ['./css/chants.css', 'f3822789970c'],
+  ['./css/chants.css', 'a2eb5fdd9fba'],
   ['./css/commun.css', 'ae118133d7d2'],
   ['./css/gregorien.css', '9b69e9415f94'],
   ['./css/imprimer.css', '8085eca45981'],
@@ -63,12 +63,12 @@ const FICHIERS = [
   ['./js/app.js', '31db5f1f5abf'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/chant-player.js', '1002609c3bcb'],
-  ['./js/chants.js', 'df3bfbc47b7d'],
+  ['./js/chants.js', 'a339f24b1f21'],
   ['./js/chants/autres.js', '52602b18df26'],
   ['./js/chants/chants.js', 'c7aa05f54d26'],
-  ['./js/chants/ecoute.js', 'bd688ddcf867'],
+  ['./js/chants/ecoute.js', 'a0391b7f1e77'],
   ['./js/chants/gregoriens.js', 'd101311c026e'],
-  ['./js/chants/kyriale.js', 'b4bdbab383be'],
+  ['./js/chants/kyriale.js', '1296de12abdd'],
   ['./js/chants/paroles.js', 'f6e0663274d6'],
   ['./js/donnees-missel/conclusions.js', '9af893a6e2a5'],
   ['./js/donnees-missel/ordinaire.js', '7db9bdd2cdd9'],
@@ -99,7 +99,7 @@ const FICHIERS = [
   ['./js/favoris-recherche.js', '7cb296d13f1f'],
   ['./js/fiche-messe.js', 'b5ae0d382e1e'],
   ['./js/gregorien.js', '9c3229aea953'],
-  ['./js/gregorien/chants.js', 'cea4855eb3f2'],
+  ['./js/gregorien/chants.js', '7cdae2db6a92'],
   ['./js/gregorien/missel.js', '57df17e66814'],
   ['./js/gregorien/prieres.js', '01817d0b6b30'],
   ['./js/imprimer.js', '71be4ebd744a'],
@@ -127,7 +127,7 @@ const FICHIERS = [
   ['./js/reponses-derouler.js', '023c70d87c35'],
   ['./js/reponses-exercice.js', 'c6a1ca6cb79d'],
   ['./js/reponses.js', '02f51a429f75'],
-  ['./js/textes.js', 'e431d26ff5a4'],
+  ['./js/textes.js', '32d235a707da'],
   ['./js/theme.js', 'd900ddbbe55c'],
   ['./manifest.webmanifest', '3de022dce6a8'],
   ['./missel.html', '1e9fa2bf4a5d'],

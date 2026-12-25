@@ -162,6 +162,10 @@
 /* Cible tactile agrandie par un remplissage qui ne change pas la hauteur des
    lignes ; un nom de plateforme ne se coupe pas */
 .ecoute-chant a { padding: 0.6em 0; white-space: nowrap; }
+/* « Écouter sur » puis « Rechercher sur » : deux groupes, le second à la
+   suite du premier ou à la ligne ; ligne d'une pièce, en tête de sa partie */
+.groupe-ecoute { margin-right: var(--espace-3); }
+.ecoute-piece { margin: 0 0 var(--espace-3); }
 .etoile-favori { color: var(--rouge); font-variant-caps: normal; }
 
 

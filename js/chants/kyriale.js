@@ -16,7 +16,7 @@
 var CHANTS_KYRIALE = {
   id: 'kyriale',
   fr: 'Kyriale',
-  description: 'L’aspersion, les dix-huit messes, les Credo, les chants ad libitum et la Messe royale de Du Mont.',
+  description: 'L’aspersion, les dix-huit messes, les Credo, les chants ad libitum, la messe des défunts et la Messe royale de Du Mont.',
   chants: [
 
     /* ========================== ASPERSION ========================== */
@@ -981,6 +981,31 @@ var CHANTS_KYRIALE = {
         { type: 'rubrique', niveau: 'rubrique',
           fr: 'Les chants d’une messe peuvent se prendre avec ceux d’une autre, sauf aux messes fériales ; pour une plus grande solennité, on peut aussi employer un ou plusieurs des chants *ad libitum*.' },
         { type: 'texte', missel: ['agnus-dei'] }
+      ]
+    },
+
+    /* ======================= MESSE DES DÉFUNTS ======================= */
+
+    {
+      id: 'messe-defunts',
+      groupe: 'Messe des défunts',
+      la: 'Missa pro defúnctis',
+      fr: 'Messe des défunts',
+      usage: 'Messes des morts',
+      elements: [
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Ni *Glória* ni *Credo*. À l’*Agnus Dei*, on dit *dona eis réquiem*, et la troisième fois *dona eis réquiem sempitérnam*. *Requiéscant in pace* remplace *Ite, missa est*.' },
+        { type: 'intertitre', fr: 'Kyrie' },
+        { type: 'texte', missel: ['kyrie-1', 'kyrie-2', 'kyrie-3', 'kyrie-4', 'kyrie-5', 'kyrie-6', 'kyrie-7', 'kyrie-8', 'kyrie-9'] },
+        { type: 'intertitre', fr: 'Sanctus et Benedictus' },
+        { type: 'rubrique', niveau: 'rubrique',
+          fr: 'Chantés en grégorien, le Sanctus et le Benedictus se chantent à la suite, sans interruption (instruction *De musica sacra*, 1958).' },
+        { type: 'texte', missel: ['sanctus'] },
+        { type: 'intertitre', fr: 'Agnus Dei' },
+        { type: 'texte', missel: ['agnus-dei-defunts'] },
+        { type: 'intertitre', fr: 'Requiéscant in pace' },
+        { type: 'texte', missel: ['requiescant'] },
+        { type: 'texte', missel: ['amen-requiescant'] }
       ]
     },
 
