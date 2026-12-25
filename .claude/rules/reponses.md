@@ -27,7 +27,6 @@ Réalisée le 24/12/2026 en quatre étapes : mode « Lire » ; mode « S'exercer
 ## Source unique
 
 - Le Missel est la seule source : `MISSEL_ORDINAIRE` (`js/donnees-missel/ordinaire.js`) et `MISSEL_CONCLUSIONS` (`conclusions.js`, pour l'*Amen* des oraisons). Aucun texte liturgique dans `js/reponses.js`, `js/reponses-exercice.js`, `js/reponses-derouler.js` ni `reponses.html` : une correction se fait dans le Missel.
-- Les réponses du Cérémonial (`js/donnees/commun.js`) sont une autre liste, que la page ne lit pas. Leurs écarts avec le Missel sont tranchés par l'utilisateur.
 
 ## Choix
 
