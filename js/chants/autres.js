@@ -103,6 +103,14 @@ var CHANTS_AUTRES = {
       ]
     },
     {
+      id: 'chanson-joyeuse-de-noel',
+      groupe: 'Noël',
+      fr: 'Chanson joyeuse de Noël',
+      elements: [
+        { type: 'partition', piece: 'chanson-joyeuse-de-noel' }
+      ]
+    },
+    {
       id: 'iesu-salvator-mundi',
       groupe: 'Saint Nom de Jésus',
       la: 'Iesu, Salvátor mundi',

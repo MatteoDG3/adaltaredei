@@ -111,6 +111,16 @@ var PAROLES_CHANTS = {
     { numero: 3, fr: 'Plein d’une foi profonde,\nLe monde est à genoux !\nFrêle Majesté blonde,\nÉtends les mains sur nous.\nÔ Jésus tout petit, Le monde entier T’acclame\nDans l’adorable nuit.' }
   ],
 
+  'chanson-joyeuse-de-noel': [
+    { numero: 1, fr: 'Le petit Jésus,\nSauveur adorable,\nLa nuit de Noël,\nNaquit dans l’étable ;\nDes bergers vinrent bientôt\nL’adorer dans son berceau,\nEt l’on vit trois mages\nOffrir pour hommages\nLa myrrhe, l’or et l’encens,\nAh ! quels beaux présents !\nCar Jésus, à leurs yeux,\nEst vraiment le roi des cieux !' },
+    { titre: 'Refrain', fr: 'Les chœurs angéliques\nOnt chanté Noël !\nMêlons nos cantiques\nAux accents du ciel !\nNoël ! Noël ! Noël !\nChantons tous Noël !\nNoël ! Noël !\nChantons tous Noël !' },
+    { fr: 'Le Dieu tout aimable\nEst né dans l’étable.\nGracieux et beau,\nGracieux et beau !\nSur la paille humide,\nCharmant et candide\nComme un doux agneau,\nComme un doux agneau.' },
+    { numero: 2, fr: 'Le petit Jésus\nDisait le rosaire,\nPenché sur le cœur\nDe sa tendre mère ;\nC’est lui qui fit le Pater,\nLe divin Pater noster,\nEt sa voix bénie,\nSaluant Marie,\nDisait : Ave Maria,\nEt puis Gloria.\nIl faut donc chaque jour\nImiter ce Dieu d’amour.' },
+    { titre: 'Refrain', fr: 'Les chœurs angéliques\nOnt chanté Noël !\nMêlons nos cantiques\nAux accents du ciel !\nNoël ! Noël ! Noël !\nChantons tous Noël !\nNoël ! Noël !\nChantons tous Noël !' },
+    { fr: 'Allons, ma pauvre âme,\nQue l’amour t’enflamme,\nEt ne pleure plus,\nEt ne pleure plus !\nMarie est ta mère,\nEt ton nouveau père\nS’appelle Jésus,\nS’appelle Jésus.' },
+    { titre: 'Refrain', fr: 'Les chœurs angéliques\nOnt chanté Noël !\nMêlons nos cantiques\nAux accents du ciel !\nNoël ! Noël ! Noël !\nChantons tous Noël !\nNoël ! Noël !\nChantons tous Noël !' }
+  ],
+
   'iesu-salvator-mundi': [
     { la: 'Iesu, Salvátor mundi,\ntuis fámulis súbveni,\nquos pretióso sánguine redemísti.',
       fr: 'Jésus, Sauveur du monde,\nsecourez vos serviteurs,\nque vous avez rachetés par votre précieux sang.' }

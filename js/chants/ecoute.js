@@ -77,7 +77,8 @@ var ECOUTE_CHANTS = (function () {
     'chercher-avec-toi-marie': 'Gianadda',
     'dieu-eternel-et-bon': 'Bebenek',
     'mon-chant-d-aujourd-hui': 'Fromant',
-    'j-espere-en-silence': 'Scernovicz'
+    'j-espere-en-silence': 'Scernovicz',
+    'chanson-joyeuse-de-noel': 'Gevaert'
   };
 
   /* Enregistrements vérifiés : même chant, même mélodie que la partition du
