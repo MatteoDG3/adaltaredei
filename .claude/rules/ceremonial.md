@@ -52,7 +52,7 @@ La dernière sélection est mémorisée (`localStorage`, dans un `try/catch`).
 - La fiche du rôle choisi (voir ci-dessous).
 - La vue d'ensemble : pour chaque moment, ce que fait chaque rôle au même instant (tableau sur ordinateur, liste par moment sur téléphone), construite à partir des mêmes données que les fiches.
 - Le plan du chœur pour l'étape choisie.
-- Le glossaire, accessible depuis chaque terme souligné.
+- Le glossaire : tout mot qui y a une entrée est un lien, partout dans les fiches, la vue d'ensemble et les définitions ; un clic ouvre sa définition dans une fenêtre (demande de l'utilisateur, 28/12). Liens posés par `lierGlossaire` (`js/app.js`), au singulier comme au pluriel, sans balise à écrire ; `[[cle|texte]]` ne sert plus qu'à une tournure inhabituelle. Dans `commun.js`, `mots` donne les tournures d'un terme (« aspersoir » pour le goupillon, « incline la tête »), `sauf` celles qui le contiennent sans le désigner (« canon pontifical ») ; contrôlé. Le texte latin dit par le célébrant et les noms de fonction ne sont pas liés.
 - Un bouton « Imprimer » (`js/fiche-messe.js`, règles : `.claude/rules/impression.md`) : la fiche pour la messe, une feuille A4 recto verso par fonction ; la fiche détaillée, parties au choix ; la vue d'ensemble.
 
 ## Contenu d'une fiche, dans cet ordre

@@ -30,7 +30,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'e64c86687dc9';
+const VERSION = 'e85e47230b4f';
 const FICHIERS = [
   ['./a-propos.html', '6a649fda0c0c'],
   ['./ceremonial.html', '81a747ebfbf3'],
@@ -60,7 +60,7 @@ const FICHIERS = [
   ['./index.html', '661bc2a8cc41'],
   ['./installer.html', '44c769572d5c'],
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
-  ['./js/app.js', '8682bb0e6318'],
+  ['./js/app.js', '255287200c88'],
   ['./js/application.js', '202fdd32a9b3'],
   ['./js/chant-player.js', '1002609c3bcb'],
   ['./js/chants.js', 'a339f24b1f21'],
@@ -89,9 +89,9 @@ const FICHIERS = [
   ['./js/donnees-missel/propre-votives.js', 'f71c9f1a49a3'],
   ['./js/donnees-missel/propre.js', 'f251f7720c5b'],
   ['./js/donnees/aspersion.js', 'cb8ff18ad379'],
-  ['./js/donnees/basse.js', 'a22695bfb8cd'],
+  ['./js/donnees/basse.js', '84c1cfa82c83'],
   ['./js/donnees/chantee.js', 'ecf700be2ac6'],
-  ['./js/donnees/commun.js', '150b5ada6c98'],
+  ['./js/donnees/commun.js', '6538d569e67c'],
   ['./js/donnees/pontificale.js', '9961a2602097'],
   ['./js/donnees/solennelle.js', '57d7f7e46688'],
   ['./js/envoi.js', '0f1794605ac7'],

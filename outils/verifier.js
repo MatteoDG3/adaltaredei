@@ -203,6 +203,18 @@ Object.keys(C.positions).forEach(function (p) {
   if (typeof pos.x !== 'number' || typeof pos.y !== 'number' || pos.x < 0 || pos.x > 400 || pos.y < 0 || pos.y > 520) erreur('Position « ' + p + ' » : coordonnées hors du plan');
 });
 verifierTextes(C.glossaire, 'Glossaire');
+/* Liens automatiques du glossaire (js/app.js, lierGlossaire) : chaque
+   tournure mène à son terme, seule comme au milieu d'une phrase */
+Object.keys(C.glossaire).forEach(function (cle) {
+  var g = C.glossaire[cle], ou = 'Glossaire, ' + cle;
+  (g.mots || [g.terme]).forEach(function (mot) {
+    if (Rendu.formater('Voir ' + mot + ', ici.').indexOf('data-terme="' + cle + '"') === -1) erreur(ou + ' : « ' + mot + ' » ne mène pas à ce terme');
+  });
+  (g.sauf || []).forEach(function (mot) {
+    if (Rendu.formater('Voir ' + mot + ', ici.').indexOf('data-terme="' + cle + '"') !== -1) erreur(ou + ' : « ' + mot + ' » (sauf) mène à ce terme');
+  });
+  if (Rendu.terme(cle).indexOf('data-terme="' + cle + '"') !== -1) erreur(ou + ' : la définition renvoie à elle-même');
+});
 verifierTextes(C.parties, 'Parties');
 
 Object.keys(TYPES).forEach(function (t) {
@@ -432,6 +444,7 @@ function controlerConditions(f, etat, lieu) {
 function controlerHtml(html, lieu) {
   if (!html || html.length < 50) erreur(lieu + ' : contenu vide');
   if (/\[\[|\]\]/.test(html)) erreur(lieu + ' : lien de glossaire non transformé');
+  if (/<a [^>]*>(?:(?!<\/a>).)*<a /.test(html)) erreur(lieu + ' : lien dans un lien');
   if (/undefined|\bnull\b|NaN/.test(html)) erreur(lieu + ' : « undefined », « null » ou « NaN » dans la page');
 }
 

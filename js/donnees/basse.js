@@ -435,7 +435,7 @@ DONNEES_TYPES.basse = {
     'servant': {
       resume: 'Le servant de messe basse répond au célébrant au nom des fidèles, transporte le missel, présente les burettes et l’eau du lavabo, sonne la clochette et aide à la communion. Un seul servant est ce que suppose la rubrique de la messe basse.',
       vetements: 'Soutane et [[surplis]].',
-      objets: 'Aucun en entrant. Il trouve à la [[credence|crédence]] les [[burettes]], le bassin du lavabo, le [[manuterge]], la [[clochette]] et la [[plateau-communion|plateau de communion]].',
+      objets: 'Aucun en entrant. Il trouve à la [[credence|crédence]] les [[burettes]], le bassin du lavabo, le [[manuterge]], la [[clochette]] et le [[plateau-communion|plateau de communion]].',
       placeDebut: 'Sacristie, près de la porte, devant le célébrant.',
       attention: [
         'Règle de place : il se tient toujours du côté opposé au missel — côté Évangile jusqu’à l’épître, côté Épître de l’évangile aux ablutions, côté Évangile ensuite.',

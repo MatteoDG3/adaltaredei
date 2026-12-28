@@ -495,16 +495,68 @@
 
   /* Transforme le balisage des données en HTML :
      *latin* → italique ; [[cle]] ou [[cle|texte]] → lien vers le glossaire. */
-  function formater(texte) {
+  function lienTerme(cle, mot) {
+    return '<a href="#glossaire-' + cle + '" class="terme" data-terme="' + cle + '">' + mot + '</a>';
+  }
+  function baliser(texte) {
     var s = echapper(texte);
     s = s.replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, function (tout, cle, affiche) {
       var entree = DONNEES_COMMUN.glossaire[cle];
       if (!entree) return affiche || cle;
       var mot = affiche || (entree.terme.charAt(0).toLowerCase() + entree.terme.slice(1));
-      return '<a href="#glossaire-' + cle + '" class="terme" data-terme="' + cle + '">' + mot + '</a>';
+      return lienTerme(cle, mot);
     });
     s = s.replace(/\*([^*]+)\*/g, '<i lang="la">$1</i>');
     return typographie(s);
+  }
+
+  /* Mots du glossaire : chaque terme écrit dans un texte devient un lien,
+     au singulier comme au pluriel. Le motif, calculé une fois, met les
+     tournures les plus longues d'abord (« canon d'autel » avant « canon »). */
+  var LETTRE = 'A-Za-zÀ-ÖØ-öø-ÿŒœ';
+  var motifGlossaire = null;   // { tous, termes: [{ cle, motif }] }
+  function motifDe(mot) {
+    return mot.split(' ').map(function (m) { return m + '[sx]?'; }).join('\\s+');
+  }
+  function preparerGlossaire() {
+    var formes = [];
+    Object.keys(DONNEES_COMMUN.glossaire).forEach(function (cle) {
+      var g = DONNEES_COMMUN.glossaire[cle];
+      (g.mots || [g.terme]).forEach(function (m) { formes.push({ cle: cle, mot: m }); });
+      (g.sauf || []).forEach(function (m) { formes.push({ cle: null, mot: m }); });
+    });
+    formes.sort(function (a, b) { return b.mot.length - a.mot.length; });
+    motifGlossaire = {
+      tous: new RegExp('(^|[^-' + LETTRE + '])(' + formes.map(function (f) { return motifDe(f.mot); }).join('|') + ')(?![-' + LETTRE + '])', 'gi'),
+      termes: formes.map(function (f) { return { cle: f.cle, motif: new RegExp('^' + motifDe(f.mot) + '$', 'i') }; })
+    };
+  }
+  function cleDuTerme(mot) {
+    var trouve = motifGlossaire.termes.filter(function (t) { return t.motif.test(mot); })[0];
+    return trouve ? trouve.cle : null;
+  }
+  /* html : texte déjà balisé. Un lien existant et le latin en italique
+     restent tels quels, sauf un terme latin entier (« in plano »).
+     sauf : terme à ne pas lier (celui dont on lit la définition). */
+  function lierGlossaire(html, sauf) {
+    if (!motifGlossaire) preparerGlossaire();
+    return html.split(/(<a [^>]*>.*?<\/a>|<i [^>]*>.*?<\/i>)/).map(function (morceau, i) {
+      var cle;
+      if (i % 2) {
+        cle = /^<i /.test(morceau) && cleDuTerme(morceau.replace(/<[^>]*>/g, ''));
+        return cle && cle !== sauf ? lienTerme(cle, morceau) : morceau;
+      }
+      return morceau.replace(motifGlossaire.tous, function (tout, avant, mot) {
+        cle = cleDuTerme(mot);
+        return cle && cle !== sauf ? avant + lienTerme(cle, mot) : tout;
+      });
+    }).join('');
+  }
+  var dejaFormates = {};   // les mêmes phrases reviennent d'une fiche à l'autre
+  function formater(texte, sauf) {
+    var memoire = (sauf || '') + '|' + texte;
+    if (!dejaFormates.hasOwnProperty(memoire)) dejaFormates[memoire] = lierGlossaire(baliser(texte), sauf);
+    return dejaFormates[memoire];
   }
 
   /* Typographie française (affichage seulement) : espace fine insécable
@@ -560,8 +612,8 @@
       h += '<p class="geste">' + formater(a.action) + '</p>';
       var meta = [];
       if (a.position) meta.push('<span class="champ">Position</span> ' + formater(nomPosition(a.position)));
-      if (a.texte) meta.push('<span class="champ">Texte</span> <i lang="la" class="texte-dit">' + formater(a.texte) + '</i>');
-      if (a.voix) meta.push('<span class="champ">Voix</span> ' + echapper(DONNEES_COMMUN.voix[a.voix] || a.voix));
+      if (a.texte) meta.push('<span class="champ">Texte</span> <i lang="la" class="texte-dit">' + baliser(a.texte) + '</i>');
+      if (a.voix) meta.push('<span class="champ">Voix</span> ' + formater(DONNEES_COMMUN.voix[a.voix] || a.voix));
       if (a.livre) meta.push('<span class="champ">Livre</span> ' + formater(a.livre));
       if (meta.length) h += '<p class="meta">' + meta.join('<span class="sep"> · </span>') + '</p>';
       if (a.note) h += '<p class="note">' + formater(a.note) + '</p>';
@@ -751,7 +803,7 @@
       var h = '<h2 id="titre-fenetre">Glossaire</h2><dl class="glossaire">';
       cles.forEach(function (c) {
         var g = DONNEES_COMMUN.glossaire[c];
-        h += '<dt id="glossaire-' + c + '">' + echapper(g.terme) + '</dt><dd>' + formater(g.definition) + '</dd>';
+        h += '<dt id="glossaire-' + c + '">' + echapper(g.terme) + '</dt><dd>' + formater(g.definition, c) + '</dd>';
       });
       return h + '</dl>';
     },
@@ -760,7 +812,7 @@
     terme: function (cle) {
       var g = DONNEES_COMMUN.glossaire[cle];
       if (!g) return '<p>Terme inconnu.</p>';
-      return '<h2 id="titre-fenetre">' + echapper(g.terme) + '</h2><p>' + formater(g.definition) + '</p>' +
+      return '<h2 id="titre-fenetre">' + echapper(g.terme) + '</h2><p>' + formater(g.definition, cle) + '</p>' +
         '<p><button type="button" class="bouton-lien" data-action="glossaire-complet">Voir tout le glossaire</button></p>';
     }
   };
@@ -843,7 +895,7 @@
       var zone = Interface.$('zone-facultatives');
       zone.innerHTML = Object.keys(PARTIES_FACULTATIVES).map(function (f) {
         return '<label class="case" data-facultative="' + f + '"><input type="checkbox" value="' + f + '"> ' +
-          formater(PARTIES_FACULTATIVES[f].libelle) + '</label>';
+          baliser(PARTIES_FACULTATIVES[f].libelle) + '</label>';
       }).join('');
     },
 
