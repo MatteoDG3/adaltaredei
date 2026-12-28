@@ -2,7 +2,7 @@
 
 Site public pour apprendre et enseigner la messe tridentine selon le Missel romain de 1962. Il s’adresse aux fidèles, aux servants, aux cérémoniaires, aux séminaristes et aux prêtres.
 
-En ligne : https://matteodg3.github.io/adaltaredei/
+En ligne : https://adaltaredei.fr/
 
 Le site est statique et fonctionne hors ligne : aucun serveur, aucune connexion, aucune ressource venue d’Internet (la police EB Garamond est intégrée).
 
@@ -55,7 +55,7 @@ Chaque page de contenu a un bouton « Imprimer » : on coche ce qu’on veut (pa
 
 ## Ouvrir le site
 
-- **En ligne** : https://matteodg3.github.io/adaltaredei/
+- **En ligne** : https://adaltaredei.fr/
 - **Sur ordinateur, depuis le dépôt** : double-cliquer sur `index.html` (accueil), `ceremonial.html` (le Cérémonial), `missel.html` (le Missel), `prieres.html` (les Prières) ou `chants.html` (les Chants).
 - **Sur téléphone, hors ligne** : copier `dist/messe-tridentine.html` (tout le Cérémonial), `dist/missel.html` (tout le Missel), `dist/prieres.html` (les Prières) ou `dist/chants.html` (les Chants) sur le téléphone et l’ouvrir avec un navigateur.
   - Sur Android, utiliser Chrome ou Firefox.
@@ -146,7 +146,7 @@ La marche à suivre est dans `DESIGN.md` (section « Ajouter une section ») : u
 
 ## Publication
 
-Le site est publié par GitHub Pages à partir de la branche `main` de ce dépôt : tout ce qui est poussé sur `main` est mis en ligne. Avant de pousser, lancer `node outils/verifier.js` et, après une correction du Cérémonial, `node outils/assembler.js`.
+Le site est publié par GitHub Pages à partir de la branche `main` de ce dépôt : tout ce qui est poussé sur `main` est mis en ligne. Le fichier `CNAME` contient le nom de domaine du site : ne pas le supprimer. Avant de pousser, lancer `node outils/verifier.js` et, après une correction du Cérémonial, `node outils/assembler.js`.
 
 Compteur d’installations, propositions de chants (`proposer.html`) et signalements de problèmes (`signaler.html`) : le site envoie ces trois seules choses à un tableur Google de l’auteur du site, par `js/envoi.js`, seul fichier qui contacte un autre hôte. Le script du tableur est `outils/tableur-google.gs` (mise en service décrite en tête du fichier) ; son adresse `/exec` se renseigne dans `ADRESSE_TABLEUR` de `js/envoi.js`. Vide, rien n’est envoyé.
 

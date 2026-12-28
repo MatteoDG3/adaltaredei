@@ -53,7 +53,7 @@ Le site est aussi une application web installable depuis le navigateur (sans mag
 2. Hors ligne complet : après une seule visite de n'importe quelle page publique, toutes les pages publiques et tous leurs fichiers sont sur l'appareil.
 3. Jamais deux versions mêlées : une page utilise les fichiers d'une seule version, du premier au dernier.
 4. Rien d'autre que le site : `sw.js` et `js/application.js` ne contactent que le site lui-même, pour ses propres fichiers. Seule exception, accordée par l'utilisateur le 22/12/2026 : `js/envoi.js` (section « Compteur, propositions et signalements »).
-5. L'origine `matteodg3.github.io` est partagée avec d'autres projets : portée `./`, caches nommés `adaltaredei-…`, `id` du manifeste absolu `/adaltaredei/`.
+5. Adresse du site : `https://adaltaredei.fr/` depuis le 28/12/2026 (fichier `CNAME`, à ne jamais supprimer), à la racine du domaine ; l'ancienne, `matteodg3.github.io/adaltaredei/`, y renvoie. Adresses toujours relatives, portée `./`, caches nommés `adaltaredei-…`. L'`id` du manifeste reste `/adaltaredei/` : c'est l'identité des applications installées, à ne pas changer. Une copie hors ligne prise à l'ancienne adresse ne se met plus à jour (essai du 28/12) : réinstaller depuis la nouvelle.
 
 ## Stratégie de cache
 
@@ -145,7 +145,7 @@ Demande de l'utilisateur du 22/12/2026 : compter les installations, sans rien re
 
 ## Liste de contrôle sur appareil
 
-À faire après chaque publication qui touche l'application, sur https://matteodg3.github.io/adaltaredei/. Cocher ici ou dans le compte rendu ; toute différence constatée devient une correction ou un point P….
+À faire après chaque publication qui touche l'application, sur https://adaltaredei.fr/. Cocher ici ou dans le compte rendu ; toute différence constatée devient une correction ou un point P….
 
 Avant tout : attendre une dizaine de minutes après la publication (cache de GitHub Pages). Une installation lancée trop tôt peut échouer sur une empreinte, sans dommage : l'ancienne version reste en service et la vérification suivante réessaie.
 

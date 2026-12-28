@@ -4,8 +4,8 @@
    Lancer depuis le dossier du projet :   node outils/serveur.js
    (option : --port 8081). Arrêt : Ctrl+C.
 
-   Sert la racine du dépôt sous http://localhost:8080/adaltaredei/, le même
-   sous-chemin qu'en ligne (GitHub Pages), pour tester le service worker,
+   Sert la racine du dépôt sous http://localhost:8080/adaltaredei/, dans un
+   sous-chemin (en ligne, le site est à la racine), pour tester le service worker,
    le manifeste et le mode hors ligne. Il imite GitHub Pages :
      - écoute sur 127.0.0.1 seulement (invisible depuis le réseau) ;
      - types MIME corrects, dont application/manifest+json ;
