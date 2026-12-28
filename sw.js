@@ -30,9 +30,9 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'e85e47230b4f';
+const VERSION = '4af84a1ad3bd';
 const FICHIERS = [
-  ['./a-propos.html', '6a649fda0c0c'],
+  ['./a-propos.html', 'db46366094d7'],
   ['./ceremonial.html', '81a747ebfbf3'],
   ['./chants.html', '1300db33fed0'],
   ['./css/accueil.css', 'f46af8c319d3'],
