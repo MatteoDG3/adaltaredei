@@ -61,7 +61,10 @@ var LecteurPolyphonique = (function () {
   /* ---------------------------------------------------------------------
      Réglages
      --------------------------------------------------------------------- */
-  var VOLUME = 0.9;             // volume général, partagé entre les voix : au-dessous de 1, sans saturation
+  // Ordinateur : pointeur principal précis (souris, pavé tactile) ; ses enceintes
+  // sont plus fortes que le haut-parleur d'un téléphone ou d'une tablette
+  var ORDINATEUR = !!window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var VOLUME = ORDINATEUR ? 0.45 : 0.9;    // volume général, partagé entre les voix : au-dessous de 1, sans saturation
   var AVANCE = 0.25;            // notes préparées à l'avance (s)
   var PAS_BOUCLE = 60;          // intervalle de la boucle de préparation (ms)
   var DISTANCE_X = 30;          // distance horizontale maximale entre le doigt et la note (px)

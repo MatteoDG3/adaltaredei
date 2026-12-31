@@ -31,7 +31,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = 'db4ba4acf0b8';
+const VERSION = '992ca8fc6e3a';
 const FICHIERS = [
   ['./a-propos.html', 'db46366094d7'],
   ['./ceremonial.html', '81a747ebfbf3'],
@@ -63,7 +63,7 @@ const FICHIERS = [
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
   ['./js/app.js', '255287200c88'],
   ['./js/application.js', '3cb7ee8225f8'],
-  ['./js/chant-player.js', '1002609c3bcb'],
+  ['./js/chant-player.js', 'fab5852e9d2d'],
   ['./js/chants.js', 'a339f24b1f21'],
   ['./js/chants/autres.js', 'f89e6f3f898a'],
   ['./js/chants/chants.js', 'c7aa05f54d26'],
@@ -104,7 +104,7 @@ const FICHIERS = [
   ['./js/gregorien/missel.js', '57df17e66814'],
   ['./js/gregorien/prieres.js', 'ffd60be4b86b'],
   ['./js/imprimer.js', '71be4ebd744a'],
-  ['./js/lecteur-polyphonique.js', '9402171524a8'],
+  ['./js/lecteur-polyphonique.js', '37c4c90b57ea'],
   ['./js/menu.js', 'de74bc2aea58'],
   ['./js/messe-du-jour.js', '761248f3a004'],
   ['./js/missel.js', '17b68158538e'],
