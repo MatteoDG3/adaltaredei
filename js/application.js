@@ -31,6 +31,11 @@
    7. Une application installée peut rester ouverte des jours : au retour
       au premier plan, une vérification de mise à jour, au plus une fois
       par heure.
+   8. Adresses courtes : en ligne, « /prieres » au lieu de « /prieres.html ».
+      Les liens des pages gardent le nom du fichier, nécessaire à
+      l'ouverture par double-clic ; ici, hors file://, l'adresse affichée et
+      les liens perdent « .html ». GitHub Pages, sw.js et outils/serveur.js
+      servent prieres.html à l'adresse « prieres ».
 
    Aucun autre hôte que le site lui-même n'est contacté. Règles :
    .claude/rules/application.md.
@@ -41,6 +46,40 @@
 
   var racine = document.documentElement;
   var UNE_HEURE = 60 * 60 * 1000;
+
+  /* ---------- 8. Adresses courtes, sans « .html » (hors file://) ----------
+     En tête du fichier : l'adresse affichée est corrigée avant tout le reste. */
+  if (/^https?:$/.test(location.protocol)) {
+    // « prieres.html#angelus » devient « prieres#angelus » ; « index.html », « ./ »
+    var adresseCourte = function (adresse) {
+      return adresse.replace(/^([\w-]+)\.html(?=[?#]|$)/, function (tout, nom) {
+        return nom === 'index' ? './' : nom;
+      });
+    };
+    var raccourcirLien = function (a) {
+      var href = a.getAttribute('href');
+      var courte = adresseCourte(href);
+      if (courte !== href) a.setAttribute('href', courte);
+    };
+
+    var fichier = location.pathname.slice(location.pathname.lastIndexOf('/') + 1);
+    if (adresseCourte(fichier) !== fichier) {
+      try {
+        history.replaceState(history.state, '', adresseCourte(fichier) + location.search + location.hash);
+      } catch (e) { /* l'adresse longue reste affichée, sans dommage */ }
+    }
+
+    // Liens écrits dans la page (ce script est chargé avec defer)
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*=".html"]'), raccourcirLien);
+    // Liens écrits plus tard par les autres scripts : corrigés dès qu'on les
+    // survole, les touche ou les atteint au clavier, donc avant de les suivre
+    ['mouseover', 'touchstart', 'focusin', 'click'].forEach(function (type) {
+      document.addEventListener(type, function (e) {
+        var a = e.target.closest && e.target.closest('a[href*=".html"]');
+        if (a) raccourcirLien(a);
+      }, { capture: true, passive: true });
+    });
+  }
 
   /* ---------- 1. Lien vers le manifeste (hors file://) ---------- */
   if (location.protocol !== 'file:' && !document.querySelector('link[rel="manifest"]')) {

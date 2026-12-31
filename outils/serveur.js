@@ -12,6 +12,7 @@
      - fichiers texte servis avec des fins de ligne LF, comme git les
        enregistre et comme GitHub Pages les sert (voir .gitattributes et
        outils/generer-sw.js) ;
+     - page servie aussi sans son extension (« prieres » : prieres.html) ;
      - cache HTTP de 10 minutes (Cache-Control: max-age=600) ;
      - dossiers et fichiers commençant par « . » jamais servis.
    Chaque requête est écrite dans la console (utile pour voir quels
@@ -80,6 +81,7 @@ var serveur = http.createServer(function (requete, reponse) {
     return repondre(requete, reponse, 404, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Introuvable');
   }
   var fichier = path.join(RACINE, relatif);
+  if (!fs.existsSync(fichier) && fs.existsSync(fichier + '.html')) fichier += '.html';
   if (fichier.indexOf(RACINE) !== 0 || !fs.existsSync(fichier) || fs.statSync(fichier).isDirectory()) {
     return repondre(requete, reponse, 404, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Introuvable');
   }

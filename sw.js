@@ -20,7 +20,8 @@
    3. Activation : suppression des seuls caches « adaltaredei- » d'une
       autre version (l'hôte peut servir d'autres projets).
    4. Requêtes : une requête GET dont l'adresse, sans paramètres, figure
-      dans la liste reçoit la réponse du cache ; si le fichier y manque, il
+      dans la liste (« prieres » valant « prieres.html ») reçoit la réponse
+      du cache ; si le fichier y manque, il
       est redemandé au site. Toute autre requête suit son cours normal.
 
    Ce fichier est le seul du site à appeler fetch(), et seulement pour
@@ -30,7 +31,7 @@
 'use strict';
 
 // DEBUT LISTE GENEREE — ne pas modifier à la main : node outils/generer-sw.js
-const VERSION = '4af84a1ad3bd';
+const VERSION = 'db4ba4acf0b8';
 const FICHIERS = [
   ['./a-propos.html', 'db46366094d7'],
   ['./ceremonial.html', '81a747ebfbf3'],
@@ -61,7 +62,7 @@ const FICHIERS = [
   ['./installer.html', '44c769572d5c'],
   ['./js/abcjs/abcjs-basic-min.js', '3fcddd048a86'],
   ['./js/app.js', '255287200c88'],
-  ['./js/application.js', '202fdd32a9b3'],
+  ['./js/application.js', '3cb7ee8225f8'],
   ['./js/chant-player.js', '1002609c3bcb'],
   ['./js/chants.js', 'a339f24b1f21'],
   ['./js/chants/autres.js', 'f89e6f3f898a'],
@@ -123,7 +124,7 @@ const FICHIERS = [
   ['./js/prieres/prieres.js', '300152669866'],
   ['./js/prieres/rosaire.js', '4c687ea184b7'],
   ['./js/prieres/usuelles.js', 'a9dc52f274b5'],
-  ['./js/proposer.js', '402cf6bef6a6'],
+  ['./js/proposer.js', '781b8a318394'],
   ['./js/reponses-derouler.js', '023c70d87c35'],
   ['./js/reponses-exercice.js', 'c6a1ca6cb79d'],
   ['./js/reponses.js', '02f51a429f75'],
@@ -151,13 +152,15 @@ FICHIERS.forEach(function (f) { EMPREINTES[new URL(f[0], BASE).href] = f[1]; });
 
 /* Adresse de la liste qui correspond à une requête, ou null.
    Les paramètres (?…) et l'ancre (#…) sont ignorés ; la portée seule
-   (…/adaltaredei/) vaut index.html. */
+   (…/adaltaredei/) vaut index.html, et l'adresse courte d'une page
+   (…/prieres) vaut son fichier (prieres.html), comme sur GitHub Pages. */
 function adresseDansListe(url) {
   const u = new URL(url);
   u.search = '';
   u.hash = '';
   let adresse = u.href;
   if (adresse === BASE) adresse = BASE + 'index.html';
+  else if (!EMPREINTES[adresse]) adresse += '.html';
   return EMPREINTES[adresse] ? adresse : null;
 }
 

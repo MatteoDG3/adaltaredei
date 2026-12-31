@@ -187,6 +187,10 @@ module.exports = function (erreur) {
     var acceptees = (lire('outils/tableur-google.gs').match(/^var SECTIONS = \[(.*)\];/m) || ['', ''])[1].split(', ').map(function (t) { return t.slice(1, -1); });
     if (parties.join('|') !== acceptees.join('|')) erreur('signaler.html : parties du site différentes de SECTIONS dans outils/tableur-google.gs');
   }
+  // Adresses courtes (« prieres » pour prieres.html) : un dossier du même nom prendrait leur place
+  pagesPubliques().forEach(function (p) {
+    if (existe(p.replace(/\.html$/i, ''))) erreur(p + ' : un dossier ou un fichier du même nom sans « .html » empêcherait son adresse courte');
+  });
   if (!existe('installer.html')) erreur('installer.html introuvable (page d’aide à l’installation)');
   else {
     var aide = lire('installer.html');
@@ -331,6 +335,10 @@ async function simulerSw(erreur, dansSw, codeSw) {
   var cas = [
     [BASE, true, 'la portée seule (index.html)'],
     [BASE + 'index.html?source=pwa', true, 'une page avec paramètres'],
+    [BASE + 'prieres', true, 'une page à son adresse courte'],
+    [BASE + 'missel?source=pwa#messe', true, 'une adresse courte avec paramètres et ancre'],
+    [BASE + 'prieres/', false, 'une adresse courte suivie d’une barre'],
+    [BASE + 'inconnue', false, 'une page qui n’existe pas'],
     [BASE + 'ceremonial.html#partie-offertoire', true, 'une page avec ancre'],
     [BASE + 'README.md', false, 'un fichier hors liste'],
     [BASE + 'dist/messe-tridentine.html', false, 'le fichier unique'],

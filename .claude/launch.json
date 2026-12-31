@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "site-local",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8123", "--bind", "127.0.0.1"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["outils/serveur.js", "--port", "8123"],
       "port": 8123
     },
     {

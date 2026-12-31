@@ -52,6 +52,7 @@
     var venue = document.referrer.split(/[?#]/)[0];
     if (venue.slice(0, venue.lastIndexOf('/') + 1) === location.href.split(/[?#]/)[0].replace(/[^/]*$/, '')) {
       var page = venue.slice(venue.lastIndexOf('/') + 1) || 'index.html';
+      if (page.indexOf('.') === -1) page += '.html';   // adresse courte (js/application.js)
       var option = section.querySelector('option[data-page="' + page + '"]');
       if (option) section.value = option.value;
     }
